@@ -1,53 +1,53 @@
-# ATF J8 — one UI test, two browser engines
+# ATF J8 — un test UI, două motoare de browser
 
-Java 21 and TestNG provide the same business test through Selenium or Playwright.
-The browser is selected before setup; the test keeps its pages, expectations and
-auditable comparisons. Extent is rendered by the exact published Reporting library.
+Java 21 și TestNG execută același test business prin Selenium sau Playwright.
+Browser-ul este selectat înainte de inițializare; testul își păstrează paginile,
+așteptările și comparațiile auditabile. Extent este randat de biblioteca Reporting publicată exactă.
 
-## The evidence flow
+## Fluxul dovezilor
 
 ```mermaid
 flowchart LR
-    Test["Same TestNG test"] --> UI["Neutral UI contract"]
+    Test["Același test TestNG"] --> UI["Contract UI neutru"]
     UI --> Select{"ui.engine"}
     Select --> PW["Playwright"]
     Select --> SE["Selenium"]
-    PW --> Browser["Desktop browser"]
+    PW --> Browser["Browser desktop"]
     SE --> Browser
-    UI --> Audit["Expected / actual evidence"]
-    Audit --> Report["Published Reporting → Extent"]
+    UI --> Audit["Dovezi așteptat / observat"]
+    Audit --> Report["Reporting publicat → Extent"]
 ```
 
 <details>
-<summary>Legend — ownership and proof</summary>
+<summary>Legendă — responsabilitate și dovezi</summary>
 
-Solid arrows show calls and evidence publication. Providers execute mechanics; consumer comparisons decide business acceptance. A completed click is an observation, while a passing comparison is an explicit verdict.
+Săgețile continue arată apelurile și publicarea dovezilor. Furnizorii execută mecanica; comparațiile consumatorului decid acceptanța business. Un clic încheiat este o observație, iar o comparație trecută este un verdict explicit.
 
 </details>
 
-## Module ownership
+## Responsabilitatea modulelor
 
-| Module | Owns | Start here |
+| Modul | Deține | Punct de pornire |
 |---|---|---|
-| atf-core | Immutable configuration, comparisons and neutral evidence | [Core](atf-core/README.md) |
-| atf-ui | Engine SPI, provider selection and audited actions | [UI](atf-ui/README.md) |
-| atf-playwright | Playwright browser lifecycle and mechanics | [Playwright](atf-playwright/README.md) |
-| atf-selenium | WebDriver browser lifecycle and mechanics | [Selenium](atf-selenium/README.md) |
-| atf-reporting | Consumer adapter to the published renderer | [Reporting](atf-reporting/README.md) |
-| atf-testng | TestNG invocation, outcome and cleanup ownership | [TestNG](atf-testng/README.md) |
-| atf-tests | Application pages and the shared catalog example | [Application checks](atf-tests/README.md) |
-| atf-governance | Source, artifact and documentation controls | [Governance](atf-governance/README.md) |
+| atf-core | Configurare imuabilă, comparații și dovezi neutre | [Core](atf-core/README.md) |
+| atf-ui | SPI, selecția furnizorului și acțiuni auditate | [UI](atf-ui/README.md) |
+| atf-playwright | Ciclul browser-ului Playwright și mecanica | [Playwright](atf-playwright/README.md) |
+| atf-selenium | Ciclul browser-ului WebDriver și mecanica | [Selenium](atf-selenium/README.md) |
+| atf-reporting | Adaptorul consumator către renderer-ul publicat | [Raportare](atf-reporting/README.md) |
+| atf-testng | Invocări TestNG, rezultate și curățare | [TestNG](atf-testng/README.md) |
+| atf-tests | Paginile aplicației și exemplul comun de catalog | [Verificări ale aplicației](atf-tests/README.md) |
+| atf-governance | Controale pentru surse, artefacte și documentație | [Guvernanță](atf-governance/README.md) |
 
-## Run the same scenario
+## Executarea aceluiași scenariu
 
-The catalog example opens a product and checks its identity and detail action.
-It reads the public demo without creating accounts or changing product data.
-The same source method runs with either configured engine.
+Exemplul de catalog deschide un produs și îi verifică identitatea și acțiunea de detaliu.
+Citește demo-ul public fără conturi noi sau schimbarea datelor produsului.
+Aceeași metodă sursă rulează cu oricare motor configurat.
 
 <details>
-<summary>Default checks and explicit browser runs</summary>
+<summary>Verificări implicite și execuții explicite în browser</summary>
 
-Run from an isolated copy of the reactor root:
+Rulează din rădăcina unei copii izolate a reactorului:
 
 ```powershell
 mvn -B -ntp verify
@@ -55,16 +55,16 @@ mvn -B -ntp -Pui '-Dui.engine=playwright' verify
 mvn -B -ntp -Pui '-Dui.engine=selenium' verify
 ```
 
-Default checks exercise components and governance. The ui profile adds the real
-browser example. [Testing](docs/Testing.md) explains prerequisites and proof limits.
+Verificările implicite acoperă componente și guvernanță. Profilul ui adaugă
+exemplul în browser real. [Testarea](docs/Testing.md) explică pregătirea și limitele dovezilor.
 
 </details>
 
-See [configuration](docs/Configuration.md) for browser binaries and portable output,
-[architecture](docs/Architecture.md) for lifecycle boundaries, and
-[feedback](docs/feedback/README.md) for accepted work.
+Vezi [configurarea](docs/Configuration.md) pentru executabile și rezultat portabil,
+[arhitectura](docs/Architecture.md) pentru limitele ciclului de viață și
+[feedback-ul](docs/feedback/README.md) pentru lucrările acceptate.
 
-## Shared library
+## Biblioteca partajată
 
-The [local library catalog](lib/README.md) binds coordinates, bytes and provenance.
-J8 adds its own adapters; it consumes the renderer without a source fork.
+[Catalogul local](lib/README.md) leagă coordonatele, octeții și proveniența.
+J8 adaugă adaptoare proprii și consumă renderer-ul fără o copie a implementării.

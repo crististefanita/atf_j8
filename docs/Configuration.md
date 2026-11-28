@@ -1,37 +1,37 @@
-# Configuration contract
+# Contractul configurării
 
-[config/atf.properties](../config/atf.properties) is captured once per TestNG suite.
-JVM properties override its supported keys. Invalid values fail before acquiring
-a browser; an unknown ui-prefixed property identifies the misspelled setting.
+[config/atf.properties](../config/atf.properties) este capturat o dată pe suită TestNG.
+Proprietățile JVM suprascriu cheile susținute. Valorile greșite eșuează înaintea
+achiziției browser-ului; o proprietate ui necunoscută identifică greșeala de scriere.
 
-| Key | Default | Admission |
+| Cheie | Implicit | Admitere |
 |---|---|---|
 | ui.engine | playwright | playwright / selenium |
 | ui.headless | true | true / false |
-| ui.timeout.seconds | 20 | 1..300 seconds |
-| ui.viewport.width | 1440 | 320..3840 CSS pixels |
-| ui.viewport.height | 900 | 200..2160 CSS pixels |
-| ui.browser.binary | blank | Optional existing browser file |
-| ui.driver.binary | blank | Optional Selenium driver file |
-| app.base.url | https://practicesoftwaretesting.com | HTTP(S), without embedded credentials |
-| reports.directory | artifacts/runs | Project-relative or explicitly absolute output |
+| ui.timeout.seconds | 20 | 1..300 secunde |
+| ui.viewport.width | 1440 | 320..3840 pixeli CSS |
+| ui.viewport.height | 900 | 200..2160 pixeli CSS |
+| ui.browser.binary | gol | Fișier browser existent, opțional |
+| ui.driver.binary | gol | Fișier driver Selenium, opțional |
+| app.base.url | https://practicesoftwaretesting.com | HTTP(S), fără credențiale în URL |
+| reports.directory | artifacts/runs | Rezultat relativ la proiect sau explicit absolut |
 
-Relative paths resolve from the captured project root. Relative output cannot
-escape it through parent traversal. The optional atf.project.root JVM property
-selects that root explicitly when launching outside its hierarchy.
+Căile relative se rezolvă din rădăcina capturată a proiectului. Rezultatul relativ
+nu poate ieși prin directoare părinte. Proprietatea JVM opțională atf.project.root
+selectează explicit rădăcina când lansarea are loc din afara ierarhiei sale.
 
-Browser SDK calls and navigation observations have bounded per-call waits; this
-is not a whole-suite deadline. Each validation captures a complete viewport PNG.
-The [Reporting configuration](../atf.yaml) preserves the 240-character preview;
-full comparisons reach the library before presentation.
+Apelurile SDK și observarea navigării au așteptări limitate pe apel, nu un termen
+pentru întreaga suită. Fiecare validare capturează PNG-ul întregului viewport.
+[Configurarea Reporting](../atf.yaml) păstrează previzualizarea de 240 de caractere;
+comparațiile complete ajung la bibliotecă înainte de prezentare.
 
 <details>
-<summary>Override the engine and existing executables</summary>
+<summary>Suprascrierea motorului și executabilelor existente</summary>
 
 ```powershell
 mvn -B -ntp -Pui '-Dui.engine=selenium' '-Dui.browser.binary=<browser-file>' '-Dui.driver.binary=<driver-file>' verify
 ```
 
-Keep machine-specific paths in local overrides, never in maintained defaults.
+Păstrează căile specifice mașinii în suprascrieri locale, nu în valorile menținute.
 
 </details>

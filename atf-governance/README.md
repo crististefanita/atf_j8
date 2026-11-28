@@ -1,40 +1,40 @@
 # Governance
 
-Source boundaries, physical artifact hashes and readable documentation are checked with independent negative controls and repair hints.
+Limitele sursei, hash-urile artefactelor fizice și documentația lizibilă sunt verificate prin controale negative independente și indicații de reparare.
 
 ```mermaid
 flowchart LR
-    Source["Owned inputs"] --> Rules["Boundary rules"]
-    Rules --> Finding["Finding + repair hint"]
-    Finding --> Proof["Verified repair"]
+    Source["Intrări proprii"] --> Rules["Reguli de delimitare"]
+    Rules --> Finding["Diagnostic + indicație"]
+    Finding --> Proof["Reparare verificată"]
 ```
 
 <details>
-<summary>Legend — ownership and proof</summary>
+<summary>Legendă — responsabilitate și dovezi</summary>
 
-Arrows describe this owner’s calls or evidence. Native component checks protect its local contract; real browser acceptance is selected independently.
+Săgețile descriu apelurile sau dovezile acestui responsabil. Verificările native ale componentelor protejează contractul local; acceptanța în browser real este selectată separat.
 
 </details>
 
-## Ownership
+## Responsabilitate
 
-| Source | Responsibility |
+| Sursă | Rol |
 |---|---|
-| [Entry point](src/test/java/atf/j8/governance/ProjectGovernanceTest.java) | Maintained public contract or owned gate |
-| src/test | Private component checks and negative controls |
-| [Architecture](../docs/Architecture.md) | Cross-module composition and lifecycle |
+| [Punct de intrare](src/test/java/atf/j8/governance/ProjectGovernanceTest.java) | Contract public menținut sau control propriu |
+| src/test | Verificări private ale componentelor și controale negative |
+| [Arhitectură](../docs/Architecture.md) | Compoziția modulelor și ciclul de viață |
 
-## Verification
+## Verificare
 
 <details>
-<summary>Run the owner with its required reactor dependencies</summary>
+<summary>Rulează responsabilul cu dependențele necesare din reactor</summary>
 
 ```powershell
 mvn -B -ntp -pl atf-governance -am test
 ```
 
-Use [Testing](../docs/Testing.md) for browser opt-in, initialization and evidence.
+Vezi [Testare](../docs/Testing.md) pentru selecția browser-ului, inițializare și dovezi.
 
 </details>
 
-Keep runtime code in main and private verification in test. Configuration is captured before resource acquisition.
+Păstrează runtime-ul în main și verificarea privată în test. Configurarea este capturată înaintea achiziției resurselor.

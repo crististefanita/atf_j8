@@ -1,19 +1,19 @@
-# Published Reporting library
+# Biblioteca Reporting publicată
 
-The selected pair is atf.api:atf-reporting:1.0.0-j26. Java 21 is required.
-It is the J0 publication also consumed by J1; J8 preserves both original files.
+Perechea selectată este atf.api:atf-reporting:1.0.0-j26 și cere Java 21.
+Este publicarea J0 consumată și de J1; J8 păstrează ambele fișiere originale.
 
-| File | Meaning |
+| Fișier | Semnificație |
 |---|---|
-| [JAR](atf-reporting-1.0.0-j26.jar) | Standalone renderer, contracts and embedded assets |
-| [POM](atf-reporting-1.0.0-j26.pom) | Exact transitive dependency declaration |
-| [Provenance](../library-provenance.json) | Coordinates, SHA-256 and original producer package evidence |
+| [JAR](atf-reporting-1.0.0-j26.jar) | Renderer autonom, contracte și resurse încorporate |
+| [POM](atf-reporting-1.0.0-j26.pom) | Declarația exactă a dependențelor tranzitive |
+| [Proveniență](../library-provenance.json) | Coordonate, SHA-256 și dovezile originale ale pachetului producător |
 
-The root validate phase prepares this pair in target/published-reporting. A project-local file repository resolves that publication without replacing a JAR already in use by another consumer.
-The local atf.j8:atf-reporting module is the consumer adapter, not another renderer.
-No J0 Core or Test Kit dependency is needed by the standalone reporting contract.
+Faza validate a rădăcinii pregătește perechea în target/published-reporting. Un depozit local al proiectului rezolvă publicația fără a înlocui un JAR deja folosit de alt consumator.
+Modulul local atf.j8:atf-reporting este adaptorul consumator, nu alt renderer.
+Contractul autonom de raportare nu cere J0 Core sau Test Kit.
 
-Historical producer counts are provenance; J8 acceptance has separate native
-results. A file copy or directory rename is neither a new release nor a test run.
+Numerele istorice ale producătorului sunt proveniență; acceptanța J8 are rezultate
+native separate. Copierea sau redenumirea unui director nu este release nou sau test executat.
 
-Git preserves the published POM as exact bytes through an explicit -text attribute. Runtime-origin governance also hashes the JAR actually loaded by Maven; matching a catalog entry alone is insufficient.
+Git păstrează POM-ul publicat ca octeți exacți prin atributul explicit -text. Guvernanța provenienței verifică și hash-ul JAR-ului încărcat efectiv de Maven; potrivirea unei intrări din catalog nu este suficientă.

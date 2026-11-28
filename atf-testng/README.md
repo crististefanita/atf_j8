@@ -1,41 +1,41 @@
 # TestNG adapter
 
-One report session belongs to the suite; every invocation owns a browser and its scenario. Cleanup preserves the original test failure and appends distinct release failures.
+Suita deține o sesiune de raportare; fiecare invocare deține un browser și scenariul său. Curățarea păstrează eșecul original și adaugă separat erorile eliberării.
 
 ```mermaid
 flowchart LR
-    Suite["TestNG suite"] --> Setup["Acquire invocation"]
-    Setup --> Body["Same test method"]
-    Body --> Cleanup["Release browser"]
-    Cleanup --> Report["Close scenario / suite"]
+    Suite["Suită TestNG"] --> Setup["Pregătire invocare"]
+    Setup --> Body["Aceeași metodă de test"]
+    Body --> Cleanup["Eliberare browser"]
+    Cleanup --> Report["Închidere scenariu / suită"]
 ```
 
 <details>
-<summary>Legend — ownership and proof</summary>
+<summary>Legendă — responsabilitate și dovezi</summary>
 
-Arrows describe this owner’s calls or evidence. Native component checks protect its local contract; real browser acceptance is selected independently.
+Săgețile descriu apelurile sau dovezile acestui responsabil. Verificările native ale componentelor protejează contractul local; acceptanța în browser real este selectată separat.
 
 </details>
 
-## Ownership
+## Responsabilitate
 
-| Source | Responsibility |
+| Sursă | Rol |
 |---|---|
-| [Entry point](src/main/java/atf/j8/testng/BaseUiTest.java) | Maintained public contract or owned gate |
-| src/test | Private component checks and negative controls |
-| [Architecture](../docs/Architecture.md) | Cross-module composition and lifecycle |
+| [Punct de intrare](src/main/java/atf/j8/testng/BaseUiTest.java) | Contract public menținut sau control propriu |
+| src/test | Verificări private ale componentelor și controale negative |
+| [Arhitectură](../docs/Architecture.md) | Compoziția modulelor și ciclul de viață |
 
-## Verification
+## Verificare
 
 <details>
-<summary>Run the owner with its required reactor dependencies</summary>
+<summary>Rulează responsabilul cu dependențele necesare din reactor</summary>
 
 ```powershell
 mvn -B -ntp -pl atf-testng -am test
 ```
 
-Use [Testing](../docs/Testing.md) for browser opt-in, initialization and evidence.
+Vezi [Testare](../docs/Testing.md) pentru selecția browser-ului, inițializare și dovezi.
 
 </details>
 
-The UI adapter currently requires sequential TestNG execution. Unsupported parallel suites fail before browser acquisition; skip, assertion and cleanup outcomes remain distinct.
+Adaptorul UI cere momentan execuție TestNG secvențială. Suitele paralele nesusținute eșuează înainte de achiziția browser-ului; rezultatele omise, aserțiunile și curățarea rămân distincte.

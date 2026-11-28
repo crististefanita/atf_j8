@@ -1,43 +1,43 @@
-# Architecture and lifecycle
+# Arhitectură și ciclu de viață
 
-Core owns immutable settings and evidence values. UI owns the neutral contract;
-the selected provider owns every browser resource. TestNG and Reporting are
-consumer adapters, so a page never imports WebDriver or Playwright.
+Core deține setările imuabile și valorile dovezilor. UI deține contractul neutru;
+furnizorul selectat deține toate resursele browser-ului. TestNG și Reporting sunt
+adaptoare consumatoare, astfel încât o pagină nu importă WebDriver sau Playwright.
 
 ```mermaid
 flowchart LR
-    Config["Capture settings"] --> Provider["Select provider"]
-    Provider --> Browser["Acquire browser"]
-    Browser --> Test["Run test"]
-    Test --> Evidence["Publish comparisons"]
-    Evidence --> Cleanup["Release resources"]
-    Cleanup --> Close["Close Extent"]
+    Config["Capturare setări"] --> Provider["Selecție furnizor"]
+    Provider --> Browser["Achiziție browser"]
+    Browser --> Test["Execuție test"]
+    Test --> Evidence["Publicare comparații"]
+    Evidence --> Cleanup["Eliberare resurse"]
+    Cleanup --> Close["Închidere Extent"]
 ```
 
 <details>
-<summary>Legend — ownership and proof</summary>
+<summary>Legendă — responsabilitate și dovezi</summary>
 
-The diagram is execution order, not Maven dependency direction. Configuration failure precedes browser allocation. A later cleanup failure is suppressed on an existing primary cause; a cleanup-only failure still rejects the run.
+Diagrama arată ordinea execuției, nu dependențele Maven. Configurarea greșită precede alocarea browser-ului. O eroare ulterioară de curățare este suprimată pe cauza primară existentă; o eroare exclusiv de curățare respinge totuși execuția.
 
 </details>
 
-## Evidence semantics
+## Sensul dovezilor
 
-| Item | Meaning |
+| Element | Semnificație |
 |---|---|
-| ACTION | The browser operation completed; it does not prove a business requirement |
-| VALIDATION | Full expected/actual values and an independently computed result |
-| FAILURE | The original operation or lifecycle cause, with owned evidence |
-| Scenario outcome | TestNG outcome reconciled with recorded comparison failures |
+| ACTION | Operația browser-ului s-a încheiat; nu dovedește o cerință business |
+| VALIDATION | Valori așteptate/observate complete și rezultat calculat independent |
+| FAILURE | Cauza originală a operației sau ciclului de viață, cu dovezi proprii |
+| Rezultatul scenariului | Rezultatul TestNG reconciliat cu eșecurile comparațiilor înregistrate |
 
-The adapter rejects a passing UI scenario without an auditable comparison.
-Phase timing separates screenshot capture and publication from execution. A
-failed test does not automatically turn successful resource release into a failed teardown.
+Adaptorul respinge un scenariu UI trecut fără comparație auditabilă.
+Cronometrarea fazelor separă captura și publicarea de execuție. Un test eșuat
+nu transformă automat eliberarea reușită a resurselor într-o curățare eșuată.
 
-Screenshots preserve the complete configured viewport. The library fits the
-image and keeps its aspect ratio; the adapter neither crops the page nor forks
-the renderer. The report is published after all invocation scopes close.
+Capturile păstrează întregul viewport configurat. Biblioteca încadrează imaginea
+și îi păstrează proporțiile; adaptorul nu decupează pagina și nu copiază renderer-ul.
+Raportul este publicat după închiderea tuturor invocărilor.
 
-The initial UI adapter requires sequential TestNG execution. Each invocation receives a fresh browser. Source-authored phase and comparison inventories are checked against the final HTML after suite closure; UI cards never require invented HTTP evidence.
+Adaptorul UI inițial cere execuție TestNG secvențială. Fiecare invocare primește un browser nou. Inventarele de faze și comparații, stabilite din sursă, sunt verificate față de HTML-ul final după închiderea suitei; cardurile UI nu cer dovezi HTTP inventate.
 
-Application page helpers depend only on the neutral UI module. TestNG composition and both browser providers are test-scoped dependencies of the application module; each provider and the reporting adapter keep their own component checks.
+Ajutoarele de pagină ale aplicației depind doar de modulul UI neutru. Compoziția TestNG și ambii furnizori de browser sunt dependențe de test ale modulului aplicației; fiecare furnizor și adaptorul de raportare își păstrează propriile verificări de componentă.

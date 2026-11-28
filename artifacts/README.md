@@ -1,15 +1,15 @@
-# Artifact ownership
+# Responsabilitatea artefactelor
 
-Generated output belongs to the isolated run. Keep native Surefire XML, process
-status, source identity and the final report together when qualifying a run.
+Rezultatul generat aparține rulării izolate. Păstrează împreună XML-ul Surefire
+nativ, starea procesului, identitatea sursei și raportul final când califici o rulare.
 
-| Area | Responsibility |
+| Zonă | Responsabilitate |
 |---|---|
-| runs | Unique working output; ignored by Git |
-| reports/current | Selected verified browser reports, published locally |
-| External review dossier | Original failures, repaired acceptance and source-bound receipts |
+| runs | Rezultat de lucru unic, ignorat de Git |
+| reports/current | Rapoarte de browser selectate și verificate, publicate local |
+| Dosar extern de revizuire | Eșecuri originale, acceptanță reparată și dovezi legate de sursă |
 
-Publish a selected report only after session closure, static inspection and
-browser rendering checks. Copying it preserves evidence; it does not rerun tests.
-The renderer embeds its required assets; screenshot context and comparison values
-remain part of the delivered HTML.
+Publică raportul selectat după închiderea sesiunii, inspecția statică și verificarea
+randării în browser. Copierea păstrează dovada, fără a executa din nou testele.
+Renderer-ul încorporează resursele necesare; contextul capturilor și comparațiile
+rămân în HTML-ul livrat.

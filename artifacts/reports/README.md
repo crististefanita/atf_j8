@@ -1,9 +1,9 @@
-# Selected reports
+# Rapoarte selectate
 
-The local current directory holds only qualified copies selected from isolated
-browser runs. Keep playwright and selenium in separate subdirectories with their
-native execution receipt. A report from one engine does not prove the other.
+Directorul local current conține numai copii calificate, selectate din rulări
+izolate în browser. Păstrează playwright și selenium în subdirectoare separate,
+cu dovada execuției native. Raportul unui motor nu îl dovedește pe celălalt.
 
-Read [artifact ownership](../README.md) before publishing. Preserve existing
-reports until their replacement is verified; never overwrite an open report as
-an intermediate build step.
+Citește [responsabilitatea artefactelor](../README.md) înaintea publicării.
+Păstrează rapoartele existente până la verificarea înlocuitorului; nu suprascrie
+un raport deschis ca pas intermediar de compilare.

@@ -1,40 +1,40 @@
 # Reporting adapter
 
-J8 maps neutral events into the published Reporting API. It supplies full comparisons, measured evidence and original failures; the shared library owns Extent and every asset.
+J8 mapează evenimentele neutre în API-ul Reporting publicat. Furnizează comparații complete, dovezi măsurate și eșecurile originale; biblioteca partajată deține Extent și toate resursele.
 
 ```mermaid
 flowchart LR
-    Events["Neutral events"] --> Adapter["J8 adapter"]
-    Adapter --> Library["Published Reporting"]
-    Library --> HTML["Standalone Extent"]
+    Events["Evenimente neutre"] --> Adapter["Adaptor J8"]
+    Adapter --> Library["Reporting publicat"]
+    Library --> HTML["Extent autonom"]
 ```
 
 <details>
-<summary>Legend — ownership and proof</summary>
+<summary>Legendă — responsabilitate și dovezi</summary>
 
-Arrows describe this owner’s calls or evidence. Native component checks protect its local contract; real browser acceptance is selected independently.
+Săgețile descriu apelurile sau dovezile acestui responsabil. Verificările native ale componentelor protejează contractul local; acceptanța în browser real este selectată separat.
 
 </details>
 
-## Ownership
+## Responsabilitate
 
-| Source | Responsibility |
+| Sursă | Rol |
 |---|---|
-| [Entry point](src/main/java/atf/j8/reporting/ReportRun.java) | Maintained public contract or owned gate |
-| src/test | Private component checks and negative controls |
-| [Architecture](../docs/Architecture.md) | Cross-module composition and lifecycle |
+| [Punct de intrare](src/main/java/atf/j8/reporting/ReportRun.java) | Contract public menținut sau control propriu |
+| src/test | Verificări private ale componentelor și controale negative |
+| [Arhitectură](../docs/Architecture.md) | Compoziția modulelor și ciclul de viață |
 
-## Verification
+## Verificare
 
 <details>
-<summary>Run the owner with its required reactor dependencies</summary>
+<summary>Rulează responsabilul cu dependențele necesare din reactor</summary>
 
 ```powershell
 mvn -B -ntp -pl atf-reporting -am test
 ```
 
-Use [Testing](../docs/Testing.md) for browser opt-in, initialization and evidence.
+Vezi [Testare](../docs/Testing.md) pentru selecția browser-ului, inițializare și dovezi.
 
 </details>
 
-The local Maven group is atf.j8; the shared renderer coordinate is atf.api:atf-reporting. Similar artifact names do not imply copied code. Actions record completion; validators decide business acceptance.
+Grupul Maven local este atf.j8; coordonata renderer-ului partajat este atf.api:atf-reporting. Numele asemănătoare nu înseamnă cod copiat. Acțiunile înregistrează încheierea; validatorii decid acceptanța business.

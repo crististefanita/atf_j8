@@ -1,38 +1,38 @@
-# Testing strategy
+# Strategia de testare
 
-Use the smallest layer that observes the contract. Component ports isolate
-lifecycle and failure behavior; they are not evidence of a deployed application.
-The public catalog example supplies independent real-browser acceptance.
+Folosește nivelul minim care observă contractul. Porturile de componentă izolează
+ciclul de viață și eșecurile; nu dovedesc o aplicație instalată. Exemplul public
+de catalog furnizează acceptanță independentă în browser real.
 
-| Selection | Observes | Requires |
+| Selecție | Observă | Necesită |
 |---|---|---|
-| Default verify | Configuration, provider admission, reporting mapping, native TestNG and governance | JDK 21, Maven and the pinned library |
-| ui profile | The same catalog method through the configured provider | A browser, network access and compatible application selectors |
-| Artifact audit | Published inventory, outcomes, embedded resources and rendered disclosures | The exact generated HTML and a browser |
+| verify implicit | Configurare, admiterea furnizorilor, maparea raportării, TestNG nativ și guvernanță | JDK 21, Maven și biblioteca fixată |
+| Profil ui | Aceeași metodă de catalog prin furnizorul configurat | Browser, rețea și selectori compatibili ai aplicației |
+| Auditul artefactului | Inventar publicat, rezultate, resurse încorporate și controale randate | HTML-ul exact generat și un browser |
 
-## Two engines, one test
+## Două motoare, un test
 
-[CatalogUiIT](../atf-tests/src/test/java/atf/j8/tests/ui/CatalogUiIT.java) contains no
-engine branch. It observes the first product, opens it and checks route, name and
-the detail action. Selecting an engine changes implementation, not the expectation.
+[CatalogUiIT](../atf-tests/src/test/java/atf/j8/tests/ui/CatalogUiIT.java) nu conține
+ramuri după motor. Observă primul produs, îl deschide și verifică ruta, numele și
+acțiunea de detaliu. Alegerea motorului schimbă implementarea, nu așteptarea.
 
 <details>
-<summary>Preparation and execution recipes</summary>
+<summary>Pregătire și comenzi de execuție</summary>
 
-Prepare the local artifacts; this command is not a test execution:
+Pregătește artefactele locale; comanda nu reprezintă execuție de teste:
 
 ```powershell
 mvn -B -ntp -DskipTests install
 ```
 
-For the SDK-managed Playwright browser, install its desktop Chromium:
+Pentru browser-ul Playwright gestionat de SDK, instalează Chromium desktop:
 
 ```powershell
 mvn -B -ntp -f atf-playwright/pom.xml org.codehaus.mojo:exec-maven-plugin:3.5.0:java -Dexec.mainClass=com.microsoft.playwright.CLI '-Dexec.args=install chromium'
 ```
 
-Use the SDK-selected Node runtime. Selenium Manager resolves the normal Chrome
-driver, or supply compatible explicit browser/driver paths as JVM properties.
+Păstrează runtime-ul Node ales de SDK. Selenium Manager rezolvă driver-ul Chrome
+obișnuit; alternativ, furnizează executabile compatibile prin proprietăți JVM.
 
 ```powershell
 mvn -B -ntp verify
@@ -42,16 +42,15 @@ mvn -B -ntp -Pui '-Dui.engine=selenium' verify
 
 </details>
 
-## Outcome and evidence
+## Rezultat și dovezi
 
-Expected negative controls may emit FAIL diagnostics while the enclosing
-component contract passes. The native Surefire XML and process exit describe the
-actual selected result; copied reports are not another execution.
+Controalele negative așteptate pot emite diagnosticări FAIL, în timp ce contractul
+componentei trece. XML-ul Surefire nativ și codul procesului descriu rezultatul
+selecției; copierea unui raport nu reprezintă altă execuție.
 
-Keep browser runs separate, preserve source identity and verify the same class
-and method in both native records. Inspect Extent only after suite closure;
-check comparisons, failure ownership, screenshots and disclosure behavior.
-An unavailable public deployment is recorded as an acceptance failure, not
-replaced by an emulated application.
+Păstrează separat rulările browser-elor, identitatea sursei și aceeași clasă/metodă
+în ambele rezultate native. Inspectează Extent după închiderea suitei și verifică
+comparațiile, cauzele, capturile și controalele de dezvăluire. O aplicație publică
+indisponibilă este consemnată ca eșec de acceptanță, fără înlocuire prin emulator.
 
-Expected/actual cells use the shared 240-character preview. The neutral comparison retains the supplied value; a truncated HTML cell alone cannot establish its complete content. Native XML preserves the class/method identity, while compact report categories identify TestNG, UI and the selected engine.
+Celulele așteptat/observat folosesc previzualizarea comună de 240 de caractere. Comparația neutră păstrează valoarea primită; o celulă HTML trunchiată nu dovedește singură conținutul complet. XML-ul nativ păstrează identitatea clasei/metodei, iar categoriile compacte ale raportului identifică TestNG, UI și motorul selectat.

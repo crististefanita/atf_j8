@@ -1,23 +1,23 @@
-# Constructive governance
+# Guvernanță constructivă
 
-Findings identify an owned source and a repair hint. A negative fixture must
-actually mutate its subject; a passing check retains the repaired input and the
-independent expectation. Runtime evidence supplements source inspection.
+Diagnosticarea identifică sursa responsabilă și o indicație de reparare. Un
+fixture negativ trebuie să-și modifice efectiv subiectul; verificarea trecută
+păstrează intrarea reparată și așteptarea independentă. Dovezile runtime completează inspecția sursei.
 
-| Rule | Protected boundary |
+| Regulă | Limită protejată |
 |---|---|
-| PACKAGE-OWNER | Each module keeps its own package family |
-| SDK-OWNER | Browser SDKs stay in providers; renderer implementation stays in its binary |
-| LIBRARY-SOURCE | Reporting source is consumed rather than copied |
-| CODE-ENGLISH | English identifiers/comments, with a bounded character guard |
-| Artifact provenance | The actual JAR/POM hashes match the selected publication |
-| Neutral scenario | Application tests contain no engine branch or vendor import |
-| DOC-COMMAND | Maven recipes are closed by default; diagrams have legends |
+| PACKAGE-OWNER | Fiecare modul își păstrează familia de pachete |
+| SDK-OWNER | SDK-urile browser-elor rămân în furnizori; renderer-ul în biblioteca binară |
+| LIBRARY-SOURCE | Sursa Reporting este consumată, nu copiată |
+| CODE-ENGLISH | Identificatori/comentarii în engleză, cu verificare limitată a caracterelor |
+| Proveniența artefactului | Hash-urile JAR/POM fizice corespund publicării selectate |
+| Scenariu neutru | Testele aplicației nu au ramuri după motor sau importuri SDK |
+| DOC-COMMAND | Comenzile Maven sunt închise implicit; diagramele au legende |
 
-The language guard detects selected Romanian-specific characters outside data
-literals; it cannot prove English meaning for every sentence. Human review still
-owns clarity, translations and the truth of each explanation.
+Verificarea limbii detectează anumite caractere specifice românei în afara
+literalelor de date; nu poate dovedi sensul englezesc al fiecărei propoziții.
+Revizuirea umană deține claritatea, traducerile și adevărul explicațiilor.
 
-Keep Core/Reporting sources and native tests at their owners. Local TestNG
-integration tests observe this consumer's lifecycle and byte-for-byte adoption;
-they do not claim another execution of producer tests.
+Păstrează sursele și testele native Core/Reporting la responsabilii lor. Testele
+locale de integrare TestNG observă ciclul acestui consumator și adoptarea exactă
+a octeților; nu pretind o altă execuție a testelor producătorului.

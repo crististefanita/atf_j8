@@ -1,40 +1,40 @@
 # Playwright
 
-This provider owns Playwright, Chromium, context and page resources. SDK types remain package-local behind UiEngine.
+Furnizorul deține resursele Playwright, Chromium, context și pagină. Tipurile SDK rămân în spatele UiEngine.
 
 ```mermaid
 flowchart LR
-    UI["UI contract"] --> Provider["PlaywrightProvider"]
-    Provider --> SDK["Playwright SDK"]
-    SDK --> Browser["Desktop Chromium"]
+    UI["Contract UI"] --> Provider["PlaywrightProvider"]
+    Provider --> SDK["SDK Playwright"]
+    SDK --> Browser["Chromium desktop"]
 ```
 
 <details>
-<summary>Legend — ownership and proof</summary>
+<summary>Legendă — responsabilitate și dovezi</summary>
 
-Arrows describe this owner’s calls or evidence. Native component checks protect its local contract; real browser acceptance is selected independently.
+Săgețile descriu apelurile sau dovezile acestui responsabil. Verificările native ale componentelor protejează contractul local; acceptanța în browser real este selectată separat.
 
 </details>
 
-## Ownership
+## Responsabilitate
 
-| Source | Responsibility |
+| Sursă | Rol |
 |---|---|
-| [Entry point](src/main/java/atf/j8/playwright/PlaywrightProvider.java) | Maintained public contract or owned gate |
-| src/test | Private component checks and negative controls |
-| [Architecture](../docs/Architecture.md) | Cross-module composition and lifecycle |
+| [Punct de intrare](src/main/java/atf/j8/playwright/PlaywrightProvider.java) | Contract public menținut sau control propriu |
+| src/test | Verificări private ale componentelor și controale negative |
+| [Arhitectură](../docs/Architecture.md) | Compoziția modulelor și ciclul de viață |
 
-## Verification
+## Verificare
 
 <details>
-<summary>Run the owner with its required reactor dependencies</summary>
+<summary>Rulează responsabilul cu dependențele necesare din reactor</summary>
 
 ```powershell
 mvn -B -ntp -pl atf-playwright -am test
 ```
 
-Use [Testing](../docs/Testing.md) for browser opt-in, initialization and evidence.
+Vezi [Testare](../docs/Testing.md) pentru selecția browser-ului, inițializare și dovezi.
 
 </details>
 
-Keep runtime code in main and private verification in test. Configuration is captured before resource acquisition.
+Păstrează runtime-ul în main și verificarea privată în test. Configurarea este capturată înaintea achiziției resurselor.

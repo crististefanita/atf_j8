@@ -1,17 +1,18 @@
-# Maintenance feedback
+# Feedback de mentenanță
 
-Bootstrap acceptance is complete. New feedback must identify an owned source,
-a reproducible gap and an observable repair. Keep producer library findings
-separate from J8 integration behavior.
+Acceptanța inițială este încheiată. Feedback-ul nou trebuie să identifice sursa
+responsabilă, un defect reproductibil și o corecție observabilă. Separă constatările
+despre biblioteca producătorului de comportamentul integrării J8.
 
-| ID | Accepted work | Status | Evidence boundary |
+| ID | Lucrare acceptată | Stare | Limita dovezii |
 |---|---|---|---|
-| J8-001 | Exact J0 Reporting adoption | CLOSED | Published JAR/POM hashes and loaded-JAR origin; no renderer source copy |
-| J8-002 | One configurable TestNG business scenario | CLOSED | Same catalog class/method passed on real Chrome through both providers |
-| J8-003 | Auditable comparisons and truthful outcomes | CLOSED | Four comparisons per UI run, full viewport PNGs, phase disclosures and native negative lifecycle controls |
-| J8-004 | Owned modules and portable usage | CLOSED | Component/governance checks, space/Unicode qualification roots, relative defaults and owner documentation |
+| J8-001 | Adoptarea exactă a Reporting din J0 | ÎNCHIS | Hash-uri JAR/POM publicate și originea JAR-ului încărcat; fără copierea renderer-ului |
+| J8-002 | Un scenariu business TestNG configurabil | ÎNCHIS | Aceeași clasă/metodă de catalog trecută în Chrome real prin ambii furnizori |
+| J8-003 | Comparații auditabile și rezultate corecte | ÎNCHIS | Patru comparații per rulare UI, PNG-uri cu întregul viewport, faze extensibile și controale negative native ale ciclului de viață |
+| J8-004 | Module cu responsabilitate și utilizare portabilă | ÎNCHIS | Verificări de componentă/guvernanță, rădăcini de calificare cu spații/Unicode, valori implicite relative și ghiduri proprii |
 
-The shared renderer keeps its 240-character cell preview. Native TestNG records
-identify the method; compact report categories identify UI, TestNG and engine.
-Selected local reports and execution receipts belong to [reports](../../artifacts/reports/README.md).
-Historical producer tests are provenance, not a fresh J8 execution.
+Renderer-ul comun păstrează previzualizarea de 240 de caractere a celulelor.
+Înregistrările native TestNG identifică metoda; categoriile compacte identifică UI,
+TestNG și motorul. Rapoartele locale selectate și dovezile de execuție aparțin
+[rapoartelor](../../artifacts/reports/README.md).
+Testele istorice ale producătorului sunt proveniență, nu o execuție J8 nouă.
