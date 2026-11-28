@@ -1,0 +1,5 @@
+**/target/
+/artifacts/reports/current/
+/artifacts/runs/
+.idea/
+*.iml

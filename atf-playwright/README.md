@@ -1,0 +1,40 @@
+# Playwright
+
+This provider owns Playwright, Chromium, context and page resources. SDK types remain package-local behind UiEngine.
+
+```mermaid
+flowchart LR
+    UI["UI contract"] --> Provider["PlaywrightProvider"]
+    Provider --> SDK["Playwright SDK"]
+    SDK --> Browser["Desktop Chromium"]
+```
+
+<details>
+<summary>Legend — ownership and proof</summary>
+
+Arrows describe this owner’s calls or evidence. Native component checks protect its local contract; real browser acceptance is selected independently.
+
+</details>
+
+## Ownership
+
+| Source | Responsibility |
+|---|---|
+| [Entry point](src/main/java/atf/j8/playwright/PlaywrightProvider.java) | Maintained public contract or owned gate |
+| src/test | Private component checks and negative controls |
+| [Architecture](../docs/Architecture.md) | Cross-module composition and lifecycle |
+
+## Verification
+
+<details>
+<summary>Run the owner with its required reactor dependencies</summary>
+
+```powershell
+mvn -B -ntp -pl atf-playwright -am test
+```
+
+Use [Testing](../docs/Testing.md) for browser opt-in, initialization and evidence.
+
+</details>
+
+Keep runtime code in main and private verification in test. Configuration is captured before resource acquisition.

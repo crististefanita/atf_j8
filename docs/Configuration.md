@@ -1,0 +1,37 @@
+# Configuration contract
+
+[config/atf.properties](../config/atf.properties) is captured once per TestNG suite.
+JVM properties override its supported keys. Invalid values fail before acquiring
+a browser; an unknown ui-prefixed property identifies the misspelled setting.
+
+| Key | Default | Admission |
+|---|---|---|
+| ui.engine | playwright | playwright / selenium |
+| ui.headless | true | true / false |
+| ui.timeout.seconds | 20 | 1..300 seconds |
+| ui.viewport.width | 1440 | 320..3840 CSS pixels |
+| ui.viewport.height | 900 | 200..2160 CSS pixels |
+| ui.browser.binary | blank | Optional existing browser file |
+| ui.driver.binary | blank | Optional Selenium driver file |
+| app.base.url | https://practicesoftwaretesting.com | HTTP(S), without embedded credentials |
+| reports.directory | artifacts/runs | Project-relative or explicitly absolute output |
+
+Relative paths resolve from the captured project root. Relative output cannot
+escape it through parent traversal. The optional atf.project.root JVM property
+selects that root explicitly when launching outside its hierarchy.
+
+Browser SDK calls and navigation observations have bounded per-call waits; this
+is not a whole-suite deadline. Each validation captures a complete viewport PNG.
+The [Reporting configuration](../atf.yaml) preserves the 240-character preview;
+full comparisons reach the library before presentation.
+
+<details>
+<summary>Override the engine and existing executables</summary>
+
+```powershell
+mvn -B -ntp -Pui '-Dui.engine=selenium' '-Dui.browser.binary=<browser-file>' '-Dui.driver.binary=<driver-file>' verify
+```
+
+Keep machine-specific paths in local overrides, never in maintained defaults.
+
+</details>

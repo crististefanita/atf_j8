@@ -1,0 +1,43 @@
+package atf.j8.selenium;
+
+import atf.j8.core.Closeables;
+import atf.j8.core.Engine;
+import atf.j8.core.RunConfiguration;
+import atf.j8.ui.UiEngine;
+import atf.j8.ui.UiEngineProvider;
+import java.time.Duration;
+import org.openqa.selenium.Dimension;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeDriverService;
+import org.openqa.selenium.chrome.ChromeOptions;
+
+public final class SeleniumProvider implements UiEngineProvider {
+    @Override public Engine engine() { return Engine.SELENIUM; }
+
+    @Override public UiEngine open(RunConfiguration configuration) {
+        if (configuration.engine() != engine()) throw new IllegalArgumentException("SeleniumProvider requires ui.engine=selenium");
+        var builder = new ChromeDriverService.Builder().usingAnyFreePort();
+        if (configuration.driverBinary() != null) builder.usingDriverExecutable(configuration.driverBinary().toFile());
+        var service = builder.build();
+        ChromeDriver driver = null;
+        try {
+            var options = new ChromeOptions();
+            if (configuration.headless()) options.addArguments("--headless=new");
+            options.addArguments("--lang=en-US", "--force-device-scale-factor=1", "--window-size=" + configuration.width() + ',' + configuration.height());
+            if (configuration.browserBinary() != null) options.setBinary(configuration.browserBinary().toString());
+            driver = new ChromeDriver(service, options);
+            driver.manage().timeouts().implicitlyWait(Duration.ZERO).pageLoadTimeout(configuration.timeout()).scriptTimeout(configuration.timeout());
+            int innerWidth = ((Number)((JavascriptExecutor)driver).executeScript("return window.innerWidth")).intValue();
+            int innerHeight = ((Number)((JavascriptExecutor)driver).executeScript("return window.innerHeight")).intValue();
+            Dimension outer = driver.manage().window().getSize();
+            driver.manage().window().setSize(new Dimension(outer.getWidth() + configuration.width() - innerWidth,
+                    outer.getHeight() + configuration.height() - innerHeight));
+            return new SeleniumEngine(driver, configuration.timeout());
+        } catch (RuntimeException | Error failure) {
+            if (driver != null) { var owned = driver; Closeables.suppress(failure, owned::quit); }
+            Closeables.suppress(failure, service::stop);
+            throw failure;
+        }
+    }
+}
