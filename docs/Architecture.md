@@ -4,6 +4,30 @@ Core owns immutable settings and evidence values. UI owns the neutral contract;
 the selected provider owns every browser resource. TestNG and Reporting are
 consumer adapters, so a page never imports WebDriver or Playwright.
 
+## Module ownership
+
+```mermaid
+flowchart LR
+    Core["atf-core\nsettings and comparisons"] --> UI["atf-ui\nneutral contract"]
+    UI --> Providers["Playwright / Selenium\nprovider mechanics"]
+    Tests["atf-tests\napplication checks"] --> UI
+    TestNG["atf-testng\nlifecycle adapter"] --> Reporting["atf-reporting\nconsumer adapter"]
+    Tests --> TestNG
+    TestNG --> Reporting
+    Governance["atf-governance\nsource and document controls"] -. inspects .-> Core
+    Governance -. inspects .-> Reporting
+```
+
+<details>
+<summary>Legend — ownership and dependency direction</summary>
+
+Solid arrows show runtime composition. The dashed arrows show governance
+inspection only; governance does not become a runtime dependency of the
+application scenario. Application tests own business expectations, providers
+own browser mechanics, and Reporting owns the published renderer boundary.
+
+</details>
+
 ```mermaid
 flowchart LR
     Config["Capture settings"] --> Provider["Select provider"]

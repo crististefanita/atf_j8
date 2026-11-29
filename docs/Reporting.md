@@ -37,6 +37,19 @@ completed action is attached once.
 | Assert | ASSERTION, EXPECTED, ACTUAL and RESULT belong to the same observation |
 | TEARDOWN | Actual resource release, with its own outcome |
 
+## Evidence contract
+
+| Source event | HTML evidence | Owner | Proof limit |
+|---|---|---|---|
+| `GIVEN` | Setup phase and configured engine | TestNG adapter | Establishes context; it does not prove business acceptance |
+| `WHEN` | Completed action, target and elapsed time | Selected UI provider | Proves mechanics only; a click is not a requirement verdict |
+| `THEN` | Checkpoint with expected and observed values | Consumer comparison | Owns the semantic decision and its failure evidence |
+| `RESULT` | Terminal PASS, FAIL or SKIP after teardown | TestNG and Reporting adapters | Reconciles lifecycle outcome with comparison ownership |
+
+The table is the shortest review route from a source-authored event to the
+rendered claim. If a row has no owner or proof limit, the report is descriptive
+but not auditable.
+
 Completed operations preceding a checkpoint are attached to that checkpoint and
 then cleared. Later checkpoints do not inherit earlier actions. Trailing actions
 without a validation remain execution steps and do not become business proof.

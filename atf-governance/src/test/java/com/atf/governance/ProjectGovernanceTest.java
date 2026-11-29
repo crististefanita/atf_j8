@@ -126,14 +126,50 @@ public final class ProjectGovernanceTest {
         Path root = RunConfiguration.findRoot();
         Assert.assertTrue(Files.readString(root.resolve("atf.yaml")).contains("fileName: extent-report.html"),
                 "REPORT-NAME: Repair hint: keep the configured artifact name explicit as extent-report.html.");
-        Assert.assertTrue(Files.readString(root.resolve("atf-reporting/src/main/java/com/atf/reporting/ReportRun.java"))
-                .contains(".fileName(\"extent-report.html\")"),
-                "REPORT-NAME: Repair hint: the consumer adapter must publish the same explicit Extent filename.");
+        String reportRun = Files.readString(root.resolve("atf-reporting/src/main/java/com/atf/reporting/ReportRun.java"));
+        Assert.assertTrue(reportRun.contains("REPORT_FILE_NAME = \"extent-report.html\""),
+                "REPORT-NAME: Repair hint: declare one stable Java source constant for the consumer artifact name.");
+        Assert.assertTrue(reportRun.contains(".fileName(REPORT_FILE_NAME)"),
+                "REPORT-NAME: Repair hint: pass the stable source constant to the published renderer.");
+        Assert.assertFalse(reportRun.contains(".fileName(\"index.html\")"),
+                "REPORT-NAME: Repair hint: do not restore a generic index filename in the adapter.");
         String reportTest = Files.readString(root.resolve("atf-reporting/src/test/java/com/atf/reporting/ReportAdapterTest.java"));
         for (String marker : List.of("GIVEN Acquire configured browser", "WHEN Open catalog", "THEN Catalog ready",
                 "expected value", "observed value", "terminal verdict"))
             Assert.assertTrue(reportTest.contains(marker),
                     "REPORT-AUDIT: Repair hint: component proof must retain the auditable marker: " + marker);
+    }
+
+    @Test public void businessOrientationAndEvidenceContractRemainVisible() throws Exception {
+        Path root = RunConfiguration.findRoot();
+        String readme = Files.readString(root.resolve("README.md"));
+        for (List<String> markers : List.of(List.of("## At a glance", "## Privire de ansamblu"),
+                List.of("## Technology stack", "## Tehnologii folosite"),
+                List.of("## Module ownership", "## Responsabilitatea modulelor"),
+                List.of("## The evidence flow", "## Fluxul dovezilor"),
+                List.of("Technical recipes stay collapsed", "Rețetele tehnice rămân")))
+            Assert.assertTrue(markers.stream().anyMatch(readme::contains),
+                    "DOC-ORIENTATION: Repair hint: keep the business/runtime/reporting overview before operational detail: " + markers);
+
+        String architecture = Files.readString(root.resolve("docs/Architecture.md"));
+        Assert.assertTrue(architecture.contains("## Module ownership") || architecture.contains("## Responsabilitatea modulelor"));
+        Assert.assertTrue(architecture.split("```mermaid", -1).length - 1 >= 2,
+                "DOC-DIAGRAM: Repair hint: keep module ownership and runtime lifecycle as separate readable diagrams.");
+
+        String reporting = Files.readString(root.resolve("docs/Reporting.md"));
+        for (List<String> markers : List.of(List.of("## Evidence contract", "## Contractul dovezilor"),
+                List.of("Source event", "Eveniment sursă"), List.of("HTML evidence", "Dovadă HTML"),
+                List.of("Proof limit", "Limita dovezii"), List.of("`GIVEN`"), List.of("`WHEN`"),
+                List.of("`THEN`"), List.of("`RESULT`")))
+            Assert.assertTrue(markers.stream().anyMatch(reporting::contains),
+                    "REPORT-CONTRACT: Repair hint: map every source event to rendered evidence, owner and proof limit: " + markers);
+
+        try (var files = Files.walk(root.resolve("docs"))) {
+            for (Path file : files.filter(path -> path.toString().endsWith(".md")
+                    && !path.startsWith(root.resolve("docs/feedback"))).toList())
+                Assert.assertFalse(Files.readString(file).contains("index.html"),
+                        "REPORT-NAME: Repair hint: use extent-report.html in active documentation: " + root.relativize(file));
+        }
     }
 
     @Test public void retainedExtentArtifactIsCheckedAsEvidenceNotAsSourceText() throws Exception {

@@ -11,6 +11,19 @@ The report audit trail is deliberately visible: `GIVEN` setup, `WHEN` mechanics,
 `THEN` expected/actual checkpoints and a terminal `RESULT`. Retained HTML uses
 the explicit filename `extent-report.html`.
 
+## At a glance
+
+| Perspective | What ATF owns | Proof boundary |
+|---|---|---|
+| Business | One neutral catalog scenario and explicit expected/observed comparisons | The consumer comparison decides acceptance |
+| Runtime | TestNG lifecycle plus the selected Playwright or Selenium provider | Provider mechanics remain behind the neutral UI contract |
+| Reporting | A published Reporting adapter and a stable Extent artifact | `GIVEN → WHEN → THEN → RESULT`, with the original HTML inspected after closure |
+
+Start with the [technology stack](#technology-stack), then follow [module
+ownership](#module-ownership), [architecture](docs/Architecture.md) and the
+[reporting contract](docs/Reporting.md). Technical recipes stay collapsed so
+the business story remains visible before the execution details.
+
 ## The evidence flow
 
 ```mermaid

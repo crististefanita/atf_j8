@@ -8,3 +8,8 @@ This is not a new application scenario or browser acceptance. The test uses a
 recording component port and the published `atf.api:atf-reporting:1.0.0-j26`
 JAR. The source test, native receipt and independent artifact inspection remain
 the authority; this HTML is a readable evidence copy.
+
+Authoritative references are the [component test](../../../../atf-reporting/src/test/java/com/atf/reporting/ReportAdapterTest.java)
+and the [reporting contract](../../../../docs/Reporting.md). A native Surefire
+receipt is produced under `target` during verification; it is intentionally not
+embedded in this snapshot.

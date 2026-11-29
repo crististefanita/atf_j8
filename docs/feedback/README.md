@@ -43,3 +43,15 @@ Historical producer tests are provenance, not a fresh ATF execution.
 | F-015 | A future change could remove the explicit report name or audit markers while component tests still compile | CLOSED | Governance now checks `atf.yaml`, `ReportRun` and the existing component assertions with source-specific repair hints |
 | F-016 | The audit contract was verified in generated output but not retained as a reviewable repository artifact | CLOSED | A single component-only `accepted/reporting-component/extent-report.html` snapshot is linked with its EN/RO ownership note; it is not application acceptance |
 | F-017 | Generic identity scanning treated embedded generated HTML as reusable source text | CLOSED | Generated HTML is excluded from source-identity scanning and is covered by a dedicated artifact-content gate with audit-marker hints |
+
+## Elegance and live-alignment increment
+
+| ID | Finding and repair | Status | Acceptance |
+|---|---|---|---|
+| F-018 | The live branch still lagged the reviewed worktree and retained generic `index.html` report names | IN PROGRESS | Promote the reviewed commit to live `main` and `main_RO`; until then, the live checkout is not considered audit-equivalent |
+| F-019 | The root README opened with implementation detail instead of a concise business/runtime/reporting orientation | CLOSED | `At a glance` names the three proof boundaries before the technical recipes |
+| F-020 | The report contract did not provide one compact source-event → HTML-evidence → owner → proof-limit map | CLOSED | `docs/Reporting.md` contains the four-row evidence contract and points to the same audit markers used by component tests |
+| F-021 | The filename contract was duplicated as an unexplained Java literal and a YAML value | CLOSED | `ReportRun.REPORT_FILE_NAME` is the Java source constant; `atf.yaml` records the external contract and governance checks both |
+| F-022 | Architecture showed lifecycle flow but not the separate module-ownership view | CLOSED | `docs/Architecture.md` has distinct ownership and runtime diagrams, each with an adjacent legend and proof boundary |
+| F-023 | The retained component HTML was useful evidence but its scope was easy to confuse with application acceptance | CLOSED | Artifact README, Reporting docs and governance test state the component-only boundary and link the source authority |
+| F-024 | Documentation could regress to generic report names without a focused refusal path | CLOSED | Governance rejects `index.html` in active report documentation and requires the explicit filename plus the contract table |
