@@ -1,38 +1,87 @@
 # Strategia de testare
 
-Folosește nivelul minim care observă contractul. Porturile de componentă izolează
-ciclul de viață și eșecurile; nu dovedesc o aplicație instalată. Exemplul public
-de catalog furnizează acceptanță independentă în browser real.
+Păstrează așteptările business independente de motorul browser-ului. Folosește
+verificări de componentă pentru erori și acceptanță în browser real pentru aplicație.
 
-| Selecție | Observă | Necesită |
+```mermaid
+flowchart LR
+    Case["Test business comun"] --> Choice{"ui.engine"}
+    Choice --> PW["Playwright"]
+    Choice --> SE["Selenium"]
+    PW --> Site["Catalog public"]
+    SE --> Site
+    Site --> Facts["Stare observată"]
+    Facts --> Verdict["Așteptat / observat"]
+    Verdict --> Report["Dovezi Extent"]
+```
+
+<details>
+<summary>Legendă — selecție și dovezi</summary>
+
+Săgețile arată execuția și fluxul dovezilor. Schimbarea furnizorului păstrează
+testul și valorile așteptate. Observarea paginii sau încheierea unui clic nu decide
+verdictul business; o comparație explicită îl decide.
+
+</details>
+
+## Alege nivelul care poate observa defectul
+
+| Nivel | Decizie | Dovezi |
 |---|---|---|
-| verify implicit | Configurare, admiterea furnizorilor, maparea raportării, TestNG nativ și guvernanță | JDK 21, Maven și biblioteca fixată |
-| Profil ui | Aceeași metodă de catalog prin furnizorul configurat | Browser, rețea și selectori compatibili ai aplicației |
-| Auditul artefactului | Inventar publicat, rezultate, resurse încorporate și controale randate | HTML-ul exact generat și un browser |
+| Componente | Configurare, maparea evenimentelor și ciclul de viață | Rezultate native TestNG și controale negative |
+| Guvernanță | Identități generice, dependențe și structura documentelor | Constatări cu sursă și indicație de reparare |
+| Aplicație | Produsul selectat își păstrează identitatea | Aceeași metodă prin fiecare furnizor de browser real |
+| Artefact | Dovezile publicate rămân lizibile și corecte | DOM original, PNG-uri complete și interacțiune în browser |
 
-## Două motoare, un test
+## Un scenariu al aplicației
 
-[CatalogUiIT](../atf-tests/src/test/java/atf/j8/tests/ui/CatalogUiIT.java) nu conține
-ramuri după motor. Observă primul produs, îl deschide și verifică ruta, numele și
-acțiunea de detaliu. Alegerea motorului schimbă implementarea, nu așteptarea.
+[CatalogUiIT](../atf-tests/src/test/java/com/atf/tests/ui/CatalogUiIT.java) nu are
+ramificații după motor. [Ajutoarele de pagină](../atf-tests/src/main/java/com/atf/tests/ui)
+folosesc doar contractul UI comun.
+
+| Comparație | Stare observată |
+|---|---|
+| Un produs din catalog are nume | Numele primului produs vizibil |
+| Detaliile produsului au fost accesate | Ruta curentă începe cu /product/ |
+| Numele selectat este păstrat | Numele din detaliu coincide cu cel capturat din catalog |
+| Acțiunea de detaliu este disponibilă | Acțiunea vizibilă afișează Add to cart |
+
+Scenariul citește catalogul public. Nu dovedește acoperirea întregii aplicații.
+Porturile de componentă izolează comportamentul framework-ului; nu înlocuiesc
+aplicația publicată.
+
+## Interpretarea rezultatului
+
+- Verify implicit selectează componente și guvernanță. Profilul ui adaugă
+  scenariul existent de catalog prin motorul configurat.
+- Controalele negative pot genera diagnosticări interne FAIL. Testele exterioare
+  verifică atât cauza originală, cât și rezultatul nativ TestNG.
+- O invocare omisă rămâne distinctă de eroare. Eroarea exclusivă la curățare sau
+  un corp trecut fără comparații raportate respinge rularea.
+- XML-ul nativ și codul de ieșire identifică selecția executată. Copiile
+  rapoartelor sunt artefacte de prezentare, nu execuții suplimentare.
+
+[Contractul de raportare](Reporting.md) explică responsabilitatea checkpoint-urilor,
+previzualizarea comună de 240 de caractere și capturile complete ale viewport-ului.
 
 <details>
 <summary>Pregătire și comenzi de execuție</summary>
 
-Pregătește artefactele locale; comanda nu reprezintă execuție de teste:
+Rulează din rădăcina unei copii izolate a reactorului. Prima comandă pregătește
+artefactele locale și nu execută teste:
 
 ```powershell
 mvn -B -ntp -DskipTests install
 ```
 
-Pentru browser-ul Playwright gestionat de SDK, instalează Chromium desktop:
+Instalează Chromium desktop gestionat de SDK când nu configurezi un executabil explicit:
 
 ```powershell
-mvn -B -ntp -f atf-playwright/pom.xml org.codehaus.mojo:exec-maven-plugin:3.5.0:java -Dexec.mainClass=com.microsoft.playwright.CLI '-Dexec.args=install chromium'
+mvn -B -ntp -f atf-playwright/pom.xml org.codehaus.mojo:exec-maven-plugin:3.5.0:java '-Dexec.mainClass=com.microsoft.playwright.CLI' '-Dexec.args=install chromium'
 ```
 
-Păstrează runtime-ul Node ales de SDK. Selenium Manager rezolvă driver-ul Chrome
-obișnuit; alternativ, furnizează executabile compatibile prin proprietăți JVM.
+Păstrează Node-ul selectat de SDK. Selenium Manager rezolvă Chrome și driverul
+normal; executabilele explicite compatibile sunt descrise în [configurare](Configuration.md).
 
 ```powershell
 mvn -B -ntp verify
@@ -40,17 +89,8 @@ mvn -B -ntp -Pui '-Dui.engine=playwright' verify
 mvn -B -ntp -Pui '-Dui.engine=selenium' verify
 ```
 
+Rulează motoarele separat. Compară aceeași clasă, metodă și identitate a sursei în
+ambele înregistrări native. Indisponibilitatea demo-ului este acceptanță eșuată;
+păstrează dovezile și așteptarea originală.
+
 </details>
-
-## Rezultat și dovezi
-
-Controalele negative așteptate pot emite diagnosticări FAIL, în timp ce contractul
-componentei trece. XML-ul Surefire nativ și codul procesului descriu rezultatul
-selecției; copierea unui raport nu reprezintă altă execuție.
-
-Păstrează separat rulările browser-elor, identitatea sursei și aceeași clasă/metodă
-în ambele rezultate native. Inspectează Extent după închiderea suitei și verifică
-comparațiile, cauzele, capturile și controalele de dezvăluire. O aplicație publică
-indisponibilă este consemnată ca eșec de acceptanță, fără înlocuire prin emulator.
-
-Celulele așteptat/observat folosesc previzualizarea comună de 240 de caractere. Comparația neutră păstrează valoarea primită; o celulă HTML trunchiată nu dovedește singură conținutul complet. XML-ul nativ păstrează identitatea clasei/metodei, iar categoriile compacte ale raportului identifică TestNG, UI și motorul selectat.

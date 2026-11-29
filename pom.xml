@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
-  <groupId>atf.j8</groupId>
-  <artifactId>atf-j8-parent</artifactId>
+  <groupId>com.atf</groupId>
+  <artifactId>atf-parent</artifactId>
   <version>1.0.0-SNAPSHOT</version>
   <packaging>pom</packaging>
-  <name>ATF J8</name>
+  <name>ATF</name>
   <modules>
     <module>atf-core</module>
     <module>atf-ui</module>
@@ -44,42 +44,42 @@
         <version>${atf.reporting.version}</version>
       </dependency>
       <dependency>
-        <groupId>atf.j8</groupId>
+        <groupId>com.atf</groupId>
         <artifactId>atf-core</artifactId>
         <version>${project.version}</version>
       </dependency>
       <dependency>
-        <groupId>atf.j8</groupId>
+        <groupId>com.atf</groupId>
         <artifactId>atf-ui</artifactId>
         <version>${project.version}</version>
       </dependency>
       <dependency>
-        <groupId>atf.j8</groupId>
+        <groupId>com.atf</groupId>
         <artifactId>atf-playwright</artifactId>
         <version>${project.version}</version>
       </dependency>
       <dependency>
-        <groupId>atf.j8</groupId>
+        <groupId>com.atf</groupId>
         <artifactId>atf-selenium</artifactId>
         <version>${project.version}</version>
       </dependency>
       <dependency>
-        <groupId>atf.j8</groupId>
+        <groupId>com.atf</groupId>
         <artifactId>atf-reporting</artifactId>
         <version>${project.version}</version>
       </dependency>
       <dependency>
-        <groupId>atf.j8</groupId>
+        <groupId>com.atf</groupId>
         <artifactId>atf-testng</artifactId>
         <version>${project.version}</version>
       </dependency>
       <dependency>
-        <groupId>atf.j8</groupId>
+        <groupId>com.atf</groupId>
         <artifactId>atf-tests</artifactId>
         <version>${project.version}</version>
       </dependency>
       <dependency>
-        <groupId>atf.j8</groupId>
+        <groupId>com.atf</groupId>
         <artifactId>atf-governance</artifactId>
         <version>${project.version}</version>
       </dependency>
@@ -87,7 +87,7 @@
   </dependencyManagement>
   <repositories>
     <repository>
-      <id>j8-published-reporting</id>
+      <id>atf-published-reporting</id>
       <url>file://${maven.multiModuleProjectDirectory}/target/published-reporting</url>
       <snapshots><enabled>false</enabled></snapshots>
     </repository>

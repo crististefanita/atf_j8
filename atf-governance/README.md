@@ -20,7 +20,7 @@ Săgețile descriu apelurile sau dovezile acestui responsabil. Verificările nat
 
 | Sursă | Rol |
 |---|---|
-| [Punct de intrare](src/test/java/atf/j8/governance/ProjectGovernanceTest.java) | Contract public menținut sau control propriu |
+| [Punct de intrare](src/test/java/com/atf/governance/ProjectGovernanceTest.java) | Respinge deriva surselor, dependențelor și documentelor cu indicații de reparare |
 | src/test | Verificări private ale componentelor și controale negative |
 | [Arhitectură](../docs/Architecture.md) | Compoziția modulelor și ciclul de viață |
 

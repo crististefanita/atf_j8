@@ -20,7 +20,7 @@ Săgețile descriu apelurile sau dovezile acestui responsabil. Verificările nat
 
 | Sursă | Rol |
 |---|---|
-| [Punct de intrare](src/main/java/atf/j8/ui/UiActions.java) | Contract public menținut sau control propriu |
+| [Punct de intrare](src/main/java/com/atf/ui/UiActions.java) | Observă starea prin contractul comun al motorului și publică dovezi neutre |
 | src/test | Verificări private ale componentelor și controale negative |
 | [Arhitectură](../docs/Architecture.md) | Compoziția modulelor și ciclul de viață |
 

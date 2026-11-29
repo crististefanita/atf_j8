@@ -1,0 +1,53 @@
+package com.atf.governance;
+
+import java.io.StringReader;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import javax.xml.parsers.DocumentBuilderFactory;
+import org.w3c.dom.Element;
+import org.xml.sax.InputSource;
+
+/** Checks declared production edges, including scopes that an import scan cannot observe. */
+public final class MavenRules {
+    private static final Map<String,List<String>> EDGES = Map.of(
+            "atf-core", List.of(), "atf-ui", List.of("atf-core"),
+            "atf-playwright", List.of("atf-ui"), "atf-selenium", List.of("atf-ui"),
+            "atf-reporting", List.of("atf-core"), "atf-testng", List.of("atf-ui", "atf-reporting"),
+            "atf-tests", List.of("atf-ui"), "atf-governance", List.of("atf-core"));
+    private MavenRules() { }
+
+    public static List<BoundaryRules.Finding> inspect(String module, String xml) throws Exception {
+        var factory = DocumentBuilderFactory.newInstance();
+        factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
+        factory.setFeature("http://xml.org/sax/features/external-general-entities", false);
+        factory.setFeature("http://xml.org/sax/features/external-parameter-entities", false);
+        var document = factory.newDocumentBuilder().parse(new InputSource(new StringReader(xml)));
+        var findings = new ArrayList<BoundaryRules.Finding>();
+        var nodes = document.getElementsByTagName("dependency");
+        for (int index = 0; index < nodes.getLength(); index++) {
+            var dependency = (Element)nodes.item(index);
+            String group = child(dependency, "groupId"), artifact = child(dependency, "artifactId"), scope = child(dependency, "scope");
+            boolean production = scope.isEmpty() || scope.equals("compile") || scope.equals("runtime");
+            String repair = null;
+            if (group.equals("com.atf") && production && !EDGES.getOrDefault(module, List.of()).contains(artifact))
+                repair = "Keep production dependencies within the documented owner graph; application helpers depend only on atf-ui.";
+            if (group.equals("org.testng") && production && !module.equals("atf-testng"))
+                repair = "Keep TestNG in test scope outside its lifecycle adapter.";
+            if (group.equals("com.microsoft.playwright") && !module.equals("atf-playwright")
+                    || group.equals("org.seleniumhq.selenium") && !module.equals("atf-selenium"))
+                repair = "Declare browser SDKs only at their provider; application tests select provider modules in test scope.";
+            if (group.equals("atf.api") && artifact.equals("atf-reporting") && production && !module.equals("atf-reporting"))
+                repair = "Consume the renderer through atf-reporting; direct verification dependencies belong in test scope.";
+            if (repair != null) findings.add(new BoundaryRules.Finding("MAVEN-OWNER", module + "/pom.xml",
+                    group + ':' + artifact + ':' + (scope.isEmpty() ? "compile" : scope), repair));
+        }
+        return List.copyOf(findings);
+    }
+
+    private static String child(Element parent, String tag) {
+        for (var node = parent.getFirstChild(); node != null; node = node.getNextSibling())
+            if (node instanceof Element element && element.getTagName().equals(tag)) return element.getTextContent().strip();
+        return "";
+    }
+}

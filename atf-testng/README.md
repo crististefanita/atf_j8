@@ -21,7 +21,7 @@ Săgețile descriu apelurile sau dovezile acestui responsabil. Verificările nat
 
 | Sursă | Rol |
 |---|---|
-| [Punct de intrare](src/main/java/atf/j8/testng/BaseUiTest.java) | Contract public menținut sau control propriu |
+| [Punct de intrare](src/main/java/com/atf/testng/BaseUiTest.java) | Reconciliază rezultatele invocării native, raportării și curățării |
 | src/test | Verificări private ale componentelor și controale negative |
 | [Arhitectură](../docs/Architecture.md) | Compoziția modulelor și ciclul de viață |
 

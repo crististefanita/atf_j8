@@ -2,17 +2,25 @@
 
 Acceptanța inițială este încheiată. Feedback-ul nou trebuie să identifice sursa
 responsabilă, un defect reproductibil și o corecție observabilă. Separă constatările
-despre biblioteca producătorului de comportamentul integrării J8.
+despre biblioteca producătorului de comportamentul integrării ATF.
 
 | ID | Lucrare acceptată | Stare | Limita dovezii |
 |---|---|---|---|
-| J8-001 | Adoptarea exactă a Reporting din J0 | ÎNCHIS | Hash-uri JAR/POM publicate și originea JAR-ului încărcat; fără copierea renderer-ului |
-| J8-002 | Un scenariu business TestNG configurabil | ÎNCHIS | Aceeași clasă/metodă de catalog trecută în Chrome real prin ambii furnizori |
-| J8-003 | Comparații auditabile și rezultate corecte | ÎNCHIS | Patru comparații per rulare UI, PNG-uri cu întregul viewport, faze extensibile și controale negative native ale ciclului de viață |
-| J8-004 | Module cu responsabilitate și utilizare portabilă | ÎNCHIS | Verificări de componentă/guvernanță, rădăcini de calificare cu spații/Unicode, valori implicite relative și ghiduri proprii |
+| F-001 | Adoptarea exactă a Reporting publicat | ÎNCHIS | Hash-uri JAR/POM publicate și originea JAR-ului încărcat; fără copierea renderer-ului |
+| F-002 | Un scenariu business TestNG configurabil | ÎNCHIS | Aceeași clasă/metodă de catalog trecută în Chrome real prin ambii furnizori |
+| F-003 | Comparații auditabile și rezultate corecte | ÎNCHIS | Patru comparații per rulare UI, PNG-uri cu întregul viewport, faze extensibile și controale negative native ale ciclului de viață |
+| F-004 | Module cu responsabilitate și utilizare portabilă | ÎNCHIS | Verificări de componentă/guvernanță, rădăcini de calificare cu spații/Unicode, valori implicite relative și ghiduri proprii |
 
 Renderer-ul comun păstrează previzualizarea de 240 de caractere a celulelor.
 Înregistrările native TestNG identifică metoda; categoriile compacte identifică UI,
 TestNG și motorul. Rapoartele locale selectate și dovezile de execuție aparțin
 [rapoartelor](../../artifacts/reports/README.md).
-Testele istorice ale producătorului sunt proveniență, nu o execuție J8 nouă.
+Testele istorice ale producătorului sunt proveniență, nu o execuție ATF nouă.
+
+## Revizia curentă
+
+| ID | Constatare și corecție | Stare | Acceptanță |
+|---|---|---|---|
+| F-005 | Pachete, servicii și coordonate Maven generice | ÎN LUCRU | Scanare namespace, descoperire reală a furnizorilor și surse comune identice |
+| F-006 | Acțiuni încheiate lipsă din dovezile checkpoint-ului | ÎN LUCRU | Control original eșuat, rânduri Actions proprii și fără aserțiuni business duplicate |
+| F-007 | Guvernanța documentelor și dependențelor cere refuzuri utile | ÎN LUCRU | Controale negative, linkuri relative curente și audit efectiv EN/RO |

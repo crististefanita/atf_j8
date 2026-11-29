@@ -20,7 +20,7 @@ Săgețile descriu apelurile sau dovezile acestui responsabil. Verificările nat
 
 | Sursă | Rol |
 |---|---|
-| [Punct de intrare](src/main/java/atf/j8/playwright/PlaywrightProvider.java) | Contract public menținut sau control propriu |
+| [Punct de intrare](src/main/java/com/atf/playwright/PlaywrightProvider.java) | Deține runtime-ul Playwright, browser-ul, contextul, pagina și curățarea lor |
 | src/test | Verificări private ale componentelor și controale negative |
 | [Arhitectură](../docs/Architecture.md) | Compoziția modulelor și ciclul de viață |
 

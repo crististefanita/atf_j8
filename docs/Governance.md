@@ -1,23 +1,50 @@
 # Guvernanță constructivă
 
-Diagnosticarea identifică sursa responsabilă și o indicație de reparare. Un
-fixture negativ trebuie să-și modifice efectiv subiectul; verificarea trecută
-păstrează intrarea reparată și așteptarea independentă. Dovezile runtime completează inspecția sursei.
+Fiecare constatare indică regula, sursa și repararea. Controalele negative trebuie
+să respingă intrarea modificată și să accepte corecția efectivă.
 
-| Regulă | Limită protejată |
-|---|---|
-| PACKAGE-OWNER | Fiecare modul își păstrează familia de pachete |
-| SDK-OWNER | SDK-urile browser-elor rămân în furnizori; renderer-ul în biblioteca binară |
-| LIBRARY-SOURCE | Sursa Reporting este consumată, nu copiată |
-| CODE-ENGLISH | Identificatori/comentarii în engleză, cu verificare limitată a caracterelor |
-| Proveniența artefactului | Hash-urile JAR/POM fizice corespund publicării selectate |
-| Scenariu neutru | Testele aplicației nu au ramuri după motor sau importuri SDK |
-| DOC-COMMAND | Comenzile Maven sunt închise implicit; diagramele au legende |
+| Regulă | Contract protejat | Direcția de reparare |
+|---|---|---|
+| GENERIC-IDENTITY | Identități de sursă reutilizabile | Folosește pachete com.atf, coordonate generice și linkuri relative |
+| PACKAGE-OWNER / PACKAGE-PATH | Fiecare sursă Java aparține modulului său | Păstrează main și test în namespace-ul responsabilului |
+| SDK-OWNER | API-urile furnizorilor rămân în adaptoare | Folosește API-ul UI neutru în pagini și teste business |
+| MAVEN-OWNER | Dependențele respectă scope-urile | Păstrează compoziția aplicației și TestNG în test în afara responsabililor lor |
+| LIBRARY-SOURCE / LIBRARY-ORIGIN | Renderer-ul publicat este consumat efectiv | Restaurează perechea exactă și verifică hash-ul JAR-ului încărcat |
+| CODE-ENGLISH | Cod, comentarii și diagnosticări în engleză | Păstrează valorile localizate ca date; revizuiește manual sensul textului |
+| DOC-COMMAND / DOC-DISCLOSURE | Operațiunile nu ascund strategia | Folosește secțiuni colapsate și echilibrate pentru comenzi |
+| DOC-DIRECTION / DOC-LEGEND / DOC-READING | Documentele explică fluxul concis | Folosește diagrame orizontale, legende, tabele echilibrate și paragrafe focalizate |
+| DOC-LINK | Legăturile urmează refactorizarea | Repară ținta relativ la acest proiect |
+| DOC-PAIR / DOC-TRANSLATION | Corespondența documentelor EN/RO | Păstrează căile, comenzile și țintele în timp ce traduci explicațiile |
 
-Verificarea limbii detectează anumite caractere specifice românei în afara
-literalelor de date; nu poate dovedi sensul englezesc al fiecărei propoziții.
-Revizuirea umană deține claritatea, traducerile și adevărul explicațiilor.
+## Responsabilitatea sursei și a artefactului
 
-Păstrează sursele și testele native Core/Reporting la responsabilii lor. Testele
-locale de integrare TestNG observă ciclul acestui consumator și adoptarea exactă
-a octeților; nu pretind o altă execuție a testelor producătorului.
+Pachetele generice sunt `com.atf.<owner>`; coordonatele Maven locale folosesc com.atf.
+Identitatea numerotată a checkout-ului rămâne în afara surselor reutilizabile și a
+titlurilor. Versiunile externe și proveniența istorică a publicației rămân intacte.
+
+Producătorul deține implementarea renderer-ului și testele sale native.
+Consumatorul deține maparea evenimentelor, ciclul TestNG, testele adaptoarelor și
+acceptanța proprie în browser. Încheierea unei acțiuni nu înlocuiește comparația business.
+
+## Limitele traducerii și ale verificării limbii
+
+Auditul pereche verifică fiecare cale Markdown menținută, prezența explicațiilor,
+comenzile, limbajele blocurilor și țintele relative. Fișierele runtime comune
+rămân identice. Mutațiile native resping engleza netradusă și comenzile modificate.
+
+Verificarea caracterelor nu dovedește întregul sens în engleză sau română.
+Revizuiește explicația completă față de codul live, inclusiv diagramele și limitele
+dovezilor. Scannerul sursei verifică și comentariile în engleză în afara literalelor de date.
+
+<details>
+<summary>Verificări ale responsabilului și auditul efectiv al documentelor pereche</summary>
+
+```powershell
+mvn -B -ntp -pl atf-governance -am verify
+java -cp atf-governance/target/classes com.atf.governance.TranslationRules '<english-root>' '<romanian-root>'
+```
+
+Folosește rădăcinile existente ale celor două ediții. Auditul respinge căile lipsă
+și afișează indicații de reparare; nu regenerează traducerile.
+
+</details>

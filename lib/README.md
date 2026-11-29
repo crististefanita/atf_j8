@@ -1,7 +1,7 @@
 # Biblioteca Reporting publicată
 
 Perechea selectată este atf.api:atf-reporting:1.0.0-j26 și cere Java 21.
-Este publicarea J0 consumată și de J1; J8 păstrează ambele fișiere originale.
+Este publicarea J0 consumată și de J1; ATF păstrează ambele fișiere originale.
 
 | Fișier | Semnificație |
 |---|---|
@@ -10,10 +10,10 @@ Este publicarea J0 consumată și de J1; J8 păstrează ambele fișiere original
 | [Proveniență](../library-provenance.json) | Coordonate, SHA-256 și dovezile originale ale pachetului producător |
 
 Faza validate a rădăcinii pregătește perechea în target/published-reporting. Un depozit local al proiectului rezolvă publicația fără a înlocui un JAR deja folosit de alt consumator.
-Modulul local atf.j8:atf-reporting este adaptorul consumator, nu alt renderer.
+Modulul local com.atf:atf-reporting este adaptorul consumator, nu alt renderer.
 Contractul autonom de raportare nu cere J0 Core sau Test Kit.
 
-Numerele istorice ale producătorului sunt proveniență; acceptanța J8 are rezultate
+Numerele istorice ale producătorului sunt proveniență; acceptanța ATF are rezultate
 native separate. Copierea sau redenumirea unui director nu este release nou sau test executat.
 
 Git păstrează POM-ul publicat ca octeți exacți prin atributul explicit -text. Guvernanța provenienței verifică și hash-ul JAR-ului încărcat efectiv de Maven; potrivirea unei intrări din catalog nu este suficientă.

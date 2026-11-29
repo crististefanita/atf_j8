@@ -20,7 +20,7 @@ Săgețile descriu apelurile sau dovezile acestui responsabil. Verificările nat
 
 | Sursă | Rol |
 |---|---|
-| [Punct de intrare](src/main/java/atf/j8/core/RunConfiguration.java) | Contract public menținut sau control propriu |
+| [Punct de intrare](src/main/java/com/atf/core/RunConfiguration.java) | Capturează setări validate și imuabile înaintea achiziției resurselor |
 | src/test | Verificări private ale componentelor și controale negative |
 | [Arhitectură](../docs/Architecture.md) | Compoziția modulelor și ciclul de viață |
 

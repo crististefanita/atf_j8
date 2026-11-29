@@ -1,10 +1,10 @@
 # Reporting adapter
 
-J8 mapează evenimentele neutre în API-ul Reporting publicat. Furnizează comparații complete, dovezi măsurate și eșecurile originale; biblioteca partajată deține Extent și toate resursele.
+ATF mapează evenimentele neutre în API-ul Reporting publicat. Furnizează comparații complete, dovezi măsurate și eșecurile originale; biblioteca partajată deține Extent și toate resursele.
 
 ```mermaid
 flowchart LR
-    Events["Evenimente neutre"] --> Adapter["Adaptor J8"]
+    Events["Evenimente neutre"] --> Adapter["Adaptor ATF"]
     Adapter --> Library["Reporting publicat"]
     Library --> HTML["Extent autonom"]
 ```
@@ -20,7 +20,7 @@ Săgețile descriu apelurile sau dovezile acestui responsabil. Verificările nat
 
 | Sursă | Rol |
 |---|---|
-| [Punct de intrare](src/main/java/atf/j8/reporting/ReportRun.java) | Contract public menținut sau control propriu |
+| [Punct de intrare](src/main/java/com/atf/reporting/ReportRun.java) | Mapează comparațiile și acțiunile checkpoint-urilor în renderer-ul publicat |
 | src/test | Verificări private ale componentelor și controale negative |
 | [Arhitectură](../docs/Architecture.md) | Compoziția modulelor și ciclul de viață |
 
@@ -37,4 +37,4 @@ Vezi [Testare](../docs/Testing.md) pentru selecția browser-ului, inițializare 
 
 </details>
 
-Grupul Maven local este atf.j8; coordonata renderer-ului partajat este atf.api:atf-reporting. Numele asemănătoare nu înseamnă cod copiat. Acțiunile înregistrează încheierea; validatorii decid acceptanța business.
+Grupul Maven local este com.atf; coordonata renderer-ului partajat este atf.api:atf-reporting. Numele asemănătoare nu înseamnă cod copiat. Acțiunile înregistrează încheierea; validatorii decid acceptanța business.

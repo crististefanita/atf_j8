@@ -1,4 +1,4 @@
-# ATF J8 — un test UI, două motoare de browser
+# ATF — un test UI, două motoare de browser
 
 Java 21 și TestNG execută același test business prin Selenium sau Playwright.
 Browser-ul este selectat înainte de inițializare; testul își păstrează paginile,
@@ -64,7 +64,9 @@ Vezi [configurarea](docs/Configuration.md) pentru executabile și rezultat porta
 [arhitectura](docs/Architecture.md) pentru limitele ciclului de viață și
 [feedback-ul](docs/feedback/README.md) pentru lucrările acceptate.
 
+Citește [contractul de raportare](docs/Reporting.md) pentru dovezi și rezultate auditabile.
+
 ## Biblioteca partajată
 
 [Catalogul local](lib/README.md) leagă coordonatele, octeții și proveniența.
-J8 adaugă adaptoare proprii și consumă renderer-ul fără o copie a implementării.
+ATF adaugă adaptoare proprii și consumă renderer-ul fără o copie a implementării.

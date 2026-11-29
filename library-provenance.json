@@ -96,7 +96,7 @@
         "nativeTestFailures": 0,
         "nativeTestSkips": 0
       },
-      "acceptanceBoundary": "Upstream counts are historical producer provenance, not J8 execution."
+      "acceptanceBoundary": "Upstream counts are historical producer provenance, not ATF execution."
     }
   ]
 }
