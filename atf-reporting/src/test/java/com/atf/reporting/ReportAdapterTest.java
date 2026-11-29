@@ -27,7 +27,7 @@ public final class ReportAdapterTest {
         report.beginCleanup(Outcome.FAIL);
         Assert.assertEquals(report.finish(Outcome.PASS), Outcome.FAIL);
         run.close();
-        Assert.assertEquals(run.path().getFileName().toString(), "extent-report.html",
+        Assert.assertEquals(run.path().getFileName().toString(), ReportRun.REPORT_FILE_NAME,
                 "REPORT-NAME: Repair hint: publish the audit artifact as extent-report.html, not a generic index file.");
         String html = Files.readString(run.path());
         for (String marker : List.of("GIVEN Acquire configured browser", "THEN Check state", "State", "required", "observed", "FAIL"))
@@ -64,7 +64,7 @@ public final class ReportAdapterTest {
         report.accept(new UiAuditEvent(UiAuditEvent.Kind.VALIDATION, "Product identity", "#product",
                 List.of(Comparison.text("Name", "Selected product", "Selected product")), null, 1, null));
         report.beginCleanup(Outcome.PASS); report.finish(Outcome.PASS); run.close();
-        Assert.assertEquals(run.path().getFileName().toString(), "extent-report.html",
+        Assert.assertEquals(run.path().getFileName().toString(), ReportRun.REPORT_FILE_NAME,
                 "REPORT-NAME: Repair hint: publish the audit artifact as extent-report.html, not a generic index file.");
         String html = Files.readString(run.path());
         for (String marker : List.of("GIVEN Acquire configured browser", "WHEN Open catalog", "THEN Catalog ready",

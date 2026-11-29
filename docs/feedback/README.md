@@ -44,3 +44,15 @@ Testele istorice ale producătorului sunt proveniență, nu o execuție ATF nou�
 | F-015 | O schimbare viitoare putea elimina numele explicit al raportului sau markerii de audit, deși testele de componentă încă se compilau | ÎNCHIS | Guvernanța verifică acum `atf.yaml`, `ReportRun` și aserțiunile componentei existente, cu hint-uri de reparare legate de sursă |
 | F-016 | Contractul de audit era verificat în output-ul generat, dar nu era păstrat ca artefact de revizuire în repository | ÎNCHIS | Un singur snapshot doar de componentă `accepted/reporting-component/extent-report.html` este legat de nota sa EN/RO; nu reprezintă acceptanța aplicației |
 | F-017 | Scanarea identității generice trata HTML-ul generat încorporat ca text de sursă reutilizabil | ÎNCHIS | HTML-ul generat este exclus din scanarea identităților sursă și este acoperit de un control dedicat al conținutului artefactului, cu hint-uri pentru markerii de audit |
+
+## Increment de eleganță și aliniere live
+
+| ID | Constatare și corecție | Stare | Acceptanță |
+|---|---|---|---|
+| F-018 | Ramura live rămânea în urma worktree-ului revizuit și păstra nume de raport generic `index.html` | ÎN LUCRU | Promovează commit-ul revizuit în live `main` și `main_RO`; până atunci checkout-ul live nu este considerat echivalent pentru audit |
+| F-019 | README-ul principal începea cu detalii de implementare în locul unei orientări concise business/runtime/raportare | ÎNCHIS | `Privire de ansamblu` numește cele trei limite ale dovezii înaintea rețetelor tehnice |
+| F-020 | Contractul raportului nu avea o hartă compactă eveniment-sursă → dovadă-HTML → responsabil → limită | ÎNCHIS | `docs/Reporting.md` conține contractul în patru rânduri și indică aceiași markeri verificați de testele de componentă |
+| F-021 | Contractul numelui era duplicat ca literal Java neexplicat și valoare YAML | ÎNCHIS | `ReportRun.REPORT_FILE_NAME` este constanta Java; `atf.yaml` consemnează contractul extern, iar guvernanța le verifică pe ambele |
+| F-022 | Arhitectura arăta ciclul de viață, dar nu și vederea separată a responsabilității modulelor | ÎNCHIS | `docs/Architecture.md` are diagrame distincte pentru ownership și runtime, fiecare cu legendă și limită a dovezii |
+| F-023 | HTML-ul de componentă păstrat era util, dar limita lui putea fi confundată cu acceptanța aplicației | ÎNCHIS | README-ul artefactului, documentația Reporting și testul de guvernanță afirmă limita component-only și indică sursa autoritară |
+| F-024 | Documentația putea reveni la nume de raport generic fără un refuz focalizat | ÎNCHIS | Guvernanța respinge `index.html` în documentația activă și cere numele explicit plus tabelul contractului |

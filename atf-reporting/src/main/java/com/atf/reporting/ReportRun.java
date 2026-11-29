@@ -21,6 +21,8 @@ import java.util.UUID;
 
 /** Consumer composition only: the published Reporting library owns every renderer and asset. */
 public final class ReportRun implements AutoCloseable {
+    /** Stable consumer contract; the published renderer remains the implementation owner. */
+    public static final String REPORT_FILE_NAME = "extent-report.html";
     private static final DateTimeFormatter STAMP = DateTimeFormatter.ofPattern("yyyyMMdd-HHmmssSSS").withZone(ZoneOffset.UTC);
     private final RunConfiguration configuration;
     private final UiExtentReportSession session;
@@ -43,7 +45,7 @@ public final class ReportRun implements AutoCloseable {
                 .put(ReportEnvironmentField.UI_TIMEOUT, configuration.timeout().toString())
                 .put(ReportEnvironmentField.REPORTING, "Extent HTML").build();
         session = UiExtentReportSession.openConfigured(UiExtentReportOptions.builder(directory)
-                .fileName("extent-report.html").timestampEnabled(false).console(AtfConsoleSink.noOp())
+                .fileName(REPORT_FILE_NAME).timestampEnabled(false).console(AtfConsoleSink.noOp())
                 .evidenceProfile(profile).environment(environment).build());
     }
 

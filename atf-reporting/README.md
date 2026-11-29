@@ -2,6 +2,10 @@
 
 ATF mapează evenimentele neutre în API-ul Reporting publicat. Furnizează comparații complete, dovezi măsurate și eșecurile originale; biblioteca partajată deține Extent și toate resursele. Fiecare fișier păstrat se numește `extent-report.html`, astfel încât artefactul de audit este recognoscibil fără inspectarea unui index generic.
 
+`ReportRun.REPORT_FILE_NAME` este sursa de adevăr a consumatorului pentru nume;
+`atf.yaml` consemnează aceeași valoare ca un contract extern revizuibil. Orice
+schimbare trebuie să actualizeze atât dovada adaptorului, cât și ghidul artefactului.
+
 ```mermaid
 flowchart LR
     Events["Evenimente neutre"] --> Adapter["Adaptor ATF"]

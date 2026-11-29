@@ -11,6 +11,20 @@ Lanțul de audit al raportului este vizibil intenționat: `GIVEN` inițializare,
 `WHEN` mecanică, checkpoint-uri `THEN` cu așteptat/observat și un `RESULT` final.
 HTML-ul păstrat folosește numele explicit `extent-report.html`.
 
+## Privire de ansamblu
+
+| Perspectivă | Ce deține ATF | Limita dovezii |
+|---|---|---|
+| Business | Un scenariu neutru de catalog și comparații explicite așteptat/observat | Comparația consumatorului decide acceptanța |
+| Runtime | Ciclul TestNG și furnizorul Playwright sau Selenium selectat | Mecanica furnizorului rămâne în spatele contractului UI neutru |
+| Raportare | Un adaptor Reporting publicat și un artefact Extent stabil | `GIVEN → WHEN → THEN → RESULT`, cu HTML-ul original inspectat după închidere |
+
+Începe cu [tehnologiile folosite](#technology-stack), apoi urmărește
+[responsabilitatea modulelor](#responsabilitatea-modulelor), [arhitectura](docs/Architecture.md)
+și [contractul de raportare](docs/Reporting.md). Rețetele tehnice rămân
+colapsate, astfel încât povestea business să fie vizibilă înaintea detaliilor
+de execuție.
+
 ## Fluxul dovezilor
 
 ```mermaid

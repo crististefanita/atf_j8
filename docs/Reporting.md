@@ -37,6 +37,19 @@ atașată o singură dată.
 | Assert | ASSERTION, EXPECTED, ACTUAL și RESULT aparțin aceleiași observații |
 | TEARDOWN | Eliberarea efectivă a resurselor, cu rezultat propriu |
 
+## Contractul dovezilor
+
+| Eveniment sursă | Dovadă HTML | Responsabil | Limita dovezii |
+|---|---|---|---|
+| `GIVEN` | Faza de inițializare și motorul configurat | Adaptorul TestNG | Stabilește contextul; nu dovedește acceptanța business |
+| `WHEN` | Acțiune încheiată, țintă și durată | Furnizorul UI selectat | Dovedește doar mecanica; un clic nu este verdict de cerință |
+| `THEN` | Checkpoint cu valori așteptate și observate | Comparația consumatorului | Deține decizia semantică și dovezile erorii |
+| `RESULT` | PASS, FAIL sau SKIP final după teardown | Adaptoarele TestNG și Reporting | Reconciliază rezultatul ciclului cu responsabilitatea comparației |
+
+Tabelul este cea mai scurtă rută de revizuire de la evenimentul din sursă la
+afirmația randată. Dacă un rând nu are responsabil și limită, raportul este
+descriptiv, dar nu auditabil.
+
 Operațiunile încheiate înaintea unui checkpoint sunt atașate acestuia și apoi
 eliminate din lista în așteptare. Checkpoint-urile ulterioare nu moștenesc acțiuni.
 Acțiunile finale fără validare rămân pași executați și nu devin dovezi business.

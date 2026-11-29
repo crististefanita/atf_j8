@@ -4,6 +4,30 @@ Core deține setările imuabile și valorile dovezilor. UI deține contractul ne
 furnizorul selectat deține toate resursele browser-ului. TestNG și Reporting sunt
 adaptoare consumatoare, astfel încât o pagină nu importă WebDriver sau Playwright.
 
+## Responsabilitatea modulelor
+
+```mermaid
+flowchart LR
+    Core["atf-core\nsetări și comparații"] --> UI["atf-ui\ncontract neutru"]
+    UI --> Providers["Playwright / Selenium\nmecanica furnizorului"]
+    Tests["atf-tests\nverificări aplicație"] --> UI
+    TestNG["atf-testng\nadaptor ciclu de viață"] --> Reporting["atf-reporting\nadaptor consumator"]
+    Tests --> TestNG
+    TestNG --> Reporting
+    Governance["atf-governance\ncontroale sursă și documente"] -. inspectează .-> Core
+    Governance -. inspectează .-> Reporting
+```
+
+<details>
+<summary>Legendă — responsabilitate și direcția dependențelor</summary>
+
+Săgețile continue arată compoziția runtime. Săgețile punctate arată doar
+inspecția de guvernanță; guvernanța nu devine dependență runtime a scenariului
+aplicației. Testele aplicației dețin așteptările business, furnizorii dețin
+mecanica browser-ului, iar Reporting deține limita renderer-ului publicat.
+
+</details>
+
 ```mermaid
 flowchart LR
     Config["Capturare setări"] --> Provider["Selecție furnizor"]
