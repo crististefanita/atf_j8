@@ -23,3 +23,12 @@ Historical producer tests are provenance, not a fresh ATF execution.
 | F-005 | Generic packages, service identities and Maven coordinates | CLOSED | Namespace scan, real provider discovery and paired source bytes |
 | F-006 | Completed actions missing from checkpoint evidence | CLOSED | Original failing control, owned Actions rows and no duplicated business assertions |
 | F-007 | Documentation and dependency governance need actionable refusal paths | CLOSED | Negative controls, current relative links and actual EN/RO pair audit |
+
+## Quality increment
+
+| ID | Finding and repair | Status | Acceptance |
+|---|---|---|---|
+| F-008 | Technology roles and selections need a public, source-backed summary | IN PROGRESS | README technology table follows both selected POMs; mutations reject drift |
+| F-009 | Global legends and literal markup can hide documentation defects | IN PROGRESS | Each diagram owns its legend and useful node set; fenced markup cannot bypass recipe rules |
+| F-010 | Direct configuration bypasses URL/path admission | IN PROGRESS | Original negative control, common constructor validation and project-relative paths |
+| F-011 | A test-level XML parallel override bypasses sequential admission | IN PROGRESS | Original negative control; both suite and test settings are rejected before allocation |

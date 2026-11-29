@@ -1,8 +1,11 @@
-# ATF — one UI test, two browser engines
+# ATF — reusable UI automation, auditable results
 
-Java 21 and TestNG provide the same business test through Selenium or Playwright.
-The browser is selected before setup; the test keeps its pages, expectations and
-auditable comparisons. Extent is rendered by the exact published Reporting library.
+ATF keeps business expectations independent of browser mechanics. A shared
+TestNG scenario uses the neutral UI contract; configuration selects Playwright
+or Selenium before setup.
+
+Each invocation owns its browser. Explicit comparisons and complete viewport
+captures become Extent evidence through the published Reporting library.
 
 ## The evidence flow
 
@@ -24,6 +27,27 @@ flowchart LR
 Solid arrows show calls and evidence publication. Providers execute mechanics; consumer comparisons decide business acceptance. A completed click is an observation, while a passing comparison is an explicit verdict.
 
 </details>
+
+<a id="technology-stack"></a>
+
+## Technology stack
+
+The stack separates browser mechanics, native test outcomes and published
+evidence. Versions below follow the selected project and publication POMs.
+
+| Technology | Default selection | Role | Owner |
+|---|---|---|---|
+| Java | 21 | Typed contracts and source analysis | [Core](atf-core/README.md) |
+| Maven | reactor | Module builds, dependency selection and test profiles | [Build](pom.xml) |
+| TestNG | 7.10.2 | Invocation lifecycle and native outcomes | [TestNG](atf-testng/README.md) |
+| Playwright | 1.53.0 | SDK-driven desktop browser provider | [Playwright](atf-playwright/README.md) |
+| Selenium | 4.54.0 | WebDriver desktop browser provider | [Selenium](atf-selenium/README.md) |
+| Reporting | 1.0.0-j26 | Published evidence API and renderer composition | [Adapter](atf-reporting/README.md) |
+| ExtentReports | 5.1.2 | HTML rendering inside the selected publication | [Published POM](lib/atf-reporting-1.0.0-j26.pom) |
+| Mermaid | Markdown | Architecture and evidence-flow diagrams | [Architecture](docs/Architecture.md) |
+
+Maven's installed runtime is environment-specific. Java 21 is the project's
+compilation target; the reporting renderer is consumed through its published pair.
 
 ## Module ownership
 

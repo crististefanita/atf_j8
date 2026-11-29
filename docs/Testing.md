@@ -50,6 +50,13 @@ The scenario reads the public catalog. It does not claim complete application
 coverage. Recording component ports isolate framework behavior; they do not
 replace the deployed application.
 
+## Admission before browser acquisition
+
+Configuration components reject invalid direct construction as well as malformed
+properties. TestNG rejects parallel mode declared on either the suite or its test
+elements before opening a report or browser. These are framework controls; the
+existing application scenario and its expected values remain unchanged.
+
 ## Interpret the result
 
 - Default verify selects component and governance checks. The ui profile adds

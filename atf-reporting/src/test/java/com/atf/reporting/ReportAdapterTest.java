@@ -104,7 +104,7 @@ public final class ReportAdapterTest {
     }
 
     private static RunConfiguration configuration() throws Exception {
-        Path directory = Files.createTempDirectory(Path.of("target"), "report-component-");
+        Path directory = Files.createTempDirectory(Path.of("target"), "report-component-").toAbsolutePath();
         return new RunConfiguration(RunConfiguration.findRoot(), Engine.PLAYWRIGHT, true, Duration.ofSeconds(1),
                 800, 600, URI.create("https://component.example.invalid"), null, null, directory);
     }

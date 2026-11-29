@@ -27,11 +27,35 @@ public final class ConfigurationTest {
     @Test public void malformedConfigurationNamesItsOwnedBoundary() {
         for (String[] example : new String[][]{{"ui.engine","edge"},{"ui.headless","yes"},
                 {"ui.timeout.seconds","0"},{"ui.viewport.width","12"},{"reports.directory","../escape"},
-                {"app.base.url","file:///not-a-web-target"},{"ui.unrecognized","value"}}) {
+                {"app.base.url","file:///not-a-web-target"},{"app.base.url","https://invalid host.example"},{"ui.unrecognized","value"}}) {
             var values = settings(); values.setProperty(example[0], example[1]);
             var failure = Assert.expectThrows(IllegalArgumentException.class, () -> RunConfiguration.from(Path.of("target"), values));
             Assert.assertTrue(failure.getMessage().contains(example[0]), failure.getMessage());
         }
+    }
+
+    @Test public void directConstructionCannotBypassUrlAndOutputAdmission() {
+        Path root = Path.of("target", "constructor source \u03a9").toAbsolutePath();
+        for (String value : new String[]{"file:///local-page", "https://user:password@example.invalid", "relative-page"}) {
+            var failure = Assert.expectThrows(IllegalArgumentException.class, () -> new RunConfiguration(root, Engine.PLAYWRIGHT,
+                    true, java.time.Duration.ofSeconds(1), 800, 600, java.net.URI.create(value), null, null, Path.of("reports")));
+            Assert.assertTrue(failure.getMessage().contains("app.base.url"), failure.getMessage());
+        }
+        var failure = Assert.expectThrows(IllegalArgumentException.class, () -> new RunConfiguration(root, Engine.PLAYWRIGHT,
+                true, java.time.Duration.ofSeconds(1), 800, 600, java.net.URI.create("https://example.invalid"), null, null, Path.of("../escape")));
+        Assert.assertTrue(failure.getMessage().contains("reports.directory"));
+    }
+
+    @Test public void directRelativePathsUseTheCapturedRootAndRejectMissingBinaries() throws Exception {
+        Path root = java.nio.file.Files.createTempDirectory(Path.of("target"), "constructor-root-").toAbsolutePath();
+        java.nio.file.Files.writeString(root.resolve("browser.bin"), "component file, never executed");
+        var configured = new RunConfiguration(root, Engine.PLAYWRIGHT, true, java.time.Duration.ofSeconds(1), 800, 600,
+                java.net.URI.create("https://example.invalid"), Path.of("browser.bin"), null, Path.of("reports/current"));
+        Assert.assertEquals(configured.browserBinary(), root.resolve("browser.bin"));
+        Assert.assertEquals(configured.reportDirectory(), root.resolve("reports/current"));
+        Assert.expectThrows(IllegalArgumentException.class, () -> new RunConfiguration(root, Engine.SELENIUM, true,
+                java.time.Duration.ofSeconds(1), 800, 600, java.net.URI.create("https://example.invalid"), null,
+                Path.of("missing-driver.bin"), root.resolve("reports")));
     }
 
     @Test public void comparisonsRetainFullValuesAndIndependentNegativeResults() {

@@ -14,6 +14,9 @@ reject an altered input and accept its actual repair.
 | DOC-COMMAND / DOC-DISCLOSURE | Operations do not obscure strategy | Use balanced, closed disclosures for execution recipes |
 | DOC-DIRECTION / DOC-LEGEND / DOC-READING | Documents explain the flow concisely | Use horizontal diagrams, legends, balanced tables and focused paragraphs |
 | DOC-LINK | Source links follow refactoring | Repair the target relative to this project |
+| DOC-TECHNOLOGY | Public technology claims follow selected models | Read versions from project and published POMs; retain a role and owner link |
+| DOC-DIAGRAM-SIZE | Flow diagrams explain a meaningful relationship | Use at least three named nodes and a legend for each diagram |
+| DOC-FENCE | Examples remain distinct from operative markup | Close code fences; literal disclosure tags cannot hide an uncollapsed recipe |
 | DOC-PAIR / DOC-TRANSLATION | EN/RO document correspondence | Preserve paths, commands and link targets while translating narrative |
 
 ## Source and artifact ownership

@@ -25,6 +25,12 @@ is not a whole-suite deadline. Each validation captures a complete viewport PNG.
 The [Reporting configuration](../atf.yaml) preserves the 240-character preview;
 full comparisons reach the library before presentation.
 
+## One admission boundary
+
+Both property loading and direct RunConfiguration construction validate the
+same URL, binary files and output paths. Relative paths resolve from the captured
+project root; direct callers receive the same admission checks before allocation.
+
 <details>
 <summary>Override the engine and existing executables</summary>
 

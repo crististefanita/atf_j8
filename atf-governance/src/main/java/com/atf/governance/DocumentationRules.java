@@ -11,25 +11,58 @@ public final class DocumentationRules {
     private DocumentationRules() { }
     public static List<BoundaryRules.Finding> inspect(Path root, String relative, String text) {
         var findings = new ArrayList<BoundaryRules.Finding>();
-        String prose = text.replaceAll("(?ms)^```.*?^```[^\\n]*", "");
-        int depth = 0;
-        for (String line : text.lines().toList()) {
-            if (line.contains("<details")) {
+        var lines = text.lines().toList(); var narrative = new ArrayList<String>();
+        var diagrams = new ArrayList<Diagram>(); var body = new StringBuilder();
+        String fence = null, language = ""; int depth = 0, diagramStart = -1;
+        for (int index = 0; index < lines.size(); index++) {
+            String line = lines.get(index), stripped = line.strip();
+            var boundary = Pattern.compile("^(`{3,}|~{3,})(.*)$").matcher(stripped);
+            if (fence != null) {
+                narrative.add("");
+                if (stripped.matches(Pattern.quote(fence.substring(0, 1)) + "{" + fence.length() + ",}\\s*")) {
+                    if (language.equals("mermaid")) diagrams.add(new Diagram(body.toString(), diagramStart, index));
+                    fence = null; body.setLength(0); continue;
+                }
+                body.append(line).append('\n');
+                if (!List.of("mermaid", "java", "javascript", "json", "xml").contains(language)) command(findings, relative, line, depth);
+                continue;
+            }
+            if (boundary.matches()) {
+                fence = boundary.group(1); language = boundary.group(2).strip(); diagramStart = index;
+                narrative.add(""); continue;
+            }
+            narrative.add(line);
+            String structure = line.replaceAll("`[^`]*`", "");
+            if (structure.contains("<details")) {
                 depth++;
-                if (line.matches(".*<details\\s+[^>]*\\bopen\\b.*"))
+                if (structure.matches(".*<details\\s+[^>]*(?<![-\\w])open(?:\\s|=|>).*"))
                     add(findings, "DOC-DISCLOSURE", relative, "Expanded operational detail", "Keep operational recipes collapsed by default.");
             }
-            if (line.strip().startsWith("mvn ") && depth == 0)
-                add(findings, "DOC-COMMAND", relative, line, "Move Maven recipes into a closed details section; keep strategy visible.");
-            if (line.contains("</details>")) depth--;
+            command(findings, relative, line, depth);
+            if (structure.contains("</details>")) depth--;
             if (depth < 0) break;
         }
+        if (fence != null) add(findings, "DOC-FENCE", relative, "Unclosed code fence", "Close the code example before the narrative resumes.");
         if (depth != 0) add(findings, "DOC-DISCLOSURE", relative, "Unbalanced details tags", "Close each disclosure once, without unmatched closing tags.");
-        if (text.contains("```mermaid")) {
-            if (Pattern.compile("(?m)^\\s*flowchart\\s+(?:TD|TB|BT)\\b").matcher(text).find())
+        String prose = String.join("\n", narrative);
+        for (var diagram : diagrams) {
+            if (Pattern.compile("(?m)^\\s*flowchart\\s+(?:TD|TB|BT)\\b").matcher(diagram.body()).find())
                 add(findings, "DOC-DIRECTION", relative, "Vertical flow", "Use LR for the reading flow; explain exceptional directions at their owner.");
-            if (!(text.contains("Legend") || text.contains("Legendă")))
-                add(findings, "DOC-LEGEND", relative, "Missing legend", "Explain arrow meaning and the evidence boundary next to the diagram.");
+            if (diagram.body().contains("flowchart")) {
+                var nodes = new java.util.HashSet<String>();
+                var matcher = Pattern.compile("(?m)(?:^\\s*|(?:-->|---|==>|-\\.->)\\s*(?:\\|[^|]*\\|\\s*)?)([A-Za-z_][A-Za-z0-9_]*)(?=\\s*(?:\\[|\\{|\\(|--|==|$))").matcher(diagram.body());
+                while (matcher.find()) nodes.add(matcher.group(1));
+                if (nodes.size() < 3) add(findings, "DOC-DIAGRAM-SIZE", relative, "Flow contains fewer than three named nodes",
+                        "Show the meaningful actors, decision and outcome; replace a trivial graph with a sentence when it explains no flow.");
+            }
+            var adjacent = new StringBuilder();
+            for (int index = diagram.end() + 1; index < narrative.size(); index++) {
+                final int position = index;
+                if (narrative.get(index).strip().startsWith("#") || diagrams.stream().anyMatch(next -> next.start() == position)) break;
+                adjacent.append(narrative.get(index)).append('\n');
+            }
+            if (!adjacent.toString().contains("Legend"))
+                add(findings, "DOC-LEGEND", relative, "Diagram has no adjacent legend", "Explain this diagram's arrows and proof boundary before the next section or diagram.");
         }
         var links = Pattern.compile("\\[[^\\]]+\\]\\(([^)]+)\\)").matcher(prose);
         while (links.find()) {
@@ -46,6 +79,11 @@ public final class DocumentationRules {
                     "Keep the essential explanation visible; split responsibilities into bullets, a balanced table or a horizontal diagram with a legend.");
         }
         return List.copyOf(findings);
+    }
+    private record Diagram(String body, int start, int end) { }
+    private static void command(List<BoundaryRules.Finding> findings, String relative, String line, int depth) {
+        if (line.strip().startsWith("mvn ") && depth == 0)
+            add(findings, "DOC-COMMAND", relative, line, "Move Maven recipes into a closed details section; keep strategy visible.");
     }
     private static void add(List<BoundaryRules.Finding> findings, String code, String path, String observed, String hint) {
         findings.add(new BoundaryRules.Finding(code, path, observed, hint));

@@ -16,6 +16,8 @@ public final class TranslationRules {
         var findings = new ArrayList<>(inspect(english, romanian));
         english.forEach((path, text) -> findings.addAll(DocumentationRules.inspect(enRoot, path, text)));
         romanian.forEach((path, text) -> findings.addAll(DocumentationRules.inspect(roRoot, path, text)));
+        findings.addAll(TechnologyRules.inspect(english.getOrDefault("README.md", ""), TechnologyRules.selected(enRoot)));
+        findings.addAll(TechnologyRules.inspect(romanian.getOrDefault("README.md", ""), TechnologyRules.selected(roRoot)));
         if (!findings.isEmpty()) throw new IllegalStateException(findings.toString());
         System.out.println("PASSED: paired paths, Romanian narrative, commands, links, diagrams and reading structure");
     }

@@ -114,4 +114,10 @@ public final class ProjectGovernanceTest {
         String readme = Files.readString(root.resolve("README.md"));
         Assert.assertFalse(readme.contains("main_RO") || readme.contains("main_ro"));
     }
+
+    @Test public void publicTechnologySummaryMatchesTheSelectedDependencyModels() throws Exception {
+        Path root = RunConfiguration.findRoot();
+        var findings = TechnologyRules.inspect(Files.readString(root.resolve("README.md")), TechnologyRules.selected(root));
+        Assert.assertTrue(findings.isEmpty(), findings.toString());
+    }
 }
