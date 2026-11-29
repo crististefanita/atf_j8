@@ -20,7 +20,7 @@ Arrows describe this owner’s calls or evidence. Native component checks protec
 
 | Source | Responsibility |
 |---|---|
-| [Entry point](src/main/java/atf/j8/playwright/PlaywrightProvider.java) | Maintained public contract or owned gate |
+| [Entry point](src/main/java/com/atf/playwright/PlaywrightProvider.java) | Owns Playwright runtime, browser, context and page cleanup |
 | src/test | Private component checks and negative controls |
 | [Architecture](../docs/Architecture.md) | Cross-module composition and lifecycle |
 

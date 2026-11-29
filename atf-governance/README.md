@@ -20,7 +20,7 @@ Arrows describe this owner’s calls or evidence. Native component checks protec
 
 | Source | Responsibility |
 |---|---|
-| [Entry point](src/test/java/atf/j8/governance/ProjectGovernanceTest.java) | Maintained public contract or owned gate |
+| [Entry point](src/test/java/com/atf/governance/ProjectGovernanceTest.java) | Rejects source, dependency and documentation drift with repair hints |
 | src/test | Private component checks and negative controls |
 | [Architecture](../docs/Architecture.md) | Cross-module composition and lifecycle |
 

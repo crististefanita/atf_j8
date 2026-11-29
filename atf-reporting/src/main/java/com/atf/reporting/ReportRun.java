@@ -1,0 +1,74 @@
+package com.atf.reporting;
+
+import com.atf.core.Closeables;
+import com.atf.core.RunConfiguration;
+import atf.reporting.artifact.ReportArtifactInspector;
+import atf.reporting.artifact.ReportArtifactProfile;
+import atf.reporting.configuration.ReportEnvironmentField;
+import atf.reporting.configuration.ReportEnvironmentSnapshot;
+import atf.reporting.console.AtfConsoleSink;
+import atf.reporting.evidence.ReportScreenshotPolicy;
+import atf.reporting.evidence.profile.ReportEvidenceProfile;
+import atf.reporting.ui.UiExtentReportOptions;
+import atf.reporting.ui.UiExtentReportSession;
+import java.nio.file.Path;
+import java.time.Instant;
+import java.time.ZoneOffset;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+
+/** Consumer composition only: the published Reporting library owns every renderer and asset. */
+public final class ReportRun implements AutoCloseable {
+    private static final DateTimeFormatter STAMP = DateTimeFormatter.ofPattern("yyyyMMdd-HHmmssSSS").withZone(ZoneOffset.UTC);
+    private final RunConfiguration configuration;
+    private final UiExtentReportSession session;
+    private final List<ReportCase> cases = new ArrayList<>();
+    private final Instant started = Instant.now();
+    private boolean closed;
+
+    public ReportRun(RunConfiguration configuration, String suiteName) {
+        this.configuration = configuration;
+        Path directory = configuration.reportDirectory().resolve(configuration.engine().id() + '-'
+                + STAMP.format(started) + '-' + UUID.randomUUID().toString().substring(0,8));
+        var profile = ReportEvidenceProfile.forScreenshotPolicy(ReportScreenshotPolicy.EACH_CHECKPOINT);
+        var environment = ReportEnvironmentSnapshot.builder()
+                .put(ReportEnvironmentField.ENVIRONMENT, "Configured web target")
+                .put(ReportEnvironmentField.SUITE, suiteName)
+                .put(ReportEnvironmentField.UI_HOST, configuration.baseUrl().toString())
+                .put(ReportEnvironmentField.CLIENT, configuration.engine().id())
+                .put(ReportEnvironmentField.HEADLESS, Boolean.toString(configuration.headless()))
+                .put(ReportEnvironmentField.VIEWPORT, configuration.width() + " x " + configuration.height())
+                .put(ReportEnvironmentField.UI_TIMEOUT, configuration.timeout().toString())
+                .put(ReportEnvironmentField.REPORTING, "Extent HTML").build();
+        session = UiExtentReportSession.openConfigured(UiExtentReportOptions.builder(directory)
+                .fileName("index.html").timestampEnabled(false).console(AtfConsoleSink.noOp())
+                .evidenceProfile(profile).environment(environment).build());
+    }
+
+    public RunConfiguration configuration() { return configuration; }
+    public Path path() { return session.reportPath(); }
+
+    public ReportCase openCase(String testClass, String testPackage, String title) {
+        if (closed) throw new IllegalStateException("Report run is closed");
+        var scenario = session.startScenario(testClass, testPackage, title,
+                List.of("UI", "TestNG", configuration.engine().id()));
+        var report = new ReportCase(scenario, testClass, title);
+        cases.add(report);
+        return report;
+    }
+
+    @Override public void close() {
+        if (closed) return;
+        closed = true;
+        var resources = new ArrayList<AutoCloseable>(cases);
+        resources.add(session);
+        Closeables.closeAll(resources.toArray(AutoCloseable[]::new));
+        var profile = new ReportArtifactProfile(ReportArtifactProfile.Renderer.EXTENT,
+                cases.stream().map(ReportCase::inventory).toList());
+        var inspection = ReportArtifactInspector.inspectFresh(path(), started, profile).artifact();
+        if (!inspection.isCompliant()) throw new IllegalStateException("Published report contract failed: " + inspection.violations()
+                + "; Repair hint: compare the source-authored UI inventory with the original HTML. Check phase, step and comparison ownership, then verify the pinned library pair.");
+    }
+}

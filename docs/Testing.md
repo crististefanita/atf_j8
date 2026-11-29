@@ -1,38 +1,87 @@
 # Testing strategy
 
-Use the smallest layer that observes the contract. Component ports isolate
-lifecycle and failure behavior; they are not evidence of a deployed application.
-The public catalog example supplies independent real-browser acceptance.
+Keep business expectations independent of the browser engine. Use component
+checks for failure ownership and real-browser acceptance for the application.
 
-| Selection | Observes | Requires |
+```mermaid
+flowchart LR
+    Case["Shared business test"] --> Choice{"ui.engine"}
+    Choice --> PW["Playwright"]
+    Choice --> SE["Selenium"]
+    PW --> Site["Public catalog"]
+    SE --> Site
+    Site --> Facts["Observed state"]
+    Facts --> Verdict["Expected / actual"]
+    Verdict --> Report["Extent evidence"]
+```
+
+<details>
+<summary>Legend — selection and proof</summary>
+
+Arrows show execution and evidence flow. Changing the provider keeps the same
+test and expected values. Observing a page or completing a click does not decide
+the business verdict; an explicit comparison does.
+
+</details>
+
+## Select the layer that can observe the failure
+
+| Layer | Decision | Evidence |
 |---|---|---|
-| Default verify | Configuration, provider admission, reporting mapping, native TestNG and governance | JDK 21, Maven and the pinned library |
-| ui profile | The same catalog method through the configured provider | A browser, network access and compatible application selectors |
-| Artifact audit | Published inventory, outcomes, embedded resources and rendered disclosures | The exact generated HTML and a browser |
+| Components | Configuration, event mapping and lifecycle contracts | Native TestNG results and negative controls |
+| Governance | Generic identities, dependency owners and document structure | Findings with a source and repair hint |
+| Application | The selected product retains its identity | The same method on each real browser provider |
+| Artifact | The published evidence remains readable and truthful | Original DOM, viewport PNGs and browser interaction |
 
-## Two engines, one test
+## One application scenario
 
-[CatalogUiIT](../atf-tests/src/test/java/atf/j8/tests/ui/CatalogUiIT.java) contains no
-engine branch. It observes the first product, opens it and checks route, name and
-the detail action. Selecting an engine changes implementation, not the expectation.
+[CatalogUiIT](../atf-tests/src/test/java/com/atf/tests/ui/CatalogUiIT.java) has no
+engine branch. Its [page helpers](../atf-tests/src/main/java/com/atf/tests/ui)
+use only the shared UI contract.
+
+| Comparison | Observed state |
+|---|---|
+| A catalog product has a name | First visible product name |
+| Product details were reached | Current route starts with /product/ |
+| The selected name is preserved | Detail name equals the captured catalog name |
+| The detail action is available | The visible action reads Add to cart |
+
+The scenario reads the public catalog. It does not claim complete application
+coverage. Recording component ports isolate framework behavior; they do not
+replace the deployed application.
+
+## Interpret the result
+
+- Default verify selects component and governance checks. The ui profile adds
+  the existing catalog scenario through the configured engine.
+- Expected negative controls may produce inner FAIL diagnostics. Their enclosing
+  tests verify the original cause and the native TestNG outcome.
+- A skipped invocation remains distinct from failure. A cleanup-only failure or
+  a passing body without reported comparisons rejects the run.
+- Native XML and process exit identify the executed selection. Report copies
+  are presentation artifacts, not additional executions.
+
+The [reporting contract](Reporting.md) explains checkpoint ownership, the shared
+240-character preview and full viewport screenshots.
 
 <details>
 <summary>Preparation and execution recipes</summary>
 
-Prepare the local artifacts; this command is not a test execution:
+Run from an isolated copy of the reactor root. This first command prepares local
+artifacts and does not execute tests:
 
 ```powershell
 mvn -B -ntp -DskipTests install
 ```
 
-For the SDK-managed Playwright browser, install its desktop Chromium:
+Install SDK-managed desktop Chromium when no browser binary override is used:
 
 ```powershell
-mvn -B -ntp -f atf-playwright/pom.xml org.codehaus.mojo:exec-maven-plugin:3.5.0:java -Dexec.mainClass=com.microsoft.playwright.CLI '-Dexec.args=install chromium'
+mvn -B -ntp -f atf-playwright/pom.xml org.codehaus.mojo:exec-maven-plugin:3.5.0:java '-Dexec.mainClass=com.microsoft.playwright.CLI' '-Dexec.args=install chromium'
 ```
 
-Use the SDK-selected Node runtime. Selenium Manager resolves the normal Chrome
-driver, or supply compatible explicit browser/driver paths as JVM properties.
+Keep the SDK-selected Node runtime. Selenium Manager resolves normal Chrome and
+its driver; compatible explicit binaries are described in [configuration](Configuration.md).
 
 ```powershell
 mvn -B -ntp verify
@@ -40,18 +89,8 @@ mvn -B -ntp -Pui '-Dui.engine=playwright' verify
 mvn -B -ntp -Pui '-Dui.engine=selenium' verify
 ```
 
+Run engines separately. Compare the same class, method and source identity in
+both native records. An unavailable public deployment is a failed acceptance;
+preserve its evidence and original expectation.
+
 </details>
-
-## Outcome and evidence
-
-Expected negative controls may emit FAIL diagnostics while the enclosing
-component contract passes. The native Surefire XML and process exit describe the
-actual selected result; copied reports are not another execution.
-
-Keep browser runs separate, preserve source identity and verify the same class
-and method in both native records. Inspect Extent only after suite closure;
-check comparisons, failure ownership, screenshots and disclosure behavior.
-An unavailable public deployment is recorded as an acceptance failure, not
-replaced by an emulated application.
-
-Expected/actual cells use the shared 240-character preview. The neutral comparison retains the supplied value; a truncated HTML cell alone cannot establish its complete content. Native XML preserves the class/method identity, while compact report categories identify TestNG, UI and the selected engine.

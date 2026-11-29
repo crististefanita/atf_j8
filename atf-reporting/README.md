@@ -1,10 +1,10 @@
 # Reporting adapter
 
-J8 maps neutral events into the published Reporting API. It supplies full comparisons, measured evidence and original failures; the shared library owns Extent and every asset.
+ATF maps neutral events into the published Reporting API. It supplies full comparisons, measured evidence and original failures; the shared library owns Extent and every asset.
 
 ```mermaid
 flowchart LR
-    Events["Neutral events"] --> Adapter["J8 adapter"]
+    Events["Neutral events"] --> Adapter["ATF adapter"]
     Adapter --> Library["Published Reporting"]
     Library --> HTML["Standalone Extent"]
 ```
@@ -20,7 +20,7 @@ Arrows describe this owner’s calls or evidence. Native component checks protec
 
 | Source | Responsibility |
 |---|---|
-| [Entry point](src/main/java/atf/j8/reporting/ReportRun.java) | Maintained public contract or owned gate |
+| [Entry point](src/main/java/com/atf/reporting/ReportRun.java) | Maps comparisons and checkpoint actions into the published renderer |
 | src/test | Private component checks and negative controls |
 | [Architecture](../docs/Architecture.md) | Cross-module composition and lifecycle |
 
@@ -37,4 +37,4 @@ Use [Testing](../docs/Testing.md) for browser opt-in, initialization and evidenc
 
 </details>
 
-The local Maven group is atf.j8; the shared renderer coordinate is atf.api:atf-reporting. Similar artifact names do not imply copied code. Actions record completion; validators decide business acceptance.
+The local Maven group is com.atf; the shared renderer coordinate is atf.api:atf-reporting. Similar artifact names do not imply copied code. Actions record completion; validators decide business acceptance.

@@ -1,7 +1,7 @@
 # Published Reporting library
 
 The selected pair is atf.api:atf-reporting:1.0.0-j26. Java 21 is required.
-It is the J0 publication also consumed by J1; J8 preserves both original files.
+It is the J0 publication also consumed by J1; ATF preserves both original files.
 
 | File | Meaning |
 |---|---|
@@ -10,10 +10,10 @@ It is the J0 publication also consumed by J1; J8 preserves both original files.
 | [Provenance](../library-provenance.json) | Coordinates, SHA-256 and original producer package evidence |
 
 The root validate phase prepares this pair in target/published-reporting. A project-local file repository resolves that publication without replacing a JAR already in use by another consumer.
-The local atf.j8:atf-reporting module is the consumer adapter, not another renderer.
+The local com.atf:atf-reporting module is the consumer adapter, not another renderer.
 No J0 Core or Test Kit dependency is needed by the standalone reporting contract.
 
-Historical producer counts are provenance; J8 acceptance has separate native
+Historical producer counts are provenance; ATF acceptance has separate native
 results. A file copy or directory rename is neither a new release nor a test run.
 
 Git preserves the published POM as exact bytes through an explicit -text attribute. Runtime-origin governance also hashes the JAR actually loaded by Maven; matching a catalog entry alone is insufficient.

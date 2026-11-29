@@ -20,7 +20,7 @@ Arrows describe this owner’s calls or evidence. Native component checks protec
 
 | Source | Responsibility |
 |---|---|
-| [Entry point](src/main/java/atf/j8/selenium/SeleniumProvider.java) | Maintained public contract or owned gate |
+| [Entry point](src/main/java/com/atf/selenium/SeleniumProvider.java) | Owns WebDriver startup, explicit waits and browser release |
 | src/test | Private component checks and negative controls |
 | [Architecture](../docs/Architecture.md) | Cross-module composition and lifecycle |
 

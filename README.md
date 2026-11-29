@@ -1,4 +1,4 @@
-# ATF J8 — one UI test, two browser engines
+# ATF — one UI test, two browser engines
 
 Java 21 and TestNG provide the same business test through Selenium or Playwright.
 The browser is selected before setup; the test keeps its pages, expectations and
@@ -64,7 +64,9 @@ See [configuration](docs/Configuration.md) for browser binaries and portable out
 [architecture](docs/Architecture.md) for lifecycle boundaries, and
 [feedback](docs/feedback/README.md) for accepted work.
 
+Read the [reporting contract](docs/Reporting.md) for checkpoint evidence and auditable outcomes.
+
 ## Shared library
 
 The [local library catalog](lib/README.md) binds coordinates, bytes and provenance.
-J8 adds its own adapters; it consumes the renderer without a source fork.
+ATF adds its own adapters; it consumes the renderer without a source fork.
