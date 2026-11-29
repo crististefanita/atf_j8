@@ -35,6 +35,16 @@ public final class TestNgAdapterTest {
         Assert.assertTrue(failure.getMessage().contains("sequential"));
     }
 
+    @Test public void aTestLevelParallelOverrideCannotBypassSequentialSuiteAdmission() {
+        var suite = new XmlSuite();
+        var test = new org.testng.xml.XmlTest(suite);
+        test.setParallel(XmlSuite.ParallelMode.METHODS);
+        var failure = Assert.expectThrows(IllegalArgumentException.class, () -> SuiteRuns.requireSequential(suite));
+        Assert.assertTrue(failure.getMessage().contains("sequential"));
+        test.setParallel(XmlSuite.ParallelMode.NONE);
+        SuiteRuns.requireSequential(suite);
+    }
+
     @Test public void aCleanupOnlyFailureOrAnEmptyTestCannotProduceNativeSuccess() throws Exception {
         RecordingPort.closed = 0; RecordingPort.rejectCleanup = true;
         Assert.assertEquals(execute(SuccessProbe.class).getStatus(), ITestResult.FAILURE);

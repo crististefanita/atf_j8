@@ -1,8 +1,11 @@
-# ATF — un test UI, două motoare de browser
+# ATF — automatizare UI reutilizabilă, rezultate auditabile
 
-Java 21 și TestNG execută același test business prin Selenium sau Playwright.
-Browser-ul este selectat înainte de inițializare; testul își păstrează paginile,
-așteptările și comparațiile auditabile. Extent este randat de biblioteca Reporting publicată exactă.
+ATF păstrează așteptările business independente de mecanica browser-ului. Un
+scenariu TestNG comun folosește contractul UI neutru; configurarea selectează
+Playwright sau Selenium înaintea inițializării.
+
+Fiecare invocare deține propriul browser. Comparațiile explicite și capturile
+complete devin dovezi Extent prin biblioteca Reporting publicată.
 
 ## Fluxul dovezilor
 
@@ -24,6 +27,27 @@ flowchart LR
 Săgețile continue arată apelurile și publicarea dovezilor. Furnizorii execută mecanica; comparațiile consumatorului decid acceptanța business. Un clic încheiat este o observație, iar o comparație trecută este un verdict explicit.
 
 </details>
+
+<a id="technology-stack"></a>
+
+## Tehnologii folosite
+
+Stack-ul separă mecanica browser-ului, rezultatele native ale testelor și dovezile
+publicate. Versiunile urmează POM-urile selectate ale proiectului și publicației.
+
+| Tehnologie | Selecție implicită | Rol | Responsabil |
+|---|---|---|---|
+| Java | 21 | Contracte tipizate și analiză de sursă | [Core](atf-core/README.md) |
+| Maven | reactor | Construirea modulelor, dependențe și profiluri de test | [Build](pom.xml) |
+| TestNG | 7.10.2 | Ciclul invocărilor și rezultate native | [TestNG](atf-testng/README.md) |
+| Playwright | 1.53.0 | Furnizor de browser desktop prin SDK | [Playwright](atf-playwright/README.md) |
+| Selenium | 4.54.0 | Furnizor de browser desktop prin WebDriver | [Selenium](atf-selenium/README.md) |
+| Reporting | 1.0.0-j26 | API publicat pentru dovezi și compoziția renderer-ului | [Adaptor](atf-reporting/README.md) |
+| ExtentReports | 5.1.2 | Randare HTML în publicația selectată | [POM publicat](lib/atf-reporting-1.0.0-j26.pom) |
+| Mermaid | Markdown | Diagrame de arhitectură și flux al dovezilor | [Arhitectură](docs/Architecture.md) |
+
+Runtime-ul Maven instalat depinde de mediu. Java 21 este ținta de compilare a
+proiectului; renderer-ul este consumat prin perechea sa publicată.
 
 ## Responsabilitatea modulelor
 

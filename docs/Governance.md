@@ -14,6 +14,9 @@ să respingă intrarea modificată și să accepte corecția efectivă.
 | DOC-COMMAND / DOC-DISCLOSURE | Operațiunile nu ascund strategia | Folosește secțiuni colapsate și echilibrate pentru comenzi |
 | DOC-DIRECTION / DOC-LEGEND / DOC-READING | Documentele explică fluxul concis | Folosește diagrame orizontale, legende, tabele echilibrate și paragrafe focalizate |
 | DOC-LINK | Legăturile urmează refactorizarea | Repară ținta relativ la acest proiect |
+| DOC-TECHNOLOGY | Tehnologiile publice urmează modelele selectate | Citește versiunile din POM-uri; păstrează rolul și legătura responsabilului |
+| DOC-DIAGRAM-SIZE | Diagramele de flux explică o relație utilă | Folosește minimum trei noduri și o legendă pentru fiecare diagramă |
+| DOC-FENCE | Exemplele rămân distincte de markup-ul activ | Închide blocurile de cod; tag-urile literale nu pot ascunde comenzi necolapsate |
 | DOC-PAIR / DOC-TRANSLATION | Corespondența documentelor EN/RO | Păstrează căile, comenzile și țintele în timp ce traduci explicațiile |
 
 ## Responsabilitatea sursei și a artefactului

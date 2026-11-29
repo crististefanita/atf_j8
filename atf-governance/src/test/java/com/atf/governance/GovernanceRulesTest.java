@@ -52,4 +52,29 @@ public final class GovernanceRulesTest {
         Assert.assertTrue(TranslationRules.inspect(Map.of("Testing.md", en + '\n' + leftover), Map.of("Testing.md", ro + '\n' + leftover))
                 .stream().anyMatch(row -> row.observed().equals("An English prose block remains unchanged")));
     }
+
+    @Test public void eachFlowNeedsItsOwnLegendAndAtLeastThreeNamedNodes() throws Exception {
+        Path root = Files.createTempDirectory(Path.of("target"), "diagram-rules-").toAbsolutePath();
+        for (String graph : new String[]{"A[Only actor]", "A --> B"}) {
+            String text = "```mermaid\nflowchart LR\n" + graph + "\n```\n\nLegend: arrows show evidence.";
+            Assert.assertTrue(DocumentationRules.inspect(root, "README.md", text).stream()
+                    .anyMatch(row -> row.rule().equals("DOC-DIAGRAM-SIZE")));
+        }
+        String graph = "```mermaid\nflowchart LR\nA --> B --> C\n```\n\n";
+        String first = graph + "Legend: arrows show execution.\n\n## Another flow\n\n";
+        Assert.assertTrue(DocumentationRules.inspect(root, "README.md", first + graph).stream()
+                .anyMatch(row -> row.rule().equals("DOC-LEGEND")));
+        Assert.assertTrue(DocumentationRules.inspect(root, "README.md", first + graph + "Legend: arrows show publication.").isEmpty());
+    }
+
+    @Test public void literalDisclosureMarkupCannotHideAnUncollapsedRecipe() throws Exception {
+        Path root = Files.createTempDirectory(Path.of("target"), "fence-rules-").toAbsolutePath();
+        String example = "```html\n<details open>Example only</details>\n```\n\n";
+        Assert.assertTrue(DocumentationRules.inspect(root, "README.md", example).isEmpty());
+        String unsafe = "~~~html\n<details>\n~~~\n\n```powershell\nmvn verify\n```";
+        Assert.assertTrue(DocumentationRules.inspect(root, "README.md", unsafe).stream()
+                .anyMatch(row -> row.rule().equals("DOC-COMMAND")));
+        String repaired = example + "<details>\n<summary>Commands</summary>\n\n```powershell\nmvn verify\n```\n\n</details>";
+        Assert.assertTrue(DocumentationRules.inspect(root, "README.md", repaired).isEmpty());
+    }
 }

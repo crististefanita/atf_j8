@@ -50,6 +50,13 @@ Scenariul citește catalogul public. Nu dovedește acoperirea întregii aplicaț
 Porturile de componentă izolează comportamentul framework-ului; nu înlocuiesc
 aplicația publicată.
 
+## Validare înaintea achiziției browser-ului
+
+Componentele de configurare resping atât construcția directă invalidă, cât și
+proprietățile greșite. TestNG respinge paralelismul declarat pe suită sau pe
+elementele sale test înaintea raportului ori browser-ului. Controalele aparțin
+framework-ului; scenariul aplicației și așteptările sale rămân aceleași.
+
 ## Interpretarea rezultatului
 
 - Verify implicit selectează componente și guvernanță. Profilul ui adaugă

@@ -18,11 +18,7 @@ public final class MavenRules {
     private MavenRules() { }
 
     public static List<BoundaryRules.Finding> inspect(String module, String xml) throws Exception {
-        var factory = DocumentBuilderFactory.newInstance();
-        factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
-        factory.setFeature("http://xml.org/sax/features/external-general-entities", false);
-        factory.setFeature("http://xml.org/sax/features/external-parameter-entities", false);
-        var document = factory.newDocumentBuilder().parse(new InputSource(new StringReader(xml)));
+        var document = model(xml);
         var findings = new ArrayList<BoundaryRules.Finding>();
         var nodes = document.getElementsByTagName("dependency");
         for (int index = 0; index < nodes.getLength(); index++) {
@@ -43,6 +39,14 @@ public final class MavenRules {
                     group + ':' + artifact + ':' + (scope.isEmpty() ? "compile" : scope), repair));
         }
         return List.copyOf(findings);
+    }
+
+    static org.w3c.dom.Document model(String xml) throws Exception {
+        var factory = DocumentBuilderFactory.newInstance();
+        factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
+        factory.setFeature("http://xml.org/sax/features/external-general-entities", false);
+        factory.setFeature("http://xml.org/sax/features/external-parameter-entities", false);
+        return factory.newDocumentBuilder().parse(new InputSource(new StringReader(xml)));
     }
 
     private static String child(Element parent, String tag) {

@@ -25,6 +25,12 @@ pentru întreaga suită. Fiecare validare capturează PNG-ul întregului viewpor
 [Configurarea Reporting](../atf.yaml) păstrează previzualizarea de 240 de caractere;
 comparațiile complete ajung la bibliotecă înainte de prezentare.
 
+## O singură limită de validare
+
+Citirea proprietăților și construirea directă RunConfiguration validează aceleași
+URL-uri, executabile și căi de ieșire. Căile relative pornesc din rădăcina capturată;
+apelantul direct primește aceleași verificări înaintea achiziției resurselor.
+
 <details>
 <summary>Suprascrierea motorului și executabilelor existente</summary>
 

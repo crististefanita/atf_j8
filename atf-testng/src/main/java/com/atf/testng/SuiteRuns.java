@@ -16,8 +16,9 @@ final class SuiteRuns {
     }
 
     static void requireSequential(XmlSuite suite) {
-        if (suite.getParallel() != XmlSuite.ParallelMode.NONE)
-            throw new IllegalArgumentException("This UI adapter requires a sequential TestNG suite; remove the parallel setting");
+        if (suite.getParallel() != XmlSuite.ParallelMode.NONE
+                || suite.getTests().stream().anyMatch(test -> test.getParallel() != XmlSuite.ParallelMode.NONE))
+            throw new IllegalArgumentException("This UI adapter requires sequential TestNG execution; remove parallel settings from both suite and test elements");
     }
 
     static void close(ISuite suite) { var run = RUNS.remove(suite); if (run != null) run.close(); }
