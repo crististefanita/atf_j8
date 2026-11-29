@@ -30,6 +30,15 @@ Diagrama arată ordinea execuției, nu dependențele Maven. Configurarea greșit
 | FAILURE | Cauza originală a operației sau ciclului de viață, cu dovezi proprii |
 | Rezultatul scenariului | Rezultatul TestNG reconciliat cu eșecurile comparațiilor înregistrate |
 
+Lanțul de audit urmează o singură succesiune vizibilă în raportul generat:
+
+| Unitate de audit | Dovadă în raport | Responsabilul deciziei |
+|---|---|---|
+| GIVEN | Motorul configurat și faza de inițializare | Adaptorul TestNG |
+| WHEN | Acțiune încheiată, cu țintă și durată | Furnizorul UI selectat |
+| THEN | Checkpoint cu așteptat, observat și viewport capturat | Comparația consumatorului |
+| RESULT | PASS, FAIL sau SKIP după teardown | Adaptorul TestNG și Reporting |
+
 Adaptorul respinge un scenariu UI trecut fără comparație auditabilă.
 Cronometrarea fazelor separă captura și publicarea de execuție. Un test eșuat
 nu transformă automat eliberarea reușită a resurselor într-o curățare eșuată.

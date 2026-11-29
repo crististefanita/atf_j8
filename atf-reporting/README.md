@@ -1,6 +1,6 @@
 # Reporting adapter
 
-ATF mapează evenimentele neutre în API-ul Reporting publicat. Furnizează comparații complete, dovezi măsurate și eșecurile originale; biblioteca partajată deține Extent și toate resursele.
+ATF mapează evenimentele neutre în API-ul Reporting publicat. Furnizează comparații complete, dovezi măsurate și eșecurile originale; biblioteca partajată deține Extent și toate resursele. Fiecare fișier păstrat se numește `extent-report.html`, astfel încât artefactul de audit este recognoscibil fără inspectarea unui index generic.
 
 ```mermaid
 flowchart LR
@@ -12,7 +12,7 @@ flowchart LR
 <details>
 <summary>Legendă — responsabilitate și dovezi</summary>
 
-Săgețile descriu apelurile sau dovezile acestui responsabil. Verificările native ale componentelor protejează contractul local; acceptanța în browser real este selectată separat.
+Săgețile descriu apelurile sau dovezile acestui responsabil. Verificările native ale componentelor protejează contractul local; acceptanța în browser real este selectată separat. Contractul local urmează forma de audit a publicației Reporting stabilite: inițializare (`GIVEN`), mecanică (`WHEN`), checkpoint de comparație (`THEN`) și rezultat final (`RESULT`).
 
 </details>
 
@@ -37,4 +37,4 @@ Vezi [Testare](../docs/Testing.md) pentru selecția browser-ului, inițializare 
 
 </details>
 
-Grupul Maven local este com.atf; coordonata renderer-ului partajat este atf.api:atf-reporting. Numele asemănătoare nu înseamnă cod copiat. Acțiunile înregistrează încheierea; validatorii decid acceptanța business.
+Grupul Maven local este com.atf; coordonata renderer-ului partajat este atf.api:atf-reporting. Numele asemănătoare nu înseamnă cod copiat. Acțiunile înregistrează încheierea; validatorii decid acceptanța business. Testele de componentă inspectează HTML-ul original și resping etichetele lipsă, dovezile așteptat/observat alterate sau numele generic al raportului.

@@ -79,7 +79,8 @@ public final class TestNgAdapterTest {
             if (captured.get().getStatus() == ITestResult.FAILURE || probe == SetupProbe.class)
                 Assert.assertTrue(runner.hasFailure(), "NATIVE-OUTCOME: a rejected invocation or configuration must reject the native runner");
             else Assert.assertFalse(runner.hasFailure(), "NATIVE-OUTCOME: success and an intentional skip must not become failures");
-            try (var files = Files.walk(output)) { Assert.assertEquals(files.filter(file -> file.getFileName().toString().equals("index.html")).count(), 1L); }
+            try (var files = Files.walk(output)) { Assert.assertEquals(files.filter(file -> file.getFileName().toString().equals("extent-report.html")).count(), 1L,
+                    "REPORT-NAME: Repair hint: the TestNG adapter must retain the explicit Extent artifact name."); }
             return captured.get();
         } finally {
             restore("reports.directory", previousOutput); restore("app.base.url", previousUrl);

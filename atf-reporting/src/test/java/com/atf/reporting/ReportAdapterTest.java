@@ -27,6 +27,11 @@ public final class ReportAdapterTest {
         report.beginCleanup(Outcome.FAIL);
         Assert.assertEquals(report.finish(Outcome.PASS), Outcome.FAIL);
         run.close();
+        Assert.assertEquals(run.path().getFileName().toString(), "extent-report.html",
+                "REPORT-NAME: Repair hint: publish the audit artifact as extent-report.html, not a generic index file.");
+        String html = Files.readString(run.path());
+        for (String marker : List.of("GIVEN Acquire configured browser", "THEN Check state", "State", "required", "observed", "FAIL"))
+            Assert.assertTrue(html.contains(marker), "REPORT-AUDIT: Repair hint: retain the source event, expected value, observed value and terminal verdict in the Extent HTML: " + marker);
         var profile = new ReportArtifactProfile(ReportArtifactProfile.Renderer.EXTENT, List.of(
                 new ReportArtifactProfile.Scenario("AdapterProbe", "Comparison audit", AtfReportStatus.FAIL, List.of(
                         new ReportArtifactProfile.Phase("SETUP", AtfReportStatus.PASS, List.of(
@@ -59,7 +64,13 @@ public final class ReportAdapterTest {
         report.accept(new UiAuditEvent(UiAuditEvent.Kind.VALIDATION, "Product identity", "#product",
                 List.of(Comparison.text("Name", "Selected product", "Selected product")), null, 1, null));
         report.beginCleanup(Outcome.PASS); report.finish(Outcome.PASS); run.close();
-        var document = org.jsoup.Jsoup.parse(Files.readString(run.path()));
+        Assert.assertEquals(run.path().getFileName().toString(), "extent-report.html",
+                "REPORT-NAME: Repair hint: publish the audit artifact as extent-report.html, not a generic index file.");
+        String html = Files.readString(run.path());
+        for (String marker : List.of("GIVEN Acquire configured browser", "WHEN Open catalog", "THEN Catalog ready",
+                "WHEN Select product", "THEN Product identity", "ready", "Selected product", "UI validation"))
+            Assert.assertTrue(html.contains(marker), "REPORT-AUDIT: Repair hint: retain the Gherkin-labelled action/checkpoint chain in the Extent HTML: " + marker);
+        var document = org.jsoup.Jsoup.parse(html);
         var actions = document.select("#test-view details.atf-ui-action-sequence");
         Assert.assertEquals(actions.size(), 2,
                 "UI-ACTIONS: Repair hint: attach completed mechanics to the next UI validation through the published action-list overload.");

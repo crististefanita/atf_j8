@@ -43,7 +43,7 @@ public final class ReportRun implements AutoCloseable {
                 .put(ReportEnvironmentField.UI_TIMEOUT, configuration.timeout().toString())
                 .put(ReportEnvironmentField.REPORTING, "Extent HTML").build();
         session = UiExtentReportSession.openConfigured(UiExtentReportOptions.builder(directory)
-                .fileName("index.html").timestampEnabled(false).console(AtfConsoleSink.noOp())
+                .fileName("extent-report.html").timestampEnabled(false).console(AtfConsoleSink.noOp())
                 .evidenceProfile(profile).environment(environment).build());
     }
 

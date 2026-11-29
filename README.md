@@ -7,6 +7,10 @@ Playwright sau Selenium înaintea inițializării.
 Fiecare invocare deține propriul browser. Comparațiile explicite și capturile
 complete devin dovezi Extent prin biblioteca Reporting publicată.
 
+Lanțul de audit al raportului este vizibil intenționat: `GIVEN` inițializare,
+`WHEN` mecanică, checkpoint-uri `THEN` cu așteptat/observat și un `RESULT` final.
+HTML-ul păstrat folosește numele explicit `extent-report.html`.
+
 ## Fluxul dovezilor
 
 ```mermaid

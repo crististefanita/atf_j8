@@ -5,20 +5,24 @@ Reporting publicată deține HTML-ul, stilul, redactarea și interacțiunea.
 
 ```mermaid
 flowchart LR
-    Mechanics["Mecanică încheiată"] --> Checkpoint["Următorul checkpoint UI"]
+    Setup["GIVEN inițializare"] --> Mechanics["WHEN acțiune"]
+    Mechanics --> Checkpoint["THEN checkpoint"]
     Observation["Stare capturată"] --> Comparison["Așteptat / observat"]
     Comparison --> Checkpoint
     Checkpoint --> Actions["Tabel Actions colapsat"]
     Checkpoint --> Assertions["Tabel Assert"]
     Checkpoint --> Image["PNG cu întregul viewport"]
+    Assertions --> Verdict["RESULT verdict"]
 ```
 
 <details>
 <summary>Legendă — responsabilități independente ale dovezilor</summary>
 
-Săgețile arată responsabilitatea publicării. Acțiunile explică mecanica;
-comparațiile decid acceptanța business. Captura oferă context și nu decide dacă
-așteptarea a fost îndeplinită. Fiecare acțiune încheiată este atașată o singură dată.
+Săgețile arată responsabilitatea publicării. `GIVEN` stabilește contextul configurat,
+`WHEN` înregistrează mecanica încheiată, iar `THEN` leagă observația de comparația
+așteptat/observat. Captura oferă context și nu decide dacă așteptarea a fost
+îndeplinită; `RESULT` este verdictul explicit. Fiecare acțiune încheiată este
+atașată o singură dată.
 
 </details>
 
@@ -36,6 +40,12 @@ așteptarea a fost îndeplinită. Fiecare acțiune încheiată este atașată o 
 Operațiunile încheiate înaintea unui checkpoint sunt atașate acestuia și apoi
 eliminate din lista în așteptare. Checkpoint-urile ulterioare nu moștenesc acțiuni.
 Acțiunile finale fără validare rămân pași executați și nu devin dovezi business.
+
+Artefactul generat se numește întotdeauna `extent-report.html` în directorul
+izolat motor/timestamp. Numele stabil face raportul păstrat recognoscibil fără
+modificarea bibliotecii Reporting sau copierea renderer-ului. Contractul de
+componentă verifică etichetele sursă, valorile așteptat/observat, verdictul final
+și HTML-ul inspectat independent.
 
 Adaptorul păstrează eroarea originală. Comparația respinsă rămâne FAIL chiar dacă
 apelantul cere PASS; curățarea reușită nu ascunde eroarea corpului. Invocarea
