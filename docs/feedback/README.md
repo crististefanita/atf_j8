@@ -28,7 +28,7 @@ Historical producer tests are provenance, not a fresh ATF execution.
 
 | ID | Finding and repair | Status | Acceptance |
 |---|---|---|---|
-| F-008 | Technology roles and selections need a public, source-backed summary | IN PROGRESS | README technology table follows both selected POMs; mutations reject drift |
-| F-009 | Global legends and literal markup can hide documentation defects | IN PROGRESS | Each diagram owns its legend and useful node set; fenced markup cannot bypass recipe rules |
-| F-010 | Direct configuration bypasses URL/path admission | IN PROGRESS | Original negative control, common constructor validation and project-relative paths |
-| F-011 | A test-level XML parallel override bypasses sequential admission | IN PROGRESS | Original negative control; both suite and test settings are rejected before allocation |
+| F-008 | Technology roles and selections need a public, source-backed summary | CLOSED | README technology table follows both selected POMs; mutations reject drift |
+| F-009 | Global legends and literal markup can hide documentation defects | CLOSED | Each diagram owns its legend and useful node set; fenced markup cannot bypass recipe rules |
+| F-010 | Direct configuration bypasses URL/path admission | CLOSED | Original negative control, common constructor validation and project-relative paths |
+| F-011 | A test-level XML parallel override bypasses sequential admission | CLOSED | Original negative control; both suite and test settings are rejected before allocation |
