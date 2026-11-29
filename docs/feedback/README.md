@@ -21,6 +21,6 @@ Testele istorice ale producătorului sunt proveniență, nu o execuție ATF nou�
 
 | ID | Constatare și corecție | Stare | Acceptanță |
 |---|---|---|---|
-| F-005 | Pachete, servicii și coordonate Maven generice | ÎN LUCRU | Scanare namespace, descoperire reală a furnizorilor și surse comune identice |
-| F-006 | Acțiuni încheiate lipsă din dovezile checkpoint-ului | ÎN LUCRU | Control original eșuat, rânduri Actions proprii și fără aserțiuni business duplicate |
-| F-007 | Guvernanța documentelor și dependențelor cere refuzuri utile | ÎN LUCRU | Controale negative, linkuri relative curente și audit efectiv EN/RO |
+| F-005 | Pachete, servicii și coordonate Maven generice | ÎNCHIS | Scanare namespace, descoperire reală a furnizorilor și surse comune identice |
+| F-006 | Acțiuni încheiate lipsă din dovezile checkpoint-ului | ÎNCHIS | Control original eșuat, rânduri Actions proprii și fără aserțiuni business duplicate |
+| F-007 | Guvernanța documentelor și dependențelor cere refuzuri utile | ÎNCHIS | Controale negative, linkuri relative curente și audit efectiv EN/RO |
