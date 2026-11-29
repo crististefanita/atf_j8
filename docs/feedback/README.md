@@ -20,6 +20,6 @@ Historical producer tests are provenance, not a fresh ATF execution.
 
 | ID | Finding and repair | Status | Acceptance |
 |---|---|---|---|
-| F-005 | Generic packages, service identities and Maven coordinates | IN PROGRESS | Namespace scan, real provider discovery and paired source bytes |
-| F-006 | Completed actions missing from checkpoint evidence | IN PROGRESS | Original failing control, owned Actions rows and no duplicated business assertions |
-| F-007 | Documentation and dependency governance need actionable refusal paths | IN PROGRESS | Negative controls, current relative links and actual EN/RO pair audit |
+| F-005 | Generic packages, service identities and Maven coordinates | CLOSED | Namespace scan, real provider discovery and paired source bytes |
+| F-006 | Completed actions missing from checkpoint evidence | CLOSED | Original failing control, owned Actions rows and no duplicated business assertions |
+| F-007 | Documentation and dependency governance need actionable refusal paths | CLOSED | Negative controls, current relative links and actual EN/RO pair audit |
