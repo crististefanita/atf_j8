@@ -5,20 +5,24 @@ Reporting library owns HTML, styling, redaction and interaction.
 
 ```mermaid
 flowchart LR
-    Mechanics["Completed mechanics"] --> Checkpoint["Next UI checkpoint"]
+    Setup["GIVEN setup"] --> Mechanics["WHEN action"]
+    Mechanics --> Checkpoint["THEN checkpoint"]
     Observation["Captured state"] --> Comparison["Expected / actual"]
     Comparison --> Checkpoint
     Checkpoint --> Actions["Collapsed Actions table"]
     Checkpoint --> Assertions["Assert table"]
     Checkpoint --> Image["Full viewport PNG"]
+    Assertions --> Verdict["RESULT verdict"]
 ```
 
 <details>
 <summary>Legend — independent evidence owners</summary>
 
-Arrows show publication ownership. Actions explain mechanics; comparisons decide
-business acceptance. The screenshot provides page context and does not decide
-whether an expectation passed. Each completed action is attached once.
+Arrows show publication ownership. `GIVEN` establishes the configured context,
+`WHEN` records completed mechanics, and `THEN` binds the observation to an
+expected/actual comparison. The screenshot provides page context and does not
+decide whether an expectation passed; `RESULT` is the explicit verdict. Each
+completed action is attached once.
 
 </details>
 
@@ -36,6 +40,12 @@ whether an expectation passed. Each completed action is attached once.
 Completed operations preceding a checkpoint are attached to that checkpoint and
 then cleared. Later checkpoints do not inherit earlier actions. Trailing actions
 without a validation remain execution steps and do not become business proof.
+
+The generated artifact is always named `extent-report.html` inside the isolated
+engine/timestamp directory. This stable name makes a retained report directly
+recognisable without changing the published Reporting library or copying its
+renderer. The component contract checks the source labels, expected/actual
+values, terminal verdict and the independently inspected HTML.
 
 The adapter preserves the original failure. A rejected comparison remains FAIL
 even if a caller requests PASS; successful teardown does not hide a failed body.

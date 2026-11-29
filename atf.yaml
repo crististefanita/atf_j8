@@ -4,6 +4,6 @@ reporting:
   extent:
     enabled: true
     outputDirectory: artifacts/runs
-    fileName: index.html
+    fileName: extent-report.html
     timestampEnabled: false
     screenshotPolicy: each-checkpoint

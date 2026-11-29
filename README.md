@@ -7,6 +7,10 @@ or Selenium before setup.
 Each invocation owns its browser. Explicit comparisons and complete viewport
 captures become Extent evidence through the published Reporting library.
 
+The report audit trail is deliberately visible: `GIVEN` setup, `WHEN` mechanics,
+`THEN` expected/actual checkpoints and a terminal `RESULT`. Retained HTML uses
+the explicit filename `extent-report.html`.
+
 ## The evidence flow
 
 ```mermaid

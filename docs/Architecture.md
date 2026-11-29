@@ -30,6 +30,15 @@ The diagram is execution order, not Maven dependency direction. Configuration fa
 | FAILURE | The original operation or lifecycle cause, with owned evidence |
 | Scenario outcome | TestNG outcome reconciled with recorded comparison failures |
 
+The audit trail follows one visible chain in the generated report:
+
+| Audit unit | Report evidence | Decision owner |
+|---|---|---|
+| GIVEN | Configured engine and setup phase | TestNG adapter |
+| WHEN | Completed action with target and elapsed time | Selected UI provider |
+| THEN | Checkpoint with expected, actual and captured viewport | Consumer comparison |
+| RESULT | PASS, FAIL or SKIP after teardown | TestNG and Reporting adapter |
+
 The adapter rejects a passing UI scenario without an auditable comparison.
 Phase timing separates screenshot capture and publication from execution. A
 failed test does not automatically turn successful resource release into a failed teardown.

@@ -16,6 +16,7 @@ reject an altered input and accept its actual repair.
 | DOC-LINK | Source links follow refactoring | Repair the target relative to this project |
 | DOC-TECHNOLOGY | Public technology claims follow selected models | Read versions from project and published POMs; retain a role and owner link |
 | DOC-DIAGRAM-SIZE | Flow diagrams explain a meaningful relationship | Use at least three named nodes and a legend for each diagram |
+| REPORT-AUDIT / REPORT-NAME | Extent evidence remains traceable from source event to retained HTML | Keep `GIVEN → WHEN → THEN → RESULT`, expected/actual values and the explicit `extent-report.html` name; repair the adapter and component proof together |
 | DOC-FENCE | Examples remain distinct from operative markup | Close code fences; literal disclosure tags cannot hide an uncollapsed recipe |
 | DOC-PAIR / DOC-TRANSLATION | EN/RO document correspondence | Preserve paths, commands and link targets while translating narrative |
 

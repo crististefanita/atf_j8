@@ -1,6 +1,6 @@
 # Reporting adapter
 
-ATF maps neutral events into the published Reporting API. It supplies full comparisons, measured evidence and original failures; the shared library owns Extent and every asset.
+ATF maps neutral events into the published Reporting API. It supplies full comparisons, measured evidence and original failures; the shared library owns Extent and every asset. Each retained file is named `extent-report.html` so the audit artifact is recognisable without inspecting a generic index file.
 
 ```mermaid
 flowchart LR
@@ -12,7 +12,7 @@ flowchart LR
 <details>
 <summary>Legend — ownership and proof</summary>
 
-Arrows describe this owner’s calls or evidence. Native component checks protect its local contract; real browser acceptance is selected independently.
+Arrows describe this owner’s calls or evidence. Native component checks protect its local contract; real browser acceptance is selected independently. The local contract follows the established Reporting publication shape: setup (`GIVEN`), mechanics (`WHEN`), a comparison checkpoint (`THEN`) and a terminal result (`RESULT`).
 
 </details>
 
@@ -37,4 +37,4 @@ Use [Testing](../docs/Testing.md) for browser opt-in, initialization and evidenc
 
 </details>
 
-The local Maven group is com.atf; the shared renderer coordinate is atf.api:atf-reporting. Similar artifact names do not imply copied code. Actions record completion; validators decide business acceptance.
+The local Maven group is com.atf; the shared renderer coordinate is atf.api:atf-reporting. Similar artifact names do not imply copied code. Actions record completion; validators decide business acceptance. The component tests inspect the original HTML and reject missing labels, altered expected/actual evidence or a generic report filename.

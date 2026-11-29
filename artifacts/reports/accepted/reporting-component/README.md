@@ -1,0 +1,10 @@
+# Accepted component report
+
+`extent-report.html` is a retained snapshot produced by `ReportAdapterTest`.
+It demonstrates the consumer contract only: `GIVEN` setup, `WHEN` actions,
+`THEN` expected/actual checkpoints and the terminal Extent verdict.
+
+This is not a new application scenario or browser acceptance. The test uses a
+recording component port and the published `atf.api:atf-reporting:1.0.0-j26`
+JAR. The source test, native receipt and independent artifact inspection remain
+the authority; this HTML is a readable evidence copy.

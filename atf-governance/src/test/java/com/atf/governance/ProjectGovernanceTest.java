@@ -83,7 +83,8 @@ public final class ProjectGovernanceTest {
                 Path relative = root.relativize(path);
                 return java.util.stream.StreamSupport.stream(relative.spliterator(), false).noneMatch(part ->
                         List.of("target", ".git", "current", "runs").contains(part.toString()))
-                        && !relative.toString().startsWith("lib") && !relative.toString().equals("library-provenance.json");
+                        && !relative.toString().startsWith("lib") && !relative.toString().equals("library-provenance.json")
+                        && !relative.toString().endsWith(".html");
             }).toList()) findings.addAll(GenericNamingRules.inspect(root.relativize(file).toString().replace('\\', '/'), Files.readString(file)));
         }
         Assert.assertTrue(findings.isEmpty(), findings.toString());
@@ -119,5 +120,30 @@ public final class ProjectGovernanceTest {
         Path root = RunConfiguration.findRoot();
         var findings = TechnologyRules.inspect(Files.readString(root.resolve("README.md")), TechnologyRules.selected(root));
         Assert.assertTrue(findings.isEmpty(), findings.toString());
+    }
+
+    @Test public void extentArtifactAndAuditMarkersRemainExplicit() throws Exception {
+        Path root = RunConfiguration.findRoot();
+        Assert.assertTrue(Files.readString(root.resolve("atf.yaml")).contains("fileName: extent-report.html"),
+                "REPORT-NAME: Repair hint: keep the configured artifact name explicit as extent-report.html.");
+        Assert.assertTrue(Files.readString(root.resolve("atf-reporting/src/main/java/com/atf/reporting/ReportRun.java"))
+                .contains(".fileName(\"extent-report.html\")"),
+                "REPORT-NAME: Repair hint: the consumer adapter must publish the same explicit Extent filename.");
+        String reportTest = Files.readString(root.resolve("atf-reporting/src/test/java/com/atf/reporting/ReportAdapterTest.java"));
+        for (String marker : List.of("GIVEN Acquire configured browser", "WHEN Open catalog", "THEN Catalog ready",
+                "expected value", "observed value", "terminal verdict"))
+            Assert.assertTrue(reportTest.contains(marker),
+                    "REPORT-AUDIT: Repair hint: component proof must retain the auditable marker: " + marker);
+    }
+
+    @Test public void retainedExtentArtifactIsCheckedAsEvidenceNotAsSourceText() throws Exception {
+        Path artifact = RunConfiguration.findRoot().resolve("artifacts/reports/accepted/reporting-component/extent-report.html");
+        Assert.assertTrue(Files.isRegularFile(artifact),
+                "REPORT-ARTIFACT: Repair hint: retain the accepted component Extent HTML beside its ownership note.");
+        String html = Files.readString(artifact);
+        for (String marker : List.of("ActionProbe", "GIVEN Acquire configured browser", "WHEN Open catalog",
+                "THEN Catalog ready", "Selected product", "UI validation"))
+            Assert.assertTrue(html.contains(marker),
+                    "REPORT-ARTIFACT: Repair hint: the retained HTML must preserve the audit marker: " + marker);
     }
 }
