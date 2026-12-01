@@ -64,8 +64,18 @@ Testele istorice ale producătorului sunt proveniență, nu o execuție ATF nou�
 
 | ID | Constatare și corecție | Stare | Acceptanță |
 |---|---|---|---|
-| F-025 | Schimbarea adnotărilor ar fi lăsat lifecycle-ul și rezultatele native dependente de runner-ul retras | ÎN LUCRU | Înlocuiește modulul cu atf-junit; probele native verifică setup/body/cleanup, cauza originală, abandonul și admiterea secvențială |
-| F-026 | Aserțiunile runner-ului anterior folosesc ordinea observat/așteptat | ÎN LUCRU | Convertește verificările la ordinea Jupiter așteptat/observat; păstrează metoda aplicației și comparațiile sale |
-| F-027 | Importurile SDK din runtime, wildcard-urile și motoarele vechi puteau reveni după migrare | ÎN LUCRU | Regulile AST și scope-urile Maven resping declarațiile reale și acceptă exemplele reparate cu indicații specifice sursei |
-| F-028 | Afirmațiile diagramelor și documentelor trebuie să urmeze codul live | ÎN LUCRU | Adaptează legendele/referințele din ATF_AI/main_mcp; actualizează rutele EN/RO și tehnologiile selectate |
-| F-029 | Live selecta deja Reporting 1.0.0-j27, dar copia revizuită încă fixa 1.0.0-j26 | ÎN LUCRU | Păstrează JAR/POM/proveniența exacte din live; califică integrarea cu 1.0.0-j27 și regenerează dovezile păstrate |
+| F-025 | Schimbarea adnotărilor ar fi lăsat lifecycle-ul și rezultatele native dependente de runner-ul retras | ÎNCHIS | Înlocuiește modulul cu atf-junit; probele native verifică setup/body/cleanup, cauza originală, abandonul și admiterea secvențială |
+| F-026 | Aserțiunile runner-ului anterior folosesc ordinea observat/așteptat | ÎNCHIS | Convertește verificările la ordinea Jupiter așteptat/observat; păstrează metoda aplicației și comparațiile sale |
+| F-027 | Importurile SDK din runtime, wildcard-urile și motoarele vechi puteau reveni după migrare | ÎNCHIS | Regulile AST și scope-urile Maven resping declarațiile reale și acceptă exemplele reparate cu indicații specifice sursei |
+| F-028 | Afirmațiile diagramelor și documentelor trebuie să urmeze codul live | ÎNCHIS | Adaptează legendele/referințele din ATF_AI/main_mcp; actualizează rutele EN/RO și tehnologiile selectate |
+| F-029 | Live selecta deja Reporting 1.0.0-j27, dar copia revizuită încă fixa 1.0.0-j26 | ÎNCHIS | Păstrează JAR/POM/proveniența exacte din live; califică integrarea cu 1.0.0-j27 și regenerează dovezile păstrate |
+
+Verificare la 2026-12-01: 46 de teste de componentă/guvernanță și un scenariu
+existent al aplicației au trecut în fiecare rulare selectată (47 de teste,
+fără eșecuri, erori sau omiteri). Auditul documentelor pereche a trecut.
+Pachetele ambelor motoare leagă aceeași metodă de XML-ul și HTML-ul originale.
+
+Încercarea inițială de descărcare SDK a fost întreruptă și nu este dovadă
+acceptată. Rularea Playwright calificată a reutilizat Chromium pregătit; Selenium
+a folosit o pereche Chrome/driver existentă și compatibilă. Duratele native de
+257.169 s și 80.232 s includ inițializarea și nu sunt ținte de performanță.
