@@ -53,22 +53,12 @@ flowchart LR
 
 </details>
 
-
-The review follows the current ATF_AI governance and its pinned main_mcp graph
-catalog. Rules are adapted to this project's sources and Jupiter lifecycle;
-the original Atlas implementation remains outside the runtime.
-
 | Practice | Local application | Observable refusal |
 |---|---|---|
 | An unrelated failure is not the expected negative control | Match the exact rule, source path and repair hint | A legacy runner import fails even when a string example passes |
 | Source relationships precede diagram styling | Separate module composition from runtime order | Repeated edges and decorative nodes fail the graph control |
 | Every graph owns its explanation | Put legend and source references immediately below it | A legend from another section cannot repair missing local references |
 | Existing behavior remains visible during migration | Execute the same scenario and native lifecycle controls | Setup, cleanup, abort and missing comparisons retain distinct outcomes |
-
-Source guidance: [ATF_AI governance](https://github.com/crististefanita/ATF_AI/blob/main/docs/feedback/Actionable_Governance_Diagnostics.md)
-and the [pinned graph catalog](https://github.com/crististefanita/ATF_AI/blob/70a7279c2a9560d39e6bd2554cd2f96a88626692/src/main/java/com/ai/skills/atlas/contract/catalog/AtlasGraphRuleCatalog.java).
-The adopted checks protect declared structure; visual and semantic review still
-decide whether the explanation is useful and truthful.
 
 ## Source and artifact ownership
 
@@ -85,11 +75,8 @@ including module READMEs. Mermaid comments and quoted labels cannot supply
 relationships; repeated edges or isolated nodes cannot inflate the flow.
 Maven wrappers and shell prompts obey the same collapsed-recipe contract.
 
-The size budgets follow the
-[pinned Code Quality contract](https://github.com/crististefanita/ATF_AI/blob/70a7279c2a9560d39e6bd2554cd2f96a88626692/src/main/resources/skills/codequality/contracts/code-quality.yml).
-Java 21 and Jupiter remain the local baseline. Historical TestNG rules and API
-bans from older Java baselines are not copied as current requirements.
-
+The declared size budgets keep code responsibilities small. Java 21 and Jupiter
+remain the selected baseline.
 
 Generic packages are `com.atf.<owner>`; local Maven coordinates use com.atf.
 The numbered checkout identity stays outside reusable source and document titles.
@@ -99,6 +86,17 @@ The producer owns renderer implementation and native tests. The consumer owns
 event mapping, JUnit lifecycle, adapter tests and its actual browser acceptance.
 An action completion cannot substitute for a business comparison.
 
+## Configuration and provenance
+
+| Path | Content | Path rule |
+|---|---|---|
+| config/atf.properties | UI and application settings | Omit optional binary keys when no override is supplied |
+| config/atf.yaml | Reporting policy | outputDirectoryBase: project keeps output relative to the project |
+| lib/library-provenance.json | Published pair identity | Recorded paths remain relative to the project root |
+
+The root keeps no compatibility copies. Controls verify module-level YAML
+discovery, output base, physical pair identity and the unique provenance location.
+
 ## Evidence and edition integrity
 
 | Contract | Executable control | Proof limit |
@@ -106,7 +104,7 @@ An action completion cannot substitute for a business comparison.
 | Selected-owner inputs | REPORT-SOURCE-MISSING / REPORT-SOURCE-SCOPE / REPORT-STALE | Exact declared inputs, not an execution trace or complete supply-chain qualification |
 | Paired editions | DOC-PAIR-EXECUTABLE / DOC-PAIR-GRAPH / DOC-PAIR-STRUCTURE | Code, topology, numeric table facts and reading structure; translated meaning still needs review |
 | Local navigation | DOC-ANCHOR | A Markdown file must also declare the requested fragment; remote sites are not qualified |
-| Feedback | FEEDBACK-ID / FEEDBACK-OWNER / FEEDBACK-STATE / FEEDBACK-SCORE / FEEDBACK-BASELINE | Record consistency, actionable ownership and pinned assessment scope; not proof that a rating is deserved |
+| Feedback | FEEDBACK-ID / FEEDBACK-PRIORITY / FEEDBACK-OWNER / FEEDBACK-ACTIVE / FEEDBACK-CONTENT | Active local work only; no ratings, comparisons, completed rows or execution history |
 
 The input inventory binds selected module POMs, production Java/resources,
 configuration, selected test sources/resources and the physical Reporting pair. The other
@@ -118,10 +116,13 @@ the recorded source baseline. Keep the original HTML/XML and describe the
 retrospective method. Changed runtime inputs require new qualified execution;
 a new digest alone is not a repair.
 
-Active feedback links its owner and acceptance. Promote stable rules to this
-guide, then remove closed historical prose from the active index while retaining
-its reviewed Git revision. Comparative ratings use distinct pinned references
-and explicit static-review limits.
+The feedback index is an active ToDo register, not an assessment or archive.
+Use ID, categorical priority P1/P2/P3, a local owner link and an observable
+closure criterion. P1 blocks correctness, P2 is material, and P3 is minor.
+Remove an item when its criterion passes; do not retain CLOSED rows.
+
+Ratings and comparative research stay outside the repository. Stable practices
+belong in this guide. Execution evidence belongs in artifacts, not in feedback.
 
 Pure source policies: [input inventory](../atf-governance/src/main/java/com/atf/governance/evidence/EvidenceInputRules.java)
 and [edition parity](../atf-governance/src/main/java/com/atf/governance/documentation/EditionParityRules.java).

@@ -3,7 +3,7 @@
 ATF maps neutral events into the published Reporting API. It supplies full comparisons, measured evidence and original failures; the shared library owns Extent and every asset. Each retained file is named `extent-report.html` so the audit artifact is recognisable without inspecting a generic index file.
 
 `ReportRun.REPORT_FILE_NAME` is the consumer source of truth for the filename;
-`atf.yaml` records the same value as the reviewable external contract. A change
+`config/atf.yaml` records the same value as the reviewable external contract. A change
 must update both the adapter proof and the artifact guidance.
 
 ```mermaid

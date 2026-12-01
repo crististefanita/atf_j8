@@ -83,6 +83,12 @@ public final class ReportAdapterTest {
     }
 
     @Test public void theLibraryPreviewRemainsBoundedAndAnEmptyUiTestCannotPass() throws Exception {
+        Path root = RunConfiguration.findRoot();
+        Path yaml = root.resolve("config/atf.yaml");
+        Assertions.assertEquals(yaml, atf.reporting.configuration.AtfReportConfigurationLoader.discover(root.resolve("atf-reporting/src/test")));
+        var loaded = atf.reporting.configuration.AtfReportConfigurationLoader.load(yaml);
+        Assertions.assertEquals(root.resolve("artifacts/runs"), loaded.outputDirectory(), "YAML under config must keep project-relative output");
+        Assertions.assertEquals(ReportRun.REPORT_FILE_NAME, loaded.fileName());
         Assertions.assertEquals(240, ReportingSettings.defaults().assertionMaxDisplayCharacters());
         String full = "full-observation-".repeat(50);
         var run = new ReportRun(configuration(), "Reporting component");

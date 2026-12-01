@@ -11,10 +11,14 @@ a browser; an unknown ui-prefixed property identifies the misspelled setting.
 | ui.timeout.seconds | 20 | 1..300 seconds |
 | ui.viewport.width | 1440 | 320..3840 CSS pixels |
 | ui.viewport.height | 900 | 200..2160 CSS pixels |
-| ui.browser.binary | blank | Optional existing browser file |
-| ui.driver.binary | blank | Optional Selenium driver file |
+| ui.browser.binary | not set | Optional existing browser file |
+| ui.driver.binary | not set | Optional Selenium driver file |
 | app.base.url | https://practicesoftwaretesting.com | HTTP(S), without embedded credentials |
 | reports.directory | artifacts/runs | Project-relative or explicitly absolute output |
+
+Optional binary keys are absent from the default file. JVM overrides
+`-Dui.browser.binary` and `-Dui.driver.binary` remain available for explicitly
+prepared executables. A missing key and a blank value have the same meaning.
 
 Relative paths resolve from the captured project root. Relative output cannot
 escape it through parent traversal. The optional atf.project.root JVM property
@@ -29,7 +33,7 @@ selects that root explicitly when launching outside its hierarchy.
 | Entire setup callback or OS process termination | No whole-callback deadline is claimed |
 
 Each validation captures a complete viewport PNG.
-The [Reporting configuration](../atf.yaml) preserves the 240-character preview;
+The [Reporting configuration](../config/atf.yaml) preserves the 240-character preview;
 full comparisons reach the library before presentation.
 
 ## One admission boundary

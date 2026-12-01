@@ -7,7 +7,7 @@ It is the J0 publication also consumed by J1; ATF preserves both original files.
 |---|---|
 | [JAR](atf-reporting-1.0.0-j27.jar) | Standalone renderer, contracts and embedded assets |
 | [POM](atf-reporting-1.0.0-j27.pom) | Exact transitive dependency declaration |
-| [Provenance](../library-provenance.json) | Coordinates, SHA-256 and original producer package evidence |
+| [Provenance](library-provenance.json) | Coordinates, SHA-256 and original producer package evidence |
 
 The root validate phase prepares this pair in target/published-reporting. A project-local file repository resolves that publication without replacing a JAR already in use by another consumer.
 The local com.atf:atf-reporting module is the consumer adapter, not another renderer.
@@ -25,3 +25,6 @@ Git preserves the published POM as exact bytes through an explicit -text attribu
 Automatic Reporting discovery checks `atf.yaml/yml` and `config/atf.yaml/yml` at each ancestor; explicit paths retain priority. With YAML inside `config`, `reporting.extent.outputDirectoryBase: project` keeps output under the project.
 
 J0 owns library code, tests and [feedback](https://github.com/crististefanita/atf_j0/blob/main/docs/feedback/ATF_Reporting_Feedback.md).
+
+The manifest belongs only at lib/library-provenance.json. Recorded jar/pom
+paths stay relative to the project root; relocation preserves original bytes.

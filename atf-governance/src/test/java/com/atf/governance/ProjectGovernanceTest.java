@@ -54,7 +54,10 @@ public final class ProjectGovernanceTest {
     }
 
     @Test public void thePhysicalReportingPairMatchesItsRecordedProvenance() throws Exception {
-        Path root = RunConfiguration.findRoot(); var libraries = new ObjectMapper().readTree(root.resolve("library-provenance.json").toFile()).path("libraries");
+        Path root = RunConfiguration.findRoot();
+        Assertions.assertFalse(Files.exists(root.resolve("library-provenance.json")), "LAYOUT: Repair hint: provenance belongs only in lib/library-provenance.json.");
+        Assertions.assertFalse(Files.exists(root.resolve("atf.yaml")), "LAYOUT: Repair hint: Reporting YAML belongs only in config/atf.yaml.");
+        var libraries = new ObjectMapper().readTree(root.resolve("lib/library-provenance.json").toFile()).path("libraries");
         Assertions.assertEquals(1, libraries.size(), "Repair hint: ATF consumes only the standalone Reporting pair.");
         var library = libraries.get(0);
         for (String kind : List.of("jar", "pom")) {
@@ -66,7 +69,7 @@ public final class ProjectGovernanceTest {
             Assertions.assertNotNull(jar.getEntry("atf/reporting/ui/UiExtentReportSession.class"));
             Assertions.assertTrue(jar.stream().noneMatch(entry -> entry.getName().startsWith("com/atf/")));
         }
-        Assertions.assertTrue(Files.readString(root.resolve("atf.yaml")).contains("assertionMaxDisplayCharacters: 240"), "Repair hint: preserve the library's 240-character default preview; full values belong in the audit.");
+        Assertions.assertTrue(Files.readString(root.resolve("config/atf.yaml")).contains("assertionMaxDisplayCharacters: 240"), "Repair hint: preserve the library's 240-character default preview; full values belong in the audit.");
         Path loaded = Path.of(atf.reporting.ui.UiExtentReportSession.class.getProtectionDomain().getCodeSource().getLocation().toURI());
         Assertions.assertTrue(Files.isRegularFile(loaded), "LIBRARY-ORIGIN: Repair hint: load the published JAR, not a copied classes directory.");
         Assertions.assertEquals(library.path("jarSha256").asText(), java.util.HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(loaded))), "LIBRARY-ORIGIN: Repair hint: the runtime JAR must match the recorded local pair.");
@@ -89,7 +92,7 @@ public final class ProjectGovernanceTest {
                 Path relative = root.relativize(path);
                 return java.util.stream.StreamSupport.stream(relative.spliterator(), false).noneMatch(part ->
                         List.of("target", ".git", "current", "runs").contains(part.toString()))
-                        && !relative.toString().startsWith("lib") && !relative.toString().equals("library-provenance.json")
+                        && !relative.toString().startsWith("lib")
                         && !(relative.toString().replace('\\', '/').startsWith("artifacts/reports/accepted/")
                                 && relative.getFileName().toString().equals("native-results.xml"))
                         && !relative.toString().endsWith(".html");
@@ -124,7 +127,7 @@ public final class ProjectGovernanceTest {
 
     @Test public void extentArtifactAndAuditMarkersRemainExplicit() throws Exception {
         Path root = RunConfiguration.findRoot();
-        Assertions.assertTrue(Files.readString(root.resolve("atf.yaml")).contains("fileName: extent-report.html"), "REPORT-NAME: Repair hint: keep the configured artifact name explicit as extent-report.html.");
+        Assertions.assertTrue(Files.readString(root.resolve("config/atf.yaml")).contains("fileName: extent-report.html"), "REPORT-NAME: Repair hint: keep the configured artifact name explicit as extent-report.html.");
         String reportRun = Files.readString(root.resolve("atf-reporting/src/main/java/com/atf/reporting/ReportRun.java"));
         Assertions.assertTrue(reportRun.contains("REPORT_FILE_NAME = \"extent-report.html\""), "REPORT-NAME: Repair hint: declare one stable Java source constant for the consumer artifact name.");
         Assertions.assertTrue(reportRun.contains(".fileName(REPORT_FILE_NAME)"), "REPORT-NAME: Repair hint: pass the stable source constant to the published renderer.");

@@ -20,7 +20,7 @@ public final class EvidenceInputRules {
         if (!Set.of("playwright", "selenium", "reporting-component").contains(scope)
                 || !version.matches("[A-Za-z0-9][A-Za-z0-9_.-]*"))
             throw new IllegalArgumentException("REPORT-SOURCE-SCOPE: Select an owned evidence scope and a published version.");
-        var paths = new TreeSet<>(List.of("pom.xml", "atf.yaml", "config/atf.properties", "library-provenance.json",
+        var paths = new TreeSet<>(List.of("pom.xml", "config/atf.yaml", "config/atf.properties", "lib/library-provenance.json",
                 "lib/atf-reporting-" + version + ".jar", "lib/atf-reporting-" + version + ".pom"));
         var modules = new ArrayList<>(List.of("atf-core", "atf-ui", "atf-reporting"));
         if (!scope.equals("reporting-component")) modules.addAll(List.of("atf-junit", "atf-tests", "atf-" + scope));

@@ -22,6 +22,10 @@ public final class ConfigurationTest {
         Assertions.assertEquals(Engine.SELENIUM, configuration.engine());
         Assertions.assertEquals(root.resolve("artifacts/runs"), configuration.reportDirectory());
         Assertions.assertEquals(1440, configuration.width()); Assertions.assertEquals(20, configuration.timeout().toSeconds());
+        Assertions.assertNull(configuration.browserBinary()); Assertions.assertNull(configuration.driverBinary());
+        var absent = RunConfiguration.from(root, settings());
+        var blank = settings(); blank.setProperty("ui.browser.binary", " "); blank.setProperty("ui.driver.binary", "");
+        Assertions.assertEquals(absent, RunConfiguration.from(root, blank), "Missing optional binaries and blank values must remain equivalent");
     }
 
     @Test public void malformedConfigurationNamesItsOwnedBoundary() {
