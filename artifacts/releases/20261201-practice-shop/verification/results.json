@@ -1,0 +1,389 @@
+{
+  "Status": "PASS",
+  "Scope": "DEFAULT_REACTOR_COMPONENTS_AND_GOVERNANCE",
+  "PortableCommand": "mvn -B -ntp verify",
+  "Editions": [
+    {
+      "Edition": "en",
+      "SourceCommit": "b9301842ad9b8dffc1e2ed170ceed0617ce49a8f",
+      "StartedAt": "2026-12-01T20:46:53.279915Z",
+      "FinishedAt": "2026-12-01T20:52:21.8080677Z",
+      "Command": "mvn -o -B -ntp -Dmaven.repo.local=C:/work/j8/cache/maven verify",
+      "ExitCode": 0,
+      "Tests": 109,
+      "Failures": 0,
+      "Errors": 0,
+      "Skipped": 0,
+      "Log": "verify-en.log",
+      "Native": [
+        {
+          "Path": "en/atf-api/TEST-com.atf.api.ApiEvidenceTest.xml",
+          "Class": "com.atf.api.ApiEvidenceTest",
+          "Tests": 5,
+          "Sha256": "17808f8deb1bcf1bc59383c43b228b22a07b8beaba5dc95d83c3ecd093c0f736"
+        },
+        {
+          "Path": "en/atf-core/TEST-com.atf.core.ConfigurationTest.xml",
+          "Class": "com.atf.core.ConfigurationTest",
+          "Tests": 7,
+          "Sha256": "33ca7f25270ae62eeb76a0e1c65526701ada06a4a8ad3267ff5e756b26dc9abb"
+        },
+        {
+          "Path": "en/atf-governance/TEST-com.atf.governance.ApplicationAlignmentTest.xml",
+          "Class": "com.atf.governance.ApplicationAlignmentTest",
+          "Tests": 2,
+          "Sha256": "147fca852e3e4e4dbcddc609c7fcbcbc47267875a5d3464ce14df2d0242a50a6"
+        },
+        {
+          "Path": "en/atf-governance/TEST-com.atf.governance.ArtifactReleaseTest.xml",
+          "Class": "com.atf.governance.ArtifactReleaseTest",
+          "Tests": 2,
+          "Sha256": "b94d6b7bd2740c5b02f3588acd2f738fbe1b5b1170f391804e8c54515c359e24"
+        },
+        {
+          "Path": "en/atf-governance/TEST-com.atf.governance.documentation.EditionParityRulesTest.xml",
+          "Class": "com.atf.governance.documentation.EditionParityRulesTest",
+          "Tests": 4,
+          "Sha256": "7e939ec94a06fe29a3d6ad5649f70ae936363ecff9e7adf6a9c91d00228b09e2"
+        },
+        {
+          "Path": "en/atf-governance/TEST-com.atf.governance.documentation.FeedbackRulesTest.xml",
+          "Class": "com.atf.governance.documentation.FeedbackRulesTest",
+          "Tests": 3,
+          "Sha256": "fffe03020e12985a474e9886cabac69323605f406266dd694330e5f1c0009914"
+        },
+        {
+          "Path": "en/atf-governance/TEST-com.atf.governance.documentation.MarkdownAnchorsTest.xml",
+          "Class": "com.atf.governance.documentation.MarkdownAnchorsTest",
+          "Tests": 3,
+          "Sha256": "a06953093a4f85993cb08900b570db4cb7906618a1cc799086948ca7001577b9"
+        },
+        {
+          "Path": "en/atf-governance/TEST-com.atf.governance.DocumentationRulesTest.xml",
+          "Class": "com.atf.governance.DocumentationRulesTest",
+          "Tests": 7,
+          "Sha256": "26f90b46dff635270262cd97bd0442981dc7f0be6bd72419c81f05f1c0a2faf4"
+        },
+        {
+          "Path": "en/atf-governance/TEST-com.atf.governance.evidence.EvidenceInputRulesTest.xml",
+          "Class": "com.atf.governance.evidence.EvidenceInputRulesTest",
+          "Tests": 4,
+          "Sha256": "50cdf7343af0157d8ced4ff601a6fae4aa4340ac7f6c5c2435e57f052eb54f24"
+        },
+        {
+          "Path": "en/atf-governance/TEST-com.atf.governance.GovernanceRulesTest.xml",
+          "Class": "com.atf.governance.GovernanceRulesTest",
+          "Tests": 9,
+          "Sha256": "667dd6f4bc771f4696c4fd65f972f3b616d7a05499f63c2863295669c6b3e086"
+        },
+        {
+          "Path": "en/atf-governance/TEST-com.atf.governance.JavaGovernanceTest.xml",
+          "Class": "com.atf.governance.JavaGovernanceTest",
+          "Tests": 5,
+          "Sha256": "ad37b310ed289270ab1f61f3e4f90ba1b941d0b581777c0b4e4cd0252b7426c2"
+        },
+        {
+          "Path": "en/atf-governance/TEST-com.atf.governance.ProjectGovernanceTest.xml",
+          "Class": "com.atf.governance.ProjectGovernanceTest",
+          "Tests": 11,
+          "Sha256": "702f57c371332756d26c3a6ee07b8818f7f2c6bf6ff89b057dfaedff3f38d3b4"
+        },
+        {
+          "Path": "en/atf-governance/TEST-com.atf.governance.TechnologyRulesTest.xml",
+          "Class": "com.atf.governance.TechnologyRulesTest",
+          "Tests": 4,
+          "Sha256": "dc9cb0e3a6cc7d39e01e5a06cc4749b9613cf0082c37d85e1335013c041aa870"
+        },
+        {
+          "Path": "en/atf-junit/TEST-com.atf.junit.JUnitAdapterTest.xml",
+          "Class": "com.atf.junit.JUnitAdapterTest",
+          "Tests": 11,
+          "Sha256": "a237a723d47950f8723e46fd42c9a1dd2387e6d3b6c26830b55fe2d1e34ff4d5"
+        },
+        {
+          "Path": "en/atf-playwright/TEST-com.atf.playwright.DurableTrafficTest.xml",
+          "Class": "com.atf.playwright.DurableTrafficTest",
+          "Tests": 1,
+          "Sha256": "df26f808945e2cef996f5c92abdbd98959d35612b54c194e4eaa453429217e67"
+        },
+        {
+          "Path": "en/atf-playwright/TEST-com.atf.playwright.NavigationTrafficTest.xml",
+          "Class": "com.atf.playwright.NavigationTrafficTest",
+          "Tests": 2,
+          "Sha256": "64e288a63253fb28fb0c88428f94041b07e3c2e13cd5afa6f213eeb0ff4a5350"
+        },
+        {
+          "Path": "en/atf-playwright/TEST-com.atf.playwright.ProviderTest.xml",
+          "Class": "com.atf.playwright.ProviderTest",
+          "Tests": 2,
+          "Sha256": "e940451df392c21dbc9fdd4a865fcd837ae21d26c32da7817fa28e95ff5a1b81"
+        },
+        {
+          "Path": "en/atf-rag/TEST-com.atf.rag.RagContractTest.xml",
+          "Class": "com.atf.rag.RagContractTest",
+          "Tests": 8,
+          "Sha256": "44ddb83c776f631040a3cf102c572584fb81883dedb08edb7c6e50b0807ee018"
+        },
+        {
+          "Path": "en/atf-reporting/TEST-com.atf.reporting.BrowserApiReportTest.xml",
+          "Class": "com.atf.reporting.BrowserApiReportTest",
+          "Tests": 2,
+          "Sha256": "93c8f80558225a90e01bf024c29e576e8dc13b226402840c69995dd2640e5e37"
+        },
+        {
+          "Path": "en/atf-reporting/TEST-com.atf.reporting.ReportAdapterTest.xml",
+          "Class": "com.atf.reporting.ReportAdapterTest",
+          "Tests": 4,
+          "Sha256": "fee4acc04dc8dc0c4d76d3a92b6ce5bec6001d83c919e856962115f9f635fe86"
+        },
+        {
+          "Path": "en/atf-selenium/TEST-com.atf.selenium.ProviderTest.xml",
+          "Class": "com.atf.selenium.ProviderTest",
+          "Tests": 2,
+          "Sha256": "78d6e85d3388843d98616e96c69a31b05030d234a9e5825b62ec2a6898a97bfb"
+        },
+        {
+          "Path": "en/atf-shop/TEST-com.atf.shop.flow.AccountStageTest.xml",
+          "Class": "com.atf.shop.flow.AccountStageTest",
+          "Tests": 1,
+          "Sha256": "bc7667158f26cb4ac3f0c1c6f81178ee7eb4b2bb592688062657b951818cf1f0"
+        },
+        {
+          "Path": "en/atf-shop/TEST-com.atf.shop.ShopContractTest.xml",
+          "Class": "com.atf.shop.ShopContractTest",
+          "Tests": 6,
+          "Sha256": "57d255b2afc1ca85af444af6909593fdbc2b64929909445001ddc82e3437f6a4"
+        },
+        {
+          "Path": "en/atf-ui/TEST-com.atf.ui.UiContractTest.xml",
+          "Class": "com.atf.ui.UiContractTest",
+          "Tests": 4,
+          "Sha256": "089b41931fb92f88f928e3216051c0b109291620854cf2a51af0f63a8afd7f1a"
+        }
+      ],
+      "Reports": [
+        {
+          "Role": "CONTROLLED_COMPONENT",
+          "Html": "en/atf-reporting/reporting/control-01/extent-report.html",
+          "Audit": "en/atf-reporting/reporting/control-01/audit.json"
+        },
+        {
+          "Role": "CONTROLLED_COMPONENT",
+          "Html": "en/atf-reporting/reporting/control-02/extent-report.html",
+          "Audit": "en/atf-reporting/reporting/control-02/audit.json"
+        },
+        {
+          "Role": "CONTROLLED_COMPONENT",
+          "Html": "en/atf-reporting/reporting/control-03/extent-report.html",
+          "Audit": "en/atf-reporting/reporting/control-03/audit.json"
+        },
+        {
+          "Role": "CONTROLLED_COMPONENT",
+          "Html": "en/atf-reporting/reporting/control-04/extent-report.html",
+          "Audit": "en/atf-reporting/reporting/control-04/audit.json"
+        },
+        {
+          "Role": "CONTROLLED_COMPONENT",
+          "Html": "en/atf-reporting/reporting/control-05/extent-report.html",
+          "Audit": "en/atf-reporting/reporting/control-05/audit.json"
+        },
+        {
+          "Role": "CONTROLLED_COMPONENT",
+          "Html": "en/atf-reporting/reporting/control-06/extent-report.html",
+          "Audit": "en/atf-reporting/reporting/control-06/audit.json"
+        }
+      ]
+    },
+    {
+      "Edition": "ro",
+      "SourceCommit": "f6ff767df2173683d4c0775e54064413f6774144",
+      "StartedAt": "2026-12-01T20:52:21.9068053Z",
+      "FinishedAt": "2026-12-01T20:59:33.2059005Z",
+      "Command": "mvn -o -B -ntp -Dmaven.repo.local=C:/work/j8/cache/maven verify",
+      "ExitCode": 0,
+      "Tests": 109,
+      "Failures": 0,
+      "Errors": 0,
+      "Skipped": 0,
+      "Log": "verify-ro.log",
+      "Native": [
+        {
+          "Path": "ro/atf-api/TEST-com.atf.api.ApiEvidenceTest.xml",
+          "Class": "com.atf.api.ApiEvidenceTest",
+          "Tests": 5,
+          "Sha256": "75b85cc9aa78d3fe1d23860da7f392bf0ed2459cf3bb2a48af796d6cf262a6a9"
+        },
+        {
+          "Path": "ro/atf-core/TEST-com.atf.core.ConfigurationTest.xml",
+          "Class": "com.atf.core.ConfigurationTest",
+          "Tests": 7,
+          "Sha256": "eae5586111d2fae28577e91701bc462d8f905115f969e13d1f24273c1ec1686a"
+        },
+        {
+          "Path": "ro/atf-governance/TEST-com.atf.governance.ApplicationAlignmentTest.xml",
+          "Class": "com.atf.governance.ApplicationAlignmentTest",
+          "Tests": 2,
+          "Sha256": "b5b9e340bd5dc43c82baca23dbd7b3a12815bc93656bb3a61fb802c3a7638bf8"
+        },
+        {
+          "Path": "ro/atf-governance/TEST-com.atf.governance.ArtifactReleaseTest.xml",
+          "Class": "com.atf.governance.ArtifactReleaseTest",
+          "Tests": 2,
+          "Sha256": "650f1e8ac6fed4a37b1da13228f4533d2e156fe721800e83992de89730f89854"
+        },
+        {
+          "Path": "ro/atf-governance/TEST-com.atf.governance.documentation.EditionParityRulesTest.xml",
+          "Class": "com.atf.governance.documentation.EditionParityRulesTest",
+          "Tests": 4,
+          "Sha256": "aede18076f9bea04fa1292493edb4152d046282febbbd8e860d19336b089b208"
+        },
+        {
+          "Path": "ro/atf-governance/TEST-com.atf.governance.documentation.FeedbackRulesTest.xml",
+          "Class": "com.atf.governance.documentation.FeedbackRulesTest",
+          "Tests": 3,
+          "Sha256": "6be55a8fd4f72c3aaf70f828f5c2a92d75dcba2fbada62c7823c1d30a8a41f14"
+        },
+        {
+          "Path": "ro/atf-governance/TEST-com.atf.governance.documentation.MarkdownAnchorsTest.xml",
+          "Class": "com.atf.governance.documentation.MarkdownAnchorsTest",
+          "Tests": 3,
+          "Sha256": "2791cf605858814acf006b429928d6d59afe0d7e4ad419563bef1abcb4a97ca9"
+        },
+        {
+          "Path": "ro/atf-governance/TEST-com.atf.governance.DocumentationRulesTest.xml",
+          "Class": "com.atf.governance.DocumentationRulesTest",
+          "Tests": 7,
+          "Sha256": "7eb06a56ee2364387b49c81b493cff110f0507cad5d75114d081125a1ba3d08a"
+        },
+        {
+          "Path": "ro/atf-governance/TEST-com.atf.governance.evidence.EvidenceInputRulesTest.xml",
+          "Class": "com.atf.governance.evidence.EvidenceInputRulesTest",
+          "Tests": 4,
+          "Sha256": "00ff3888e6025c8fe4540a8d4d2992d6976fab66fc3d5168feb96d66aa36965d"
+        },
+        {
+          "Path": "ro/atf-governance/TEST-com.atf.governance.GovernanceRulesTest.xml",
+          "Class": "com.atf.governance.GovernanceRulesTest",
+          "Tests": 9,
+          "Sha256": "c469496aba45a542ac4a8c8a8820ece166bc8298b7c104c929c97180efc51426"
+        },
+        {
+          "Path": "ro/atf-governance/TEST-com.atf.governance.JavaGovernanceTest.xml",
+          "Class": "com.atf.governance.JavaGovernanceTest",
+          "Tests": 5,
+          "Sha256": "1b44e0567a8e6677b612d363b40fb0984d230c785e234ceac6731e7acedd58f2"
+        },
+        {
+          "Path": "ro/atf-governance/TEST-com.atf.governance.ProjectGovernanceTest.xml",
+          "Class": "com.atf.governance.ProjectGovernanceTest",
+          "Tests": 11,
+          "Sha256": "ec583ffa9d358d0291ace21f2bfdb06534287ac567af294a1fbf59ca35924237"
+        },
+        {
+          "Path": "ro/atf-governance/TEST-com.atf.governance.TechnologyRulesTest.xml",
+          "Class": "com.atf.governance.TechnologyRulesTest",
+          "Tests": 4,
+          "Sha256": "0ac2d13b6bd5c92541593b950f0605e04b4811d8b78974abae7210527a012016"
+        },
+        {
+          "Path": "ro/atf-junit/TEST-com.atf.junit.JUnitAdapterTest.xml",
+          "Class": "com.atf.junit.JUnitAdapterTest",
+          "Tests": 11,
+          "Sha256": "502d5e4461e53b9748de0250c5b3f6fe76b2526fc425e299704328136b93abf6"
+        },
+        {
+          "Path": "ro/atf-playwright/TEST-com.atf.playwright.DurableTrafficTest.xml",
+          "Class": "com.atf.playwright.DurableTrafficTest",
+          "Tests": 1,
+          "Sha256": "86e0956b944dbb191a630fc8bfe3d5e7cd4d93388336b21f667346ffe4bcc60d"
+        },
+        {
+          "Path": "ro/atf-playwright/TEST-com.atf.playwright.NavigationTrafficTest.xml",
+          "Class": "com.atf.playwright.NavigationTrafficTest",
+          "Tests": 2,
+          "Sha256": "464e311c5d88135d9f5f285349b96367a2012669b970a5a01f1aa5bd98b734d7"
+        },
+        {
+          "Path": "ro/atf-playwright/TEST-com.atf.playwright.ProviderTest.xml",
+          "Class": "com.atf.playwright.ProviderTest",
+          "Tests": 2,
+          "Sha256": "b2c12299bc463e185ff594811a8b7563ffb9a3ed7489828f933146c506a8e1c6"
+        },
+        {
+          "Path": "ro/atf-rag/TEST-com.atf.rag.RagContractTest.xml",
+          "Class": "com.atf.rag.RagContractTest",
+          "Tests": 8,
+          "Sha256": "653acf68fa444c54c97aeba2c1bbead5e1fd0d52a8a4e903ed0540cbd6e03c24"
+        },
+        {
+          "Path": "ro/atf-reporting/TEST-com.atf.reporting.BrowserApiReportTest.xml",
+          "Class": "com.atf.reporting.BrowserApiReportTest",
+          "Tests": 2,
+          "Sha256": "73d178f29bd2da2955320dbbe2e54c58b1ae69e09c392d1effecb3b0d001d391"
+        },
+        {
+          "Path": "ro/atf-reporting/TEST-com.atf.reporting.ReportAdapterTest.xml",
+          "Class": "com.atf.reporting.ReportAdapterTest",
+          "Tests": 4,
+          "Sha256": "ffef535f0c264b44864b767f355c1fbe6345fe4c0a5296a3b0bc5d1c79eada50"
+        },
+        {
+          "Path": "ro/atf-selenium/TEST-com.atf.selenium.ProviderTest.xml",
+          "Class": "com.atf.selenium.ProviderTest",
+          "Tests": 2,
+          "Sha256": "9078af994cc88d74121ca9486fe85f89c425c3b3d9468ae7a2d749e5e522c515"
+        },
+        {
+          "Path": "ro/atf-shop/TEST-com.atf.shop.flow.AccountStageTest.xml",
+          "Class": "com.atf.shop.flow.AccountStageTest",
+          "Tests": 1,
+          "Sha256": "e8ff14d4e79a495b53a198bbac4fb1073fe3f82c743d70df4e1bd7afa9b2a2ba"
+        },
+        {
+          "Path": "ro/atf-shop/TEST-com.atf.shop.ShopContractTest.xml",
+          "Class": "com.atf.shop.ShopContractTest",
+          "Tests": 6,
+          "Sha256": "a35cab815d80450ecc1b121e7adb4e0a3635cc8d77b4957c99c00aedef4e59db"
+        },
+        {
+          "Path": "ro/atf-ui/TEST-com.atf.ui.UiContractTest.xml",
+          "Class": "com.atf.ui.UiContractTest",
+          "Tests": 4,
+          "Sha256": "ea1a82ae89c1a09a1c32206557b15201aa49d483d87e7d2427bc033247aeb4d2"
+        }
+      ],
+      "Reports": [
+        {
+          "Role": "CONTROLLED_COMPONENT",
+          "Html": "ro/atf-reporting/reporting/control-01/extent-report.html",
+          "Audit": "ro/atf-reporting/reporting/control-01/audit.json"
+        },
+        {
+          "Role": "CONTROLLED_COMPONENT",
+          "Html": "ro/atf-reporting/reporting/control-02/extent-report.html",
+          "Audit": "ro/atf-reporting/reporting/control-02/audit.json"
+        },
+        {
+          "Role": "CONTROLLED_COMPONENT",
+          "Html": "ro/atf-reporting/reporting/control-03/extent-report.html",
+          "Audit": "ro/atf-reporting/reporting/control-03/audit.json"
+        },
+        {
+          "Role": "CONTROLLED_COMPONENT",
+          "Html": "ro/atf-reporting/reporting/control-04/extent-report.html",
+          "Audit": "ro/atf-reporting/reporting/control-04/audit.json"
+        },
+        {
+          "Role": "CONTROLLED_COMPONENT",
+          "Html": "ro/atf-reporting/reporting/control-05/extent-report.html",
+          "Audit": "ro/atf-reporting/reporting/control-05/audit.json"
+        },
+        {
+          "Role": "CONTROLLED_COMPONENT",
+          "Html": "ro/atf-reporting/reporting/control-06/extent-report.html",
+          "Audit": "ro/atf-reporting/reporting/control-06/audit.json"
+        }
+      ]
+    }
+  ]
+}
