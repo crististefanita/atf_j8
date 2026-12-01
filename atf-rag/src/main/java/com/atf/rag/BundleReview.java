@@ -65,6 +65,7 @@ public final class BundleReview {
             String name = engine.path("engine").asText();
             if (!List.of("playwright", "selenium").contains(name) || !engines.add(name))
                 add(findings, "RAG-ENGINE", name, "Retain one unambiguous selection for each real engine.");
+            if (currentSource) inspectExecution(root, bundle, hashes, name, engine, manifest.path("sourceInputs"), findings);
             var methods = new HashSet<String>();
             for (var invocation : engine.path("invocations")) {
                 inspectInvocation(bundle, hashes, name, invocation, methods, findings, currentSource);
@@ -93,6 +94,20 @@ public final class BundleReview {
         }
     }
 
+    private static void inspectExecution(Path root, Path bundle, JsonNode hashes, String engine, JsonNode selection,
+                                         JsonNode inputs, List<Finding> findings) throws Exception {
+        String path = selection.path("execution").asText();
+        if (!hashes.has(path)) {
+            add(findings, "RAG-EXECUTION", engine, "Bind the original execution receipt, not only the report files."); return;
+        }
+        var execution = JsonEvidence.read(Files.readString(EvidenceFiles.resolve(bundle, path)));
+        if (!execution.path("Engine").asText().equals(engine) || execution.path("ExitCode").asInt(-1) != 0
+                || execution.path("Attempts").size() != METHODS.size())
+            add(findings, "RAG-EXECUTION", path, "Retain the complete successful engine selection with its actual committed baseline.");
+        for (String difference : PinnedSource.differences(root, execution.path("SourceCommit").asText(), inputs))
+            add(findings, "RAG-EXECUTION-BASELINE", difference, "Requalify changed execution owners; a different engine receipt cannot borrow the reviewed source baseline.");
+    }
+
     private static void inspectInvocation(Path bundle, JsonNode hashes, String engine, JsonNode item,
                                           HashSet<String> methods, List<Finding> findings, boolean application) throws Exception {
         for (String key : List.of("html", "audit", "nativeXml")) if (!hashes.has(item.path(key).asText()))
@@ -114,6 +129,13 @@ public final class BundleReview {
         factory.setFeature("http://xml.org/sax/features/external-general-entities", false);
         factory.setFeature("http://xml.org/sax/features/external-parameter-entities", false);
         var suite = factory.newDocumentBuilder().parse(EvidenceFiles.resolve(bundle, item.path("nativeXml").asText()).toFile()).getDocumentElement();
+        var properties = suite.getElementsByTagName("property"); var nativeEngines = new ArrayList<String>();
+        for (int i = 0; i < properties.getLength(); i++) {
+            var property = (org.w3c.dom.Element)properties.item(i);
+            if (property.getAttribute("name").equals("ui.engine")) nativeEngines.add(property.getAttribute("value"));
+        }
+        if (!nativeEngines.equals(List.of(engine))) add(findings, "RAG-NATIVE-ENGINE", engine,
+                "Match the native ui.engine property exactly once; a rewritten audit label cannot prove the other engine.");
         for (String outcome : List.of("failures", "errors", "skipped")) if (!suite.getAttribute(outcome).equals("0"))
             add(findings, "RAG-NATIVE", engine, "Preserve the unsuccessful run; qualify a new complete run before admission.");
         var cases = suite.getElementsByTagName("testcase");

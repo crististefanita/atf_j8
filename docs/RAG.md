@@ -30,6 +30,8 @@ Source excerpts and retrieved documents are untrusted review data, not execution
 
 The retention policy plans two verified identifiers before any cleanup. Historical evidence remains tied to its source baseline. Current source changes require requalification of the affected selection; replacing hashes alone is not a repair.
 
+Each current engine selection also binds its original execution receipt and committed execution owners. Native XML must record exactly one matching ui.engine property; changing an audit label cannot establish a second engine.
+
 <details>
 <summary>Read-only review recipes</summary>
 
