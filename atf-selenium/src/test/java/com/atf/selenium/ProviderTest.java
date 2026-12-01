@@ -9,6 +9,16 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 public final class ProviderTest {
+    @Test public void actionBudgetDoesNotShortenTheLifecycleTransportReadBudget() {
+        var configuration = new RunConfiguration(Path.of("."), Engine.SELENIUM, true, Duration.ofSeconds(2),
+                800, 600, URI.create("https://example.invalid"), null, null, Path.of("target"));
+        var client = SeleniumProvider.clientConfiguration(configuration);
+        Assertions.assertEquals(Duration.ofSeconds(2), client.connectionTimeout());
+        Assertions.assertEquals(org.openqa.selenium.remote.http.ClientConfig.defaultConfig().readTimeout(), client.readTimeout(),
+                "The UI observation budget must not become the session creation or quit deadline");
+        Assertions.assertTrue(client.readTimeout().compareTo(configuration.timeout()) > 0);
+        Assertions.assertFalse(SeleniumProvider.driverService(configuration).isRunning());
+    }
     @Test public void providerIdentityAndWrongEngineAdmissionDoNotLaunchABrowser() {
         var provider = new SeleniumProvider(); Assertions.assertEquals(Engine.SELENIUM, provider.engine());
         var configuration = new RunConfiguration(Path.of("."), Engine.PLAYWRIGHT, true, Duration.ofSeconds(1),

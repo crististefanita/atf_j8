@@ -82,6 +82,9 @@ a folosit o pereche Chrome/driver existentă și compatibilă. Duratele native d
 
 ## Revizie inginerească — 2026-12-01
 
+Revizia de mai jos descrie incrementul anterior; noua revizie a stabilității
+urmează cu timpi observați separat și limite de randare.
+
 | Axă | Notă / 100 | Baza revizuită |
 |---|---|---|
 | Migrare JUnit | 97 | Controale native pentru eșec/abandon/dezactivare/repetare și metoda existentă pe ambele motoare |
@@ -93,3 +96,64 @@ a folosit o pereche Chrome/driver existentă și compatibilă. Duratele native d
 
 Notele sunt aprecieri inginerești bazate pe dovezile revizuite. Verificările
 structurale trecute nu certifică lizibilitatea fiecărei diagrame randate sau întregul comportament business.
+
+## Revizia pornirii, lifecycle-ului și auditului
+
+| ID | Constatare și corecție | Stare | Acceptanță |
+|---|---|---|---|
+| F-030 | Durata nativă ascundea costurile setup/body/teardown; fork-urile implicite puteau avea fiecare heap maxim de 2.24 GiB | ÎNCHIS | Păstrează timpii fazelor; limitează fiecare fork la 512 MiB și un singur proces, cu verificare nativă și controale negative |
+| F-031 | Achiziția browser-ului putea instala browsere SDK și ignora bugetul acțiunilor la lansare/transport | ÎNCHIS | Cere browsere Playwright pregătite; limitează lansarea, serviciul driver și conectarea; păstrează bugetul SDK de citire pentru crearea/închiderea sesiunii |
+| F-032 | Abandonul inițializării putea deveni SKIP nativ, deși raportul arăta inițializare eșuată | ÎNCHIS | Launcher-ul respinge inițializarea abandonată și păstrează cauza; presupunerile consumatorului după inițializare rămân abandonuri |
+| F-033 | Numele helper-ului de produs sugera o singură verificare, dar valida și ruta și acțiunea disponibilă | ÎNCHIS | Numește clar contractul detaliilor; păstrează metoda, cele patru comparații, neutralitatea și testul concis |
+| F-034 | Teardown-ul reușit avea timp măsurat, dar nu și observația explicită a eliberării browser-ului | ÎNCHIS | Publică eliberarea doar după închiderea efectivă; păstrează erorile originale și diagnosticările de raportare distincte |
+| F-035 | La 1100 px tabelul intern Actions are scroll orizontal în renderer-ul selectat | DESCHIS — PRODUCĂTOR | Reprodus prin Debug UI doar în citire, în TAB MCP; păstrează dovezile complete și repară tabelul la responsabilul renderer-ului publicat |
+
+Baza observată în raportul Playwright acceptat: SETUP 107.511 s,
+TEST BODY 13.464 s și TEARDOWN 116.329 s. Captura/publicarea corpului erau
+raportate separat ca 5.711 s/6.925 s. Valorile stabilesc unde s-a consumat timpul;
+nu demonstrează că doar dimensionarea heap-ului a cauzat întârzierea.
+
+La 1100 px pagina încape, dar tabelul acțiunilor are 456 px într-o secțiune mai
+îngustă și afișează scrollbar. Consola nu avea erori. Nu acceptăm o copie CSS,
+ascunderea comparațiilor sau scurtarea valorilor ca reparație. Revizia afișării
+este independentă de acceptanța funcțională trecută.
+
+## Dovezile incrementului curent
+
+Verificarea acoperă 51 de teste distincte de componentă/guvernanță și metoda
+existentă a aplicației per motor. Cele 22 de verificări de guvernanță rulează în
+ambele ediții; auditul pereche păstrează aceleași 21 de căi Markdown menținute.
+
+| Motor | Durată nativă anterioară | Durată nativă nouă | SETUP / BODY / TEARDOWN noi |
+|---|---|---|---|
+| Playwright | 257.169 s | 59.975 s | 36.909 / 3.244 / 20.922 s |
+| Selenium | 80.232 s | 58.119 s | 12.498 / 9.022 / 31.189 s |
+
+Fiecare motor a executat aceeași metodă existentă cu patru comparații trecute,
+fără omiteri. Duratele native și cele de fază au limite de măsurare diferite;
+o rulare observată nu demonstrează performanță repetabilă sau o cauză unică.
+Închiderea Selenium rămâne aproximativ 31 s și trebuie păstrată vizibilă.
+
+O rulare intermediară Selenium a eșuat la quit când bugetul de acțiune de 20 s
+a fost aplicat și citirii transportului. Corecția păstrează bugetul SDK de citire,
+separat de observarea UI. Proba de componentă împiedică reapariția acestei
+cuplări; eșecul nu a fost transformat în PASS, omitere sau retry automat.
+
+Pachetele acceptate păstrează HTML/XML originale și hash-urile surselor runtime.
+Revizia vizuală folosește exclusiv TAB MCP și inspectorul separat doar în citire.
+La 1100 px, tabelul de 456 px depășește containerul de aproximativ 440 px.
+F-035 rămâne deschis; verdictul funcțional nu califică întregul renderer.
+
+| Axă | Notă / 100 | Baza și limita |
+|---|---|---|
+| Lifecycle JUnit | 98 | Cauza nativă, abandonul inițializării și eliberarea sunt verificate prin launcher |
+| Auditabilitatea raportării | 98 | Oracol independent, patru comparații, eliberare reală și surse runtime legate de dovezi |
+| Guvernanța codului | 97 | Controale negative pentru memorie, runner, responsabilități și dovezi învechite |
+| Documentație EN/RO | 96 | 21 de căi pereche, limite explicite și contractul de afișare de referință |
+| Portabilitate | 96 | Valori relative, browsere pregătite și inspector extern fără dependență runtime |
+| Stabilitate operațională | 94 | Ambele motoare trec; o singură observație mai rapidă și închidere Selenium încă de circa 31 s |
+| Lizibilitate Extent la 1100 px | 88 | Ierarhie și comparații clare; scroll intern Actions încă prezent |
+
+Notele descriu domeniul revizuit, nu certifică întreaga aplicație sau biblioteca
+partajată. Creșterea următoare de lizibilitate depinde de remedierea F-035 la
+producător și de o nouă inspecție vizuală a artefactului original.

@@ -10,10 +10,10 @@ folosește un port de componentă înregistrat și JAR-ul publicat
 independentă a artefactului rămân autoritatea; acest HTML este o copie lizibilă.
 
 Referințele autoritare sunt [testul de componentă](../../../../atf-reporting/src/test/java/com/atf/reporting/ReportAdapterTest.java)
-și [contractul de raportare](../../../../docs/Reporting.md). O dovadă nativă
-Surefire este produsă sub `target` în timpul verificării; nu este încorporată în
-acest snapshot.
+și [contractul de raportare](../../../../docs/Reporting.md).
+[XML-ul nativ](native-results.xml) original este păstrat lângă HTML-ul selectat.
 
-[Dovada de verificare](verification.json) leagă octeții HTML-ului și ai testului
-sursă de rezultatele componentei Jupiter. Guvernanța respinge hash-urile învechite.
+[Dovada de verificare](verification.json) leagă HTML-ul, XML-ul nativ, testul și
+sursele runtime deținute de rezultatele componentei Jupiter. Guvernanța respinge
+hash-urile învechite. Închiderea reușită apare ca pas explicit de eliberare.
 Snapshot-ul a fost regenerat cu Reporting 1.0.0-j27 la 2026-12-01.

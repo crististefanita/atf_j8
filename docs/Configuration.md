@@ -20,8 +20,15 @@ Căile relative se rezolvă din rădăcina capturată a proiectului. Rezultatul 
 nu poate ieși prin directoare părinte. Proprietatea JVM opțională atf.project.root
 selectează explicit rădăcina când lansarea are loc din afara ierarhiei sale.
 
-Apelurile SDK și observarea navigării au așteptări limitate pe apel, nu un termen
-pentru întreaga suită. Fiecare validare capturează PNG-ul întregului viewport.
+| Limită | Buget |
+|---|---|
+| Lansare Playwright | Timeout-ul UI capturat |
+| Pornire serviciu Selenium și stabilirea conexiunii | Timeout-ul UI capturat |
+| Observări UI normale | Timeout-ul UI capturat |
+| Citire transport Selenium, inclusiv creare sesiune și quit | Bugetul SDK de citire; independent de timeout-ul acțiunilor |
+| Întregul callback de inițializare sau oprirea proceselor OS | Nu se pretinde un termen pentru întregul callback |
+
+Fiecare validare capturează PNG-ul întregului viewport.
 [Configurarea Reporting](../atf.yaml) păstrează previzualizarea de 240 de caractere;
 comparațiile complete ajung la bibliotecă înainte de prezentare.
 
@@ -40,12 +47,12 @@ mvn -B -ntp -Pui '-Dui.engine=selenium' '-Dui.browser.binary=<browser-file>' '-D
 
 Păstrează căile specifice mașinii în suprascrieri locale, nu în valorile menținute.
 
-Când reutilizezi un Chromium existent, oprește descărcările SDK automate în acel
-shell și transmite executabilul explicit. Pregătirea browser-ului precede
-timeout-ul operațiunilor UI; acel timeout nu limitează instalarea SDK-ului.
+Testele Playwright cer executabile de browser pregătite. Furnizorul oprește
+instalarea automată doar în procesul driver pe care îl deține; nu schimbă
+mediul shell-ului. Pregătește Chromium prin comanda din [testare](Testing.md)
+sau transmite explicit un executabil existent.
 
 ```powershell
-$env:PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD='1'
 mvn -B -ntp -Pui '-Dui.engine=playwright' '-Dui.browser.binary=<browser-file>' verify
 ```
 

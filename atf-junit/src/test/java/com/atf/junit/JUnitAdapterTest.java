@@ -18,6 +18,19 @@ import org.junit.platform.launcher.listeners.SummaryGeneratingListener;
 import org.junit.platform.launcher.listeners.TestExecutionSummary;
 
 public final class JUnitAdapterTest {
+    @Test public void anAbortedBrowserInitializationCannotDisguiseSetupFailureAsSkip() throws Exception {
+        RecordingPort.closed = 0; RecordingPort.rejectCleanup = false;
+        LifecycleFixtures.AbortedSetupProbe.original = new org.opentest4j.TestAbortedException("initialization abort");
+        LifecycleFixtures.AbortedSetupProbe.bodyExecuted = false;
+        var observed = execute(LifecycleFixtures.AbortedSetupProbe.class, false);
+        Assertions.assertEquals(1, observed.getTestsFailedCount());
+        Assertions.assertEquals(0, observed.getTestsAbortedCount());
+        var failure = observed.getFailures().getFirst().getException();
+        Assertions.assertTrue(failure.getMessage().contains("UI-SETUP"));
+        Assertions.assertSame(LifecycleFixtures.AbortedSetupProbe.original, failure.getCause());
+        Assertions.assertFalse(LifecycleFixtures.AbortedSetupProbe.bodyExecuted);
+        Assertions.assertEquals(0, RecordingPort.closed);
+    }
     @Test public void consumerLifecycleFailuresRemainNativeFailuresAndCloseTheBrowser() throws Exception {
         RecordingPort.closed = 0; RecordingPort.rejectCleanup = false;
         LifecycleFixtures.BeforeEachProbe.bodyExecuted = false;
@@ -54,7 +67,8 @@ public final class JUnitAdapterTest {
         var aborted = execute(SkipProbe.class, false);
         Assertions.assertEquals(1, aborted.getTestsAbortedCount());
         Assertions.assertEquals(0, aborted.getTotalFailureCount());
-        Assertions.assertEquals(2, RecordingPort.closed);
+        Assertions.assertEquals(1, execute(LifecycleFixtures.BeforeEachAbortProbe.class, false).getTestsAbortedCount());
+        Assertions.assertEquals(3, RecordingPort.closed);
     }
 
     @Test public void parallelExecutionFailsBeforeAcquiringAReportOrBrowser() throws Exception {
@@ -123,6 +137,10 @@ public final class JUnitAdapterTest {
                     var document = org.jsoup.Jsoup.parse(Files.readString(reports.getFirst()));
                     Assertions.assertTrue(document.select("#test-view .badge").stream().anyMatch(node -> node.text().equals("junit")),
                             "REPORT-RUNNER: Repair hint: publish the normalized junit badge in the original Tests view.");
+                    boolean completedRelease = !RecordingPort.rejectCleanup && probe != SetupProbe.class
+                            && probe != LifecycleFixtures.AbortedSetupProbe.class;
+                    Assertions.assertEquals(completedRelease, document.select("#test-view").text().contains("AND Release configured browser"),
+                            "REPORT-CLEANUP: Repair hint: publish successful resource release only after the actual close returns.");
                 }
             }
             return summary;

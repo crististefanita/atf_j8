@@ -36,10 +36,13 @@ public final class UiTestExtension implements BeforeAllCallback, BeforeEachCallb
             current.actions = new UiActions(current.engine, report, current.configuration.timeout());
             report.ready(current.engine.description());
         } catch (RuntimeException | Error failure) {
-            current.setupFailure = failure;
-            try { report.failure("Browser setup failed; test body was not executed", failure, null); }
-            catch (RuntimeException | Error diagnostic) { preserve(failure, diagnostic); }
-            throw failure;
+            Throwable primary = failure instanceof TestAbortedException
+                    ? new IllegalStateException("UI-SETUP: Browser initialization was aborted before a valid session existed", failure) : failure;
+            current.setupFailure = primary;
+            try { report.failure("Browser setup failed; test body was not executed", primary, null); }
+            catch (RuntimeException | Error diagnostic) { preserve(primary, diagnostic); }
+            if (primary instanceof Error error) throw error;
+            throw (RuntimeException) primary;
         }
     }
 
@@ -65,12 +68,15 @@ public final class UiTestExtension implements BeforeAllCallback, BeforeEachCallb
             }
             try { current.report.beginCleanup(primary != null ? Outcome.FAIL : aborted ? Outcome.SKIP : Outcome.PASS); }
             catch (RuntimeException | Error failure) { primary = preserve(primary, failure); }
-            if (current.engine != null) try { current.engine.close(); }
+            boolean released = false;
+            if (current.engine != null) try { current.engine.close(); released = true; }
             catch (RuntimeException | Error failure) {
                 primary = preserve(primary, failure);
                 try { current.report.failure("Browser cleanup failed", failure, null); }
                 catch (RuntimeException | Error diagnostic) { preserve(primary, diagnostic); }
             }
+            if (released) try { current.report.released(current.configuration.engine().id()); }
+            catch (RuntimeException | Error diagnostic) { primary = preserve(primary, diagnostic); }
             try {
                 Outcome requested = primary != null ? Outcome.FAIL : aborted ? Outcome.SKIP : Outcome.PASS;
                 if (current.report.finish(requested) == Outcome.FAIL && primary == null)

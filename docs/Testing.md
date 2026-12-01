@@ -51,11 +51,14 @@ folosesc doar contractul UI comun.
 | Un produs din catalog are nume | Numele primului produs vizibil |
 | Detaliile produsului au fost accesate | Ruta curentă începe cu /product/ |
 | Numele selectat este păstrat | Numele din detaliu coincide cu cel capturat din catalog |
-| Acțiunea de detaliu este disponibilă | Acțiunea vizibilă afișează Add to cart |
+| Acțiunea de cumpărare este vizibilă | Textul afișat al acțiunii este Add to cart |
 
 Scenariul citește catalogul public. Nu dovedește acoperirea întregii aplicații.
 Porturile de componentă izolează comportamentul framework-ului; nu înlocuiesc
 aplicația publicată.
+
+Comparația acțiunii de cumpărare verifică textul afișat. Nu stabilește
+disponibilitatea stocului, un control activ sau o cumpărare încheiată.
 
 ## Validare înaintea achiziției browser-ului
 
@@ -67,7 +70,8 @@ păstrează cauza originală și disting succesul, abandonul și eșecul.
 | Eveniment nativ | Rezultat în raport | Acceptanță |
 |---|---|---|
 | Comparație și curățare reușite | PASS | Invocarea nativă reușește |
-| Abandon Jupiter intenționat | SKIP | Invocarea nativă este abandonată |
+| Abandon Jupiter intenționat după inițializarea browser-ului | SKIP | Invocarea nativă este abandonată |
+| Inițializare browser abandonată | FAIL | Cauza originală rămâne; nicio sesiune validă nu a fost achiziționată |
 | Eroare setup/body, lipsă comparație sau eroare cleanup | FAIL | Invocarea nativă eșuează |
 | Test dezactivat | Fără artefact | Jupiter îl omite înaintea alocării resurselor |
 
@@ -75,6 +79,11 @@ JUnit Jupiter 5.13.4 și Platform 1.13.4 sunt aliniate prin JUnit BOM.
 Surefire 3.5.3 selectează furnizorul JUnit Platform. Controalele componentei folosesc
 launcher-ul real cu porturi de înregistrare; observațiile descriu comportamentul
 framework-ului și nu stabilesc acceptanța aplicației.
+
+Fiecare fork Surefire are heap maxim 512 MiB, metaspace maxim 192 MiB și un
+singur fork reutilizat per modul. Guvernanța verifică politica POM și memoria
+nativă. Califică motoarele secvențial; inițializarea și curățarea rămân vizibile
+independent de comparațiile din corp.
 
 ## Interpretarea rezultatului
 

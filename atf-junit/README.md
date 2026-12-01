@@ -29,7 +29,8 @@ comparațiilor și reconciliază artefactul final cu inventarul din sursă.
 | [JUnitAdapterTest](src/test/java/com/atf/junit/JUnitAdapterTest.java) | Verificări prin launcher-ul Jupiter real, folosind porturi de componentă |
 
 Folosește `@Test` și `@DisplayName` Jupiter în același scenariu neutru.
-Execuția este secvențială. Abandonul intenționat se mapează la SKIP; o eroare de
+Execuția este secvențială. Abandonul consumatorului după inițializare devine SKIP;
+inițializarea browser-ului abandonată rămâne FAIL cu propria cauză. O eroare de
 curățare respinge și invocarea abandonată. Un test dezactivat nu alocă resurse.
 
 <details>

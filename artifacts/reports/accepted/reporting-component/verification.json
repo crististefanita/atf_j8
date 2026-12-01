@@ -3,14 +3,23 @@
   "runner": "JUnit Jupiter 5.13.4",
   "reportingCoordinate": "atf.api:atf-reporting:1.0.0-j27",
   "sourceTest": "atf-reporting/src/test/java/com/atf/reporting/ReportAdapterTest.java",
-  "sourceSha256": "97702ee0b4c4969766a2ee576f2f14d21cf95fdd0e0027b3e8894717288683be",
-  "htmlSha256": "5193162c1d4156b43146a107e12d4a3a81357eaa78c447a656ea6d1381b224ea",
-  "nativeXmlSha256": "d1e455be90146eef752de96322c996aff14bc693e46db70ec0c1d90d6ed65f30",
+  "sourceSha256": "8312238aad409894583e4e2adbcc6c6033eeaa14fddac64d217be9c991d2217d",
+  "htmlSha256": "b7282e6d3b269b780fea7c4ed573ed8dcba284e4f69bad6de0a18ac5c9324592",
+  "nativeXmlSha256": "fcc98c747ab69d1e4d48db14d15ef2c9556b17ad4ffb78781744d13f636239ac",
   "nativeTests": 4,
   "failures": 0,
   "errors": 0,
   "skipped": 0,
+  "nativeSeconds": 20.37,
   "realBrowser": false,
-  "inspection": "Source-authored report profile, expected/observed cells, original Tests view, action ownership and altered-verdict refusal",
-  "limit": "Selected HTML represents the action-ownership component case; the four native tests do not represent four application scenarios."
+  "sourceState": "Reviewed stabilization worktree; native execution preceded the publication commit",
+  "inspection": "Source-authored report profile, expected/observed cells, original Tests view, action ownership, teardown release and altered-verdict refusal",
+  "limit": "Selected HTML represents the action-ownership component case; the four native tests do not represent four application scenarios.",
+  "sourceInputs": {
+    "pom.xml": "c1629cb573028413a8a5679ac6ac46066c4c4839ad174ffcbc9e75b61745b859",
+    "atf.yaml": "de15c6e6ef981cf55cdee98bd1f136e3eefdc3a222e6e6fcba8f98f8586a088d",
+    "atf-reporting/src/main/java/com/atf/reporting/ReportCase.java": "afe38ef9711a52518a5eab765bcce9cddc8f5186919ea0a00cbd4f4b3265dca4",
+    "atf-reporting/src/main/java/com/atf/reporting/ReportRun.java": "09e9a38269c7c55d2671978a0ad08d37d4f04ae9927f1bb86f6f069e8886ca75",
+    "atf-reporting/src/test/java/com/atf/reporting/ReportAdapterTest.java": "8312238aad409894583e4e2adbcc6c6033eeaa14fddac64d217be9c991d2217d"
+  }
 }

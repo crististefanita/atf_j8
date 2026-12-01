@@ -87,6 +87,13 @@ public final class ReportCase implements UiAuditSink, AutoCloseable {
 
     public void beginCleanup(Outcome bodyOutcome) { endPhase(rejected ? AtfReportStatus.FAIL : AtfReportStatus.valueOf(bodyOutcome.name())); startPhase("TEARDOWN"); }
 
+    public void released(String browser) {
+        if (closed || !"TEARDOWN".equals(phaseName))
+            throw new IllegalStateException("Cleanup evidence requires an active teardown phase");
+        recordStep("AND Release configured browser", List.of(), AtfReportStatus.INFO);
+        phase.step(AtfGherkinKeyword.AND, "Release configured browser", browser, "", AtfReportStatus.INFO);
+    }
+
     public void skipped(String reason) {
         recordStep("BUT Invocation skipped", List.of(), AtfReportStatus.SKIP);
         phase.outcome(AtfGherkinKeyword.BUT, "Invocation skipped", reason, AtfReportStatus.SKIP);

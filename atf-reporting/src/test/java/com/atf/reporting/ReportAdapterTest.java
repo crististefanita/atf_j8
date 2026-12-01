@@ -61,7 +61,8 @@ public final class ReportAdapterTest {
         report.accept(new UiAuditEvent(UiAuditEvent.Kind.ACTION, "Select product", "#product", List.of(), null, 3_000_000, null));
         report.accept(new UiAuditEvent(UiAuditEvent.Kind.VALIDATION, "Product identity", "#product",
                 List.of(Comparison.text("Name", "Selected product", "Selected product")), null, 1, null));
-        report.beginCleanup(Outcome.PASS); report.finish(Outcome.PASS); run.close();
+        Assertions.assertThrows(IllegalStateException.class, () -> report.released("No teardown yet"));
+        report.beginCleanup(Outcome.PASS); report.released("Recording component port"); report.finish(Outcome.PASS); run.close();
         Assertions.assertEquals(ReportRun.REPORT_FILE_NAME, run.path().getFileName().toString(), "REPORT-NAME: Repair hint: publish the audit artifact as extent-report.html, not a generic index file.");
         String html = Files.readString(run.path());
         for (String marker : List.of("GIVEN Acquire configured browser", "WHEN Open catalog", "THEN Catalog ready",
@@ -77,6 +78,8 @@ public final class ReportAdapterTest {
             Assertions.assertEquals(index == 0 ? "Open catalog#1" : "Select product#2", rows.getFirst().select("td").get(0).text());
         }
         Assertions.assertEquals(2, document.select("#test-view table.helm-validation-table tbody > tr").size(), "UI-ACTIONS: mechanics must not manufacture extra business assertions");
+        Assertions.assertTrue(document.select("#test-view").text().contains("AND Release configured browser"),
+                "UI-CLEANUP: Repair hint: publish completed resource release separately from business comparisons.");
     }
 
     @Test public void theLibraryPreviewRemainsBoundedAndAnEmptyUiTestCannotPass() throws Exception {

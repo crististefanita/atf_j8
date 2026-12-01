@@ -71,7 +71,17 @@ Adaptorul păstrează eroarea originală. Comparația respinsă rămâne FAIL ch
 apelantul cere PASS; curățarea reușită nu ascunde eroarea corpului. Invocarea
 neîncheiată sau corpul trecut fără comparații este respins.
 
+Închiderea reușită publică `AND Release configured browser` în TEARDOWN.
+O eroare de închidere își păstrează cauza și nu publică un succes fals.
+Erorile de raportare apărute după închidere rămân diagnosticări și nu schimbă
+sensul operației de browser încheiate.
+
 ## Contractul de prezentare
+
+Pachetele păstrate conțin HTML-ul și XML-ul nativ originale lângă o chitanță de
+verificare. Hash-urile `sourceInputs` leagă testul de helper-ele paginilor,
+lifecycle, acțiuni și furnizorul selectat care au produs dovezile. Guvernanța
+respinge surse învechite sau artefacte alterate; chitanța trecută nu certifică așezarea.
 
 - Celulele folosesc previzualizarea comună de 240 de caractere. Comparația neutră
   păstrează valorile complete; previzualizarea singură nu reprezintă întregul lor audit.
@@ -87,3 +97,21 @@ interacțiunea, așezarea și independența față de resurse externe.
 
 Vezi [strategia de testare](Testing.md), [arhitectura](Architecture.md) și
 [catalogul rapoartelor](../artifacts/reports/README.md) pentru selecție și dovezi.
+
+<details>
+<summary>Revizia randării și limita renderer-ului partajat</summary>
+
+Folosește inspectorul separat `atf-debug-ui` prin loopback doar în citire și
+deschide URL-ul HTTP afișat în TAB MCP. Browser-ul Windows nu face parte din
+acest flux. Inspectorul rămâne în afara dependențelor runtime ATF.
+
+[Contractul de afișare de referință](https://github.com/crististefanita/atf_j1/blob/main/docs/ATF_Reporting_Display_Contract.md)
+cere dovezi semantice înaintea verificării DOM, stilului calculat și interacțiunii.
+Prezența markerilor HTML nu stabilește singură lizibilitatea.
+
+Revizia la 1100 px a găsit scroll orizontal în tabelul Actions, deși pagina
+încape. Problema este F-035 în [feedback](feedback/README.md).
+Păstrează valorile originale și octeții renderer-ului; responsabilul bibliotecii
+trebuie să repare contractul tabelului adaptabil.
+
+</details>
