@@ -115,14 +115,18 @@ public final class BundleReview {
         for (String key : List.of("html", "audit", "nativeXml")) if (!hashes.has(item.path(key).asText()))
             add(findings, "RAG-UNBOUND", key, "Bind the original HTML, audit projection and named native XML together.");
         var audit = JsonEvidence.read(Files.readString(EvidenceFiles.resolve(bundle, item.path("audit").asText())));
+        var sourceFindings = ReportEvidenceReview.inspect(EvidenceFiles.resolve(bundle, item.path("html").asText()), audit);
         if (application) {
-            for (String finding : ReportEvidenceReview.publishedContract(EvidenceFiles.resolve(bundle, item.path("html").asText())))
+            var observed = audit.path("cases").path(0);
+            String identity = observed.path("testClass").asText() + '#' + observed.path("method").asText();
+            var published = ReportEvidenceReview.publishedContract(EvidenceFiles.resolve(bundle, item.path("html").asText()));
+            for (String finding : EvidencePolicy.inspect(identity, published, audit, sourceFindings))
                 add(findings, "RAG-PUBLISHED-HTML", item.path("html").asText(), finding);
             for (var test : audit.path("cases")) for (var event : test.path("events"))
                 if (event.path("kind").asText().equals("VALIDATION") && !event.path("screenshotSha256").asText().matches("[a-f0-9]{64}"))
                     add(findings, "RAG-APPLICATION-CAPTURE", item.path("audit").asText(), "Retain the complete configured browser viewport at every business checkpoint.");
         }
-        for (String finding : ReportEvidenceReview.inspect(EvidenceFiles.resolve(bundle, item.path("html").asText()), audit))
+        for (String finding : sourceFindings)
             add(findings, "RAG-HTML", item.path("html").asText(), finding);
         if (!audit.path("engine").asText().equals(engine) || audit.path("cases").size() != 1)
             add(findings, "RAG-AUDIT", engine, "Match the recorded engine and single original invocation.");

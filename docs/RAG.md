@@ -56,3 +56,9 @@ Rulează din rădăcina reactorului și înlocuiește current-release cu un iden
 </details>
 
 [Implementarea](../atf-rag/README.md), [contractul scenariilor](PracticeShop.md), [responsabilitatea artefactelor](../artifacts/README.md) și [feedback-ul constructiv](feedback/README.md) completează ruta reviziei.
+
+Revizia randării compară toate celulele UI/API vizibile cu auditul sursă, inclusiv tabelele afișate direct și secțiunile colapsate implicit. Înregistrarea leagă SHA-ul HTML-ului, inventarul comparațiilor și lățimea măsurată; scroll-ul intern nerezolvat impune starea PARTIAL. Obiectele Git ale versiunilor citate trebuie să existe local pentru verificarea provenienței.
+
+Politica nominală separă cele trei scenarii UI-only de cele trei scenarii UI/API. Singura excepție a inspectorului generic este diagnosticul API nerelevant pentru un raport UI-only deja reconciliat exact cu auditul. Lipsa comparațiilor, formele invalide, dovezile API într-un scenariu UI-only și lipsa lor într-un scenariu mixt blochează admiterea.
+
+Paritatea normalizează numai identitățile generate declarate și rutele products/carts, inclusiv ULID-uri cu litere mici. Totalurile, cantitățile, numele business și celelalte așteptări rămân exacte; controalele negative includ și oracole numerice lungi.

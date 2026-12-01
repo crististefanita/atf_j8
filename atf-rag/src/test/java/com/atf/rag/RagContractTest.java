@@ -110,6 +110,29 @@ public final class RagContractTest {
         Assertions.assertEquals(EngineParity.signature(first), EngineParity.signature(second));
         Assertions.assertNotEquals(EngineParity.signature(first), EngineParity.signature(JsonEvidence.read(second.toString().replace("24.02", "25.00"))));
         Assertions.assertNotEquals(EngineParity.signature(first), EngineParity.signature(JsonEvidence.read(second.toString().replace("Order", "Different checkpoint"))));
+        var cart = JsonEvidence.read("{\"cases\":[{\"events\":[{\"exchanges\":[{\"exchange\":{\"method\":\"GET\",\"url\":\"https://api.example.invalid/carts/01m8sky3stbfd642367n679ent\"},\"comparisons\":[{\"name\":\"API order uses active cart\",\"expected\":\"01m8sky3stbfd642367n679ent\"},{\"name\":\"Independent total\",\"expected\":\"10000000000000000000000000\"}]}]}]}]}");
+        var otherCart = JsonEvidence.read(cart.toString().replace("01m8sky3stbfd642367n679ent", "01M8SHN6ZA7G6K78E157HNTWYF"));
+        Assertions.assertEquals(EngineParity.signature(cart), EngineParity.signature(otherCart));
+        Assertions.assertNotEquals(EngineParity.signature(cart), EngineParity.signature(JsonEvidence.read(otherCart.toString().replace("10000000000000000000000000", "20000000000000000000000000"))),
+                "RAG-PARITY: Repair hint: normalize only named generated identities; a numeric oracle must remain exact at every length.");
+    }
+
+    @Test public void uiOnlyPolicyNeverInventsApiOrWaivesMixedOrUnrelatedFailures() {
+        String catalog = "CatalogUiIT#selectedProductKeepsItsIdentityOnTheDetailPage";
+        var audit = JsonEvidence.read("{\"cases\":[{\"events\":[{\"kind\":\"VALIDATION\",\"comparisons\":[{\"name\":\"Heading\"}]}]}]}");
+        var split = List.of("request response evidence split");
+        Assertions.assertTrue(EvidencePolicy.inspect(catalog, split, audit, List.of()).isEmpty());
+        Assertions.assertEquals(List.of("other violation"), EvidencePolicy.inspect(catalog,
+                List.of("request response evidence split", "other violation"), audit, List.of()));
+        Assertions.assertEquals(split, EvidencePolicy.inspect(catalog, split, audit, List.of("altered comparison")));
+        String mixed = "ShopPurchaseUiIT#configuredGuestCanCompletePurchase";
+        Assertions.assertTrue(EvidencePolicy.inspect(mixed, split, audit, List.of()).stream().anyMatch(row -> row.startsWith("RAG-EVIDENCE-POLICY")));
+        var withApi = JsonEvidence.read(audit.toString().replace("\"kind\":\"VALIDATION\"", "\"exchanges\":[{}],\"kind\":\"VALIDATION\""));
+        Assertions.assertEquals(split, EvidencePolicy.inspect(mixed, split, withApi, List.of()));
+        Assertions.assertFalse(EvidencePolicy.inspect(catalog, List.of(), withApi, List.of()).isEmpty());
+        Assertions.assertFalse(EvidencePolicy.inspect("Invented#method", split, audit, List.of()).isEmpty());
+        Assertions.assertFalse(EvidencePolicy.inspect(catalog, List.of(), JsonEvidence.read("{\"cases\":[{\"events\":[{\"kind\":\"ACTION\"}]}]}"), List.of()).isEmpty());
+        Assertions.assertFalse(EvidencePolicy.inspect(catalog, List.of(), JsonEvidence.read(audit.toString().replace("\"kind\":\"VALIDATION\"", "\"exchanges\":\"invalid\",\"kind\":\"VALIDATION\"")), List.of()).isEmpty());
     }
 
     @Test public void engineScopesRetainCommonOwnersAndBothFactoriesWithoutBorrowingTheOtherImplementation() {
