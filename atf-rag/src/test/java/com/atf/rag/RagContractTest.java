@@ -113,6 +113,8 @@ public final class RagContractTest {
         var cart = JsonEvidence.read("{\"cases\":[{\"events\":[{\"exchanges\":[{\"exchange\":{\"method\":\"GET\",\"url\":\"https://api.example.invalid/carts/01m8sky3stbfd642367n679ent\"},\"comparisons\":[{\"name\":\"API order uses active cart\",\"expected\":\"01m8sky3stbfd642367n679ent\"},{\"name\":\"Independent total\",\"expected\":\"10000000000000000000000000\"}]}]}]}]}");
         var otherCart = JsonEvidence.read(cart.toString().replace("01m8sky3stbfd642367n679ent", "01M8SHN6ZA7G6K78E157HNTWYF"));
         Assertions.assertEquals(EngineParity.signature(cart), EngineParity.signature(otherCart));
+        Assertions.assertEquals(EngineParity.signature(JsonEvidence.read(cart.toString().replace("API order uses active cart", "API cart request product"))),
+                EngineParity.signature(JsonEvidence.read(otherCart.toString().replace("API order uses active cart", "API cart request product"))));
         Assertions.assertNotEquals(EngineParity.signature(cart), EngineParity.signature(JsonEvidence.read(otherCart.toString().replace("10000000000000000000000000", "20000000000000000000000000"))),
                 "RAG-PARITY: Repair hint: normalize only named generated identities; a numeric oracle must remain exact at every length.");
     }

@@ -10,3 +10,5 @@ Deschide HTML-ul original din [release-ul selectat](../releases/README.md). Urm�
 | Este actual? | Sursa, intrările și hash-urile din manifest | Dovezile istorice nu devin acceptanță curentă |
 
 [Baza istorică](../releases/20261201-catalog-baseline/README.md) păstrează verificarea de catalog și componenta originală. Nu acoperă cumpărările adăugate ulterior. Revizia la 1100 px rămâne delimitată de constatările active din [feedback](../../docs/feedback/README.md).
+
+[Recepția verificării finale](current-review.json) leagă manifestul păstrat de verificările native ale guvernanței după asamblarea dovezilor. Rezultatele complete ale reactorului și rapoartele controlate ale componentelor rămân în release; această recepție nu le înlocuiește.

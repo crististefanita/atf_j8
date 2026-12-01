@@ -6,7 +6,7 @@ Artefactele păstrează dovezile originale, separate de surse și rețete. [Cata
 |---|---|---|
 | runs | Rezultate brute și diagnostic local | Ignorate de Git; păstrează erorile până la rezolvarea lor |
 | releases | Extent original, XML nominal, audit și manifeste | Ultimele două release-uri verificate |
-| reports | Ghidul de citire și interpretare | Documentație menținută, fără copii HTML duplicate |
+| reports | Ghidul de citire și recepția verificării curente | Documentație menținută, fără copii HTML duplicate |
 
 Fiecare HTML se numește extent-report.html. Un rezultat pe un motor nu dovedește celălalt. Un raport de componentă nu certifică aplicația reală.
 
