@@ -12,3 +12,9 @@ an intermediate build step.
 The retained [component report](accepted/reporting-component/extent-report.html)
 is a readable proof of the adapter contract, not application acceptance. Its
 source test and native receipt remain the authority.
+
+Current JUnit acceptance is retained separately for [Playwright](accepted/playwright/README.md)
+and [Selenium](accepted/selenium/README.md). Each bundle contains the original
+Extent HTML, native XML and a source-bound receipt. Both ran the same existing
+catalog method with four comparisons; slow startup remains visible in native
+timing and does not become a performance acceptance claim.

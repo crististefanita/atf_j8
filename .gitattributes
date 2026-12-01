@@ -2,3 +2,6 @@
 *.jar binary
 *.png binary
 lib/*.pom -text whitespace=cr-at-eol
+# Retained renderer evidence stays byte-exact, including generated template spacing.
+artifacts/reports/accepted/**/extent-report.html -text -whitespace
+artifacts/reports/accepted/**/native-results.xml -text whitespace=cr-at-eol

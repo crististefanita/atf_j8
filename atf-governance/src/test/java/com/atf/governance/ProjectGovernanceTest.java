@@ -81,6 +81,8 @@ public final class ProjectGovernanceTest {
                 return java.util.stream.StreamSupport.stream(relative.spliterator(), false).noneMatch(part ->
                         List.of("target", ".git", "current", "runs").contains(part.toString()))
                         && !relative.toString().startsWith("lib") && !relative.toString().equals("library-provenance.json")
+                        && !(relative.toString().replace('\\', '/').startsWith("artifacts/reports/accepted/")
+                                && relative.getFileName().toString().equals("native-results.xml"))
                         && !relative.toString().endsWith(".html");
             }).toList()) findings.addAll(GenericNamingRules.inspect(root.relativize(file).toString().replace('\\', '/'), Files.readString(file)));
         }
@@ -177,6 +179,32 @@ public final class ProjectGovernanceTest {
             String digest = java.util.HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(file)));
             Assertions.assertEquals(receipt.path(kind + "Sha256").asText(), digest,
                     "REPORT-STALE: Repair hint: regenerate the selected component artifact and its receipt from the changed source; do not retain stale evidence.");
+        }
+        for (String engine : List.of("playwright", "selenium")) {
+            Path bundle = root.resolve("artifacts/reports/accepted/" + engine);
+            var observed = new ObjectMapper().readTree(bundle.resolve("verification.json").toFile());
+            Assertions.assertEquals("APPLICATION_ACCEPTANCE", observed.path("scope").asText());
+            Assertions.assertEquals(engine, observed.path("engine").asText());
+            Assertions.assertTrue(observed.path("realBrowser").asBoolean());
+            for (String kind : List.of("html", "nativeXml", "source")) {
+                Path file = kind.equals("source") ? root.resolve(observed.path("sourceTest").asText()).normalize()
+                        : bundle.resolve(kind.equals("html") ? "extent-report.html" : "native-results.xml");
+                Assertions.assertTrue(file.startsWith(root));
+                String digest = java.util.HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(file)));
+                Assertions.assertEquals(observed.path(kind + "Sha256").asText(), digest,
+                        "REPORT-STALE: Repair hint: retain original source, native XML and Extent from the same qualified " + engine + " run.");
+            }
+            var nativeResult = MavenRules.model(Files.readString(bundle.resolve("native-results.xml"))).getDocumentElement();
+            for (String value : List.of("failures", "errors", "skipped")) Assertions.assertEquals("0", nativeResult.getAttribute(value));
+            Assertions.assertEquals("1", nativeResult.getAttribute("tests"));
+            var cases = nativeResult.getElementsByTagName("testcase");
+            Assertions.assertEquals(1, cases.getLength());
+            var nativeCase = (org.w3c.dom.Element) cases.item(0);
+            Assertions.assertEquals("com.atf.tests.ui.CatalogUiIT", nativeCase.getAttribute("classname"));
+            Assertions.assertEquals("selectedProductKeepsItsIdentityOnTheDetailPage", nativeCase.getAttribute("name"));
+            var report = org.jsoup.Jsoup.parse(Files.readString(bundle.resolve("extent-report.html")));
+            Assertions.assertEquals(4, report.select("#test-view table.helm-validation-table tbody > tr").size(),
+                    "REPORT-COMPARISONS: Repair hint: retain the four original business comparisons in the Tests view.");
         }
     }
 }

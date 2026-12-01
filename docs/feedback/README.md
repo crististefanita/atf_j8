@@ -63,8 +63,18 @@ Historical producer tests are provenance, not a fresh ATF execution.
 
 | ID | Finding and repair | Status | Acceptance |
 |---|---|---|---|
-| F-025 | Replacing annotations alone would leave lifecycle and native outcomes bound to the retired runner | IN PROGRESS | Replace the module with atf-junit; native Jupiter probes verify setup/body/cleanup failures, original cause, abort and sequential admission |
-| F-026 | Assertions from the previous runner use actual/expected ordering | IN PROGRESS | Convert every existing check to Jupiter expected/actual order; retain the same application method and comparisons |
-| F-027 | Runtime SDK imports, wildcard imports or legacy engines could silently re-enter after migration | IN PROGRESS | AST-based source rules and Maven scope controls reject real declarations and accept repaired fixtures with source-specific hints |
-| F-028 | Diagram and documentation claims must follow live ownership | IN PROGRESS | Adopt local legends/references from the reviewed ATF_AI/main_mcp guidance; update all EN/RO owner routes and selected technologies |
-| F-029 | Live already selects Reporting 1.0.0-j27, while the review copy still pinned 1.0.0-j26 | IN PROGRESS | Preserve the exact live JAR/POM/provenance; qualify the consumer against 1.0.0-j27 and regenerate retained evidence |
+| F-025 | Replacing annotations alone would leave lifecycle and native outcomes bound to the retired runner | CLOSED | Replace the module with atf-junit; native Jupiter probes verify setup/body/cleanup failures, original cause, abort and sequential admission |
+| F-026 | Assertions from the previous runner use actual/expected ordering | CLOSED | Convert every existing check to Jupiter expected/actual order; retain the same application method and comparisons |
+| F-027 | Runtime SDK imports, wildcard imports or legacy engines could silently re-enter after migration | CLOSED | AST-based source rules and Maven scope controls reject real declarations and accept repaired fixtures with source-specific hints |
+| F-028 | Diagram and documentation claims must follow live ownership | CLOSED | Adopt local legends/references from the reviewed ATF_AI/main_mcp guidance; update all EN/RO owner routes and selected technologies |
+| F-029 | Live already selects Reporting 1.0.0-j27, while the review copy still pinned 1.0.0-j26 | CLOSED | Preserve the exact live JAR/POM/provenance; qualify the consumer against 1.0.0-j27 and regenerate retained evidence |
+
+Verification on 2026-12-01: 46 component/governance tests and one existing
+application scenario passed in each selected engine run (47 tests, no failures,
+errors or skips). The paired document audit passed. Both retained engine
+bundles bind the same source method to original XML and Extent HTML.
+
+The initial automatic SDK download attempt was interrupted and is not accepted
+evidence. The qualified Playwright run reused prepared Chromium; Selenium used
+an existing matching Chrome/driver pair. Their 257.169 s and 80.232 s native
+durations include startup and are not performance targets.

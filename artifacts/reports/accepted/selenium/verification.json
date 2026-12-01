@@ -1,0 +1,20 @@
+{
+  "scope": "APPLICATION_ACCEPTANCE",
+  "engine": "selenium",
+  "runner": "JUnit Jupiter 5.13.4",
+  "reportingCoordinate": "atf.api:atf-reporting:1.0.0-j27",
+  "sourceTest": "atf-tests/src/test/java/com/atf/tests/ui/CatalogUiIT.java",
+  "sourceSha256": "ded6382b2ff21db97cbd716c7825114659a4fb10193eb961438642d72a2298b0",
+  "htmlSha256": "f53d8a35f9059f423f5ed4c2c7a8f6d818628a698bd871ec358cca648cfee095",
+  "nativeXmlSha256": "54116ac60ea001fcc9c3e49f9d0ecc772f9f664ea7b0091770c56c19568f16cb",
+  "nativeTests": 1,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "nativeSeconds": 80.232,
+  "realBrowser": true,
+  "method": "selectedProductKeepsItsIdentityOnTheDetailPage",
+  "businessComparisons": 4,
+  "sourceState": "Reviewed migration worktree; native execution preceded the final publication commit",
+  "limit": "Existing read-only public catalog scenario; this run does not establish full application coverage or performance acceptance."
+}
