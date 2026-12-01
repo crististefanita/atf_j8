@@ -1,0 +1,101 @@
+# Bune practici — documentație și teste
+
+Scrie pentru decizia cititorului, apoi dovedește contractul la responsabilul său.
+Acest ghid deține practicile de redactare; [guvernanța](Governance.md) mapează regulile
+executabile, [testarea](Testing.md) deține selecția și [raportarea](Reporting.md) deține dovezile.
+
+## Un prim ecran util
+
+| Cititorul întreabă | Păstrează vizibil | Pune detaliul aici |
+|---|---|---|
+| Ce face proiectul? | Scopul, rezultatul și limita business | README-ul responsabilului |
+| Cum este compus? | Relația principală și responsabilitățile modulelor | Arhitectură |
+| Ce produce dovezi credibile? | Așteptări, observații și responsabilul verdictului | Contractul de raportare |
+| Ce instrumente folosește? | O trimitere clară către tehnologii | Tabel colapsat cu legături spre declarații |
+| Cum verific o schimbare? | Dovada necesară și limitele sale | Strategia de testare; rețete colapsate |
+
+Rădăcina începe cu Privire de ansamblu. Secțiunea colapsată a tehnologiilor explică
+execuția, raportarea și verificarea prin versiuni selectate, roluri scurte și legături
+spre declarații. O dependență de test a producătorului nu este runner-ul selectat al consumatorului.
+
+## Diagrame, tabele și flux de lectură
+
+- Atribuie fiecărei diagrame o întrebare: compoziție, ciclu de viață sau responsabilitatea dovezilor.
+- Folosește un flux orizontal cu actori și relații semnificative. Etichetele scurte
+  descriu rolul; textul apropiat explică limita.
+- Urmează fiecare diagramă cu propria legendă și propriile referințe sursă, colapsate.
+- Folosește tabele pentru fapte paralele și liste pentru deciziile de revizie. Mută
+  explicațiile lungi din celulele înguste, în loc să forțezi lățimea paginii sau fonturile.
+- Folosește Markdown semantic și blocuri cu limbaj declarat. Prezentarea paginii aparține
+  renderer-ului; exemplele și comentariile nu pot furniza structura operativă a documentului.
+- Păstrează comenzile și detaliile secundare colapsate implicit. Păstrează vizibile
+  scopul, responsabilitatea și diagrama principală.
+
+```mermaid
+flowchart LR
+    Claim["Comportament cerut"] --> Owner["Responsabil live"]
+    Owner --> Proof["Verificare delimitată"]
+    Proof --> Review["Revizia dovezilor"]
+    Review --> Guide["Contract actual"]
+    Review --> Gap["Lipsă activă"]
+    Gap --> Owner
+```
+
+<details>
+<summary>Legendă — decizii de revizie</summary>
+
+- Săgețile arată succesiunea reviziei și bucla de corectare.
+- Un rezultat acceptat actualizează contractul stabil al responsabilului. Un criteriu
+  neîndeplinit rămâne feedback activ cu responsabil local și condiție verificabilă de închidere.
+- Controalele statice stabilesc structura. Revizia umană a sursei și randării stabilește
+  sensul și lizibilitatea observată în limita inspectată.
+
+</details>
+
+<details>
+<summary>Referințe — controale executabile de redactare</summary>
+
+[Prezentare și tehnologii](../atf-governance/src/main/java/com/atf/governance/TechnologyRules.java);
+[Contracte Markdown](../atf-governance/src/main/java/com/atf/governance/DocumentationRules.java);
+[Controale negative](../atf-governance/src/test/java/com/atf/governance/DocumentationRulesTest.java).
+
+</details>
+
+## Intenția și responsabilitatea testelor
+
+| Practică | Întrebare de revizie | Responsabilul dovezii |
+|---|---|---|
+| O intenție business lizibilă | Explică metoda rezultatul fără ramificație pe motor? | Testul aplicației |
+| Helpere neutre | Păstrează paginile selectorii și folosesc contractul UI comun? | Helperele aplicației și limitele de sursă |
+| Oracol explicit | Este valoarea așteptată independentă de observația verificată? | Comparația consumatorului |
+| Mecanică delimitată | Rămân tipurile SDK în furnizorul selectat? | Componentele furnizorului |
+| Ciclu de viață fidel | Se disting inițializarea, abandonul, corpul și curățarea? | Componentele adaptorului JUnit |
+| Dovezi auditabile | Poate un checkpoint explica împreună așteptat, observat și rezultat? | Adaptorul Reporting și HTML-ul original |
+
+Păstrează testele adnotate în `src/test`; helperele reutilizabile de pagină rămân în
+`src/main` al responsabilului lor. Scrie codul, comentariile și diagnosticele în engleză.
+Valorile localizate ale produsului rămân date de test. Așteptările delimitate observă
+condiția cerută; pauzele fixe și slăbirea așteptărilor nu repară un test instabil.
+
+Alege cel mai mic nivel care poate observa defectul. Un control negativ trebuie
+să respingă defectul vizat prin regulă, sursă și indiciu de corectare, apoi să accepte
+reparația reală. Porturile de înregistrare califică componentele, nu acceptanța aplicației.
+
+## Revizia dovezilor și întreținerea ambelor ediții
+
+- Compară sursa live, POM-urile selectate și documentația responsabilului înainte de a formula o afirmație.
+- Inspectează artefactul Extent original, extinde Actions și Assert și corelează
+  rândurile afișate cu checkpoint-ul declarat în sursă.
+- Verifică în TAB MCP încadrarea textului, echilibrul tabelelor, contextul imaginilor și interacțiunea.
+  Un marcaj DOM sau o pagină încadrată nu demonstrează că tabelul interior se încadrează.
+- Păstrează HTML-ul original, rezultatele native și identitatea intrărilor. Intrările de execuție
+  schimbate cer o rulare calificată; înlocuirea unui hash nu reprezintă o rulare nouă.
+- Păstrează corespondente căile EN/RO, faptele tehnice, rețetele, legăturile și relațiile
+  diagramelor. Tradu explicația și revizuiește sensul său.
+- Elimină ToDo-urile încheiate. Păstrează regulile stabile la responsabil și dovezile de rulare
+  în artefacte; indexul de feedback îndrumă doar spre lucrările rămase.
+
+[Controalele de sursă](../atf-governance/README.md),
+[auditul edițiilor](../atf-governance/src/main/java/com/atf/governance/TranslationRules.java)
+și [componentele de raportare](../atf-reporting/src/test/java/com/atf/reporting/ReportAdapterTest.java)
+protejează limite diferite. Niciunul singur nu certifică întregul proiect.

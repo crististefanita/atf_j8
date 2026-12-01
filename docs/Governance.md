@@ -14,7 +14,9 @@ să respingă intrarea modificată și să accepte corecția efectivă.
 | DOC-COMMAND / DOC-DISCLOSURE | Operațiunile nu ascund strategia | Folosește secțiuni colapsate și echilibrate pentru comenzi |
 | DOC-DIRECTION / DOC-LEGEND / DOC-READING | Documentele explică fluxul concis | Folosește diagrame orizontale, legende, tabele echilibrate și paragrafe focalizate |
 | DOC-LINK | Legăturile urmează refactorizarea | Repară ținta relativ la acest proiect |
-| DOC-TECHNOLOGY | Tehnologiile publice urmează modelele selectate | Citește versiunile din POM-uri; păstrează rolul și legătura responsabilului |
+| DOC-TECHNOLOGY | Tehnologiile publice urmează modelele selectate | Păstrează un tabel colapsat; citește versiunile și declarațiile din POM-urile proiectului și publicației |
+| DOC-ORIENTATION / DOC-FEEDBACK-ROUTE / DOC-PRACTICES-ROUTE | Primul ecran explică scopul și pașii următori | Păstrează prezentarea vizibilă, trimite spre lucrări active și leagă standardul de redactare |
+| DOC-STYLE / DOC-FENCE-LANGUAGE | Markdown semantic portabil | Elimină marcajele locale de prezentare și declară limbajul real al fiecărui exemplu |
 | DOC-DIAGRAM-SIZE | Diagramele de flux explică o relație utilă | Folosește minimum trei noduri și o legendă pentru fiecare diagramă |
 | REPORT-AUDIT / REPORT-NAME | Dovezile Extent rămân trasabile de la evenimentul sursă la HTML-ul păstrat | Păstrează `GIVEN → WHEN → THEN → RESULT`, valorile așteptat/observat și numele explicit `extent-report.html`; repară împreună adaptorul și proba componentei |
 | DOC-FENCE | Exemplele rămân distincte de markup-ul activ | Închide blocurile de cod; tag-urile literale nu pot ascunde comenzi necolapsate |
@@ -69,6 +71,11 @@ flowchart LR
 | RUNNER-JUPITER / RUNNER-OWNER | Importurile și referințele complete respectă același responsabil | Păstrează API-ul Jupiter în adaptor; motoarele și launcher-ele rămân de componentă |
 | DOC-SUMMARY / DOC-COMMENT | Marcajele vizibile și echilibrate furnizează etichetele secțiunilor | Închide comentariile și etichetează fiecare detaliu colapsat |
 | DOC-TABLE-SHAPE | Antetul, separatorul și corpul au coloane corespondente | Repară rândul; păstrează barele escape și din cod inline |
+
+[Bunele practici](BestPractices.md) dețin standardul concis de redactare pentru
+documentație și teste. Controlul tehnologiilor citește Markdown operativ: comentariile,
+exemplele în blocuri de cod și secțiunile fără legătură nu pot furniza un rând lipsă.
+Rolurile trimit spre declarații selectate, inclusiv dependențele pentru configurare și verificarea HTML.
 
 Fiecare diagramă menținută cere propria legendă și secțiune de referințe la sursă,
 inclusiv în README-urile modulelor. Comentariile Mermaid și etichetele între

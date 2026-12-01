@@ -1,4 +1,4 @@
-# Governance
+# Guvernanță
 
 Limitele sursei, hash-urile artefactelor fizice și documentația lizibilă sunt verificate prin controale negative independente și indicații de reparare.
 
@@ -33,6 +33,8 @@ flowchart LR
 | [Punct de intrare](src/test/java/com/atf/governance/ProjectGovernanceTest.java) | Respinge deriva surselor, dependențelor și documentelor cu indicații de reparare |
 | src/test | Verificări private ale componentelor și controale negative |
 | [Arhitectură](../docs/Architecture.md) | Compoziția modulelor și ciclul de viață |
+| [Bune practici](../docs/BestPractices.md) | Standard de redactare pentru documentație și teste |
+| [Controale de tehnologii](src/main/java/com/atf/governance/TechnologyRules.java) | Prezentare vizibilă, tabel colapsat și declarații selectate |
 
 ## Verificare
 

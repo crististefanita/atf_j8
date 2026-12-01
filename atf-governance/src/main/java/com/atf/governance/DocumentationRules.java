@@ -32,9 +32,16 @@ public final class DocumentationRules {
             }
             if (boundary.matches()) {
                 fence = boundary.group(1); language = boundary.group(2).strip(); diagramStart = index;
+                if (!language.matches("[A-Za-z][A-Za-z0-9_-]*"))
+                    add(findings, "DOC-FENCE-LANGUAGE", relative, "line " + (index + 1) + ": missing or invalid fence language",
+                            "Name the actual language, such as mermaid, java or powershell; examples must remain recognizable across renderers.");
                 narrative.add(""); continue;
             }
             narrative.add(line);
+            String markup = line.replaceAll("`+[^`]*`+", "");
+            if (Pattern.compile("(?i)<(?:font|style|div|span|h[1-6])\\b|<[^>]*\\bstyle\\s*=").matcher(markup).find())
+                add(findings, "DOC-STYLE", relative, "line " + (index + 1) + ": renderer-specific presentation markup",
+                        "Use semantic headings, bullets, tables and details. Page fonts, widths and colors belong to the Markdown renderer, not local CSS.");
             structure.markup(line, relative, index + 1, findings);
             structure.command(line, relative, index + 1, findings);
         }

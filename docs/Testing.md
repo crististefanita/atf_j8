@@ -99,6 +99,10 @@ independent de comparațiile din corp.
 [Contractul de raportare](Reporting.md) explică responsabilitatea checkpoint-urilor,
 previzualizarea comună de 240 de caractere și capturile complete ale viewport-ului.
 
+[Bunele practici](BestPractices.md) acoperă intenția lizibilă, valorile așteptate
+independente și controalele negative constructive. Responsabilii modulelor păstrează
+testele de componentă; modulul aplicației păstrează scenariul business comun și helperele de pagină.
+
 <details>
 <summary>Pregătire și comenzi de execuție</summary>
 

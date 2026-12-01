@@ -60,19 +60,29 @@ Săgețile continue arată apelurile și publicarea dovezilor. Furnizorii execut
 Stack-ul separă mecanica browser-ului, rezultatele native ale testelor și dovezile
 publicate. Versiunile urmează POM-urile selectate ale proiectului și publicației.
 
-| Tehnologie | Selecție implicită | Rol | Responsabil |
+<details>
+<summary>Tehnologii folosite — execuție, raportare și verificare</summary>
+
+| Tehnologie | Selecție | Rol | Declarație |
 |---|---|---|---|
-| Java | 21 | Contracte tipizate și analiză de sursă | [Core](atf-core/README.md) |
+| Java | 21 | Contracte tipizate și analiză de sursă | [Build](pom.xml) |
 | Maven | reactor | Construirea modulelor, dependențe și profiluri de test | [Build](pom.xml) |
-| JUnit | 5.13.4 | Ciclul invocărilor și rezultate native | [JUnit](atf-junit/README.md) |
-| Playwright | 1.53.0 | Furnizor de browser desktop prin SDK | [Playwright](atf-playwright/README.md) |
-| Selenium | 4.54.0 | Furnizor de browser desktop prin WebDriver | [Selenium](atf-selenium/README.md) |
-| Reporting | 1.0.0-j27 | API publicat pentru dovezi și compoziția renderer-ului | [Adaptor](atf-reporting/README.md) |
+| JUnit | 5.13.4 | Ciclul invocărilor și rezultate native | [JUnit](atf-junit/pom.xml) |
+| Playwright | 1.53.0 | Furnizor de browser desktop prin SDK | [Playwright](atf-playwright/pom.xml) |
+| Selenium | 4.54.0 | Furnizor de browser desktop prin WebDriver | [Selenium](atf-selenium/pom.xml) |
+| Reporting | 1.0.0-j27 | API publicat pentru dovezi și compoziția renderer-ului | [Adaptor](atf-reporting/pom.xml) |
 | ExtentReports | 5.1.2 | Randare HTML în publicația selectată | [POM publicat](lib/atf-reporting-1.0.0-j27.pom) |
-| Mermaid | Markdown | Diagrame de arhitectură și flux al dovezilor | [Arhitectură](docs/Architecture.md) |
+| Jackson | 2.17.2 | YAML de raportare și JSON pentru dovezi | [POM publicat](lib/atf-reporting-1.0.0-j27.pom) |
+| FreeMarker | 2.3.32 | Șabloane în renderer-ul publicat | [POM publicat](lib/atf-reporting-1.0.0-j27.pom) |
+| Jsoup | 1.23.2 | Inspecția HTML-ului original și contracte de componentă | [POM publicat](lib/atf-reporting-1.0.0-j27.pom) |
+| Mermaid | Markdown | Diagrame de arhitectură și flux al dovezilor | [Practici](docs/BestPractices.md) |
 
 Runtime-ul Maven instalat depinde de mediu. Java 21 este ținta de compilare a
-proiectului; renderer-ul este consumat prin perechea sa publicată.
+proiectului. Jackson, FreeMarker și Jsoup sunt consumate tranzitiv
+prin perechea Reporting publicată. Setările UI folosesc
+[properties](config/atf.properties); politica de raportare folosește [YAML](config/atf.yaml).
+
+</details>
 
 <a id="module-ownership"></a>
 
@@ -113,9 +123,11 @@ exemplul în browser real. [Testarea](docs/Testing.md) explică pregătirea și 
 
 Vezi [configurarea](docs/Configuration.md) pentru executabile și rezultat portabil,
 [arhitectura](docs/Architecture.md) pentru limitele ciclului de viață și
-[feedback-ul](docs/feedback/README.md) pentru lucrările acceptate.
+[feedback-ul activ](docs/feedback/README.md) pentru lucrările rămase.
 
-Citește [contractul de raportare](docs/Reporting.md) pentru dovezi și rezultate auditabile.
+Citește [contractul de raportare](docs/Reporting.md) pentru dovezi și rezultate
+auditabile, precum și [bunele practici](docs/BestPractices.md) pentru redactarea și
+revizuirea testelor și documentației.
 
 ## Biblioteca partajată
 
