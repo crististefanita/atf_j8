@@ -1,0 +1,62 @@
+package com.atf.governance.evidence;
+
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Map;
+import java.util.Set;
+import java.util.TreeMap;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+
+public final class EvidenceInputRulesTest {
+    @Test public void closureIncludesCoreSpiModelsAndOnlyTheSelectedProvider(@TempDir Path root) throws Exception {
+        write(root, "atf-core/src/main/java/com/atf/core/Comparison.java", "comparison");
+        write(root, "atf-playwright/src/main/resources/META-INF/services/com.atf.ui.UiEngineProvider", "provider");
+        write(root, "atf-selenium/src/main/java/com/atf/selenium/SeleniumEngine.java", "other provider");
+        write(root, "atf-tests/src/test/java/com/atf/tests/ui/CatalogSupport.java", "owned test support");
+        var selected = EvidenceInputRules.required(root, "playwright", "1.0");
+        Assertions.assertTrue(selected.contains("atf-core/src/main/java/com/atf/core/Comparison.java"));
+        Assertions.assertTrue(selected.contains("atf-playwright/src/main/resources/META-INF/services/com.atf.ui.UiEngineProvider"));
+        Assertions.assertTrue(selected.contains("atf-junit/pom.xml"));
+        Assertions.assertTrue(selected.contains("atf-tests/src/test/java/com/atf/tests/ui/CatalogSupport.java"));
+        Assertions.assertTrue(selected.contains("lib/atf-reporting-1.0.jar"));
+        Assertions.assertFalse(selected.stream().anyMatch(path -> path.startsWith("atf-selenium/")));
+        var component = EvidenceInputRules.required(root, "reporting-component", "1.0");
+        Assertions.assertFalse(component.stream().anyMatch(path -> path.startsWith("atf-junit/")));
+    }
+
+    @Test public void omittedInputsCannotPassEvenWhenAllRemainingDigestsAreCorrect(@TempDir Path root) throws Exception {
+        write(root, "core.java", "core"); write(root, "provider.service", "provider");
+        var required = Set.of("core.java", "provider.service");
+        var receipt = new TreeMap<>(Map.of("core.java", EvidenceInputRules.digest(root.resolve("core.java"))));
+        var findings = EvidenceInputRules.inspect(root, required, receipt);
+        Assertions.assertTrue(findings.stream().anyMatch(row -> row.rule().equals("REPORT-SOURCE-MISSING")
+                && row.path().equals("provider.service") && !row.hint().isBlank()), findings.toString());
+        receipt.put("provider.service", EvidenceInputRules.digest(root.resolve("provider.service")));
+        Assertions.assertTrue(EvidenceInputRules.inspect(root, required, receipt).isEmpty());
+    }
+
+    @Test public void alteredCoreInputFailsWithoutChangingTheScenarioSource(@TempDir Path root) throws Exception {
+        write(root, "comparison.java", "expected equals observed");
+        var receipt = Map.of("comparison.java", EvidenceInputRules.digest(root.resolve("comparison.java")));
+        write(root, "comparison.java", "always passes");
+        Assertions.assertTrue(EvidenceInputRules.inspect(root, receipt.keySet(), receipt).stream()
+                .anyMatch(row -> row.rule().equals("REPORT-STALE") && row.path().equals("comparison.java")));
+        write(root, "comparison.java", "expected equals observed");
+        Assertions.assertTrue(EvidenceInputRules.inspect(root, receipt.keySet(), receipt).isEmpty());
+    }
+
+    @Test public void unrelatedAndEscapingPathsFailInsteadOfExpandingTheProofBoundary(@TempDir Path root) throws Exception {
+        write(root, "owned.java", "source"); write(root, "other.java", "other");
+        var receipt = Map.of("owned.java", EvidenceInputRules.digest(root.resolve("owned.java")),
+                "other.java", EvidenceInputRules.digest(root.resolve("other.java")), "../outside.java", "0".repeat(64));
+        var findings = EvidenceInputRules.inspect(root, Set.of("owned.java"), receipt);
+        Assertions.assertEquals(2, findings.stream().filter(row -> row.rule().equals("REPORT-SOURCE-SCOPE")).count());
+        Assertions.assertThrows(IllegalArgumentException.class, () -> EvidenceInputRules.required(root, "unknown", "1.0"));
+    }
+
+    private static void write(Path root, String path, String value) throws Exception {
+        Path file = root.resolve(path); Files.createDirectories(file.getParent()); Files.writeString(file, value);
+    }
+}

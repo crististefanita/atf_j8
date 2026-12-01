@@ -99,6 +99,37 @@ Producătorul deține implementarea renderer-ului și testele sale native.
 Consumatorul deține maparea evenimentelor, ciclul JUnit, testele adaptoarelor și
 acceptanța proprie în browser. Încheierea unei acțiuni nu înlocuiește comparația business.
 
+## Integritatea dovezilor și a edițiilor
+
+| Contract | Control executabil | Limita dovezii |
+|---|---|---|
+| Intrări ale responsabililor selectați | REPORT-SOURCE-MISSING / REPORT-SOURCE-SCOPE / REPORT-STALE | Intrări declarate exacte, nu o urmă de execuție sau calificarea întregului lanț de furnizare |
+| Ediții pereche | DOC-PAIR-EXECUTABLE / DOC-PAIR-GRAPH / DOC-PAIR-STRUCTURE | Cod, topologie, valori numerice din tabele și structură de lectură; sensul traducerii cere revizie |
+| Navigare locală | DOC-ANCHOR | Fișierul Markdown trebuie să declare și fragmentul cerut; site-urile externe nu sunt calificate |
+| Feedback | FEEDBACK-ID / FEEDBACK-OWNER / FEEDBACK-STATE / FEEDBACK-SCORE / FEEDBACK-BASELINE | Consistența înregistrărilor, responsabilitate și domeniu fixat; nu dovada că nota este meritată |
+
+Inventarul leagă POM-urile modulelor selectate, Java/resursele de producție,
+configurația, sursele/resursele testelor selectate și perechea Reporting fizică. Celălalt furnizor și
+implementarea guvernanței rămân în afara domeniului acelei dovezi.
+Intrările noi sau eliminate invalidează o chitanță păstrată parțial.
+
+O revizie de metadate poate extinde proveniența doar după dovedirea identității
+octeților față de baza sursă înregistrată. Păstrează HTML/XML originale și descrie
+metoda retrospectivă. Intrările runtime schimbate cer o execuție calificată nouă;
+un hash nou, singur, nu este o reparație.
+
+Feedback-ul activ leagă responsabilul și acceptanța. Promovează regulile stabile
+în acest ghid, apoi elimină explicațiile istorice închise din indexul activ,
+păstrând revizia Git verificată. Notele comparative folosesc referințe distincte
+fixate și limite explicite ale reviziei statice.
+
+Politici pure pentru surse: [inventarul de intrări](../atf-governance/src/main/java/com/atf/governance/evidence/EvidenceInputRules.java)
+și [paritatea edițiilor](../atf-governance/src/main/java/com/atf/governance/documentation/EditionParityRules.java).
+
+[Ancorele locale](../atf-governance/src/main/java/com/atf/governance/documentation/MarkdownAnchors.java)
+și [regulile feedback-ului](../atf-governance/src/main/java/com/atf/governance/documentation/FeedbackRules.java)
+completează verificările documentelor, fără a adăuga scenarii în browser.
+
 ## Limitele traducerii și ale verificării limbii
 
 Auditul pereche verifică fiecare cale Markdown menținută, prezența explicațiilor,

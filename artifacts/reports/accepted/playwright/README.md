@@ -21,3 +21,8 @@ Chitanța leagă sursele runtime deținute, precum și testul și artefactele.
 Revizia MCP la 1100 px a găsit scroll intern în tabelul Actions din renderer-ul
 partajat. Acceptanța funcțională nu închide F-035 din
 [feedback](../../../../docs/feedback/README.md).
+
+Inventarul din chitanță urmează politica responsabililor selectați din
+[guvernanță](../../../../docs/Governance.md). Extinderea metadatelor a verificat
+identitatea octeților cu baza sursă înregistrată; HTML/XML originale și data
+execuției nu au fost înlocuite printr-o afirmație de acceptanță nouă.

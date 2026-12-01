@@ -17,3 +17,8 @@ Referințele autoritare sunt [testul de componentă](../../../../atf-reporting/s
 sursele runtime deținute de rezultatele componentei Jupiter. Guvernanța respinge
 hash-urile învechite. Închiderea reușită apare ca pas explicit de eliberare.
 Snapshot-ul a fost regenerat cu Reporting 1.0.0-j27 la 2026-12-01.
+
+Inventarul din chitanță urmează politica responsabililor selectați din
+[guvernanță](../../../../docs/Governance.md). Extinderea metadatelor a verificat
+identitatea octeților cu baza sursă înregistrată; HTML/XML originale și data
+execuției nu au fost înlocuite printr-o afirmație de acceptanță nouă.
