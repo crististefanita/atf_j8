@@ -3,7 +3,7 @@
 Scenariul existent de catalog a trecut prin JUnit Jupiter la 2026-12-01.
 A rulat într-un browser desktop real headless, cu patru comparații business.
 
-Durata nativă observată este 58.119 s, incluzând costurile lifecycle-ului. Timpii
+Durata nativă observată este 83.93 s, incluzând costurile lifecycle-ului. Timpii
 fazelor separă inițializarea, corpul și închiderea; măsoară domenii diferite față
 de suita nativă și nu constituie un benchmark de performanță.
 
@@ -22,7 +22,7 @@ Revizia MCP la 1100 px a găsit scroll intern în tabelul Actions din renderer-u
 partajat. Acceptanța funcțională nu închide F-035 din
 [feedback](../../../../docs/feedback/README.md).
 
-Inventarul din chitanță urmează politica responsabililor selectați din
-[guvernanță](../../../../docs/Governance.md). Extinderea metadatelor a verificat
-identitatea octeților cu baza sursă înregistrată; HTML/XML originale și data
-execuției nu au fost înlocuite printr-o afirmație de acceptanță nouă.
+Pachetul curent provine din verificarea organizării configurației.
+[Politica inventarului](../../../../docs/Governance.md) leagă sursele, YAML-ul din
+config și proveniența din lib. HTML/XML sunt ieșirile originale ale execuției
+identificate în chitanță, nu copii ale unei rulări anterioare.

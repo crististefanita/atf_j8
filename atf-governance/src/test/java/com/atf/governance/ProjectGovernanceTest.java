@@ -56,7 +56,8 @@ public final class ProjectGovernanceTest {
     @Test public void thePhysicalReportingPairMatchesItsRecordedProvenance() throws Exception {
         Path root = RunConfiguration.findRoot();
         Assertions.assertFalse(Files.exists(root.resolve("library-provenance.json")), "LAYOUT: Repair hint: provenance belongs only in lib/library-provenance.json.");
-        Assertions.assertFalse(Files.exists(root.resolve("atf.yaml")), "LAYOUT: Repair hint: Reporting YAML belongs only in config/atf.yaml.");
+        for (String legacy : List.of("atf.yaml", "atf.yml", "config/atf.yml"))
+            Assertions.assertFalse(Files.exists(root.resolve(legacy)), "LAYOUT: Repair hint: Reporting YAML belongs only in config/atf.yaml, without shadow copies.");
         var libraries = new ObjectMapper().readTree(root.resolve("lib/library-provenance.json").toFile()).path("libraries");
         Assertions.assertEquals(1, libraries.size(), "Repair hint: ATF consumes only the standalone Reporting pair.");
         var library = libraries.get(0);
@@ -127,6 +128,11 @@ public final class ProjectGovernanceTest {
 
     @Test public void extentArtifactAndAuditMarkersRemainExplicit() throws Exception {
         Path root = RunConfiguration.findRoot();
+        var defaults = new java.util.Properties();
+        try (var reader = Files.newBufferedReader(root.resolve("config/atf.properties"))) { defaults.load(reader); }
+        for (String key : List.of("ui.browser.binary", "ui.driver.binary"))
+            Assertions.assertFalse(defaults.containsKey(key) && defaults.getProperty(key).isBlank(),
+                    "CONFIG-OPTIONAL-DEFAULTS: Repair hint: omit empty binary placeholders; retain optional overrides in the reader and local JVM arguments.");
         Assertions.assertTrue(Files.readString(root.resolve("config/atf.yaml")).contains("fileName: extent-report.html"), "REPORT-NAME: Repair hint: keep the configured artifact name explicit as extent-report.html.");
         String reportRun = Files.readString(root.resolve("atf-reporting/src/main/java/com/atf/reporting/ReportRun.java"));
         Assertions.assertTrue(reportRun.contains("REPORT_FILE_NAME = \"extent-report.html\""), "REPORT-NAME: Repair hint: declare one stable Java source constant for the consumer artifact name.");
