@@ -1,6 +1,8 @@
 package com.atf.governance;
 
 import com.atf.core.RunConfiguration;
+import com.atf.governance.evidence.EvidenceInputRules;
+import com.atf.governance.documentation.FeedbackRules;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -110,6 +112,8 @@ public final class ProjectGovernanceTest {
         Assertions.assertFalse(Files.exists(root.resolve("atf-atlas"))); Assertions.assertFalse(Files.exists(root.resolve("AGENTS.md")));
         String readme = Files.readString(root.resolve("README.md"));
         Assertions.assertFalse(readme.contains("main_RO") || readme.contains("main_ro"));
+        var feedback = FeedbackRules.inspect("docs/feedback/README.md", Files.readString(root.resolve("docs/feedback/README.md")));
+        Assertions.assertTrue(feedback.isEmpty(), feedback.toString());
     }
 
     @Test public void publicTechnologySummaryMatchesTheSelectedDependencyModels() throws Exception {
@@ -171,7 +175,7 @@ public final class ProjectGovernanceTest {
         Assertions.assertEquals("COMPONENT_ONLY", receipt.path("scope").asText(),
                 "REPORT-SCOPE: Repair hint: retain the component boundary; do not promote it to application acceptance.");
         Assertions.assertFalse(receipt.path("realBrowser").asBoolean(true));
-        verifySourceInputs(root, receipt, List.of("pom.xml", "atf-reporting/src/main/java/com/atf/reporting/ReportCase.java"));
+        verifySourceInputs(root, receipt, "reporting-component");
         for (String kind : List.of("html", "nativeXml", "source")) {
             Path file = kind.equals("html") ? artifact : kind.equals("nativeXml") ? artifact.resolveSibling("native-results.xml")
                     : root.resolve(receipt.path("sourceTest").asText()).normalize();
@@ -183,6 +187,8 @@ public final class ProjectGovernanceTest {
         var componentNative = MavenRules.model(Files.readString(artifact.resolveSibling("native-results.xml"))).getDocumentElement();
         Assertions.assertEquals("4", componentNative.getAttribute("tests"),
                 "REPORT-SCOPE: Repair hint: keep the complete native component selection beside the chosen ActionProbe HTML.");
+        Assertions.assertEquals("com.atf.reporting.ReportAdapterTest", componentNative.getAttribute("name"),
+                "REPORT-SCOPE: Repair hint: retain the named component class, not an unrelated or historical suite with the same count.");
         for (String outcome : List.of("failures", "errors", "skipped")) Assertions.assertEquals("0", componentNative.getAttribute(outcome));
         for (String engine : List.of("playwright", "selenium")) {
             Path bundle = root.resolve("artifacts/reports/accepted/" + engine);
@@ -190,11 +196,7 @@ public final class ProjectGovernanceTest {
             Assertions.assertEquals("APPLICATION_ACCEPTANCE", observed.path("scope").asText());
             Assertions.assertEquals(engine, observed.path("engine").asText());
             Assertions.assertTrue(observed.path("realBrowser").asBoolean());
-            verifySourceInputs(root, observed, List.of("pom.xml", observed.path("sourceTest").asText(),
-                    "atf-tests/src/main/java/com/atf/tests/ui/ProductPage.java",
-                    "atf-junit/src/main/java/com/atf/junit/UiTestExtension.java",
-                    "atf-ui/src/main/java/com/atf/ui/UiActions.java",
-                    "atf-" + engine + "/src/main/java/com/atf/" + engine + "/" + (engine.equals("playwright") ? "Playwright" : "Selenium") + "Provider.java"));
+            verifySourceInputs(root, observed, engine);
             for (String kind : List.of("html", "nativeXml", "source")) {
                 Path file = kind.equals("source") ? root.resolve(observed.path("sourceTest").asText()).normalize()
                         : bundle.resolve(kind.equals("html") ? "extent-report.html" : "native-results.xml");
@@ -230,18 +232,15 @@ public final class ProjectGovernanceTest {
         }
     }
 
-    private static void verifySourceInputs(Path root, com.fasterxml.jackson.databind.JsonNode receipt, List<String> required) throws Exception {
-        var inputs = receipt.path("sourceInputs");
-        for (String path : required) Assertions.assertTrue(inputs.has(path),
-                "REPORT-SOURCE: Repair hint: bind the artifact to its test, page, lifecycle, actions and selected provider sources: " + path);
-        var fields = inputs.fields();
-        while (fields.hasNext()) {
-            var input = fields.next();
-            Path file = root.resolve(input.getKey()).normalize();
-            Assertions.assertTrue(file.startsWith(root) && Files.isRegularFile(file));
-            String digest = java.util.HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(file)));
-            Assertions.assertEquals(input.getValue().asText(), digest,
-                    "REPORT-STALE: Repair hint: regenerate the original report after changing its owned runtime source: " + input.getKey());
-        }
+    private static void verifySourceInputs(Path root, com.fasterxml.jackson.databind.JsonNode receipt, String scope) throws Exception {
+        Assertions.assertEquals(EvidenceInputRules.POLICY, receipt.path("inputPolicy").asText(),
+                "REPORT-SOURCE: Repair hint: review and bind the selected owner closure, without relabeling historical execution as fresh acceptance.");
+        Assertions.assertTrue(receipt.path("sourceBaselineCommit").asText().matches("[a-f0-9]{40}") && !receipt.path("inputReview").asText().isBlank(),
+                "REPORT-BASELINE: Repair hint: name the byte-verified source baseline and the actual review method.");
+        var inputs = new java.util.TreeMap<String,String>();
+        receipt.path("sourceInputs").fields().forEachRemaining(entry -> inputs.put(entry.getKey(), entry.getValue().asText()));
+        var required = EvidenceInputRules.required(root, scope, TechnologyRules.selected(root).get("Reporting"));
+        var findings = EvidenceInputRules.inspect(root, required, inputs);
+        Assertions.assertTrue(findings.isEmpty(), findings.toString());
     }
 }

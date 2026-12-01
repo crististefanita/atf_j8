@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.regex.Pattern;
+import com.atf.governance.documentation.EditionParityRules;
 
 /** Audits paired document structure without treating heuristics as complete translation proof. */
 public final class TranslationRules {
@@ -40,6 +41,7 @@ public final class TranslationRules {
         for (var entry : english.entrySet()) {
             String path = entry.getKey(), en = entry.getValue(), ro = romanian.get(path);
             if (ro == null) continue;
+            findings.addAll(EditionParityRules.inspect(path, en, ro));
             String narrative = ro.replaceAll("(?ms)^```.*?^```[^\\n]*", "");
             if (en.equals(ro) || !Pattern.compile("[ăâîșțĂÂÎȘȚ]").matcher(narrative).find())
                 findings.add(new BoundaryRules.Finding("DOC-TRANSLATION", path, "Missing Romanian narrative",

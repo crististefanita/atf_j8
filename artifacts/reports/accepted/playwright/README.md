@@ -21,3 +21,8 @@ The receipt binds the owned runtime sources as well as the test and artifacts.
 The 1100 px MCP review found inner Actions-table scrolling in the shared
 renderer. Functional acceptance does not close F-035 in
 [feedback](../../../../docs/feedback/README.md).
+
+The receipt inventory follows the selected-owner policy in
+[governance](../../../../docs/Governance.md). Its metadata extension verified
+byte identity with the recorded source baseline; original HTML/XML and the
+execution date were not replaced by a claim of fresh acceptance.

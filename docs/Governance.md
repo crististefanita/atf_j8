@@ -99,6 +99,37 @@ The producer owns renderer implementation and native tests. The consumer owns
 event mapping, JUnit lifecycle, adapter tests and its actual browser acceptance.
 An action completion cannot substitute for a business comparison.
 
+## Evidence and edition integrity
+
+| Contract | Executable control | Proof limit |
+|---|---|---|
+| Selected-owner inputs | REPORT-SOURCE-MISSING / REPORT-SOURCE-SCOPE / REPORT-STALE | Exact declared inputs, not an execution trace or complete supply-chain qualification |
+| Paired editions | DOC-PAIR-EXECUTABLE / DOC-PAIR-GRAPH / DOC-PAIR-STRUCTURE | Code, topology, numeric table facts and reading structure; translated meaning still needs review |
+| Local navigation | DOC-ANCHOR | A Markdown file must also declare the requested fragment; remote sites are not qualified |
+| Feedback | FEEDBACK-ID / FEEDBACK-OWNER / FEEDBACK-STATE / FEEDBACK-SCORE / FEEDBACK-BASELINE | Record consistency, actionable ownership and pinned assessment scope; not proof that a rating is deserved |
+
+The input inventory binds selected module POMs, production Java/resources,
+configuration, selected test sources/resources and the physical Reporting pair. The other
+provider and governance implementation stay outside that evidence scope.
+New or removed owner inputs invalidate a partial retained receipt.
+
+A metadata review can extend provenance only after proving byte identity with
+the recorded source baseline. Keep the original HTML/XML and describe the
+retrospective method. Changed runtime inputs require new qualified execution;
+a new digest alone is not a repair.
+
+Active feedback links its owner and acceptance. Promote stable rules to this
+guide, then remove closed historical prose from the active index while retaining
+its reviewed Git revision. Comparative ratings use distinct pinned references
+and explicit static-review limits.
+
+Pure source policies: [input inventory](../atf-governance/src/main/java/com/atf/governance/evidence/EvidenceInputRules.java)
+and [edition parity](../atf-governance/src/main/java/com/atf/governance/documentation/EditionParityRules.java).
+
+[Local anchors](../atf-governance/src/main/java/com/atf/governance/documentation/MarkdownAnchors.java)
+and [feedback rules](../atf-governance/src/main/java/com/atf/governance/documentation/FeedbackRules.java)
+complete the document guards without adding browser scenarios.
+
 ## Translation and language limits
 
 The paired audit checks every maintained Markdown path, narrative presence,

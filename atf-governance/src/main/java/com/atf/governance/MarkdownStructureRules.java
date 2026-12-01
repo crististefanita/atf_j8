@@ -6,14 +6,14 @@ import java.util.List;
 import java.util.regex.Pattern;
 
 /** Reads operative Markdown structure without promoting comments or examples into evidence. */
-final class MarkdownStructureRules {
+public final class MarkdownStructureRules {
     private static final Pattern TAG = Pattern.compile("(?i)<(/?)(details|summary)\\b([^>]*)>");
     private static final Pattern MAVEN = Pattern.compile(
             "^\\s*(?:(?:PS[^>]*>|\\$|>)\\s*)?(?:&\\s*)?(?:\\.?(?:/|\\\\))?mvnw?(?:\\.cmd|\\.bat)?(?:\\s|$)", Pattern.CASE_INSENSITIVE);
     private final Deque<Boolean> summaries = new ArrayDeque<>();
     private boolean comment;
 
-    String visible(String line) {
+    public String visible(String line) {
         var value = new StringBuilder();
         for (int index = 0; index < line.length();) {
             if (comment) {

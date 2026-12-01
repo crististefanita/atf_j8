@@ -4,7 +4,7 @@ Configuration, immutable comparisons and neutral evidence ports. No browser, JUn
 
 ```mermaid
 flowchart LR
-    Settings --> Capture["Capture once"]
+    Settings["Settings"] --> Capture["Capture once"]
     Capture --> Values["Typed values"]
     Values --> Consumers["Consumer modules"]
 ```

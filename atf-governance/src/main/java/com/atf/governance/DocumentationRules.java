@@ -5,6 +5,7 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Pattern;
+import com.atf.governance.documentation.MarkdownAnchors;
 
 /** Bounded structural reading checks; editorial truth still needs source review. */
 public final class DocumentationRules {
@@ -45,10 +46,20 @@ public final class DocumentationRules {
         var links = Pattern.compile("\\[[^\\]]+\\]\\(([^)]+)\\)").matcher(prose);
         while (links.find()) {
             String link = links.group(1);
-            if (link.startsWith("https://") || link.startsWith("http://") || link.startsWith("#")) continue;
-            Path target = root.resolve(relative).getParent().resolve(link.split("#", 2)[0]).normalize();
+            if (link.startsWith("https://") || link.startsWith("http://")) continue;
+            String[] route = link.split("#", 2);
+            Path target = route[0].isEmpty() ? root.resolve(relative).normalize()
+                    : root.resolve(relative).getParent().resolve(route[0]).normalize();
             if (!target.startsWith(root.normalize()) || !Files.exists(target))
                 add(findings, "DOC-LINK", relative, link, "Update the project-relative target with the package move; keep links inside this project.");
+            else if (route.length == 2 && target.toString().endsWith(".md")) {
+                try {
+                    if (!MarkdownAnchors.contains(target, route[1])) add(findings, "DOC-ANCHOR", relative, link,
+                            "Link to an existing heading or explicit HTML id. Preserve a stable explicit anchor across translated headings.");
+                } catch (Exception invalid) {
+                    add(findings, "DOC-ANCHOR", relative, link, "Repair the local fragment and retain readable project-owned Markdown as its target.");
+                }
+            }
         }
         for (String paragraph : prose.split("\\R\\s*\\R")) {
             String normalized = paragraph.strip();
