@@ -15,7 +15,8 @@ public final class EngineParity {
             comparisons(result, event.path("comparisons"), "UI");
             for (var network : event.path("exchanges")) {
                 var exchange = network.path("exchange");
-                result.add("API|" + exchange.path("method").asText() + '|' + normalize(exchange.path("url").asText()));
+                result.add("API|" + exchange.path("method").asText() + '|' + exchange.path("url").asText()
+                        .replaceAll("(?i)(/(?:products|carts)/)[0-9A-HJKMNP-TV-Z]{26}(?=[/?#]|$)", "$1{generated-id}"));
                 comparisons(result, network.path("comparisons"), "API");
             }
         }
@@ -23,11 +24,12 @@ public final class EngineParity {
     }
 
     private static void comparisons(List<String> result, JsonNode rows, String owner) {
-        for (var row : rows) result.add(owner + '|' + row.path("name").asText() + '|' + normalize(row.path("expected").asText()));
-    }
-
-    private static String normalize(String value) {
-        return value.replaceAll("INV-[A-Za-z0-9-]+", "INV-{generated}")
-                .replaceAll("\\b[0-9A-HJKMNP-TV-Z]{26}\\b", "{generated-id}");
+        for (var row : rows) {
+            String name = row.path("name").asText(), value = row.path("expected").asText();
+            if (name.toLowerCase(java.util.Locale.ROOT).contains("invoice")) value = value.replaceAll("INV-[A-Za-z0-9-]+", "INV-{generated}");
+            if (java.util.Set.of("API product id", "API selected product belongs to search", "API cart contains configured line", "API order uses active cart").contains(name))
+                value = value.replaceAll("(?i)\\b[0-9A-HJKMNP-TV-Z]{26}\\b", "{generated-id}");
+            result.add(owner + '|' + name + '|' + value);
+        }
     }
 }

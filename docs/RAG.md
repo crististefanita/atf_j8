@@ -56,3 +56,9 @@ Run from the reactor root and replace current-release with an actual retained id
 </details>
 
 [Implementation](../atf-rag/README.md), [scenario contract](PracticeShop.md), [artifact ownership](../artifacts/README.md) and [constructive feedback](feedback/README.md) complete the review route.
+
+Rendering review compares every visible UI/API cell with the authored audit, including inline tables and default-collapsed disclosures. Its receipt binds the HTML SHA, comparison inventory and measured width; unresolved internal scrolling requires PARTIAL. Cited Git baseline objects must be available locally for provenance verification.
+
+The named policy separates three UI-only scenarios from three UI/API scenarios. The only generic-inspector exception is its irrelevant API diagnostic for a UI-only report already reconciled exactly with its audit. Missing comparisons, invalid shapes, API evidence in a UI-only case and absent API evidence in a mixed case block admission.
+
+Parity normalizes only declared generated identities and products/carts routes, including lowercase ULIDs. Totals, quantities, business names and other expectations remain exact; negative controls also cover long numeric oracles.
