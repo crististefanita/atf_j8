@@ -26,6 +26,34 @@ reject an altered input and accept its actual repair.
 
 ## Reviewed practices
 
+```mermaid
+flowchart LR
+    Change["Owned change"] --> Check["Parse and inspect"]
+    Check --> Finding["Rule, source, repair"]
+    Finding --> Probe["Reject and repair probe"]
+    Probe --> Review["Source and evidence review"]
+```
+
+<details>
+<summary>Legend — decisions and limits</summary>
+
+- Arrows show the review sequence, not runtime dependencies.
+- A useful failure identifies the exact rule, source location and repair.
+- Passing structure does not prove business correctness, translation quality or rendered readability.
+
+</details>
+
+<details>
+<summary>References — implementation and negative controls</summary>
+
+[Java source rules](../atf-governance/src/main/java/com/atf/governance/BoundaryRules.java);
+[Markdown structure](../atf-governance/src/main/java/com/atf/governance/MarkdownStructureRules.java);
+[Code probes](../atf-governance/src/test/java/com/atf/governance/JavaGovernanceTest.java);
+[Document probes](../atf-governance/src/test/java/com/atf/governance/DocumentationRulesTest.java).
+
+</details>
+
+
 The review follows the current ATF_AI governance and its pinned main_mcp graph
 catalog. Rules are adapted to this project's sources and Jupiter lifecycle;
 the original Atlas implementation remains outside the runtime.
@@ -43,6 +71,25 @@ The adopted checks protect declared structure; visual and semantic review still
 decide whether the explanation is useful and truthful.
 
 ## Source and artifact ownership
+
+| Check | Executable boundary | Repair |
+|---|---|---|
+| JAVA-SYNTAX | A complete Java parse precedes other source checks | Repair syntax; partial trees cannot qualify source |
+| CODE-METHOD-SIZE / CODE-CLASS-SIZE | AST declarations span at most 100 / 320 physical lines | Split responsibilities, keeping the oracle and failure cause intact |
+| RUNNER-JUPITER / RUNNER-OWNER | Imports and fully qualified references obey the same owner | Keep Jupiter API in its adapter; retain component-only engines and launchers |
+| DOC-SUMMARY / DOC-COMMENT | Visible, balanced markup supplies disclosure labels | Close comments and label every collapsed detail |
+| DOC-TABLE-SHAPE | Header, separator and body have corresponding columns | Repair the row; preserve escaped and inline-code pipes |
+
+Every maintained diagram needs its own legend and source-reference disclosure,
+including module READMEs. Mermaid comments and quoted labels cannot supply
+relationships; repeated edges or isolated nodes cannot inflate the flow.
+Maven wrappers and shell prompts obey the same collapsed-recipe contract.
+
+The size budgets follow the
+[pinned Code Quality contract](https://github.com/crististefanita/ATF_AI/blob/70a7279c2a9560d39e6bd2554cd2f96a88626692/src/main/resources/skills/codequality/contracts/code-quality.yml).
+Java 21 and Jupiter remain the local baseline. Historical TestNG rules and API
+bans from older Java baselines are not copied as current requirements.
+
 
 Generic packages are `com.atf.<owner>`; local Maven coordinates use com.atf.
 The numbered checkout identity stays outside reusable source and document titles.

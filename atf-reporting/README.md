@@ -16,9 +16,19 @@ flowchart LR
 <details>
 <summary>Legend — ownership and proof</summary>
 
-Arrows describe this owner’s calls or evidence. Native component checks protect its local contract; real browser acceptance is selected independently. The local contract follows the established Reporting publication shape: setup (`GIVEN`), mechanics (`WHEN`), a comparison checkpoint (`THEN`) and a terminal result (`RESULT`).
+- Arrows show neutral observations becoming a published Extent artifact.
+- The adapter owns event mapping; the selected library owns HTML, assets and interaction.
+- Component evidence checks GIVEN, WHEN, THEN and RESULT. It does not certify responsive layout; F-035 remains open.
 
 </details>
+
+<details>
+<summary>References — source and proof boundary</summary>
+
+[Implementation](src/main/java/com/atf/reporting/ReportRun.java); [Verification](src/test/java/com/atf/reporting/ReportAdapterTest.java).
+
+</details>
+
 
 ## Ownership
 

@@ -12,9 +12,19 @@ flowchart LR
 <details>
 <summary>Legend — ownership and proof</summary>
 
-Arrows describe this owner’s calls or evidence. Native component checks protect its local contract; real browser acceptance is selected independently.
+- One branch delegates mechanics to UiEngine; the other publishes neutral audit events.
+- Consumer expectations remain separate from completed actions.
+- Component controls prove event and failure ownership, not deployed application behavior.
 
 </details>
+
+<details>
+<summary>References — source and proof boundary</summary>
+
+[Implementation](src/main/java/com/atf/ui/UiActions.java); [Verification](src/test/java/com/atf/ui/UiContractTest.java).
+
+</details>
+
 
 ## Ownership
 

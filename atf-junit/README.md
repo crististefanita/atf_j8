@@ -14,11 +14,19 @@ flowchart LR
 <details>
 <summary>Legend — lifecycle and proof</summary>
 
-Arrows show execution order. The extension records setup, body and teardown
-independently. Jupiter owns the native outcome; Reporting rejects missing
-comparisons and reconciles the final artifact with its source inventory.
+- Arrows show per-invocation setup, business comparisons, cleanup and class report closure.
+- Jupiter owns the native outcome; Reporting checks the original artifact against its source inventory.
+- Successful release cannot erase a failed body or a missing comparison.
 
 </details>
+
+<details>
+<summary>References — source and proof boundary</summary>
+
+[Implementation](src/main/java/com/atf/junit/UiTestExtension.java); [Verification](src/test/java/com/atf/junit/JUnitAdapterTest.java).
+
+</details>
+
 
 ## Ownership
 

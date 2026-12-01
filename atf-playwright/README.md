@@ -12,9 +12,19 @@ flowchart LR
 <details>
 <summary>Legend — ownership and proof</summary>
 
-Arrows describe this owner’s calls or evidence. Native component checks protect its local contract; real browser acceptance is selected independently.
+- Arrows trace provider acquisition through the SDK to prepared desktop Chromium.
+- The provider owns runtime, browser, context and page release.
+- SDK operations do not decide whether a business expectation passed.
 
 </details>
+
+<details>
+<summary>References — source and proof boundary</summary>
+
+[Implementation](src/main/java/com/atf/playwright/PlaywrightProvider.java); [Verification](src/test/java/com/atf/playwright/ProviderTest.java).
+
+</details>
+
 
 ## Ownership
 

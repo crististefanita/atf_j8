@@ -12,9 +12,19 @@ flowchart LR
 <details>
 <summary>Legend — ownership and proof</summary>
 
-Arrows describe this owner’s calls or evidence. Native component checks protect its local contract; real browser acceptance is selected independently.
+- Arrows trace WebDriver acquisition from the neutral contract to desktop Chrome.
+- The provider owns the driver service, explicit waits and resource release.
+- The UI action budget remains separate from the SDK transport read budget used by session creation and quit.
 
 </details>
+
+<details>
+<summary>References — source and proof boundary</summary>
+
+[Implementation](src/main/java/com/atf/selenium/SeleniumProvider.java); [Verification](src/test/java/com/atf/selenium/ProviderTest.java).
+
+</details>
+
 
 ## Ownership
 

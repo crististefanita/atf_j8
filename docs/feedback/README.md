@@ -117,7 +117,7 @@ narrower disclosure and shows a scrollbar. The console had no errors. No
 renderer CSS fork, hidden comparison or shortened source value is accepted as
 a repair. The display review is independent of passing application acceptance.
 
-## Current increment evidence
+## Previous increment evidence
 
 Verification covers 51 distinct component/governance tests and the one existing
 application method per engine. The 22 governance checks run in both editions;
@@ -156,3 +156,51 @@ F-035 remains open; functional acceptance does not qualify the entire renderer.
 Scores describe the reviewed scope, not the entire application or shared
 library. The next readability improvement requires a producer fix for F-035
 and a fresh visual inspection of the original artifact.
+
+
+## Current review — governance without scenario expansion
+
+| ID | Finding | Status | Acceptance |
+|---|---|---|---|
+| F-036 | Fully qualified references can bypass runner rules; Java parse errors lack an owned diagnostic | CLOSED | Reject the exact case with rule, source, line and repair hint; accept repaired code and literal examples |
+| F-037 | HTML comments can impersonate structure; alternative Maven recipes and malformed tables are insufficiently checked | CLOSED | Inspect visible structure, commands and tables; negative probes plus repairs without weakening policy |
+| F-038 | Small code responsibilities have no executable size budget | CLOSED | Adapt main_mcp budgets through AST: at most 100 lines per method and 320 per class; no exceptions for this increment |
+
+Scope is governance and explanation of existing code. Keep the application
+scenario, providers and Reporting library unchanged. F-035 stays separately
+open at the producer; structural controls do not declare it repaired.
+
+Current verification covers 62 local component/governance tests, including
+33 governance checks, and the 21 paired documents. No E2E scenarios are added
+or rerun in this increment: runtime and application sources remain identical
+to the inputs bound to the accepted reports.
+
+All eight module READMEs now have specific legends and local implementation
+and verification references. F-037 also corrects the application src/test
+description: it owns the existing scenario, not private component probes.
+One documentation parser is authoritative; the live check no longer repeats
+a weaker heuristic for the same disclosures.
+
+Probes reject forbidden qualified runners, incomplete Java parses, 101-line
+methods, oversized classes, commented structure, uncollapsed recipes, ragged
+tables and false graph relationships. Repairs pass while retaining literal
+examples and code pipes. AST budgets measure physical lines, not complexity
+or business truth.
+
+| Axis | Previous /100 | Current /100 | Review basis |
+|---|---|---|---|
+| Code governance | 97 | 98 | Safe parsing, qualified JUnit ownership and AST budgets with boundary probes |
+| EN/RO documentation | 96 | 97 | Module-specific legends, local references and one visible-structure policy |
+| Auditability | 98 | 98 | Original evidence stays source-bound; no new business coverage is claimed |
+| Portability | 96 | 96 | No runtime changes; paths and selected versions remain the same |
+| Operational stability | 94 | 94 | Local controls pass; there are no new E2E observations or benchmarks |
+| Extent at 1100 px | 88 | 88 | F-035 stays open at the producer; this increment does not change the renderer |
+
+Increases reflect verified controls, not test count alone. Visual table width,
+translation meaning and diagram truth against architecture still need human
+review. See the [implemented policy](../Governance.md) for budgets and limits.
+
+Test counts come from the current selected execution and its named class
+receipts. An ignored historical TestSuite XML still contains 18 older tests;
+adding every XML on disk would falsely report 80. It is not current evidence
+and is not published as part of this verification.

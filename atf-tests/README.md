@@ -12,16 +12,26 @@ flowchart LR
 <details>
 <summary>Legend — ownership and proof</summary>
 
-Arrows describe this owner’s calls or evidence. Native component checks protect its local contract; real browser acceptance is selected independently.
+- Arrows trace catalog intent through page helpers and neutral actions to explicit comparisons.
+- The same method reads the deployed catalog through either configured provider.
+- Purchase-action text is observed; stock, enablement and purchasing are outside this scenario.
 
 </details>
+
+<details>
+<summary>References — source and proof boundary</summary>
+
+[Implementation](src/main/java/com/atf/tests/ui/ProductPage.java); [Verification](src/test/java/com/atf/tests/ui/CatalogUiIT.java).
+
+</details>
+
 
 ## Ownership
 
 | Source | Responsibility |
 |---|---|
 | [Entry point](src/test/java/com/atf/tests/ui/CatalogUiIT.java) | Keeps one business scenario independent of the selected engine |
-| src/test | Private component checks and negative controls |
+| src/test | The existing application scenario shared by both engines |
 | [Architecture](../docs/Architecture.md) | Cross-module composition and lifecycle |
 
 ## Verification

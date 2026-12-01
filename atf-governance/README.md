@@ -12,9 +12,19 @@ flowchart LR
 <details>
 <summary>Legend — ownership and proof</summary>
 
-Arrows describe this owner’s calls or evidence. Native component checks protect its local contract; real browser acceptance is selected independently.
+- Arrows trace owned inputs to an exact finding and an independently checked repair.
+- Negative controls must name the rule, source and useful repair hint.
+- Structural checks do not certify every business claim, translation or rendered diagram.
 
 </details>
+
+<details>
+<summary>References — source and proof boundary</summary>
+
+[Implementation](src/main/java/com/atf/governance/BoundaryRules.java); [Verification](src/test/java/com/atf/governance/ProjectGovernanceTest.java).
+
+</details>
+
 
 ## Ownership
 

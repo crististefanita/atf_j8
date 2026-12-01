@@ -12,9 +12,19 @@ flowchart LR
 <details>
 <summary>Legend — ownership and proof</summary>
 
-Arrows describe this owner’s calls or evidence. Native component checks protect its local contract; real browser acceptance is selected independently.
+- Arrows show settings becoming validated, immutable values for consumers.
+- Invalid configuration fails before browser acquisition.
+- This module supplies no browser, runner or renderer.
 
 </details>
+
+<details>
+<summary>References — source and proof boundary</summary>
+
+[Implementation](src/main/java/com/atf/core/RunConfiguration.java); [Verification](src/test/java/com/atf/core/ConfigurationTest.java).
+
+</details>
+
 
 ## Ownership
 
