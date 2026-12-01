@@ -1,0 +1,44 @@
+# Adaptorul ciclului de viață JUnit
+
+Extensia Jupiter moștenită pornește un browser nou pentru fiecare invocare,
+publică comparații auditabile și închide raportul clasei după eliberarea resurselor.
+
+```mermaid
+flowchart LR
+    Class["Clasă de test JUnit"] --> Setup["Inițializare invocare"]
+    Setup --> Test["Comparații business"]
+    Test --> Cleanup["Eliberare browser"]
+    Cleanup --> Report["Inspecție Extent HTML"]
+```
+
+<details>
+<summary>Legendă — ciclu de viață și dovezi</summary>
+
+Săgețile arată ordinea execuției. Extensia înregistrează separat inițializarea,
+corpul și curățarea. Jupiter deține rezultatul nativ; Reporting respinge lipsa
+comparațiilor și reconciliază artefactul final cu inventarul din sursă.
+
+</details>
+
+## Responsabilitate
+
+| Sursă | Rol |
+|---|---|
+| [BaseUiTest](src/main/java/com/atf/junit/BaseUiTest.java) | Acces neutru pentru testele aplicației |
+| [UiTestExtension](src/main/java/com/atf/junit/UiTestExtension.java) | Validare secvențială, durata browser-ului și cauza originală |
+| [JUnitAdapterTest](src/test/java/com/atf/junit/JUnitAdapterTest.java) | Verificări prin launcher-ul Jupiter real, folosind porturi de componentă |
+
+Folosește `@Test` și `@DisplayName` Jupiter în același scenariu neutru.
+Execuția este secvențială. Abandonul intenționat se mapează la SKIP; o eroare de
+curățare respinge și invocarea abandonată. Un test dezactivat nu alocă resurse.
+
+<details>
+<summary>Rulează verificările modulului</summary>
+
+```powershell
+mvn -B -ntp -pl atf-junit -am verify
+```
+
+Vezi [testarea](../docs/Testing.md) pentru profilul aplicației și dovezile native.
+
+</details>

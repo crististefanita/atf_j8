@@ -1,7 +1,7 @@
 # ATF — automatizare UI reutilizabilă, rezultate auditabile
 
 ATF păstrează așteptările business independente de mecanica browser-ului. Un
-scenariu TestNG comun folosește contractul UI neutru; configurarea selectează
+scenariu JUnit comun folosește contractul UI neutru; configurarea selectează
 Playwright sau Selenium înaintea inițializării.
 
 Fiecare invocare deține propriul browser. Comparațiile explicite și capturile
@@ -16,11 +16,11 @@ HTML-ul păstrat folosește numele explicit `extent-report.html`.
 | Perspectivă | Ce deține ATF | Limita dovezii |
 |---|---|---|
 | Business | Un scenariu neutru de catalog și comparații explicite așteptat/observat | Comparația consumatorului decide acceptanța |
-| Runtime | Ciclul TestNG și furnizorul Playwright sau Selenium selectat | Mecanica furnizorului rămâne în spatele contractului UI neutru |
+| Runtime | Ciclul JUnit și furnizorul Playwright sau Selenium selectat | Mecanica furnizorului rămâne în spatele contractului UI neutru |
 | Raportare | Un adaptor Reporting publicat și un artefact Extent stabil | `GIVEN → WHEN → THEN → RESULT`, cu HTML-ul original inspectat după închidere |
 
 Începe cu [tehnologiile folosite](#technology-stack), apoi urmărește
-[responsabilitatea modulelor](#responsabilitatea-modulelor), [arhitectura](docs/Architecture.md)
+[responsabilitatea modulelor](#module-ownership), [arhitectura](docs/Architecture.md)
 și [contractul de raportare](docs/Reporting.md). Rețetele tehnice rămân
 colapsate, astfel încât povestea business să fie vizibilă înaintea detaliilor
 de execuție.
@@ -29,7 +29,7 @@ de execuție.
 
 ```mermaid
 flowchart LR
-    Test["Același test TestNG"] --> UI["Contract UI neutru"]
+    Test["Același test JUnit"] --> UI["Contract UI neutru"]
     UI --> Select{"ui.engine"}
     Select --> PW["Playwright"]
     Select --> SE["Selenium"]
@@ -46,6 +46,13 @@ Săgețile continue arată apelurile și publicarea dovezilor. Furnizorii execut
 
 </details>
 
+<details>
+<summary>Referințe — sursă și limita reviziei</summary>
+
+[Scenariul aplicației](atf-tests/src/test/java/com/atf/tests/ui/CatalogUiIT.java); [Ciclul Jupiter](atf-junit/src/main/java/com/atf/junit/UiTestExtension.java).
+
+</details>
+
 <a id="technology-stack"></a>
 
 ## Tehnologii folosite
@@ -57,15 +64,17 @@ publicate. Versiunile urmează POM-urile selectate ale proiectului și publicaț
 |---|---|---|---|
 | Java | 21 | Contracte tipizate și analiză de sursă | [Core](atf-core/README.md) |
 | Maven | reactor | Construirea modulelor, dependențe și profiluri de test | [Build](pom.xml) |
-| TestNG | 7.10.2 | Ciclul invocărilor și rezultate native | [TestNG](atf-testng/README.md) |
+| JUnit | 5.13.4 | Ciclul invocărilor și rezultate native | [JUnit](atf-junit/README.md) |
 | Playwright | 1.53.0 | Furnizor de browser desktop prin SDK | [Playwright](atf-playwright/README.md) |
 | Selenium | 4.54.0 | Furnizor de browser desktop prin WebDriver | [Selenium](atf-selenium/README.md) |
-| Reporting | 1.0.0-j26 | API publicat pentru dovezi și compoziția renderer-ului | [Adaptor](atf-reporting/README.md) |
-| ExtentReports | 5.1.2 | Randare HTML în publicația selectată | [POM publicat](lib/atf-reporting-1.0.0-j26.pom) |
+| Reporting | 1.0.0-j27 | API publicat pentru dovezi și compoziția renderer-ului | [Adaptor](atf-reporting/README.md) |
+| ExtentReports | 5.1.2 | Randare HTML în publicația selectată | [POM publicat](lib/atf-reporting-1.0.0-j27.pom) |
 | Mermaid | Markdown | Diagrame de arhitectură și flux al dovezilor | [Arhitectură](docs/Architecture.md) |
 
 Runtime-ul Maven instalat depinde de mediu. Java 21 este ținta de compilare a
 proiectului; renderer-ul este consumat prin perechea sa publicată.
+
+<a id="module-ownership"></a>
 
 ## Responsabilitatea modulelor
 
@@ -76,7 +85,7 @@ proiectului; renderer-ul este consumat prin perechea sa publicată.
 | atf-playwright | Ciclul browser-ului Playwright și mecanica | [Playwright](atf-playwright/README.md) |
 | atf-selenium | Ciclul browser-ului WebDriver și mecanica | [Selenium](atf-selenium/README.md) |
 | atf-reporting | Adaptorul consumator către renderer-ul publicat | [Raportare](atf-reporting/README.md) |
-| atf-testng | Invocări TestNG, rezultate și curățare | [TestNG](atf-testng/README.md) |
+| atf-junit | Invocări JUnit, rezultate și curățare | [JUnit](atf-junit/README.md) |
 | atf-tests | Paginile aplicației și exemplul comun de catalog | [Verificări ale aplicației](atf-tests/README.md) |
 | atf-governance | Controale pentru surse, artefacte și documentație | [Guvernanță](atf-governance/README.md) |
 

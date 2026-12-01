@@ -1,0 +1,16 @@
+{
+  "scope": "COMPONENT_ONLY",
+  "runner": "JUnit Jupiter 5.13.4",
+  "reportingCoordinate": "atf.api:atf-reporting:1.0.0-j27",
+  "sourceTest": "atf-reporting/src/test/java/com/atf/reporting/ReportAdapterTest.java",
+  "sourceSha256": "97702ee0b4c4969766a2ee576f2f14d21cf95fdd0e0027b3e8894717288683be",
+  "htmlSha256": "5193162c1d4156b43146a107e12d4a3a81357eaa78c447a656ea6d1381b224ea",
+  "nativeXmlSha256": "d1e455be90146eef752de96322c996aff14bc693e46db70ec0c1d90d6ed65f30",
+  "nativeTests": 4,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "realBrowser": false,
+  "inspection": "Source-authored report profile, expected/observed cells, original Tests view, action ownership and altered-verdict refusal",
+  "limit": "Selected HTML represents the action-ownership component case; the four native tests do not represent four application scenarios."
+}

@@ -3,26 +3,54 @@ package com.atf.governance;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Map;
-import org.testng.Assert;
-import org.testng.annotations.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 public final class GovernanceRulesTest {
+    @Test public void runnerAndImportBoundariesRejectRealDeclarationsAndAcceptTheirRepair() throws Exception {
+        var oldRunner = BoundaryRules.inspect("atf-ui", "atf-ui/src/test/java/com/atf/ui/Probe.java",
+                "package com.atf.ui; import org.testng.annotations.Test; class Probe {}");
+        Assertions.assertTrue(oldRunner.stream().anyMatch(row -> row.rule().equals("RUNNER-JUPITER")
+                && row.path().endsWith("Probe.java") && row.hint().contains("assertion order")));
+        var misplaced = BoundaryRules.inspect("atf-ui", "atf-ui/src/main/java/com/atf/ui/Probe.java",
+                "package com.atf.ui; import org.junit.jupiter.api.Test; class Probe {}");
+        Assertions.assertTrue(misplaced.stream().anyMatch(row -> row.rule().equals("RUNNER-OWNER")));
+        var wildcard = BoundaryRules.inspect("atf-junit", "Probe.java",
+                "package com.atf.junit; import static org.junit.jupiter.api.Assertions.*; class Probe {}");
+        Assertions.assertTrue(wildcard.stream().anyMatch(row -> row.rule().equals("IMPORT-EXPLICIT")));
+        Assertions.assertTrue(BoundaryRules.inspect("atf-ui", "Probe.java",
+                "package com.atf.ui; /* import org.testng.annotations.Test; */ class Probe { String sample = \"org.testng.TestNG\"; }").isEmpty());
+        Assertions.assertTrue(BoundaryRules.inspect("atf-junit", "Probe.java",
+                "package com.atf.junit; import org.junit.jupiter.api.extension.ExtendWith; class Probe {}").isEmpty());
+    }
+
+    @Test public void runnerDependencyScopesRejectLegacyAndEngineLeaks() throws Exception {
+        String template = "<project><dependencies><dependency><groupId>%s</groupId><artifactId>%s</artifactId><scope>%s</scope></dependency></dependencies></project>";
+        for (String[] row : new String[][]{{"org.testng", "testng", "test"}, {"org.junit.vintage", "junit-vintage-engine", "test"},
+                {"org.junit.platform", "junit-platform-launcher", "compile"}, {"org.junit.jupiter", "junit-jupiter-engine", "runtime"}}) {
+            var findings = MavenRules.inspect("atf-junit", template.formatted(row[0], row[1], row[2]));
+            Assertions.assertTrue(findings.stream().anyMatch(f -> f.rule().equals("MAVEN-OWNER")
+                    && f.path().equals("atf-junit/pom.xml") && !f.hint().isBlank()));
+        }
+        Assertions.assertTrue(MavenRules.inspect("atf-junit", template.formatted("org.junit.jupiter", "junit-jupiter-api", "compile")).isEmpty());
+        Assertions.assertTrue(MavenRules.inspect("atf-core", template.formatted("org.junit.jupiter", "junit-jupiter", "test")).isEmpty());
+    }
     @Test public void aNumberedIdentityIsRejectedWhilePublishedVersionsRemainValid() {
         String numbered = "atf." + 'j' + 7;
         var findings = GenericNamingRules.inspect("src/main/java/com/atf/ui/Ui.java", "package " + numbered + ".ui;");
-        Assert.assertTrue(findings.stream().anyMatch(row -> row.rule().equals("GENERIC-IDENTITY")));
-        Assert.assertTrue(findings.stream().allMatch(row -> !row.hint().isBlank()));
-        Assert.assertTrue(GenericNamingRules.inspect("pom.xml", "com.atf:atf-reporting:1.0.0-j26").isEmpty());
-        Assert.assertTrue(GenericNamingRules.inspect("src/main/java/com/atf/ui/Ui.java", "package com.atf.ui;").isEmpty());
+        Assertions.assertTrue(findings.stream().anyMatch(row -> row.rule().equals("GENERIC-IDENTITY")));
+        Assertions.assertTrue(findings.stream().allMatch(row -> !row.hint().isBlank()));
+        Assertions.assertTrue(GenericNamingRules.inspect("pom.xml", "com.atf:atf-reporting:1.0.0-j26").isEmpty());
+        Assertions.assertTrue(GenericNamingRules.inspect("src/main/java/com/atf/ui/Ui.java", "package com.atf.ui;").isEmpty());
     }
 
     @Test public void MavenScopeLeaksAreRejectedAtTheirDeclaration() throws Exception {
-        String unsafe = "<project><dependencies><dependency><groupId>org.testng</groupId><artifactId>testng</artifactId></dependency></dependencies></project>";
-        Assert.assertFalse(MavenRules.inspect("atf-tests", unsafe).isEmpty());
-        Assert.assertTrue(MavenRules.inspect("atf-tests", unsafe.replace("</artifactId>", "</artifactId><scope>test</scope>")).isEmpty());
-        String misplaced = unsafe.replace("org.testng", "com.microsoft.playwright").replace("testng", "playwright");
-        Assert.assertTrue(MavenRules.inspect("atf-ui", misplaced).stream().anyMatch(row -> row.rule().equals("MAVEN-OWNER")));
-        Assert.assertTrue(MavenRules.inspect("atf-playwright", misplaced).isEmpty());
+        String unsafe = "<project><dependencies><dependency><groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter-api</artifactId></dependency></dependencies></project>";
+        Assertions.assertFalse(MavenRules.inspect("atf-tests", unsafe).isEmpty());
+        Assertions.assertTrue(MavenRules.inspect("atf-tests", unsafe.replace("</artifactId>", "</artifactId><scope>test</scope>")).isEmpty());
+        String misplaced = unsafe.replace("org.junit.jupiter", "com.microsoft.playwright").replace("junit-jupiter-api", "playwright");
+        Assertions.assertTrue(MavenRules.inspect("atf-ui", misplaced).stream().anyMatch(row -> row.rule().equals("MAVEN-OWNER")));
+        Assertions.assertTrue(MavenRules.inspect("atf-playwright", misplaced).isEmpty());
     }
 
     @Test public void documentationRefusalsExplainTheCorrespondingRepair() throws Exception {
@@ -30,51 +58,58 @@ public final class GovernanceRulesTest {
         String unsafe = "# Testing\n\nmvn verify\n\n```mermaid\nflowchart TD\nA --> B\n```\n\n[Source](missing.md)\n\n" + "Long explanation ".repeat(40);
         var findings = DocumentationRules.inspect(root, "README.md", unsafe);
         for (String rule : new String[]{"DOC-COMMAND", "DOC-DIRECTION", "DOC-LEGEND", "DOC-LINK", "DOC-READING"})
-            Assert.assertTrue(findings.stream().anyMatch(row -> row.rule().equals(rule)), rule);
-        Assert.assertTrue(findings.stream().allMatch(row -> !row.hint().isBlank()));
+            Assertions.assertTrue(findings.stream().anyMatch(row -> row.rule().equals(rule)), rule);
+        Assertions.assertTrue(findings.stream().allMatch(row -> !row.hint().isBlank()));
         Files.writeString(root.resolve("source.md"), "# Source");
-        String repaired = "# Testing\n\n```mermaid\nflowchart LR\nA --> B --> C\n```\n\nLegend: arrows show observations.\n\n[Source](source.md)\n\n<details>\n<summary>Commands</summary>\n\nmvn verify\n\n</details>";
-        Assert.assertTrue(DocumentationRules.inspect(root, "README.md", repaired).isEmpty());
-        Assert.assertTrue(DocumentationRules.inspect(root, "README.md", repaired.replace("<details>", "<details open>"))
+        String repaired = "# Testing\n\n```mermaid\nflowchart LR\nA --> B --> C\n```\n\nLegend: arrows show observations.\n\n<details>\n<summary>References</summary>\n\n[Source](source.md)\n\n</details>\n\n<details>\n<summary>Commands</summary>\n\nmvn verify\n\n</details>";
+        Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", repaired).isEmpty());
+        Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", repaired.replace("<details>", "<details open>"))
                 .stream().anyMatch(row -> row.rule().equals("DOC-DISCLOSURE")));
     }
 
     @Test public void englishTextAndChangedCommandsCannotBeAcceptedAsRomanianParity() {
         String en = "# Testing\n\nThe test strategy keeps evidence at its owner.\n\n```powershell\nmvn verify\n```\n\n[Source](source.md)\n";
         String ro = en.replace("# Testing", "# Testare").replace("The test strategy keeps evidence at its owner.", "Strategia păstrează dovezile la responsabilul lor.");
-        Assert.assertTrue(TranslationRules.inspect(Map.of("Testing.md", en), Map.of("Testing.md", ro)).isEmpty());
-        Assert.assertTrue(TranslationRules.inspect(Map.of("Testing.md", en), Map.of("Testing.md", en))
+        Assertions.assertTrue(TranslationRules.inspect(Map.of("Testing.md", en), Map.of("Testing.md", ro)).isEmpty());
+        Assertions.assertTrue(TranslationRules.inspect(Map.of("Testing.md", en), Map.of("Testing.md", en))
                 .stream().anyMatch(row -> row.rule().equals("DOC-TRANSLATION")));
-        Assert.assertTrue(TranslationRules.inspect(Map.of("Testing.md", en), Map.of("Testing.md", ro.replace("mvn verify", "mvn test")))
+        Assertions.assertTrue(TranslationRules.inspect(Map.of("Testing.md", en), Map.of("Testing.md", ro.replace("mvn verify", "mvn test")))
                 .stream().anyMatch(row -> row.rule().equals("DOC-PAIR")));
-        Assert.assertFalse(TranslationRules.inspect(Map.of("Testing.md", en), Map.of()).isEmpty());
+        Assertions.assertFalse(TranslationRules.inspect(Map.of("Testing.md", en), Map.of()).isEmpty());
         String leftover = "This English explanation must also be translated even when another paragraph already contains Romanian characters and the document structure is otherwise correct.";
-        Assert.assertTrue(TranslationRules.inspect(Map.of("Testing.md", en + '\n' + leftover), Map.of("Testing.md", ro + '\n' + leftover))
+        Assertions.assertTrue(TranslationRules.inspect(Map.of("Testing.md", en + '\n' + leftover), Map.of("Testing.md", ro + '\n' + leftover))
                 .stream().anyMatch(row -> row.observed().equals("An English prose block remains unchanged")));
     }
 
     @Test public void eachFlowNeedsItsOwnLegendAndAtLeastThreeNamedNodes() throws Exception {
         Path root = Files.createTempDirectory(Path.of("target"), "diagram-rules-").toAbsolutePath();
+        Files.writeString(root.resolve("source.md"), "# Source");
+        String references = "\n\n<details>\n<summary>References</summary>\n\n[Source](source.md)\n\n</details>";
         for (String graph : new String[]{"A[Only actor]", "A --> B"}) {
             String text = "```mermaid\nflowchart LR\n" + graph + "\n```\n\nLegend: arrows show evidence.";
-            Assert.assertTrue(DocumentationRules.inspect(root, "README.md", text).stream()
+            Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", text).stream()
                     .anyMatch(row -> row.rule().equals("DOC-DIAGRAM-SIZE")));
         }
         String graph = "```mermaid\nflowchart LR\nA --> B --> C\n```\n\n";
-        String first = graph + "Legend: arrows show execution.\n\n## Another flow\n\n";
-        Assert.assertTrue(DocumentationRules.inspect(root, "README.md", first + graph).stream()
+        String first = graph + "Legend: arrows show execution." + references + "\n\n## Another flow\n\n";
+        Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", first + graph).stream()
                 .anyMatch(row -> row.rule().equals("DOC-LEGEND")));
-        Assert.assertTrue(DocumentationRules.inspect(root, "README.md", first + graph + "Legend: arrows show publication.").isEmpty());
+        Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", first + graph + "Legend: arrows show publication." + references).isEmpty());
+        Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", graph + "Legend: arrows show execution.").stream()
+                .anyMatch(row -> row.rule().equals("DOC-REFERENCES") && !row.hint().isBlank()));
+        String repeated = graph.replace("A --> B --> C", "A --> B\nA --> B\nC[Decorative node]");
+        Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", repeated + "Legend: arrows show execution." + references).stream()
+                .anyMatch(row -> row.rule().equals("DOC-DIAGRAM-RELATIONS")));
     }
 
     @Test public void literalDisclosureMarkupCannotHideAnUncollapsedRecipe() throws Exception {
         Path root = Files.createTempDirectory(Path.of("target"), "fence-rules-").toAbsolutePath();
         String example = "```html\n<details open>Example only</details>\n```\n\n";
-        Assert.assertTrue(DocumentationRules.inspect(root, "README.md", example).isEmpty());
+        Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", example).isEmpty());
         String unsafe = "~~~html\n<details>\n~~~\n\n```powershell\nmvn verify\n```";
-        Assert.assertTrue(DocumentationRules.inspect(root, "README.md", unsafe).stream()
+        Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", unsafe).stream()
                 .anyMatch(row -> row.rule().equals("DOC-COMMAND")));
         String repaired = example + "<details>\n<summary>Commands</summary>\n\n```powershell\nmvn verify\n```\n\n</details>";
-        Assert.assertTrue(DocumentationRules.inspect(root, "README.md", repaired).isEmpty());
+        Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", repaired).isEmpty());
     }
 }

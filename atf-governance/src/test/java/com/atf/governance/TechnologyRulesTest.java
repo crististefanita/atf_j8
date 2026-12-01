@@ -4,8 +4,8 @@ import com.atf.core.RunConfiguration;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Map;
-import org.testng.Assert;
-import org.testng.annotations.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 public final class TechnologyRulesTest {
     @Test public void selectedVersionsComeFromTheActualProjectAndPublicationModels() throws Exception {
@@ -20,22 +20,22 @@ public final class TechnologyRulesTest {
         Files.writeString(fixture.resolve(name), Files.readString(original.resolve(name))
                 .replace("<version>" + originalVersions.get("ExtentReports") + "</version>", "<version>6.0.0</version>"));
         var changed = TechnologyRules.selected(fixture);
-        Assert.assertEquals(changed.get("Playwright"), "2.0.0");
-        Assert.assertEquals(changed.get("ExtentReports"), "6.0.0");
-        Assert.assertEquals(changed.get("Reporting"), originalVersions.get("Reporting"));
+        Assertions.assertEquals("2.0.0", changed.get("Playwright"));
+        Assertions.assertEquals("6.0.0", changed.get("ExtentReports"));
+        Assertions.assertEquals(originalVersions.get("Reporting"), changed.get("Reporting"));
     }
 
     @Test public void missingStaleDuplicatedAndUnownedClaimsHaveActionableHints() throws Exception {
         var selected = TechnologyRules.selected(RunConfiguration.findRoot());
         String valid = catalog(selected);
-        Assert.assertTrue(TechnologyRules.inspect(valid, selected).isEmpty());
+        Assertions.assertTrue(TechnologyRules.inspect(valid, selected).isEmpty());
         for (String changed : new String[]{"# Framework", valid.replace(selected.get("Playwright"), "0.0.0"),
                 valid + "\n| Java | 21 | Compilation | [Build](pom.xml) |", valid.replace("[Owner](pom.xml)", "Unlinked owner"),
                 valid.replace("[Owner](atf-playwright/README.md)", "[Owner](atf-selenium/README.md)"),
                 valid + "\n| Allure | none | Report | [Build](pom.xml) |"}) {
             var findings = TechnologyRules.inspect(changed, selected);
-            Assert.assertFalse(findings.isEmpty(), changed);
-            Assert.assertTrue(findings.stream().allMatch(row -> row.rule().equals("DOC-TECHNOLOGY") && !row.hint().isBlank()));
+            Assertions.assertFalse(findings.isEmpty(), changed);
+            Assertions.assertTrue(findings.stream().allMatch(row -> row.rule().equals("DOC-TECHNOLOGY") && !row.hint().isBlank()));
         }
     }
 

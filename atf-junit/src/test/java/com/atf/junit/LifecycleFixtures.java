@@ -1,4 +1,4 @@
-package com.atf.testng;
+package com.atf.junit;
 
 import com.atf.core.RunConfiguration;
 import com.atf.ui.UiEngine;
@@ -6,11 +6,33 @@ import java.awt.image.BufferedImage;
 import java.io.ByteArrayOutputStream;
 import java.net.URI;
 import javax.imageio.ImageIO;
-import org.testng.SkipException;
-import org.testng.annotations.Test;
+import org.opentest4j.TestAbortedException;
+import org.junit.jupiter.api.Test;
 
-/** Explicitly selected native TestNG probes; never discovered as the enclosing component suite. */
+/** Explicitly selected native JUnit probes; never discovered as the enclosing component suite. */
 final class LifecycleFixtures {
+    public static final class BeforeEachProbe extends BaseUiTest {
+        static boolean bodyExecuted;
+        @Override protected UiEngine openEngine(RunConfiguration configuration) { return new RecordingPort(); }
+        @org.junit.jupiter.api.BeforeEach public void rejectsSetup() { throw new IllegalStateException("consumer beforeEach failure"); }
+        @Test public void mustNotExecute() { bodyExecuted = true; }
+    }
+
+    public static final class AfterEachProbe extends BaseUiTest {
+        @Override protected UiEngine openEngine(RunConfiguration configuration) { return new RecordingPort(); }
+        @Test public void observesExpectedState() { ui().expectText("Component state", "#state", "observed"); }
+        @org.junit.jupiter.api.AfterEach public void rejectsTeardown() { throw new IllegalStateException("consumer afterEach failure"); }
+    }
+
+    public static final class DisabledProbe extends BaseUiTest {
+        @Override protected UiEngine openEngine(RunConfiguration configuration) { throw new AssertionError("Disabled test allocated a browser"); }
+        @Test @org.junit.jupiter.api.Disabled("Native disabled control") public void mustNotExecute() { throw new AssertionError("Disabled body executed"); }
+    }
+
+    public static final class RepeatedProbe extends BaseUiTest {
+        @Override protected UiEngine openEngine(RunConfiguration configuration) { return new RecordingPort(); }
+        @org.junit.jupiter.api.RepeatedTest(2) public void observesExpectedState() { ui().expectText("Component state", "#state", "observed"); }
+    }
     public static final class FailureProbe extends BaseUiTest {
         static AssertionError original;
         @Override protected UiEngine openEngine(RunConfiguration configuration) { return new RecordingPort(); }
@@ -27,7 +49,7 @@ final class LifecycleFixtures {
 
     public static final class SkipProbe extends BaseUiTest {
         @Override protected UiEngine openEngine(RunConfiguration configuration) { return new RecordingPort(); }
-        @Test public void declaresSkippedExecution() { throw new SkipException("Component skip control"); }
+        @Test public void declaresSkippedExecution() { throw new TestAbortedException("Component skip control"); }
     }
 
     public static final class EmptyProbe extends BaseUiTest {

@@ -8,7 +8,7 @@ să respingă intrarea modificată și să accepte corecția efectivă.
 | GENERIC-IDENTITY | Identități de sursă reutilizabile | Folosește pachete com.atf, coordonate generice și linkuri relative |
 | PACKAGE-OWNER / PACKAGE-PATH | Fiecare sursă Java aparține modulului său | Păstrează main și test în namespace-ul responsabilului |
 | SDK-OWNER | API-urile furnizorilor rămân în adaptoare | Folosește API-ul UI neutru în pagini și teste business |
-| MAVEN-OWNER | Dependențele respectă scope-urile | Păstrează compoziția aplicației și TestNG în test în afara responsabililor lor |
+| MAVEN-OWNER | Dependențele respectă scope-urile | Păstrează compoziția aplicației și JUnit în test în afara responsabililor lor |
 | LIBRARY-SOURCE / LIBRARY-ORIGIN | Renderer-ul publicat este consumat efectiv | Restaurează perechea exactă și verifică hash-ul JAR-ului încărcat |
 | CODE-ENGLISH | Cod, comentarii și diagnosticări în engleză | Păstrează valorile localizate ca date; revizuiește manual sensul textului |
 | DOC-COMMAND / DOC-DISCLOSURE | Operațiunile nu ascund strategia | Folosește secțiuni colapsate și echilibrate pentru comenzi |
@@ -19,6 +19,27 @@ să respingă intrarea modificată și să accepte corecția efectivă.
 | REPORT-AUDIT / REPORT-NAME | Dovezile Extent rămân trasabile de la evenimentul sursă la HTML-ul păstrat | Păstrează `GIVEN → WHEN → THEN → RESULT`, valorile așteptat/observat și numele explicit `extent-report.html`; repară împreună adaptorul și proba componentei |
 | DOC-FENCE | Exemplele rămân distincte de markup-ul activ | Închide blocurile de cod; tag-urile literale nu pot ascunde comenzi necolapsate |
 | DOC-PAIR / DOC-TRANSLATION | Corespondența documentelor EN/RO | Păstrează căile, comenzile și țintele în timp ce traduci explicațiile |
+| RUNNER-JUPITER / RUNNER-OWNER | Un singur runner și un adaptor cu limite clare | Folosește adnotări Jupiter; API-ul său rămâne în atf-junit, iar motoarele și launcher-ele în test |
+| IMPORT-EXPLICIT | Dependențe Java vizibile | Înlocuiește importurile wildcard cu tipurile folosite efectiv |
+| DOC-DIAGRAM-RELATIONS / DOC-REFERENCES | Diagrame utile și trasabile | Păstrează două relații reale distincte, legendă locală și referințe sursă colapsate |
+
+## Practici revizuite
+
+Revizia urmează guvernanța curentă ATF_AI și catalogul de grafuri main_mcp fixat.
+Regulile sunt adaptate surselor și ciclului Jupiter al acestui proiect;
+implementarea Atlas originală rămâne în afara runtime-ului.
+
+| Practică | Aplicare locală | Refuz observabil |
+|---|---|---|
+| O eroare fără legătură nu satisface controlul negativ | Compară regula exactă, calea sursă și indicația de reparare | Importul runner-ului vechi eșuează, chiar dacă exemplul literal trece |
+| Relațiile din sursă preced stilul diagramei | Separă compoziția modulelor de ordinea execuției | Muchiile repetate și nodurile decorative sunt respinse |
+| Fiecare graf își deține explicația | Pune legenda și referințele imediat sub el | Legenda altei secțiuni nu repară lipsa referințelor locale |
+| Comportamentul existent rămâne vizibil în migrare | Rulează același scenariu și controalele native de lifecycle | Setup, cleanup, abandonul și lipsa comparațiilor păstrează rezultate distincte |
+
+Surse de ghidare: [guvernanța ATF_AI](https://github.com/crististefanita/ATF_AI/blob/main/docs/feedback/Actionable_Governance_Diagnostics.md)
+și [catalogul fixat de grafuri](https://github.com/crististefanita/ATF_AI/blob/70a7279c2a9560d39e6bd2554cd2f96a88626692/src/main/java/com/ai/skills/atlas/contract/catalog/AtlasGraphRuleCatalog.java).
+Verificările adoptate protejează structura declarată; revizia vizuală și semantică
+stabilesc în continuare dacă explicația este utilă și corectă.
 
 ## Responsabilitatea sursei și a artefactului
 
@@ -27,7 +48,7 @@ Identitatea numerotată a checkout-ului rămâne în afara surselor reutilizabil
 titlurilor. Versiunile externe și proveniența istorică a publicației rămân intacte.
 
 Producătorul deține implementarea renderer-ului și testele sale native.
-Consumatorul deține maparea evenimentelor, ciclul TestNG, testele adaptoarelor și
+Consumatorul deține maparea evenimentelor, ciclul JUnit, testele adaptoarelor și
 acceptanța proprie în browser. Încheierea unei acțiuni nu înlocuiește comparația business.
 
 ## Limitele traducerii și ale verificării limbii

@@ -26,6 +26,13 @@ atașată o singură dată.
 
 </details>
 
+<details>
+<summary>Referințe — sursă și limita reviziei</summary>
+
+[Maparea evenimentelor](../atf-reporting/src/main/java/com/atf/reporting/ReportCase.java); [Dovada componentei](../atf-reporting/src/test/java/com/atf/reporting/ReportAdapterTest.java).
+
+</details>
+
 ## Citirea unui scenariu
 
 | Zonă | Interpretare |
@@ -41,10 +48,10 @@ atașată o singură dată.
 
 | Eveniment sursă | Dovadă HTML | Responsabil | Limita dovezii |
 |---|---|---|---|
-| `GIVEN` | Faza de inițializare și motorul configurat | Adaptorul TestNG | Stabilește contextul; nu dovedește acceptanța business |
+| `GIVEN` | Faza de inițializare și motorul configurat | Adaptorul JUnit | Stabilește contextul; nu dovedește acceptanța business |
 | `WHEN` | Acțiune încheiată, țintă și durată | Furnizorul UI selectat | Dovedește doar mecanica; un clic nu este verdict de cerință |
 | `THEN` | Checkpoint cu valori așteptate și observate | Comparația consumatorului | Deține decizia semantică și dovezile erorii |
-| `RESULT` | PASS, FAIL sau SKIP final după teardown | Adaptoarele TestNG și Reporting | Reconciliază rezultatul ciclului cu responsabilitatea comparației |
+| `RESULT` | PASS, FAIL sau SKIP final după teardown | Adaptoarele JUnit și Reporting | Reconciliază rezultatul ciclului cu responsabilitatea comparației |
 
 Tabelul este cea mai scurtă rută de revizuire de la evenimentul din sursă la
 afirmația randată. Dacă un rând nu are responsabil și limită, raportul este

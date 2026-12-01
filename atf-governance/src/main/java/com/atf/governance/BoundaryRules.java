@@ -34,6 +34,18 @@ public final class BoundaryRules {
         try (var manager = compiler.getStandardFileManager(null, null, java.nio.charset.StandardCharsets.UTF_8)) {
             var task = (JavacTask)compiler.getTask(null, manager, null, List.of("-proc:none"), null, List.of(input));
             CompilationUnitTree unit = task.parse().iterator().next();
+            for (var declaration : unit.getImports()) {
+                String name = declaration.getQualifiedIdentifier().toString();
+                if (name.endsWith(".*")) findings.add(new Finding("IMPORT-EXPLICIT", path, name,
+                        "Name each imported type or static member explicitly so dependencies remain reviewable."));
+                if (name.startsWith("org.testng.") || name.startsWith("org.junit.vintage.") || name.startsWith("org.junit.Test"))
+                    findings.add(new Finding("RUNNER-JUPITER", path, name,
+                            "Migrate the annotation, assertion order and native lifecycle to JUnit Jupiter."));
+                if (path.replace('\\', '/').contains("/src/main/") && name.startsWith("org.junit.")
+                        && !(module.equals("atf-junit") && name.startsWith("org.junit.jupiter.api.")))
+                    findings.add(new Finding("RUNNER-OWNER", path, name,
+                            "Keep the Jupiter lifecycle API in atf-junit; engine and launcher types belong to component tests."));
+            }
             String namespace = unit.getPackageName() == null ? "" : unit.getPackageName().toString();
             String family = "com.atf." + module.substring("atf-".length());
             String portablePath = path.replace('\\', '/');

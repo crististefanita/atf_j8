@@ -24,11 +24,18 @@ verdictul business; o comparație explicită îl decide.
 
 </details>
 
+<details>
+<summary>Referințe — sursă și limita reviziei</summary>
+
+[Scenariul aplicației](../atf-tests/src/test/java/com/atf/tests/ui/CatalogUiIT.java); [Controalele native](../atf-junit/src/test/java/com/atf/junit/JUnitAdapterTest.java).
+
+</details>
+
 ## Alege nivelul care poate observa defectul
 
 | Nivel | Decizie | Dovezi |
 |---|---|---|
-| Componente | Configurare, maparea evenimentelor și ciclul de viață | Rezultate native TestNG și controale negative |
+| Componente | Configurare, maparea evenimentelor și ciclul de viață | Rezultate native JUnit și controale negative |
 | Guvernanță | Identități generice, dependențe și structura documentelor | Constatări cu sursă și indicație de reparare |
 | Aplicație | Produsul selectat își păstrează identitatea | Aceeași metodă prin fiecare furnizor de browser real |
 | Artefact | Dovezile publicate rămân lizibile și corecte | DOM original, PNG-uri complete și interacțiune în browser |
@@ -52,17 +59,29 @@ aplicația publicată.
 
 ## Validare înaintea achiziției browser-ului
 
-Componentele de configurare resping atât construcția directă invalidă, cât și
-proprietățile greșite. TestNG respinge paralelismul declarat pe suită sau pe
-elementele sale test înaintea raportului ori browser-ului. Controalele aparțin
-framework-ului; scenariul aplicației și așteptările sale rămân aceleași.
+Componentele configurării resping atât construcția directă invalidă, cât și
+proprietățile incorecte. Extensia Jupiter respinge paralelismul global sau modul
+CONCURRENT înaintea deschiderii unui raport sau browser. Probele prin launcher
+păstrează cauza originală și disting succesul, abandonul și eșecul.
+
+| Eveniment nativ | Rezultat în raport | Acceptanță |
+|---|---|---|
+| Comparație și curățare reușite | PASS | Invocarea nativă reușește |
+| Abandon Jupiter intenționat | SKIP | Invocarea nativă este abandonată |
+| Eroare setup/body, lipsă comparație sau eroare cleanup | FAIL | Invocarea nativă eșuează |
+| Test dezactivat | Fără artefact | Jupiter îl omite înaintea alocării resurselor |
+
+JUnit Jupiter 5.13.4 și Platform 1.13.4 sunt aliniate prin JUnit BOM.
+Surefire 3.5.3 selectează furnizorul JUnit Platform. Controalele componentei folosesc
+launcher-ul real cu porturi de înregistrare; observațiile descriu comportamentul
+framework-ului și nu stabilesc acceptanța aplicației.
 
 ## Interpretarea rezultatului
 
 - Verify implicit selectează componente și guvernanță. Profilul ui adaugă
   scenariul existent de catalog prin motorul configurat.
 - Controalele negative pot genera diagnosticări interne FAIL. Testele exterioare
-  verifică atât cauza originală, cât și rezultatul nativ TestNG.
+  verifică atât cauza originală, cât și rezultatul nativ JUnit.
 - O invocare omisă rămâne distinctă de eroare. Eroarea exclusivă la curățare sau
   un corp trecut fără comparații raportate respinge rularea.
 - XML-ul nativ și codul de ieșire identifică selecția executată. Copiile

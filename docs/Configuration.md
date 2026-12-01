@@ -1,6 +1,6 @@
 # Contractul configurării
 
-[config/atf.properties](../config/atf.properties) este capturat o dată pe suită TestNG.
+[config/atf.properties](../config/atf.properties) este capturat o dată pe clasă de test JUnit.
 Proprietățile JVM suprascriu cheile susținute. Valorile greșite eșuează înaintea
 achiziției browser-ului; o proprietate ui necunoscută identifică greșeala de scriere.
 
@@ -39,5 +39,14 @@ mvn -B -ntp -Pui '-Dui.engine=selenium' '-Dui.browser.binary=<browser-file>' '-D
 ```
 
 Păstrează căile specifice mașinii în suprascrieri locale, nu în valorile menținute.
+
+Când reutilizezi un Chromium existent, oprește descărcările SDK automate în acel
+shell și transmite executabilul explicit. Pregătirea browser-ului precede
+timeout-ul operațiunilor UI; acel timeout nu limitează instalarea SDK-ului.
+
+```powershell
+$env:PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD='1'
+mvn -B -ntp -Pui '-Dui.engine=playwright' '-Dui.browser.binary=<browser-file>' verify
+```
 
 </details>

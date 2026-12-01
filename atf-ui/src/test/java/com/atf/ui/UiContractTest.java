@@ -7,47 +7,46 @@ import java.net.URI;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
-import org.testng.Assert;
-import org.testng.annotations.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 public final class UiContractTest {
     @Test public void validationCapturesOneObservationAndItsIndependentComparison() {
         var engine = new RecordingEngine(); var events = new ArrayList<UiAuditEvent>();
         new UiActions(engine, events::add, Duration.ofSeconds(1)).expectText("Status", "#state", "observed");
-        Assert.assertEquals(engine.reads, 1); Assert.assertEquals(events.size(), 1);
-        Assert.assertEquals(events.getFirst().comparisons().getFirst().expected(), "observed");
-        Assert.assertEquals(events.getFirst().comparisons().getFirst().actual(), "observed");
-        Assert.assertTrue(events.getFirst().comparisons().getFirst().passed());
+        Assertions.assertEquals(1, engine.reads); Assertions.assertEquals(1, events.size());
+        Assertions.assertEquals("observed", events.getFirst().comparisons().getFirst().expected());
+        Assertions.assertEquals("observed", events.getFirst().comparisons().getFirst().actual());
+        Assertions.assertTrue(events.getFirst().comparisons().getFirst().passed());
     }
 
     @Test public void rejectedComparisonRetainsCaptureAndPublicationFailuresAsSuppressed() {
         var engine = new RecordingEngine(); engine.captureFailure = new IllegalStateException("capture failure");
         var publication = new IllegalArgumentException("publication failure"); var events = new ArrayList<UiAuditEvent>();
         var ui = new UiActions(engine, event -> { events.add(event); throw publication; }, Duration.ofSeconds(1));
-        var failure = Assert.expectThrows(AssertionError.class, () -> ui.expectText("Status", "#state", "required"));
-        Assert.assertEquals(engine.reads, 1); Assert.assertEquals(failure.getSuppressed().length, 2);
-        Assert.assertSame(failure.getSuppressed()[0], engine.captureFailure);
-        Assert.assertSame(failure.getSuppressed()[1], publication);
-        Assert.assertSame(events.getFirst().failure(), failure);
-        Assert.assertEquals(events.getFirst().comparisons().getFirst().actual(), "observed");
-        Assert.assertFalse(events.getFirst().comparisons().getFirst().passed());
+        var failure = Assertions.assertThrows(AssertionError.class, () -> ui.expectText("Status", "#state", "required"));
+        Assertions.assertEquals(1, engine.reads); Assertions.assertEquals(2, failure.getSuppressed().length);
+        Assertions.assertSame(engine.captureFailure, failure.getSuppressed()[0]);
+        Assertions.assertSame(publication, failure.getSuppressed()[1]);
+        Assertions.assertSame(failure, events.getFirst().failure());
+        Assertions.assertEquals("observed", events.getFirst().comparisons().getFirst().actual());
+        Assertions.assertFalse(events.getFirst().comparisons().getFirst().passed());
     }
 
     @Test public void failedMechanicsDoNotEmitActionCompletionOrReplaceTheirCause() {
         var engine = new RecordingEngine(); engine.clickFailure = new IllegalStateException("click failure");
         var events = new ArrayList<UiAuditEvent>();
-        var failure = Assert.expectThrows(IllegalStateException.class,
-                () -> new UiActions(engine, events::add, Duration.ofSeconds(1)).click("Click", "#button"));
-        Assert.assertSame(failure, engine.clickFailure);
-        Assert.assertEquals(events.getFirst().kind(), UiAuditEvent.Kind.FAILURE);
-        Assert.assertTrue(events.stream().noneMatch(event -> event.kind() == UiAuditEvent.Kind.ACTION));
+        var failure = Assertions.assertThrows(IllegalStateException.class, () -> new UiActions(engine, events::add, Duration.ofSeconds(1)).click("Click", "#button"));
+        Assertions.assertSame(engine.clickFailure, failure);
+        Assertions.assertEquals(UiAuditEvent.Kind.FAILURE, events.getFirst().kind());
+        Assertions.assertTrue(events.stream().noneMatch(event -> event.kind() == UiAuditEvent.Kind.ACTION));
     }
 
     @Test public void providerSelectionRejectsMissingAndDuplicateEnginesBeforeOpeningThem() {
         UiEngineProvider playwright = provider(Engine.PLAYWRIGHT), selenium = provider(Engine.SELENIUM);
-        Assert.assertSame(UiEngines.select(Engine.SELENIUM, List.of(playwright, selenium)), selenium);
-        Assert.expectThrows(IllegalStateException.class, () -> UiEngines.select(Engine.SELENIUM, List.of(playwright)));
-        Assert.expectThrows(IllegalStateException.class, () -> UiEngines.select(Engine.PLAYWRIGHT, List.of(playwright, playwright)));
+        Assertions.assertSame(selenium, UiEngines.select(Engine.SELENIUM, List.of(playwright, selenium)));
+        Assertions.assertThrows(IllegalStateException.class, () -> UiEngines.select(Engine.SELENIUM, List.of(playwright)));
+        Assertions.assertThrows(IllegalStateException.class, () -> UiEngines.select(Engine.PLAYWRIGHT, List.of(playwright, playwright)));
     }
 
     private static UiEngineProvider provider(Engine engine) {

@@ -11,9 +11,12 @@ despre biblioteca producătorului de comportamentul integrării ATF.
 | F-003 | Comparații auditabile și rezultate corecte | ÎNCHIS | Patru comparații per rulare UI, PNG-uri cu întregul viewport, faze extensibile și controale negative native ale ciclului de viață |
 | F-004 | Module cu responsabilitate și utilizare portabilă | ÎNCHIS | Verificări de componentă/guvernanță, rădăcini de calificare cu spații/Unicode, valori implicite relative și ghiduri proprii |
 
+Înregistrările inițiale închise descriu acceptanța istorică TestNG.
+Runner-ul curent este JUnit Jupiter; dovezile migrării apar mai jos.
+
 Renderer-ul comun păstrează previzualizarea de 240 de caractere a celulelor.
-Înregistrările native TestNG identifică metoda; categoriile compacte identifică UI,
-TestNG și motorul. Rapoartele locale selectate și dovezile de execuție aparțin
+Înregistrările native istorice TestNG identifică metoda; categoriile compacte identifică UI,
+JUnit și motorul. Rapoartele locale selectate și dovezile de execuție aparțin
 [rapoartelor](../../artifacts/reports/README.md).
 Testele istorice ale producătorului sunt proveniență, nu o execuție ATF nouă.
 
@@ -56,3 +59,13 @@ Testele istorice ale producătorului sunt proveniență, nu o execuție ATF nou�
 | F-022 | Arhitectura arăta ciclul de viață, dar nu și vederea separată a responsabilității modulelor | ÎNCHIS | `docs/Architecture.md` are diagrame distincte pentru ownership și runtime, fiecare cu legendă și limită a dovezii |
 | F-023 | HTML-ul de componentă păstrat era util, dar limita lui putea fi confundată cu acceptanța aplicației | ÎNCHIS | README-ul artefactului, documentația Reporting și testul de guvernanță afirmă limita component-only și indică sursa autoritară |
 | F-024 | Documentația putea reveni la nume de raport generic fără un refuz focalizat | ÎNCHIS | Guvernanța respinge `index.html` în documentația activă și cere numele explicit plus tabelul contractului |
+
+## Migrarea JUnit
+
+| ID | Constatare și corecție | Stare | Acceptanță |
+|---|---|---|---|
+| F-025 | Schimbarea adnotărilor ar fi lăsat lifecycle-ul și rezultatele native dependente de runner-ul retras | ÎN LUCRU | Înlocuiește modulul cu atf-junit; probele native verifică setup/body/cleanup, cauza originală, abandonul și admiterea secvențială |
+| F-026 | Aserțiunile runner-ului anterior folosesc ordinea observat/așteptat | ÎN LUCRU | Convertește verificările la ordinea Jupiter așteptat/observat; păstrează metoda aplicației și comparațiile sale |
+| F-027 | Importurile SDK din runtime, wildcard-urile și motoarele vechi puteau reveni după migrare | ÎN LUCRU | Regulile AST și scope-urile Maven resping declarațiile reale și acceptă exemplele reparate cu indicații specifice sursei |
+| F-028 | Afirmațiile diagramelor și documentelor trebuie să urmeze codul live | ÎN LUCRU | Adaptează legendele/referințele din ATF_AI/main_mcp; actualizează rutele EN/RO și tehnologiile selectate |
+| F-029 | Live selecta deja Reporting 1.0.0-j27, dar copia revizuită încă fixa 1.0.0-j26 | ÎN LUCRU | Păstrează JAR/POM/proveniența exacte din live; califică integrarea cu 1.0.0-j27 și regenerează dovezile păstrate |

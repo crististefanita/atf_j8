@@ -5,14 +5,14 @@ import com.atf.core.RunConfiguration;
 import java.net.URI;
 import java.nio.file.Path;
 import java.time.Duration;
-import org.testng.Assert;
-import org.testng.annotations.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 public final class ProviderTest {
     @Test public void providerIdentityAndWrongEngineAdmissionDoNotLaunchABrowser() {
-        var provider = new PlaywrightProvider(); Assert.assertEquals(provider.engine(), Engine.PLAYWRIGHT);
+        var provider = new PlaywrightProvider(); Assertions.assertEquals(Engine.PLAYWRIGHT, provider.engine());
         var configuration = new RunConfiguration(Path.of("."), Engine.SELENIUM, true, Duration.ofSeconds(1),
                 800, 600, URI.create("https://example.invalid"), null, null, Path.of("target"));
-        Assert.expectThrows(IllegalArgumentException.class, () -> provider.open(configuration));
+        Assertions.assertThrows(IllegalArgumentException.class, () -> provider.open(configuration));
     }
 }

@@ -1,6 +1,6 @@
 # Core
 
-Configurare, comparații imuabile și porturi neutre de dovezi. Runtime-ul nu cere browser, runner TestNG sau renderer.
+Configurare, comparații imuabile și porturi neutre de dovezi. Runtime-ul nu cere browser, runner JUnit sau renderer.
 
 ```mermaid
 flowchart LR
