@@ -20,6 +20,7 @@ final class PlaywrightEngine implements UiEngine {
     private final Page page;
     private boolean closed;
     private TrafficJournal traffic;
+    private com.microsoft.playwright.CDPSession eventPump;
     private final java.util.Map<com.microsoft.playwright.Request,TrafficJournal.Pending> pending = new java.util.HashMap<>();
 
     PlaywrightEngine(Playwright runtime, Browser browser, BrowserContext context, Page page) {
@@ -53,16 +54,23 @@ final class PlaywrightEngine implements UiEngine {
     @Override public void captureTraffic(URI origin) {
         if (traffic != null) throw new IllegalStateException("Traffic capture is already active");
         traffic = new TrafficJournal(origin, 128);
+        eventPump = browser.newBrowserCDPSession();
     }
     @Override public long trafficMarker() { pumpTraffic(); return traffic.marker(); }
     @Override public java.util.List<NetworkExchange> trafficSince(long marker) { pumpTraffic(); return traffic.since(marker); }
 
     private void pumpTraffic() {
         if (traffic == null) throw new IllegalStateException("Traffic capture is not active");
-        page.evaluate("() => document.readyState");
+        // A browser-scoped read dispatches events without borrowing a navigation-scoped JS context.
+        eventPump.send("Browser.getVersion");
     }
     @Override public URI currentUrl() { return URI.create(page.url()); }
     @Override public byte[] screenshot() { return page.screenshot(new Page.ScreenshotOptions().setFullPage(false)); }
     @Override public String description() { return "Chromium " + browser.version(); }
-    @Override public void close() { if (!closed) { closed = true; Closeables.closeAll(context, browser, runtime); } }
+    @Override public void close() {
+        if (!closed) {
+            closed = true;
+            Closeables.closeAll(() -> { if (eventPump != null) eventPump.detach(); }, context, browser, runtime);
+        }
+    }
 }

@@ -76,3 +76,5 @@ mvn -B -ntp -Pui '-Dui.engine=playwright' '-Dui.browser.binary=<browser-file>' v
 | shop.account.file | config/practice-shop-account.local.properties | Project-relative and Git-ignored; independent of test ordering |
 
 [Explicit preparation](PracticeShop.md) creates the existing account once. New-account registration remains a UI action in its scenario. No workspace path belongs in maintained defaults.
+
+The public demo may reset its data and invalidate the local account. Run explicit preparation immediately before each qualification; verify sign-in, preserve a stale file in diagnostics outside the project and prepare a replacement explicitly. Tests never silently recreate the account or replay mutations.
