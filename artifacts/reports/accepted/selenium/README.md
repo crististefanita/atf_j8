@@ -3,7 +3,7 @@
 The existing catalog scenario passed through JUnit Jupiter on 2026-12-01.
 It ran in a real headless desktop browser with four business comparisons.
 
-The observed native duration is 58.119 s, including lifecycle overhead. Phase
+The observed native duration is 83.93 s, including lifecycle overhead. Phase
 timings distinguish setup, body and teardown; they have different measurement
 scopes from the native suite and are not a performance benchmark.
 
@@ -22,7 +22,7 @@ The 1100 px MCP review found inner Actions-table scrolling in the shared
 renderer. Functional acceptance does not close F-035 in
 [feedback](../../../../docs/feedback/README.md).
 
-The receipt inventory follows the selected-owner policy in
-[governance](../../../../docs/Governance.md). Its metadata extension verified
-byte identity with the recorded source baseline; original HTML/XML and the
-execution date were not replaced by a claim of fresh acceptance.
+The current bundle comes from qualification of the configuration layout.
+The [input policy](../../../../docs/Governance.md) binds source, YAML under
+config and provenance under lib. HTML/XML are original outputs of the execution
+identified by the receipt, not copies of an earlier run.

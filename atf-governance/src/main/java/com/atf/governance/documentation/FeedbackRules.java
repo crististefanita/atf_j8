@@ -15,12 +15,12 @@ public final class FeedbackRules {
     public static List<BoundaryRules.Finding> inspect(String path, String markdown) {
         String text = visible(markdown);
         var findings = new ArrayList<BoundaryRules.Finding>(); var seen = new HashSet<String>();
-        if (Pattern.compile("https?://|(?i:ATF[-_ ]?J\\d+|ATF[_-]AI|Whist|main_mcp)").matcher(text).find())
+        if (Pattern.compile("https?://|ATF[-_ ]?J\\d+|ATF[_-]AI|Whist|main_mcp", Pattern.CASE_INSENSITIVE).matcher(markdown).find())
             add(findings, "FEEDBACK-LOCAL", path, "External project or remote reference",
                     "Keep only local owner links. Comparative research belongs outside the project, not in the active backlog.");
         if (Pattern.compile("(?im)^\\s*#{1,6}\\s+.*\\b(?:comparativ\\p{L}*|review|history|istoric\\p{L}*|completed|results|rezultate|accepted)\\b"
-                + "|scorecard|rating|1\\s*[–-]\\s*100|/\\s*100").matcher(text).find()
-                || Pattern.compile("(?m)^\\s*(?:\\x60{3,}|~{3,})").matcher(markdown).find())
+                + "|scorecard|1\\s*[–-]\\s*100|/\\s*100").matcher(text).find()
+                || Pattern.compile("(?m)^\\s*(?:\\x60{3,}|~{3,})").matcher(markdown).find() || markdown.contains("<!--"))
             add(findings, "FEEDBACK-CONTENT", path, "Assessment, history or executable detail in the backlog",
                     "Remove ratings, comparisons, completed-work summaries and recipes. Stable rules belong in their owner guide.");
         int previous = 0, line = 0;
@@ -46,7 +46,7 @@ public final class FeedbackRules {
                 if (current < previous) add(findings, "FEEDBACK-PRIORITY", path, id, "Order P1 before P2 before P3.");
                 previous = current;
             }
-            if (!cells[3].matches(".*\\[[^]]+\\]\\((?!https?://)[^)]+\\).*"))
+            if (!cells[3].matches(".*\\[[^]]+\\]\\((?![A-Za-z][A-Za-z0-9+.-]*:|[/\\\\])[^)]+\\).*"))
                 add(findings, "FEEDBACK-OWNER", path, id, "Link the module or local contract responsible for closing this ToDo.");
             if (cells[4].strip().length() < 25 || cells[4].strip().matches("(?i)^(?:done|closed|completed|implemented|verified|rezolvat|închis|finalizat)\\b.*"))
                 add(findings, "FEEDBACK-ACCEPTANCE", path, id, "State pending work and the observable condition that removes this row.");
