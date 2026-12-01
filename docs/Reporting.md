@@ -132,3 +132,5 @@ Inspectorul publicat verifică structura comună și profilul UI simplu. Profilu
 [Revizia RAG](RAG.md) păstrează această limită explicită. Inspectarea DOM nu înlocuiește revizia vizuală la 1100 px în TAB MCP.
 
 Un corp API indisponibil rămâne declarat ca lipsă de captură și păstrează verdictul FAIL al comparației. Adaptorul recunoaște doar constatarea structurală secundară a bibliotecii pentru această absență deja respinsă; nu inventează răspunsul și nu adaugă o eroare de ciclu de viață care să ascundă cauza.
+
+Observațiile absente păstrează celulele goale și verdictul respins în raport. Auditul compară poziția fiecărei celule; o valoare absentă nu poate elimina coloana Actual sau muta verdictul în locul ei.

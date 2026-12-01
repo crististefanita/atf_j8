@@ -32,6 +32,13 @@ Politica de retenție planifică doi identificatori verificați înaintea cură�
 
 Fiecare selecție curentă de motor leagă și înregistrarea originală a execuției de proprietarii versiunii comise. XML-ul nativ trebuie să conțină exact o proprietate ui.engine corespunzătoare; schimbarea etichetei din audit nu dovedește al doilea motor.
 
+| Domeniul surselor | Păstrat în versiunea de execuție | Modificările cer |
+|---|---|---|
+| Revizie globală | Toți proprietarii curenți ai execuției | O versiune nouă de revizie |
+| Ambele motoare | Cod comun, configurație, biblioteci și ambele fabrici SPI | Recalificarea ambelor motoare |
+| Adaptor activ | Implementarea și contractele sale de componentă | Recalificarea motorului respectiv |
+| Adaptor inactiv | Fabrica, POM-ul și resursele de descoperire; implementarea exclusă | Schimbarea fabricii sau a descoperirii afectează ambele motoare |
+
 <details>
 <summary>Rețete de revizie doar pentru citire</summary>
 

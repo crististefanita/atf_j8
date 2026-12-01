@@ -53,6 +53,8 @@ public final class BundleReview {
                 add(findings, "RAG-HASH", entry.getKey(), "Restore the original bytes; do not repin altered evidence.");
         }
         if (currentSource) {
+            if (!manifest.path("inputPolicy").asText().equals(ExecutionInputs.POLICY))
+                add(findings, "RAG-INPUT-POLICY", "release.json", "Declare the current owner policy: current global review plus pinned engine implementations and both discovered factories.");
             verifyInputs(root, manifest.path("sourceInputs"), findings);
             for (String difference : PinnedSource.differences(root, manifest.path("sourceCommit").asText(), manifest.path("sourceInputs")))
                 add(findings, "RAG-BASELINE", difference, "Match execution bytes to the named committed tree before retaining acceptance.");
@@ -104,7 +106,7 @@ public final class BundleReview {
         if (!execution.path("Engine").asText().equals(engine) || execution.path("ExitCode").asInt(-1) != 0
                 || execution.path("Attempts").size() != METHODS.size())
             add(findings, "RAG-EXECUTION", path, "Retain the complete successful engine selection with its actual committed baseline.");
-        for (String difference : PinnedSource.differences(root, execution.path("SourceCommit").asText(), inputs))
+        for (String difference : PinnedSource.differences(root, execution.path("SourceCommit").asText(), ExecutionInputs.forEngine(inputs, engine)))
             add(findings, "RAG-EXECUTION-BASELINE", difference, "Requalify changed execution owners; a different engine receipt cannot borrow the reviewed source baseline.");
     }
 
