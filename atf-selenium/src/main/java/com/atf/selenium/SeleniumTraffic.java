@@ -21,7 +21,8 @@ final class SeleniumTraffic {
 
     SeleniumTraffic(ChromeDriver driver, URI origin) {
         this.driver = driver; this.journal = new TrafficJournal(origin, 128);
-        driver.executeCdpCommand("Network.enable", Map.of("maxTotalBufferSize", 8_388_608, "maxResourceBufferSize", 262_144));
+        driver.executeCdpCommand("Network.enable", Map.of("maxTotalBufferSize", 8_388_608,
+                "maxResourceBufferSize", 262_144, "maxPostDataSize", 262_144, "enableDurableMessages", true));
         driver.manage().logs().get(LogType.PERFORMANCE);
     }
 

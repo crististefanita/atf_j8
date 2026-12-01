@@ -21,28 +21,10 @@ final class PlaywrightEngine implements UiEngine {
     private boolean closed;
     private TrafficJournal traffic;
     private com.microsoft.playwright.CDPSession eventPump;
-    private final java.util.Map<com.microsoft.playwright.Request,TrafficJournal.Pending> pending = new java.util.HashMap<>();
+    private PlaywrightTraffic network;
 
     PlaywrightEngine(Playwright runtime, Browser browser, BrowserContext context, Page page) {
         this.runtime = runtime; this.browser = browser; this.context = context; this.page = page;
-        page.onRequest(request -> {
-            if (traffic != null) {
-                var captured = traffic.request(request.method(), request.url(), request.postData());
-                if (captured != null) pending.put(request, captured);
-                if (pending.size() > 256) throw new IllegalStateException("Pending traffic capture exceeds its budget");
-            }
-        });
-        page.onRequestFinished(request -> {
-            var captured = pending.remove(request);
-            if (captured == null) return;
-            var response = request.response();
-            if (response == null) return;
-            String body;
-            try { body = response.text(); } catch (RuntimeException unavailable) { body = "{\"capture\":\"unavailable\"}"; }
-            traffic.complete(captured, response.status(), body, java.util.Objects.requireNonNullElse(response.headerValue("content-type"), ""),
-                    Math.max(0, System.nanoTime() - captured.started()));
-        });
-        page.onRequestFailed(pending::remove);
     }
 
     @Override public void navigate(URI url) { page.navigate(url.toString(), new Page.NavigateOptions().setWaitUntil(WaitUntilState.DOMCONTENTLOADED)); }
@@ -54,6 +36,7 @@ final class PlaywrightEngine implements UiEngine {
     @Override public void captureTraffic(URI origin) {
         if (traffic != null) throw new IllegalStateException("Traffic capture is already active");
         traffic = new TrafficJournal(origin, 128);
+        network = new PlaywrightTraffic(context.newCDPSession(page), traffic);
         eventPump = browser.newBrowserCDPSession();
     }
     @Override public long trafficMarker() { pumpTraffic(); return traffic.marker(); }
@@ -70,7 +53,8 @@ final class PlaywrightEngine implements UiEngine {
     @Override public void close() {
         if (!closed) {
             closed = true;
-            Closeables.closeAll(() -> { if (eventPump != null) eventPump.detach(); }, context, browser, runtime);
+            Closeables.closeAll(() -> { if (network != null) network.detach(); },
+                    () -> { if (eventPump != null) eventPump.detach(); }, context, browser, runtime);
         }
     }
 }

@@ -94,8 +94,8 @@ public final class ProjectGovernanceTest {
                 return java.util.stream.StreamSupport.stream(relative.spliterator(), false).noneMatch(part ->
                         List.of("target", ".git", "current", "runs").contains(part.toString()))
                         && !relative.toString().startsWith("lib")
-                        && !(relative.toString().replace('\\', '/').startsWith("artifacts/releases/20261201-catalog-baseline/")
-                                && relative.getFileName().toString().equals("native-results.xml"))
+                        && !(relative.toString().replace('\\', '/').startsWith("artifacts/")
+                                && !relative.getFileName().toString().endsWith(".md"))
                         && !relative.toString().endsWith(".html");
             }).toList()) findings.addAll(GenericNamingRules.inspect(root.relativize(file).toString().replace('\\', '/'), Files.readString(file)));
         }

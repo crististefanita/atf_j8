@@ -148,3 +148,5 @@ The catalog check remains read-only. Five [purchase scenarios](PracticeShop.md) 
 Both engines require the same configured product, quantity, payment method and independent total. Generated identifiers and timings may differ. Named native XML, audit.json and original HTML stay together; a test count alone does not establish parity.
 
 Prepare the account using the [application contract](PracticeShop.md) before the ui profile. The [RAG process](RAG.md) checks source and evidence before retention.
+
+During qualification, the existing account may run first immediately after explicit preparation. Methods remain independent; collect all six named selections on each engine against the same source. After runtime changes, qualify the owner modules and update the evidence bundle before full verification, which rejects stale reports.

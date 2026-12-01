@@ -76,7 +76,9 @@ public final class ReportRun implements AutoCloseable {
         boolean nestedApi = cases.stream().anyMatch(ReportCase::hasApi);
         var inspection = nestedApi ? ReportArtifactInspector.inspectFresh(path(), started)
                 : ReportArtifactInspector.inspectFresh(path(), started, profile).artifact();
-        if (!inspection.isCompliant()) throw new IllegalStateException("Published report contract failed: " + inspection.violations()
+        var violations = inspection.violations().stream().filter(rule -> !(rule.equals("request response evidence split")
+                && nestedApi && cases.stream().filter(ReportCase::hasApi).allMatch(ReportCase::rejectedCaptureGap))).toList();
+        if (!violations.isEmpty()) throw new IllegalStateException("Published report contract failed: " + violations
                 + "; Repair hint: compare the source-authored UI inventory with the original HTML. Check phase, step and comparison ownership, then verify the pinned library pair.");
         try {
             var audit = java.util.Map.of("schemaVersion", 1, "engine", configuration.engine().id(), "viewportWidth", configuration.width(),

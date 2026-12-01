@@ -130,3 +130,5 @@ UI+API checkpoints attach requests and responses observed in the same browser. V
 The published inspector checks common structure and the simple UI profile. Its profile does not fully describe the nested UI+API container; the adapter complements it on the original HTML with checkpoint ownership, cardinality, cells and PNG digests. A negative control rejects an API total mismatch even when UI passes.
 
 [RAG review](RAG.md) keeps this limit explicit. DOM inspection does not replace visual review at 1100 px in TAB MCP.
+
+An unavailable API body stays explicit as a capture gap and preserves the rejected comparison verdict. The adapter recognizes only the library’s secondary structural finding for this already-failed gap; it neither invents a response nor adds a lifecycle error that obscures the original cause.

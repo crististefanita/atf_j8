@@ -16,6 +16,21 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 public final class BrowserApiReportTest {
+    @Test public void unavailableBodyRemainsAFailedObservationWithoutASecondLifecycleError() throws Exception {
+        var run = run(); var report = run.openCase("UnavailableProbe", "com.atf.reporting", "Missing response stays explicit", "rejectMissingBody");
+        report.ready("Component port");
+        var exchange = new NetworkExchange(1, "POST", URI.create("https://api.example.invalid/users/login"), 200,
+                "{\"email\":\"[redacted]\"}", "{\"capture\":\"unavailable\"}", "application/json", 1);
+        report.accept(new UiAuditEvent(UiAuditEvent.Kind.VALIDATION, "Customer session", "account",
+                List.of(Comparison.text("Heading", "My account", "My account")), null, 1, null,
+                List.of(new NetworkValidation(exchange, List.of(Comparison.text("Authenticated session evidence", "present token, value redacted", "token unavailable"))))));
+        report.beginCleanup(Outcome.FAIL); Assertions.assertEquals(Outcome.FAIL, report.finish(Outcome.PASS)); run.close();
+        var document = org.jsoup.Jsoup.parse(Files.readString(run.path()));
+        Assertions.assertTrue(document.select("#test-view").text().contains("Not captured"));
+        var audit = new com.fasterxml.jackson.databind.ObjectMapper().readTree(run.path().resolveSibling("audit.json").toFile());
+        Assertions.assertEquals("FAIL", audit.path("cases").path(0).path("outcome").asText());
+        Assertions.assertTrue(ReportEvidenceReview.inspect(run.path(), audit).isEmpty());
+    }
     @Test public void apiMismatchCannotHideBehindPassingUiEvidence() throws Exception {
         var run = run(); var report = run.openCase("ApiProbe", "com.atf.reporting", "UI and API must agree", "correlateOrder");
         report.ready("Component port");
