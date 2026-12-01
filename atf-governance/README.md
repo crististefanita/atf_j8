@@ -33,6 +33,8 @@ flowchart LR
 | [Entry point](src/test/java/com/atf/governance/ProjectGovernanceTest.java) | Rejects source, dependency and documentation drift with repair hints |
 | src/test | Private component checks and negative controls |
 | [Architecture](../docs/Architecture.md) | Cross-module composition and lifecycle |
+| [Best practices](../docs/BestPractices.md) | Documentation and test authoring standard |
+| [Technology controls](src/main/java/com/atf/governance/TechnologyRules.java) | Visible overview, closed technology table and selected declarations |
 
 ## Verification
 

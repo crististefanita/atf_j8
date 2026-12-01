@@ -1,0 +1,101 @@
+# Best practices — documentation and tests
+
+Write for the reader's decision, then prove the contract at its owner. This guide
+owns authoring practices; [governance](Governance.md) maps executable rules,
+[testing](Testing.md) owns selection and [reporting](Reporting.md) owns evidence.
+
+## A useful first screen
+
+| Reader asks | Keep visible | Put detail here |
+|---|---|---|
+| What does this project do? | Purpose, outcome and business boundary | Owner README |
+| How is it composed? | Main relationship and module owners | Architecture |
+| What produces trustworthy evidence? | Expectations, observations and verdict owner | Reporting contract |
+| Which tools are used? | A technology route with a clear label | Closed stack table linked to declarations |
+| How do I verify a change? | Required proof and its limits | Testing strategy; collapsed recipes |
+
+The root starts with At a glance. Its technology disclosure explains runtime,
+reporting and verification with selected versions, short roles and declaration
+links. A producer's test dependency is not the consumer's selected runner.
+
+## Diagrams, tables and reading flow
+
+- Give each diagram one question: composition, lifecycle or evidence ownership.
+- Use a horizontal flow with meaningful actors and relationships. Short labels
+  describe the role; nearby prose explains the boundary.
+- Follow each diagram with its own closed legend and source-reference disclosure.
+- Use tables for parallel facts and bullets for review decisions. Move long
+  explanations out of narrow cells instead of forcing page widths or fonts.
+- Use semantic Markdown and typed fences. Page presentation belongs to the
+  renderer; examples and comments cannot supply operative document structure.
+- Keep commands and secondary detail collapsed by default. Keep purpose,
+  ownership and the principal diagram visible.
+
+```mermaid
+flowchart LR
+    Claim["Required behavior"] --> Owner["Live owner"]
+    Owner --> Proof["Scoped verification"]
+    Proof --> Review["Evidence review"]
+    Review --> Guide["Current contract"]
+    Review --> Gap["Active gap"]
+    Gap --> Owner
+```
+
+<details>
+<summary>Legend — review decisions</summary>
+
+- Arrows show the review sequence and the correction loop.
+- An accepted result updates the stable owner contract. An unmet criterion
+  remains active feedback with a local owner and an observable closure condition.
+- Static checks establish structure. Human source and rendered review establish
+  meaning and observed readability within the inspected scope.
+
+</details>
+
+<details>
+<summary>References — executable authoring controls</summary>
+
+[Overview and technologies](../atf-governance/src/main/java/com/atf/governance/TechnologyRules.java);
+[Markdown contracts](../atf-governance/src/main/java/com/atf/governance/DocumentationRules.java);
+[Negative controls](../atf-governance/src/test/java/com/atf/governance/DocumentationRulesTest.java).
+
+</details>
+
+## Test intent and ownership
+
+| Practice | Review question | Proof owner |
+|---|---|---|
+| One readable business intent | Does the method explain the outcome without an engine branch? | Application test |
+| Neutral helpers | Do pages keep selectors and use the shared UI contract? | Application helpers and source boundaries |
+| Explicit oracle | Is the expected value independent of the observation being checked? | Consumer comparison |
+| Owned mechanics | Do SDK types stay inside their selected provider? | Provider components |
+| Truthful lifecycle | Are setup, abort, body and cleanup outcomes distinguishable? | JUnit adapter components |
+| Auditable evidence | Can a checkpoint explain expected, actual and result together? | Reporting adapter and original HTML |
+
+Keep annotated tests in `src/test`; reusable page helpers stay in their owner's
+`src/main`. Write code, comments and diagnostics in English. Localized product
+values remain test data. Bounded waits observe the required condition; sleeps
+and weakened expectations do not repair an unstable test.
+
+Choose the smallest layer that can observe the failure. A negative control must
+reject the intended defect with its rule, source and repair hint, then accept the
+actual repair. Recording ports qualify components, not application acceptance.
+
+## Review evidence and maintain both editions
+
+- Compare the live source, selected POMs and owner documentation before making a claim.
+- Inspect the original Extent artifact, expand Actions and Assert, and correlate
+  the displayed rows with their source-authored checkpoint.
+- Review text wrapping, table balance, image context and interaction in TAB MCP.
+  A DOM marker or a page that fits does not establish that an internal table fits.
+- Preserve original HTML, native results and input identity. Changed runtime
+  inputs require qualified execution; a replacement digest is not a new run.
+- Keep corresponding EN/RO paths, technical facts, recipes, links and diagram
+  relationships. Translate the explanation and review its meaning.
+- Remove completed ToDos. Keep stable rules at their owner and run evidence in
+  artifacts; the feedback index only routes remaining work.
+
+The [source controls](../atf-governance/README.md),
+[edition audit](../atf-governance/src/main/java/com/atf/governance/TranslationRules.java)
+and [report components](../atf-reporting/src/test/java/com/atf/reporting/ReportAdapterTest.java)
+protect different boundaries. None alone certifies the entire project.

@@ -18,11 +18,16 @@ public final class TechnologyRulesTest {
         Files.createDirectories(fixture.resolve("lib"));
         String name = "lib/atf-reporting-" + originalVersions.get("Reporting") + ".pom";
         Files.writeString(fixture.resolve(name), Files.readString(original.resolve(name))
-                .replace("<version>" + originalVersions.get("ExtentReports") + "</version>", "<version>6.0.0</version>"));
+                .replace("<version>" + originalVersions.get("ExtentReports") + "</version>", "<version>6.0.0</version>")
+                .replace("<jackson.version>" + originalVersions.get("Jackson") + "</jackson.version>", "<jackson.version>3.0.0</jackson.version>")
+                .replace("<version>" + originalVersions.get("Jsoup") + "</version>", "<version>2.0.0</version>"));
         var changed = TechnologyRules.selected(fixture);
         Assertions.assertEquals("2.0.0", changed.get("Playwright"));
         Assertions.assertEquals("6.0.0", changed.get("ExtentReports"));
+        Assertions.assertEquals("3.0.0", changed.get("Jackson"));
+        Assertions.assertEquals("2.0.0", changed.get("Jsoup"));
         Assertions.assertEquals(originalVersions.get("Reporting"), changed.get("Reporting"));
+        Assertions.assertEquals(originalVersions.get("JUnit"), changed.get("JUnit"), "The producer's test-only JUnit version is not the consumer runner.");
     }
 
     @Test public void missingStaleDuplicatedAndUnownedClaimsHaveActionableHints() throws Exception {
@@ -31,18 +36,52 @@ public final class TechnologyRulesTest {
         Assertions.assertTrue(TechnologyRules.inspect(valid, selected).isEmpty());
         for (String changed : new String[]{"# Framework", valid.replace(selected.get("Playwright"), "0.0.0"),
                 valid + "\n| Java | 21 | Compilation | [Build](pom.xml) |", valid.replace("[Owner](pom.xml)", "Unlinked owner"),
-                valid.replace("[Owner](atf-playwright/README.md)", "[Owner](atf-selenium/README.md)"),
-                valid + "\n| Allure | none | Report | [Build](pom.xml) |"}) {
+                valid.replace("[Owner](atf-playwright/pom.xml)", "[Owner](atf-selenium/pom.xml)"),
+                valid + "\n| Allure | none | Report | [Build](pom.xml) |", valid + "\nDefault reporting uses Allure."}) {
             var findings = TechnologyRules.inspect(changed, selected);
             Assertions.assertFalse(findings.isEmpty(), changed);
             Assertions.assertTrue(findings.stream().allMatch(row -> row.rule().equals("DOC-TECHNOLOGY") && !row.hint().isBlank()));
         }
     }
 
+    @Test public void commentsExamplesAndOtherSectionsCannotSupplyTheTechnologyContract() throws Exception {
+        var selected = TechnologyRules.selected(RunConfiguration.findRoot());
+        String valid = catalog(selected);
+        String java = valid.lines().filter(line -> line.startsWith("| Java |")).findFirst().orElseThrow();
+        for (String changed : new String[]{"<!--\n" + valid + "\n-->", "~~~markdown\n" + valid + "\n~~~",
+                "<details>\n<summary>Support</summary>\n" + valid + "\n</details>",
+                valid.replace("<details>", "<details open>"), valid.replace("</details>", ""),
+                valid.replace(java, "<!-- " + java + " -->"), valid.replace(java, "~~~text\n" + java + "\n~~~"),
+                valid.replace(java, "") + "\n## Another owner\n\n" + java,
+                valid.replace("runtime, reporting and verification", "Additional details"),
+                valid.replace("| Java |", "| Other |"), valid + "\n<a id=\"technology-stack\"></a>"}) {
+            var findings = TechnologyRules.inspect(changed, selected);
+            Assertions.assertFalse(findings.isEmpty(), changed);
+            Assertions.assertTrue(findings.stream().allMatch(row -> row.rule().equals("DOC-TECHNOLOGY")
+                    && row.path().equals("README.md") && !row.hint().isBlank()), findings.toString());
+        }
+        Assertions.assertTrue(TechnologyRules.inspect("<!-- Not a section -->\n" + valid + "\n## Other\n\nLiteral supporting prose.", selected).isEmpty());
+    }
+
+    @Test public void orientationAndActiveFeedbackRoutesMustRemainVisibleBeforeDetail() {
+        String valid = "# Framework\n\n## At a glance\n\nJUnit selects Playwright or Selenium and publishes Extent evidence.\n\n"
+                + "## Details\n\n[Active feedback](docs/feedback/README.md)\n\n[Practices](docs/BestPractices.md)\n";
+        Assertions.assertTrue(TechnologyRules.orientation(valid).isEmpty());
+        for (String changed : new String[]{"<!--\n" + valid + "\n-->", "```markdown\n" + valid + "\n```",
+                valid.replace("## At a glance", "## Execution"), valid.replace("Selenium", "another provider"),
+                valid.replace("[Active feedback]", "[Accepted work]"), valid.replace("docs/BestPractices.md", "docs/Testing.md")}) {
+            var findings = TechnologyRules.orientation(changed);
+            Assertions.assertFalse(findings.isEmpty(), changed);
+            Assertions.assertTrue(findings.stream().allMatch(row -> row.path().equals("README.md") && !row.hint().isBlank()), findings.toString());
+        }
+    }
+
     private static String catalog(Map<String,String> selected) {
-        var text = new StringBuilder("<a id=\"technology-stack\"></a>\n\n## Technologies\n\n| Technology | Selection | Role | Owner |\n|---|---|---|---|\n");
+        var text = new StringBuilder("<a id=\"technology-stack\"></a>\n\n## Technology stack\n\n<details>\n"
+                + "<summary>Technology stack — runtime, reporting and verification</summary>\n\n"
+                + "| Technology | Selection | Role | Owner |\n|---|---|---|---|\n");
         selected.forEach((name, version) -> text.append("| ").append(name).append(" | ").append(version).append(" | Selected contract | [Owner](")
                 .append(TechnologyRules.owners(selected).get(name)).append(") |\n"));
-        return text.toString();
+        return text.append("\n</details>\n").toString();
     }
 }

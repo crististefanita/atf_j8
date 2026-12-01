@@ -7,6 +7,20 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 public final class DocumentationRulesTest {
+    @Test public void typedExamplesAndSemanticMarkupRemainPortableAcrossRenderers() throws Exception {
+        Path root = fixture();
+        assertFinding(root, "```\nexample\n```", "DOC-FENCE-LANGUAGE");
+        assertFinding(root, "~~~java example\nexample\n~~~", "DOC-FENCE-LANGUAGE");
+        for (String markup : List.of("<font size='2'>Contract</font>", "<span style='width:10px'>Contract</span>",
+                "<details style='color:red'><summary>Detail</summary></details>", "<style>body{width:200px}</style>"))
+            assertFinding(root, markup, "DOC-STYLE");
+        String repaired = "# Contract\n\n- One owner and one proof boundary.\n\n"
+                + "```html\n<span style='width:10px'>Literal example</span>\n```\n\n"
+                + "Use `<font>` only as a literal example, not page presentation.\n";
+        Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", repaired).isEmpty());
+        Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", "<!-- <div style='width:10px'> -->").isEmpty());
+    }
+
     @Test public void commentedMarkupCannotOwnAnExecutableRecipe() throws Exception {
         Path root = fixture();
         String recipe = "```powershell\nmvn verify\n```";

@@ -59,19 +59,29 @@ Solid arrows show calls and evidence publication. Providers execute mechanics; c
 The stack separates browser mechanics, native test outcomes and published
 evidence. Versions below follow the selected project and publication POMs.
 
-| Technology | Default selection | Role | Owner |
+<details>
+<summary>Technology stack — runtime, reporting and verification</summary>
+
+| Technology | Selection | Role | Declaration |
 |---|---|---|---|
-| Java | 21 | Typed contracts and source analysis | [Core](atf-core/README.md) |
+| Java | 21 | Typed contracts and source analysis | [Build](pom.xml) |
 | Maven | reactor | Module builds, dependency selection and test profiles | [Build](pom.xml) |
-| JUnit | 5.13.4 | Invocation lifecycle and native outcomes | [JUnit](atf-junit/README.md) |
-| Playwright | 1.53.0 | SDK-driven desktop browser provider | [Playwright](atf-playwright/README.md) |
-| Selenium | 4.54.0 | WebDriver desktop browser provider | [Selenium](atf-selenium/README.md) |
-| Reporting | 1.0.0-j27 | Published evidence API and renderer composition | [Adapter](atf-reporting/README.md) |
+| JUnit | 5.13.4 | Invocation lifecycle and native outcomes | [JUnit](atf-junit/pom.xml) |
+| Playwright | 1.53.0 | SDK-driven desktop browser provider | [Playwright](atf-playwright/pom.xml) |
+| Selenium | 4.54.0 | WebDriver desktop browser provider | [Selenium](atf-selenium/pom.xml) |
+| Reporting | 1.0.0-j27 | Published evidence API and renderer composition | [Adapter](atf-reporting/pom.xml) |
 | ExtentReports | 5.1.2 | HTML rendering inside the selected publication | [Published POM](lib/atf-reporting-1.0.0-j27.pom) |
-| Mermaid | Markdown | Architecture and evidence-flow diagrams | [Architecture](docs/Architecture.md) |
+| Jackson | 2.17.2 | Reporting YAML and evidence JSON | [Published POM](lib/atf-reporting-1.0.0-j27.pom) |
+| FreeMarker | 2.3.32 | Templates inside the published renderer | [Published POM](lib/atf-reporting-1.0.0-j27.pom) |
+| Jsoup | 1.23.2 | Original HTML inspection and component contracts | [Published POM](lib/atf-reporting-1.0.0-j27.pom) |
+| Mermaid | Markdown | Architecture and evidence-flow diagrams | [Practices](docs/BestPractices.md) |
 
 Maven's installed runtime is environment-specific. Java 21 is the project's
-compilation target; the reporting renderer is consumed through its published pair.
+compilation target. Jackson, FreeMarker and Jsoup are consumed transitively
+through the published Reporting pair. UI settings use
+[properties](config/atf.properties); reporting policy uses [YAML](config/atf.yaml).
+
+</details>
 
 <a id="module-ownership"></a>
 
@@ -112,9 +122,11 @@ browser example. [Testing](docs/Testing.md) explains prerequisites and proof lim
 
 See [configuration](docs/Configuration.md) for browser binaries and portable output,
 [architecture](docs/Architecture.md) for lifecycle boundaries, and
-[feedback](docs/feedback/README.md) for accepted work.
+[active feedback](docs/feedback/README.md) for remaining work.
 
-Read the [reporting contract](docs/Reporting.md) for checkpoint evidence and auditable outcomes.
+Read the [reporting contract](docs/Reporting.md) for checkpoint evidence and
+auditable outcomes, and [best practices](docs/BestPractices.md) for writing and
+reviewing tests and documentation.
 
 ## Shared library
 

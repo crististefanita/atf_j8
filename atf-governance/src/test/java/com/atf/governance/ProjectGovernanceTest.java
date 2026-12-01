@@ -147,6 +147,8 @@ public final class ProjectGovernanceTest {
     @Test public void businessOrientationAndEvidenceContractRemainVisible() throws Exception {
         Path root = RunConfiguration.findRoot();
         String readme = Files.readString(root.resolve("README.md"));
+        var orientation = TechnologyRules.orientation(readme);
+        Assertions.assertTrue(orientation.isEmpty(), orientation.toString());
         for (List<String> markers : List.of(List.of("## At a glance", "## Privire de ansamblu"),
                 List.of("## Technology stack", "## Tehnologii folosite"),
                 List.of("## Module ownership", "## Responsabilitatea modulelor"),

@@ -14,7 +14,9 @@ reject an altered input and accept its actual repair.
 | DOC-COMMAND / DOC-DISCLOSURE | Operations do not obscure strategy | Use balanced, closed disclosures for execution recipes |
 | DOC-DIRECTION / DOC-LEGEND / DOC-READING | Documents explain the flow concisely | Use horizontal diagrams, legends, balanced tables and focused paragraphs |
 | DOC-LINK | Source links follow refactoring | Repair the target relative to this project |
-| DOC-TECHNOLOGY | Public technology claims follow selected models | Read versions from project and published POMs; retain a role and owner link |
+| DOC-TECHNOLOGY | Public technology claims follow selected models | Keep one closed stack table; read versions and declaration links from project and published POMs |
+| DOC-ORIENTATION / DOC-FEEDBACK-ROUTE / DOC-PRACTICES-ROUTE | The first screen explains purpose and next steps | Keep the overview visible, route to active work and link the authoring standard |
+| DOC-STYLE / DOC-FENCE-LANGUAGE | Portable semantic Markdown | Remove page-specific presentation markup and declare each example's actual language |
 | DOC-DIAGRAM-SIZE | Flow diagrams explain a meaningful relationship | Use at least three named nodes and a legend for each diagram |
 | REPORT-AUDIT / REPORT-NAME | Extent evidence remains traceable from source event to retained HTML | Keep `GIVEN → WHEN → THEN → RESULT`, expected/actual values and the explicit `extent-report.html` name; repair the adapter and component proof together |
 | DOC-FENCE | Examples remain distinct from operative markup | Close code fences; literal disclosure tags cannot hide an uncollapsed recipe |
@@ -69,6 +71,11 @@ flowchart LR
 | RUNNER-JUPITER / RUNNER-OWNER | Imports and fully qualified references obey the same owner | Keep Jupiter API in its adapter; retain component-only engines and launchers |
 | DOC-SUMMARY / DOC-COMMENT | Visible, balanced markup supplies disclosure labels | Close comments and label every collapsed detail |
 | DOC-TABLE-SHAPE | Header, separator and body have corresponding columns | Repair the row; preserve escaped and inline-code pipes |
+
+[Best practices](BestPractices.md) owns the concise authoring standard for
+documentation and tests. The technology gate reads operative Markdown: comments,
+fenced examples and unrelated sections cannot supply a missing row. Roles link
+to selected declarations, including configuration and HTML verification dependencies.
 
 Every maintained diagram needs its own legend and source-reference disclosure,
 including module READMEs. Mermaid comments and quoted labels cannot supply

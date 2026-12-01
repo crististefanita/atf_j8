@@ -99,6 +99,10 @@ must remain visible independently of body comparisons.
 The [reporting contract](Reporting.md) explains checkpoint ownership, the shared
 240-character preview and full viewport screenshots.
 
+[Best practices](BestPractices.md) covers readable intent, independent expected
+values and constructive negative controls. Module owners keep their component
+tests; the application module keeps the common business scenario and page helpers.
+
 <details>
 <summary>Preparation and execution recipes</summary>
 
