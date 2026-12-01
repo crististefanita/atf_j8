@@ -1,14 +1,10 @@
 * text=auto eol=lf
 *.jar binary
 *.png binary
-lib/*.pom -text whitespace=cr-at-eol
-# Retained renderer evidence stays byte-exact, including generated template spacing.
-artifacts/releases/**/extent-report.html -text -whitespace
-artifacts/releases/**/native-results.xml -text whitespace=cr-at-eol
-
-artifacts/releases/**/audit.json -text
-artifacts/releases/**/release.json -text
-
 *.jpg binary
-artifacts/releases/**/*.xml -text whitespace=cr-at-eol
-artifacts/releases/**/*.json -text
+lib/*.pom -text whitespace=cr-at-eol
+# Retained evidence stays byte-exact; maintained Markdown keeps portable LF.
+artifacts/releases/** -text -whitespace
+artifacts/releases/**/*.md text eol=lf whitespace
+artifacts/reports/**/*.xml -text whitespace=cr-at-eol
+artifacts/reports/**/*.log -text -whitespace
