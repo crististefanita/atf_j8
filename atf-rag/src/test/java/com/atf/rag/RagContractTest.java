@@ -112,6 +112,26 @@ public final class RagContractTest {
         Assertions.assertNotEquals(EngineParity.signature(first), EngineParity.signature(JsonEvidence.read(second.toString().replace("Order", "Different checkpoint"))));
     }
 
+    @Test public void engineScopesRetainCommonOwnersAndBothFactoriesWithoutBorrowingTheOtherImplementation() {
+        var inputs = JsonEvidence.object();
+        for (String path : List.of("pom.xml", "config/atf.properties", "atf-ui/src/main/java/com/atf/ui/UiEngines.java",
+                "atf-playwright/pom.xml", "atf-playwright/src/main/resources/META-INF/services/com.atf.ui.UiEngineProvider",
+                "atf-playwright/src/main/java/com/atf/playwright/PlaywrightProvider.java", "atf-playwright/src/main/java/com/atf/playwright/PlaywrightTraffic.java",
+                "atf-playwright/src/test/java/com/atf/playwright/DurableTrafficTest.java", "atf-selenium/src/main/java/com/atf/selenium/SeleniumTraffic.java"))
+            inputs.put(path, "a".repeat(64));
+        var selenium = ExecutionInputs.forEngine(inputs, "selenium");
+        Assertions.assertEquals(7, selenium.size());
+        Assertions.assertTrue(selenium.has("atf-playwright/src/main/java/com/atf/playwright/PlaywrightProvider.java"));
+        Assertions.assertTrue(selenium.has("atf-selenium/src/main/java/com/atf/selenium/SeleniumTraffic.java"));
+        Assertions.assertFalse(selenium.has("atf-playwright/src/main/java/com/atf/playwright/PlaywrightTraffic.java"));
+        var playwright = ExecutionInputs.forEngine(inputs, "playwright");
+        Assertions.assertTrue(playwright.has("atf-playwright/src/main/java/com/atf/playwright/PlaywrightTraffic.java"));
+        inputs.put("atf-ui/src/main/java/com/atf/ui/UiEngines.java", "b".repeat(64));
+        Assertions.assertNotEquals(selenium, ExecutionInputs.forEngine(inputs, "selenium"),
+                "RAG-OWNER-SCOPE: Repair hint: common selection, configuration and factory changes invalidate both engines; only an inactive implementation is independent.");
+        Assertions.assertThrows(IllegalArgumentException.class, () -> ExecutionInputs.forEngine(inputs, "invented"));
+    }
+
     private Path write(String relative, String text) throws Exception {
         Path file = root.resolve(relative); Files.createDirectories(file.getParent()); Files.writeString(file, text); return file;
     }

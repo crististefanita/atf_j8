@@ -8,6 +8,7 @@ import java.util.TreeSet;
 
 /** Complete execution-owner closure, including SPI resources and the exact published pair. */
 public final class ExecutionInputs {
+    public static final String POLICY = "execution-owner-v2";
     private ExecutionInputs() { }
 
     public static Set<String> required(Path root) throws Exception {
@@ -27,5 +28,21 @@ public final class ExecutionInputs {
             String path = library.path(kind).asText(); EvidenceFiles.resolve(root, path); inputs.add(path);
         }
         return Set.copyOf(inputs);
+    }
+
+    /** Both SPI factories can be discovered; only the selected implementation executes a journey. */
+    static com.fasterxml.jackson.databind.JsonNode forEngine(com.fasterxml.jackson.databind.JsonNode inputs, String engine) {
+        String inactive = switch (engine) {
+            case "playwright" -> "atf-selenium/";
+            case "selenium" -> "atf-playwright/";
+            default -> throw new IllegalArgumentException("Select a known engine before scoping execution owners");
+        };
+        var selected = JsonEvidence.object(); var entries = inputs.fields();
+        while (entries.hasNext()) {
+            var entry = entries.next(); String path = entry.getKey();
+            if (path.startsWith(inactive + "src/test/") || path.startsWith(inactive + "src/main/java/") && !path.endsWith("Provider.java")) continue;
+            selected.set(path, entry.getValue());
+        }
+        return selected;
     }
 }

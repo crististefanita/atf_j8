@@ -32,6 +32,13 @@ The retention policy plans two verified identifiers before any cleanup. Historic
 
 Each current engine selection also binds its original execution receipt and committed execution owners. Native XML must record exactly one matching ui.engine property; changing an audit label cannot establish a second engine.
 
+| Source scope | Kept in the execution baseline | Changes require |
+|---|---|---|
+| Global review | All current execution owners | A fresh review baseline |
+| Both engines | Common code, configuration, libraries and both SPI factories | Requalification of both engines |
+| Active provider | Its implementation and component contracts | Requalification of that engine |
+| Inactive provider | Factory, POM and discovery resources; implementation excluded | Factory or discovery changes affect both engines |
+
 <details>
 <summary>Read-only review recipes</summary>
 

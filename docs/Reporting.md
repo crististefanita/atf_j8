@@ -132,3 +132,5 @@ The published inspector checks common structure and the simple UI profile. Its p
 [RAG review](RAG.md) keeps this limit explicit. DOM inspection does not replace visual review at 1100 px in TAB MCP.
 
 An unavailable API body stays explicit as a capture gap and preserves the rejected comparison verdict. The adapter recognizes only the library’s secondary structural finding for this already-failed gap; it neither invents a response nor adds a lifecycle error that obscures the original cause.
+
+Absent observations retain empty cells and the rejected verdict in the report. The audit compares every cell by position; an absent value cannot remove the Actual column or shift the verdict into it.

@@ -66,7 +66,7 @@ public final class ReportEvidenceReview {
             var cells = rows.get(index).select("td"); var source = expected.path(index);
             var wanted = List.of(preview(source.path("name").asText()), preview(source.path("expected").asText()),
                     preview(source.path("actual").asText()), source.path("passed").asBoolean() ? "✅" : "❌");
-            if (!cells.eachText().equals(wanted)) findings.add("REPORT-VALUES: Repair hint: restore source-authored expected/actual/verdict cells at " + title + " row " + index);
+            if (!cells.stream().map(Element::text).toList().equals(wanted)) findings.add("REPORT-VALUES: Repair hint: restore source-authored expected/actual/verdict cells at " + title + " row " + index);
         }
     }
 
