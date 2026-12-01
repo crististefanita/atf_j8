@@ -61,3 +61,18 @@ mvn -B -ntp -Pui '-Dui.engine=playwright' '-Dui.browser.binary=<browser-file>' v
 ```
 
 </details>
+
+## Date ale aplicației
+
+[practice-shop.properties](../config/practice-shop.properties) separă datele aplicației de configurarea browser-ului. Lipsa sau necunoașterea unei chei respinge pregătirea înaintea navigării.
+
+| Familie | Valori | Contract |
+|---|---|---|
+| shop.api.url | Originea API HTTPS | Fără credentiale, query, fragment sau cale de serviciu |
+| shop.product.name / shop.quantity | Pliers / 2 | Produs explicit și cantitate 1..99 |
+| shop.payment.method | Cash on Delivery | Doar metoda demo selectată |
+| shop.guest.* | Email și nume sintetice | Date de test configurate, fără identități reale |
+| shop.billing.* | Țară, cod poștal, număr, stradă, oraș și stat | Completare după stabilizarea căutării asincrone |
+| shop.account.file | config/practice-shop-account.local.properties | Relativ la proiect, ignorat de Git; fără dependență de ordinea testelor |
+
+[Pregătirea explicită](PracticeShop.md) creează contul existent o singură dată. Înregistrarea contului nou rămâne acțiune UI a scenariului său. Nicio cale de workspace nu aparține setărilor păstrate.

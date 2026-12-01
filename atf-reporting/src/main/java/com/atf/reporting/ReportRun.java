@@ -53,10 +53,14 @@ public final class ReportRun implements AutoCloseable {
     public Path path() { return session.reportPath(); }
 
     public ReportCase openCase(String testClass, String testPackage, String title) {
+        return openCase(testClass, testPackage, title, "");
+    }
+
+    public ReportCase openCase(String testClass, String testPackage, String title, String method) {
         if (closed) throw new IllegalStateException("Report run is closed");
         var scenario = session.startScenario(testClass, testPackage, title,
                 List.of("UI", "JUnit", configuration.engine().id()));
-        var report = new ReportCase(scenario, testClass, title);
+        var report = new ReportCase(scenario, testClass, title, method);
         cases.add(report);
         return report;
     }
@@ -69,8 +73,18 @@ public final class ReportRun implements AutoCloseable {
         Closeables.closeAll(resources.toArray(AutoCloseable[]::new));
         var profile = new ReportArtifactProfile(ReportArtifactProfile.Renderer.EXTENT,
                 cases.stream().map(ReportCase::inventory).toList());
-        var inspection = ReportArtifactInspector.inspectFresh(path(), started, profile).artifact();
+        boolean nestedApi = cases.stream().anyMatch(ReportCase::hasApi);
+        var inspection = nestedApi ? ReportArtifactInspector.inspectFresh(path(), started)
+                : ReportArtifactInspector.inspectFresh(path(), started, profile).artifact();
         if (!inspection.isCompliant()) throw new IllegalStateException("Published report contract failed: " + inspection.violations()
                 + "; Repair hint: compare the source-authored UI inventory with the original HTML. Check phase, step and comparison ownership, then verify the pinned library pair.");
+        try {
+            var audit = java.util.Map.of("schemaVersion", 1, "engine", configuration.engine().id(), "viewportWidth", configuration.width(),
+                    "viewportHeight", configuration.height(), "cases", cases.stream().map(ReportCase::audit).toList());
+            java.nio.file.Files.writeString(path().resolveSibling("audit.json"), new com.fasterxml.jackson.databind.ObjectMapper().writeValueAsString(audit) + "\n");
+            var findings = ReportEvidenceReview.inspect(path(), new com.fasterxml.jackson.databind.ObjectMapper().valueToTree(audit));
+            if (!findings.isEmpty()) throw new IllegalStateException(findings.toString());
+        } catch (java.io.IOException failed) { throw new IllegalStateException("Cannot retain source-authored report audit", failed); }
+        catch (Exception failed) { throw new IllegalStateException("Source-to-HTML evidence audit failed", failed); }
     }
 }

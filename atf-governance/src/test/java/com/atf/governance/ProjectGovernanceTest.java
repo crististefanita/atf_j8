@@ -18,8 +18,8 @@ public final class ProjectGovernanceTest {
         Assertions.assertTrue(Runtime.getRuntime().maxMemory() <= 512L * 1024 * 1024,
                 "JUNIT-MEMORY: Repair hint: run this gate in the configured bounded Surefire fork, not an unbounded JVM.");
     }
-    private static final List<String> MODULES = List.of("atf-core", "atf-ui", "atf-playwright", "atf-selenium",
-            "atf-reporting", "atf-junit", "atf-tests", "atf-governance");
+    private static final List<String> MODULES = List.of("atf-core", "atf-api", "atf-ui", "atf-playwright", "atf-selenium",
+            "atf-reporting", "atf-junit", "atf-shop", "atf-rag", "atf-tests", "atf-governance");
 
     @Test public void ownedJavaSourcesRespectPackageAndSdkBoundaries() throws Exception {
         Path root = RunConfiguration.findRoot(); var findings = new java.util.ArrayList<BoundaryRules.Finding>();
@@ -94,7 +94,7 @@ public final class ProjectGovernanceTest {
                 return java.util.stream.StreamSupport.stream(relative.spliterator(), false).noneMatch(part ->
                         List.of("target", ".git", "current", "runs").contains(part.toString()))
                         && !relative.toString().startsWith("lib")
-                        && !(relative.toString().replace('\\', '/').startsWith("artifacts/reports/accepted/")
+                        && !(relative.toString().replace('\\', '/').startsWith("artifacts/releases/20261201-catalog-baseline/")
                                 && relative.getFileName().toString().equals("native-results.xml"))
                         && !relative.toString().endsWith(".html");
             }).toList()) findings.addAll(GenericNamingRules.inspect(root.relativize(file).toString().replace('\\', '/'), Files.readString(file)));
@@ -176,7 +176,7 @@ public final class ProjectGovernanceTest {
 
     @Test public void retainedExtentArtifactIsCheckedAsEvidenceNotAsSourceText() throws Exception {
         Path root = RunConfiguration.findRoot();
-        Path artifact = root.resolve("artifacts/reports/accepted/reporting-component/extent-report.html");
+        Path artifact = root.resolve("artifacts/releases/20261201-catalog-baseline/reporting-component/extent-report.html");
         Assertions.assertTrue(Files.isRegularFile(artifact), "REPORT-ARTIFACT: Repair hint: retain the accepted component Extent HTML beside its ownership note.");
         String html = Files.readString(artifact);
         for (String marker : List.of("ActionProbe", "GIVEN Acquire configured browser", "WHEN Open catalog",
@@ -202,7 +202,7 @@ public final class ProjectGovernanceTest {
                 "REPORT-SCOPE: Repair hint: retain the named component class, not an unrelated or historical suite with the same count.");
         for (String outcome : List.of("failures", "errors", "skipped")) Assertions.assertEquals("0", componentNative.getAttribute(outcome));
         for (String engine : List.of("playwright", "selenium")) {
-            Path bundle = root.resolve("artifacts/reports/accepted/" + engine);
+            Path bundle = root.resolve("artifacts/releases/20261201-catalog-baseline/" + engine);
             var observed = new ObjectMapper().readTree(bundle.resolve("verification.json").toFile());
             Assertions.assertEquals("APPLICATION_ACCEPTANCE", observed.path("scope").asText());
             Assertions.assertEquals(engine, observed.path("engine").asText());
@@ -250,8 +250,8 @@ public final class ProjectGovernanceTest {
                 "REPORT-BASELINE: Repair hint: name the byte-verified source baseline and the actual review method.");
         var inputs = new java.util.TreeMap<String,String>();
         receipt.path("sourceInputs").fields().forEachRemaining(entry -> inputs.put(entry.getKey(), entry.getValue().asText()));
-        var required = EvidenceInputRules.required(root, scope, TechnologyRules.selected(root).get("Reporting"));
-        var findings = EvidenceInputRules.inspect(root, required, inputs);
+        var findings = com.atf.governance.evidence.HistoricalEvidenceRules.inspect(root,
+                receipt.path("sourceBaselineCommit").asText(), scope, TechnologyRules.selected(root).get("Reporting"), inputs);
         Assertions.assertTrue(findings.isEmpty(), findings.toString());
     }
 }

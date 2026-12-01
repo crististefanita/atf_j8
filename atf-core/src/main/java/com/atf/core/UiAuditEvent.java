@@ -5,16 +5,22 @@ import java.util.Objects;
 
 /** Completed mechanics and business comparisons retain separate meanings. */
 public record UiAuditEvent(Kind kind, String title, String target, List<Comparison> comparisons,
-                           byte[] screenshot, long elapsedNanos, Throwable failure) {
+                           byte[] screenshot, long elapsedNanos, Throwable failure, List<NetworkValidation> exchanges) {
     public enum Kind { ACTION, VALIDATION, FAILURE }
 
     public UiAuditEvent {
         Objects.requireNonNull(kind); Objects.requireNonNull(title); Objects.requireNonNull(target);
         comparisons = List.copyOf(comparisons);
+        exchanges = List.copyOf(exchanges);
         screenshot = screenshot == null ? new byte[0] : screenshot.clone();
         if (elapsedNanos < 0) throw new IllegalArgumentException("Elapsed time cannot be negative");
-        if (kind == Kind.ACTION && !comparisons.isEmpty()) throw new IllegalArgumentException("Actions cannot claim business comparisons");
+        if (kind == Kind.ACTION && (!comparisons.isEmpty() || !exchanges.isEmpty())) throw new IllegalArgumentException("Actions cannot claim business comparisons");
         if (kind == Kind.VALIDATION && comparisons.isEmpty()) throw new IllegalArgumentException("Validation requires a comparison");
+    }
+
+    public UiAuditEvent(Kind kind, String title, String target, List<Comparison> comparisons,
+                        byte[] screenshot, long elapsedNanos, Throwable failure) {
+        this(kind, title, target, comparisons, screenshot, elapsedNanos, failure, List.of());
     }
 
     @Override public byte[] screenshot() { return screenshot.clone(); }

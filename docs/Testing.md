@@ -8,7 +8,7 @@ flowchart LR
     Case["Test business comun"] --> Choice{"ui.engine"}
     Choice --> PW["Playwright"]
     Choice --> SE["Selenium"]
-    PW --> Site["Catalog public"]
+    PW --> Site["Demo Practice Shop"]
     SE --> Site
     Site --> Facts["Stare observată"]
     Facts --> Verdict["Așteptat / observat"]
@@ -40,7 +40,7 @@ verdictul business; o comparație explicită îl decide.
 | Aplicație | Produsul selectat își păstrează identitatea | Aceeași metodă prin fiecare furnizor de browser real |
 | Artefact | Dovezile publicate rămân lizibile și corecte | DOM original, PNG-uri complete și interacțiune în browser |
 
-## Un scenariu al aplicației
+## Catalog și cumpărare
 
 [CatalogUiIT](../atf-tests/src/test/java/com/atf/tests/ui/CatalogUiIT.java) nu are
 ramificații după motor. [Ajutoarele de pagină](../atf-tests/src/main/java/com/atf/tests/ui)
@@ -88,7 +88,7 @@ independent de comparațiile din corp.
 ## Interpretarea rezultatului
 
 - Verify implicit selectează componente și guvernanță. Profilul ui adaugă
-  scenariul existent de catalog prin motorul configurat.
+  toate cele șase metode ale aplicației prin motorul configurat.
 - Controalele negative pot genera diagnosticări interne FAIL. Testele exterioare
   verifică atât cauza originală, cât și rezultatul nativ JUnit.
 - O invocare omisă rămâne distinctă de eroare. Eroarea exclusivă la curățare sau
@@ -133,3 +133,18 @@ ambele înregistrări native. Indisponibilitatea demo-ului este acceptanță eș
 păstrează dovezile și așteptarea originală.
 
 </details>
+
+## Selecția completă a aplicației
+
+Verificarea de catalog rămâne doar de citire. Cele cinci [scenarii de cumpărare](PracticeShop.md) adaugă comenzi sintetice în demo și păstrează variantele UI-only și UI+API distincte. Fiecare metodă este comună ambelor motoare; nicio ramificare după motor nu intră în etapele business.
+
+| Grup | Responsabilitate | Limită |
+|---|---|---|
+| Catalog | Identitatea produsului și acțiunea vizibilă | Nu dovedește o cumpărare |
+| Vizitator | UI+API, checkpoint-uri UI sau un flux consolidat | Aceeași intenție, politici de dovezi distincte |
+| Conturi | Cont nou și cont existent, cu autentificare în SETUP | Pregătirea explicită a contului existent precedă rularea |
+| RAG | Context citat, selecție și calitate RAG/ATF | Revizie consultativă; fără schimbarea verdictelor |
+
+Rularea ambelor motoare cere același produs, cantitate, metodă de plată și total independent. Identificatorii generați și duratele pot diferi. XML-ul nativ nominal, audit.json și HTML-ul original se păstrează împreună; numărul de teste singur nu demonstrează paritatea.
+
+Pregătește contul conform [contractului aplicației](PracticeShop.md) înainte de profilul ui. [Procesul RAG](RAG.md) verifică sursele și dovezile înaintea retenției.

@@ -8,6 +8,7 @@
   </parent>
   <artifactId>atf-tests</artifactId>
   <dependencies>
+    <dependency><groupId>com.atf</groupId><artifactId>atf-shop</artifactId><scope>test</scope></dependency>
     <dependency>
       <groupId>com.atf</groupId>
       <artifactId>atf-ui</artifactId>

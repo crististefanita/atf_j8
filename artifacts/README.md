@@ -1,16 +1,13 @@
-# Responsabilitatea artefactelor
+# Artefacte și responsabilitate
 
-Rezultatul generat aparține rulării izolate. Păstrează împreună XML-ul Surefire
-nativ, starea procesului, identitatea sursei și raportul final când califici o rulare.
+Artefactele păstrează dovezile originale, separate de surse și rețete. [Catalogul rapoartelor](reports/README.md) oferă ruta de citire; [release-urile](releases/README.md) păstrează cel mult ultimele două calificări identificate.
 
-| Zonă | Responsabilitate |
-|---|---|
-| runs | Rezultat de lucru unic, ignorat de Git |
-| reports/current | Rapoarte de browser selectate și verificate, publicate local |
-| Dosar extern de revizuire | Eșecuri originale, acceptanță reparată și dovezi legate de sursă |
+| Zonă | Conținut | Retenție |
+|---|---|---|
+| runs | Rezultate brute și diagnostic local | Ignorate de Git; păstrează erorile până la rezolvarea lor |
+| releases | Extent original, XML nominal, audit și manifeste | Ultimele două release-uri verificate |
+| reports | Ghidul de citire și interpretare | Documentație menținută, fără copii HTML duplicate |
 
-Publică raportul selectat după închiderea sesiunii, inspecția statică și verificarea
-randării în browser. Numește HTML-ul păstrat `extent-report.html` și ține dovada
-execuției alături de el. Copierea păstrează dovada, fără a executa din nou testele.
-Renderer-ul încorporează resursele necesare; contextul capturilor și comparațiile
-rămân în HTML-ul livrat.
+Fiecare HTML se numește extent-report.html. Un rezultat pe un motor nu dovedește celălalt. Un raport de componentă nu certifică aplicația reală.
+
+Califică noul pachet înainte să planifici curățarea. [RAG](../docs/RAG.md) verifică sursa, selecția și integritatea; revizia semantică și randarea în TAB MCP rămân obligații distincte.

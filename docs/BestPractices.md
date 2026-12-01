@@ -99,3 +99,14 @@ reparația reală. Porturile de înregistrare califică componentele, nu accepta
 [auditul edițiilor](../atf-governance/src/main/java/com/atf/governance/TranslationRules.java)
 și [componentele de raportare](../atf-reporting/src/test/java/com/atf/reporting/ReportAdapterTest.java)
 protejează limite diferite. Niciunul singur nu certifică întregul proiect.
+
+## Transferul testelor și revizia fundamentată
+
+- Transferă sensul checkpoint-urilor și oracolele independente înaintea sintaxei runner-ului.
+- Păstrează același test și aceleași etape pe ambele motoare; izolează mecanica în furnizori.
+- Separă pregătirea explicită a datelor de dovezile cererilor observate în browser.
+- Nu repeta mutații pentru a obține un răspuns mai convenabil. Păstrează cauza și dovada nereușită.
+- Citează sursa live prin cale, hash și linii; reevaluează după schimbarea datelor consultate.
+- Evaluează calitatea RAG și ATF cu limite explicite. O notă nu înlocuiește dovada sau un ToDo activ.
+
+[Contractul aplicației](PracticeShop.md) și [procesul RAG](RAG.md) definesc responsabilitățile concrete.

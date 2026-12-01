@@ -1,6 +1,6 @@
 # Teste ale aplicației
 
-Paginile și așteptările aplicației rămân aici. Main conține helpere; test conține verificările adnotate. CatalogUiIT nu are ramuri după motor sau importuri SDK.
+Punctele de intrare JUnit și ajutoarele simple de catalog rămân aici. Etapele reutilizabile de cumpărare, selectorii și validarea API aparțin [Shop](../atf-shop/README.md). Toate cele șase metode sunt neutre față de motor.
 
 ```mermaid
 flowchart LR
@@ -31,7 +31,7 @@ flowchart LR
 | Sursă | Rol |
 |---|---|
 | [Punct de intrare](src/test/java/com/atf/tests/ui/CatalogUiIT.java) | Păstrează un scenariu business independent de motorul selectat |
-| src/test | Scenariul existent al aplicației, comun ambelor motoare |
+| src/test | Șase metode ale aplicației, comune ambelor motoare |
 | [Arhitectură](../docs/Architecture.md) | Compoziția modulelor și ciclul de viață |
 
 ## Verificare
@@ -40,11 +40,11 @@ flowchart LR
 <summary>Rulează responsabilul cu dependențele necesare din reactor</summary>
 
 ```powershell
-mvn -B -ntp -pl atf-tests -am test
+mvn -B -ntp -Pui -pl atf-tests -am test
 ```
 
 Vezi [Testare](../docs/Testing.md) pentru selecția browser-ului, inițializare și dovezi.
 
 </details>
 
-Profilul ui selectează exemplul de catalog. Selectorii paginilor descriu implementarea Practice Software Testing configurată; altă aplicație își furnizează paginile proprii.
+Profilul ui selectează catalogul și cele cinci scenarii de cumpărare. Pregătește contul existent conform [contractului scenariilor](../docs/PracticeShop.md). [Revizia RAG](../docs/RAG.md) evaluează calitatea RAG și ATF independent de verdictele testelor.

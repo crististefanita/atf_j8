@@ -115,3 +115,18 @@ Păstrează valorile originale și octeții renderer-ului; responsabilul bibliot
 trebuie să repare contractul tabelului adaptabil.
 
 </details>
+
+## Corelarea pasivă UI și API
+
+Checkpoint-urile UI+API atașează cererile și răspunsurile observate în același browser. Validările păstrează statusul, identitatea produsului și coșului, cantitatea, factura și totalul independent. Variantele UI-only nu inventează dovezi HTTP.
+
+| Dovadă | Responsabilitate | Control |
+|---|---|---|
+| UI | Valori așteptate/observate și captură completă | Comparație în ordinea checkpoint-urilor |
+| API | Schimburi pasive cu câmpuri private redactate | Origine exactă și delimitare la începutul cererii |
+| audit.json | Proiecție a evenimentelor sursă, metodă, motor și hash-uri PNG | Reconciliere cu XML-ul nominal și HTML-ul original |
+| Release | Fișiere originale și intrări de execuție fixate | Admitere RAG înaintea retenției |
+
+Inspectorul publicat verifică structura comună și profilul UI simplu. Profilul său nu descrie complet containerul UI+API imbricat; adaptorul completează verificarea pe HTML-ul original cu responsabilitatea checkpoint-ului, cardinalitate, celule și hash-uri PNG. Testul negativ respinge un total API greșit chiar dacă UI trece.
+
+[Revizia RAG](RAG.md) păstrează această limită explicită. Inspectarea DOM nu înlocuiește revizia vizuală la 1100 px în TAB MCP.

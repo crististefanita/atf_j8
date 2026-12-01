@@ -128,7 +128,7 @@ Folosește ID, prioritate P1/P2/P3, responsabil local cu link și criteriu obser
 P1 blochează corectitudinea, P2 este important, iar P3 este minor.
 Elimină rândul după acceptanță; nu păstra rânduri CLOSED.
 
-Notele și cercetarea comparativă rămân în afara repository-ului. Practicile
+Notele aparțin dovezilor de revizie citate; cercetarea comparativă rămâne în afara listei active. Practicile
 stabile aparțin acestui ghid. Dovezile de execuție aparțin artefactelor, nu feedback-ului.
 
 Politici pure pentru surse: [inventarul de intrări](../atf-governance/src/main/java/com/atf/governance/evidence/EvidenceInputRules.java)
@@ -160,3 +160,17 @@ Folosește rădăcinile existente ale celor două ediții. Auditul respinge căi
 și afișează indicații de reparare; nu regenerează traducerile.
 
 </details>
+
+## Alinierea aplicației și admiterea RAG
+
+| Regulă | Limită verificată | Indiciu de reparare |
+|---|---|---|
+| SCENARIO-IDENTITY / SCENARIO-NEUTRAL | Șase metode Jupiter comune | Păstrează numele și intenția business; selectează motorul în furnizor |
+| TRANSFER-PIN | Cinci identități de referință cu politici distincte | Păstrează commit-ul și hash-urile originale; nu confunda UI-only cu UI+API |
+| BROWSER-PROVENANCE | Dovezi din traficul sesiunii reale | Separă pregătirea datelor de validarea cererilor observate |
+| RAG-SOURCE / RAG-STALE | Inventar de surse și configurație complet | Recalifică sursele schimbate; nu actualiza doar hash-urile |
+| RAG-NATIVE / RAG-IDENTITY | Metodă, motor și rezultat nominal | Păstrează XML-ul selecției reale, fără a înlocui identitatea prin număr |
+| RAG-HTML / REPORT-VALUES | Celule originale și responsabilitatea checkpoint-ului | Restaurează dovezile așteptat/observat și PNG-ul sursă |
+| RAG-RETENTION | Ultimele două release-uri verificate | Verifică noii candidați înaintea curățării; păstrează eșecurile separat |
+
+Dovezile istorice se verifică față de blob-urile Git fixate, fără să fie declarate acceptanță curentă. [Procesul RAG](RAG.md) cere separat revizie semantică și vizuală.

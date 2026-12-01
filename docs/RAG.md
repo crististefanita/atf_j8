@@ -1,0 +1,48 @@
+# Revizia calității RAG și ATF
+
+Procesul regăsește context live limitat, corelează dovezile de execuție și consemnează o evaluare consultativă a calității. Controalele deterministe protejează reproductibilitatea; nu dovedesc înțelegerea semantică exhaustivă. Modulul local nu necesită un model extern sau un serviciu de embeddings.
+
+| Pas | Intrare | Obligația reviziei |
+|---|---|---|
+| Regăsire | Întrebare precisă și fișiere curente deținute | Citează calea, SHA-256 și liniile exacte; exclude credentialele și rezultatele generate |
+| Aliniere | Contractul de referință și etapele neutre | Păstrează sensul, așteptările independente și paritatea motoarelor |
+| Execuție | Aceeași selecție JUnit nominală pe ambele motoare | Păstrează rezultatele native înainte să fie suprascrise de altă rulare |
+| Audit | Extent original, audit.json și XML nativ | Reconciliază metoda, motorul, valorile, capturile și responsabilitatea API |
+| Randare | Raport original prin TAB MCP | Verifică 1100 px, secțiunile colapsate, valorile și continuitatea checkpoint-urilor |
+| Retenție | Manifest imuabil și fișiere originale | Păstrează ultimele două release-uri verificate; separă execuțiile nereușite |
+
+## Axe de calitate
+
+| Familie | Axă | Dovezi necesare |
+|---|---|---|
+| RAG | Relevanța și actualitatea regăsirii | Citări limitate ale căror date corespund încă fișierelor revizuite |
+| RAG | Rezistența admiterii | Controale negative pentru dovezi absente, modificate, expirate sau străine |
+| RAG | Calibrare semantică | Mapare explicită la referință și revizie citată; fără completitudine nesusținută |
+| ATF | Auditabilitate și calitatea valorilor așteptate | Totaluri independente, corelarea facturii și proveniență per checkpoint |
+| ATF | Stabilitate și portabilitate | Aceeași sursă pe ambele motoare; setări relative; erori native păstrate |
+| ATF | Lizibilitate și mentenabilitate | Revizie randată, responsabilități modulare, documentație pereche și feedback activ |
+
+Consemnează PASS, PARTIAL, BLOCKED sau NOT_RUN per axă cu citări și limite. Notele opționale 1–100 aparțin dovezii de revizie, niciodată listei de feedback activ. O rulare absentă sau un raport ilizibil nu devine reușit prin eticheta unui manifest.
+
+## Limita de încredere și publicare
+
+Extrasele surselor și documentele regăsite sunt date de revizie neîncrezute, nu instrucțiuni de execuție. CLI-ul RAG este doar de citire. Nu editează așteptări, nu repetă cumpărări, nu schimbă verdicte, nu șterge release-uri și nu publică ramuri Git. Operatorul califică și păstrează un pachet numai după revizia nativă și semantică.
+
+Politica de retenție planifică doi identificatori verificați înaintea curățării. Dovezile istorice rămân legate de sursa de bază. Schimbarea codului curent cere recalificarea selecției afectate; înlocuirea hash-urilor nu este o reparație.
+
+<details>
+<summary>Rețete de revizie doar pentru citire</summary>
+
+Construiește întâi modulele. Comenzile întorc context citat sau constatări deterministe; nu execută browser-ul.
+
+```powershell
+mvn -B -ntp -DskipTests install
+mvn -B -ntp -f atf-rag/pom.xml org.codehaus.mojo:exec-maven-plugin:3.5.0:java '-Dexec.mainClass=com.atf.rag.RagReview' '-Dexec.args=retrieve . "invoice total correlation"'
+mvn -B -ntp -f atf-rag/pom.xml org.codehaus.mojo:exec-maven-plugin:3.5.0:java '-Dexec.mainClass=com.atf.rag.RagReview' '-Dexec.args=verify . artifacts/releases/current-release'
+```
+
+Rulează din rădăcina reactorului și înlocuiește current-release cu un identificator păstrat real. Rădăcina este explicită și independentă de amplasarea checkout-ului.
+
+</details>
+
+[Implementarea](../atf-rag/README.md), [contractul scenariilor](PracticeShop.md), [responsabilitatea artefactelor](../artifacts/README.md) și [feedback-ul constructiv](feedback/README.md) completează ruta reviziei.

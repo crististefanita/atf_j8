@@ -48,3 +48,5 @@ Vezi [Testare](../docs/Testing.md) pentru selecția browser-ului, inițializare 
 </details>
 
 Păstrează runtime-ul în main și verificarea privată în test. Configurarea este capturată înaintea achiziției resurselor.
+
+Observarea DOM și capturarea pasivă a traficului sunt porturi neutre. Așteptările repetă doar citirea stării într-un buget limitat; nu repetă mutațiile. [API](../atf-api/README.md) deține jurnalul și redactarea.

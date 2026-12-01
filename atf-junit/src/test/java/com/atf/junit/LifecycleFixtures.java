@@ -11,6 +11,13 @@ import org.junit.jupiter.api.Test;
 
 /** Explicitly selected native JUnit probes; never discovered as the enclosing component suite. */
 final class LifecycleFixtures {
+    public static final class ScenarioSetupProbe extends BaseUiTest {
+        static IllegalStateException original;
+        static boolean bodyExecuted;
+        @Override protected UiEngine openEngine(RunConfiguration configuration) { return new RecordingPort(); }
+        @Override protected void prepareScenario() { throw original; }
+        @Test public void mustNotExecute() { bodyExecuted = true; }
+    }
     public static final class AbortedSetupProbe extends BaseUiTest {
         static TestAbortedException original;
         static boolean bodyExecuted;

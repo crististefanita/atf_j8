@@ -19,6 +19,8 @@ public final class ReportCase implements UiAuditSink, AutoCloseable {
     private final UiExtentReportSession.UiScenario scenario;
     private final String testClass;
     private final String title;
+    private final String method;
+    private final List<java.util.Map<String,Object>> audit = new ArrayList<>();
     private final List<ReportArtifactProfile.Phase> phases = new ArrayList<>();
     private final List<AtfUiActionRecord> pendingActions = new ArrayList<>();
     private List<ReportArtifactProfile.Evidence> evidence;
@@ -31,20 +33,30 @@ public final class ReportCase implements UiAuditSink, AutoCloseable {
     private int comparisons;
     private int sequence;
     private Outcome finalOutcome;
+    private boolean api;
 
-    ReportCase(UiExtentReportSession.UiScenario scenario, String testClass, String title) {
-        this.scenario = scenario; this.testClass = testClass; this.title = title; startPhase("SETUP");
+    ReportCase(UiExtentReportSession.UiScenario scenario, String testClass, String title, String method) {
+        this.scenario = scenario; this.testClass = testClass; this.title = title; this.method = method; startPhase("SETUP");
     }
 
     public void ready(String browser) {
+        beginSetup(browser); ready();
+    }
+
+    public void beginSetup(String browser) {
         recordStep("GIVEN Acquire configured browser", List.of(), AtfReportStatus.INFO);
         phase.step(AtfGherkinKeyword.GIVEN, "Acquire configured browser", browser, "", AtfReportStatus.INFO);
+    }
+
+    public void ready() {
         endPhase(AtfReportStatus.PASS);
         startPhase("TEST BODY");
     }
 
     @Override public void accept(UiAuditEvent event) {
         if (closed) throw new IllegalStateException("Report case is closed");
+        var observation = AuditProjection.event(event); observation.put("phase", phaseName); audit.add(observation);
+        api |= !event.exchanges().isEmpty();
         publish(event);
     }
 
@@ -54,20 +66,29 @@ public final class ReportCase implements UiAuditSink, AutoCloseable {
         String png = event.screenshot().length == 0 ? "" : Base64.getEncoder().encodeToString(event.screenshot());
         var assertions = event.comparisons().stream()
                 .map(row -> new AtfAssertion(row.name(), row.expected(), row.actual(), row.passed())).toList();
-        comparisons += assertions.size();
-        boolean failed = event.failure() != null || event.comparisons().stream().anyMatch(row -> !row.passed());
+        comparisons += assertions.size() + event.exchanges().stream().mapToInt(row -> row.comparisons().size()).sum();
+        boolean failed = event.failure() != null || event.comparisons().stream().anyMatch(row -> !row.passed())
+                || event.exchanges().stream().anyMatch(row -> !row.passed());
         rejected |= failed;
         phaseRejected |= failed;
         if (event.kind() == UiAuditEvent.Kind.VALIDATION) {
-            recordStep("THEN " + event.title(), List.of(new ReportArtifactProfile.Assertions("UI validation",
+            var validations = new ArrayList<ReportArtifactProfile.Assertions>();
+            validations.add(new ReportArtifactProfile.Assertions("UI validation",
                     event.comparisons().stream().map(row -> new ReportArtifactProfile.Comparison(row.name(), row.passed())).toList(),
-                    failed ? AtfReportStatus.FAIL : AtfReportStatus.PASS)), failed ? AtfReportStatus.FAIL : AtfReportStatus.PASS);
+                    event.comparisons().stream().anyMatch(row -> !row.passed()) ? AtfReportStatus.FAIL : AtfReportStatus.PASS));
+            if (!event.exchanges().isEmpty()) validations.add(new ReportArtifactProfile.Assertions("API validation",
+                    event.exchanges().stream().flatMap(exchange -> exchange.comparisons().stream())
+                            .map(row -> new ReportArtifactProfile.Comparison(row.name(), row.passed())).toList(),
+                    event.exchanges().stream().allMatch(row -> row.passed()) ? AtfReportStatus.PASS : AtfReportStatus.FAIL));
+            recordStep("THEN " + event.title(), validations, failed ? AtfReportStatus.FAIL : AtfReportStatus.PASS);
             phase.uiValidation(event.title(), event.target(), png, assertions, List.copyOf(pendingActions),
-                    failed ? AtfReportStatus.FAIL : AtfReportStatus.PASS);
+                    ReportApiMapper.map(event.exchanges()), atf.reporting.evidence.ReportScreenshotPolicy.CapturePoint.CHECKPOINT,
+                    event.comparisons().stream().anyMatch(row -> !row.passed()) ? AtfReportStatus.FAIL : AtfReportStatus.PASS);
             pendingActions.clear();
         } else if (event.kind() == UiAuditEvent.Kind.FAILURE) {
             recordFailure(event.title());
-            phase.failureEvidence(event.title(), event.target(), List.of(), event.failure(), png);
+            phase.failureEvidence(event.title(), event.target(), List.copyOf(pendingActions), event.failure(), png);
+            pendingActions.clear();
         } else {
             recordStep("WHEN " + event.title(), List.of(), AtfReportStatus.INFO);
             var action = new AtfUiActionRecord(++sequence, event.title(), event.target(), "operation completes",
@@ -78,6 +99,8 @@ public final class ReportCase implements UiAuditSink, AutoCloseable {
     }
 
     public void failure(String title, Throwable cause, byte[] screenshot) {
+        var observed = AuditProjection.event(new UiAuditEvent(UiAuditEvent.Kind.FAILURE, title, "test lifecycle", List.of(), screenshot, 0, cause));
+        observed.put("phase", phaseName); audit.add(observed);
         rejected = true;
         phaseRejected = true;
         String png = screenshot == null || screenshot.length == 0 ? "" : Base64.getEncoder().encodeToString(screenshot);
@@ -125,6 +148,12 @@ public final class ReportCase implements UiAuditSink, AutoCloseable {
         if (!closed) throw new IllegalStateException("An unfinished invocation has no terminal inventory");
         return new ReportArtifactProfile.Scenario(testClass, title, AtfReportStatus.valueOf(finalOutcome.name()), phases);
     }
+
+    java.util.Map<String,Object> audit() {
+        return java.util.Map.of("testClass", testClass, "method", method, "title", title,
+                "outcome", finalOutcome == null ? "INCOMPLETE" : finalOutcome.name(), "events", List.copyOf(audit));
+    }
+    boolean hasApi() { return api; }
     private void startPhase(String title) {
         phaseName = title; evidence = new ArrayList<>(); phaseRejected = false; pendingActions.clear();
         phase = scenario.startPhase(title); timing = phase.measureExecution();

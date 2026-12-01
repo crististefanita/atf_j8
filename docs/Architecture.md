@@ -11,6 +11,10 @@ flowchart LR
     Core["atf-core\nsetări și comparații"] --> UI["atf-ui\ncontract neutru"]
     UI --> Providers["Playwright / Selenium\nmecanica furnizorului"]
     Tests["atf-tests\nverificări aplicație"] --> UI
+    Tests --> Shop["atf-shop"]
+    Shop --> UI
+    UI --> API["atf-api"]
+    RAG["atf-rag"] --> API
     JUnit["atf-junit\nadaptor ciclu de viață"]
     Reporting["atf-reporting\nadaptor consumator"]
     Tests --> JUnit
@@ -92,3 +96,5 @@ callback închide și inspectează HTML-ul față de inventarul fazelor și
 comparațiilor din sursă. Cardurile UI nu cer dovezi HTTP inventate.
 
 Ajutoarele de pagină ale aplicației depind doar de modulul UI neutru. Compoziția JUnit și ambii furnizori de browser sunt dependențe de test ale modulului aplicației; fiecare furnizor și adaptorul de raportare își păstrează propriile verificări de componentă.
+
+Etapele Shop dețin rutele aplicației și valorile independente. Furnizorii observă traficul aceluiași browser printr-un jurnal neutru; nu repetă mutațiile. RAG citește contextul și dovezile, fără să devină o dependență de execuție a testelor.

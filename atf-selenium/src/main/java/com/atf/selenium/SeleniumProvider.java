@@ -22,6 +22,9 @@ public final class SeleniumProvider implements UiEngineProvider {
         ChromeDriver driver = null;
         try {
             var options = new ChromeOptions();
+            var logging = new org.openqa.selenium.logging.LoggingPreferences();
+            logging.enable(org.openqa.selenium.logging.LogType.PERFORMANCE, java.util.logging.Level.ALL);
+            options.setCapability("goog:loggingPrefs", logging);
             if (configuration.headless()) options.addArguments("--headless=new");
             options.addArguments("--lang=en-US", "--force-device-scale-factor=1", "--window-size=" + configuration.width() + ',' + configuration.height());
             if (configuration.browserBinary() != null) options.setBinary(configuration.browserBinary().toString());

@@ -1,0 +1,124 @@
+package com.atf.rag;
+
+import com.atf.api.JsonEvidence;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.atf.reporting.ReportEvidenceReview;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import javax.xml.parsers.DocumentBuilderFactory;
+
+/** Fail-closed evidence admission. Semantic quality remains an explicitly cited advisory judgment. */
+public final class BundleReview {
+    public static final java.util.Set<String> METHODS = java.util.Set.of(
+            "com.atf.tests.ui.CatalogUiIT#selectedProductKeepsItsIdentityOnTheDetailPage",
+            "com.atf.tests.ui.shop.ShopPurchaseUiIT#configuredGuestCanCompletePurchase",
+            "com.atf.tests.ui.shop.ShopUiOnlyPurchaseUiIT#configuredGuestCanCompletePurchaseWithUiEvidenceOnly",
+            "com.atf.tests.ui.shop.ShopSingleFlowUiIT#configuredGuestCompletesOneUiOnlyFlow",
+            "com.atf.tests.ui.shop.ShopNewAccountUiIT#newAccountCanCompletePurchase",
+            "com.atf.tests.ui.shop.ShopAuthenticatedUiIT#existingAccountCanCompletePurchase");
+    public record Finding(String rule, String path, String hint) { }
+    public record Result(String status, List<Finding> findings) { }
+    private BundleReview() { }
+
+    public static Result review(Path root, Path bundle, boolean currentSource) throws Exception {
+        try { return reviewOwned(root, bundle, currentSource); }
+        catch (Exception invalid) {
+            if (invalid instanceof InterruptedException) Thread.currentThread().interrupt();
+            return new Result("BLOCKED", List.of(new Finding("RAG-EVIDENCE-INVALID", "release.json",
+                    "Repair hint: restore canonical files, valid bounded JSON/XML and the pinned Git baseline; malformed or unavailable evidence cannot be admitted (" + invalid.getClass().getSimpleName() + ").")));
+        }
+    }
+
+    private static Result reviewOwned(Path root, Path bundle, boolean currentSource) throws Exception {
+        JsonNode manifest = JsonEvidence.read(Files.readString(bundle.resolve("release.json")));
+        var findings = new ArrayList<Finding>();
+        if (manifest.path("schemaVersion").asInt() != 1 || !manifest.path("sourceCommit").asText().matches("[a-f0-9]{40}"))
+            add(findings, "RAG-MANIFEST", "release.json", "Pin the schema and the actual committed execution baseline.");
+        var hashes = manifest.path("files");
+        if (!hashes.isObject() || hashes.isEmpty()) add(findings, "RAG-INVENTORY", "release.json", "Inventory every original artifact before admission.");
+        var actualFiles = new HashSet<String>();
+        try (var files = Files.walk(bundle)) {
+            files.filter(Files::isRegularFile).map(bundle::relativize).map(Path::toString).map(path -> path.replace('\\', '/'))
+                    .filter(path -> !path.endsWith(".md") && !path.equals("release.json")).forEach(actualFiles::add);
+        }
+        var declaredFiles = new HashSet<String>(); hashes.fieldNames().forEachRemaining(declaredFiles::add);
+        if (!actualFiles.equals(declaredFiles)) add(findings, "RAG-INVENTORY", "release.json", "Inventory the exact original file set; remove unrelated outputs only after preserving diagnostics.");
+        var fields = hashes.fields();
+        while (fields.hasNext()) {
+            var entry = fields.next();
+            if (!EvidenceFiles.digest(EvidenceFiles.resolve(bundle, entry.getKey())).equals(entry.getValue().asText()))
+                add(findings, "RAG-HASH", entry.getKey(), "Restore the original bytes; do not repin altered evidence.");
+        }
+        if (currentSource) {
+            verifyInputs(root, manifest.path("sourceInputs"), findings);
+            for (String difference : PinnedSource.differences(root, manifest.path("sourceCommit").asText(), manifest.path("sourceInputs")))
+                add(findings, "RAG-BASELINE", difference, "Match execution bytes to the named committed tree before retaining acceptance.");
+            var quality = JsonEvidence.read(Files.readString(EvidenceFiles.resolve(bundle, "quality-review.json")));
+            for (String finding : QualityReview.inspect(root, quality)) add(findings, "RAG-QUALITY", "quality-review.json", finding);
+        }
+        var engines = new HashSet<String>();
+        for (var engine : manifest.path("engines")) {
+            String name = engine.path("engine").asText();
+            if (!List.of("playwright", "selenium").contains(name) || !engines.add(name))
+                add(findings, "RAG-ENGINE", name, "Retain one unambiguous selection for each real engine.");
+            var methods = new HashSet<String>();
+            for (var invocation : engine.path("invocations")) inspectInvocation(bundle, hashes, name, invocation, methods, findings, currentSource);
+            var expected = new HashSet<String>(); manifest.path("expectedMethods").forEach(row -> expected.add(row.asText()));
+            if (!expected.equals(METHODS) || !methods.equals(expected)) add(findings, "RAG-SELECTION", name, "Retain the complete named native selection; counts alone cannot prove scenario identity.");
+        }
+        if (!engines.equals(java.util.Set.of("playwright", "selenium"))) add(findings, "RAG-ENGINES", "release.json", "Qualify both configured engines.");
+        return new Result(findings.isEmpty() ? "PASS" : "BLOCKED", List.copyOf(findings));
+    }
+
+    private static void verifyInputs(Path root, JsonNode inputs, List<Finding> findings) throws Exception {
+        var expected = ExecutionInputs.required(root);
+        var names = new HashSet<String>(); inputs.fieldNames().forEachRemaining(names::add);
+        if (!names.equals(expected)) add(findings, "RAG-SOURCE-MISSING", "release.json", "Bind the complete runtime, test and configuration owner closure without unrelated inputs.");
+        var entries = inputs.fields();
+        while (entries.hasNext()) {
+            var entry = entries.next();
+            if (!EvidenceFiles.digest(EvidenceFiles.resolve(root, entry.getKey())).equals(entry.getValue().asText()))
+                add(findings, "RAG-STALE", entry.getKey(), "Requalify changed execution inputs; a historical run is not fresh acceptance.");
+        }
+    }
+
+    private static void inspectInvocation(Path bundle, JsonNode hashes, String engine, JsonNode item,
+                                          HashSet<String> methods, List<Finding> findings, boolean application) throws Exception {
+        for (String key : List.of("html", "audit", "nativeXml")) if (!hashes.has(item.path(key).asText()))
+            add(findings, "RAG-UNBOUND", key, "Bind the original HTML, audit projection and named native XML together.");
+        var audit = JsonEvidence.read(Files.readString(EvidenceFiles.resolve(bundle, item.path("audit").asText())));
+        if (application) {
+            for (String finding : ReportEvidenceReview.publishedContract(EvidenceFiles.resolve(bundle, item.path("html").asText())))
+                add(findings, "RAG-PUBLISHED-HTML", item.path("html").asText(), finding);
+            for (var test : audit.path("cases")) for (var event : test.path("events"))
+                if (event.path("kind").asText().equals("VALIDATION") && !event.path("screenshotSha256").asText().matches("[a-f0-9]{64}"))
+                    add(findings, "RAG-APPLICATION-CAPTURE", item.path("audit").asText(), "Retain the complete configured browser viewport at every business checkpoint.");
+        }
+        for (String finding : ReportEvidenceReview.inspect(EvidenceFiles.resolve(bundle, item.path("html").asText()), audit))
+            add(findings, "RAG-HTML", item.path("html").asText(), finding);
+        if (!audit.path("engine").asText().equals(engine) || audit.path("cases").size() != 1)
+            add(findings, "RAG-AUDIT", engine, "Match the recorded engine and single original invocation.");
+        var factory = DocumentBuilderFactory.newInstance();
+        factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
+        factory.setFeature("http://xml.org/sax/features/external-general-entities", false);
+        factory.setFeature("http://xml.org/sax/features/external-parameter-entities", false);
+        var suite = factory.newDocumentBuilder().parse(EvidenceFiles.resolve(bundle, item.path("nativeXml").asText()).toFile()).getDocumentElement();
+        for (String outcome : List.of("failures", "errors", "skipped")) if (!suite.getAttribute(outcome).equals("0"))
+            add(findings, "RAG-NATIVE", engine, "Preserve the unsuccessful run; qualify a new complete run before admission.");
+        var cases = suite.getElementsByTagName("testcase");
+        if (cases.getLength() != 1 || !suite.getAttribute("tests").equals("1")) {
+            add(findings, "RAG-NATIVE", engine, "Retain exactly one named native method per invocation bundle."); return;
+        }
+        var test = (org.w3c.dom.Element)cases.item(0); String method = test.getAttribute("classname") + '#' + test.getAttribute("name");
+        var observed = audit.path("cases").path(0);
+        if (!methods.add(method) || !method.endsWith('.' + observed.path("testClass").asText() + '#' + observed.path("method").asText())
+                || !observed.path("outcome").asText().equals("PASS"))
+            add(findings, "RAG-IDENTITY", method, "Match native class/method, engine and terminal audit outcome without duplicate selections.");
+        if (observed.path("events").isEmpty()) add(findings, "RAG-EMPTY", method, "Retain source-authored business comparisons, not only a green runner result.");
+    }
+
+    private static void add(List<Finding> findings, String rule, String path, String hint) { findings.add(new Finding(rule, path, "Repair hint: " + hint)); }
+}

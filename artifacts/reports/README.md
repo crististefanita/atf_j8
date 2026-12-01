@@ -1,20 +1,12 @@
-# Rapoarte selectate
+# Citirea rapoartelor Extent
 
-Directorul local current conține numai copii calificate, selectate din rulări
-izolate în browser. Păstrează Playwright și Selenium în subdirectoare separate,
-cu dovada execuției native. Fiecare artefact Extent păstrat se numește
-`extent-report.html`; raportul unui motor nu îl dovedește pe celălalt.
+Deschide HTML-ul original din [release-ul selectat](../releases/README.md). Urmărește GIVEN, WHEN, THEN și RESULT; compară așteptat, observat și verdictul înaintea capturii de ecran.
 
-Citește [responsabilitatea artefactelor](../README.md) înaintea publicării.
-Păstrează rapoartele existente până la verificarea înlocuitorului; nu suprascrie
-un raport deschis ca pas intermediar de compilare.
+| Întrebare | Dovadă | Limită |
+|---|---|---|
+| Ce s-a executat? | Clasa și metoda din XML-ul nominal | Raportul singur nu demonstrează selecția |
+| De ce a trecut? | Comparații și captură în checkpoint | Un clic finalizat nu este aserțiune |
+| UI și API corespund? | Schimburi pasive imbricate și valori independente | Doar scenariile UI+API au această dovadă |
+| Este actual? | Sursa, intrările și hash-urile din manifest | Dovezile istorice nu devin acceptanță curentă |
 
-[Raportul de componentă păstrat](accepted/reporting-component/extent-report.html)
-este o dovadă lizibilă a contractului adaptorului, nu acceptanță a aplicației.
-Testul sursă și dovada nativă rămân autoritatea.
-
-Acceptanța JUnit curentă este păstrată separat pentru [Playwright](accepted/playwright/README.md)
-și [Selenium](accepted/selenium/README.md). Fiecare pachet conține HTML-ul Extent
-original, XML-ul nativ și o dovadă legată de sursă. Ambele au rulat aceeași
-metodă existentă de catalog cu patru comparații; inițializarea lentă rămâne
-vizibilă în timpii nativi și nu devine o afirmație de acceptanță a performanței.
+[Baza istorică](../releases/20261201-catalog-baseline/README.md) păstrează verificarea de catalog și componenta originală. Nu acoperă cumpărările adăugate ulterior. Revizia la 1100 px rămâne delimitată de constatările active din [feedback](../../docs/feedback/README.md).

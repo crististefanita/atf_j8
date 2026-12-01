@@ -8,11 +8,14 @@
   <name>ATF</name>
   <modules>
     <module>atf-core</module>
+    <module>atf-api</module>
     <module>atf-ui</module>
     <module>atf-playwright</module>
     <module>atf-selenium</module>
     <module>atf-reporting</module>
     <module>atf-junit</module>
+    <module>atf-shop</module>
+    <module>atf-rag</module>
     <module>atf-tests</module>
     <module>atf-governance</module>
   </modules>
@@ -21,10 +24,31 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <atf.reporting.version>1.0.0-j27</atf.reporting.version>
     <junit.version>5.13.4</junit.version>
+    <jackson.version>2.17.2</jackson.version>
     <atf.test.heap.max>512m</atf.test.heap.max>
   </properties>
   <dependencyManagement>
     <dependencies>
+      <dependency>
+        <groupId>com.fasterxml.jackson.core</groupId>
+        <artifactId>jackson-databind</artifactId>
+        <version>${jackson.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.atf</groupId>
+        <artifactId>atf-api</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.atf</groupId>
+        <artifactId>atf-shop</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.atf</groupId>
+        <artifactId>atf-rag</artifactId>
+        <version>${project.version}</version>
+      </dependency>
       <dependency>
         <groupId>org.junit</groupId>
         <artifactId>junit-bom</artifactId>

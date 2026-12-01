@@ -15,7 +15,7 @@ HTML-ul păstrat folosește numele explicit `extent-report.html`.
 
 | Perspectivă | Ce deține ATF | Limita dovezii |
 |---|---|---|
-| Business | Un scenariu neutru de catalog și comparații explicite așteptat/observat | Comparația consumatorului decide acceptanța |
+| Business | Șase scenarii neutre ale aplicației și comparații explicite așteptat/observat | Comparația consumatorului decide acceptanța |
 | Runtime | Ciclul JUnit și furnizorul Playwright sau Selenium selectat | Mecanica furnizorului rămâne în spatele contractului UI neutru |
 | Raportare | Un adaptor Reporting publicat și un artefact Extent stabil | `GIVEN → WHEN → THEN → RESULT`, cu HTML-ul original inspectat după închidere |
 
@@ -78,7 +78,7 @@ publicate. Versiunile urmează POM-urile selectate ale proiectului și publicaț
 | Mermaid | Markdown | Diagrame de arhitectură și flux al dovezilor | [Practici](docs/BestPractices.md) |
 
 Runtime-ul Maven instalat depinde de mediu. Java 21 este ținta de compilare a
-proiectului. Jackson, FreeMarker și Jsoup sunt consumate tranzitiv
+proiectului. Jackson este declarat și de atf-api; FreeMarker și Jsoup sunt consumate
 prin perechea Reporting publicată. Setările UI folosesc
 [properties](config/atf.properties); politica de raportare folosește [YAML](config/atf.yaml).
 
@@ -91,19 +91,25 @@ prin perechea Reporting publicată. Setările UI folosesc
 | Modul | Deține | Punct de pornire |
 |---|---|---|
 | atf-core | Configurare imuabilă, comparații și dovezi neutre | [Core](atf-core/README.md) |
+| atf-api | JSON limitat, redactare și trafic pasiv | [API](atf-api/README.md) |
 | atf-ui | SPI, selecția furnizorului și acțiuni auditate | [UI](atf-ui/README.md) |
 | atf-playwright | Ciclul browser-ului Playwright și mecanica | [Playwright](atf-playwright/README.md) |
 | atf-selenium | Ciclul browser-ului WebDriver și mecanica | [Selenium](atf-selenium/README.md) |
 | atf-reporting | Adaptorul consumator către renderer-ul publicat | [Raportare](atf-reporting/README.md) |
 | atf-junit | Invocări JUnit, rezultate și curățare | [JUnit](atf-junit/README.md) |
-| atf-tests | Paginile aplicației și exemplul comun de catalog | [Verificări ale aplicației](atf-tests/README.md) |
+| atf-shop | Etapele și validările aplicației | [Shop](atf-shop/README.md) |
+| atf-rag | Context citat și admiterea dovezilor | [RAG](atf-rag/README.md) |
+| atf-tests | Puncte comune de intrare pentru catalog și cumpărare | [Verificări ale aplicației](atf-tests/README.md) |
 | atf-governance | Controale pentru surse, artefacte și documentație | [Guvernanță](atf-governance/README.md) |
 
 ## Executarea aceluiași scenariu
 
-Exemplul de catalog deschide un produs și îi verifică identitatea și acțiunea de detaliu.
-Citește demo-ul public fără conturi noi sau schimbarea datelor produsului.
-Aceeași metodă sursă rulează cu oricare motor configurat.
+Catalogul verifică identitatea produsului. Alte cinci scenarii de cumpărare
+păstrează intenția de referință: vizitator UI+API, UI-only, flux UI consolidat,
+cont nou și cont existent. Același cod rulează pe ambele motoare.
+
+[Contractul aplicației](docs/PracticeShop.md) explică datele sintetice și pregătirea
+contului; [revizia RAG](docs/RAG.md) evaluează calitatea RAG și ATF pe dovezi.
 
 <details>
 <summary>Verificări implicite și execuții explicite în browser</summary>
@@ -117,7 +123,7 @@ mvn -B -ntp -Pui '-Dui.engine=selenium' verify
 ```
 
 Verificările implicite acoperă componente și guvernanță. Profilul ui adaugă
-exemplul în browser real. [Testarea](docs/Testing.md) explică pregătirea și limitele dovezilor.
+cele șase scenarii în browser real. [Testarea](docs/Testing.md) explică pregătirea și limitele dovezilor.
 
 </details>
 
