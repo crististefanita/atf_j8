@@ -12,9 +12,19 @@ flowchart LR
 <details>
 <summary>Legendă — responsabilitate și dovezi</summary>
 
-Săgețile descriu apelurile sau dovezile acestui responsabil. Verificările native ale componentelor protejează contractul local; acceptanța în browser real este selectată separat.
+- Săgețile urmăresc intrările deținute până la o constatare exactă și o reparație verificată independent.
+- Controalele negative trebuie să numească regula, sursa și o indicație utilă de remediere.
+- Verificările structurale nu certifică fiecare afirmație business, traducere sau diagramă randată.
 
 </details>
+
+<details>
+<summary>Referințe — sursă și limita verificării</summary>
+
+[Implementare](src/main/java/com/atf/governance/BoundaryRules.java); [Verificare](src/test/java/com/atf/governance/ProjectGovernanceTest.java).
+
+</details>
+
 
 ## Responsabilitate
 

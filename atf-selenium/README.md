@@ -12,9 +12,19 @@ flowchart LR
 <details>
 <summary>Legendă — responsabilitate și dovezi</summary>
 
-Săgețile descriu apelurile sau dovezile acestui responsabil. Verificările native ale componentelor protejează contractul local; acceptanța în browser real este selectată separat.
+- Săgețile urmăresc achiziția WebDriver de la contractul neutru până la Chrome desktop.
+- Furnizorul deține serviciul driver, așteptările explicite și eliberarea resurselor.
+- Bugetul acțiunilor UI rămâne separat de bugetul SDK de citire folosit pentru crearea sesiunii și quit.
 
 </details>
+
+<details>
+<summary>Referințe — sursă și limita verificării</summary>
+
+[Implementare](src/main/java/com/atf/selenium/SeleniumProvider.java); [Verificare](src/test/java/com/atf/selenium/ProviderTest.java).
+
+</details>
+
 
 ## Responsabilitate
 

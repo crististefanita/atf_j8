@@ -12,9 +12,19 @@ flowchart LR
 <details>
 <summary>Legendă — responsabilitate și dovezi</summary>
 
-Săgețile descriu apelurile sau dovezile acestui responsabil. Verificările native ale componentelor protejează contractul local; acceptanța în browser real este selectată separat.
+- Săgețile urmăresc achiziția prin furnizor și SDK până la Chromium desktop pregătit.
+- Furnizorul deține runtime-ul, browser-ul, contextul, pagina și eliberarea lor.
+- Operațiile SDK nu decid dacă o așteptare business a trecut.
 
 </details>
+
+<details>
+<summary>Referințe — sursă și limita verificării</summary>
+
+[Implementare](src/main/java/com/atf/playwright/PlaywrightProvider.java); [Verificare](src/test/java/com/atf/playwright/ProviderTest.java).
+
+</details>
+
 
 ## Responsabilitate
 

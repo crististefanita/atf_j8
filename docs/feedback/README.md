@@ -118,7 +118,7 @@ La 1100 px pagina încape, dar tabelul acțiunilor are 456 px într-o secțiune 
 ascunderea comparațiilor sau scurtarea valorilor ca reparație. Revizia afișării
 este independentă de acceptanța funcțională trecută.
 
-## Dovezile incrementului curent
+## Dovezile incrementului anterior
 
 Verificarea acoperă 51 de teste distincte de componentă/guvernanță și metoda
 existentă a aplicației per motor. Cele 22 de verificări de guvernanță rulează în
@@ -157,3 +157,51 @@ F-035 rămâne deschis; verdictul funcțional nu califică întregul renderer.
 Notele descriu domeniul revizuit, nu certifică întreaga aplicație sau biblioteca
 partajată. Creșterea următoare de lizibilitate depinde de remedierea F-035 la
 producător și de o nouă inspecție vizuală a artefactului original.
+
+## Revizie curentă — guvernanță fără extinderea scenariilor
+
+| ID | Constatare | Stare | Acceptanță |
+|---|---|---|---|
+| F-036 | Referințele complete pot ocoli regulile runner-ului; erorile de parsare Java nu au diagnostic propriu | ÎNCHIS | Respinge cazul exact cu regulă, sursă, linie și indicație; acceptă codul reparat și exemplele literale |
+| F-037 | Comentariile HTML pot imita structură; rețetele Maven alternative și tabelele nealiniate nu sunt controlate suficient | ÎNCHIS | Verifică structura vizibilă, comenzile și tabelele; probe negative plus reparații fără schimbarea politicii |
+| F-038 | Dimensiunea codului nu are un prag executabil pentru responsabilități mici | ÎNCHIS | Adaptează bugetele main_mcp prin AST: maximum 100 de linii per metodă și 320 per clasă; fără excepții pentru incrementul curent |
+
+Domeniul este guvernanța și explicația codului existent. Păstrăm neschimbate
+scenariul aplicației, furnizorii și biblioteca de raportare. F-035 rămâne separat,
+deschis la producător; controalele de structură nu îl declară remediat.
+
+Verificarea curentă acoperă 62 de teste locale de componentă/guvernanță,
+dintre care 33 de guvernanță, și auditul celor 21 de documente pereche.
+Nu adăugăm și nu rerulăm scenarii E2E în acest increment: sursele runtime și
+cele ale aplicației sunt identice cu cele legate de rapoartele acceptate.
+
+Cele opt README-uri de module au acum legende specifice și referințe locale
+la implementare și verificări. F-037 corectează și descrierea src/test din
+modulul aplicației: conține scenariul existent, nu probe private de componentă.
+Parserul documentației este unic; verificarea live nu mai dublează o euristică
+mai slabă pentru aceleași secțiuni colapsate.
+
+Probele resping runner-e complete nepermise, parsare incompletă, metode de 101
+linii, clase prea mari, structură ascunsă în comentarii, rețete necolapsate,
+tabele nealiniate și relații false din diagrame. Reparațiile trec păstrând
+exemplele literale și barele din cod. Bugetele AST măsoară linii fizice,
+nu complexitate sau adevăr business.
+
+| Axă | Anterior /100 | Curent /100 | Motivul reviziei |
+|---|---|---|---|
+| Guvernanța codului | 97 | 98 | Parsare sigură, responsabilități JUnit fără ocolire prin nume complet și praguri AST cu probe de limită |
+| Documentație EN/RO | 96 | 97 | Legende specifice modulelor, referințe locale și o singură regulă pentru structura vizibilă |
+| Auditabilitate | 98 | 98 | Dovezile originale rămân legate de surse; nu pretindem acoperire business nouă |
+| Portabilitate | 96 | 96 | Nicio schimbare runtime; căile și versiunile selectate rămân aceleași |
+| Stabilitate operațională | 94 | 94 | Controalele locale trec; nu există observații E2E sau benchmark-uri noi |
+| Extent la 1100 px | 88 | 88 | F-035 rămâne deschis la producător; acest increment nu modifică renderer-ul |
+
+Creșterile reflectă controale verificate, nu simplul număr de teste. Lățimea
+vizuală a tabelelor, sensul traducerilor și corectitudinea diagramelor față de
+arhitectură necesită în continuare revizie umană. Vezi
+[politica implementată](../Governance.md) pentru praguri și limite.
+
+Numărul testelor provine din execuția selectată curentă și dovezile claselor
+numite. Un XML TestSuite istoric, ignorat, conține încă 18 teste mai vechi;
+adunarea tuturor XML-urilor de pe disc ar indica fals 80. Nu este dovadă curentă
+și nu este publicat ca parte a acestei verificări.

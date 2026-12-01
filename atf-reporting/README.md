@@ -16,9 +16,19 @@ flowchart LR
 <details>
 <summary>Legendă — responsabilitate și dovezi</summary>
 
-Săgețile descriu apelurile sau dovezile acestui responsabil. Verificările native ale componentelor protejează contractul local; acceptanța în browser real este selectată separat. Contractul local urmează forma de audit a publicației Reporting stabilite: inițializare (`GIVEN`), mecanică (`WHEN`), checkpoint de comparație (`THEN`) și rezultat final (`RESULT`).
+- Săgețile arată cum observările neutre devin un artefact Extent publicat.
+- Adaptorul deține maparea evenimentelor; biblioteca selectată deține HTML-ul, resursele și interacțiunea.
+- Dovezile de componentă verifică GIVEN, WHEN, THEN și RESULT. Nu certifică așezarea adaptabilă; F-035 rămâne deschis.
 
 </details>
+
+<details>
+<summary>Referințe — sursă și limita verificării</summary>
+
+[Implementare](src/main/java/com/atf/reporting/ReportRun.java); [Verificare](src/test/java/com/atf/reporting/ReportAdapterTest.java).
+
+</details>
+
 
 ## Responsabilitate
 

@@ -12,9 +12,19 @@ flowchart LR
 <details>
 <summary>Legendă — responsabilitate și dovezi</summary>
 
-Săgețile descriu apelurile sau dovezile acestui responsabil. Verificările native ale componentelor protejează contractul local; acceptanța în browser real este selectată separat.
+- Săgețile arată cum setările devin valori validate și imuabile pentru consumatori.
+- Configurația invalidă eșuează înaintea achiziției browser-ului.
+- Modulul nu furnizează browser, runner sau renderer.
 
 </details>
+
+<details>
+<summary>Referințe — sursă și limita verificării</summary>
+
+[Implementare](src/main/java/com/atf/core/RunConfiguration.java); [Verificare](src/test/java/com/atf/core/ConfigurationTest.java).
+
+</details>
+
 
 ## Responsabilitate
 

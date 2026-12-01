@@ -1,0 +1,81 @@
+package com.atf.governance;
+
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.List;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
+
+public final class DocumentationRulesTest {
+    @Test public void commentedMarkupCannotOwnAnExecutableRecipe() throws Exception {
+        Path root = fixture();
+        String recipe = "```powershell\nmvn verify\n```";
+        String hidden = "<!--\n<details><summary>Commands</summary>\n-->\n" + recipe;
+        assertFinding(root, hidden, "DOC-COMMAND");
+        Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", "<!-- example only -->\n" + disclosure(recipe)).isEmpty());
+        Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", "```html\n<!-- <details> -->\n```\n").isEmpty());
+        assertFinding(root, "<!-- unfinished", "DOC-COMMENT");
+    }
+
+    @Test public void MavenWrappersAndShellPromptsObeyTheSameCollapsedRecipeContract() throws Exception {
+        Path root = fixture();
+        for (String command : List.of("mvn verify", "mvnw verify", "./mvnw verify", ".\\mvnw.cmd verify",
+                "PS C:\\project> & mvn.cmd verify", "$ mvn verify")) {
+            String recipe = "```powershell\n" + command + "\n```";
+            assertFinding(root, recipe, "DOC-COMMAND");
+            Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", disclosure(recipe)).isEmpty(), command);
+        }
+        Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", "Use `mvn verify` from the project root.").isEmpty());
+    }
+
+    @Test public void disclosuresRequireVisibleLabelsAndBalancedClosedStructure() throws Exception {
+        Path root = fixture();
+        assertFinding(root, "<details>\nText\n</details>", "DOC-SUMMARY");
+        assertFinding(root, "<details><summary> </summary></details>", "DOC-SUMMARY");
+        assertFinding(root, "<details open><summary>Commands</summary></details>", "DOC-DISCLOSURE");
+        assertFinding(root, "</details>", "DOC-DISCLOSURE");
+        Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", disclosure("Concise supporting detail.")).isEmpty());
+    }
+
+    @Test public void tableShapeRejectsRaggedRowsButPreservesLiteralPipeData() throws Exception {
+        Path root = fixture();
+        String header = "| Input | Meaning |\n|---|---|\n";
+        assertFinding(root, header + "| Only one cell |", "DOC-TABLE-SHAPE");
+        assertFinding(root, "| Input | |\n|---|---|\n| A | B |", "DOC-TABLE-SHAPE");
+        Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", header + "| `a|b` | Choice |\n| a\\|b | Literal |\n").isEmpty());
+    }
+
+    @Test public void everyModuleDiagramNeedsItsOwnVisibleLegendAndSourceReferences() throws Exception {
+        Path root = fixture(); Files.createDirectories(root.resolve("module"));
+        Files.writeString(root.resolve("module/owner.java"), "source reference");
+        String graph = "```mermaid\nflowchart LR\nA --> B --> C\n```\n\n";
+        var hidden = DocumentationRules.inspect(root, "module/README.md", graph + "<!-- Legend: decorative -->");
+        Assertions.assertTrue(hidden.stream().anyMatch(row -> row.rule().equals("DOC-LEGEND")), hidden.toString());
+        String valid = graph + "Legend: arrows show delegation, not acceptance.\n\n"
+                + "<details>\n<summary>References</summary>\n\n[Owner](owner.java)\n\n</details>";
+        Assertions.assertTrue(DocumentationRules.inspect(root, "module/README.md", valid).isEmpty());
+    }
+
+    @Test public void diagramRelationshipsComeFromEdgesRatherThanLabelsOrComments() throws Exception {
+        Path root = fixture(); Files.writeString(root.resolve("owner.java"), "owned source");
+        String context = "\n```\n\nLegend: arrows show delegation, not acceptance.\n\n"
+                + "<details>\n<summary>References</summary>\n\n[Owner](owner.java)\n\n</details>";
+        String valid = "```mermaid\nflowchart LR\nA[\"Input\"] --> B[\"Decision\"] --> C[\"Outcome\"]";
+        Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", valid + context).isEmpty());
+        for (String fake : List.of("A[\"B --> C --> D\"]", "A --> B\n%% B --> C\nC[\"Decorative\"]",
+                "A --> B\nB --> A\nC[\"Decorative\"]")) {
+            var findings = DocumentationRules.inspect(root, "README.md", "```mermaid\nflowchart LR\n" + fake + context);
+            Assertions.assertTrue(findings.stream().anyMatch(row -> row.rule().equals("DOC-DIAGRAM-RELATIONS") && !row.hint().isBlank()), findings.toString());
+        }
+        Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", valid.replace("flowchart LR", "graph TD") + context)
+                .stream().anyMatch(row -> row.rule().equals("DOC-DIRECTION")));
+    }
+
+    private static Path fixture() throws Exception { return Files.createTempDirectory(Path.of("target"), "document-probe-").toAbsolutePath(); }
+    private static String disclosure(String body) { return "<details>\n<summary>Execution recipe</summary>\n\n" + body + "\n\n</details>"; }
+    private static void assertFinding(Path root, String text, String rule) {
+        var findings = DocumentationRules.inspect(root, "README.md", text);
+        Assertions.assertTrue(findings.stream().anyMatch(row -> row.rule().equals(rule) && row.path().equals("README.md")
+                && row.observed().contains("line ") && !row.hint().isBlank()), findings.toString());
+    }
+}

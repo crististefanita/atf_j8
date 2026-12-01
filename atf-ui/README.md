@@ -12,9 +12,19 @@ flowchart LR
 <details>
 <summary>Legendă — responsabilitate și dovezi</summary>
 
-Săgețile descriu apelurile sau dovezile acestui responsabil. Verificările native ale componentelor protejează contractul local; acceptanța în browser real este selectată separat.
+- O ramură deleagă operațiile către UiEngine; cealaltă publică evenimente neutre de audit.
+- Așteptările consumatorului rămân separate de acțiunile încheiate.
+- Controalele de componentă dovedesc responsabilitatea evenimentelor și erorilor, nu comportamentul aplicației publicate.
 
 </details>
+
+<details>
+<summary>Referințe — sursă și limita verificării</summary>
+
+[Implementare](src/main/java/com/atf/ui/UiActions.java); [Verificare](src/test/java/com/atf/ui/UiContractTest.java).
+
+</details>
+
 
 ## Responsabilitate
 

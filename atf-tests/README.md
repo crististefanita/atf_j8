@@ -1,4 +1,4 @@
-# Application tests
+# Teste ale aplicației
 
 Paginile și așteptările aplicației rămân aici. Main conține helpere; test conține verificările adnotate. CatalogUiIT nu are ramuri după motor sau importuri SDK.
 
@@ -12,16 +12,26 @@ flowchart LR
 <details>
 <summary>Legendă — responsabilitate și dovezi</summary>
 
-Săgețile descriu apelurile sau dovezile acestui responsabil. Verificările native ale componentelor protejează contractul local; acceptanța în browser real este selectată separat.
+- Săgețile urmăresc intenția catalogului prin helper-ele paginilor și acțiunile neutre până la comparații explicite.
+- Aceeași metodă citește catalogul publicat prin oricare furnizor configurat.
+- Se observă textul acțiunii de cumpărare; stocul, activarea și cumpărarea sunt în afara scenariului.
 
 </details>
+
+<details>
+<summary>Referințe — sursă și limita verificării</summary>
+
+[Implementare](src/main/java/com/atf/tests/ui/ProductPage.java); [Verificare](src/test/java/com/atf/tests/ui/CatalogUiIT.java).
+
+</details>
+
 
 ## Responsabilitate
 
 | Sursă | Rol |
 |---|---|
 | [Punct de intrare](src/test/java/com/atf/tests/ui/CatalogUiIT.java) | Păstrează un scenariu business independent de motorul selectat |
-| src/test | Verificări private ale componentelor și controale negative |
+| src/test | Scenariul existent al aplicației, comun ambelor motoare |
 | [Arhitectură](../docs/Architecture.md) | Compoziția modulelor și ciclul de viață |
 
 ## Verificare

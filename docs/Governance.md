@@ -26,6 +26,34 @@ să respingă intrarea modificată și să accepte corecția efectivă.
 
 ## Practici revizuite
 
+```mermaid
+flowchart LR
+    Change["Schimbare deținută"] --> Check["Parsare și inspecție"]
+    Check --> Finding["Regulă, sursă, reparație"]
+    Finding --> Probe["Probă de respingere și reparare"]
+    Probe --> Review["Revizie sursă și dovezi"]
+```
+
+<details>
+<summary>Legendă — decizii și limite</summary>
+
+- Săgețile arată ordinea reviziei, nu dependențe runtime.
+- Un eșec util identifică regula exactă, poziția sursei și reparația.
+- Structura trecută nu dovedește corectitudinea business, calitatea traducerii sau lizibilitatea randării.
+
+</details>
+
+<details>
+<summary>Referințe — implementare și controale negative</summary>
+
+[Reguli Java](../atf-governance/src/main/java/com/atf/governance/BoundaryRules.java);
+[Structură Markdown](../atf-governance/src/main/java/com/atf/governance/MarkdownStructureRules.java);
+[Probe de cod](../atf-governance/src/test/java/com/atf/governance/JavaGovernanceTest.java);
+[Probe de documentație](../atf-governance/src/test/java/com/atf/governance/DocumentationRulesTest.java).
+
+</details>
+
+
 Revizia urmează guvernanța curentă ATF_AI și catalogul de grafuri main_mcp fixat.
 Regulile sunt adaptate surselor și ciclului Jupiter al acestui proiect;
 implementarea Atlas originală rămâne în afara runtime-ului.
@@ -43,6 +71,25 @@ Verificările adoptate protejează structura declarată; revizia vizuală și se
 stabilesc în continuare dacă explicația este utilă și corectă.
 
 ## Responsabilitatea sursei și a artefactului
+
+| Control | Limită executabilă | Reparație |
+|---|---|---|
+| JAVA-SYNTAX | Parsarea Java completă precede celelalte verificări ale sursei | Repară sintaxa; arborii parțiali nu pot califica sursa |
+| CODE-METHOD-SIZE / CODE-CLASS-SIZE | Declarațiile AST au maximum 100 / 320 de linii fizice | Separă responsabilitățile, păstrând oracolul și cauza erorii |
+| RUNNER-JUPITER / RUNNER-OWNER | Importurile și referințele complete respectă același responsabil | Păstrează API-ul Jupiter în adaptor; motoarele și launcher-ele rămân de componentă |
+| DOC-SUMMARY / DOC-COMMENT | Marcajele vizibile și echilibrate furnizează etichetele secțiunilor | Închide comentariile și etichetează fiecare detaliu colapsat |
+| DOC-TABLE-SHAPE | Antetul, separatorul și corpul au coloane corespondente | Repară rândul; păstrează barele escape și din cod inline |
+
+Fiecare diagramă menținută cere propria legendă și secțiune de referințe la sursă,
+inclusiv în README-urile modulelor. Comentariile Mermaid și etichetele între
+ghilimele nu furnizează relații; muchiile repetate sau nodurile izolate nu umflă fluxul.
+Wrapper-ele Maven și prompturile shell respectă aceeași cerință a rețetelor colapsate.
+
+Bugetele de dimensiune urmează
+[contractul Code Quality fixat](https://github.com/crististefanita/ATF_AI/blob/70a7279c2a9560d39e6bd2554cd2f96a88626692/src/main/resources/skills/codequality/contracts/code-quality.yml).
+Java 21 și Jupiter rămân baza locală. Regulile istorice TestNG și interdicțiile
+API pentru versiuni Java mai vechi nu sunt copiate drept cerințe actuale.
+
 
 Pachetele generice sunt `com.atf.<owner>`; coordonatele Maven locale folosesc com.atf.
 Identitatea numerotată a checkout-ului rămâne în afara surselor reutilizabile și a

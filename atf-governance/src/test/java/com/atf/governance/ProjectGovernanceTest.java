@@ -103,17 +103,8 @@ public final class ProjectGovernanceTest {
             for (Path file : walk.filter(path -> path.toString().endsWith(".md")
                     && java.util.stream.StreamSupport.stream(root.relativize(path).spliterator(), false)
                     .noneMatch(part -> part.toString().equals("target") || part.toString().equals(".git"))).toList()) {
-                String text = Files.readString(file); int disclosures = 0;
-                Assertions.assertTrue(DocumentationRules.inspect(root, root.relativize(file).toString(), text).isEmpty(), DocumentationRules.inspect(root, root.relativize(file).toString(), text).toString());
-                for (String line : text.lines().toList()) {
-                    if (line.contains("<details>")) disclosures++;
-                    if (line.strip().startsWith("mvn ")) Assertions.assertTrue(disclosures > 0, "DOC-COMMAND " + file + ": Repair hint: move executable recipes into a closed details section.");
-                    if (line.contains("</details>")) disclosures--;
-                }
-                if (text.contains("```mermaid")) {
-                    Assertions.assertFalse(text.contains("flowchart TD"), "Repair hint: prefer a horizontal diagram with an adjacent legend.");
-                    Assertions.assertTrue(text.contains("Legend") || text.contains("Legendă"), "Repair hint: explain arrow meaning and the proof boundary.");
-                }
+                var findings = DocumentationRules.inspect(root, root.relativize(file).toString(), Files.readString(file));
+                Assertions.assertTrue(findings.isEmpty(), findings.toString());
             }
         }
         Assertions.assertFalse(Files.exists(root.resolve("atf-atlas"))); Assertions.assertFalse(Files.exists(root.resolve("AGENTS.md")));

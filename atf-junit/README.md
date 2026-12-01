@@ -14,11 +14,19 @@ flowchart LR
 <details>
 <summary>Legendă — ciclu de viață și dovezi</summary>
 
-Săgețile arată ordinea execuției. Extensia înregistrează separat inițializarea,
-corpul și curățarea. Jupiter deține rezultatul nativ; Reporting respinge lipsa
-comparațiilor și reconciliază artefactul final cu inventarul din sursă.
+- Săgețile arată inițializarea invocării, comparațiile business, închiderea resurselor și raportul clasei.
+- Jupiter deține rezultatul nativ; Reporting verifică artefactul original față de inventarul sursă.
+- Eliberarea reușită nu poate șterge un corp eșuat sau o comparație lipsă.
 
 </details>
+
+<details>
+<summary>Referințe — sursă și limita verificării</summary>
+
+[Implementare](src/main/java/com/atf/junit/UiTestExtension.java); [Verificare](src/test/java/com/atf/junit/JUnitAdapterTest.java).
+
+</details>
+
 
 ## Responsabilitate
 
