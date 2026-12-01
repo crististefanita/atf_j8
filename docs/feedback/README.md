@@ -51,7 +51,7 @@ Historical producer tests are provenance, not a fresh ATF execution.
 
 | ID | Finding and repair | Status | Acceptance |
 |---|---|---|---|
-| F-018 | The live branch still lagged the reviewed worktree and retained generic `index.html` report names | IN PROGRESS | Promote the reviewed commit to live `main` and `main_RO`; until then, the live checkout is not considered audit-equivalent |
+| F-018 | The live branch lagged the reviewed worktree and retained generic report names | CLOSED | Live main/main_RO now contain the Jupiter migration, qualified engine artifacts and byte-checked source/HTML/XML receipts |
 | F-019 | The root README opened with implementation detail instead of a concise business/runtime/reporting orientation | CLOSED | `At a glance` names the three proof boundaries before the technical recipes |
 | F-020 | The report contract did not provide one compact source-event → HTML-evidence → owner → proof-limit map | CLOSED | `docs/Reporting.md` contains the four-row evidence contract and points to the same audit markers used by component tests |
 | F-021 | The filename contract was duplicated as an unexplained Java literal and a YAML value | CLOSED | `ReportRun.REPORT_FILE_NAME` is the Java source constant; `atf.yaml` records the external contract and governance checks both |
@@ -78,3 +78,17 @@ The initial automatic SDK download attempt was interrupted and is not accepted
 evidence. The qualified Playwright run reused prepared Chromium; Selenium used
 an existing matching Chrome/driver pair. Their 257.169 s and 80.232 s native
 durations include startup and are not performance targets.
+
+## Engineering review — 2026-12-01
+
+| Axis | Score / 100 | Reviewed basis |
+|---|---|---|
+| JUnit migration | 97 | Native failure/abort/disabled/repeated lifecycle controls and the existing method on both engines |
+| Reporting auditability | 97 | Four business comparisons per engine; original HTML/XML and source-bound digests |
+| Code governance | 96 | AST import/runner ownership, scopes and repaired negative fixtures |
+| Documentation | 96 | 21 paired documents, selected technology sources, local graph legends/references |
+| Portability | 96 | Relative defaults, exact publication bytes and local binary overrides |
+| Operational stability | 92 | Both runs passed; native startup-inclusive durations remain high and are not performance qualification |
+
+Scores are engineering judgments on the reviewed evidence. Passing structural
+checks does not certify every diagram's rendered readability or all business behavior.
