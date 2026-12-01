@@ -109,10 +109,7 @@ The [reference display contract](https://github.com/crististefanita/atf_j1/blob/
 requires semantic evidence before DOM, computed-style and interaction checks.
 Passing HTML markers alone does not establish readability.
 
-The current 1100 px review found horizontal scrolling inside the Actions table,
-although the page width fits. This is tracked as F-035 in
-[feedback](feedback/README.md). Preserve original values and renderer bytes;
-the shared renderer owner must repair the responsive table contract.
+The 1100 px review opens every Actions sequence and reconciles its inventory with the authored audit. Measure the actual width, all six columns and clipped cells. Only a qualified library publication can close the finding; generated HTML remains original.
 
 </details>
 
@@ -134,3 +131,10 @@ The published inspector checks common structure and the simple UI profile. Its p
 An unavailable API body stays explicit as a capture gap and preserves the rejected comparison verdict. The adapter recognizes only the library’s secondary structural finding for this already-failed gap; it neither invents a response nor adds a lifecycle error that obscures the original cause.
 
 Absent observations retain empty cells and the rejected verdict in the report. The audit compares every cell by position; an absent value cannot remove the Actual column or shift the verdict into it.
+
+<a id="actions-readability"></a>
+## Actions readability at 1100 px
+
+Published library j28 fits flexible columns to the host while preserving time, result and headers. Targets over 64 characters use a closed disclosure with complete redacted, escaped text. Qualification requires every ACTION row, six columns and zero clipped cells; hiding overflow is not a repair.
+
+RAG reconciles actual TAB MCP geometry, the selected HTML hash and the audit action inventory. [RenderingReview](../atf-rag/src/main/java/com/atf/rag/RenderingReview.java) rejects a PASS badge with scrolling or incomplete coverage and names its owner and recheck command.

@@ -62,3 +62,5 @@ Rendering review compares every visible UI/API cell with the authored audit, inc
 The named policy separates three UI-only scenarios from three UI/API scenarios. The only generic-inspector exception is its irrelevant API diagnostic for a UI-only report already reconciled exactly with its audit. Missing comparisons, invalid shapes, API evidence in a UI-only case and absent API evidence in a mixed case block admission.
 
 Parity normalizes only declared generated identities and products/carts routes, including lowercase ULIDs. Totals, quantities, business names and other expectations remain exact; negative controls also cover long numeric oracles.
+
+Rendering admission is mandatory for current qualification. Every ACTION row must be measured exactly once in TAB MCP, with six columns, actual geometry in the 1100 px viewport and zero clipped cells. A PASS label, CSS text or one fitting sequence cannot substitute for the complete inventory.

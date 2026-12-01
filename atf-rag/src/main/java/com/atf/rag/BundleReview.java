@@ -81,7 +81,28 @@ public final class BundleReview {
             if (!expected.equals(METHODS) || !methods.equals(expected)) add(findings, "RAG-SELECTION", name, "Retain the complete named native selection; counts alone cannot prove scenario identity.");
         }
         if (!engines.equals(java.util.Set.of("playwright", "selenium"))) add(findings, "RAG-ENGINES", "release.json", "Qualify both configured engines.");
+        if (currentSource) inspectRendering(bundle, manifest, findings);
         return new Result(findings.isEmpty() ? "PASS" : "BLOCKED", List.copyOf(findings));
+    }
+
+    private static void inspectRendering(Path bundle, JsonNode manifest, List<Finding> findings) throws Exception {
+        var render = JsonEvidence.read(Files.readString(EvidenceFiles.resolve(bundle, "render-review.json")));
+        if (!render.path("method").asText().equals("TAB_MCP")) add(findings, "RAG-RENDER-METHOD", "render-review.json", "Use actual TAB MCP measurements, not inferred CSS strings.");
+        var selected = new HashSet<String>(); var reviewed = new HashSet<String>();
+        for (var engine : manifest.path("engines")) for (var invocation : engine.path("invocations")) {
+            String html = invocation.path("html").asText(); selected.add(html);
+            var matches = new ArrayList<JsonNode>();
+            for (var item : render.path("reports")) if (item.path("html").asText().equals(html)) matches.add(item);
+            if (matches.size() != 1) { add(findings, "RAG-RENDER-SELECTION", html, "Retain one review for this exact native invocation."); continue; }
+            var item = matches.getFirst();
+            if (!EvidenceFiles.digest(EvidenceFiles.resolve(bundle, html)).equals(item.path("sha256").asText()))
+                add(findings, "RAG-RENDER-HASH", html, "Review the original selected HTML; another run cannot supply its geometry.");
+            var audit = JsonEvidence.read(Files.readString(EvidenceFiles.resolve(bundle, invocation.path("audit").asText())));
+            findings.addAll(RenderingReview.inspect(item, audit));
+        }
+        for (var item : render.path("reports")) if (!reviewed.add(item.path("html").asText()))
+            add(findings, "RAG-RENDER-SELECTION", "render-review.json", "Remove duplicate reviews after retaining the exact selection.");
+        if (!selected.equals(reviewed)) add(findings, "RAG-RENDER-SELECTION", "render-review.json", "Match the review inventory to the retained native reports.");
     }
 
     private static void verifyInputs(Path root, JsonNode inputs, List<Finding> findings) throws Exception {

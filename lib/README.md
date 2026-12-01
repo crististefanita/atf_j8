@@ -1,12 +1,12 @@
 # Published Reporting library
 
-The selected pair is atf.api:atf-reporting:1.0.0-j27. Java 21 is required.
-It is the J0 publication also consumed by J1; ATF preserves both original files.
+The selected pair is atf.api:atf-reporting:1.0.0-j28. Java 21 is required.
+It is a new J0 publication of the reporting library used by J1; ATF preserves the complete original pair.
 
 | File | Meaning |
 |---|---|
-| [JAR](atf-reporting-1.0.0-j27.jar) | Standalone renderer, contracts and embedded assets |
-| [POM](atf-reporting-1.0.0-j27.pom) | Exact transitive dependency declaration |
+| [JAR](atf-reporting-1.0.0-j28.jar) | Standalone renderer, contracts and embedded assets |
+| [POM](atf-reporting-1.0.0-j28.pom) | Exact transitive dependency declaration |
 | [Provenance](library-provenance.json) | Coordinates, SHA-256 and original producer package evidence |
 
 The root validate phase prepares this pair in target/published-reporting. A project-local file repository resolves that publication without replacing a JAR already in use by another consumer.

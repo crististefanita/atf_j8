@@ -55,7 +55,8 @@ public final class ReportAdapterTest {
         var run = new ReportRun(configuration(), "Reporting component");
         var report = run.openCase("ActionProbe", "com.atf.component", "Checkpoint action ownership");
         report.ready("Recording component port");
-        report.accept(new UiAuditEvent(UiAuditEvent.Kind.ACTION, "Open catalog", "#catalog", List.of(), null, 2_000_000, null));
+        String target = "xpath=//section[@data-test='catalog']/button[normalize-space()='" + "complete target ".repeat(12) + "']";
+        report.accept(new UiAuditEvent(UiAuditEvent.Kind.ACTION, "Open catalog", target, List.of(), null, 2_000_000, null));
         report.accept(new UiAuditEvent(UiAuditEvent.Kind.VALIDATION, "Catalog ready", "#catalog",
                 List.of(Comparison.text("Status", "ready", "ready")), null, 1, null));
         report.accept(new UiAuditEvent(UiAuditEvent.Kind.ACTION, "Select product", "#product", List.of(), null, 3_000_000, null));
@@ -70,6 +71,10 @@ public final class ReportAdapterTest {
             Assertions.assertTrue(html.contains(marker), "REPORT-AUDIT: Repair hint: retain the Gherkin-labelled action/checkpoint chain in the Extent HTML: " + marker);
         var document = org.jsoup.Jsoup.parse(html);
         var actions = document.select("#test-view details.atf-ui-action-sequence");
+        var targetDetails = actions.getFirst().selectFirst("details.atf-ui-action-target");
+        Assertions.assertNotNull(targetDetails, "ACTION-TARGET: Repair hint: adopt the published long-target disclosure without patching generated HTML.");
+        Assertions.assertFalse(targetDetails.hasAttr("open"));
+        Assertions.assertEquals(target, targetDetails.selectFirst("pre").wholeText());
         Assertions.assertEquals(2, actions.size(), "UI-ACTIONS: Repair hint: attach completed mechanics to the next UI validation through the published action-list overload.");
         Assertions.assertTrue(actions.stream().noneMatch(node -> node.hasAttr("open")), "UI-ACTIONS: action details must start collapsed");
         for (int index = 0; index < actions.size(); index++) {

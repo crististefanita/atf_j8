@@ -110,3 +110,5 @@ protect different boundaries. None alone certifies the entire project.
 - Evaluate RAG and ATF quality with explicit limits. A score replaces neither evidence nor an active ToDo.
 
 The [application contract](PracticeShop.md) and [RAG process](RAG.md) define concrete responsibilities.
+
+For reports, measure opened content in the actual viewport and retain its source inventory. A refusal must identify the exact rule, file, owner and recheck command. A negative control must reject its intended defect and accept a real repair; an unrelated failure is not proof.
