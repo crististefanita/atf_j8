@@ -10,20 +10,23 @@ import java.util.Map;
 /** Durable passive response buffers survive navigation without replaying authentication. */
 final class PlaywrightTraffic {
     private final CDPSession session;
+    private final CDPSession.SendOptions budget;
     private final TrafficJournal journal;
     private final Map<String,TrafficJournal.Pending> pending = new HashMap<>();
     private final Map<String,Integer> statuses = new HashMap<>();
     private final Map<String,String> types = new HashMap<>();
     private final Map<String,Double> starts = new HashMap<>();
 
-    PlaywrightTraffic(CDPSession session, TrafficJournal journal) {
+    PlaywrightTraffic(CDPSession session, TrafficJournal journal, CDPSession.SendOptions budget) {
+        if (budget == null || budget.timeout == null || budget.timeout <= 0) throw new IllegalArgumentException("Passive capture requires a finite positive protocol timeout");
+        this.budget = budget;
         this.session = session; this.journal = journal;
         for (String event : java.util.List.of("Network.requestWillBeSent", "Network.responseReceived", "Network.loadingFinished", "Network.loadingFailed"))
             session.on(event, params -> accept(event, params));
         var options = new JsonObject(); options.addProperty("maxTotalBufferSize", 8_388_608);
         options.addProperty("maxResourceBufferSize", 262_144); options.addProperty("enableDurableMessages", true);
         options.addProperty("maxPostDataSize", 262_144);
-        session.send("Network.enable", options);
+        session.send("Network.enable", options, budget);
     }
 
     private void accept(String event, JsonObject parameters) {
@@ -47,7 +50,7 @@ final class PlaywrightTraffic {
         String body;
         try {
             var arguments = new JsonObject(); arguments.addProperty("requestId", id);
-            var response = session.send("Network.getResponseBody", arguments);
+            var response = session.send("Network.getResponseBody", arguments, budget);
             body = response.get("body").getAsString();
             if (response.has("base64Encoded") && response.get("base64Encoded").getAsBoolean())
                 body = new String(java.util.Base64.getDecoder().decode(body), java.nio.charset.StandardCharsets.UTF_8);

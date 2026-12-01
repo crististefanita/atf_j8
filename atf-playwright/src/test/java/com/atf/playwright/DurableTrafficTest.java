@@ -23,6 +23,7 @@ public final class DurableTrafficTest {
             }
             if (!method.getName().equals("send")) return null;
             String command = (String)args[0]; commands.add(command);
+            Assertions.assertEquals(1000d, ((CDPSession.SendOptions)args[2]).timeout);
             if (command.equals("Network.enable")) {
                 var options = (JsonObject)args[1]; durable[0] = options.get("enableDurableMessages").getAsBoolean();
                 Assertions.assertTrue(options.get("maxTotalBufferSize").getAsInt() > 0); return new JsonObject();
@@ -33,7 +34,8 @@ public final class DurableTrafficTest {
             response.addProperty("base64Encoded", false); return response;
         });
         var journal = new TrafficJournal(URI.create("https://api.example.invalid"), 8);
-        new PlaywrightTraffic(session, journal);
+        Assertions.assertThrows(IllegalArgumentException.class, () -> new PlaywrightTraffic(session, journal, new CDPSession.SendOptions().setTimeout(0)));
+        new PlaywrightTraffic(session, journal, new CDPSession.SendOptions().setTimeout(1000));
         handlers.get("Network.requestWillBeSent").accept(json("{\"requestId\":\"login\",\"timestamp\":10,\"request\":{\"method\":\"POST\",\"url\":\"https://api.example.invalid/users/login\",\"postData\":\"{\\\"email\\\":\\\"private@example.test\\\",\\\"password\\\":\\\"private-password\\\"}\"}}"));
         handlers.get("Network.responseReceived").accept(json("{\"requestId\":\"login\",\"response\":{\"status\":200,\"mimeType\":\"application/json\"}}"));
         handlers.get("Network.loadingFinished").accept(json("{\"requestId\":\"login\",\"timestamp\":11}"));

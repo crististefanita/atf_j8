@@ -68,7 +68,7 @@ publicate. Versiunile urmează POM-urile selectate ale proiectului și publicaț
 | Java | 21 | Contracte tipizate și analiză de sursă | [Build](pom.xml) |
 | Maven | reactor | Construirea modulelor, dependențe și profiluri de test | [Build](pom.xml) |
 | JUnit | 5.13.4 | Ciclul invocărilor și rezultate native | [JUnit](atf-junit/pom.xml) |
-| Playwright | 1.53.0 | Furnizor de browser desktop prin SDK | [Playwright](atf-playwright/pom.xml) |
+| Playwright | 1.65.1 | Furnizor de browser desktop prin SDK | [Playwright](atf-playwright/pom.xml) |
 | Selenium | 4.54.0 | Furnizor de browser desktop prin WebDriver | [Selenium](atf-selenium/pom.xml) |
 | Reporting | 1.0.0-j27 | API publicat pentru dovezi și compoziția renderer-ului | [Adaptor](atf-reporting/pom.xml) |
 | ExtentReports | 5.1.2 | Randare HTML în publicația selectată | [POM publicat](lib/atf-reporting-1.0.0-j27.pom) |

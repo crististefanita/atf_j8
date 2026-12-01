@@ -42,6 +42,8 @@ Citirea proprietăților și construirea directă RunConfiguration validează ac
 URL-uri, executabile și căi de ieșire. Căile relative pornesc din rădăcina capturată;
 apelantul direct primește aceleași verificări înaintea achiziției resurselor.
 
+Apelurile CDP de capturare și actualizare a URL-ului folosesc același ui.timeout.seconds pozitiv. SDK-ul Playwright și browser-ul instalat prin CLI trebuie să aparțină aceleiași versiuni; [contractul CDP](https://playwright.dev/java/docs/api/class-cdpsession#cdp-session-send) documentează limita explicită.
+
 <details>
 <summary>Suprascrierea motorului și executabilelor existente</summary>
 

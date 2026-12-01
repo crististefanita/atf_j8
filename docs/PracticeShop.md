@@ -40,3 +40,5 @@ Setările aplicației sunt [relative la proiect](../config/practice-shop.propert
 [Etapele și controalele](../atf-shop/README.md), [sursele comune de test](../atf-tests/src/test/java/com/atf/tests/ui/shop) și [strategia de testare](Testing.md) oferă rutele de implementare.
 
 Demo-ul public își poate reseta datele și invalida contul local. Rulează pregătirea explicită imediat înaintea fiecărei calificări; verifică autentificarea, păstrează un fișier expirat în diagnosticul din afara proiectului și pregătește unul nou doar explicit. Testele nu recreează contul în tăcere și nu repetă mutațiile.
+
+Dacă înregistrarea sau autentificarea nu ajunge în starea UI cerută, raportul păstrează răspunsul original al browser-ului și observația UI în contextul eșecului. Cauza UI inițială rămâne principală; nicio autentificare repetată nu reconstruiește dovezile.
