@@ -110,3 +110,5 @@ protejează limite diferite. Niciunul singur nu certifică întregul proiect.
 - Evaluează calitatea RAG și ATF cu limite explicite. O notă nu înlocuiește dovada sau un ToDo activ.
 
 [Contractul aplicației](PracticeShop.md) și [procesul RAG](RAG.md) definesc responsabilitățile concrete.
+
+Pentru rapoarte, măsoară conținutul deschis în fereastra reală și păstrează inventarul sursă. Refuzul trebuie să indice regula exactă, fișierul, responsabilul și comanda de reverificare. Un control negativ trebuie să respingă defectul vizat și să accepte corecția reală; un eșec fără legătură nu este dovadă.

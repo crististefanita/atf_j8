@@ -62,3 +62,5 @@ Revizia randării compară toate celulele UI/API vizibile cu auditul sursă, inc
 Politica nominală separă cele trei scenarii UI-only de cele trei scenarii UI/API. Singura excepție a inspectorului generic este diagnosticul API nerelevant pentru un raport UI-only deja reconciliat exact cu auditul. Lipsa comparațiilor, formele invalide, dovezile API într-un scenariu UI-only și lipsa lor într-un scenariu mixt blochează admiterea.
 
 Paritatea normalizează numai identitățile generate declarate și rutele products/carts, inclusiv ULID-uri cu litere mici. Totalurile, cantitățile, numele business și celelalte așteptări rămân exacte; controalele negative includ și oracole numerice lungi.
+
+Admiterea randării este obligatorie pentru calificarea curentă. Fiecare rând ACTION trebuie măsurat exact o dată în TAB MCP, cu șase coloane, geometrie reală în viewport-ul de 1100 px și zero celule tăiate. Un status PASS, textul CSS sau o singură secvență corectă nu pot substitui inventarul complet.

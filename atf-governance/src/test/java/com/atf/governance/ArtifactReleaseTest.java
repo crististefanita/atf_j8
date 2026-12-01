@@ -54,6 +54,8 @@ public final class ArtifactReleaseTest {
             Assertions.assertTrue(item.path("sourceValuesMatched").asBoolean(),
                     "RENDER-VALUES: Repair hint: compare every visible UI/API comparison cell with the authored audit in TAB MCP; a screenshot or green badge alone is insufficient.");
             var audit = mapper.readTree(EvidenceFiles.resolve(release, file.substring(0, file.lastIndexOf('/') + 1) + "audit.json").toFile());
+            Assertions.assertTrue(com.atf.rag.RenderingReview.inspect(item, audit).isEmpty(),
+                    com.atf.rag.RenderingReview.inspect(item, audit).toString());
             int rows = 0, checkpoints = 0;
             for (var test : audit.path("cases")) for (var event : test.path("events")) {
                 if (event.path("kind").asText().equals("VALIDATION")) checkpoints++;

@@ -1,12 +1,12 @@
 # Biblioteca Reporting publicată
 
-Perechea selectată este atf.api:atf-reporting:1.0.0-j27 și cere Java 21.
-Este publicarea J0 consumată și de J1; ATF păstrează ambele fișiere originale.
+Perechea selectată este atf.api:atf-reporting:1.0.0-j28 și cere Java 21.
+Este o publicație J0 nouă a bibliotecii utilizate de J1; ATF păstrează perechea originală completă.
 
 | Fișier | Semnificație |
 |---|---|
-| [JAR](atf-reporting-1.0.0-j27.jar) | Renderer autonom, contracte și resurse încorporate |
-| [POM](atf-reporting-1.0.0-j27.pom) | Declarația exactă a dependențelor tranzitive |
+| [JAR](atf-reporting-1.0.0-j28.jar) | Renderer autonom, contracte și resurse încorporate |
+| [POM](atf-reporting-1.0.0-j28.pom) | Declarația exactă a dependențelor tranzitive |
 | [Proveniență](library-provenance.json) | Coordonate, SHA-256 și dovezile originale ale pachetului producător |
 
 Faza validate a rădăcinii pregătește perechea în target/published-reporting. Un depozit local al proiectului rezolvă publicația fără a înlocui un JAR deja folosit de alt consumator.

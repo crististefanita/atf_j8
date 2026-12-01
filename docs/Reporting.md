@@ -109,10 +109,7 @@ acest flux. Inspectorul rămâne în afara dependențelor runtime ATF.
 cere dovezi semantice înaintea verificării DOM, stilului calculat și interacțiunii.
 Prezența markerilor HTML nu stabilește singură lizibilitatea.
 
-Revizia la 1100 px a găsit scroll orizontal în tabelul Actions, deși pagina
-încape. Problema este F-035 în [feedback](feedback/README.md).
-Păstrează valorile originale și octeții renderer-ului; responsabilul bibliotecii
-trebuie să repare contractul tabelului adaptabil.
+Revizia la 1100 px deschide toate secvențele Actions și compară inventarul cu auditul sursă. Verifică lățimea reală, toate cele șase coloane și celulele tăiate. Doar o publicație calificată a bibliotecii poate închide constatarea; octeții HTML generați rămân originali.
 
 </details>
 
@@ -134,3 +131,10 @@ Inspectorul publicat verifică structura comună și profilul UI simplu. Profilu
 Un corp API indisponibil rămâne declarat ca lipsă de captură și păstrează verdictul FAIL al comparației. Adaptorul recunoaște doar constatarea structurală secundară a bibliotecii pentru această absență deja respinsă; nu inventează răspunsul și nu adaugă o eroare de ciclu de viață care să ascundă cauza.
 
 Observațiile absente păstrează celulele goale și verdictul respins în raport. Auditul compară poziția fiecărei celule; o valoare absentă nu poate elimina coloana Actual sau muta verdictul în locul ei.
+
+<a id="actions-readability"></a>
+## Lizibilitatea acțiunilor la 1100 px
+
+Biblioteca publicată j28 încadrează coloanele flexibile în spațiul gazdei și păstrează timpul, rezultatul și antetele. Țintele de peste 64 de caractere au detalii colapsate cu textul complet, redactat și escapetat. Calificarea cere toate rândurile ACTION, șase coloane și zero celule tăiate; simpla ascundere a overflow-ului nu reprezintă o corecție.
+
+RAG verifică geometria reală din TAB MCP, hash-ul HTML-ului selectat și inventarul acțiunilor din audit. [RenderingReview](../atf-rag/src/main/java/com/atf/rag/RenderingReview.java) refuză un badge PASS cu scroll sau acoperire incompletă și indică responsabilul și comanda de reverificare.
