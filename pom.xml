@@ -19,7 +19,7 @@
   <properties>
     <maven.compiler.release>21</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <atf.reporting.version>1.0.0-j26</atf.reporting.version>
+    <atf.reporting.version>1.0.0-j27</atf.reporting.version>
   </properties>
   <dependencyManagement>
     <dependencies>

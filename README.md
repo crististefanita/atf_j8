@@ -42,8 +42,8 @@ evidence. Versions below follow the selected project and publication POMs.
 | TestNG | 7.10.2 | Invocation lifecycle and native outcomes | [TestNG](atf-testng/README.md) |
 | Playwright | 1.53.0 | SDK-driven desktop browser provider | [Playwright](atf-playwright/README.md) |
 | Selenium | 4.54.0 | WebDriver desktop browser provider | [Selenium](atf-selenium/README.md) |
-| Reporting | 1.0.0-j26 | Published evidence API and renderer composition | [Adapter](atf-reporting/README.md) |
-| ExtentReports | 5.1.2 | HTML rendering inside the selected publication | [Published POM](lib/atf-reporting-1.0.0-j26.pom) |
+| Reporting | 1.0.0-j27 | Published evidence API and renderer composition | [Adapter](atf-reporting/README.md) |
+| ExtentReports | 5.1.2 | HTML rendering inside the selected publication | [Published POM](lib/atf-reporting-1.0.0-j27.pom) |
 | Mermaid | Markdown | Architecture and evidence-flow diagrams | [Architecture](docs/Architecture.md) |
 
 Maven's installed runtime is environment-specific. Java 21 is the project's
