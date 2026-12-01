@@ -52,3 +52,5 @@ Păstrează runtime-ul în main și verificarea privată în test. Configurarea 
 Evenimentele reale de cerere și finalizare completează jurnalul neutru. Corpul indisponibil rămâne declarat astfel; nu este refăcut printr-o cerere separată. [Contractul API](../atf-api/README.md) separă capturarea de validarea aplicației.
 
 Distribuirea evenimentelor pasive folosește o citire CDP la nivelul browser-ului, independentă de contextul JavaScript distrus la navigare. Controlul de componentă respinge evaluarea paginii și verifică eliberarea unică a sesiunii.
+
+Bufferul pasiv Network este limitat și păstrat în afara renderer-ului pentru a supraviețui navigării. Dovada rămâne răspunsul original al browser-ului; autentificarea nu este repetată pentru a reconstrui un corp pierdut. [Contractul CDP](https://chromedevtools.github.io/devtools-protocol/tot/Network/#method-enable) explică această conservare.

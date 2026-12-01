@@ -148,3 +148,5 @@ Verificarea de catalog rămâne doar de citire. Cele cinci [scenarii de cumpăra
 Rularea ambelor motoare cere același produs, cantitate, metodă de plată și total independent. Identificatorii generați și duratele pot diferi. XML-ul nativ nominal, audit.json și HTML-ul original se păstrează împreună; numărul de teste singur nu demonstrează paritatea.
 
 Pregătește contul conform [contractului aplicației](PracticeShop.md) înainte de profilul ui. [Procesul RAG](RAG.md) verifică sursele și dovezile înaintea retenției.
+
+La calificare, contul existent poate fi executat primul, imediat după pregătirea explicită. Metodele rămân independente; colectează toate cele șase selecții nominale pe fiecare motor, pe aceleași surse. După schimbări runtime, califică modulele responsabile și actualizează pachetul de dovezi înaintea verificării complete, care respinge rapoartele expirate.

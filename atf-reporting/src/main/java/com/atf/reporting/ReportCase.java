@@ -34,6 +34,7 @@ public final class ReportCase implements UiAuditSink, AutoCloseable {
     private int sequence;
     private Outcome finalOutcome;
     private boolean api;
+    private boolean missingApiBody;
 
     ReportCase(UiExtentReportSession.UiScenario scenario, String testClass, String title, String method) {
         this.scenario = scenario; this.testClass = testClass; this.title = title; this.method = method; startPhase("SETUP");
@@ -57,6 +58,7 @@ public final class ReportCase implements UiAuditSink, AutoCloseable {
         if (closed) throw new IllegalStateException("Report case is closed");
         var observation = AuditProjection.event(event); observation.put("phase", phaseName); audit.add(observation);
         api |= !event.exchanges().isEmpty();
+        missingApiBody |= event.exchanges().stream().anyMatch(row -> row.exchange().responseJson().contains("\"capture\":\"unavailable\""));
         publish(event);
     }
 
@@ -154,6 +156,7 @@ public final class ReportCase implements UiAuditSink, AutoCloseable {
                 "outcome", finalOutcome == null ? "INCOMPLETE" : finalOutcome.name(), "events", List.copyOf(audit));
     }
     boolean hasApi() { return api; }
+    boolean rejectedCaptureGap() { return rejected && missingApiBody; }
     private void startPhase(String title) {
         phaseName = title; evidence = new ArrayList<>(); phaseRejected = false; pendingActions.clear();
         phase = scenario.startPhase(title); timing = phase.measureExecution();
