@@ -76,3 +76,5 @@ mvn -B -ntp -Pui '-Dui.engine=playwright' '-Dui.browser.binary=<browser-file>' v
 | shop.account.file | config/practice-shop-account.local.properties | Relativ la proiect, ignorat de Git; fără dependență de ordinea testelor |
 
 [Pregătirea explicită](PracticeShop.md) creează contul existent o singură dată. Înregistrarea contului nou rămâne acțiune UI a scenariului său. Nicio cale de workspace nu aparține setărilor păstrate.
+
+Demo-ul public își poate reseta datele și invalida contul local. Rulează pregătirea explicită imediat înaintea fiecărei calificări; verifică autentificarea, păstrează un fișier expirat în diagnosticul din afara proiectului și pregătește unul nou doar explicit. Testele nu recreează contul în tăcere și nu repetă mutațiile.

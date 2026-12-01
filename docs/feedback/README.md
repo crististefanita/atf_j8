@@ -6,7 +6,7 @@ stabilesc când se elimină rândul. Contractele stabile aparțin
 
 | ID | Prioritate | Responsabil | ToDo și criteriu de închidere |
 |---|---|---|---|
-| F-050 | P1 | [Testele aplicației](../../atf-tests/README.md) | Transferă cele cinci scenarii cu mapare explicită, teste neutre și așteptări UI/API echivalente; califică ambele motoare reale și inspectează dovezile Extent originale |
+| F-050 | P1 | [Testele aplicației](../../atf-tests/README.md) | Califică cele cinci scenarii transferate pe ambele motoare reale cu checkpoint-uri UI/API echivalente; păstrează captura sigură la navigare, verifică explicit actualitatea contului și inspectează Extent original |
 | F-051 | P1 | [Guvernanță](../../atf-governance/README.md) | Leagă regăsirea RAG, evaluările calității și admiterea de sursa reală, selecțiile native, paritatea documentației și randare; respinge dovezi absente, modificate sau străine cu indicii de reparare |
 | F-052 | P2 | [Artefacte](../../artifacts/README.md) | Păstrează cel mult ultimele două release-uri identificate cu manifeste exacte și rezultate delimitate; verifică rotația înaintea curățării și păstrează dovezile nereușite |
 | F-035 | P2 | [Reporting](../../atf-reporting/README.md) | Repară tabelul Actions la 1100 px fără scroll intern sau coloane tăiate; păstrează dovezile integrale și verifică randarea în TAB MCP |

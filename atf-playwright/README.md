@@ -50,3 +50,5 @@ Vezi [Testare](../docs/Testing.md) pentru selecția browser-ului, inițializare 
 Păstrează runtime-ul în main și verificarea privată în test. Configurarea este capturată înaintea achiziției resurselor.
 
 Evenimentele reale de cerere și finalizare completează jurnalul neutru. Corpul indisponibil rămâne declarat astfel; nu este refăcut printr-o cerere separată. [Contractul API](../atf-api/README.md) separă capturarea de validarea aplicației.
+
+Distribuirea evenimentelor pasive folosește o citire CDP la nivelul browser-ului, independentă de contextul JavaScript distrus la navigare. Controlul de componentă respinge evaluarea paginii și verifică eliberarea unică a sesiunii.

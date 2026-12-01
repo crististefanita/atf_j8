@@ -100,6 +100,14 @@ public final class RagContractTest {
                 "Repair hint: a correctly hashed native file still needs the actual named method and matching audit.");
     }
 
+    @Test public void engineParityIgnoresGeneratedInvoicesButRejectsChangedOraclesAndPolicies() {
+        var first = JsonEvidence.read("{\"cases\":[{\"events\":[{\"kind\":\"VALIDATION\",\"title\":\"Order\",\"comparisons\":[{\"name\":\"Invoice\",\"expected\":\"INV-1\"},{\"name\":\"Total\",\"expected\":\"24.02\"}]}]}]}");
+        var second = JsonEvidence.read(first.toString().replace("INV-1", "INV-2"));
+        Assertions.assertEquals(EngineParity.signature(first), EngineParity.signature(second));
+        Assertions.assertNotEquals(EngineParity.signature(first), EngineParity.signature(JsonEvidence.read(second.toString().replace("24.02", "25.00"))));
+        Assertions.assertNotEquals(EngineParity.signature(first), EngineParity.signature(JsonEvidence.read(second.toString().replace("Order", "Different checkpoint"))));
+    }
+
     private Path write(String relative, String text) throws Exception {
         Path file = root.resolve(relative); Files.createDirectories(file.getParent()); Files.writeString(file, text); return file;
     }

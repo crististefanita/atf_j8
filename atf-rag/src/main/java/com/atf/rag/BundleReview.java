@@ -60,12 +60,20 @@ public final class BundleReview {
             for (String finding : QualityReview.inspect(root, quality)) add(findings, "RAG-QUALITY", "quality-review.json", finding);
         }
         var engines = new HashSet<String>();
+        var contracts = new java.util.HashMap<String,List<String>>();
         for (var engine : manifest.path("engines")) {
             String name = engine.path("engine").asText();
             if (!List.of("playwright", "selenium").contains(name) || !engines.add(name))
                 add(findings, "RAG-ENGINE", name, "Retain one unambiguous selection for each real engine.");
             var methods = new HashSet<String>();
-            for (var invocation : engine.path("invocations")) inspectInvocation(bundle, hashes, name, invocation, methods, findings, currentSource);
+            for (var invocation : engine.path("invocations")) {
+                inspectInvocation(bundle, hashes, name, invocation, methods, findings, currentSource);
+                var audit = JsonEvidence.read(Files.readString(EvidenceFiles.resolve(bundle, invocation.path("audit").asText())));
+                var test = audit.path("cases").path(0); String identity = test.path("testClass").asText() + '#' + test.path("method").asText();
+                var signature = EngineParity.signature(audit); var previous = contracts.putIfAbsent(identity, signature);
+                if (previous != null && !previous.equals(signature)) add(findings, "RAG-PARITY", identity,
+                        "Keep checkpoint order, UI/API ownership and independent expected values equivalent across engines; generated ids stay local.");
+            }
             var expected = new HashSet<String>(); manifest.path("expectedMethods").forEach(row -> expected.add(row.asText()));
             if (!expected.equals(METHODS) || !methods.equals(expected)) add(findings, "RAG-SELECTION", name, "Retain the complete named native selection; counts alone cannot prove scenario identity.");
         }

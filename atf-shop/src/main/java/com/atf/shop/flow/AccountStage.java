@@ -25,16 +25,17 @@ final class AccountStage {
     void prepare(ShopScenario scenario) {
         ShopCredentials account = scenario == ShopScenario.NEW_ACCOUNT ? ShopCredentials.synthetic() : ShopCredentials.load(settings.accountFile());
         if (scenario == ShopScenario.NEW_ACCOUNT) register(account);
-        else evidence.checkpoint("Existing local account fixture is available", List.of(
-                new Comparison("Account setup mode", "REUSE_FIXTURE", "REUSE_FIXTURE", true)), List.of());
         ui.open(base.resolve("/auth/login"));
         evidence.ready(ShopControl.LOGIN_EMAIL); evidence.ready(ShopControl.LOGIN_PASSWORD);
+        evidence.checkpoint("Customer sign-in controls are ready", evidence.rendered(ShopControl.LOGIN_EMAIL, ShopControl.LOGIN_PASSWORD, ShopControl.LOGIN_SUBMIT), List.of());
         ui.fill("Enter account email securely", ShopControl.LOGIN_EMAIL.selector(), account.email());
         ui.fill("Enter account password securely", ShopControl.LOGIN_PASSWORD.selector(), account.password());
         long fence = ui.trafficMarker();
         ui.click("Submit credentials once", ShopControl.LOGIN_SUBMIT.selector());
-        ui.await("Account page is displayed", ShopControl.ACCOUNT.selector(), () -> ui.observe(ShopControl.ACCOUNT.selector()), state -> state.visible() && state.text().equals("My account"));
         var login = new ShopBrowserApi(ui).singleMutation(fence, row -> ShopBrowserApi.route(row, "POST", "/users/login"), "account login");
+        if (login.status() != 200) evidence.checkpoint("Customer sign-in is rejected", List.of(
+                Comparison.text("Account heading", "My account", ui.observe(ShopControl.ACCOUNT.selector()).text())), List.of(ShopApiRules.login(login)));
+        ui.await("Account page is displayed", ShopControl.ACCOUNT.selector(), () -> ui.observe(ShopControl.ACCOUNT.selector()), state -> state.visible() && state.text().equals("My account"));
         evidence.checkpoint("Customer session is confirmed", List.of(Comparison.text("Account heading", "My account", ui.observe(ShopControl.ACCOUNT.selector()).text())),
                 List.of(ShopApiRules.login(login)));
     }
@@ -53,8 +54,8 @@ final class AccountStage {
         long fence = ui.trafficMarker(); ui.click("Submit registration once", ShopControl.REGISTER_SUBMIT.selector());
         var registration = new ShopBrowserApi(ui).singleMutation(fence, row -> ShopBrowserApi.route(row, "POST", "/users/register"), "new account registration");
         ui.expectPathPrefix("Registration returns to sign in", "/auth/login");
-        evidence.checkpoint("A new synthetic account is registered", List.of(
-                new Comparison("Account setup mode", "REGISTER_PER_RUN", "REGISTER_PER_RUN", true)), List.of(ShopApiRules.registration(registration)));
+        evidence.checkpoint("A new synthetic account is registered", evidence.rendered(ShopControl.LOGIN_EMAIL, ShopControl.LOGIN_PASSWORD, ShopControl.LOGIN_SUBMIT),
+                List.of(ShopApiRules.registration(registration)));
     }
 
     private void fill(ShopControl control, String value) { ui.fill("Enter " + control.label() + " securely", control.selector(), value); }
