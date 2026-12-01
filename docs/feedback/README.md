@@ -52,7 +52,7 @@ Testele istorice ale producătorului sunt proveniență, nu o execuție ATF nou�
 
 | ID | Constatare și corecție | Stare | Acceptanță |
 |---|---|---|---|
-| F-018 | Ramura live rămânea în urma worktree-ului revizuit și păstra nume de raport generic `index.html` | ÎN LUCRU | Promovează commit-ul revizuit în live `main` și `main_RO`; până atunci checkout-ul live nu este considerat echivalent pentru audit |
+| F-018 | Ramura live rămânea în urma copiei revizuite și păstra nume generice de raport | ÎNCHIS | Live main/main_RO conțin migrarea Jupiter, artefactele calificate și dovezile cu octeți sursă/HTML/XML verificați |
 | F-019 | README-ul principal începea cu detalii de implementare în locul unei orientări concise business/runtime/raportare | ÎNCHIS | `Privire de ansamblu` numește cele trei limite ale dovezii înaintea rețetelor tehnice |
 | F-020 | Contractul raportului nu avea o hartă compactă eveniment-sursă → dovadă-HTML → responsabil → limită | ÎNCHIS | `docs/Reporting.md` conține contractul în patru rânduri și indică aceiași markeri verificați de testele de componentă |
 | F-021 | Contractul numelui era duplicat ca literal Java neexplicat și valoare YAML | ÎNCHIS | `ReportRun.REPORT_FILE_NAME` este constanta Java; `atf.yaml` consemnează contractul extern, iar guvernanța le verifică pe ambele |
@@ -79,3 +79,17 @@ Pachetele ambelor motoare leagă aceeași metodă de XML-ul și HTML-ul original
 acceptată. Rularea Playwright calificată a reutilizat Chromium pregătit; Selenium
 a folosit o pereche Chrome/driver existentă și compatibilă. Duratele native de
 257.169 s și 80.232 s includ inițializarea și nu sunt ținte de performanță.
+
+## Revizie inginerească — 2026-12-01
+
+| Axă | Notă / 100 | Baza revizuită |
+|---|---|---|
+| Migrare JUnit | 97 | Controale native pentru eșec/abandon/dezactivare/repetare și metoda existentă pe ambele motoare |
+| Auditabilitatea raportării | 97 | Patru comparații per motor; HTML/XML originale și hash-uri legate de sursă |
+| Guvernanța codului | 96 | Importuri/runner verificate AST, scope-uri și exemple negative reparate |
+| Documentație | 96 | 21 de documente pereche, tehnologii legate de sursă, legende/referințe locale |
+| Portabilitate | 96 | Valori relative, octeți publicați exacți și suprascrieri locale pentru executabile |
+| Stabilitate operațională | 92 | Ambele rulări au trecut; duratele cu inițializare rămân mari și nu califică performanța |
+
+Notele sunt aprecieri inginerești bazate pe dovezile revizuite. Verificările
+structurale trecute nu certifică lizibilitatea fiecărei diagrame randate sau întregul comportament business.
