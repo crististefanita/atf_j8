@@ -1,16 +1,13 @@
-# Artifact ownership
+# Artifacts and ownership
 
-Generated output belongs to the isolated run. Keep native Surefire XML, process
-status, source identity and the final report together when qualifying a run.
+Artifacts preserve original evidence separately from sources and recipes. The [report catalog](reports/README.md) provides the reading route; [releases](releases/README.md) retain at most the latest two identified qualifications.
 
-| Area | Responsibility |
-|---|---|
-| runs | Unique working output; ignored by Git |
-| reports/current | Selected verified browser reports, published locally |
-| External review dossier | Original failures, repaired acceptance and source-bound receipts |
+| Area | Content | Retention |
+|---|---|---|
+| runs | Raw outputs and local diagnostics | Git-ignored; preserve failures until resolved |
+| releases | Original Extent, named XML, audit and manifests | Latest two verified releases |
+| reports | Reading and interpretation guide | Maintained documentation, no duplicate HTML copies |
 
-Publish a selected report only after session closure, static inspection and
-browser rendering checks. Name the retained HTML `extent-report.html` and keep
-the native receipt beside it. Copying it preserves evidence; it does not rerun tests.
-The renderer embeds its required assets; screenshot context and comparison values
-remain part of the delivered HTML.
+Every HTML is named extent-report.html. A result from one engine cannot prove the other. A component report does not certify the deployed application.
+
+Qualify a new bundle before planning cleanup. [RAG](../docs/RAG.md) verifies source, selection and integrity; semantic and TAB MCP rendering reviews remain distinct obligations.

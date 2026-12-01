@@ -128,7 +128,7 @@ Use ID, categorical priority P1/P2/P3, a local owner link and an observable
 closure criterion. P1 blocks correctness, P2 is material, and P3 is minor.
 Remove an item when its criterion passes; do not retain CLOSED rows.
 
-Ratings and comparative research stay outside the repository. Stable practices
+Ratings belong in cited review evidence; comparative research stays outside the active backlog. Stable practices
 belong in this guide. Execution evidence belongs in artifacts, not in feedback.
 
 Pure source policies: [input inventory](../atf-governance/src/main/java/com/atf/governance/evidence/EvidenceInputRules.java)
@@ -160,3 +160,17 @@ Use existing source roots for the two editions. The pair audit rejects missing
 paths and prints actionable findings; it does not regenerate translations.
 
 </details>
+
+## Application alignment and RAG admission
+
+| Rule | Verified boundary | Repair hint |
+|---|---|---|
+| SCENARIO-IDENTITY / SCENARIO-NEUTRAL | Six common Jupiter methods | Preserve names and business intent; select the engine in its provider |
+| TRANSFER-PIN | Five pinned reference identities with distinct policies | Preserve original commit and hashes; do not conflate UI-only and UI+API |
+| BROWSER-PROVENANCE | Evidence from the actual browser session | Separate fixture preparation from observed request validation |
+| RAG-SOURCE / RAG-STALE | Complete source and configuration inventory | Requalify changed sources; do not merely replace digests |
+| RAG-NATIVE / RAG-IDENTITY | Named method, engine and outcome | Retain actual selection XML; a count cannot replace identity |
+| RAG-HTML / REPORT-VALUES | Original cells and checkpoint ownership | Restore source-authored expected/actual evidence and PNG |
+| RAG-RETENTION | Latest two verified releases | Verify candidates before cleanup; preserve failures separately |
+
+Historical evidence is checked against pinned Git blobs without being relabeled as current acceptance. The [RAG process](RAG.md) separately requires semantic and visual review.

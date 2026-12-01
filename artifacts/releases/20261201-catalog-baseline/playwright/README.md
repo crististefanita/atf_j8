@@ -1,9 +1,9 @@
-# Accepted selenium report
+# Accepted playwright report
 
 The existing catalog scenario passed through JUnit Jupiter on 2026-12-01.
 It ran in a real headless desktop browser with four business comparisons.
 
-The observed native duration is 83.93 s, including lifecycle overhead. Phase
+The observed native duration is 114.47 s, including lifecycle overhead. Phase
 timings distinguish setup, body and teardown; they have different measurement
 scopes from the native suite and are not a performance benchmark.
 
@@ -14,7 +14,7 @@ scopes from the native suite and are not a performance benchmark.
 | [Verification receipt](verification.json) | Runner, engine, source/report hashes, observed duration and scope |
 
 The [source method](../../../../atf-tests/src/test/java/com/atf/tests/ui/CatalogUiIT.java)
-is shared by both providers. This report belongs to selenium; its startup and
+is shared by both providers. This report belongs to playwright; its startup and
 execution duration is retained without claiming a performance benchmark.
 
 The receipt binds the owned runtime sources as well as the test and artifacts.
@@ -26,3 +26,5 @@ The current bundle comes from qualification of the configuration layout.
 The [input policy](../../../../docs/Governance.md) binds source, YAML under
 config and provenance under lib. HTML/XML are original outputs of the execution
 identified by the receipt, not copies of an earlier run.
+
+Historical evidence: current purchase sources require separate qualification.

@@ -3,6 +3,9 @@ package com.atf.ui;
 import com.atf.core.Comparison;
 import com.atf.core.UiAuditEvent;
 import com.atf.core.UiAuditSink;
+import com.atf.core.ElementState;
+import com.atf.core.NetworkExchange;
+import com.atf.core.NetworkValidation;
 import java.net.URI;
 import java.time.Duration;
 import java.util.List;
@@ -26,6 +29,36 @@ public final class UiActions {
     public void click(String title, String css) { action(title, css, () -> { engine.click(css); return null; }); }
     public void fill(String title, String css, String value) { action(title, css, () -> { engine.fill(css, value); return null; }); }
     public String readText(String title, String css) { return action(title, css, () -> engine.text(css)); }
+    public void select(String title, String css, String label) { action(title, css, () -> { engine.select(css, label); return null; }); }
+    public ElementState observe(String css) { return engine.observe(css); }
+    public void captureTraffic(URI origin) { engine.captureTraffic(origin); }
+    public long trafficMarker() { return engine.trafficMarker(); }
+    public List<NetworkExchange> trafficSince(long marker) { return engine.trafficSince(marker); }
+
+    public <T> T await(String title, String target, Supplier<T> observation, java.util.function.Predicate<T> ready) {
+        long started = System.nanoTime(); T actual;
+        do {
+            actual = observation.get();
+            if (ready.test(actual)) return actual;
+            long remaining = timeout.toNanos() - (System.nanoTime() - started);
+            if (remaining <= 0) break;
+            try { TimeUnit.NANOSECONDS.sleep(Math.min(remaining, TimeUnit.MILLISECONDS.toNanos(50))); }
+            catch (InterruptedException interrupted) { Thread.currentThread().interrupt(); throw new IllegalStateException("Observation interrupted", interrupted); }
+        } while (true);
+        var rejected = new AssertionError(title + ": required observation did not settle within the configured budget");
+        failure(title, target, started, rejected); throw rejected;
+    }
+
+    public void checkpoint(String title, String target, List<Comparison> comparisons, List<NetworkValidation> exchanges) {
+        if (comparisons.isEmpty()) throw new IllegalArgumentException("A checkpoint requires explicit comparisons");
+        long started = System.nanoTime();
+        var all = java.util.stream.Stream.concat(comparisons.stream(), exchanges.stream().flatMap(row -> row.comparisons().stream()));
+        var rejected = all.filter(row -> !row.passed()).findFirst()
+                .map(row -> new AssertionError(row.name() + ": expected [" + row.expected() + "] but observed [" + row.actual() + "]")).orElse(null);
+        emit(new UiAuditEvent(UiAuditEvent.Kind.VALIDATION, title, target, comparisons, screenshot(rejected),
+                System.nanoTime() - started, rejected, exchanges), rejected);
+        if (rejected != null) throw rejected;
+    }
 
     public void expectNonBlank(String title, String actual) { validate(Comparison.nonBlank(title, actual), "observed text", System.nanoTime()); }
     public void expectText(String title, String css, String expected) {

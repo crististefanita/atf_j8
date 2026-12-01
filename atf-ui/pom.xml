@@ -8,6 +8,7 @@
   </parent>
   <artifactId>atf-ui</artifactId>
   <dependencies>
+    <dependency><groupId>com.atf</groupId><artifactId>atf-api</artifactId></dependency>
     <dependency>
       <groupId>com.atf</groupId>
       <artifactId>atf-core</artifactId>

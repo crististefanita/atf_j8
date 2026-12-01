@@ -1,0 +1,31 @@
+package com.atf.rag;
+
+import com.atf.api.JsonEvidence;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Set;
+import java.util.TreeSet;
+
+/** Complete execution-owner closure, including SPI resources and the exact published pair. */
+public final class ExecutionInputs {
+    private ExecutionInputs() { }
+
+    public static Set<String> required(Path root) throws Exception {
+        var inputs = new TreeSet<String>();
+        for (String path : SourceRetrieval.inventory(root)) if (!path.endsWith(".md")
+                && !path.startsWith("atf-governance/") && !path.startsWith("atf-rag/")) inputs.add(path);
+        for (String module : java.util.List.of("atf-core", "atf-api", "atf-ui", "atf-playwright", "atf-selenium",
+                "atf-reporting", "atf-junit", "atf-shop", "atf-tests")) {
+            Path resources = root.resolve(module + "/src/main/resources");
+            if (Files.isDirectory(resources)) try (var files = Files.walk(resources)) {
+                files.filter(Files::isRegularFile).forEach(file -> inputs.add(root.relativize(file).toString().replace('\\', '/')));
+            }
+        }
+        inputs.add("lib/library-provenance.json");
+        var provenance = JsonEvidence.read(Files.readString(EvidenceFiles.resolve(root, "lib/library-provenance.json")));
+        for (var library : provenance.path("libraries")) for (String kind : java.util.List.of("jar", "pom")) {
+            String path = library.path(kind).asText(); EvidenceFiles.resolve(root, path); inputs.add(path);
+        }
+        return Set.copyOf(inputs);
+    }
+}

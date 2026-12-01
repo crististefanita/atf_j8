@@ -61,3 +61,18 @@ mvn -B -ntp -Pui '-Dui.engine=playwright' '-Dui.browser.binary=<browser-file>' v
 ```
 
 </details>
+
+## Application fixtures
+
+[practice-shop.properties](../config/practice-shop.properties) separates application fixtures from browser settings. Missing or unknown keys reject preparation before navigation.
+
+| Family | Values | Contract |
+|---|---|---|
+| shop.api.url | HTTPS API origin | No credentials, query, fragment or service path |
+| shop.product.name / shop.quantity | Pliers / 2 | Explicit product and quantity 1..99 |
+| shop.payment.method | Cash on Delivery | Only the selected demo method |
+| shop.guest.* | Synthetic email and names | Configured test data, no real identities |
+| shop.billing.* | Country, postal code, number, street, city and state | Fill after asynchronous lookup settles |
+| shop.account.file | config/practice-shop-account.local.properties | Project-relative and Git-ignored; independent of test ordering |
+
+[Explicit preparation](PracticeShop.md) creates the existing account once. New-account registration remains a UI action in its scenario. No workspace path belongs in maintained defaults.

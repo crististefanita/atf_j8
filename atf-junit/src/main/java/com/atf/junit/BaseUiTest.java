@@ -13,6 +13,7 @@ public abstract class BaseUiTest {
     UiTestExtension.Invocation invocation;
 
     protected UiEngine openEngine(RunConfiguration configuration) { return UiEngines.open(configuration); }
+    protected void prepareScenario() { }
     protected final UiActions ui() { return current().actions; }
     protected final URI baseUrl() { return current().configuration.baseUrl(); }
 

@@ -1,0 +1,59 @@
+package com.atf.api;
+
+import java.net.URI;
+import java.time.Duration;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
+
+public final class ApiEvidenceTest {
+    @Test public void duplicateTrailingAndOversizedJsonCannotBecomeTrustedEvidence() {
+        for (String invalid : new String[]{"{\"status\":200,\"status\":500}", "{} {}", "[".repeat(70) + "]".repeat(70), "x".repeat(262_145)})
+            Assertions.assertThrows(IllegalArgumentException.class, () -> JsonEvidence.read(invalid));
+        Assertions.assertEquals(200, JsonEvidence.read("{\"status\":200}").path("status").asInt());
+        Assertions.assertTrue(JsonEvidence.read(JsonEvidence.sanitized("not JSON")).has("capture"));
+        Assertions.assertEquals("", JsonEvidence.sanitized(null), "Absent HTTP body must not become fabricated JSON");
+    }
+
+    @Test public void privateFieldsAreRemovedRecursivelyWithoutChangingBusinessIdentity() {
+        String raw = "{\"password\":\"private-value\",\"guest_email\":\"person@example.test\",\"billing_street\":\"private street\","
+                + "\"data\":[{\"access_token\":\"token-value\",\"name\":\"Pliers\",\"product_id\":\"product-a\"}]}";
+        String safe = JsonEvidence.sanitized(raw);
+        for (String privateValue : new String[]{"private-value", "person@example.test", "private street", "token-value"}) Assertions.assertFalse(safe.contains(privateValue));
+        Assertions.assertEquals("Pliers", JsonEvidence.read(safe).path("data").get(0).path("name").asText());
+        Assertions.assertEquals("product-a", JsonEvidence.read(safe).path("data").get(0).path("product_id").asText());
+    }
+
+    @Test public void aLateResponseCannotCrossARequestStartFenceOrAnOriginBoundary() {
+        var journal = new TrafficJournal(URI.create("https://api.example.test"), 4);
+        var old = journal.request("POST", "https://api.example.test/invoices", "{\"cart_id\":\"old\"}");
+        long fence = journal.marker();
+        var current = journal.request("POST", "https://api.example.test/invoices", "{\"cart_id\":\"current\"}");
+        journal.complete(current, 201, "{\"id\":\"current\"}"); journal.complete(old, 201, "{\"id\":\"old\"}");
+        Assertions.assertEquals(1, journal.since(fence).size());
+        Assertions.assertTrue(journal.since(fence).getFirst().requestJson().contains("current"));
+        for (String outside : new String[]{"https://api.example.test.attacker.invalid/invoices", "http://api.example.test/invoices",
+                "https://api.example.test:8443/invoices", "https://person@api.example.test/invoices"})
+            Assertions.assertNull(journal.request("POST", outside, "{}"));
+        Assertions.assertEquals(fence + 1, journal.marker());
+    }
+
+    @Test public void boundedWindowsRejectLostEvidenceAndKeepPublicQueryIdentity() {
+        var journal = new TrafficJournal(URI.create("https://api.example.test"), 1);
+        var first = journal.request("GET", "https://api.example.test/products/search?q=Pliers&token=private-value", null);
+        journal.complete(first, 200, "{}");
+        var captured = journal.since(0).getFirst();
+        Assertions.assertTrue(captured.url().toString().contains("q=Pliers"));
+        Assertions.assertFalse(captured.url().toString().contains("private-value"));
+        journal.complete(journal.request("GET", "https://api.example.test/products/next", null), 200, "{}");
+        Assertions.assertThrows(IllegalStateException.class, () -> journal.since(0));
+        Assertions.assertEquals(1, journal.since(first.sequence()).size());
+        Assertions.assertThrows(IllegalArgumentException.class, () -> new TrafficJournal(URI.create("https://api.example.test"), 0));
+    }
+
+    @Test public void serviceAdmissionRejectsUnsafeTargetsBeforeSendingAnything() {
+        Assertions.assertThrows(IllegalArgumentException.class, () -> new ApiClient(URI.create("http://api.example.test"), Duration.ofSeconds(1)));
+        var client = new ApiClient(URI.create("https://api.example.invalid"), Duration.ofSeconds(1));
+        for (String path : new String[]{"https://other.invalid/users", "//other.invalid/users", "/users#fragment", "\\users"})
+            Assertions.assertThrows(IllegalArgumentException.class, () -> client.post(path, JsonEvidence.object()));
+    }
+}

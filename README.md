@@ -15,7 +15,7 @@ the explicit filename `extent-report.html`.
 
 | Perspective | What ATF owns | Proof boundary |
 |---|---|---|
-| Business | One neutral catalog scenario and explicit expected/observed comparisons | The consumer comparison decides acceptance |
+| Business | Six neutral application scenarios with explicit expected/observed comparisons | The consumer comparison decides acceptance |
 | Runtime | JUnit lifecycle plus the selected Playwright or Selenium provider | Provider mechanics remain behind the neutral UI contract |
 | Reporting | A published Reporting adapter and a stable Extent artifact | `GIVEN → WHEN → THEN → RESULT`, with the original HTML inspected after closure |
 
@@ -77,7 +77,7 @@ evidence. Versions below follow the selected project and publication POMs.
 | Mermaid | Markdown | Architecture and evidence-flow diagrams | [Practices](docs/BestPractices.md) |
 
 Maven's installed runtime is environment-specific. Java 21 is the project's
-compilation target. Jackson, FreeMarker and Jsoup are consumed transitively
+compilation target. Jackson is also declared by atf-api; FreeMarker and Jsoup are consumed
 through the published Reporting pair. UI settings use
 [properties](config/atf.properties); reporting policy uses [YAML](config/atf.yaml).
 
@@ -90,19 +90,25 @@ through the published Reporting pair. UI settings use
 | Module | Owns | Start here |
 |---|---|---|
 | atf-core | Immutable configuration, comparisons and neutral evidence | [Core](atf-core/README.md) |
+| atf-api | Bounded JSON, redaction and passive traffic | [API](atf-api/README.md) |
 | atf-ui | Engine SPI, provider selection and audited actions | [UI](atf-ui/README.md) |
 | atf-playwright | Playwright browser lifecycle and mechanics | [Playwright](atf-playwright/README.md) |
 | atf-selenium | WebDriver browser lifecycle and mechanics | [Selenium](atf-selenium/README.md) |
 | atf-reporting | Consumer adapter to the published renderer | [Reporting](atf-reporting/README.md) |
 | atf-junit | JUnit invocation, outcome and cleanup ownership | [JUnit](atf-junit/README.md) |
-| atf-tests | Application pages and the shared catalog example | [Application checks](atf-tests/README.md) |
+| atf-shop | Application stages and validation | [Shop](atf-shop/README.md) |
+| atf-rag | Cited context and evidence admission | [RAG](atf-rag/README.md) |
+| atf-tests | Shared catalog and purchase test entry points | [Application checks](atf-tests/README.md) |
 | atf-governance | Source, artifact and documentation controls | [Governance](atf-governance/README.md) |
 
 ## Run the same scenario
 
-The catalog example opens a product and checks its identity and detail action.
-It reads the public demo without creating accounts or changing product data.
-The same source method runs with either configured engine.
+The catalog check preserves product identity. Five purchase scenarios retain
+the reference intent: guest UI+API, UI-only, consolidated UI flow, new account
+and existing account. The same source runs on both engines.
+
+[Application contract](docs/PracticeShop.md) explains synthetic data and account
+preparation; [RAG review](docs/RAG.md) evaluates RAG and ATF quality from evidence.
 
 <details>
 <summary>Default checks and explicit browser runs</summary>
@@ -115,8 +121,8 @@ mvn -B -ntp -Pui '-Dui.engine=playwright' verify
 mvn -B -ntp -Pui '-Dui.engine=selenium' verify
 ```
 
-Default checks exercise components and governance. The ui profile adds the real
-browser example. [Testing](docs/Testing.md) explains prerequisites and proof limits.
+Default checks exercise components and governance. The ui profile adds the six real
+browser scenarios. [Testing](docs/Testing.md) explains prerequisites and proof limits.
 
 </details>
 

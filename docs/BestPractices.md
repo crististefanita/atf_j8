@@ -99,3 +99,14 @@ The [source controls](../atf-governance/README.md),
 [edition audit](../atf-governance/src/main/java/com/atf/governance/TranslationRules.java)
 and [report components](../atf-reporting/src/test/java/com/atf/reporting/ReportAdapterTest.java)
 protect different boundaries. None alone certifies the entire project.
+
+## Scenario transfer and grounded review
+
+- Transfer checkpoint meaning and independent oracles before runner syntax.
+- Keep the same test and stages on both engines; isolate mechanics in providers.
+- Separate explicit fixture preparation from evidence of requests observed in the browser.
+- Never replay a mutation to obtain a more convenient response. Preserve the cause and unsuccessful evidence.
+- Cite live source by path, digest and lines; reassess when retrieved bytes change.
+- Evaluate RAG and ATF quality with explicit limits. A score replaces neither evidence nor an active ToDo.
+
+The [application contract](PracticeShop.md) and [RAG process](RAG.md) define concrete responsibilities.

@@ -18,6 +18,18 @@ import org.junit.platform.launcher.listeners.SummaryGeneratingListener;
 import org.junit.platform.launcher.listeners.TestExecutionSummary;
 
 public final class JUnitAdapterTest {
+    @Test public void scenarioSetupFailurePreservesItsCauseAndReleasesTheAcquiredBrowser() throws Exception {
+        RecordingPort.closed = 0; RecordingPort.rejectCleanup = true;
+        LifecycleFixtures.ScenarioSetupProbe.original = new IllegalStateException("scenario preparation failed");
+        LifecycleFixtures.ScenarioSetupProbe.bodyExecuted = false;
+        var observed = execute(LifecycleFixtures.ScenarioSetupProbe.class, false);
+        Assertions.assertEquals(1, observed.getTestsFailedCount());
+        var failure = observed.getFailures().getFirst().getException();
+        Assertions.assertSame(LifecycleFixtures.ScenarioSetupProbe.original, failure);
+        Assertions.assertFalse(LifecycleFixtures.ScenarioSetupProbe.bodyExecuted);
+        Assertions.assertEquals(1, RecordingPort.closed);
+        Assertions.assertTrue(java.util.Arrays.stream(failure.getSuppressed()).anyMatch(row -> row.getMessage().equals("component close failure")));
+    }
     @Test public void anAbortedBrowserInitializationCannotDisguiseSetupFailureAsSkip() throws Exception {
         RecordingPort.closed = 0; RecordingPort.rejectCleanup = false;
         LifecycleFixtures.AbortedSetupProbe.original = new org.opentest4j.TestAbortedException("initialization abort");

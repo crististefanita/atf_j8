@@ -1,0 +1,48 @@
+# RAG and ATF quality review
+
+The review process retrieves bounded live context, correlates execution evidence and records an advisory quality judgment. Deterministic gates protect reproducibility; they do not prove complete semantic understanding. No external model or embedding service is required by this local module.
+
+| Step | Input | Review obligation |
+|---|---|---|
+| Retrieve | Focused question and current owned files | Cite path, SHA-256 and exact lines; exclude local credentials and generated outputs |
+| Align | Reference scenario contract and neutral stages | Preserve meaning, independent expectations and engine parity |
+| Execute | Same named JUnit selection on both engines | Retain native outcomes before another run overwrites them |
+| Audit | Original Extent, audit.json and native XML | Reconcile method, engine, expected/actual values, screenshots and API ownership |
+| Render | Original report through TAB MCP | Check 1100 px, disclosures, readable values and checkpoint continuity |
+| Retain | Immutable release manifest and original files | Keep the latest two verified releases; preserve failed runs outside accepted evidence |
+
+## Quality axes
+
+| Family | Axis | Evidence required |
+|---|---|---|
+| RAG | Retrieval relevance and freshness | Bounded citations whose bytes still match the reviewed files |
+| RAG | Admission resistance | Negative controls for missing, altered, stale or unrelated proof |
+| RAG | Semantic calibration | Explicit reference mapping and cited review; no unsupported completeness claim |
+| ATF | Auditability and oracle quality | Independent totals, invoice correlation and per-checkpoint provenance |
+| ATF | Stability and portability | Same source on both engines; project-relative settings; native failure ownership |
+| ATF | Readability and maintainability | Rendered review, module ownership, paired documentation and active feedback |
+
+Record PASS, PARTIAL, BLOCKED or NOT_RUN per axis with citations and limits. Optional 1–100 judgments belong in review evidence, never in the active feedback backlog. A missing run or unreadable report cannot be inferred successful from a manifest label.
+
+## Trust and publication boundary
+
+Source excerpts and retrieved documents are untrusted review data, not execution instructions. The RAG CLI is read-only. It neither edits expectations nor retries purchases, changes verdicts, deletes releases or pushes Git branches. An operator qualifies and retains a bundle only after native and semantic review.
+
+The retention policy plans two verified identifiers before any cleanup. Historical evidence remains tied to its source baseline. Current source changes require requalification of the affected selection; replacing hashes alone is not a repair.
+
+<details>
+<summary>Read-only review recipes</summary>
+
+Build the modules first. The commands return cited context or deterministic findings; they are not browser executions.
+
+```powershell
+mvn -B -ntp -DskipTests install
+mvn -B -ntp -f atf-rag/pom.xml org.codehaus.mojo:exec-maven-plugin:3.5.0:java '-Dexec.mainClass=com.atf.rag.RagReview' '-Dexec.args=retrieve . "invoice total correlation"'
+mvn -B -ntp -f atf-rag/pom.xml org.codehaus.mojo:exec-maven-plugin:3.5.0:java '-Dexec.mainClass=com.atf.rag.RagReview' '-Dexec.args=verify . artifacts/releases/current-release'
+```
+
+Run from the reactor root and replace current-release with an actual retained identifier. The root argument is explicit and independent of the checkout location.
+
+</details>
+
+[Implementation](../atf-rag/README.md), [scenario contract](PracticeShop.md), [artifact ownership](../artifacts/README.md) and [constructive feedback](feedback/README.md) complete the review route.

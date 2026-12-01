@@ -10,11 +10,18 @@ import org.xml.sax.InputSource;
 
 /** Checks declared production edges, including scopes that an import scan cannot observe. */
 public final class MavenRules {
-    private static final Map<String,List<String>> EDGES = Map.of(
-            "atf-core", List.of(), "atf-ui", List.of("atf-core"),
-            "atf-playwright", List.of("atf-ui"), "atf-selenium", List.of("atf-ui"),
-            "atf-reporting", List.of("atf-core"), "atf-junit", List.of("atf-ui", "atf-reporting"),
-            "atf-tests", List.of("atf-ui"), "atf-governance", List.of("atf-core"));
+    private static final Map<String,List<String>> EDGES = Map.ofEntries(
+            Map.entry("atf-core", List.of()),
+            Map.entry("atf-api", List.of("atf-core")),
+            Map.entry("atf-ui", List.of("atf-core", "atf-api")),
+            Map.entry("atf-playwright", List.of("atf-ui")),
+            Map.entry("atf-selenium", List.of("atf-ui")),
+            Map.entry("atf-reporting", List.of("atf-core")),
+            Map.entry("atf-junit", List.of("atf-ui", "atf-reporting")),
+            Map.entry("atf-shop", List.of("atf-ui")),
+            Map.entry("atf-rag", List.of("atf-api", "atf-reporting")),
+            Map.entry("atf-tests", List.of("atf-ui")),
+            Map.entry("atf-governance", List.of("atf-core")));
     private MavenRules() { }
 
     public static List<BoundaryRules.Finding> runnerMemory(String xml) throws Exception {

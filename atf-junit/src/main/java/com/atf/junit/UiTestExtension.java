@@ -28,13 +28,15 @@ public final class UiTestExtension implements BeforeAllCallback, BeforeEachCallb
                 key -> new ClassRun(new ReportRun(RunConfiguration.load(), context.getRequiredTestClass().getSimpleName())), ClassRun.class);
         var run = holder.run;
         var report = run.openCase(context.getRequiredTestClass().getSimpleName(),
-                context.getRequiredTestClass().getPackageName(), context.getDisplayName());
+                context.getRequiredTestClass().getPackageName(), context.getDisplayName(), context.getRequiredTestMethod().getName());
         var current = new Invocation(run.configuration(), report);
         test.invocation = current;
         try {
             current.engine = test.openEngine(current.configuration);
             current.actions = new UiActions(current.engine, report, current.configuration.timeout());
-            report.ready(current.engine.description());
+            report.beginSetup(current.engine.description());
+            test.prepareScenario();
+            report.ready();
         } catch (RuntimeException | Error failure) {
             Throwable primary = failure instanceof TestAbortedException
                     ? new IllegalStateException("UI-SETUP: Browser initialization was aborted before a valid session existed", failure) : failure;

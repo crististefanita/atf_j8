@@ -11,6 +11,10 @@ flowchart LR
     Core["atf-core\nsettings and comparisons"] --> UI["atf-ui\nneutral contract"]
     UI --> Providers["Playwright / Selenium\nprovider mechanics"]
     Tests["atf-tests\napplication checks"] --> UI
+    Tests --> Shop["atf-shop"]
+    Shop --> UI
+    UI --> API["atf-api"]
+    RAG["atf-rag"] --> API
     JUnit["atf-junit\nlifecycle adapter"]
     Reporting["atf-reporting\nconsumer adapter"]
     Tests --> JUnit
@@ -92,3 +96,5 @@ closes and inspects HTML against the source-authored phase/comparison inventory.
 UI cards never require invented HTTP evidence.
 
 Application page helpers depend only on the neutral UI module. JUnit composition and both browser providers are test-scoped dependencies of the application module; each provider and the reporting adapter keep their own component checks.
+
+Shop stages own application routes and independent expectations. Providers observe the same browser traffic through a neutral journal; they never replay mutations. RAG reads context and evidence without becoming a runtime dependency of application tests.

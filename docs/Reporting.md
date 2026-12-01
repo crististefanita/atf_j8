@@ -115,3 +115,18 @@ although the page width fits. This is tracked as F-035 in
 the shared renderer owner must repair the responsive table contract.
 
 </details>
+
+## Passive UI and API correlation
+
+UI+API checkpoints attach requests and responses observed in the same browser. Validations retain status, product and cart identity, quantity, invoice and independent total. UI-only variants never invent HTTP evidence.
+
+| Evidence | Ownership | Check |
+|---|---|---|
+| UI | Expected/actual values and full capture | Comparison in authored checkpoint order |
+| API | Passive exchanges with private fields redacted | Exact origin and request-start fence |
+| audit.json | Source-event projection, method, engine and PNG digests | Reconcile named native XML and original HTML |
+| Release | Original files and pinned execution inputs | RAG admission before retention |
+
+The published inspector checks common structure and the simple UI profile. Its profile does not fully describe the nested UI+API container; the adapter complements it on the original HTML with checkpoint ownership, cardinality, cells and PNG digests. A negative control rejects an API total mismatch even when UI passes.
+
+[RAG review](RAG.md) keeps this limit explicit. DOM inspection does not replace visual review at 1100 px in TAB MCP.

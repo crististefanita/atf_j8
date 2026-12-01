@@ -8,7 +8,7 @@ flowchart LR
     Case["Shared business test"] --> Choice{"ui.engine"}
     Choice --> PW["Playwright"]
     Choice --> SE["Selenium"]
-    PW --> Site["Public catalog"]
+    PW --> Site["Practice Shop demo"]
     SE --> Site
     Site --> Facts["Observed state"]
     Facts --> Verdict["Expected / actual"]
@@ -40,7 +40,7 @@ the business verdict; an explicit comparison does.
 | Application | The selected product retains its identity | The same method on each real browser provider |
 | Artifact | The published evidence remains readable and truthful | Original DOM, viewport PNGs and browser interaction |
 
-## One application scenario
+## Catalog scope and purchase scope
 
 [CatalogUiIT](../atf-tests/src/test/java/com/atf/tests/ui/CatalogUiIT.java) has no
 engine branch. Its [page helpers](../atf-tests/src/main/java/com/atf/tests/ui)
@@ -88,7 +88,7 @@ must remain visible independently of body comparisons.
 ## Interpret the result
 
 - Default verify selects component and governance checks. The ui profile adds
-  the existing catalog scenario through the configured engine.
+  all six application methods through the configured engine.
 - Expected negative controls may produce inner FAIL diagnostics. Their enclosing
   tests verify the original cause and the native JUnit outcome.
 - A skipped invocation remains distinct from failure. A cleanup-only failure or
@@ -101,7 +101,7 @@ The [reporting contract](Reporting.md) explains checkpoint ownership, the shared
 
 [Best practices](BestPractices.md) covers readable intent, independent expected
 values and constructive negative controls. Module owners keep their component
-tests; the application module keeps the common business scenario and page helpers.
+tests; the application module keeps the common test entry points; Shop owns reusable purchase stages.
 
 <details>
 <summary>Preparation and execution recipes</summary>
@@ -133,3 +133,18 @@ both native records. An unavailable public deployment is a failed acceptance;
 preserve its evidence and original expectation.
 
 </details>
+
+## Complete application selection
+
+The catalog check remains read-only. Five [purchase scenarios](PracticeShop.md) add synthetic demo orders while keeping UI-only and UI+API policies distinct. Every method is shared by both engines; business stages contain no engine branch.
+
+| Group | Responsibility | Limit |
+|---|---|---|
+| Catalog | Product identity and visible purchase action | Does not establish a completed purchase |
+| Guest | UI+API, UI checkpoints or consolidated flow | Same intent with distinct evidence policies |
+| Accounts | New and existing account, sign-in in SETUP | Explicit existing-account preparation precedes execution |
+| RAG | Cited context, selection and RAG/ATF quality | Advisory review; no verdict changes |
+
+Both engines require the same configured product, quantity, payment method and independent total. Generated identifiers and timings may differ. Named native XML, audit.json and original HTML stay together; a test count alone does not establish parity.
+
+Prepare the account using the [application contract](PracticeShop.md) before the ui profile. The [RAG process](RAG.md) checks source and evidence before retention.
