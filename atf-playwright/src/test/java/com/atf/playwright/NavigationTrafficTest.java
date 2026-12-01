@@ -49,6 +49,27 @@ public final class NavigationTrafficTest {
                 "TRAFFIC-NAVIGATION: Repair hint: dispatch through the owned browser session and detach it once; never evaluate page readiness to pump passive events.");
     }
 
+    @Test public void aNavigationInvalidatedReadIsAbsentWithoutRetryingActionsOrMaskingOtherFailures() {
+        int[] reads = {0};
+        var terminal = new com.microsoft.playwright.PlaywrightException("Target page, context or browser has been closed");
+        var page = port(Page.class, (proxy, method, args) -> {
+            if (!method.getName().equals("evaluate")) throw new AssertionError("Only one read is allowed per observation");
+            return switch (++reads[0]) {
+                case 1 -> throw new com.microsoft.playwright.PlaywrightException(
+                        "Execution context was destroyed, most likely because of a navigation");
+                case 2 -> java.util.Map.of("text", "My account", "visible", true, "enabled", true,
+                        "count", 1, "width", 100, "height", 24);
+                default -> throw terminal;
+            };
+        });
+        var engine = new PlaywrightEngine(null, null, null, page, 1000);
+        Assertions.assertEquals(com.atf.core.ElementState.absent(), engine.observe("h1"));
+        Assertions.assertEquals(1, reads[0], "DOM-NAVIGATION: Repair hint: defer a fresh read to the caller's existing bounded wait; never replay an action.");
+        Assertions.assertEquals("My account", engine.observe("h1").text());
+        Assertions.assertSame(terminal, Assertions.assertThrows(com.microsoft.playwright.PlaywrightException.class, () -> engine.observe("h1")));
+        Assertions.assertEquals(3, reads[0]);
+    }
+
     private static <T> T port(Class<T> type, java.lang.reflect.InvocationHandler handler) {
         return type.cast(Proxy.newProxyInstance(type.getClassLoader(), new Class<?>[]{type}, handler));
     }

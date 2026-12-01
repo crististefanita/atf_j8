@@ -56,3 +56,5 @@ Distribuirea evenimentelor pasive folosește o citire CDP la nivelul browser-ulu
 Adaptorul citește răspunsurile finalizate dintr-un buffer CDP durabil și limitat prin [contractul Network](https://chromedevtools.github.io/devtools-protocol/tot/Network/#method-enable). Evită așteptarea sincronă a corpului în callback-urile de răspuns. Buffer-ele lipsă rămân lacune explicite de captură; nicio autentificare repetată nu reconstruiește schimbul original. Controalele de componentă acoperă păstrarea, redactarea și citirile respinse.
 
 Citirea URL-ului distribuie mai întâi evenimentele de navigare aflate în coadă. Metadata memorată de SDK nu poate ține artificial o așteptare pe ruta veche; o probă de componentă verifică această tranziție fără evaluarea contextului JavaScript al paginii.
+
+O citire DOM invalidată de navigare întoarce o observație absentă o singură dată. Bugetul existent al apelantului permite o citire ulterioară; nicio acțiune nu este repetată. Închiderea browser-ului și celelalte erori de evaluare se propagă nemodificate, conform [controalelor de navigare](src/test/java/com/atf/playwright/NavigationTrafficTest.java).

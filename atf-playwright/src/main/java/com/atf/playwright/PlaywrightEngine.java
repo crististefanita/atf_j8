@@ -35,7 +35,15 @@ final class PlaywrightEngine implements UiEngine {
     @Override public void fill(String css, String value) { page.locator(css).first().fill(value); }
     @Override public String text(String css) { var locator = page.locator(css).first(); locator.waitFor(); return locator.innerText().strip(); }
     @Override public void select(String css, String label) { page.locator(css).first().selectOption(new com.microsoft.playwright.options.SelectOption().setLabel(label)); }
-    @Override public ElementState observe(String css) { return DomSnapshot.from((java.util.Map<?,?>)page.evaluate(DomSnapshot.SCRIPT, css)); }
+    @Override public ElementState observe(String css) {
+        try { return DomSnapshot.from((java.util.Map<?,?>)page.evaluate(DomSnapshot.SCRIPT, css)); }
+        catch (com.microsoft.playwright.PlaywrightException failure) {
+            // Navigation can invalidate this single read; the caller owns any bounded observation wait.
+            if (failure.getMessage() != null && failure.getMessage().contains(
+                    "Execution context was destroyed, most likely because of a navigation")) return ElementState.absent();
+            throw failure;
+        }
+    }
     @Override public void captureTraffic(URI origin) {
         if (traffic != null) throw new IllegalStateException("Traffic capture is already active");
         traffic = new TrafficJournal(origin, 128);
