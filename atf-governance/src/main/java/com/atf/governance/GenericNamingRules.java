@@ -11,7 +11,8 @@ public final class GenericNamingRules {
 
     public static List<BoundaryRules.Finding> inspect(String path, String text) {
         var findings = new ArrayList<BoundaryRules.Finding>();
-        for (String subject : List.of(path, text)) {
+        String identityText = path.endsWith(".md") ? text.replaceAll("https?://[^\\s)]+", "") : text;
+        for (String subject : List.of(path, identityText)) {
             var match = NUMBERED.matcher(subject);
             if (match.find()) findings.add(new BoundaryRules.Finding("GENERIC-IDENTITY", path, match.group(),
                     "Use com.atf.<owner>, com.atf Maven coordinates and generic document titles. Keep checkout identity outside reusable sources; preserve third-party publication provenance."));

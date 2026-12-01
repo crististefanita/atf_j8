@@ -21,6 +21,7 @@ reject an altered input and accept its actual repair.
 | DOC-PAIR / DOC-TRANSLATION | EN/RO document correspondence | Preserve paths, commands and link targets while translating narrative |
 | RUNNER-JUPITER / RUNNER-OWNER | One runner and a bounded lifecycle adapter | Use Jupiter annotations; keep its API in atf-junit and engines/launchers in test scope |
 | IMPORT-EXPLICIT | Visible Java dependencies | Replace wildcard imports with the types actually used |
+| JUNIT-MEMORY | A bounded native test JVM | Keep one effective heap limit of 128m..512m, one fork and an actual native memory check |
 | DOC-DIAGRAM-RELATIONS / DOC-REFERENCES | Meaningful diagrams and source trace | Keep two distinct real relationships, a local legend and a closed source-reference disclosure |
 
 ## Reviewed practices

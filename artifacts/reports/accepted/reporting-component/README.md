@@ -10,10 +10,10 @@ JAR. The source test, native receipt and independent artifact inspection remain
 the authority; this HTML is a readable evidence copy.
 
 Authoritative references are the [component test](../../../../atf-reporting/src/test/java/com/atf/reporting/ReportAdapterTest.java)
-and the [reporting contract](../../../../docs/Reporting.md). A native Surefire
-receipt is produced under `target` during verification; it is intentionally not
-embedded in this snapshot.
+and the [reporting contract](../../../../docs/Reporting.md). The original
+[native XML](native-results.xml) is retained alongside the selected HTML.
 
-The [verification receipt](verification.json) binds the selected HTML and source
-test bytes to the Jupiter component results. Governance rejects stale digests.
+The [verification receipt](verification.json) binds the HTML, native XML, test
+and owned runtime sources to the Jupiter component results. Governance rejects
+stale digests. Successful cleanup is visible as an explicit release step.
 This snapshot was regenerated with Reporting 1.0.0-j27 on 2026-12-01.

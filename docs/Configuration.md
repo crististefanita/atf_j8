@@ -20,8 +20,15 @@ Relative paths resolve from the captured project root. Relative output cannot
 escape it through parent traversal. The optional atf.project.root JVM property
 selects that root explicitly when launching outside its hierarchy.
 
-Browser SDK calls and navigation observations have bounded per-call waits; this
-is not a whole-suite deadline. Each validation captures a complete viewport PNG.
+| Boundary | Budget |
+|---|---|
+| Playwright launch | Captured UI timeout |
+| Selenium service startup and connection establishment | Captured UI timeout |
+| Normal UI observations | Captured UI timeout |
+| Selenium transport read, including session creation and quit | SDK read budget; independent of the action timeout |
+| Entire setup callback or OS process termination | No whole-callback deadline is claimed |
+
+Each validation captures a complete viewport PNG.
 The [Reporting configuration](../atf.yaml) preserves the 240-character preview;
 full comparisons reach the library before presentation.
 
@@ -40,12 +47,12 @@ mvn -B -ntp -Pui '-Dui.engine=selenium' '-Dui.browser.binary=<browser-file>' '-D
 
 Keep machine-specific paths in local overrides, never in maintained defaults.
 
-When reusing an existing Chromium binary, skip automatic SDK downloads in that
-shell and pass the binary explicitly. Browser preparation precedes the UI
-operation timeout; that timeout does not bound SDK installation.
+Playwright tests require prepared browser binaries. The provider disables
+automatic browser installation only for its owned driver process; it does not
+change the shell environment. Prepare Chromium with the command in
+[testing](Testing.md), or supply an existing binary explicitly.
 
 ```powershell
-$env:PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD='1'
 mvn -B -ntp -Pui '-Dui.engine=playwright' '-Dui.browser.binary=<browser-file>' verify
 ```
 

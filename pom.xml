@@ -21,6 +21,7 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <atf.reporting.version>1.0.0-j27</atf.reporting.version>
     <junit.version>5.13.4</junit.version>
+    <atf.test.heap.max>512m</atf.test.heap.max>
   </properties>
   <dependencyManagement>
     <dependencies>
@@ -118,6 +119,9 @@
           <version>3.5.3</version>
           <configuration>
             <failIfNoTests>true</failIfNoTests>
+            <argLine>-Xms64m -Xmx${atf.test.heap.max} -XX:MaxMetaspaceSize=192m</argLine>
+            <forkCount>1</forkCount>
+            <reuseForks>true</reuseForks>
             <systemPropertyVariables>
               <atf.project.root>${maven.multiModuleProjectDirectory}</atf.project.root>
             </systemPropertyVariables>

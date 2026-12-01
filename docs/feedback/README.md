@@ -81,6 +81,9 @@ durations include startup and are not performance targets.
 
 ## Engineering review — 2026-12-01
 
+The review below records the previous increment; the new stability review
+follows it with separately observed timing and rendering limits.
+
 | Axis | Score / 100 | Reviewed basis |
 |---|---|---|
 | JUnit migration | 97 | Native failure/abort/disabled/repeated lifecycle controls and the existing method on both engines |
@@ -92,3 +95,64 @@ durations include startup and are not performance targets.
 
 Scores are engineering judgments on the reviewed evidence. Passing structural
 checks does not certify every diagram's rendered readability or all business behavior.
+
+## Startup, lifecycle and audit review
+
+| ID | Finding and repair | Status | Acceptance |
+|---|---|---|---|
+| F-030 | The native duration concealed setup, body and teardown costs; default forks could each reserve a 2.24 GiB maximum heap | CLOSED | Preserve phase timing; bound each test fork to 512 MiB and one fork, with a native memory gate and negative controls |
+| F-031 | Browser acquisition could install SDK browsers and ignore the action budget at launch/transport boundaries | CLOSED | Require prepared Playwright browsers; bound launch, driver service and connection establishment; preserve the SDK read budget for session creation/quit |
+| F-032 | Aborted browser initialization could become a native SKIP despite failed setup evidence | CLOSED | Native launcher rejects initialization abort as failure while preserving its cause; consumer assumptions after initialization remain aborts |
+| F-033 | The product helper name implied one identity assertion but also verified route and purchase action | CLOSED | Name the cohesive detail contract clearly; preserve the same method, four comparisons, neutral providers and concise business test |
+| F-034 | Successful teardown had timing but no explicit completed browser-release observation | CLOSED | Publish release only after successful owned close; retain original cleanup failures and separate reporter diagnostics |
+| F-035 | At 1100 px the inner Actions table scrolls horizontally in the selected renderer | OPEN — PRODUCER | Reproduced through read-only Debug UI in TAB MCP; retain complete evidence and route responsive table repair to the published renderer owner |
+
+Observed baseline in the accepted Playwright report: SETUP 107.511 s,
+TEST BODY 13.464 s and TEARDOWN 116.329 s. Body capture/publication were
+separately reported as 5.711 s/6.925 s. These values establish where time was
+spent; they do not prove that heap sizing alone caused the delay.
+
+At 1100 px the page itself fits, but the action table is 456 px wide inside a
+narrower disclosure and shows a scrollbar. The console had no errors. No
+renderer CSS fork, hidden comparison or shortened source value is accepted as
+a repair. The display review is independent of passing application acceptance.
+
+## Current increment evidence
+
+Verification covers 51 distinct component/governance tests and the one existing
+application method per engine. The 22 governance checks run in both editions;
+the paired document audit preserves the same 21 maintained Markdown paths.
+
+| Engine | Previous native duration | New native duration | New SETUP / BODY / TEARDOWN |
+|---|---|---|---|
+| Playwright | 257.169 s | 59.975 s | 36.909 / 3.244 / 20.922 s |
+| Selenium | 80.232 s | 58.119 s | 12.498 / 9.022 / 31.189 s |
+
+Each engine executed the same existing method with four passed comparisons and
+no skips. Native and phase durations have different measurement boundaries;
+one observed run does not establish repeatable performance or a single cause.
+Selenium shutdown remains about 31 s and must stay visible.
+
+An intermediate Selenium run failed during quit when the 20 s action budget
+also constrained the transport read. The repair preserves the SDK read budget,
+separate from UI observations. A component probe prevents that coupling from
+returning; the failure was not converted into PASS, skip or automatic retry.
+
+Accepted bundles retain original HTML/XML and owned runtime source digests.
+Visual review uses TAB MCP exclusively with the separate read-only inspector.
+At 1100 px the 456 px action table exceeds its approximately 440 px container.
+F-035 remains open; functional acceptance does not qualify the entire renderer.
+
+| Axis | Score / 100 | Basis and limit |
+|---|---|---|
+| JUnit lifecycle | 98 | Native cause, initialization abort and release checked through the launcher |
+| Reporting auditability | 98 | Independent oracle, four comparisons, actual release and runtime-bound evidence |
+| Code governance | 97 | Negative controls for memory, runner, ownership and stale evidence |
+| EN/RO documentation | 96 | 21 paired paths, explicit limits and reference display contract |
+| Portability | 96 | Relative defaults, prepared browsers and external inspector without runtime dependency |
+| Operational stability | 94 | Both engines pass; one faster observation and Selenium shutdown still about 31 s |
+| Extent readability at 1100 px | 88 | Clear hierarchy and comparisons; inner Actions scrolling still present |
+
+Scores describe the reviewed scope, not the entire application or shared
+library. The next readability improvement requires a producer fix for F-035
+and a fresh visual inspection of the original artifact.

@@ -51,11 +51,14 @@ use only the shared UI contract.
 | A catalog product has a name | First visible product name |
 | Product details were reached | Current route starts with /product/ |
 | The selected name is preserved | Detail name equals the captured catalog name |
-| The detail action is available | The visible action reads Add to cart |
+| The purchase action is visible | The displayed action text reads Add to cart |
 
 The scenario reads the public catalog. It does not claim complete application
 coverage. Recording component ports isolate framework behavior; they do not
 replace the deployed application.
+
+The purchase-action comparison checks displayed text. It does not establish
+stock availability, an enabled control or a completed purchase.
 
 ## Admission before browser acquisition
 
@@ -67,7 +70,8 @@ probes preserve the original error and distinguish success, abort and failure.
 | Native event | Report outcome | Acceptance |
 |---|---|---|
 | Passed comparison and cleanup | PASS | Native invocation succeeds |
-| Intentional Jupiter abort | SKIP | Native invocation is aborted |
+| Intentional Jupiter abort after browser initialization | SKIP | Native invocation is aborted |
+| Aborted browser initialization | FAIL | Original cause is retained; no valid session was acquired |
 | Setup/body error, missing comparison or cleanup error | FAIL | Native invocation fails |
 | Disabled test | No artifact | Jupiter skips it before resource allocation |
 
@@ -75,6 +79,11 @@ JUnit Jupiter 5.13.4 and Platform 1.13.4 are aligned by the JUnit BOM.
 Surefire 3.5.3 selects the JUnit Platform provider. Component controls use a
 real launcher with recording ports; those observations describe framework
 behavior and do not establish application acceptance.
+
+Each Surefire fork has a 512 MiB maximum heap, a 192 MiB metaspace cap and
+one reused fork per module. Governance checks both the selected POM policy and
+the native heap. Run engine qualifications sequentially; startup and teardown
+must remain visible independently of body comparisons.
 
 ## Interpret the result
 

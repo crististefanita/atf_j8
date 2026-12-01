@@ -10,6 +10,12 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 public final class ProjectGovernanceTest {
+    @Test public void selectedRunnerPolicyActuallyBoundsTheNativeFork() throws Exception {
+        var findings = MavenRules.runnerMemory(Files.readString(RunConfiguration.findRoot().resolve("pom.xml")));
+        Assertions.assertTrue(findings.isEmpty(), findings.toString());
+        Assertions.assertTrue(Runtime.getRuntime().maxMemory() <= 512L * 1024 * 1024,
+                "JUNIT-MEMORY: Repair hint: run this gate in the configured bounded Surefire fork, not an unbounded JVM.");
+    }
     private static final List<String> MODULES = List.of("atf-core", "atf-ui", "atf-playwright", "atf-selenium",
             "atf-reporting", "atf-junit", "atf-tests", "atf-governance");
 
@@ -69,7 +75,8 @@ public final class ProjectGovernanceTest {
         String source = Files.readString(RunConfiguration.findRoot().resolve("atf-tests/src/test/java/com/atf/tests/ui/CatalogUiIT.java"));
         Assertions.assertFalse(source.contains("org.openqa.selenium")); Assertions.assertFalse(source.contains("com.microsoft.playwright"));
         Assertions.assertFalse(source.matches("(?s).*\\b(?:if|switch)\\s*\\(.*"), "Repair hint: put engine variation behind UiEngineProvider, not in the business test.");
-        Assertions.assertTrue(source.contains("expectSelectedName(selected)"));
+        Assertions.assertTrue(source.contains("@DisplayName") || source.contains("@org.junit.jupiter.api.DisplayName"),
+                "E2E-STORY: Repair hint: keep a concise business display name on the single shared scenario.");
     }
 
     @Test public void productionDependencyScopesAndReusableIdentitiesHaveOwnedHints() throws Exception {
@@ -173,19 +180,30 @@ public final class ProjectGovernanceTest {
         Assertions.assertEquals("COMPONENT_ONLY", receipt.path("scope").asText(),
                 "REPORT-SCOPE: Repair hint: retain the component boundary; do not promote it to application acceptance.");
         Assertions.assertFalse(receipt.path("realBrowser").asBoolean(true));
-        for (String kind : List.of("html", "source")) {
-            Path file = kind.equals("html") ? artifact : root.resolve(receipt.path("sourceTest").asText()).normalize();
+        verifySourceInputs(root, receipt, List.of("pom.xml", "atf-reporting/src/main/java/com/atf/reporting/ReportCase.java"));
+        for (String kind : List.of("html", "nativeXml", "source")) {
+            Path file = kind.equals("html") ? artifact : kind.equals("nativeXml") ? artifact.resolveSibling("native-results.xml")
+                    : root.resolve(receipt.path("sourceTest").asText()).normalize();
             Assertions.assertTrue(file.startsWith(root), "REPORT-SOURCE: Repair hint: keep source evidence project-relative.");
             String digest = java.util.HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(file)));
             Assertions.assertEquals(receipt.path(kind + "Sha256").asText(), digest,
                     "REPORT-STALE: Repair hint: regenerate the selected component artifact and its receipt from the changed source; do not retain stale evidence.");
         }
+        var componentNative = MavenRules.model(Files.readString(artifact.resolveSibling("native-results.xml"))).getDocumentElement();
+        Assertions.assertEquals("4", componentNative.getAttribute("tests"),
+                "REPORT-SCOPE: Repair hint: keep the complete native component selection beside the chosen ActionProbe HTML.");
+        for (String outcome : List.of("failures", "errors", "skipped")) Assertions.assertEquals("0", componentNative.getAttribute(outcome));
         for (String engine : List.of("playwright", "selenium")) {
             Path bundle = root.resolve("artifacts/reports/accepted/" + engine);
             var observed = new ObjectMapper().readTree(bundle.resolve("verification.json").toFile());
             Assertions.assertEquals("APPLICATION_ACCEPTANCE", observed.path("scope").asText());
             Assertions.assertEquals(engine, observed.path("engine").asText());
             Assertions.assertTrue(observed.path("realBrowser").asBoolean());
+            verifySourceInputs(root, observed, List.of("pom.xml", observed.path("sourceTest").asText(),
+                    "atf-tests/src/main/java/com/atf/tests/ui/ProductPage.java",
+                    "atf-junit/src/main/java/com/atf/junit/UiTestExtension.java",
+                    "atf-ui/src/main/java/com/atf/ui/UiActions.java",
+                    "atf-" + engine + "/src/main/java/com/atf/" + engine + "/" + (engine.equals("playwright") ? "Playwright" : "Selenium") + "Provider.java"));
             for (String kind : List.of("html", "nativeXml", "source")) {
                 Path file = kind.equals("source") ? root.resolve(observed.path("sourceTest").asText()).normalize()
                         : bundle.resolve(kind.equals("html") ? "extent-report.html" : "native-results.xml");
@@ -205,6 +223,34 @@ public final class ProjectGovernanceTest {
             var report = org.jsoup.Jsoup.parse(Files.readString(bundle.resolve("extent-report.html")));
             Assertions.assertEquals(4, report.select("#test-view table.helm-validation-table tbody > tr").size(),
                     "REPORT-COMPARISONS: Repair hint: retain the four original business comparisons in the Tests view.");
+            var rows = report.select("#test-view table.helm-validation-table tbody > tr");
+            Assertions.assertEquals(List.of("Catalog product has a name", "Product detail route",
+                    "Selected product name is preserved", "Product detail offers its purchase action"),
+                    rows.stream().map(row -> row.select("td").getFirst().text()).toList(),
+                    "REPORT-STORY: Repair hint: keep the original catalog-to-detail business evidence in its authored order.");
+            String selected = rows.get(0).select("td").get(2).text();
+            Assertions.assertFalse(selected.isBlank());
+            Assertions.assertTrue(rows.get(1).select("td").get(2).text().startsWith("/product/"));
+            Assertions.assertEquals(selected, rows.get(2).select("td").get(1).text(),
+                    "REPORT-ORACLE: Repair hint: use the catalog observation as the independent expected detail name.");
+            Assertions.assertEquals(selected, rows.get(2).select("td").get(2).text());
+            Assertions.assertEquals("Add to cart", rows.get(3).select("td").get(1).text());
+            Assertions.assertEquals("Add to cart", rows.get(3).select("td").get(2).text());
+        }
+    }
+
+    private static void verifySourceInputs(Path root, com.fasterxml.jackson.databind.JsonNode receipt, List<String> required) throws Exception {
+        var inputs = receipt.path("sourceInputs");
+        for (String path : required) Assertions.assertTrue(inputs.has(path),
+                "REPORT-SOURCE: Repair hint: bind the artifact to its test, page, lifecycle, actions and selected provider sources: " + path);
+        var fields = inputs.fields();
+        while (fields.hasNext()) {
+            var input = fields.next();
+            Path file = root.resolve(input.getKey()).normalize();
+            Assertions.assertTrue(file.startsWith(root) && Files.isRegularFile(file));
+            String digest = java.util.HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(file)));
+            Assertions.assertEquals(input.getValue().asText(), digest,
+                    "REPORT-STALE: Repair hint: regenerate the original report after changing its owned runtime source: " + input.getKey());
         }
     }
 }

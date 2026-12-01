@@ -17,6 +17,24 @@ public final class MavenRules {
             "atf-tests", List.of("atf-ui"), "atf-governance", List.of("atf-core"));
     private MavenRules() { }
 
+    public static List<BoundaryRules.Finding> runnerMemory(String xml) throws Exception {
+        var document = model(xml);
+        var xpath = javax.xml.xpath.XPathFactory.newInstance().newXPath();
+        String expression = "/project/build/pluginManagement/plugins/plugin[artifactId='maven-surefire-plugin']/configuration";
+        String args = xpath.evaluate(expression + "/argLine", document).strip();
+        String heap = xpath.evaluate("/project/properties/atf.test.heap.max", document).strip();
+        var limits = java.util.Arrays.stream(args.split("\\s+")).filter(value -> value.startsWith("-Xmx")).toList();
+        boolean bounded = limits.size() == 1;
+        if (bounded) {
+            String value = limits.getFirst().substring(4).replace("${atf.test.heap.max}", heap).toLowerCase(java.util.Locale.ROOT);
+            bounded = value.matches("[0-9]{1,6}m") && Long.parseLong(value.substring(0, value.length() - 1)) >= 128
+                    && Long.parseLong(value.substring(0, value.length() - 1)) <= 512;
+        }
+        if (bounded && "1".equals(xpath.evaluate(expression + "/forkCount", document))) return List.of();
+        return List.of(new BoundaryRules.Finding("JUNIT-MEMORY", "pom.xml", "Unbounded or competing test forks",
+                "Declare one effective -Xmx of 128m..512m and forkCount 1; retain the bounded shared JVM policy instead of relying on the machine default."));
+    }
+
     public static List<BoundaryRules.Finding> inspect(String module, String xml) throws Exception {
         var document = model(xml);
         var findings = new ArrayList<BoundaryRules.Finding>();

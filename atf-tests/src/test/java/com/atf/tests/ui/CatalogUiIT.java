@@ -12,6 +12,6 @@ public final class CatalogUiIT extends BaseUiTest {
         String selected = catalog.firstProductName();
         ui().expectNonBlank("Catalog product has a name", selected);
         catalog.openFirstProduct();
-        new ProductPage(ui()).expectSelectedName(selected);
+        new ProductPage(ui()).expectProductDetailsFor(selected);
     }
 }

@@ -71,7 +71,17 @@ The adapter preserves the original failure. A rejected comparison remains FAIL
 even if a caller requests PASS; successful teardown does not hide a failed body.
 An unfinished invocation or a passing body without comparisons is rejected.
 
+Successful owned close publishes `AND Release configured browser` in TEARDOWN.
+A close failure retains its original cause and publishes no success breadcrumb.
+Reporter failures after close remain diagnostic failures without relabeling the
+browser operation itself as failed.
+
 ## Presentation contract
+
+Retained bundles keep the original HTML and native XML beside a verification
+receipt. Its `sourceInputs` digests bind the test to the page helpers, lifecycle,
+actions and selected provider that produced the evidence. Governance rejects
+stale sources or altered artifacts; a passing receipt does not certify layout.
 
 - Cells follow the shared 240-character preview. The neutral comparison retains
   complete supplied values; the visible preview alone is not their full audit.
@@ -87,3 +97,21 @@ disclosure interaction, layout and external-resource independence.
 
 See [testing strategy](Testing.md), [architecture](Architecture.md) and the
 [report catalog](../artifacts/reports/README.md) for selection and retained proof.
+
+<details>
+<summary>Rendered review and upstream display scope</summary>
+
+Use the separately selected `atf-debug-ui` inspector over read-only loopback
+and open its printed HTTP URL in TAB MCP. A Windows browser is not part of this
+review workflow. The inspector remains outside the ATF runtime dependencies.
+
+The [reference display contract](https://github.com/crististefanita/atf_j1/blob/main/docs/ATF_Reporting_Display_Contract.md)
+requires semantic evidence before DOM, computed-style and interaction checks.
+Passing HTML markers alone does not establish readability.
+
+The current 1100 px review found horizontal scrolling inside the Actions table,
+although the page width fits. This is tracked as F-035 in
+[feedback](feedback/README.md). Preserve original values and renderer bytes;
+the shared renderer owner must repair the responsive table contract.
+
+</details>
