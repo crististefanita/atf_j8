@@ -51,7 +51,41 @@ public final class ArtifactReleaseTest {
             Assertions.assertEquals(EvidenceFiles.digest(EvidenceFiles.resolve(release, file)), item.path("sha256").asText());
             Assertions.assertTrue(item.path("checkpointRows").asInt() > 0);
             Assertions.assertTrue(List.of("PASS", "PARTIAL").contains(item.path("status").asText()));
+            Assertions.assertTrue(item.path("sourceValuesMatched").asBoolean(),
+                    "RENDER-VALUES: Repair hint: compare every visible UI/API comparison cell with the authored audit in TAB MCP; a screenshot or green badge alone is insufficient.");
+            var audit = mapper.readTree(EvidenceFiles.resolve(release, file.substring(0, file.lastIndexOf('/') + 1) + "audit.json").toFile());
+            int rows = 0, checkpoints = 0;
+            for (var test : audit.path("cases")) for (var event : test.path("events")) {
+                if (event.path("kind").asText().equals("VALIDATION")) checkpoints++;
+                rows += event.path("comparisons").size();
+                for (var exchange : event.path("exchanges")) rows += exchange.path("comparisons").size();
+            }
+            Assertions.assertEquals(rows, item.path("comparisonRows").asInt(-1),
+                    "RENDER-COVERAGE: Repair hint: retain the complete visible comparison inventory, including inline tables and default-collapsed disclosures.");
+            Assertions.assertEquals(checkpoints, item.path("checkpointRows").asInt(-1));
+            Assertions.assertFalse(item.path("captures").isEmpty(),
+                    "RENDER-CAPTURE: Repair hint: retain an actual TAB MCP viewport capture beside the measured comparison review.");
+            for (var capture : item.path("captures")) {
+                var image = javax.imageio.ImageIO.read(EvidenceFiles.resolve(release, capture.asText()).toFile());
+                Assertions.assertNotNull(image, "RENDER-CAPTURE: Repair hint: restore a readable original viewport image.");
+                Assertions.assertEquals(1100, image.getWidth()); Assertions.assertEquals(900, image.getHeight());
+            }
+            Assertions.assertEquals(1100, item.path("metrics").path("pageWidth").asInt());
+            Assertions.assertTrue(item.path("metrics").path("pageScrollWidth").asInt(Integer.MAX_VALUE) <= 1100,
+                    "RENDER-PAGE: Repair hint: remove document-level horizontal overflow before retaining the review.");
+            Assertions.assertFalse(item.path("metrics").path("actionTables").isEmpty(),
+                    "RENDER-ACTIONS: Repair hint: open and measure an actual action disclosure; closed tables cannot establish readable actions.");
+            for (var table : item.path("metrics").path("actionTables"))
+                if (table.path("scroll").asInt() > table.path("available").asInt() + 1)
+                    Assertions.assertEquals("PARTIAL", item.path("status").asText(),
+                            "RENDER-LIMIT: Repair hint: disclose internal overflow as PARTIAL and retain an owned feedback item; do not relabel an unresolved layout PASS.");
         }
+        var selectedReports = new HashSet<String>();
+        var manifest = mapper.readTree(release.resolve("release.json").toFile());
+        for (var engine : manifest.path("engines")) for (var invocation : engine.path("invocations"))
+            selectedReports.add(invocation.path("html").asText());
+        Assertions.assertEquals(selectedReports, reports,
+                "RENDER-SELECTION: Repair hint: review the exact retained native selection; unrelated HTML cannot substitute for a missing scenario.");
         var pair = mapper.readTree(release.resolve("documentation-parity.json").toFile());
         Assertions.assertEquals("TranslationRules", pair.path("tool").asText());
         Assertions.assertEquals(0, pair.path("exitCode").asInt(-1));

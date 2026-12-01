@@ -8,3 +8,7 @@ artifacts/releases/**/native-results.xml -text whitespace=cr-at-eol
 
 artifacts/releases/**/audit.json -text
 artifacts/releases/**/release.json -text
+
+*.jpg binary
+artifacts/releases/**/*.xml -text whitespace=cr-at-eol
+artifacts/releases/**/*.json -text

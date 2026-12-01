@@ -27,7 +27,8 @@ public final class EngineParity {
         for (var row : rows) {
             String name = row.path("name").asText(), value = row.path("expected").asText();
             if (name.toLowerCase(java.util.Locale.ROOT).contains("invoice")) value = value.replaceAll("INV-[A-Za-z0-9-]+", "INV-{generated}");
-            if (java.util.Set.of("API product id", "API selected product belongs to search", "API cart contains configured line", "API order uses active cart").contains(name))
+            if (java.util.Set.of("API product id", "API selected product belongs to search", "API cart request product",
+                    "API cart contains configured line", "API order uses active cart").contains(name))
                 value = value.replaceAll("(?i)\\b[0-9A-HJKMNP-TV-Z]{26}\\b", "{generated-id}");
             result.add(owner + '|' + name + '|' + value);
         }

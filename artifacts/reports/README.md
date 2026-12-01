@@ -10,3 +10,5 @@ Open the original HTML from the [selected release](../releases/README.md). Follo
 | Is it current? | Source, inputs and digests in the manifest | Historical evidence cannot become current acceptance |
 
 The [historical baseline](../releases/20261201-catalog-baseline/README.md) preserves the catalog check and original component proof. It does not cover later purchases. The 1100 px review remains bounded by active [feedback](../../docs/feedback/README.md).
+
+The [final review receipt](current-review.json) binds the retained manifest to native governance checks after evidence assembly. Full reactor results and controlled component reports remain in the release; this receipt does not replace them.
