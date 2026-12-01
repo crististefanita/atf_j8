@@ -18,8 +18,10 @@ public final class TechnologyRules {
         var values = new LinkedHashMap<String,String>();
         values.put("Java", xpath.evaluate("/project/properties/maven.compiler.release", project));
         values.put("Maven", "reactor");
-        for (var dependency : Map.of("TestNG", "testng", "Playwright", "playwright", "Selenium", "selenium-java").entrySet())
+        for (var dependency : Map.of("JUnit", "junit-jupiter", "Playwright", "playwright", "Selenium", "selenium-java").entrySet())
             values.put(dependency.getKey(), xpath.evaluate("/project/dependencyManagement/dependencies/dependency[artifactId='" + dependency.getValue() + "']/version", project));
+        values.computeIfPresent("JUnit", (key, value) -> value.equals("${junit.version}")
+                ? project.getElementsByTagName("junit.version").item(0).getTextContent() : value);
         String reporting = xpath.evaluate("/project/properties/atf.reporting.version", project);
         var publication = MavenRules.model(Files.readString(root.resolve("lib/atf-reporting-" + reporting + ".pom")));
         if (!reporting.equals(xpath.evaluate("/project/version", publication)))
@@ -70,7 +72,7 @@ public final class TechnologyRules {
     }
 
     static Map<String,String> owners(Map<String,String> selected) {
-        return Map.of("Java", "atf-core/README.md", "Maven", "pom.xml", "TestNG", "atf-testng/README.md",
+        return Map.of("Java", "atf-core/README.md", "Maven", "pom.xml", "JUnit", "atf-junit/README.md",
                 "Playwright", "atf-playwright/README.md", "Selenium", "atf-selenium/README.md",
                 "Reporting", "atf-reporting/README.md", "ExtentReports", "lib/atf-reporting-" + selected.get("Reporting") + ".pom",
                 "Mermaid", "docs/Architecture.md");

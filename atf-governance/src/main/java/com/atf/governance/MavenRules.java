@@ -13,7 +13,7 @@ public final class MavenRules {
     private static final Map<String,List<String>> EDGES = Map.of(
             "atf-core", List.of(), "atf-ui", List.of("atf-core"),
             "atf-playwright", List.of("atf-ui"), "atf-selenium", List.of("atf-ui"),
-            "atf-reporting", List.of("atf-core"), "atf-testng", List.of("atf-ui", "atf-reporting"),
+            "atf-reporting", List.of("atf-core"), "atf-junit", List.of("atf-ui", "atf-reporting"),
             "atf-tests", List.of("atf-ui"), "atf-governance", List.of("atf-core"));
     private MavenRules() { }
 
@@ -28,8 +28,11 @@ public final class MavenRules {
             String repair = null;
             if (group.equals("com.atf") && production && !EDGES.getOrDefault(module, List.of()).contains(artifact))
                 repair = "Keep production dependencies within the documented owner graph; application helpers depend only on atf-ui.";
-            if (group.equals("org.testng") && production && !module.equals("atf-testng"))
-                repair = "Keep TestNG in test scope outside its lifecycle adapter.";
+            if (group.equals("org.testng") || group.equals("junit") || group.equals("org.junit.vintage"))
+                repair = "Use JUnit Jupiter only; remove the retired runner or Vintage engine from every scope.";
+            if ((group.equals("org.junit.jupiter") || group.equals("org.junit.platform")) && production
+                    && !(module.equals("atf-junit") && artifact.equals("junit-jupiter-api")))
+                repair = "Only atf-junit exports the Jupiter API. Keep engines, launchers and all other JUnit dependencies in test scope.";
             if (group.equals("com.microsoft.playwright") && !module.equals("atf-playwright")
                     || group.equals("org.seleniumhq.selenium") && !module.equals("atf-selenium"))
                 repair = "Declare browser SDKs only at their provider; application tests select provider modules in test scope.";

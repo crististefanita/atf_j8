@@ -26,6 +26,13 @@ completed action is attached once.
 
 </details>
 
+<details>
+<summary>References — source and review scope</summary>
+
+[Event mapping](../atf-reporting/src/main/java/com/atf/reporting/ReportCase.java); [Component proof](../atf-reporting/src/test/java/com/atf/reporting/ReportAdapterTest.java).
+
+</details>
+
 ## Read a scenario
 
 | Surface | Interpretation |
@@ -41,10 +48,10 @@ completed action is attached once.
 
 | Source event | HTML evidence | Owner | Proof limit |
 |---|---|---|---|
-| `GIVEN` | Setup phase and configured engine | TestNG adapter | Establishes context; it does not prove business acceptance |
+| `GIVEN` | Setup phase and configured engine | JUnit adapter | Establishes context; it does not prove business acceptance |
 | `WHEN` | Completed action, target and elapsed time | Selected UI provider | Proves mechanics only; a click is not a requirement verdict |
 | `THEN` | Checkpoint with expected and observed values | Consumer comparison | Owns the semantic decision and its failure evidence |
-| `RESULT` | Terminal PASS, FAIL or SKIP after teardown | TestNG and Reporting adapters | Reconciles lifecycle outcome with comparison ownership |
+| `RESULT` | Terminal PASS, FAIL or SKIP after teardown | JUnit and Reporting adapters | Reconciles lifecycle outcome with comparison ownership |
 
 The table is the shortest review route from a source-authored event to the
 rendered claim. If a row has no owner or proof limit, the report is descriptive

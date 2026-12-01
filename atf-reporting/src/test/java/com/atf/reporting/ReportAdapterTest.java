@@ -14,8 +14,8 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Duration;
 import java.util.List;
-import org.testng.Assert;
-import org.testng.annotations.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 public final class ReportAdapterTest {
     @Test public void rejectedComparisonCannotBePublishedAsAPassingScenario() throws Exception {
@@ -25,13 +25,12 @@ public final class ReportAdapterTest {
         report.accept(new UiAuditEvent(UiAuditEvent.Kind.VALIDATION, "Check state", "component observation",
                 List.of(Comparison.text("State", "required", "observed")), null, 5, new AssertionError("state mismatch")));
         report.beginCleanup(Outcome.FAIL);
-        Assert.assertEquals(report.finish(Outcome.PASS), Outcome.FAIL);
+        Assertions.assertEquals(Outcome.FAIL, report.finish(Outcome.PASS));
         run.close();
-        Assert.assertEquals(run.path().getFileName().toString(), ReportRun.REPORT_FILE_NAME,
-                "REPORT-NAME: Repair hint: publish the audit artifact as extent-report.html, not a generic index file.");
+        Assertions.assertEquals(ReportRun.REPORT_FILE_NAME, run.path().getFileName().toString(), "REPORT-NAME: Repair hint: publish the audit artifact as extent-report.html, not a generic index file.");
         String html = Files.readString(run.path());
         for (String marker : List.of("GIVEN Acquire configured browser", "THEN Check state", "State", "required", "observed", "FAIL"))
-            Assert.assertTrue(html.contains(marker), "REPORT-AUDIT: Repair hint: retain the source event, expected value, observed value and terminal verdict in the Extent HTML: " + marker);
+            Assertions.assertTrue(html.contains(marker), "REPORT-AUDIT: Repair hint: retain the source event, expected value, observed value and terminal verdict in the Extent HTML: " + marker);
         var profile = new ReportArtifactProfile(ReportArtifactProfile.Renderer.EXTENT, List.of(
                 new ReportArtifactProfile.Scenario("AdapterProbe", "Comparison audit", AtfReportStatus.FAIL, List.of(
                         new ReportArtifactProfile.Phase("SETUP", AtfReportStatus.PASS, List.of(
@@ -41,16 +40,15 @@ public final class ReportAdapterTest {
                                         new ReportArtifactProfile.Assertions("UI validation", List.of(new ReportArtifactProfile.Comparison("State", false)))), AtfReportStatus.FAIL))),
                         new ReportArtifactProfile.Phase("TEARDOWN", AtfReportStatus.PASS, List.of())))));
         var inspection = ReportArtifactInspector.inspect(run.path(), profile);
-        Assert.assertTrue(inspection.artifact().isCompliant(), inspection.artifact().violations().toString());
+        Assertions.assertTrue(inspection.artifact().isCompliant(), inspection.artifact().violations().toString());
         var document = org.jsoup.Jsoup.parse(Files.readString(run.path()));
         var row = document.select("#test-view table.helm-validation-table tbody > tr").getFirst().select("td");
-        Assert.assertEquals(row.get(1).text(), "required");
-        Assert.assertEquals(row.get(2).text(), "observed");
+        Assertions.assertEquals("required", row.get(1).text());
+        Assertions.assertEquals("observed", row.get(2).text());
         row.get(3).text("✅");
         Path altered = run.path().resolveSibling("altered-verdict.html");
         Files.writeString(altered, document.outerHtml());
-        Assert.assertFalse(ReportArtifactInspector.inspect(altered, profile).artifact().isCompliant(),
-                "REPORT-VERDICT: Repair hint: changing a rendered row to PASS must be rejected by the independently authored profile.");
+        Assertions.assertFalse(ReportArtifactInspector.inspect(altered, profile).artifact().isCompliant(), "REPORT-VERDICT: Repair hint: changing a rendered row to PASS must be rejected by the independently authored profile.");
     }
 
     @Test public void completedActionsBelongToTheirNextCheckpointWithoutBeingDuplicated() throws Exception {
@@ -64,54 +62,51 @@ public final class ReportAdapterTest {
         report.accept(new UiAuditEvent(UiAuditEvent.Kind.VALIDATION, "Product identity", "#product",
                 List.of(Comparison.text("Name", "Selected product", "Selected product")), null, 1, null));
         report.beginCleanup(Outcome.PASS); report.finish(Outcome.PASS); run.close();
-        Assert.assertEquals(run.path().getFileName().toString(), ReportRun.REPORT_FILE_NAME,
-                "REPORT-NAME: Repair hint: publish the audit artifact as extent-report.html, not a generic index file.");
+        Assertions.assertEquals(ReportRun.REPORT_FILE_NAME, run.path().getFileName().toString(), "REPORT-NAME: Repair hint: publish the audit artifact as extent-report.html, not a generic index file.");
         String html = Files.readString(run.path());
         for (String marker : List.of("GIVEN Acquire configured browser", "WHEN Open catalog", "THEN Catalog ready",
                 "WHEN Select product", "THEN Product identity", "ready", "Selected product", "UI validation"))
-            Assert.assertTrue(html.contains(marker), "REPORT-AUDIT: Repair hint: retain the Gherkin-labelled action/checkpoint chain in the Extent HTML: " + marker);
+            Assertions.assertTrue(html.contains(marker), "REPORT-AUDIT: Repair hint: retain the Gherkin-labelled action/checkpoint chain in the Extent HTML: " + marker);
         var document = org.jsoup.Jsoup.parse(html);
         var actions = document.select("#test-view details.atf-ui-action-sequence");
-        Assert.assertEquals(actions.size(), 2,
-                "UI-ACTIONS: Repair hint: attach completed mechanics to the next UI validation through the published action-list overload.");
-        Assert.assertTrue(actions.stream().noneMatch(node -> node.hasAttr("open")), "UI-ACTIONS: action details must start collapsed");
+        Assertions.assertEquals(2, actions.size(), "UI-ACTIONS: Repair hint: attach completed mechanics to the next UI validation through the published action-list overload.");
+        Assertions.assertTrue(actions.stream().noneMatch(node -> node.hasAttr("open")), "UI-ACTIONS: action details must start collapsed");
         for (int index = 0; index < actions.size(); index++) {
             var rows = actions.get(index).select("table.atf-ui-action-table tbody > tr");
-            Assert.assertEquals(rows.size(), 1, "UI-ACTIONS: an action must belong to one checkpoint only");
-            Assert.assertEquals(rows.getFirst().select("td").get(0).text(), index == 0 ? "Open catalog#1" : "Select product#2");
+            Assertions.assertEquals(1, rows.size(), "UI-ACTIONS: an action must belong to one checkpoint only");
+            Assertions.assertEquals(index == 0 ? "Open catalog#1" : "Select product#2", rows.getFirst().select("td").get(0).text());
         }
-        Assert.assertEquals(document.select("#test-view table.helm-validation-table tbody > tr").size(), 2,
-                "UI-ACTIONS: mechanics must not manufacture extra business assertions");
+        Assertions.assertEquals(2, document.select("#test-view table.helm-validation-table tbody > tr").size(), "UI-ACTIONS: mechanics must not manufacture extra business assertions");
     }
 
     @Test public void theLibraryPreviewRemainsBoundedAndAnEmptyUiTestCannotPass() throws Exception {
-        Assert.assertEquals(ReportingSettings.defaults().assertionMaxDisplayCharacters(), 240);
+        Assertions.assertEquals(240, ReportingSettings.defaults().assertionMaxDisplayCharacters());
         String full = "full-observation-".repeat(50);
         var run = new ReportRun(configuration(), "Reporting component");
         var report = run.openCase("LongValueProbe", "com.atf.component", "Full comparison");
         report.ready("Recording component port");
         report.accept(new UiAuditEvent(UiAuditEvent.Kind.VALIDATION, "Full value", "component observation",
                 List.of(Comparison.text("Observation", full, full)), null, 1, null));
-        report.beginCleanup(Outcome.PASS); Assert.assertEquals(report.finish(Outcome.PASS), Outcome.PASS);
+        report.beginCleanup(Outcome.PASS); Assertions.assertEquals(Outcome.PASS, report.finish(Outcome.PASS));
         var empty = run.openCase("EmptyProbe", "com.atf.component", "No comparison");
         empty.ready("Recording component port"); empty.beginCleanup(Outcome.PASS);
-        Assert.assertEquals(empty.finish(Outcome.PASS), Outcome.FAIL);
+        Assertions.assertEquals(Outcome.FAIL, empty.finish(Outcome.PASS));
         run.close();
         var html = org.jsoup.Jsoup.parse(Files.readString(run.path()));
         var values = html.select("#test-view table.helm-validation-table tbody > tr").getFirst().select("td");
-        Assert.assertEquals(values.get(1).text().length(), 240);
-        Assert.assertEquals(values.get(2).text(), values.get(1).text());
-        Assert.assertTrue(values.get(1).text().startsWith(full.substring(0, 239)));
-        Assert.assertTrue(values.get(1).text().endsWith("…"));
+        Assertions.assertEquals(240, values.get(1).text().length());
+        Assertions.assertEquals(values.get(1).text(), values.get(2).text());
+        Assertions.assertTrue(values.get(1).text().startsWith(full.substring(0, 239)));
+        Assertions.assertTrue(values.get(1).text().endsWith("…"));
     }
 
     @Test public void closingAnUnfinishedInvocationCannotCreatePassingEvidence() throws Exception {
         var run = new ReportRun(configuration(), "Reporting component");
         var report = run.openCase("InterruptedProbe", "com.atf.component", "Incomplete invocation");
         report.ready("Recording component port"); report.close();
-        Assert.assertEquals(report.finish(Outcome.PASS), Outcome.FAIL);
+        Assertions.assertEquals(Outcome.FAIL, report.finish(Outcome.PASS));
         run.close();
-        Assert.assertTrue(Files.readString(run.path()).contains("Invocation was not completed"));
+        Assertions.assertTrue(Files.readString(run.path()).contains("Invocation was not completed"));
     }
 
     private static RunConfiguration configuration() throws Exception {

@@ -1,12 +1,12 @@
 # Published Reporting library
 
-The selected pair is atf.api:atf-reporting:1.0.0-j26. Java 21 is required.
+The selected pair is atf.api:atf-reporting:1.0.0-j27. Java 21 is required.
 It is the J0 publication also consumed by J1; ATF preserves both original files.
 
 | File | Meaning |
 |---|---|
-| [JAR](atf-reporting-1.0.0-j26.jar) | Standalone renderer, contracts and embedded assets |
-| [POM](atf-reporting-1.0.0-j26.pom) | Exact transitive dependency declaration |
+| [JAR](atf-reporting-1.0.0-j27.jar) | Standalone renderer, contracts and embedded assets |
+| [POM](atf-reporting-1.0.0-j27.pom) | Exact transitive dependency declaration |
 | [Provenance](../library-provenance.json) | Coordinates, SHA-256 and original producer package evidence |
 
 The root validate phase prepares this pair in target/published-reporting. A project-local file repository resolves that publication without replacing a JAR already in use by another consumer.
@@ -21,3 +21,7 @@ Historical producer counts are provenance; ATF acceptance has separate native
 results. A file copy or directory rename is neither a new release nor a test run.
 
 Git preserves the published POM as exact bytes through an explicit -text attribute. Runtime-origin governance also hashes the JAR actually loaded by Maven; matching a catalog entry alone is insufficient.
+
+Automatic Reporting discovery checks `atf.yaml/yml` and `config/atf.yaml/yml` at each ancestor; explicit paths retain priority. With YAML inside `config`, `reporting.extent.outputDirectoryBase: project` keeps output under the project.
+
+J0 owns library code, tests and [feedback](https://github.com/crististefanita/atf_j0/blob/main/docs/feedback/ATF_Reporting_Feedback.md).

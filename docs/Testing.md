@@ -24,11 +24,18 @@ the business verdict; an explicit comparison does.
 
 </details>
 
+<details>
+<summary>References — source and review scope</summary>
+
+[Application scenario](../atf-tests/src/test/java/com/atf/tests/ui/CatalogUiIT.java); [Native controls](../atf-junit/src/test/java/com/atf/junit/JUnitAdapterTest.java).
+
+</details>
+
 ## Select the layer that can observe the failure
 
 | Layer | Decision | Evidence |
 |---|---|---|
-| Components | Configuration, event mapping and lifecycle contracts | Native TestNG results and negative controls |
+| Components | Configuration, event mapping and lifecycle contracts | Native JUnit results and negative controls |
 | Governance | Generic identities, dependency owners and document structure | Findings with a source and repair hint |
 | Application | The selected product retains its identity | The same method on each real browser provider |
 | Artifact | The published evidence remains readable and truthful | Original DOM, viewport PNGs and browser interaction |
@@ -53,16 +60,28 @@ replace the deployed application.
 ## Admission before browser acquisition
 
 Configuration components reject invalid direct construction as well as malformed
-properties. TestNG rejects parallel mode declared on either the suite or its test
-elements before opening a report or browser. These are framework controls; the
-existing application scenario and its expected values remain unchanged.
+properties. The Jupiter extension rejects global parallel execution or a
+CONCURRENT execution mode before opening a report or browser. Native launcher
+probes preserve the original error and distinguish success, abort and failure.
+
+| Native event | Report outcome | Acceptance |
+|---|---|---|
+| Passed comparison and cleanup | PASS | Native invocation succeeds |
+| Intentional Jupiter abort | SKIP | Native invocation is aborted |
+| Setup/body error, missing comparison or cleanup error | FAIL | Native invocation fails |
+| Disabled test | No artifact | Jupiter skips it before resource allocation |
+
+JUnit Jupiter 5.13.4 and Platform 1.13.4 are aligned by the JUnit BOM.
+Surefire 3.5.3 selects the JUnit Platform provider. Component controls use a
+real launcher with recording ports; those observations describe framework
+behavior and do not establish application acceptance.
 
 ## Interpret the result
 
 - Default verify selects component and governance checks. The ui profile adds
   the existing catalog scenario through the configured engine.
 - Expected negative controls may produce inner FAIL diagnostics. Their enclosing
-  tests verify the original cause and the native TestNG outcome.
+  tests verify the original cause and the native JUnit outcome.
 - A skipped invocation remains distinct from failure. A cleanup-only failure or
   a passing body without reported comparisons rejects the run.
 - Native XML and process exit identify the executed selection. Report copies

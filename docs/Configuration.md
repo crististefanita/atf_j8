@@ -1,6 +1,6 @@
 # Configuration contract
 
-[config/atf.properties](../config/atf.properties) is captured once per TestNG suite.
+[config/atf.properties](../config/atf.properties) is captured once per JUnit test class.
 JVM properties override its supported keys. Invalid values fail before acquiring
 a browser; an unknown ui-prefixed property identifies the misspelled setting.
 
@@ -39,5 +39,14 @@ mvn -B -ntp -Pui '-Dui.engine=selenium' '-Dui.browser.binary=<browser-file>' '-D
 ```
 
 Keep machine-specific paths in local overrides, never in maintained defaults.
+
+When reusing an existing Chromium binary, skip automatic SDK downloads in that
+shell and pass the binary explicitly. Browser preparation precedes the UI
+operation timeout; that timeout does not bound SDK installation.
+
+```powershell
+$env:PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD='1'
+mvn -B -ntp -Pui '-Dui.engine=playwright' '-Dui.browser.binary=<browser-file>' verify
+```
 
 </details>

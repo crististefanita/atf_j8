@@ -1,10 +1,11 @@
 package com.atf.tests.ui;
 
-import com.atf.testng.BaseUiTest;
-import org.testng.annotations.Test;
+import com.atf.junit.BaseUiTest;
+import org.junit.jupiter.api.Test;
 
 public final class CatalogUiIT extends BaseUiTest {
-    @Test(description = "Catalog navigation preserves the selected product")
+    @Test
+    @org.junit.jupiter.api.DisplayName("Catalog navigation preserves the selected product")
     public void selectedProductKeepsItsIdentityOnTheDetailPage() {
         var catalog = new CatalogPage(ui());
         catalog.open(baseUrl());

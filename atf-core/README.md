@@ -1,6 +1,6 @@
 # Core
 
-Configuration, immutable comparisons and neutral evidence ports. No browser, TestNG runner or renderer is required by its runtime.
+Configuration, immutable comparisons and neutral evidence ports. No browser, JUnit runner or renderer is required by its runtime.
 
 ```mermaid
 flowchart LR

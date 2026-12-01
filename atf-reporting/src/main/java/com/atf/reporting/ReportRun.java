@@ -55,7 +55,7 @@ public final class ReportRun implements AutoCloseable {
     public ReportCase openCase(String testClass, String testPackage, String title) {
         if (closed) throw new IllegalStateException("Report run is closed");
         var scenario = session.startScenario(testClass, testPackage, title,
-                List.of("UI", "TestNG", configuration.engine().id()));
+                List.of("UI", "JUnit", configuration.engine().id()));
         var report = new ReportCase(scenario, testClass, title);
         cases.add(report);
         return report;

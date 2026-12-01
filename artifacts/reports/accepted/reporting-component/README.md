@@ -5,7 +5,7 @@ It demonstrates the consumer contract only: `GIVEN` setup, `WHEN` actions,
 `THEN` expected/actual checkpoints and the terminal Extent verdict.
 
 This is not a new application scenario or browser acceptance. The test uses a
-recording component port and the published `atf.api:atf-reporting:1.0.0-j26`
+recording component port and the published `atf.api:atf-reporting:1.0.0-j27`
 JAR. The source test, native receipt and independent artifact inspection remain
 the authority; this HTML is a readable evidence copy.
 
@@ -13,3 +13,7 @@ Authoritative references are the [component test](../../../../atf-reporting/src/
 and the [reporting contract](../../../../docs/Reporting.md). A native Surefire
 receipt is produced under `target` during verification; it is intentionally not
 embedded in this snapshot.
+
+The [verification receipt](verification.json) binds the selected HTML and source
+test bytes to the Jupiter component results. Governance rejects stale digests.
+This snapshot was regenerated with Reporting 1.0.0-j27 on 2026-12-01.

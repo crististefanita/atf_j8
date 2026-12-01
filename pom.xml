@@ -12,21 +12,29 @@
     <module>atf-playwright</module>
     <module>atf-selenium</module>
     <module>atf-reporting</module>
-    <module>atf-testng</module>
+    <module>atf-junit</module>
     <module>atf-tests</module>
     <module>atf-governance</module>
   </modules>
   <properties>
     <maven.compiler.release>21</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <atf.reporting.version>1.0.0-j26</atf.reporting.version>
+    <atf.reporting.version>1.0.0-j27</atf.reporting.version>
+    <junit.version>5.13.4</junit.version>
   </properties>
   <dependencyManagement>
     <dependencies>
       <dependency>
-        <groupId>org.testng</groupId>
-        <artifactId>testng</artifactId>
-        <version>7.10.2</version>
+        <groupId>org.junit</groupId>
+        <artifactId>junit-bom</artifactId>
+        <version>${junit.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+      <dependency>
+        <groupId>org.junit.jupiter</groupId>
+        <artifactId>junit-jupiter</artifactId>
+        <version>${junit.version}</version>
       </dependency>
       <dependency>
         <groupId>com.microsoft.playwright</groupId>
@@ -70,7 +78,7 @@
       </dependency>
       <dependency>
         <groupId>com.atf</groupId>
-        <artifactId>atf-testng</artifactId>
+        <artifactId>atf-junit</artifactId>
         <version>${project.version}</version>
       </dependency>
       <dependency>
@@ -107,7 +115,7 @@
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-surefire-plugin</artifactId>
-          <version>3.2.5</version>
+          <version>3.5.3</version>
           <configuration>
             <failIfNoTests>true</failIfNoTests>
             <systemPropertyVariables>

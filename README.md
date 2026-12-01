@@ -1,7 +1,7 @@
 # ATF — reusable UI automation, auditable results
 
 ATF keeps business expectations independent of browser mechanics. A shared
-TestNG scenario uses the neutral UI contract; configuration selects Playwright
+JUnit scenario uses the neutral UI contract; configuration selects Playwright
 or Selenium before setup.
 
 Each invocation owns its browser. Explicit comparisons and complete viewport
@@ -16,7 +16,7 @@ the explicit filename `extent-report.html`.
 | Perspective | What ATF owns | Proof boundary |
 |---|---|---|
 | Business | One neutral catalog scenario and explicit expected/observed comparisons | The consumer comparison decides acceptance |
-| Runtime | TestNG lifecycle plus the selected Playwright or Selenium provider | Provider mechanics remain behind the neutral UI contract |
+| Runtime | JUnit lifecycle plus the selected Playwright or Selenium provider | Provider mechanics remain behind the neutral UI contract |
 | Reporting | A published Reporting adapter and a stable Extent artifact | `GIVEN → WHEN → THEN → RESULT`, with the original HTML inspected after closure |
 
 Start with the [technology stack](#technology-stack), then follow [module
@@ -28,7 +28,7 @@ the business story remains visible before the execution details.
 
 ```mermaid
 flowchart LR
-    Test["Same TestNG test"] --> UI["Neutral UI contract"]
+    Test["Same JUnit test"] --> UI["Neutral UI contract"]
     UI --> Select{"ui.engine"}
     Select --> PW["Playwright"]
     Select --> SE["Selenium"]
@@ -45,6 +45,13 @@ Solid arrows show calls and evidence publication. Providers execute mechanics; c
 
 </details>
 
+<details>
+<summary>References — source and review scope</summary>
+
+[Application scenario](atf-tests/src/test/java/com/atf/tests/ui/CatalogUiIT.java); [Jupiter lifecycle](atf-junit/src/main/java/com/atf/junit/UiTestExtension.java).
+
+</details>
+
 <a id="technology-stack"></a>
 
 ## Technology stack
@@ -56,15 +63,17 @@ evidence. Versions below follow the selected project and publication POMs.
 |---|---|---|---|
 | Java | 21 | Typed contracts and source analysis | [Core](atf-core/README.md) |
 | Maven | reactor | Module builds, dependency selection and test profiles | [Build](pom.xml) |
-| TestNG | 7.10.2 | Invocation lifecycle and native outcomes | [TestNG](atf-testng/README.md) |
+| JUnit | 5.13.4 | Invocation lifecycle and native outcomes | [JUnit](atf-junit/README.md) |
 | Playwright | 1.53.0 | SDK-driven desktop browser provider | [Playwright](atf-playwright/README.md) |
 | Selenium | 4.54.0 | WebDriver desktop browser provider | [Selenium](atf-selenium/README.md) |
-| Reporting | 1.0.0-j26 | Published evidence API and renderer composition | [Adapter](atf-reporting/README.md) |
-| ExtentReports | 5.1.2 | HTML rendering inside the selected publication | [Published POM](lib/atf-reporting-1.0.0-j26.pom) |
+| Reporting | 1.0.0-j27 | Published evidence API and renderer composition | [Adapter](atf-reporting/README.md) |
+| ExtentReports | 5.1.2 | HTML rendering inside the selected publication | [Published POM](lib/atf-reporting-1.0.0-j27.pom) |
 | Mermaid | Markdown | Architecture and evidence-flow diagrams | [Architecture](docs/Architecture.md) |
 
 Maven's installed runtime is environment-specific. Java 21 is the project's
 compilation target; the reporting renderer is consumed through its published pair.
+
+<a id="module-ownership"></a>
 
 ## Module ownership
 
@@ -75,7 +84,7 @@ compilation target; the reporting renderer is consumed through its published pai
 | atf-playwright | Playwright browser lifecycle and mechanics | [Playwright](atf-playwright/README.md) |
 | atf-selenium | WebDriver browser lifecycle and mechanics | [Selenium](atf-selenium/README.md) |
 | atf-reporting | Consumer adapter to the published renderer | [Reporting](atf-reporting/README.md) |
-| atf-testng | TestNG invocation, outcome and cleanup ownership | [TestNG](atf-testng/README.md) |
+| atf-junit | JUnit invocation, outcome and cleanup ownership | [JUnit](atf-junit/README.md) |
 | atf-tests | Application pages and the shared catalog example | [Application checks](atf-tests/README.md) |
 | atf-governance | Source, artifact and documentation controls | [Governance](atf-governance/README.md) |
 

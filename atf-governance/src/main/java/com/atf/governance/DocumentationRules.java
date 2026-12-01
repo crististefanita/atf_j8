@@ -54,6 +54,11 @@ public final class DocumentationRules {
                 while (matcher.find()) nodes.add(matcher.group(1));
                 if (nodes.size() < 3) add(findings, "DOC-DIAGRAM-SIZE", relative, "Flow contains fewer than three named nodes",
                         "Show the meaningful actors, decision and outcome; replace a trivial graph with a sentence when it explains no flow.");
+                var edges = new java.util.HashSet<String>();
+                var edge = Pattern.compile("(?=(\\b[A-Za-z_][A-Za-z0-9_]*\\s*(?:-->|==>|-\\.->|---)\\s*(?:\\|[^|]*\\|\\s*)?[A-Za-z_][A-Za-z0-9_]*))").matcher(diagram.body());
+                while (edge.find()) edges.add(edge.group(1).replaceAll("\\s+", ""));
+                if (edges.size() < 2) add(findings, "DOC-DIAGRAM-RELATIONS", relative, "Flow contains fewer than two distinct relationships",
+                        "Show two real relationships from the owned source, or use concise prose; repeated edges and isolated decorative nodes do not add meaning.");
             }
             var adjacent = new StringBuilder();
             for (int index = diagram.end() + 1; index < narrative.size(); index++) {
@@ -63,6 +68,10 @@ public final class DocumentationRules {
             }
             if (!adjacent.toString().contains("Legend"))
                 add(findings, "DOC-LEGEND", relative, "Diagram has no adjacent legend", "Explain this diagram's arrows and proof boundary before the next section or diagram.");
+            if (List.of("README.md", "docs/Architecture.md", "docs/Testing.md", "docs/Reporting.md").contains(relative.replace('\\', '/'))
+                    && !Pattern.compile("(?s)<summary>(?:References|Referințe).*?</summary>.*?\\[[^\\]]+\\]\\([^)]+\\).*?</details>").matcher(adjacent).find())
+                add(findings, "DOC-REFERENCES", relative, "Diagram has no adjacent source references",
+                        "Add a closed References disclosure after this legend, linking the actual source and its proof boundary.");
         }
         var links = Pattern.compile("\\[[^\\]]+\\]\\(([^)]+)\\)").matcher(prose);
         while (links.find()) {

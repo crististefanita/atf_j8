@@ -8,7 +8,7 @@ reject an altered input and accept its actual repair.
 | GENERIC-IDENTITY | Reusable source identities | Use com.atf packages, generic coordinates and project-relative links |
 | PACKAGE-OWNER / PACKAGE-PATH | Each Java source belongs to its module | Keep main and test sources in the owner namespace |
 | SDK-OWNER | Vendor APIs remain in providers | Use the neutral UI API in pages and business tests |
-| MAVEN-OWNER | Dependency declarations respect scopes | Keep application composition and TestNG in test scope outside their owners |
+| MAVEN-OWNER | Dependency declarations respect scopes | Keep application composition and JUnit in test scope outside their owners |
 | LIBRARY-SOURCE / LIBRARY-ORIGIN | The actual published renderer is consumed | Restore the exact pair and verify the loaded JAR hash |
 | CODE-ENGLISH | English code, comments and diagnostics | Keep localized product values as data; review prose meaning manually |
 | DOC-COMMAND / DOC-DISCLOSURE | Operations do not obscure strategy | Use balanced, closed disclosures for execution recipes |
@@ -19,6 +19,27 @@ reject an altered input and accept its actual repair.
 | REPORT-AUDIT / REPORT-NAME | Extent evidence remains traceable from source event to retained HTML | Keep `GIVEN → WHEN → THEN → RESULT`, expected/actual values and the explicit `extent-report.html` name; repair the adapter and component proof together |
 | DOC-FENCE | Examples remain distinct from operative markup | Close code fences; literal disclosure tags cannot hide an uncollapsed recipe |
 | DOC-PAIR / DOC-TRANSLATION | EN/RO document correspondence | Preserve paths, commands and link targets while translating narrative |
+| RUNNER-JUPITER / RUNNER-OWNER | One runner and a bounded lifecycle adapter | Use Jupiter annotations; keep its API in atf-junit and engines/launchers in test scope |
+| IMPORT-EXPLICIT | Visible Java dependencies | Replace wildcard imports with the types actually used |
+| DOC-DIAGRAM-RELATIONS / DOC-REFERENCES | Meaningful diagrams and source trace | Keep two distinct real relationships, a local legend and a closed source-reference disclosure |
+
+## Reviewed practices
+
+The review follows the current ATF_AI governance and its pinned main_mcp graph
+catalog. Rules are adapted to this project's sources and Jupiter lifecycle;
+the original Atlas implementation remains outside the runtime.
+
+| Practice | Local application | Observable refusal |
+|---|---|---|
+| An unrelated failure is not the expected negative control | Match the exact rule, source path and repair hint | A legacy runner import fails even when a string example passes |
+| Source relationships precede diagram styling | Separate module composition from runtime order | Repeated edges and decorative nodes fail the graph control |
+| Every graph owns its explanation | Put legend and source references immediately below it | A legend from another section cannot repair missing local references |
+| Existing behavior remains visible during migration | Execute the same scenario and native lifecycle controls | Setup, cleanup, abort and missing comparisons retain distinct outcomes |
+
+Source guidance: [ATF_AI governance](https://github.com/crististefanita/ATF_AI/blob/main/docs/feedback/Actionable_Governance_Diagnostics.md)
+and the [pinned graph catalog](https://github.com/crististefanita/ATF_AI/blob/70a7279c2a9560d39e6bd2554cd2f96a88626692/src/main/java/com/ai/skills/atlas/contract/catalog/AtlasGraphRuleCatalog.java).
+The adopted checks protect declared structure; visual and semantic review still
+decide whether the explanation is useful and truthful.
 
 ## Source and artifact ownership
 
@@ -27,7 +48,7 @@ The numbered checkout identity stays outside reusable source and document titles
 Third-party versions and historical publication provenance remain intact.
 
 The producer owns renderer implementation and native tests. The consumer owns
-event mapping, TestNG lifecycle, adapter tests and its actual browser acceptance.
+event mapping, JUnit lifecycle, adapter tests and its actual browser acceptance.
 An action completion cannot substitute for a business comparison.
 
 ## Translation and language limits

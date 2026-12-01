@@ -11,7 +11,10 @@ separate from ATF integration behavior.
 | F-003 | Auditable comparisons and truthful outcomes | CLOSED | Four comparisons per UI run, full viewport PNGs, phase disclosures and native negative lifecycle controls |
 | F-004 | Owned modules and portable usage | CLOSED | Component/governance checks, space/Unicode qualification roots, relative defaults and owner documentation |
 
-The shared renderer keeps its 240-character cell preview. Native TestNG records
+The closed bootstrap entries below describe the historical TestNG acceptance.
+The current runner is JUnit Jupiter; the migration evidence is recorded below.
+
+The shared renderer keeps its 240-character cell preview. Historical native TestNG records
 identify the method; compact report categories identify UI, TestNG and engine.
 Selected local reports and execution receipts belong to [reports](../../artifacts/reports/README.md).
 Historical producer tests are provenance, not a fresh ATF execution.
@@ -55,3 +58,13 @@ Historical producer tests are provenance, not a fresh ATF execution.
 | F-022 | Architecture showed lifecycle flow but not the separate module-ownership view | CLOSED | `docs/Architecture.md` has distinct ownership and runtime diagrams, each with an adjacent legend and proof boundary |
 | F-023 | The retained component HTML was useful evidence but its scope was easy to confuse with application acceptance | CLOSED | Artifact README, Reporting docs and governance test state the component-only boundary and link the source authority |
 | F-024 | Documentation could regress to generic report names without a focused refusal path | CLOSED | Governance rejects `index.html` in active report documentation and requires the explicit filename plus the contract table |
+
+## JUnit migration
+
+| ID | Finding and repair | Status | Acceptance |
+|---|---|---|---|
+| F-025 | Replacing annotations alone would leave lifecycle and native outcomes bound to the retired runner | IN PROGRESS | Replace the module with atf-junit; native Jupiter probes verify setup/body/cleanup failures, original cause, abort and sequential admission |
+| F-026 | Assertions from the previous runner use actual/expected ordering | IN PROGRESS | Convert every existing check to Jupiter expected/actual order; retain the same application method and comparisons |
+| F-027 | Runtime SDK imports, wildcard imports or legacy engines could silently re-enter after migration | IN PROGRESS | AST-based source rules and Maven scope controls reject real declarations and accept repaired fixtures with source-specific hints |
+| F-028 | Diagram and documentation claims must follow live ownership | IN PROGRESS | Adopt local legends/references from the reviewed ATF_AI/main_mcp guidance; update all EN/RO owner routes and selected technologies |
+| F-029 | Live already selects Reporting 1.0.0-j27, while the review copy still pinned 1.0.0-j26 | IN PROGRESS | Preserve the exact live JAR/POM/provenance; qualify the consumer against 1.0.0-j27 and regenerate retained evidence |
