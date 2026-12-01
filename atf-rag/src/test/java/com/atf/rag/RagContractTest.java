@@ -86,7 +86,7 @@ public final class RagContractTest {
                 for (String key : List.of("html", "audit", "nativeXml")) {
                     String relative = base + (key.equals("html") ? "extent-report.html" : key.equals("audit") ? "audit.json" : "native-results.xml");
                     String content = key.equals("html") ? html : key.equals("audit") ? audit.toString()
-                            : "<testsuite tests='1' failures='0' errors='0' skipped='0'><testcase classname='" + parts[0] + "' name='" + parts[1] + "'/></testsuite>";
+                            : "<testsuite tests='1' failures='0' errors='0' skipped='0'><properties><property name='ui.engine' value='" + engine + "'/></properties><testcase classname='" + parts[0] + "' name='" + parts[1] + "'/></testsuite>";
                     hashes.put(relative, EvidenceFiles.digest(write(relative, content))); item.put(key, relative);
                 }
             }
@@ -94,6 +94,10 @@ public final class RagContractTest {
         write("release.json", manifest.toString());
         Assertions.assertEquals("PASS", BundleReview.review(root, root, false).status());
         String path = engines.get(0).path("invocations").path(0).path("nativeXml").asText();
+        String original = Files.readString(root.resolve(path));
+        hashes.put(path, EvidenceFiles.digest(write(path, original.replace("value='playwright'", "value='selenium'")))); write("release.json", manifest.toString());
+        Assertions.assertTrue(BundleReview.review(root, root, false).findings().stream().anyMatch(row -> row.rule().equals("RAG-NATIVE-ENGINE")));
+        hashes.put(path, EvidenceFiles.digest(write(path, original)));
         String altered = Files.readString(root.resolve(path)).replace("selectedProductKeepsItsIdentityOnTheDetailPage", "unrelatedMethod");
         hashes.put(path, EvidenceFiles.digest(write(path, altered))); write("release.json", manifest.toString());
         Assertions.assertTrue(BundleReview.review(root, root, false).findings().stream().anyMatch(row -> row.rule().equals("RAG-IDENTITY") || row.rule().equals("RAG-SELECTION")),

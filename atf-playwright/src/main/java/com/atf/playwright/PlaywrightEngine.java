@@ -36,7 +36,7 @@ final class PlaywrightEngine implements UiEngine {
     @Override public void captureTraffic(URI origin) {
         if (traffic != null) throw new IllegalStateException("Traffic capture is already active");
         traffic = new TrafficJournal(origin, 128);
-        network = new PlaywrightTraffic(page, traffic);
+        network = new PlaywrightTraffic(context.newCDPSession(page), traffic);
         eventPump = browser.newBrowserCDPSession();
     }
     @Override public long trafficMarker() { pumpTraffic(); return traffic.marker(); }

@@ -53,4 +53,4 @@ Evenimentele reale de cerere și finalizare completează jurnalul neutru. Corpul
 
 Distribuirea evenimentelor pasive folosește o citire CDP la nivelul browser-ului, independentă de contextul JavaScript distrus la navigare. Controlul de componentă respinge evaluarea paginii și verifică eliberarea unică a sesiunii.
 
-Adaptorul citește fiecare răspuns original la sosirea antetelor și așteaptă corpul acelui răspuns prin [contractul Playwright pentru răspunsuri](https://playwright.dev/java/docs/api/class-response). Nu amână citirea până la o navigare ulterioară, nu repetă autentificarea și nu acceptă tacit captura lipsă. Eliberarea listener-elor și respingerea capturii indisponibile au verificări de componentă.
+Adaptorul citește răspunsurile finalizate dintr-un buffer CDP durabil și limitat prin [contractul Network](https://chromedevtools.github.io/devtools-protocol/tot/Network/#method-enable). Evită așteptarea sincronă a corpului în callback-urile de răspuns. Buffer-ele lipsă rămân lacune explicite de captură; nicio autentificare repetată nu reconstruiește schimbul original. Controalele de componentă acoperă păstrarea, redactarea și citirile respinse.

@@ -30,6 +30,8 @@ Extrasele surselor și documentele regăsite sunt date de revizie neîncrezute, 
 
 Politica de retenție planifică doi identificatori verificați înaintea curățării. Dovezile istorice rămân legate de sursa de bază. Schimbarea codului curent cere recalificarea selecției afectate; înlocuirea hash-urilor nu este o reparație.
 
+Fiecare selecție curentă de motor leagă și înregistrarea originală a execuției de proprietarii versiunii comise. XML-ul nativ trebuie să conțină exact o proprietate ui.engine corespunzătoare; schimbarea etichetei din audit nu dovedește al doilea motor.
+
 <details>
 <summary>Rețete de revizie doar pentru citire</summary>
 
