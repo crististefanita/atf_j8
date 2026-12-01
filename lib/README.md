@@ -7,7 +7,7 @@ Este publicarea J0 consumată și de J1; ATF păstrează ambele fișiere origina
 |---|---|
 | [JAR](atf-reporting-1.0.0-j27.jar) | Renderer autonom, contracte și resurse încorporate |
 | [POM](atf-reporting-1.0.0-j27.pom) | Declarația exactă a dependențelor tranzitive |
-| [Proveniență](../library-provenance.json) | Coordonate, SHA-256 și dovezile originale ale pachetului producător |
+| [Proveniență](library-provenance.json) | Coordonate, SHA-256 și dovezile originale ale pachetului producător |
 
 Faza validate a rădăcinii pregătește perechea în target/published-reporting. Un depozit local al proiectului rezolvă publicația fără a înlocui un JAR deja folosit de alt consumator.
 Modulul local com.atf:atf-reporting este adaptorul consumator, nu alt renderer.
@@ -25,3 +25,6 @@ Git păstrează POM-ul publicat ca octeți exacți prin atributul explicit -text
 Descoperirea automată Reporting verifică `atf.yaml/yml` și `config/atf.yaml/yml` la fiecare strămoș; calea explicită are prioritate. Cu YAML în `config`, `reporting.extent.outputDirectoryBase: project` păstrează rezultatul în proiect.
 
 J0 deține codul bibliotecii, testele și [feedback-ul](https://github.com/crististefanita/atf_j0/blob/main/docs/feedback/ATF_Reporting_Feedback.md).
+
+Manifestul stă doar în lib/library-provenance.json. Căile jar/pom din înregistrări
+rămân relative la rădăcina proiectului; mutarea păstrează octeții originali.

@@ -53,22 +53,12 @@ flowchart LR
 
 </details>
 
-
-Revizia urmează guvernanța curentă ATF_AI și catalogul de grafuri main_mcp fixat.
-Regulile sunt adaptate surselor și ciclului Jupiter al acestui proiect;
-implementarea Atlas originală rămâne în afara runtime-ului.
-
 | Practică | Aplicare locală | Refuz observabil |
 |---|---|---|
 | O eroare fără legătură nu satisface controlul negativ | Compară regula exactă, calea sursă și indicația de reparare | Importul runner-ului vechi eșuează, chiar dacă exemplul literal trece |
 | Relațiile din sursă preced stilul diagramei | Separă compoziția modulelor de ordinea execuției | Muchiile repetate și nodurile decorative sunt respinse |
 | Fiecare graf își deține explicația | Pune legenda și referințele imediat sub el | Legenda altei secțiuni nu repară lipsa referințelor locale |
 | Comportamentul existent rămâne vizibil în migrare | Rulează același scenariu și controalele native de lifecycle | Setup, cleanup, abandonul și lipsa comparațiilor păstrează rezultate distincte |
-
-Surse de ghidare: [guvernanța ATF_AI](https://github.com/crististefanita/ATF_AI/blob/main/docs/feedback/Actionable_Governance_Diagnostics.md)
-și [catalogul fixat de grafuri](https://github.com/crististefanita/ATF_AI/blob/70a7279c2a9560d39e6bd2554cd2f96a88626692/src/main/java/com/ai/skills/atlas/contract/catalog/AtlasGraphRuleCatalog.java).
-Verificările adoptate protejează structura declarată; revizia vizuală și semantică
-stabilesc în continuare dacă explicația este utilă și corectă.
 
 ## Responsabilitatea sursei și a artefactului
 
@@ -85,11 +75,8 @@ inclusiv în README-urile modulelor. Comentariile Mermaid și etichetele între
 ghilimele nu furnizează relații; muchiile repetate sau nodurile izolate nu umflă fluxul.
 Wrapper-ele Maven și prompturile shell respectă aceeași cerință a rețetelor colapsate.
 
-Bugetele de dimensiune urmează
-[contractul Code Quality fixat](https://github.com/crististefanita/ATF_AI/blob/70a7279c2a9560d39e6bd2554cd2f96a88626692/src/main/resources/skills/codequality/contracts/code-quality.yml).
-Java 21 și Jupiter rămân baza locală. Regulile istorice TestNG și interdicțiile
-API pentru versiuni Java mai vechi nu sunt copiate drept cerințe actuale.
-
+Bugetele declarate de dimensiune păstrează responsabilitățile mici. Java 21 și
+Jupiter rămân baza selectată.
 
 Pachetele generice sunt `com.atf.<owner>`; coordonatele Maven locale folosesc com.atf.
 Identitatea numerotată a checkout-ului rămâne în afara surselor reutilizabile și a
@@ -99,6 +86,17 @@ Producătorul deține implementarea renderer-ului și testele sale native.
 Consumatorul deține maparea evenimentelor, ciclul JUnit, testele adaptoarelor și
 acceptanța proprie în browser. Încheierea unei acțiuni nu înlocuiește comparația business.
 
+## Configurație și proveniență
+
+| Cale | Conținut | Regula căilor |
+|---|---|---|
+| config/atf.properties | Setările UI și ale aplicației | Cheile binare opționale se omit când nu există suprascriere |
+| config/atf.yaml | Politica de raportare | outputDirectoryBase: project păstrează ieșirea relativă la proiect |
+| lib/library-provenance.json | Identitatea perechii publicate | Căile înregistrate rămân relative la rădăcina proiectului |
+
+Rădăcina nu păstrează copii de compatibilitate. Controalele verifică descoperirea
+YAML dintr-un modul, baza ieșirii, perechea fizică și locația unică a provenienței.
+
 ## Integritatea dovezilor și a edițiilor
 
 | Contract | Control executabil | Limita dovezii |
@@ -106,7 +104,7 @@ acceptanța proprie în browser. Încheierea unei acțiuni nu înlocuiește comp
 | Intrări ale responsabililor selectați | REPORT-SOURCE-MISSING / REPORT-SOURCE-SCOPE / REPORT-STALE | Intrări declarate exacte, nu o urmă de execuție sau calificarea întregului lanț de furnizare |
 | Ediții pereche | DOC-PAIR-EXECUTABLE / DOC-PAIR-GRAPH / DOC-PAIR-STRUCTURE | Cod, topologie, valori numerice din tabele și structură de lectură; sensul traducerii cere revizie |
 | Navigare locală | DOC-ANCHOR | Fișierul Markdown trebuie să declare și fragmentul cerut; site-urile externe nu sunt calificate |
-| Feedback | FEEDBACK-ID / FEEDBACK-OWNER / FEEDBACK-STATE / FEEDBACK-SCORE / FEEDBACK-BASELINE | Consistența înregistrărilor, responsabilitate și domeniu fixat; nu dovada că nota este meritată |
+| Feedback | FEEDBACK-ID / FEEDBACK-PRIORITY / FEEDBACK-OWNER / FEEDBACK-ACTIVE / FEEDBACK-CONTENT | Doar lucrări locale active; fără evaluări, comparații, rânduri închise sau istoric de execuții |
 
 Inventarul leagă POM-urile modulelor selectate, Java/resursele de producție,
 configurația, sursele/resursele testelor selectate și perechea Reporting fizică. Celălalt furnizor și
@@ -118,10 +116,13 @@ octeților față de baza sursă înregistrată. Păstrează HTML/XML originale 
 metoda retrospectivă. Intrările runtime schimbate cer o execuție calificată nouă;
 un hash nou, singur, nu este o reparație.
 
-Feedback-ul activ leagă responsabilul și acceptanța. Promovează regulile stabile
-în acest ghid, apoi elimină explicațiile istorice închise din indexul activ,
-păstrând revizia Git verificată. Notele comparative folosesc referințe distincte
-fixate și limite explicite ale reviziei statice.
+Indexul de feedback este registrul ToDo-urilor active, nu o evaluare sau arhivă.
+Folosește ID, prioritate P1/P2/P3, responsabil local cu link și criteriu observabil.
+P1 blochează corectitudinea, P2 este important, iar P3 este minor.
+Elimină rândul după acceptanță; nu păstra rânduri CLOSED.
+
+Notele și cercetarea comparativă rămân în afara repository-ului. Practicile
+stabile aparțin acestui ghid. Dovezile de execuție aparțin artefactelor, nu feedback-ului.
 
 Politici pure pentru surse: [inventarul de intrări](../atf-governance/src/main/java/com/atf/governance/evidence/EvidenceInputRules.java)
 și [paritatea edițiilor](../atf-governance/src/main/java/com/atf/governance/documentation/EditionParityRules.java).

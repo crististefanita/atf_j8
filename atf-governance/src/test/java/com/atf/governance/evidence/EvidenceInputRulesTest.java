@@ -21,6 +21,9 @@ public final class EvidenceInputRulesTest {
         Assertions.assertTrue(selected.contains("atf-junit/pom.xml"));
         Assertions.assertTrue(selected.contains("atf-tests/src/test/java/com/atf/tests/ui/CatalogSupport.java"));
         Assertions.assertTrue(selected.contains("lib/atf-reporting-1.0.jar"));
+        Assertions.assertTrue(selected.contains("config/atf.yaml"));
+        Assertions.assertTrue(selected.contains("lib/library-provenance.json"));
+        Assertions.assertFalse(selected.contains("atf.yaml") || selected.contains("library-provenance.json"));
         Assertions.assertFalse(selected.stream().anyMatch(path -> path.startsWith("atf-selenium/")));
         var component = EvidenceInputRules.required(root, "reporting-component", "1.0");
         Assertions.assertFalse(component.stream().anyMatch(path -> path.startsWith("atf-junit/")));

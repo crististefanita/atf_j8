@@ -11,10 +11,14 @@ achiziției browser-ului; o proprietate ui necunoscută identifică greșeala de
 | ui.timeout.seconds | 20 | 1..300 secunde |
 | ui.viewport.width | 1440 | 320..3840 pixeli CSS |
 | ui.viewport.height | 900 | 200..2160 pixeli CSS |
-| ui.browser.binary | gol | Fișier browser existent, opțional |
-| ui.driver.binary | gol | Fișier driver Selenium, opțional |
+| ui.browser.binary | nesetat | Fișier browser existent, opțional |
+| ui.driver.binary | nesetat | Fișier driver Selenium, opțional |
 | app.base.url | https://practicesoftwaretesting.com | HTTP(S), fără credențiale în URL |
 | reports.directory | artifacts/runs | Rezultat relativ la proiect sau explicit absolut |
+
+Cheile binare opționale lipsesc din fișierul implicit. Suprascrierile JVM
+`-Dui.browser.binary` și `-Dui.driver.binary` rămân disponibile pentru executabile
+pregătite explicit. O cheie absentă și o valoare goală au același sens.
 
 Căile relative se rezolvă din rădăcina capturată a proiectului. Rezultatul relativ
 nu poate ieși prin directoare părinte. Proprietatea JVM opțională atf.project.root
@@ -29,7 +33,7 @@ selectează explicit rădăcina când lansarea are loc din afara ierarhiei sale.
 | Întregul callback de inițializare sau oprirea proceselor OS | Nu se pretinde un termen pentru întregul callback |
 
 Fiecare validare capturează PNG-ul întregului viewport.
-[Configurarea Reporting](../atf.yaml) păstrează previzualizarea de 240 de caractere;
+[Configurarea Reporting](../config/atf.yaml) păstrează previzualizarea de 240 de caractere;
 comparațiile complete ajung la bibliotecă înainte de prezentare.
 
 ## O singură limită de validare
