@@ -53,4 +53,4 @@ Actual request and completion events feed the neutral journal. An unavailable bo
 
 Passive event dispatch uses a browser-scoped CDP read, independent of the JavaScript context destroyed during navigation. A component control rejects page evaluation and verifies one-time session release.
 
-The passive Network buffer is bounded and retained outside the renderer to survive navigation. Evidence remains the original browser response; authentication is never replayed to reconstruct a lost body. The [CDP contract](https://chromedevtools.github.io/devtools-protocol/tot/Network/#method-enable) explains this preservation.
+The provider reads each original response when its headers arrive and waits for that response body through the [Playwright response contract](https://playwright.dev/java/docs/api/class-response). It does not defer the body read until a later navigation, replay authentication or silently accept missing capture. Listener cleanup and rejected capture gaps have component controls.

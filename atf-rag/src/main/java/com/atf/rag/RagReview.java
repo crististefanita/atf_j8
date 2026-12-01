@@ -10,9 +10,14 @@ public final class RagReview {
     private RagReview() { }
 
     public static void main(String[] args) throws Exception {
-        if (args.length < 3) throw new IllegalArgumentException("Use RagReview retrieve <root> <question> or verify <root> <bundle>");
+        if (args.length < 2 || !args[0].equals("inputs") && args.length < 3)
+            throw new IllegalArgumentException("Use RagReview inputs <root>, retrieve <root> <question> or verify <root> <bundle>");
         Path root = Path.of(args[1]).toAbsolutePath().normalize();
-        if (args[0].equals("retrieve")) {
+        if (args[0].equals("inputs")) {
+            var inputs = new java.util.TreeMap<String,String>();
+            for (String relative : ExecutionInputs.required(root)) inputs.put(relative, EvidenceFiles.digest(EvidenceFiles.resolve(root, relative)));
+            System.out.println(JsonEvidence.write(Map.of("inputPolicy", "execution-owner-v1", "sourceInputs", inputs)));
+        } else if (args[0].equals("retrieve")) {
             var citations = SourceRetrieval.retrieve(root, args[2], 12);
             System.out.println(JsonEvidence.write(Map.of("mode", "ADVISORY_CONTEXT", "query", args[2], "citations", citations,
                     "qualityAxes", List.of("retrieval relevance", "citation freshness", "scenario alignment", "auditability", "portability", "stability"),
