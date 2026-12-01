@@ -42,6 +42,8 @@ Both property loading and direct RunConfiguration construction validate the
 same URL, binary files and output paths. Relative paths resolve from the captured
 project root; direct callers receive the same admission checks before allocation.
 
+CDP capture and URL refresh calls use the same positive ui.timeout.seconds. The Playwright SDK and CLI-installed browser must belong to the same release; the [CDP contract](https://playwright.dev/java/docs/api/class-cdpsession#cdp-session-send) documents the explicit limit.
+
 <details>
 <summary>Override the engine and existing executables</summary>
 

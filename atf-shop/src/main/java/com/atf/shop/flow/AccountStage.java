@@ -1,6 +1,7 @@
 package com.atf.shop.flow;
 
 import com.atf.core.Comparison;
+import com.atf.core.NetworkValidation;
 import com.atf.shop.config.ShopCredentials;
 import com.atf.shop.config.ShopSettings;
 import com.atf.shop.pages.ShopControl;
@@ -35,7 +36,10 @@ final class AccountStage {
         var login = new ShopBrowserApi(ui).singleMutation(fence, row -> ShopBrowserApi.route(row, "POST", "/users/login"), "account login");
         if (login.status() != 200) evidence.checkpoint("Customer sign-in is rejected", List.of(
                 Comparison.text("Account heading", "My account", ui.observe(ShopControl.ACCOUNT.selector()).text())), List.of(ShopApiRules.login(login)));
-        ui.await("Account page is displayed", ShopControl.ACCOUNT.selector(), () -> ui.observe(ShopControl.ACCOUNT.selector()), state -> state.visible() && state.text().equals("My account"));
+        transition(() -> ui.await("Account page is displayed", ShopControl.ACCOUNT.selector(), () -> ui.observe(ShopControl.ACCOUNT.selector()),
+                        state -> state.visible() && state.text().equals("My account")),
+                "Customer session did not become ready", () -> List.of(Comparison.text("Account heading", "My account", ui.observe(ShopControl.ACCOUNT.selector()).text())),
+                ShopApiRules.login(login));
         evidence.checkpoint("Customer session is confirmed", List.of(Comparison.text("Account heading", "My account", ui.observe(ShopControl.ACCOUNT.selector()).text())),
                 List.of(ShopApiRules.login(login)));
     }
@@ -53,9 +57,21 @@ final class AccountStage {
         fill(ShopControl.REGISTER_EMAIL, account.email()); fill(ShopControl.REGISTER_PASSWORD, account.password());
         long fence = ui.trafficMarker(); ui.click("Submit registration once", ShopControl.REGISTER_SUBMIT.selector());
         var registration = new ShopBrowserApi(ui).singleMutation(fence, row -> ShopBrowserApi.route(row, "POST", "/users/register"), "new account registration");
-        ui.expectPathPrefix("Registration returns to sign in", "/auth/login");
+        transition(() -> ui.expectPathPrefix("Registration returns to sign in", "/auth/login"), "Registration did not reach sign in", () -> {
+            var state = ui.observe(ShopControl.LOGIN_SUBMIT.selector());
+            return List.of(new Comparison("Sign-in form", "visible and enabled", "visible=" + state.visible() + "; enabled=" + state.enabled(), state.visible() && state.enabled()));
+        }, ShopApiRules.registration(registration));
         evidence.checkpoint("A new synthetic account is registered", evidence.rendered(ShopControl.LOGIN_EMAIL, ShopControl.LOGIN_PASSWORD, ShopControl.LOGIN_SUBMIT),
                 List.of(ShopApiRules.registration(registration)));
+    }
+
+    private void transition(Runnable expectedUi, String title, java.util.function.Supplier<List<Comparison>> observations, NetworkValidation original) {
+        try { expectedUi.run(); }
+        catch (RuntimeException | Error failure) {
+            try { evidence.checkpoint(title, observations.get(), List.of(original)); }
+            catch (RuntimeException | Error diagnostic) { if (diagnostic != failure) failure.addSuppressed(diagnostic); }
+            throw failure;
+        }
     }
 
     private void fill(ShopControl control, String value) { ui.fill("Enter " + control.label() + " securely", control.selector(), value); }

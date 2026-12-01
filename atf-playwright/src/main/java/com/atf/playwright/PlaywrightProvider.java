@@ -24,7 +24,7 @@ public final class PlaywrightProvider implements UiEngineProvider {
             var page = context.newPage();
             page.setDefaultTimeout(configuration.timeout().toMillis());
             page.setDefaultNavigationTimeout(configuration.timeout().toMillis());
-            return new PlaywrightEngine(runtime, browser, context, page);
+            return new PlaywrightEngine(runtime, browser, context, page, configuration.timeout().toMillis());
         } catch (RuntimeException | Error failure) {
             Closeables.suppress(failure, context); Closeables.suppress(failure, browser); Closeables.suppress(failure, runtime);
             throw failure;

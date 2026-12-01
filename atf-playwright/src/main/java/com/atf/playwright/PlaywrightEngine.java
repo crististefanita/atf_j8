@@ -19,11 +19,14 @@ final class PlaywrightEngine implements UiEngine {
     private final BrowserContext context;
     private final Page page;
     private boolean closed;
+    private final com.microsoft.playwright.CDPSession.SendOptions protocolBudget;
     private TrafficJournal traffic;
     private com.microsoft.playwright.CDPSession eventPump;
     private PlaywrightTraffic network;
 
-    PlaywrightEngine(Playwright runtime, Browser browser, BrowserContext context, Page page) {
+    PlaywrightEngine(Playwright runtime, Browser browser, BrowserContext context, Page page, long timeoutMillis) {
+        if (timeoutMillis <= 0) throw new IllegalArgumentException("Protocol timeout must be positive");
+        protocolBudget = new com.microsoft.playwright.CDPSession.SendOptions().setTimeout(timeoutMillis);
         this.runtime = runtime; this.browser = browser; this.context = context; this.page = page;
     }
 
@@ -36,18 +39,23 @@ final class PlaywrightEngine implements UiEngine {
     @Override public void captureTraffic(URI origin) {
         if (traffic != null) throw new IllegalStateException("Traffic capture is already active");
         traffic = new TrafficJournal(origin, 128);
-        network = new PlaywrightTraffic(context.newCDPSession(page), traffic);
-        eventPump = browser.newBrowserCDPSession();
+        network = new PlaywrightTraffic(context.newCDPSession(page), traffic, protocolBudget);
+        if (eventPump == null) eventPump = browser.newBrowserCDPSession();
     }
     @Override public long trafficMarker() { pumpTraffic(); return traffic.marker(); }
     @Override public java.util.List<NetworkExchange> trafficSince(long marker) { pumpTraffic(); return traffic.since(marker); }
 
     private void pumpTraffic() {
         if (traffic == null) throw new IllegalStateException("Traffic capture is not active");
-        // A browser-scoped read dispatches events without borrowing a navigation-scoped JS context.
-        eventPump.send("Browser.getVersion");
+        pumpEvents();
     }
-    @Override public URI currentUrl() { return URI.create(page.url()); }
+
+    private void pumpEvents() {
+        if (eventPump == null) eventPump = browser.newBrowserCDPSession();
+        // A browser-scoped read dispatches events without borrowing a navigation-scoped JS context.
+        eventPump.send("Browser.getVersion", new com.google.gson.JsonObject(), protocolBudget);
+    }
+    @Override public URI currentUrl() { pumpEvents(); return URI.create(page.url()); }
     @Override public byte[] screenshot() { return page.screenshot(new Page.ScreenshotOptions().setFullPage(false)); }
     @Override public String description() { return "Chromium " + browser.version(); }
     @Override public void close() {

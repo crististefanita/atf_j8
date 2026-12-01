@@ -67,7 +67,7 @@ evidence. Versions below follow the selected project and publication POMs.
 | Java | 21 | Typed contracts and source analysis | [Build](pom.xml) |
 | Maven | reactor | Module builds, dependency selection and test profiles | [Build](pom.xml) |
 | JUnit | 5.13.4 | Invocation lifecycle and native outcomes | [JUnit](atf-junit/pom.xml) |
-| Playwright | 1.53.0 | SDK-driven desktop browser provider | [Playwright](atf-playwright/pom.xml) |
+| Playwright | 1.65.1 | SDK-driven desktop browser provider | [Playwright](atf-playwright/pom.xml) |
 | Selenium | 4.54.0 | WebDriver desktop browser provider | [Selenium](atf-selenium/pom.xml) |
 | Reporting | 1.0.0-j27 | Published evidence API and renderer composition | [Adapter](atf-reporting/pom.xml) |
 | ExtentReports | 5.1.2 | HTML rendering inside the selected publication | [Published POM](lib/atf-reporting-1.0.0-j27.pom) |
