@@ -19,7 +19,7 @@ o execuție; verificarea framework-ului curent și recepțiile reviziei au respo
 - Scenariile UI+API corelează schimburi pasive; scenariile UI-only nu oferă o concluzie API.
 - Reconciliază clasa, metoda și motorul cu XML-ul nominal.
 
-[Calificarea precedentă](../releases/20261202-actions-fit/README.md) păstrează
+[Calificarea precedentă](../releases/20261202-shop-owned/README.md) păstrează
 revizia originală a randării. Calificarea curentă verifică Actions la
 1100 px prin biblioteca publicată. Indentarea repetată și lizibilitatea țintelor
 deschise rămân active în [feedback](../../docs/feedback/README.md).
