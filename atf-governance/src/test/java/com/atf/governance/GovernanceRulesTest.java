@@ -76,10 +76,13 @@ public final class GovernanceRulesTest {
             Assertions.assertTrue(findings.stream().anyMatch(row -> row.rule().equals(rule)), rule);
         Assertions.assertTrue(findings.stream().allMatch(row -> !row.hint().isBlank()));
         Files.writeString(root.resolve("source.md"), "# Source");
-        String repaired = "# Testing\n\n```mermaid\nflowchart LR\nA --> B --> C\n```\n\nLegend: arrows show observations.\n\n<details>\n<summary>References</summary>\n\n[Source](source.md)\n\n</details>\n\n<details>\n<summary>Commands</summary>\n\nmvn verify\n\n</details>";
+        String repaired = "# Testing\n\n```mermaid\nflowchart LR\nA --> B --> C\n```\n\n" + legend()
+                + "\n<details>\n<summary>References</summary>\n\n[Source](source.md)\n\n</details>\n\n<details>\n<summary>Commands</summary>\n\nmvn verify\n\n</details>";
         Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", repaired).isEmpty());
         Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", repaired.replace("<details>", "<details open>"))
                 .stream().anyMatch(row -> row.rule().equals("DOC-DISCLOSURE")));
+        Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", "Technical recipes stay collapsed.\n\nmvn verify\n")
+                .stream().anyMatch(row -> row.rule().equals("DOC-COMMAND")), "A reassuring sentence cannot replace an actual closed recipe.");
     }
 
     @Test public void englishTextAndChangedCommandsCannotBeAcceptedAsRomanianParity() {
@@ -101,19 +104,19 @@ public final class GovernanceRulesTest {
         Files.writeString(root.resolve("source.md"), "# Source");
         String references = "\n\n<details>\n<summary>References</summary>\n\n[Source](source.md)\n\n</details>";
         for (String graph : new String[]{"A[Only actor]", "A --> B"}) {
-            String text = "```mermaid\nflowchart LR\n" + graph + "\n```\n\nLegend: arrows show evidence.";
+            String text = "```mermaid\nflowchart LR\n" + graph + "\n```\n\n" + legend() + references;
             Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", text).stream()
                     .anyMatch(row -> row.rule().equals("DOC-DIAGRAM-SIZE")));
         }
         String graph = "```mermaid\nflowchart LR\nA --> B --> C\n```\n\n";
-        String first = graph + "Legend: arrows show execution." + references + "\n\n## Another flow\n\n";
+        String first = graph + legend() + references + "\n\n## Another flow\n\n";
         Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", first + graph).stream()
                 .anyMatch(row -> row.rule().equals("DOC-LEGEND")));
-        Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", first + graph + "Legend: arrows show publication." + references).isEmpty());
-        Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", graph + "Legend: arrows show execution.").stream()
+        Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", first + graph + legend() + references).isEmpty());
+        Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", graph + legend()).stream()
                 .anyMatch(row -> row.rule().equals("DOC-REFERENCES") && !row.hint().isBlank()));
         String repeated = graph.replace("A --> B --> C", "A --> B\nA --> B\nC[Decorative node]");
-        Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", repeated + "Legend: arrows show execution." + references).stream()
+        Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", repeated + legend() + references).stream()
                 .anyMatch(row -> row.rule().equals("DOC-DIAGRAM-RELATIONS")));
     }
 
@@ -126,5 +129,9 @@ public final class GovernanceRulesTest {
                 .anyMatch(row -> row.rule().equals("DOC-COMMAND")));
         String repaired = example + "<details>\n<summary>Commands</summary>\n\n```powershell\nmvn verify\n```\n\n</details>";
         Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", repaired).isEmpty());
+    }
+
+    private static String legend() {
+        return "<details>\n<summary>Legend</summary>\n\n- Arrows connect observations and proof.\n- Independent expectations own the verdict.\n\n</details>\n";
     }
 }

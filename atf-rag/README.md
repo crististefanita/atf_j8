@@ -30,6 +30,7 @@ flowchart LR
 | Responsibility | Output | Boundary |
 |---|---|---|
 | Retrieval | Path, SHA-256, exact line range and bounded excerpt | Lexical relevance; no embedding service or autonomous semantic guarantee |
+| CLI text | UTF-8 JSON with exact citations | Legacy stdout charsets are tested; native argument encoding remains a separate limit |
 | Evidence admission | PASS / BLOCKED with owned repair hints | Source hashes, exact native selection and original artifacts |
 | Retention planning | Latest two verified identifiers | Read-only plan; qualification precedes operator cleanup |
 | Quality review | Cited RAG and ATF axes with explicit limits | Advisory assessment; missing evidence never becomes PASS |
