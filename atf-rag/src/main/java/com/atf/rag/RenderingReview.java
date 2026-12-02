@@ -1,6 +1,7 @@
 package com.atf.rag;
 
 import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.node.BooleanNode;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -12,8 +13,9 @@ public final class RenderingReview {
         var findings = new ArrayList<BundleReview.Finding>();
         String path = review.path("html").asText("render-review.json");
         var metrics = review.path("metrics");
-        if (!review.path("status").asText().equals("PASS") || !review.path("sourceValuesMatched").asBoolean()
-                || metrics.path("pageWidth").asInt() != 1100 || metrics.path("pageScrollWidth").asInt(Integer.MAX_VALUE) > 1100)
+        if (!review.path("status").asText().equals("PASS") || !review.path("sourceValuesMatched").equals(BooleanNode.TRUE)
+                || !review.path("actionValuesMatched").equals(BooleanNode.TRUE)
+                || metrics.path("pageWidth").asInt() != 1100 || metrics.path("pageScrollWidth").asInt() != 1100)
             add(findings, "RAG-RENDER-PAGE", path, "Require the actual 1100 px viewport, source reconciliation and a fitting document.");
         int expected = 0, observed = 0;
         for (var test : audit.path("cases")) for (var event : test.path("events"))
@@ -22,13 +24,14 @@ public final class RenderingReview {
         if (!tables.isArray() || tables.isEmpty()) add(findings, "RAG-RENDER-ACTIONS", path, "Open every Actions disclosure before measuring its rows.");
         for (var table : tables) {
             observed += table.path("rowCount").asInt();
-            double available = table.path("available").asDouble();
-            if (available <= 0 || table.path("width").asDouble(Double.MAX_VALUE) > available + 1
-                    || table.path("scroll").asDouble(Double.MAX_VALUE) > available + 1
+            double available = table.path("available").asDouble(), width = table.path("width").asDouble(), scroll = table.path("scroll").asDouble();
+            if (!Double.isFinite(available) || !Double.isFinite(width) || !Double.isFinite(scroll)
+                    || available <= 0 || width <= 0 || scroll < width - 1 || width > available + 1 || scroll > available + 1
+                    || table.path("rowCount").asInt() <= 0
                     || table.path("columns").asInt() != 6 || table.path("clippedCells").asInt(-1) != 0)
                 add(findings, "RAG-RENDER-FIT", path, "Repair the published renderer; shrinking the viewport, hiding overflow or omitting columns cannot establish readable actions.");
         }
-        if (expected == 0 || observed != expected)
+        if (expected == 0 || observed != expected || review.path("actionRows").asInt() != expected)
             add(findings, "RAG-RENDER-COVERAGE", path, "Match every authored ACTION row exactly once; a single fitting checkpoint cannot certify the report.");
         return List.copyOf(findings);
     }

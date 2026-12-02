@@ -63,4 +63,15 @@ The named policy separates three UI-only scenarios from three UI/API scenarios. 
 
 Parity normalizes only declared generated identities and products/carts routes, including lowercase ULIDs. Totals, quantities, business names and other expectations remain exact; negative controls also cover long numeric oracles.
 
-Rendering admission is mandatory for current qualification. Every ACTION row must be measured exactly once in TAB MCP, with six columns, actual geometry in the 1100 px viewport and zero clipped cells. A PASS label, CSS text or one fitting sequence cannot substitute for the complete inventory.
+Rendering admission is mandatory for current qualification. Open every Actions
+sequence and reconcile the complete inventory with the original authored audit.
+
+| Rule | Required observation | Rejected substitute |
+|---|---|---|
+| `RAG-RENDER-PAGE` | Actual 1100 px viewport and explicit source/action reconciliation | A PASS label or a string pretending to be a boolean |
+| `RAG-RENDER-FIT` | Six columns, positive measured dimensions and zero clipped cells | Hidden overflow, impossible geometry or omitted columns |
+| `RAG-RENDER-COVERAGE` | Every ACTION row counted exactly once | One fitting sequence or an incomplete inventory |
+
+These gates reject incomplete proof; they do not establish aesthetic or business
+completeness. Findings name the [reporting owner](Reporting.md#actions-readability)
+and the command that rechecks the affected contract.
