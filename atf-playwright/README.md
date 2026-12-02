@@ -25,7 +25,6 @@ flowchart LR
 
 </details>
 
-
 ## Ownership
 
 | Source | Responsibility |
@@ -47,8 +46,6 @@ Use [Testing](../docs/Testing.md) for browser opt-in, initialization and evidenc
 
 </details>
 
-Keep runtime code in main and private verification in test. Configuration is captured before resource acquisition.
-
 Actual request and completion events feed the neutral journal. An unavailable body stays unavailable; no separate request reconstructs it. The [API contract](../atf-api/README.md) separates capture from application validation.
 
 Passive event dispatch uses a browser-scoped CDP read, independent of the JavaScript context destroyed during navigation. A component control rejects page evaluation and verifies one-time session release.
@@ -58,3 +55,26 @@ The provider reads completed responses from a bounded durable CDP buffer through
 URL reads first dispatch queued navigation events. Cached SDK metadata cannot keep a wait on the old route; a component control verifies that transition without evaluating the page JavaScript context.
 
 A DOM read invalidated by navigation returns an absent observation once. The existing caller-owned budget may observe again; no action is replayed. Browser closure and unrelated evaluation failures propagate unchanged, as the [navigation controls](src/test/java/com/atf/playwright/NavigationTrafficTest.java) verify.
+
+<a id="browser-preparation"></a>
+
+## Prepare the managed browser
+
+The SDK and installed Chromium must belong to the same selected release. Keep
+the SDK-selected Node runtime; use an explicit executable only according to
+[configuration](../docs/Configuration.md).
+
+<details>
+<summary>One-time preparation — local artifacts and Chromium</summary>
+
+The first command prepares dependencies without executing tests; it is not a
+qualification. The second installs the SDK-owned browser. Run from the reactor root.
+
+```powershell
+mvn -B -ntp -pl atf-playwright -am '-DskipTests' install
+mvn -B -ntp -f atf-playwright/pom.xml org.codehaus.mojo:exec-maven-plugin:3.5.0:java '-Dexec.mainClass=com.microsoft.playwright.CLI' '-Dexec.args=install chromium'
+```
+
+Then run the selected layer's verification from [testing strategy](../docs/Testing.md).
+
+</details>

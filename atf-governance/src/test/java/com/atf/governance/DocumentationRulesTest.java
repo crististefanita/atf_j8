@@ -65,14 +65,14 @@ public final class DocumentationRulesTest {
         String graph = "```mermaid\nflowchart LR\nA --> B --> C\n```\n\n";
         var hidden = DocumentationRules.inspect(root, "module/README.md", graph + "<!-- Legend: decorative -->");
         Assertions.assertTrue(hidden.stream().anyMatch(row -> row.rule().equals("DOC-LEGEND")), hidden.toString());
-        String valid = graph + "Legend: arrows show delegation, not acceptance.\n\n"
+        String valid = graph + legend()
                 + "<details>\n<summary>References</summary>\n\n[Owner](owner.java)\n\n</details>";
         Assertions.assertTrue(DocumentationRules.inspect(root, "module/README.md", valid).isEmpty());
     }
 
     @Test public void diagramRelationshipsComeFromEdgesRatherThanLabelsOrComments() throws Exception {
         Path root = fixture(); Files.writeString(root.resolve("owner.java"), "owned source");
-        String context = "\n```\n\nLegend: arrows show delegation, not acceptance.\n\n"
+        String context = "\n```\n\n" + legend()
                 + "<details>\n<summary>References</summary>\n\n[Owner](owner.java)\n\n</details>";
         String valid = "```mermaid\nflowchart LR\nA[\"Input\"] --> B[\"Decision\"] --> C[\"Outcome\"]";
         Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", valid + context).isEmpty());
@@ -86,6 +86,9 @@ public final class DocumentationRulesTest {
     }
 
     private static Path fixture() throws Exception { return Files.createTempDirectory(Path.of("target"), "document-probe-").toAbsolutePath(); }
+    private static String legend() {
+        return "<details>\n<summary>Legend</summary>\n\n- Arrows show delegation.\n- An explicit comparison owns acceptance.\n\n</details>\n\n";
+    }
     private static String disclosure(String body) { return "<details>\n<summary>Execution recipe</summary>\n\n" + body + "\n\n</details>"; }
     private static void assertFinding(Path root, String text, String rule) {
         var findings = DocumentationRules.inspect(root, "README.md", text);

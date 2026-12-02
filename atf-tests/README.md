@@ -4,17 +4,19 @@ JUnit entry points and simple catalog page helpers stay here. Reusable purchase 
 
 ```mermaid
 flowchart LR
-    Intent["Catalog intent"] --> Pages["Application pages"]
-    Pages --> UI["Shared UI actions"]
-    UI --> Verdict["Auditable comparisons"]
+    Cases["Six shared methods"] --> Pages["Catalog pages"]
+    Cases --> Shop["Shop stages"]
+    Pages --> UI["Neutral UI actions"]
+    Shop --> UI
+    UI --> Verdict["Owned comparisons"]
 ```
 
 <details>
 <summary>Legend — ownership and proof</summary>
 
-- Arrows trace catalog intent through page helpers and neutral actions to explicit comparisons.
-- The same method reads the deployed catalog through either configured provider.
-- Purchase-action text is observed; stock, enablement and purchasing are outside this scenario.
+- Arrows show the catalog and purchase routes converging on the same neutral UI contract.
+- Each of the six methods uses the configured provider and retains its explicit comparison owner.
+- UI-only and UI+API modes have different evidence scope; provider selection cannot change their business intent.
 
 </details>
 
@@ -24,7 +26,6 @@ flowchart LR
 [Implementation](src/main/java/com/atf/tests/ui/ProductPage.java); [Verification](src/test/java/com/atf/tests/ui/CatalogUiIT.java).
 
 </details>
-
 
 ## Ownership
 

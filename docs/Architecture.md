@@ -8,28 +8,28 @@ consumer adapters, so a page never imports WebDriver or Playwright.
 
 ```mermaid
 flowchart LR
-    Core["atf-core\nsettings and comparisons"] --> UI["atf-ui\nneutral contract"]
-    UI --> Providers["Playwright / Selenium\nprovider mechanics"]
-    Tests["atf-tests\napplication checks"] --> UI
-    Tests --> Shop["atf-shop"]
+    Tests["atf-tests"] --> UI["atf-ui"]
+    Tests -. test .-> Shop["atf-shop"]
+    Tests -. test .-> JUnit["atf-junit"]
+    Tests -. test .-> PW["atf-playwright"]
+    Tests -. test .-> SE["atf-selenium"]
     Shop --> UI
+    PW --> UI
+    SE --> UI
+    JUnit --> UI
+    JUnit --> Reporting["atf-reporting"]
+    Reporting --> Core["atf-core"]
+    UI --> Core
     UI --> API["atf-api"]
-    RAG["atf-rag"] --> API
-    JUnit["atf-junit\nlifecycle adapter"]
-    Reporting["atf-reporting\nconsumer adapter"]
-    Tests --> JUnit
-    JUnit --> Reporting
-    Governance["atf-governance\nsource and document controls"] -. inspects .-> Core
-    Governance -. inspects .-> Reporting
+    API --> Core
 ```
 
 <details>
 <summary>Legend — ownership and dependency direction</summary>
 
-Solid arrows show runtime composition. The dashed arrows show governance
-inspection only; governance does not become a runtime dependency of the
-application scenario. Application tests own business expectations, providers
-own browser mechanics, and Reporting owns the published renderer boundary.
+- Solid arrows point from a consumer module to a compile dependency; dashed arrows are test-scoped composition.
+- Providers depend on the neutral UI contract. Core never depends on UI or a provider.
+- This view shows runtime and application composition; the root catalog also covers RAG and governance.
 
 </details>
 
@@ -39,6 +39,8 @@ own browser mechanics, and Reporting owns the published renderer boundary.
 [Module rules](../atf-governance/src/main/java/com/atf/governance/MavenRules.java); [Jupiter lifecycle](../atf-junit/src/main/java/com/atf/junit/UiTestExtension.java).
 
 </details>
+
+## Invocation lifecycle
 
 ```mermaid
 flowchart LR
@@ -53,7 +55,9 @@ flowchart LR
 <details>
 <summary>Legend — ownership and proof</summary>
 
-The diagram is execution order, not Maven dependency direction. Configuration failure precedes browser allocation. A later cleanup failure is suppressed on an existing primary cause; a cleanup-only failure still rejects the run.
+- Arrows show execution order, separately from Maven dependency direction.
+- Invalid configuration fails before browser allocation; each invocation owns acquisition and release.
+- Cleanup preserves the primary failure. A cleanup-only failure still rejects the invocation.
 
 </details>
 

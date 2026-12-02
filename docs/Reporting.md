@@ -18,11 +18,9 @@ flowchart LR
 <details>
 <summary>Legend — independent evidence owners</summary>
 
-Arrows show publication ownership. `GIVEN` establishes the configured context,
-`WHEN` records completed mechanics, and `THEN` binds the observation to an
-expected/actual comparison. The screenshot provides page context and does not
-decide whether an expectation passed; `RESULT` is the explicit verdict. Each
-completed action is attached once.
+- Arrows connect source-authored events to their checkpoint evidence and explicit verdict.
+- GIVEN establishes context; WHEN records mechanics; THEN owns expected/actual comparisons.
+- A full viewport supplies page context, not a verdict. Each completed action belongs to one checkpoint.
 
 </details>
 

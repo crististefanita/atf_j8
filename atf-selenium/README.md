@@ -25,7 +25,6 @@ flowchart LR
 
 </details>
 
-
 ## Ownership
 
 | Source | Responsibility |
@@ -46,8 +45,6 @@ mvn -B -ntp -pl atf-selenium -am test
 Use [Testing](../docs/Testing.md) for browser opt-in, initialization and evidence.
 
 </details>
-
-Keep runtime code in main and private verification in test. Configuration is captured before resource acquisition.
 
 Performance logs and generic CDP commands read the actual Chrome session traffic. No version-specific generated CDP classes or request replay are used. Durations come from CDP timestamps. The [API contract](../atf-api/README.md) preserves the same semantics as Playwright.
 

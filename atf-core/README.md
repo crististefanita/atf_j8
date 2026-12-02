@@ -25,7 +25,6 @@ flowchart LR
 
 </details>
 
-
 ## Ownership
 
 | Source | Responsibility |
@@ -46,5 +45,3 @@ mvn -B -ntp -pl atf-core -am test
 Use [Testing](../docs/Testing.md) for browser opt-in, initialization and evidence.
 
 </details>
-
-Keep runtime code in main and private verification in test. Configuration is captured before resource acquisition.

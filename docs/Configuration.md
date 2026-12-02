@@ -56,7 +56,7 @@ Keep machine-specific paths in local overrides, never in maintained defaults.
 Playwright tests require prepared browser binaries. The provider disables
 automatic browser installation only for its owned driver process; it does not
 change the shell environment. Prepare Chromium with the command in
-[testing](Testing.md), or supply an existing binary explicitly.
+[provider preparation](../atf-playwright/README.md#browser-preparation), or supply an existing binary explicitly.
 
 ```powershell
 mvn -B -ntp -Pui '-Dui.engine=playwright' '-Dui.browser.binary=<browser-file>' verify

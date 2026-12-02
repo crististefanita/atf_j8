@@ -26,6 +26,11 @@ reject an altered input and accept its actual repair.
 | JUNIT-MEMORY | A bounded native test JVM | Keep one effective heap limit of 128m..512m, one fork and an actual native memory check |
 | DOC-DIAGRAM-RELATIONS / DOC-REFERENCES | Meaningful diagrams and source trace | Keep two distinct real relationships, a local legend and a closed source-reference disclosure |
 
+| DOC-LEGEND-POSITION / DOC-LEGEND-COLLAPSE | One local legend directly follows each diagram | Keep the label first, the disclosure closed and the support unnested |
+| DOC-LEGEND-BULLETS / DOC-LEGEND-READING | Schematic explanations rather than paragraph walls | Use 2–5 direct bullets within 200 source characters each; retain the relationship and proof boundary |
+
+| DOC-DOCS-ROUTE / DOC-GUIDE-ROUTE | Visible routes to the documentation map and current guides | Link the map from the root and every guide from the map; comments, examples and closed details cannot supply the route |
+
 ## Reviewed practices
 
 ```mermaid
@@ -174,3 +179,5 @@ paths and prints actionable findings; it does not regenerate translations.
 | RAG-RETENTION | Latest two verified releases | Verify candidates before cleanup; preserve failures separately |
 
 Historical evidence is checked against pinned Git blobs without being relabeled as current acceptance. The [RAG process](RAG.md) separately requires semantic and visual review.
+
+[Diagram support rules](../atf-governance/src/main/java/com/atf/governance/documentation/DiagramSupportRules.java) and [refusal/repair probes](../atf-governance/src/test/java/com/atf/governance/documentation/DiagramSupportRulesTest.java) reject borrowed legends, paragraph padding, hidden examples and oversized items. Findings identify the document, rule, repair and recheck command.

@@ -21,6 +21,8 @@ public final class ReviewContractTest {
     @TempDir Path allocation;
 
     @Test public void anotherApplicationOwnsItsSelectionWithoutChangingTheAlgorithm() throws Exception {
+        Assertions.assertNull(ReviewContract.class.getResource("/test-alignment.json"),
+                "RAG-APPLICATION-OWNER: Repair hint: remove retired application resources from the shared classpath; recheck with mvn -pl atf-rag clean verify.");
         Path root = project(); var contract = ReviewContract.load(root);
         Assertions.assertEquals(2, contract.scenarios().size());
         Assertions.assertEquals(ReviewContract.Mode.UI_API, contract.scenarios().get("org.example.SecondIT#submits"));

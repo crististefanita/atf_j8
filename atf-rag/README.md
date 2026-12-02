@@ -14,7 +14,9 @@ flowchart LR
 <details>
 <summary>Legend — judgment and evidence</summary>
 
-Arrows show inputs to review. Gates do not certify complete semantic understanding.
+- Source and native evidence enter different review paths before the operator decides.
+- RAG owns bounded citations and deterministic admission; the operator owns interpretation.
+- Passing evidence gates does not certify complete semantic understanding.
 
 </details>
 

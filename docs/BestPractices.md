@@ -23,7 +23,13 @@ links. A producer's test dependency is not the consumer's selected runner.
 - Give each diagram one question: composition, lifecycle or evidence ownership.
 - Use a horizontal flow with meaningful actors and relationships. Short labels
   describe the role; nearby prose explains the boundary.
-- Follow each diagram with its own closed legend and source-reference disclosure.
+- Put the diagram's own closed Legend disclosure immediately below it, followed
+  by a separate closed References disclosure with real source links.
+- Write 2–5 unindented Markdown bullets in each legend, one idea per bullet:
+  relationship, responsibility or proof limit. Keep each item within 200 source
+  characters; indent only wrapped continuation lines.
+- Replace explanatory paragraphs with those bullets. Comments, fenced examples,
+  nested sections and decorative bullets cannot supply the actual explanation.
 - Use tables for parallel facts and bullets for review decisions. Move long
   explanations out of narrow cells instead of forcing page widths or fonts.
 - Use semantic Markdown and typed fences. Page presentation belongs to the
@@ -113,3 +119,5 @@ protect different boundaries. None alone certifies the entire project.
 The [application contract](PracticeShop.md) and [RAG process](RAG.md) define concrete responsibilities.
 
 For reports, measure opened content in the actual viewport and retain its source inventory. A refusal must identify the exact rule, file, owner and recheck command. A negative control must reject its intended defect and accept a real repair; an unrelated failure is not proof.
+
+The [documentation map](README.md) routes each guide to its owner. Legend checks enforce a bounded reading structure; authors still verify that each bullet explains the actual diagram and its live source.

@@ -16,9 +16,9 @@ flowchart LR
 <details>
 <summary>Legend — ownership and proof</summary>
 
-- Arrows show neutral observations becoming a published Extent artifact.
+- Arrows turn neutral observations into an original Extent artifact.
 - The adapter owns event mapping; the selected library owns HTML, assets and interaction.
-- Component evidence checks GIVEN, WHEN, THEN and RESULT. It does not certify responsive layout; F-035 remains open.
+- Component controls qualify audit structure. Responsive readability requires a separate rendered review.
 
 </details>
 

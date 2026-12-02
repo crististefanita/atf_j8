@@ -100,3 +100,14 @@ mvn -B -ntp -f atf-rag/pom.xml org.codehaus.mojo:exec-maven-plugin:3.5.0:java '-
 Replace current-release with the retained identifier. Save the returned JSON to artifacts/reports/review-inputs.json after checking its commit. This command neither executes tests nor changes the release.
 
 </details>
+
+## Machine output and text fidelity
+
+- CLI machine JSON is emitted as UTF-8 bytes, independently of the host stdout charset.
+- Citations retain their exact path, source digest, line interval and Unicode excerpt.
+- Unknown operations keep a nonzero process exit; encoding repair cannot turn a refusal into admission.
+
+The [real JVM controls](../atf-rag/src/test/java/com/atf/rag/RagCliTest.java) first
+prove the selected legacy stream charset, then compare actual CLI output with
+the unchanged source. This qualifies Windows-1252, US-ASCII and UTF-8 streams,
+not every operating system or native launcher argument encoding.

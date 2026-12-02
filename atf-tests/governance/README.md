@@ -13,7 +13,9 @@ flowchart LR
 <details>
 <summary>Legend — authority and limits</summary>
 
-Arrows describe review inputs. Admission checks selection and provenance; it neither produces a business verdict nor executes scenarios.
+- Arrows carry application policy and committed digests into the shared admission algorithm.
+- The application owns the selected methods, evidence modes and identifier rules.
+- Admission checks provenance and selection; it neither executes scenarios nor decides business correctness.
 
 </details>
 

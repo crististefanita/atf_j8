@@ -7,9 +7,6 @@ or Selenium before setup.
 Each invocation owns its browser. Explicit comparisons and complete viewport
 captures become Extent evidence through the published Reporting library.
 
-The report audit trail is deliberately visible: `GIVEN` setup, `WHEN` mechanics,
-`THEN` expected/actual checkpoints and a terminal `RESULT`. Retained HTML uses
-the explicit filename `extent-report.html`.
 
 ## At a glance
 
@@ -19,10 +16,14 @@ the explicit filename `extent-report.html`.
 | Runtime | JUnit lifecycle plus the selected Playwright or Selenium provider | Provider mechanics remain behind the neutral UI contract |
 | Reporting | A published Reporting adapter and a stable Extent artifact | `GIVEN → WHEN → THEN → RESULT`, with the original HTML inspected after closure |
 
-Start with the [technology stack](#technology-stack), then follow [module
-ownership](#module-ownership), [architecture](docs/Architecture.md) and the
-[reporting contract](docs/Reporting.md). Technical recipes stay collapsed so
-the business story remains visible before the execution details.
+The [documentation map](docs/README.md) routes each question to one owner.
+
+| Your next question | Reading route |
+|---|---|
+| How is ATF composed? | [Module ownership](#module-ownership) and [architecture](docs/Architecture.md) |
+| Which checks should run? | [Testing strategy](docs/Testing.md) and [configuration](docs/Configuration.md) |
+| Why trust an outcome? | [Reporting contract](docs/Reporting.md) and [original artifacts](artifacts/README.md) |
+| How should a change be reviewed? | [Best practices](docs/BestPractices.md) and [governance](docs/Governance.md) |
 
 ## The evidence flow
 
@@ -41,7 +42,9 @@ flowchart LR
 <details>
 <summary>Legend — ownership and proof</summary>
 
-Solid arrows show calls and evidence publication. Providers execute mechanics; consumer comparisons decide business acceptance. A completed click is an observation, while a passing comparison is an explicit verdict.
+- Arrows trace the shared scenario through provider selection and evidence publication.
+- Providers own browser mechanics; consumer comparisons decide business acceptance.
+- An observed click is an action. A passing expected/actual comparison is a verdict.
 
 </details>
 

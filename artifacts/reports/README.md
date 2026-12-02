@@ -1,21 +1,38 @@
-# Reading Extent reports
+# Reading Extent and verification evidence
 
-Open the original HTML from the [selected release](../releases/README.md). Follow GIVEN, WHEN, THEN and RESULT; compare expected, actual and verdict before interpreting the screenshot.
+Start with the question you need to answer. Application evidence records an
+execution; current framework verification and review receipts have separate owners.
 
-| Question | Evidence | Limit |
+| Reader question | Original evidence | Boundary |
 |---|---|---|
-| What executed? | Class and method in named native XML | A report alone cannot prove selection |
-| Why did it pass? | Comparisons and capture under the checkpoint | A completed click is not an assertion |
-| Do UI and API agree? | Nested passive exchanges and independent values | Only UI+API scenarios carry that evidence |
-| Is it current? | Source, inputs and digests in the manifest | Historical evidence cannot become current acceptance |
+| What did the application do? | [Retained releases](../releases/README.md) | Each engine needs its own named native XML and original Extent |
+| Why did a checkpoint pass? | Expected/actual values, verdict and viewport inside its report | Completed mechanics are not a business assertion |
+| Does the current framework pass? | [Native framework results](verification/framework/results.json) | Components and governance; not a new application execution |
+| Is the shared RAG output clean? | [Clean module qualification](verification/rag-packaging/results.json) | Native components and the observed package inventory |
+| Was the assembled evidence admitted? | [Final review](current-review.json) | Bound manifest and native artifact checks |
+| What supports the quality judgment? | [Cited assessment](quality-review.json) and [retrieved context](retrieved-context.json) | Advisory interpretation, with explicit source edition and limits |
+
+## Read an application report
+
+- Follow GIVEN, WHEN, THEN and RESULT in order.
+- Compare the expectation, actual observation and verdict before interpreting the screenshot.
+- UI+API scenarios correlate passive exchanges; UI-only scenarios provide no API conclusion.
+- Reconcile the class, method and engine with the named native XML.
 
 The [previous qualification](../releases/20261201-practice-shop/README.md) retains
-its original partial rendering review. The current release qualifies Actions at
-1100 px through the published library. Repeated UI/API indentation and expanded
-target readability remain separate items in [feedback](../../docs/feedback/README.md).
+its original partial rendering review. The current qualification verifies Actions
+at 1100 px through the published library. Repeated indentation and expanded
+target readability remain active in [feedback](../../docs/feedback/README.md).
 
-The [final review receipt](current-review.json) binds the retained manifest to native governance checks after evidence assembly. Full reactor results and controlled component reports remain in the release; this receipt does not replace them.
+## Distinguish current review from captured execution
 
-The current review keeps review-inputs.json, documentation-parity.json and quality-review.json in this directory. Complete framework results live under verification/framework. Application reports and their original manifest remain in the release; a new review does not claim a new execution.
+| Location | Role | Preservation rule |
+|---|---|---|
+| releases | Original HTML, audits, native results and capture-time review | Preserve bytes and the original source baseline |
+| reports/verification | Current framework, clean-module and final-admission proof | Keep native scope and edition explicit |
+| review-inputs.json | Manifest, committed policy and source digests | A new review cannot repin an old execution |
+| documentation-parity.json | Current maintained EN/RO documents | Reaudit changed prose before publication |
 
-The retrieval packet names its source edition. Both branches preserve that original context; translated explanations live in paired Markdown.
+The retrieval packet names its source edition. Both branches retain that original
+context; translated explanations live in paired Markdown. Controlled component
+HTML remains separate from the application reports and does not qualify deployed behavior.
