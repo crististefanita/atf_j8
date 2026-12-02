@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "current": "20261202-shop-owned",
+  "current": "20261202-source-readability",
   "releases": [
-    "20261202-shop-owned",
-    "20261202-actions-fit"
+    "20261202-source-readability",
+    "20261202-shop-owned"
   ]
 }

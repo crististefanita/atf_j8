@@ -57,7 +57,7 @@
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
 [INFO] Running com.atf.core.ConfigurationTest
-[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 s -- in com.atf.core.ConfigurationTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.093 s -- in com.atf.core.ConfigurationTest
 [INFO] 
 [INFO] Results:
 [INFO] 
@@ -96,7 +96,7 @@
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
 [INFO] Running com.atf.api.ApiEvidenceTest
-[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.955 s -- in com.atf.api.ApiEvidenceTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.022 s -- in com.atf.api.ApiEvidenceTest
 [INFO] 
 [INFO] Results:
 [INFO] 
@@ -135,7 +135,7 @@
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
 [INFO] Running com.atf.ui.UiContractTest
-[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.297 s -- in com.atf.ui.UiContractTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.664 s -- in com.atf.ui.UiContractTest
 [INFO] 
 [INFO] Results:
 [INFO] 
@@ -174,11 +174,11 @@
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
 [INFO] Running com.atf.playwright.DurableTrafficTest
-[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.932 s -- in com.atf.playwright.DurableTrafficTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.227 s -- in com.atf.playwright.DurableTrafficTest
 [INFO] Running com.atf.playwright.NavigationTrafficTest
-[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.431 s -- in com.atf.playwright.NavigationTrafficTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.814 s -- in com.atf.playwright.NavigationTrafficTest
 [INFO] Running com.atf.playwright.ProviderTest
-[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.037 s -- in com.atf.playwright.ProviderTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.039 s -- in com.atf.playwright.ProviderTest
 [INFO] 
 [INFO] Results:
 [INFO] 
@@ -217,7 +217,7 @@
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
 [INFO] Running com.atf.selenium.ProviderTest
-[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.526 s -- in com.atf.selenium.ProviderTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.674 s -- in com.atf.selenium.ProviderTest
 [INFO] 
 [INFO] Results:
 [INFO] 
@@ -256,9 +256,9 @@
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
 [INFO] Running com.atf.reporting.BrowserApiReportTest
-[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 30.41 s -- in com.atf.reporting.BrowserApiReportTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 63.59 s -- in com.atf.reporting.BrowserApiReportTest
 [INFO] Running com.atf.reporting.ReportAdapterTest
-[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 15.11 s -- in com.atf.reporting.ReportAdapterTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 36.31 s -- in com.atf.reporting.ReportAdapterTest
 [INFO] 
 [INFO] Results:
 [INFO] 
@@ -297,7 +297,7 @@
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
 [INFO] Running com.atf.junit.JUnitAdapterTest
-[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 50.74 s -- in com.atf.junit.JUnitAdapterTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 105.7 s -- in com.atf.junit.JUnitAdapterTest
 [INFO] 
 [INFO] Results:
 [INFO] 
@@ -336,9 +336,9 @@
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
 [INFO] Running com.atf.shop.flow.AccountStageTest
-[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.677 s -- in com.atf.shop.flow.AccountStageTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.598 s -- in com.atf.shop.flow.AccountStageTest
 [INFO] Running com.atf.shop.ShopContractTest
-[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.283 s -- in com.atf.shop.ShopContractTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.316 s -- in com.atf.shop.ShopContractTest
 [INFO] 
 [INFO] Results:
 [INFO] 
@@ -377,13 +377,13 @@
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
 [INFO] Running com.atf.rag.RagCliTest
-[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 20.26 s -- in com.atf.rag.RagCliTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 12.21 s -- in com.atf.rag.RagCliTest
 [INFO] Running com.atf.rag.RagContractTest
-[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.056 s -- in com.atf.rag.RagContractTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.702 s -- in com.atf.rag.RagContractTest
 [INFO] Running com.atf.rag.RenderingReviewTest
-[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.234 s -- in com.atf.rag.RenderingReviewTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.172 s -- in com.atf.rag.RenderingReviewTest
 [INFO] Running com.atf.rag.ReviewContractTest
-[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.455 s -- in com.atf.rag.ReviewContractTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.517 s -- in com.atf.rag.ReviewContractTest
 [INFO] 
 [INFO] Results:
 [INFO] 
@@ -413,7 +413,7 @@
 [INFO] 
 [INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ atf-governance ---
 [INFO] Recompiling the module because of changed dependency.
-[INFO] Compiling 14 source files with javac [debug release 21] to target\test-classes
+[INFO] Compiling 15 source files with javac [debug release 21] to target\test-classes
 [INFO] 
 [INFO] --- surefire:3.5.3:test (default-test) @ atf-governance ---
 [INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
@@ -422,37 +422,39 @@
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
 [INFO] Running com.atf.governance.ApplicationAlignmentTest
-[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.566 s -- in com.atf.governance.ApplicationAlignmentTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.480 s -- in com.atf.governance.ApplicationAlignmentTest
 [INFO] Running com.atf.governance.ApplicationOwnershipRulesTest
-[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.103 s -- in com.atf.governance.ApplicationOwnershipRulesTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.013 s -- in com.atf.governance.ApplicationOwnershipRulesTest
 [INFO] Running com.atf.governance.ArtifactReleaseTest
-[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 116.1 s -- in com.atf.governance.ArtifactReleaseTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 93.72 s -- in com.atf.governance.ArtifactReleaseTest
 [INFO] Running com.atf.governance.documentation.DiagramSupportRulesTest
-[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.181 s -- in com.atf.governance.documentation.DiagramSupportRulesTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.964 s -- in com.atf.governance.documentation.DiagramSupportRulesTest
 [INFO] Running com.atf.governance.documentation.EditionParityRulesTest
-[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.131 s -- in com.atf.governance.documentation.EditionParityRulesTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.118 s -- in com.atf.governance.documentation.EditionParityRulesTest
 [INFO] Running com.atf.governance.documentation.FeedbackRulesTest
-[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.087 s -- in com.atf.governance.documentation.FeedbackRulesTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.112 s -- in com.atf.governance.documentation.FeedbackRulesTest
 [INFO] Running com.atf.governance.documentation.MarkdownAnchorsTest
-[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.194 s -- in com.atf.governance.documentation.MarkdownAnchorsTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.079 s -- in com.atf.governance.documentation.MarkdownAnchorsTest
 [INFO] Running com.atf.governance.DocumentationRulesTest
-[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.207 s -- in com.atf.governance.DocumentationRulesTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.081 s -- in com.atf.governance.DocumentationRulesTest
 [INFO] Running com.atf.governance.evidence.EvidenceInputRulesTest
-[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.571 s -- in com.atf.governance.evidence.EvidenceInputRulesTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.169 s -- in com.atf.governance.evidence.EvidenceInputRulesTest
 [INFO] Running com.atf.governance.evidence.HistoricalEvidenceRulesTest
-[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.070 s -- in com.atf.governance.evidence.HistoricalEvidenceRulesTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.056 s -- in com.atf.governance.evidence.HistoricalEvidenceRulesTest
 [INFO] Running com.atf.governance.GovernanceRulesTest
-[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.515 s -- in com.atf.governance.GovernanceRulesTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.029 s -- in com.atf.governance.GovernanceRulesTest
 [INFO] Running com.atf.governance.JavaGovernanceTest
-[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.266 s -- in com.atf.governance.JavaGovernanceTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.056 s -- in com.atf.governance.JavaGovernanceTest
+[INFO] Running com.atf.governance.JavaSeparationRulesTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.134 s -- in com.atf.governance.JavaSeparationRulesTest
 [INFO] Running com.atf.governance.ProjectGovernanceTest
-[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 17.41 s -- in com.atf.governance.ProjectGovernanceTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.989 s -- in com.atf.governance.ProjectGovernanceTest
 [INFO] Running com.atf.governance.TechnologyRulesTest
-[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.395 s -- in com.atf.governance.TechnologyRulesTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.195 s -- in com.atf.governance.TechnologyRulesTest
 [INFO] 
 [INFO] Results:
 [INFO] 
-[INFO] Tests run: 72, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 78, Failures: 0, Errors: 0, Skipped: 0
 [INFO] 
 [INFO] 
 [INFO] --- jar:3.4.2:jar (default-jar) @ atf-governance ---
@@ -460,20 +462,20 @@
 [INFO] ------------------------------------------------------------------------
 [INFO] Reactor Summary for ATF 1.0.0-SNAPSHOT:
 [INFO] 
-[INFO] ATF ................................................ SUCCESS [  2.073 s]
-[INFO] atf-core ........................................... SUCCESS [ 15.545 s]
-[INFO] atf-api ............................................ SUCCESS [ 12.472 s]
-[INFO] atf-ui ............................................. SUCCESS [ 11.511 s]
-[INFO] atf-playwright ..................................... SUCCESS [  8.094 s]
-[INFO] atf-selenium ....................................... SUCCESS [  6.858 s]
-[INFO] atf-reporting ...................................... SUCCESS [ 52.286 s]
-[INFO] atf-junit .......................................... SUCCESS [ 57.661 s]
-[INFO] atf-shop ........................................... SUCCESS [ 16.274 s]
-[INFO] atf-rag ............................................ SUCCESS [ 45.380 s]
-[INFO] atf-governance ..................................... SUCCESS [02:43 min]
+[INFO] ATF ................................................ SUCCESS [  2.751 s]
+[INFO] atf-core ........................................... SUCCESS [ 23.418 s]
+[INFO] atf-api ............................................ SUCCESS [ 19.044 s]
+[INFO] atf-ui ............................................. SUCCESS [ 16.637 s]
+[INFO] atf-playwright ..................................... SUCCESS [ 13.255 s]
+[INFO] atf-selenium ....................................... SUCCESS [ 14.824 s]
+[INFO] atf-reporting ...................................... SUCCESS [01:54 min]
+[INFO] atf-junit .......................................... SUCCESS [01:54 min]
+[INFO] atf-shop ........................................... SUCCESS [ 12.230 s]
+[INFO] atf-rag ............................................ SUCCESS [ 29.985 s]
+[INFO] atf-governance ..................................... SUCCESS [02:12 min]
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------
-[INFO] Total time:  06:34 min
-[INFO] Finished at: 2026-12-02T14:12:57+02:00
+[INFO] Total time:  08:16 min
+[INFO] Finished at: 2026-12-02T17:03:50+02:00
 [INFO] ------------------------------------------------------------------------

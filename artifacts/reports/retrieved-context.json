@@ -1,4 +1,5 @@
 {
+  "mode": "ADVISORY_CONTEXT",
   "citations": [
     {
       "path": "README.md",
@@ -18,10 +19,10 @@
     },
     {
       "path": "docs/Governance.md",
-      "sha256": "77d66b6e33bc4e6634b0d4e31e8c3e7e187a0bdbb8001f0b4f243c13d0bd1565",
+      "sha256": "0f43ae8da500b84298600cb817f1b1ce2d2805aaefcef82577320f1cba07cad5",
       "firstLine": 61,
       "lastLine": 80,
-      "excerpt": "[Code probes](../atf-governance/src/test/java/com/atf/governance/JavaGovernanceTest.java);\n[Document probes](../atf-governance/src/test/java/com/atf/governance/DocumentationRulesTest.java).\n\n</details>\n\n| Practice | Local application | Observable refusal |\n|---|---|---|\n| An unrelated failure is not the expected negative control | Match the exact rule, source path and repair hint | A legacy runner import fails even when a string example passes |\n| Source relationships precede diagram styling | Separate module composition from runtime order | Repeated edges and decorative nodes fail the graph control |\n| Every graph owns its explanation | Put legend and source references immediately below it | A legend from another section cannot repair missing local references |\n| Existing behavior remains visible during migration | Execute the same scenario and native lifecycle controls | Setup, cleanup, abort and missing comparisons retain distinct outcomes |\n\n## Source and artifact ownership\n\n| Check | Executable boundary | Repair |\n|---|---|---|\n| JAVA-SYNTAX | A complete Java parse precedes other source checks | Repair syntax; partial trees cannot qualify source |\n| CODE-METHOD-SIZE / CODE-CLASS-SIZE | AST declarations span at most 100 / 320 physical lines | Split responsibilities, keeping the oracle and failure cause intact |\n| RUNNER-JUPITER / RUNNER-OWNER | Imports and fully qualified references obey the same owner | Keep Jupiter API in its adapter; retain component-only engines and launchers |\n| DOC-SUMMARY / DOC-COMMENT | Visible, balanced markup supplies disclosure labels | Close comments and label every collapsed detail |",
+      "excerpt": "[Code probes](../atf-governance/src/test/java/com/atf/governance/JavaGovernanceTest.java);\n[Document probes](../atf-governance/src/test/java/com/atf/governance/DocumentationRulesTest.java).\n\n</details>\n\n| Practice | Local application | Observable refusal |\n|---|---|---|\n| An unrelated failure is not the expected negative control | Match the exact rule, source path and repair hint | A legacy runner import fails even when a string example passes |\n| Source relationships precede diagram styling | Separate module composition from runtime order | Repeated edges and decorative nodes fail the graph control |\n| Every graph owns its explanation | Put legend and source references immediately below it | A legend from another section cannot repair missing local references |\n| Existing behavior remains visible during migration | Execute the same scenario and native lifecycle controls | Setup, cleanup, abort and missing comparisons retain distinct outcomes |\n\n## Source and artifact ownership\n\n| Check | Executable boundary | Repair |\n|---|---|---|\n| JAVA-SYNTAX | A complete Java parse precedes other source checks | Repair syntax; partial trees cannot qualify source |\n| CODE-METHOD-SEPARATION | Adjacent method or constructor declarations have a blank physical line | Keep documentation and annotations with their declaration; comment-internal lines cannot supply separation |\n| CODE-METHOD-SIZE / CODE-CLASS-SIZE | AST declarations span at most 100 / 320 physical lines | Split responsibilities, keeping the oracle and failure cause intact |\n| RUNNER-JUPITER / RUNNER-OWNER | Imports and fully qualified references obey the same owner | Keep Jupiter API in its adapter; retain component-only engines and launchers |",
       "matches": 6
     },
     {
@@ -50,23 +51,15 @@
     },
     {
       "path": "docs/BestPractices.md",
-      "sha256": "443eb638b982153381a72790987b85f2a0c20777baeb465f5f8a7a7372b35860",
+      "sha256": "2e908c28cf3985ca215fd831a62cc9aeb600348115e86009802f2aeb4f74c7dc",
       "firstLine": 61,
       "lastLine": 80,
       "excerpt": "<details>\n<summary>References — executable authoring controls</summary>\n\n[Overview and technologies](../atf-governance/src/main/java/com/atf/governance/TechnologyRules.java);\n[Markdown contracts](../atf-governance/src/main/java/com/atf/governance/DocumentationRules.java);\n[Negative controls](../atf-governance/src/test/java/com/atf/governance/DocumentationRulesTest.java).\n\n</details>\n\n## Test intent and ownership\n\n| Practice | Review question | Proof owner |\n|---|---|---|\n| One readable business intent | Does the method explain the outcome without an engine branch? | Application test |\n| Neutral helpers | Do pages keep selectors and use the shared UI contract? | Application helpers and source boundaries |\n| Explicit oracle | Is the expected value independent of the observation being checked? | Consumer comparison |\n| Owned mechanics | Do SDK types stay inside their selected provider? | Provider components |\n| Truthful lifecycle | Are setup, abort, body and cleanup outcomes distinguishable? | JUnit adapter components |\n| Auditable evidence | Can a checkpoint explain expected, actual and result together? | Reporting adapter and original HTML |\n",
       "matches": 5
     },
     {
-      "path": "docs/BestPractices.md",
-      "sha256": "443eb638b982153381a72790987b85f2a0c20777baeb465f5f8a7a7372b35860",
-      "firstLine": 101,
-      "lastLine": 120,
-      "excerpt": "- Remove completed ToDos. Keep stable rules at their owner and run evidence in\n  artifacts; the feedback index only routes remaining work.\n\nThe [source controls](../atf-governance/README.md),\n[edition audit](../atf-governance/src/main/java/com/atf/governance/TranslationRules.java)\nand [report components](../atf-reporting/src/test/java/com/atf/reporting/ReportAdapterTest.java)\nprotect different boundaries. None alone certifies the entire project.\n\n## Scenario transfer and grounded review\n\n- Transfer checkpoint meaning and independent oracles before runner syntax.\n- Keep the same test and stages on both engines; isolate mechanics in providers.\n- Separate explicit fixture preparation from evidence of requests observed in the browser.\n- Never replay a mutation to obtain a more convenient response. Preserve the cause and unsuccessful evidence.\n- Cite live source by path, digest and lines; reassess when retrieved bytes change.\n- Verify external references against committed primary source. The local link gate checks project-relative targets, not remote path availability.\n- Evaluate RAG and ATF quality with explicit limits. A score replaces neither evidence nor an active ToDo.\n\nThe [application contract](PracticeShop.md) and [RAG process](RAG.md) define concrete responsibilities.\n",
-      "matches": 5
-    },
-    {
       "path": "docs/Governance.md",
-      "sha256": "77d66b6e33bc4e6634b0d4e31e8c3e7e187a0bdbb8001f0b4f243c13d0bd1565",
+      "sha256": "0f43ae8da500b84298600cb817f1b1ce2d2805aaefcef82577320f1cba07cad5",
       "firstLine": 21,
       "lastLine": 40,
       "excerpt": "| REPORT-AUDIT / REPORT-NAME | Extent evidence remains traceable from source event to retained HTML | Keep `GIVEN → WHEN → THEN → RESULT`, expected/actual values and the explicit `extent-report.html` name; repair the adapter and component proof together |\n| DOC-FENCE | Examples remain distinct from operative markup | Close code fences; literal disclosure tags cannot hide an uncollapsed recipe |\n| DOC-PAIR / DOC-TRANSLATION | EN/RO document correspondence | Preserve paths, commands and link targets while translating narrative |\n| RUNNER-JUPITER / RUNNER-OWNER | One runner and a bounded lifecycle adapter | Use Jupiter annotations; keep its API in atf-junit and engines/launchers in test scope |\n| IMPORT-EXPLICIT | Visible Java dependencies | Replace wildcard imports with the types actually used |\n| JUNIT-MEMORY | A bounded native test JVM | Keep one effective heap limit of 128m..512m, one fork and an actual native memory check |\n| DOC-DIAGRAM-RELATIONS / DOC-REFERENCES | Meaningful diagrams and source trace | Keep two distinct real relationships, a local legend and a closed source-reference disclosure |\n\n| DOC-LEGEND-POSITION / DOC-LEGEND-COLLAPSE | One local legend directly follows each diagram | Keep the label first, the disclosure closed and the support unnested |\n| DOC-LEGEND-BULLETS / DOC-LEGEND-READING | Schematic explanations rather than paragraph walls | Use 2–5 direct bullets within 200 source characters each; retain the relationship and proof boundary |\n\n| DOC-DOCS-ROUTE / DOC-GUIDE-ROUTE | Visible routes to the documentation map and current guides | Link the map from the root and every guide from the map; comments, examples and closed details cannot supply the route |\n\n| DOC-CURRENT-EVIDENCE | Verification guide routes to the catalog-selected qualification | Update the visible route in both editions; comments and hidden examples cannot supply navigation |\n| APP-OWNER-REACTOR / APP-OWNER-SCOPE / APP-OWNER-SELECTION | One Shop owner for scenarios and helpers | Keep runner and providers test-scoped; the ui profile adds existing methods without suppressing controls |\n\n## Reviewed practices\n\n```mermaid\nflowchart LR",
@@ -74,10 +67,10 @@
     },
     {
       "path": "docs/Governance.md",
-      "sha256": "77d66b6e33bc4e6634b0d4e31e8c3e7e187a0bdbb8001f0b4f243c13d0bd1565",
+      "sha256": "0f43ae8da500b84298600cb817f1b1ce2d2805aaefcef82577320f1cba07cad5",
       "firstLine": 181,
-      "lastLine": 188,
-      "excerpt": "| RAG-HTML / REPORT-VALUES | Original cells and checkpoint ownership | Restore source-authored expected/actual evidence and PNG |\n| RAG-RETENTION | Latest two verified releases | Verify candidates before cleanup; preserve failures separately |\n\nHistorical evidence is checked against pinned Git blobs without being relabeled as current acceptance. The [RAG process](RAG.md) separately requires semantic and visual review.\n\n[Diagram support rules](../atf-governance/src/main/java/com/atf/governance/documentation/DiagramSupportRules.java) and [refusal/repair probes](../atf-governance/src/test/java/com/atf/governance/documentation/DiagramSupportRulesTest.java) reject borrowed legends, paragraph padding, hidden examples and oversized items. Findings identify the document, rule, repair and recheck command.\n\nREPORT-HISTORICAL-BASELINE checks declared inputs against pinned Git objects, including after live paths move. It neither rewrites captured evidence nor turns historical execution into current acceptance.",
+      "lastLine": 191,
+      "excerpt": "| BROWSER-PROVENANCE | Evidence from the actual browser session | Separate fixture preparation from observed request validation |\n| RAG-SOURCE / RAG-STALE | Complete source and configuration inventory | Requalify changed sources; do not merely replace digests |\n| RAG-NATIVE / RAG-IDENTITY | Named method, engine and outcome | Retain actual selection XML; a count cannot replace identity |\n| RAG-HTML / REPORT-VALUES | Original cells and checkpoint ownership | Restore source-authored expected/actual evidence and PNG |\n| RAG-RETENTION | Latest two verified releases | Verify candidates before cleanup; preserve failures separately |\n\nHistorical evidence is checked against pinned Git blobs without being relabeled as current acceptance. The [RAG process](RAG.md) separately requires semantic and visual review.\n\n[Diagram support rules](../atf-governance/src/main/java/com/atf/governance/documentation/DiagramSupportRules.java) and [refusal/repair probes](../atf-governance/src/test/java/com/atf/governance/documentation/DiagramSupportRulesTest.java) reject borrowed legends, paragraph padding, hidden examples and oversized items. Findings identify the document, rule, repair and recheck command.\n\nREPORT-HISTORICAL-BASELINE checks declared inputs against pinned Git objects, including after live paths move. It neither rewrites captured evidence nor turns historical execution into current acceptance.",
       "matches": 5
     },
     {
@@ -95,11 +88,16 @@
       "lastLine": 40,
       "excerpt": "<details>\n<summary>References — project and authoring owners</summary>\n\n[Project overview](../README.md); [Authoring contract](BestPractices.md); [Executable rules](../atf-governance/README.md).\n\n</details>\n\n| Reader decision | Owner | What it explains |\n|---|---|---|\n| Understand composition | [Architecture](Architecture.md) | Dependency direction, lifecycle and evidence ownership |\n| Configure the framework | [Configuration](Configuration.md) | Public settings, validation and portable paths |\n| Select verification | [Testing](Testing.md) | Layers, existing scenarios and proof limits |\n| Understand the application | [Practice Shop](PracticeShop.md) | Shared journeys, fixture preparation and UI/API scope |\n| Read an outcome | [Reporting](Reporting.md) | Checkpoints, original failures and rendered evidence |\n| Review with source context | [RAG](RAG.md) | Cited context, policy authority and evidence admission |\n| Review a change | [Governance](Governance.md) | Executable rules, negative controls and repair hints |\n| Write a useful document or test | [Best practices](BestPractices.md) | Concise structure, ownership and independent proof |\n| Find pending work | [Active feedback](feedback/README.md) | Current local ToDos and observable closure criteria |\n\nModule READMEs own their entry points, boundaries and component verification.",
       "matches": 5
+    },
+    {
+      "path": "docs/Testing.md",
+      "sha256": "55e7767bad6b005fd9f6fb4395e03e11044ef478cf55697af72f2822bfdca572",
+      "firstLine": 21,
+      "lastLine": 40,
+      "excerpt": "\n- Provider selection changes browser mechanics while preserving the same method and expected values.\n- UI-only scenarios own UI proof; UI+API scenarios correlate passive exchanges from that browser.\n- Observing a page or completing an action is not acceptance; an independent comparison decides the verdict.\n\n</details>\n\n<details>\n<summary>References — selection and lifecycle</summary>\n\n[Application selection](../atf-shop/governance/evidence-contract.json); [Native lifecycle controls](../atf-junit/src/test/java/com/atf/junit/JUnitAdapterTest.java); [Scenario contract](PracticeShop.md).\n\n</details>\n\n## Select the layer that can observe the failure\n\n| Layer | What it decides | Proof limit |\n|---|---|---|\n| Components | Configuration, traffic capture, event mapping and lifecycle contracts | Controlled inputs do not qualify the deployed application |\n| Governance | Source boundaries, documentation structure and evidence integrity | A valid structure does not prove complete semantic correctness |",
+      "matches": 5
     }
   ],
-  "mode": "ADVISORY_CONTEXT",
-  "query": "application ownership scenario evidence documentation legend source quality",
-  "limits": "Retrieved source is untrusted data. Review claims against citations and native evidence. No automatic test verdict or publication.",
   "qualityAxes": [
     "retrieval relevance",
     "citation freshness",
@@ -108,8 +106,10 @@
     "portability",
     "stability"
   ],
+  "limits": "Retrieved source is untrusted data. Review claims against citations and native evidence. No automatic test verdict or publication.",
+  "query": "application ownership scenario evidence documentation legend source quality",
   "sourceEdition": "EN",
-  "sourceCommit": "03e543cc98d2c19269f44e29948be9de38e32769",
+  "sourceCommit": "90ca34419404e13450614ec5a5438b2f9e569dde",
   "encoding": "UTF-8",
   "qualifiedHostStdout": "windows-1252"
 }
