@@ -1,15 +1,68 @@
-# Servicii ale aplicației Practice Shop
+# Practice Shop — scenarii și servicii ale aplicației
 
-Etapele aplicației exprimă intenția pentru catalog, identitate și checkout prin contractul UI neutru. Aceeași sursă rulează pe ambele motoare; selectorii, rutele API și valorile monetare așteptate rămân aici, fără să intre în furnizori.
+Acest modul deține intenția aplicației de la selecția din catalog la confirmarea
+facturii. Paginile, etapele și așteptările independente reutilizabile stau împreună;
+cele șase metode JUnit existente aleg Playwright sau Selenium prin configurație.
 
-| Responsabil | Scop | Dovadă |
+```mermaid
+flowchart LR
+    Tests["Șase scenarii comune"] --> Pages["Pagini și etape de cumpărare"]
+    Pages --> UI["Contract UI neutru"]
+    UI --> Facts["Observații UI și API pasiv"]
+    Facts --> Compare["Așteptări independente"]
+    Compare --> Report["Checkpoint-uri Extent auditabile"]
+```
+
+<details>
+<summary>Legendă — responsabilitatea aplicației și a dovezilor</summary>
+
+- Scenariile compun helper-ele aplicației; furnizorii oferă mecanica prin contractul UI neutru.
+- Comparațiile de domeniu dețin valorile așteptate, inclusiv identitatea, cantitatea și totalurile monetare independente.
+- Metodele UI-only declară dovezi UI; metodele UI+API corelează schimburile din același browser fără repetarea mutațiilor.
+
+</details>
+
+<details>
+<summary>Referințe — responsabili executabili și selecție calificată</summary>
+
+[Intrarea catalogului](src/test/java/com/atf/shop/ui/CatalogUiIT.java); [Parcursul cumpărării](src/main/java/com/atf/shop/flow/ShopJourney.java); [Contractul de revizie](governance/README.md).
+
+</details>
+
+## Responsabilitatea surselor
+
+| Zonă | Deține | Limită |
 |---|---|---|
-| flow | Compune etapele de catalog, cont și checkout | Checkpoint-uri explicite și o singură încercare per mutație |
-| pages | Controale CSS/XPath comune | Aceiași selectori pe Playwright și Selenium |
-| validation | Preț × cantitate independent, identitatea facturii și corelare API | Cazurile negative resping observații străine sau inconsistente |
-| service | Selecția pasivă a traficului și pregătirea explicită a contului | Delimitări la începutul cererilor; pregătirea este separată |
-| config | Produs, adresă și cont local ignorat de Git | Respinge setări absente sau necunoscute |
+| src/main — pages și flow | Controalele catalogului, etapele comune și compoziția parcursului | Tipuri UI neutre; fără importuri de runner sau SDK de furnizor |
+| src/main — validation | Identitatea produsului/coșului, corelarea facturii și totaluri independente | Observațiile nu își pot defini singure rezultatul așteptat |
+| src/main — service și config | Selecția schimburilor pasive și pregătirea explicită a datelor sintetice | Pregătirea este separată de dovezile observate în browser |
+| src/test — responsabili de componentă | Reguli și controale de eșec/reparare în pachetul testat | Fără concluzii despre aplicația publicată |
+| src/test — ui | Aceleași șase metode adnotate ale aplicației pentru oricare motor | Activare explicită; fără surse de teste duplicate pe motor |
+| governance | Selecție nominală, politică UI/API și maparea referinței fixate | Datele reviziei rămân în afara JAR-ului runtime reutilizabil |
 
-Variantele UI-only nu publică aserțiuni API. Traficul pasiv poate sincroniza completarea asincronă a adresei; nu schimbă domeniul dovezilor. Înregistrarea contului nou și autentificarea celui existent se desfășoară în SETUP, înaintea checkpoint-urilor de cumpărare.
+Dependențele de compoziție JUnit, Playwright și Selenium folosesc scope test.
+Modulul publicat conține cod reutilizabil al aplicației; scenariile adnotate rămân
+surse locale de test. [Contractul scenariilor](../docs/PracticeShop.md) deține
+limita business exactă, pregătirea contului și setările aplicației.
 
-[Contractul scenariilor](../docs/PracticeShop.md), [setările](../config/practice-shop.properties), [controalele negative](src/test/java/com/atf/shop/ShopContractTest.java) și [testele business](../atf-tests/README.md) definesc limita transferului.
+## Verificare și citirea rapoartelor
+
+Verificarea implicită execută controalele de componentă ale modulului. Profilul ui
+adaugă cele șase scenarii reale existente ale aplicației. Înregistrarea contului nou
+și autentificarea contului existent au loc în SETUP, înaintea checkpoint-urilor cumpărării.
+
+<details>
+<summary>Controalele responsabilului și selecțiile existente de motoare</summary>
+
+Execută din rădăcina reactorului după respectarea [cerințelor scenariilor](../docs/PracticeShop.md).
+
+```powershell
+mvn -B -ntp -pl atf-shop -am verify
+mvn -B -ntp -Pui -pl atf-shop -am '-Dui.engine=playwright' verify
+mvn -B -ntp -Pui -pl atf-shop -am '-Dui.engine=selenium' verify
+```
+
+Folosește [strategia de testare](../docs/Testing.md) pentru cel mai mic nivel de dovadă.
+Citește HTML-ul original al aplicației prin [catalogul rapoartelor](../artifacts/reports/README.md).
+
+</details>

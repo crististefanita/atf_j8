@@ -39,7 +39,7 @@ flowchart LR
 
 ## Limita politicii aplicației
 
-[Contractul aplicației](../atf-tests/governance/README.md) deține identitățile metodelor, politicile UI/API și regulile identităților generate. Selectorul este config/review-policy.json. Revizia leagă selectorul, contractul și referințele de octeții lor comiși; manifestul nu își poate alege singur autoritatea.
+[Contractul aplicației](../atf-shop/governance/README.md) deține identitățile metodelor, politicile UI/API și regulile identităților generate. Selectorul este config/review-policy.json. Revizia leagă selectorul, contractul și referințele de octeții lor comiși; manifestul nu își poate alege singur autoritatea.
 
 | Intrare | Responsabil | Consecința schimbării |
 |---|---|---|

@@ -13,7 +13,7 @@ import java.util.TreeSet;
 
 /** Declared owner closure, not a claim that every bound class executed. */
 public final class EvidenceInputRules {
-    public static final String POLICY = "selected-owner-inputs-v1";
+    public static final String POLICY = "selected-owner-inputs-v2";
     private EvidenceInputRules() { }
 
     public static Set<String> required(Path root, String scope, String version) throws Exception {
@@ -22,15 +22,15 @@ public final class EvidenceInputRules {
             throw new IllegalArgumentException("REPORT-SOURCE-SCOPE: Select an owned evidence scope and a published version.");
         var paths = new TreeSet<>(List.of("pom.xml", "config/atf.yaml", "config/atf.properties", "lib/library-provenance.json",
                 "lib/atf-reporting-" + version + ".jar", "lib/atf-reporting-" + version + ".pom"));
-        var modules = new ArrayList<>(List.of("atf-core", "atf-ui", "atf-reporting"));
-        if (!scope.equals("reporting-component")) modules.addAll(List.of("atf-junit", "atf-tests", "atf-" + scope));
+        var modules = new ArrayList<>(List.of("atf-core", "atf-reporting"));
+        if (!scope.equals("reporting-component")) modules.addAll(List.of("atf-api", "atf-ui", "atf-junit", "atf-shop", "atf-" + scope));
         for (String module : modules) {
             paths.add(module + "/pom.xml");
             collect(root, root.resolve(module + "/src/main"), paths);
         }
-        collect(root, root.resolve((scope.equals("reporting-component") ? "atf-reporting" : "atf-tests") + "/src/test"), paths);
+        collect(root, root.resolve((scope.equals("reporting-component") ? "atf-reporting" : "atf-shop") + "/src/test"), paths);
         paths.add(scope.equals("reporting-component") ? "atf-reporting/src/test/java/com/atf/reporting/ReportAdapterTest.java"
-                : "atf-tests/src/test/java/com/atf/tests/ui/CatalogUiIT.java");
+                : "atf-shop/src/test/java/com/atf/shop/ui/CatalogUiIT.java");
         return Set.copyOf(paths);
     }
 

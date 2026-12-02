@@ -1,6 +1,7 @@
 package com.atf.governance;
 
 import com.atf.core.RunConfiguration;
+import com.atf.governance.evidence.HistoricalEvidenceRules;
 import com.atf.rag.BundleReview;
 import com.atf.rag.EvidenceFiles;
 import com.atf.rag.ReleasePolicy;
@@ -27,6 +28,10 @@ public final class ArtifactReleaseTest {
                         EvidenceFiles.digest(EvidenceFiles.resolve(releases.resolve(id), entry.getKey())),
                         "RELEASE-INTEGRITY: Repair hint: restore original bytes before admitting or rotating a bundle.");
             }
+            var inputs = new java.util.LinkedHashMap<String,String>();
+            manifest.path("sourceInputs").fields().forEachRemaining(entry -> inputs.put(entry.getKey(), entry.getValue().asText()));
+            var baseline = HistoricalEvidenceRules.inspect(root, manifest.path("sourceCommit").asText(), inputs);
+            Assertions.assertTrue(baseline.isEmpty(), baseline.toString());
             planned.add(new ReleasePolicy.Release(id, manifest.path("capturedAt").asText(), true));
         }
         var actual = new HashSet<String>();

@@ -31,6 +31,8 @@ să respingă intrarea modificată și să accepte corecția efectivă.
 
 | DOC-DOCS-ROUTE / DOC-GUIDE-ROUTE | Rute vizibile către harta documentației și ghidurile curente | Leagă harta din rădăcină și fiecare ghid din hartă; comentariile, exemplele și detaliile colapsate nu pot furniza ruta |
 
+| APP-OWNER-REACTOR / APP-OWNER-SCOPE / APP-OWNER-SELECTION | Un singur responsabil Shop pentru scenarii și helper-e | Păstrează runner-ul și furnizorii în scope test; profilul ui adaugă metodele existente fără suprimarea controalelor |
+
 ## Practici revizuite
 
 ```mermaid
@@ -181,3 +183,5 @@ Folosește rădăcinile existente ale celor două ediții. Auditul respinge căi
 Dovezile istorice se verifică față de blob-urile Git fixate, fără să fie declarate acceptanță curentă. [Procesul RAG](RAG.md) cere separat revizie semantică și vizuală.
 
 [Regulile explicațiilor diagramelor](../atf-governance/src/main/java/com/atf/governance/documentation/DiagramSupportRules.java) și [probele de respingere/reparare](../atf-governance/src/test/java/com/atf/governance/documentation/DiagramSupportRulesTest.java) resping legendele împrumutate, paragrafele decorative, exemplele ascunse și elementele prea lungi. Constatările indică documentul, regula, repararea și comanda de reverificare.
+
+REPORT-HISTORICAL-BASELINE verifică intrările declarate față de obiectele Git fixate, inclusiv după mutarea căilor live. Nu rescrie dovezile capturate și nu transformă o execuție istorică în acceptanță curentă.

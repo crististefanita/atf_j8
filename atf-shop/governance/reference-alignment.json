@@ -5,35 +5,35 @@
     {
       "originPath": "atf-test-practice-shop/src/test/atf/shop/tests/e2e/ShopPurchaseE2eTest.java",
       "originSha256": "6887946ae430fd33f3bd88818468fd14f123367f0918aaf2dd676ba3ea6a9f80",
-      "localClass": "com.atf.tests.ui.shop.ShopPurchaseUiIT",
+      "localClass": "com.atf.shop.ui.ShopPurchaseUiIT",
       "localMethod": "configuredGuestCanCompletePurchase",
       "policy": "UI_API"
     },
     {
       "originPath": "atf-test-practice-shop/src/test/atf/shop/tests/e2e/ShopUiOnlyPurchaseE2eTest.java",
       "originSha256": "fcb66843136041f9f1cc659bc25782601f059fdf92b625c53a54421a1a64a3e3",
-      "localClass": "com.atf.tests.ui.shop.ShopUiOnlyPurchaseUiIT",
+      "localClass": "com.atf.shop.ui.ShopUiOnlyPurchaseUiIT",
       "localMethod": "configuredGuestCanCompletePurchaseWithUiEvidenceOnly",
       "policy": "UI_ONLY"
     },
     {
       "originPath": "atf-test-practice-shop/src/test/atf/shop/tests/e2e/ShopUiOnlySingleFlowPurchaseE2eTest.java",
       "originSha256": "031a8efb7b4631013d5ff50c9c1ae10fca7e44c52621ae487ad70172038aecbd",
-      "localClass": "com.atf.tests.ui.shop.ShopSingleFlowUiIT",
+      "localClass": "com.atf.shop.ui.ShopSingleFlowUiIT",
       "localMethod": "configuredGuestCompletesOneUiOnlyFlow",
       "policy": "SINGLE_UI"
     },
     {
       "originPath": "atf-test-practice-shop/src/test/atf/shop/tests/e2e/ShopNewAccountPurchaseE2eTest.java",
       "originSha256": "973606429c78a8564ccf0cdd38aac209da090c1e106788f7c09a59ba75247268",
-      "localClass": "com.atf.tests.ui.shop.ShopNewAccountUiIT",
+      "localClass": "com.atf.shop.ui.ShopNewAccountUiIT",
       "localMethod": "newAccountCanCompletePurchase",
       "policy": "UI_API"
     },
     {
       "originPath": "atf-test-practice-shop/src/test/atf/shop/tests/e2e/ShopAuthenticatedPurchaseE2eTest.java",
       "originSha256": "5c39dab6523682e13680c1d8d8da7a58eac2999f01cedc7ac052bf7d8921abbe",
-      "localClass": "com.atf.tests.ui.shop.ShopAuthenticatedUiIT",
+      "localClass": "com.atf.shop.ui.ShopAuthenticatedUiIT",
       "localMethod": "existingAccountCanCompletePurchase",
       "policy": "UI_API"
     }

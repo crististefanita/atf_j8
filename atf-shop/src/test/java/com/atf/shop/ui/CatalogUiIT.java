@@ -1,6 +1,8 @@
-package com.atf.tests.ui;
+package com.atf.shop.ui;
 
 import com.atf.junit.BaseUiTest;
+import com.atf.shop.pages.CatalogPage;
+import com.atf.shop.pages.ProductPage;
 import org.junit.jupiter.api.Test;
 
 public final class CatalogUiIT extends BaseUiTest {

@@ -2,32 +2,32 @@
   "schemaVersion": 1,
   "scenarios": [
     {
-      "testClass": "com.atf.tests.ui.CatalogUiIT",
+      "testClass": "com.atf.shop.ui.CatalogUiIT",
       "method": "selectedProductKeepsItsIdentityOnTheDetailPage",
       "evidence": "UI_ONLY"
     },
     {
-      "testClass": "com.atf.tests.ui.shop.ShopPurchaseUiIT",
+      "testClass": "com.atf.shop.ui.ShopPurchaseUiIT",
       "method": "configuredGuestCanCompletePurchase",
       "evidence": "UI_API"
     },
     {
-      "testClass": "com.atf.tests.ui.shop.ShopUiOnlyPurchaseUiIT",
+      "testClass": "com.atf.shop.ui.ShopUiOnlyPurchaseUiIT",
       "method": "configuredGuestCanCompletePurchaseWithUiEvidenceOnly",
       "evidence": "UI_ONLY"
     },
     {
-      "testClass": "com.atf.tests.ui.shop.ShopSingleFlowUiIT",
+      "testClass": "com.atf.shop.ui.ShopSingleFlowUiIT",
       "method": "configuredGuestCompletesOneUiOnlyFlow",
       "evidence": "UI_ONLY"
     },
     {
-      "testClass": "com.atf.tests.ui.shop.ShopNewAccountUiIT",
+      "testClass": "com.atf.shop.ui.ShopNewAccountUiIT",
       "method": "newAccountCanCompletePurchase",
       "evidence": "UI_API"
     },
     {
-      "testClass": "com.atf.tests.ui.shop.ShopAuthenticatedUiIT",
+      "testClass": "com.atf.shop.ui.ShopAuthenticatedUiIT",
       "method": "existingAccountCanCompletePurchase",
       "evidence": "UI_API"
     }
@@ -72,7 +72,7 @@
     ]
   },
   "supportingSources": [
-    "atf-tests/governance/reference-alignment.json"
+    "atf-shop/governance/reference-alignment.json"
   ],
   "executionConfiguration": [
     "config/practice-shop.properties"

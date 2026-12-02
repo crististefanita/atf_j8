@@ -61,8 +61,8 @@ public final class GovernanceRulesTest {
 
     @Test public void MavenScopeLeaksAreRejectedAtTheirDeclaration() throws Exception {
         String unsafe = "<project><dependencies><dependency><groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter-api</artifactId></dependency></dependencies></project>";
-        Assertions.assertFalse(MavenRules.inspect("atf-tests", unsafe).isEmpty());
-        Assertions.assertTrue(MavenRules.inspect("atf-tests", unsafe.replace("</artifactId>", "</artifactId><scope>test</scope>")).isEmpty());
+        Assertions.assertFalse(MavenRules.inspect("atf-shop", unsafe).isEmpty());
+        Assertions.assertTrue(MavenRules.inspect("atf-shop", unsafe.replace("</artifactId>", "</artifactId><scope>test</scope>")).isEmpty());
         String misplaced = unsafe.replace("org.junit.jupiter", "com.microsoft.playwright").replace("junit-jupiter-api", "playwright");
         Assertions.assertTrue(MavenRules.inspect("atf-ui", misplaced).stream().anyMatch(row -> row.rule().equals("MAVEN-OWNER")));
         Assertions.assertTrue(MavenRules.inspect("atf-playwright", misplaced).isEmpty());

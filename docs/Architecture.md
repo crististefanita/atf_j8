@@ -8,12 +8,10 @@ adaptoare consumatoare, astfel încât o pagină nu importă WebDriver sau Playw
 
 ```mermaid
 flowchart LR
-    Tests["atf-tests"] --> UI["atf-ui"]
-    Tests -. test .-> Shop["atf-shop"]
-    Tests -. test .-> JUnit["atf-junit"]
-    Tests -. test .-> PW["atf-playwright"]
-    Tests -. test .-> SE["atf-selenium"]
-    Shop --> UI
+    Shop["atf-shop"] --> UI["atf-ui"]
+    Shop -. test .-> JUnit["atf-junit"]
+    Shop -. test .-> PW["atf-playwright"]
+    Shop -. test .-> SE["atf-selenium"]
     PW --> UI
     SE --> UI
     JUnit --> UI
@@ -102,3 +100,5 @@ comparațiilor din sursă. Cardurile UI nu cer dovezi HTTP inventate.
 Ajutoarele de pagină ale aplicației depind doar de modulul UI neutru. Compoziția JUnit și ambii furnizori de browser sunt dependențe de test ale modulului aplicației; fiecare furnizor și adaptorul de raportare își păstrează propriile verificări de componentă.
 
 Etapele Shop dețin rutele aplicației și valorile independente. Furnizorii observă traficul aceluiași browser printr-un jurnal neutru; nu repetă mutațiile. RAG citește contextul și dovezile, fără să devină o dependență de execuție a testelor.
+
+Shop deține în același modul paginile reutilizabile și validarea din src/main, controalele de componentă și cele șase scenarii din src/test, plus contractul de revizie din governance. JUnit și furnizorii sunt dependențe în scope test; pachetul reutilizabil nu exportă scenarii executabile.

@@ -51,7 +51,7 @@ flowchart LR
 <details>
 <summary>Referințe — sursă și limita reviziei</summary>
 
-[Scenariul aplicației](atf-tests/src/test/java/com/atf/tests/ui/CatalogUiIT.java); [Ciclul Jupiter](atf-junit/src/main/java/com/atf/junit/UiTestExtension.java).
+[Scenariul aplicației](atf-shop/src/test/java/com/atf/shop/ui/CatalogUiIT.java); [Ciclul Jupiter](atf-junit/src/main/java/com/atf/junit/UiTestExtension.java).
 
 </details>
 
@@ -99,9 +99,8 @@ prin perechea Reporting publicată. Setările UI folosesc
 | atf-selenium | Ciclul browser-ului WebDriver și mecanica | [Selenium](atf-selenium/README.md) |
 | atf-reporting | Adaptorul consumator către renderer-ul publicat | [Raportare](atf-reporting/README.md) |
 | atf-junit | Invocări JUnit, rezultate și curățare | [JUnit](atf-junit/README.md) |
-| atf-shop | Etapele și validările aplicației | [Shop](atf-shop/README.md) |
+| atf-shop | Scenarii Practice Shop, pagini, validare de domeniu și pregătirea datelor | [Shop](atf-shop/README.md) |
 | atf-rag | Context citat și admiterea dovezilor | [RAG](atf-rag/README.md) |
-| atf-tests | Puncte comune de intrare pentru catalog și cumpărare | [Verificări ale aplicației](atf-tests/README.md) |
 | atf-governance | Controale pentru surse, artefacte și documentație | [Guvernanță](atf-governance/README.md) |
 
 ## Executarea aceluiași scenariu

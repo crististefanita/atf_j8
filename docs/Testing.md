@@ -28,7 +28,7 @@ flowchart LR
 <details>
 <summary>Referințe — selecție și ciclu de viață</summary>
 
-[Selecția aplicației](../atf-tests/governance/evidence-contract.json); [Controale native ale ciclului de viață](../atf-junit/src/test/java/com/atf/junit/JUnitAdapterTest.java); [Contractul scenariilor](PracticeShop.md).
+[Selecția aplicației](../atf-shop/governance/evidence-contract.json); [Controale native ale ciclului de viață](../atf-junit/src/test/java/com/atf/junit/JUnitAdapterTest.java); [Contractul scenariilor](PracticeShop.md).
 
 </details>
 

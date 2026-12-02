@@ -88,7 +88,7 @@ sau business. Constatările indică [responsabilul raportării](Reporting.md#act
 | artifacts/reports/documentation-parity.json | Documentația EN/RO actuală | Înregistrarea istorică din release rămâne originală |
 | artifacts/reports/quality-review.json | Evaluarea curentă și citările actuale | Note consultative, distincte de verdictele native |
 
-[Contractul deținut de aplicație](../atf-tests/governance/README.md) este citit separat de inventarul executabil. O politică modificată trebuie comisă și verificată înaintea admiterii. Schimbarea oracolului sau a politicii nu poate împrumuta hash-ul unei revizii anterioare.
+[Contractul deținut de aplicație](../atf-shop/governance/README.md) este citit separat de inventarul executabil. O politică modificată trebuie comisă și verificată înaintea admiterii. Schimbarea oracolului sau a politicii nu poate împrumuta hash-ul unei revizii anterioare.
 
 <details>
 <summary>Capturarea intrărilor reviziei</summary>
