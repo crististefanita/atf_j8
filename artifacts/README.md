@@ -1,37 +1,37 @@
-# Catalogul rapoartelor Extent
+# Catalog de rapoarte Extent
 
-Aici sunt publicate doar HTML-urile Extent originale acceptate și ghidurile de lectură. [Versiunile](releases/README.md) grupează cele șase scenarii existente pe motoare și publică un singur lot final acceptat.
+Aici sunt publicate doar rapoartele Extent HTML originale acceptate și ghidurile de citire. [Release-urile](releases/README.md) păstrează un singur lot acceptat, cu un raport original pe motor pentru întreaga selecție existentă de șase metode.
 
 ```mermaid
 flowchart LR
-    Native["Execuție nativă"] --> Review["Audit și revizie de randare"]
-    Review --> HTML["Originale Extent acceptate"]
+    Native["Execuție nativă"] --> Review["Revizie a auditului și randării"]
+    Review --> HTML["Un original HTML pe motor"]
     Review --> Proof["Dovezi auxiliare în afara proiectului"]
-    HTML --> Catalog["Lot datat · motor · scenariu"]
+    HTML --> Catalog["Lot datat · motor"]
 ```
 
 <details>
-<summary>Legendă — lectură și dovezi</summary>
+<summary>Legendă — citire și dovezi</summary>
 
 - HTML-ul publicat păstrează pașii, comparațiile și capturile încorporate originale.
-- JSON-urile, XML-urile, capturile de viewport și recipisele EN/RO sau de guvernanță rămân într-un director extern explicit de dovezi.
-- Citirea unui raport trecut nu dovedește o execuție nouă după modificarea surselor.
-
-</details>
-
-<details>
-<summary>Referințe — retenție și verificare</summary>
-
-[Regulile catalogului](../atf-governance/src/main/java/com/atf/governance/evidence/ReportCatalogRules.java); [strategia de verificare](../docs/testing/README.md); [procesul de revizie](../docs/RAG.md).
+- JSON-ul, XML-ul, capturile de viewport și recipisele EN/RO sau de guvernanță rămân într-un director extern explicit de dovezi.
+- Citirea unui raport trecut nu stabilește o execuție nouă a modificărilor ulterioare de sursă.
 
 </details>
 
 | Locație | Conținut | Ciclu de viață |
 |---|---|---|
-| releases/YYYYMMDD-HHMMSS/engine/extent-report.html | Raportul original al aplicației | Un singur lot final acceptat |
-| target/atf-reports | Rapoarte brute locale și fișiere de audit | Ieșire de compilare ignorată; niciodată acceptare automată |
-| Director extern de dovezi | Audit original, XML nativ, manifeste și recipise de revizie | Păstrare înainte de curățare; în afara catalogului |
+| releases/YYYYMMDD-HHMMSS/engine/extent-report.html | Un raport original pentru selecția completă a motorului | Un singur lot final acceptat |
+| target/atf-reports | Rapoarte și audituri locale brute | Ieșire de build ignorată; fără acceptare automată |
+| Director extern de dovezi | Audit original, XML nativ, măsurători, manifeste și recipise de revizie | Păstrare înainte de curățare; în afara catalogului |
 
-Directorul este portabil: nu este necesară o cale a calculatorului pentru a citi HTML-ul păstrat. Căile dovezilor externe sunt furnizate explicit [CLI-ului de guvernanță](../docs/RAG.md).
+Directorul public conține exact două rapoarte HTML și trei fișiere README de navigare. Numele lotului folosește doar YYYYMMDD-HHMMSS, fără sufix. Rapoartele vechi și toate dovezile auxiliare rămân externe.
 
-Fiecare motor are un singur raport original pentru selecția sa existentă completă. Navigarea păstrează scenariile nominale și rezultatele independente. Directorul cu dată și oră nu are sufix tematic sau final; dovezile auxiliare și rapoartele vechi rămân externe.
+Directorul este portabil: citirea HTML-ului păstrat nu cere o cale locală. Căile dovezilor externe sunt furnizate explicit către [CLI-ul de guvernanță](../docs/RAG.md).
+
+<details>
+<summary>Referințe — păstrare și verificare</summary>
+
+[Regulile catalogului](../atf-governance/src/main/java/com/atf/governance/evidence/ReportCatalogRules.java); [strategia de verificare](../docs/testing/README.md); [procesul de revizie](../docs/RAG.md).
+
+</details>
