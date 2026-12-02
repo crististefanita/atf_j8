@@ -75,6 +75,7 @@ flowchart LR
 | Control | Limită executabilă | Reparație |
 |---|---|---|
 | JAVA-SYNTAX | Parsarea Java completă precede celelalte verificări ale sursei | Repară sintaxa; arborii parțiali nu pot califica sursa |
+| CODE-METHOD-SEPARATION | Declarațiile consecutive de metode sau constructori au o linie fizică goală | Păstrează documentația și anotările la declarația lor; liniile din comentarii nu furnizează separarea |
 | CODE-METHOD-SIZE / CODE-CLASS-SIZE | Declarațiile AST au maximum 100 / 320 de linii fizice | Separă responsabilitățile, păstrând oracolul și cauza erorii |
 | RUNNER-JUPITER / RUNNER-OWNER | Importurile și referințele complete respectă același responsabil | Păstrează API-ul Jupiter în adaptor; motoarele și launcher-ele rămân de componentă |
 | DOC-SUMMARY / DOC-COMMENT | Marcajele vizibile și echilibrate furnizează etichetele secțiunilor | Închide comentariile și etichetează fiecare detaliu colapsat |
@@ -89,6 +90,8 @@ Fiecare diagramă menținută cere propria legendă și secțiune de referințe 
 inclusiv în README-urile modulelor. Comentariile Mermaid și etichetele între
 ghilimele nu furnizează relații; muchiile repetate sau nodurile izolate nu umflă fluxul.
 Wrapper-ele Maven și prompturile shell respectă aceeași cerință a rețetelor colapsate.
+
+[Controalele separării](../atf-governance/src/test/java/com/atf/governance/JavaSeparationRulesTest.java) verifică limitele AST ale constructorilor, metodelor de interfață, înregistrărilor și tipurilor anonime. Literalii și corpurile metodelor nu pot inventa declarații; comentariile nu pot înlocui separatorul fizic.
 
 Bugetele declarate de dimensiune păstrează responsabilitățile mici. Java 21 și
 Jupiter rămân baza selectată.

@@ -19,6 +19,7 @@ public final class GovernanceRulesTest {
                     && f.path().equals("pom.xml") && !f.hint().isBlank()));
         }
     }
+
     @Test public void runnerAndImportBoundariesRejectRealDeclarationsAndAcceptTheirRepair() throws Exception {
         var oldRunner = BoundaryRules.inspect("atf-ui", "atf-ui/src/test/java/com/atf/ui/Probe.java",
                 "package com.atf.ui; import org.testng.annotations.Test; class Probe {}");
@@ -47,6 +48,7 @@ public final class GovernanceRulesTest {
         Assertions.assertTrue(MavenRules.inspect("atf-junit", template.formatted("org.junit.jupiter", "junit-jupiter-api", "compile")).isEmpty());
         Assertions.assertTrue(MavenRules.inspect("atf-core", template.formatted("org.junit.jupiter", "junit-jupiter", "test")).isEmpty());
     }
+
     @Test public void aNumberedIdentityIsRejectedWhilePublishedVersionsRemainValid() {
         String numbered = "atf." + 'j' + 7;
         var findings = GenericNamingRules.inspect("src/main/java/com/atf/ui/Ui.java", "package " + numbered + ".ui;");

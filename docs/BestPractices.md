@@ -83,6 +83,8 @@ Păstrează testele adnotate în `src/test`; helperele reutilizabile de pagină 
 Valorile localizate ale produsului rămân date de test. Așteptările delimitate observă
 condiția cerută; pauzele fixe și slăbirea așteptărilor nu repară un test instabil.
 
+Separă declarațiile consecutive de metode și constructori printr-o linie fizică goală, inclusiv metodele de interfață fără corp. Păstrează documentația și anotările la metoda lor. Liniile doar cu comentarii și liniile goale din comentarii nu înlocuiesc separatorul; regula folosește arborele sintactic, nu potrivirea textului care seamănă cu Java.
+
 Alege cel mai mic nivel care poate observa defectul. Un control negativ trebuie
 să respingă defectul vizat prin regulă, sursă și indiciu de corectare, apoi să accepte
 reparația reală. Porturile de înregistrare califică componentele, nu acceptanța aplicației.

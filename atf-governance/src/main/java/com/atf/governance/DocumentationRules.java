@@ -11,6 +11,7 @@ import com.atf.governance.documentation.DiagramSupportRules;
 /** Bounded structural reading checks; editorial truth still needs source review. */
 public final class DocumentationRules {
     private DocumentationRules() { }
+
     public static List<BoundaryRules.Finding> inspect(Path root, String relative, String text) {
         var findings = new ArrayList<BoundaryRules.Finding>();
         var lines = text.lines().toList(); var narrative = new ArrayList<String>();
@@ -90,6 +91,7 @@ public final class DocumentationRules {
             findings.addAll(DiagramSupportRules.inspect(relative, diagram.end() + 2, adjacent.toString()));
         }
     }
+
     private static void inspectFlow(String source, String relative, List<BoundaryRules.Finding> findings) {
         String graph = source.replaceAll("\"(?:\\\\.|[^\"\\\\])*\"", "\"\"").replaceAll("(?m)%%.*$", "");
         if (!Pattern.compile("(?m)^\\s*(?:flowchart|graph)\\b").matcher(graph).find()) return;
@@ -113,6 +115,7 @@ public final class DocumentationRules {
         if (edges.size() < 2 || participants.size() < 3) add(findings, "DOC-DIAGRAM-RELATIONS", relative, "Insufficient distinct relationships between three participants",
                 "Show two real relationships involving at least three participants. Comments, label text, repeated edges and isolated decorative nodes do not add meaning.");
     }
+
     private static void add(List<BoundaryRules.Finding> findings, String code, String path, String observed, String hint) {
         findings.add(new BoundaryRules.Finding(code, path, observed, hint));
     }

@@ -12,6 +12,8 @@ public enum ShopScenario {
     ShopScenario(boolean authenticated, boolean api, boolean unified) { this.authenticated = authenticated; this.api = api; this.unified = unified; }
 
     public boolean authenticated() { return authenticated; }
+
     public boolean api() { return api; }
+
     public boolean unified() { return unified; }
 }

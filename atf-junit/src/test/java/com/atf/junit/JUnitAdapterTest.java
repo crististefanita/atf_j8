@@ -30,6 +30,7 @@ public final class JUnitAdapterTest {
         Assertions.assertEquals(1, RecordingPort.closed);
         Assertions.assertTrue(java.util.Arrays.stream(failure.getSuppressed()).anyMatch(row -> row.getMessage().equals("component close failure")));
     }
+
     @Test public void anAbortedBrowserInitializationCannotDisguiseSetupFailureAsSkip() throws Exception {
         RecordingPort.closed = 0; RecordingPort.rejectCleanup = false;
         LifecycleFixtures.AbortedSetupProbe.original = new org.opentest4j.TestAbortedException("initialization abort");
@@ -43,6 +44,7 @@ public final class JUnitAdapterTest {
         Assertions.assertFalse(LifecycleFixtures.AbortedSetupProbe.bodyExecuted);
         Assertions.assertEquals(0, RecordingPort.closed);
     }
+
     @Test public void consumerLifecycleFailuresRemainNativeFailuresAndCloseTheBrowser() throws Exception {
         RecordingPort.closed = 0; RecordingPort.rejectCleanup = false;
         LifecycleFixtures.BeforeEachProbe.bodyExecuted = false;
@@ -62,6 +64,7 @@ public final class JUnitAdapterTest {
         Assertions.assertEquals(2, execute(LifecycleFixtures.RepeatedProbe.class, false).getTestsSucceededCount());
         Assertions.assertEquals(2, RecordingPort.closed);
     }
+
     @Test public void businessFailureRemainsPrimaryWhenBrowserCleanupAlsoFails() throws Exception {
         FailureProbe.original = null; RecordingPort.closed = 0; RecordingPort.rejectCleanup = true;
         var observed = execute(FailureProbe.class, false);

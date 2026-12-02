@@ -128,6 +128,7 @@ public final class UiTestExtension implements BeforeAllCallback, BeforeEachCallb
     private static final class ClassRun implements AutoCloseable {
         final ReportRun run;
         ClassRun(ReportRun run) { this.run = run; }
+
         @Override public void close() { run.close(); }
     }
 

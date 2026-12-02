@@ -33,6 +33,7 @@ flowchart LR
 | src/test | Verificări private ale componentelor și controale negative |
 | [Arhitectură](../docs/Architecture.md) | Compoziția modulelor și ciclul de viață |
 | [Bune practici](../docs/BestPractices.md) | Standard de redactare pentru documentație și teste |
+| [Structura Java](src/main/java/com/atf/governance/JavaStructureRules.java) și [probe de reparare](src/test/java/com/atf/governance/JavaSeparationRulesTest.java) | Bugete fizice AST și separarea declarațiilor; comentariile și literalii nu pot furniza dovezi false |
 | [Controale de tehnologii](src/main/java/com/atf/governance/TechnologyRules.java) | Prezentare vizibilă, tabel colapsat și declarații selectate |
 
 ## Verificare

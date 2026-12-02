@@ -9,6 +9,7 @@ import com.atf.governance.documentation.EditionParityRules;
 /** Audits paired document structure without treating heuristics as complete translation proof. */
 public final class TranslationRules {
     private TranslationRules() { }
+
     public static void main(String[] roots) throws Exception {
         if (roots.length != 2) throw new IllegalArgumentException("Use TranslationRules <English project root> <Romanian project root>");
         var enRoot = java.nio.file.Path.of(roots[0]).toAbsolutePath().normalize();
@@ -22,6 +23,7 @@ public final class TranslationRules {
         if (!findings.isEmpty()) throw new IllegalStateException(findings.toString());
         System.out.println("PASSED: paired paths, Romanian narrative, commands, links, diagrams and reading structure");
     }
+
     private static Map<String,String> documents(java.nio.file.Path input) throws Exception {
         var root = input.toAbsolutePath().normalize(); var values = new java.util.TreeMap<String,String>();
         try (var files = java.nio.file.Files.walk(root)) {
@@ -34,6 +36,7 @@ public final class TranslationRules {
         }
         return values;
     }
+
     public static List<BoundaryRules.Finding> inspect(Map<String,String> english, Map<String,String> romanian) {
         var findings = new ArrayList<BoundaryRules.Finding>();
         if (!english.keySet().equals(romanian.keySet())) findings.add(new BoundaryRules.Finding("DOC-PAIR", "documents", "Different path inventories",
@@ -61,6 +64,7 @@ public final class TranslationRules {
         }
         return List.copyOf(findings);
     }
+
     private static List<String> matches(String text, String expression) {
         var matcher = Pattern.compile(expression).matcher(text); var values = new ArrayList<String>();
         while (matcher.find()) values.add(matcher.groupCount() == 0 ? matcher.group() : matcher.group(1));

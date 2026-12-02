@@ -19,6 +19,7 @@ public final class ProviderTest {
         Assertions.assertEquals(true, options.headless);
         Assertions.assertNull(options.executablePath, "An absent override must preserve the SDK-selected binary.");
     }
+
     @Test public void providerIdentityAndWrongEngineAdmissionDoNotLaunchABrowser() {
         var provider = new PlaywrightProvider(); Assertions.assertEquals(Engine.PLAYWRIGHT, provider.engine());
         var configuration = new RunConfiguration(Path.of("."), Engine.SELENIUM, true, Duration.ofSeconds(1),
