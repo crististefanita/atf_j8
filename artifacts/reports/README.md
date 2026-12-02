@@ -19,7 +19,7 @@ execution; current framework verification and review receipts have separate owne
 - UI+API scenarios correlate passive exchanges; UI-only scenarios provide no API conclusion.
 - Reconcile the class, method and engine with the named native XML.
 
-The [previous qualification](../releases/20261202-actions-fit/README.md) retains
+The [previous qualification](../releases/20261202-shop-owned/README.md) retains
 its original rendering review. The current qualification verifies Actions
 at 1100 px through the published library. Repeated indentation and expanded
 target readability remain active in [feedback](../../docs/feedback/README.md).
