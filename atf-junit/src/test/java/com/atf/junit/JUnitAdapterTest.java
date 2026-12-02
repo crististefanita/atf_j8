@@ -18,6 +18,37 @@ import org.junit.platform.launcher.listeners.SummaryGeneratingListener;
 import org.junit.platform.launcher.listeners.TestExecutionSummary;
 
 public final class JUnitAdapterTest {
+    @Test public void aNativeSelectionSharesOnlyTheReportAndKeepsIndependentBrowsersAndOutcomes() throws Exception {
+        RecordingPort.closed = 0; RecordingPort.rejectCleanup = false;
+        String previousOutput = System.getProperty("reports.directory");
+        Path output = Files.createTempDirectory(Path.of("target"), "selection-component-").toAbsolutePath();
+        try {
+            System.setProperty("reports.directory", output.toString());
+            var listener = new SummaryGeneratingListener();
+            var launcher = LauncherFactory.create(); launcher.registerTestExecutionListeners(listener);
+            launcher.execute(LauncherDiscoveryRequestBuilder.request().selectors(
+                    DiscoverySelectors.selectClass(SuccessProbe.class), DiscoverySelectors.selectClass(SkipProbe.class))
+                    .configurationParameter("junit.jupiter.execution.parallel.enabled", "false").build());
+            Assertions.assertEquals(1, listener.getSummary().getTestsSucceededCount());
+            Assertions.assertEquals(1, listener.getSummary().getTestsAbortedCount());
+            Assertions.assertEquals(0, listener.getSummary().getContainersFailedCount());
+            Assertions.assertEquals(2, RecordingPort.closed, "Each invocation must release its own browser");
+            try (var files = Files.walk(output)) {
+                var reports = files.filter(path -> path.getFileName().toString().equals("extent-report.html")).toList();
+                Assertions.assertEquals(1, reports.size(), "One original report must cover the whole native selection");
+                var mapper = new com.fasterxml.jackson.databind.ObjectMapper();
+                var audit = mapper.readTree(reports.getFirst().resolveSibling("audit.json").toFile());
+                Assertions.assertEquals(2, audit.path("cases").size());
+                var timings = mapper.readTree(reports.getFirst().resolveSibling("lifecycle.json").toFile());
+                Assertions.assertEquals("System.nanoTime", timings.path("clock").asText());
+                Assertions.assertEquals(2, timings.path("invocations").size());
+                for (var invocation : timings.path("invocations"))
+                    for (String phase : java.util.List.of("acquireMillis", "prepareMillis", "releaseMillis"))
+                        Assertions.assertTrue(invocation.path(phase).isNumber() && invocation.path(phase).asDouble() >= 0);
+            }
+        } finally { restore("reports.directory", previousOutput); }
+    }
+
     @Test public void scenarioSetupFailurePreservesItsCauseAndReleasesTheAcquiredBrowser() throws Exception {
         RecordingPort.closed = 0; RecordingPort.rejectCleanup = true;
         LifecycleFixtures.ScenarioSetupProbe.original = new IllegalStateException("scenario preparation failed");

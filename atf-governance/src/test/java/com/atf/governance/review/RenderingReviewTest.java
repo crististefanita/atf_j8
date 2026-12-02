@@ -5,6 +5,19 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 public final class RenderingReviewTest {
+    @Test public void aFittingTableMustAlsoRetainAMeasuredReadingBudget() {
+        var review = JsonEvidence.object().put("html", "playwright/extent-report.html");
+        var reading = review.putObject("metrics").putObject("reading");
+        reading.put("detailWidth", 790).put("smallestActionWidth", 630).put("maxEvidenceInset", 90);
+        Assertions.assertTrue(RenderingReview.inspectReadingBudget(review).isEmpty());
+        for (String field : java.util.List.of("detailWidth", "smallestActionWidth", "maxEvidenceInset")) {
+            var invalid = review.deepCopy(); var values = (com.fasterxml.jackson.databind.node.ObjectNode) invalid.path("metrics").path("reading");
+            values.put(field, field.equals("maxEvidenceInset") ? 101 : 1);
+            Assertions.assertTrue(RenderingReview.inspectReadingBudget(invalid).stream().anyMatch(row -> row.rule().equals("RAG-RENDER-READING")));
+            values.remove(field); Assertions.assertFalse(RenderingReview.inspectReadingBudget(invalid).isEmpty());
+        }
+        Assertions.assertTrue(RenderingReview.inspectReadingBudget(review).isEmpty());
+    }
     private static final String VALID = "{\"html\":\"playwright/Case/extent-report.html\",\"status\":\"PASS\",\"sourceValuesMatched\":true,\"actionValuesMatched\":true,\"actionRows\":2,\"metrics\":{\"pageWidth\":1100,\"pageScrollWidth\":1100,\"actionTables\":[{\"available\":440,\"width\":440,\"scroll\":440,\"columns\":6,\"clippedCells\":0,\"rowCount\":2}]}}";
     private static final String AUDIT = "{\"cases\":[{\"events\":[{\"kind\":\"ACTION\"},{\"kind\":\"ACTION\"},{\"kind\":\"VALIDATION\"}]}]}";
 

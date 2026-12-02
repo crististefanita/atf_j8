@@ -1,11 +1,11 @@
 # Adaptorul ciclului de viață JUnit
 
 Extensia Jupiter moștenită pornește un browser nou pentru fiecare invocare,
-publică comparații auditabile și închide raportul clasei după eliberarea resurselor.
+publică comparații auditabile și închide un raport al selecției motorului după toate invocările.
 
 ```mermaid
 flowchart LR
-    Class["Clasă de test JUnit"] --> Setup["Inițializare invocare"]
+    Class["Selecție JUnit pe motor"] --> Setup["Inițializare invocare"]
     Setup --> Test["Comparații business"]
     Test --> Cleanup["Eliberare browser"]
     Cleanup --> Report["Inspecție Extent HTML"]
@@ -14,7 +14,7 @@ flowchart LR
 <details>
 <summary>Legendă — ciclu de viață și dovezi</summary>
 
-- Săgețile arată inițializarea invocării, comparațiile business, închiderea resurselor și raportul clasei.
+- Săgețile arată inițializarea invocării, comparațiile business, închiderea resurselor și raportul selecției.
 - Jupiter deține rezultatul nativ; Reporting verifică artefactul original față de inventarul sursă.
 - Eliberarea reușită nu poate șterge un corp eșuat sau o comparație lipsă.
 
@@ -48,6 +48,12 @@ curățare respinge și invocarea abandonată. Un test dezactivat nu alocă resu
 mvn -B -ntp -pl atf-junit -am verify
 ```
 
-Vezi [testarea](../docs/Testing.md) pentru profilul aplicației și dovezile native.
+Vezi [testarea](../docs/testing/README.md) pentru profilul aplicației și dovezile native.
 
 </details>
+
+## Responsabilitatea selecției și costurile măsurate
+
+O selecție nativă folosește un singur JVM secvențial și o singură sesiune de raportare. Depozitul rădăcină Jupiter închide sesiunea după încheierea tuturor claselor; fiecare invocare continuă să deschidă și să elibereze propriul browser. Configurația rămâne imuabilă pe durata selecției.
+
+Fișierul lifecycle.json alăturat înregistrează costurile monotone ale achiziției, pregătirii, eliberării și publicării raportului. Păstrează diagnosticul în afara catalogului HTML publicat. O operație eșuată își păstrează cauza nativă; o măsurătoare nu o transformă în succes.

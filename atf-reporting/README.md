@@ -47,7 +47,7 @@ flowchart LR
 mvn -B -ntp -pl atf-reporting -am test
 ```
 
-Vezi [Testare](../docs/Testing.md) pentru selecția browser-ului, inițializare și dovezi.
+Vezi [Testare](../docs/testing/README.md) pentru selecția browser-ului, inițializare și dovezi.
 
 </details>
 

@@ -93,7 +93,7 @@ Controalele de componentă inspectează DOM-ul original, resping verdictele alte
 și verifică numărul acțiunilor și starea colapsată. Auditul în browser verifică și
 interacțiunea, așezarea și independența față de resurse externe.
 
-Vezi [strategia de testare](Testing.md), [arhitectura](Architecture.md) și
+Vezi [strategia de testare](testing/README.md), [arhitectura](Architecture.md) și
 [catalogul rapoartelor](../artifacts/README.md) pentru selecție și dovezi.
 
 <details>
@@ -136,3 +136,7 @@ Observațiile absente păstrează celulele goale și verdictul respins în rapor
 Biblioteca Reporting publicată încadrează coloanele flexibile în spațiul gazdei și păstrează timpul, rezultatul și antetele. Țintele de peste 64 de caractere au detalii colapsate cu textul complet, redactat și escapetat. Calificarea cere toate rândurile ACTION, șase coloane și zero celule tăiate; simpla ascundere a overflow-ului nu reprezintă o corecție.
 
 Guvernanța verifică geometria reală din TAB MCP, hash-ul HTML-ului selectat și inventarul acțiunilor din audit. [RenderingReview](../atf-governance/src/main/java/com/atf/governance/review/RenderingReview.java) refuză un badge PASS cu scroll sau acoperire incompletă și indică responsabilul și comanda de reverificare.
+
+La 1100 px renderer-ul comun rezervă o listă compactă de scenarii de 240 px și limitează spațiul repetat dintre dovezi. Acceptarea reală cere o suprafață de detaliu de cel puțin 760 px, un tabel Actions de cel puțin 600 px și o retragere cumulată a dovezilor de cel mult 100 px. Măsurătorile completează reconcilierea tuturor rândurilor; nu justifică ascunderea conținutului.
+
+Un raport original acoperă întreaga selecție a motorului. Alege fiecare scenariu nominal din lista de navigare; punctele de control, comparațiile și rezultatul său rămân independente. [Interpretarea rezultatelor](testing/Results.md) explică ordinea citirii.

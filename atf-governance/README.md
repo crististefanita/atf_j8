@@ -63,6 +63,6 @@ Acceptarea sursei actuale cere execuția nouă a selecției existente, dovezi na
 mvn -B -ntp -pl atf-governance -am verify
 ```
 
-Folosește [Testare](../docs/Testing.md) pentru selecția existentă a aplicației și [Bune practici](../docs/BestPractices.md) pentru redactare.
+Folosește [Testare](../docs/testing/README.md) pentru selecția existentă a aplicației și [Bune practici](../docs/BestPractices.md) pentru redactare.
 
 </details>

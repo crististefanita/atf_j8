@@ -2,7 +2,7 @@
 
 Scrie pentru decizia cititorului, apoi dovedește contractul la responsabilul său.
 Acest ghid deține practicile de redactare; [guvernanța](Governance.md) mapează regulile
-executabile, [testarea](Testing.md) deține selecția și [raportarea](Reporting.md) deține dovezile.
+executabile, [testarea](testing/README.md) deține selecția și [raportarea](Reporting.md) deține dovezile.
 
 ## Un prim ecran util
 

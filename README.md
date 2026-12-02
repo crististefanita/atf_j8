@@ -21,7 +21,7 @@ complete devin dovezi Extent prin biblioteca Reporting publicată.
 | Următoarea întrebare | Traseu de lectură |
 |---|---|
 | Cum este compus ATF? | [Responsabilitatea modulelor](#module-ownership) și [arhitectura](docs/Architecture.md) |
-| Ce verificări trebuie executate? | [Strategia de testare](docs/Testing.md) și [configurația](docs/Configuration.md) |
+| Ce verificări trebuie executate? | [Strategia de testare](docs/testing/README.md) și [configurația](docs/Configuration.md) |
 | De ce putem avea încredere în rezultat? | [Contractul de raportare](docs/Reporting.md) și [artefactele originale](artifacts/README.md) |
 | Cum se revizuiește o schimbare? | [Bune practici](docs/BestPractices.md) și [guvernanță](docs/Governance.md) |
 
@@ -72,11 +72,11 @@ publicate. Versiunile urmează POM-urile selectate ale proiectului și publicaț
 | JUnit | 5.13.4 | Ciclul invocărilor și rezultate native | [JUnit](atf-junit/pom.xml) |
 | Playwright | 1.65.1 | Furnizor de browser desktop prin SDK | [Playwright](atf-playwright/pom.xml) |
 | Selenium | 4.54.0 | Furnizor de browser desktop prin WebDriver | [Selenium](atf-selenium/pom.xml) |
-| Reporting | 1.0.0-j28 | API publicat pentru dovezi și compoziția renderer-ului | [Adaptor](atf-reporting/pom.xml) |
-| ExtentReports | 5.1.2 | Randare HTML în publicația selectată | [POM publicat](lib/atf-reporting-1.0.0-j28.pom) |
-| Jackson | 2.17.2 | YAML de raportare și JSON pentru dovezi | [POM publicat](lib/atf-reporting-1.0.0-j28.pom) |
-| FreeMarker | 2.3.32 | Șabloane în renderer-ul publicat | [POM publicat](lib/atf-reporting-1.0.0-j28.pom) |
-| Jsoup | 1.23.2 | Inspecția HTML-ului original și contracte de componentă | [POM publicat](lib/atf-reporting-1.0.0-j28.pom) |
+| Reporting | 1.0.0-j29 | API publicat pentru dovezi și compoziția renderer-ului | [Adaptor](atf-reporting/pom.xml) |
+| ExtentReports | 5.1.2 | Randare HTML în publicația selectată | [POM publicat](lib/atf-reporting-1.0.0-j29.pom) |
+| Jackson | 2.17.2 | YAML de raportare și JSON pentru dovezi | [POM publicat](lib/atf-reporting-1.0.0-j29.pom) |
+| FreeMarker | 2.3.32 | Șabloane în renderer-ul publicat | [POM publicat](lib/atf-reporting-1.0.0-j29.pom) |
+| Jsoup | 1.23.2 | Inspecția HTML-ului original și contracte de componentă | [POM publicat](lib/atf-reporting-1.0.0-j29.pom) |
 | Mermaid | Markdown | Diagrame de arhitectură și flux al dovezilor | [Practici](docs/BestPractices.md) |
 
 Runtime-ul Maven instalat depinde de mediu. Java 21 este ținta de compilare a
@@ -124,7 +124,7 @@ mvn -B -ntp -Pui '-Dui.engine=selenium' verify
 ```
 
 Verificările implicite acoperă componente și guvernanță. Profilul ui adaugă
-cele șase scenarii în browser real. [Testarea](docs/Testing.md) explică pregătirea și limitele dovezilor.
+cele șase scenarii în browser real. [Testarea](docs/testing/README.md) explică pregătirea și limitele dovezilor.
 
 </details>
 

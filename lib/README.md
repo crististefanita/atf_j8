@@ -1,12 +1,12 @@
 # Biblioteca Reporting publicată
 
-Perechea selectată este atf.api:atf-reporting:1.0.0-j28 și cere Java 21.
+Perechea selectată este atf.api:atf-reporting:1.0.0-j29 și cere Java 21.
 Este o publicație J0 nouă a bibliotecii utilizate de J1; ATF păstrează perechea originală completă.
 
 | Fișier | Semnificație |
 |---|---|
-| [JAR](atf-reporting-1.0.0-j28.jar) | Renderer autonom, contracte și resurse încorporate |
-| [POM](atf-reporting-1.0.0-j28.pom) | Declarația exactă a dependențelor tranzitive |
+| [JAR](atf-reporting-1.0.0-j29.jar) | Renderer autonom, contracte și resurse încorporate |
+| [POM](atf-reporting-1.0.0-j29.pom) | Declarația exactă a dependențelor tranzitive |
 | [Proveniență](library-provenance.json) | Coordonate, SHA-256 și dovezile originale ale pachetului producător |
 
 Faza validate a rădăcinii pregătește perechea în target/published-reporting. Un depozit local al proiectului rezolvă publicația fără a înlocui un JAR deja folosit de alt consumator.
@@ -32,3 +32,7 @@ rămân relative la rădăcina proiectului; mutarea păstrează octeții origina
 ## Guvernanță comună
 
 [Governance Kit](README.Governance.md) furnizează algoritmii portabili; [contractul](../docs/ATF_Governance_Library.md) descrie distribuirea și acceptanța locală.
+
+## Sursa publicației derivate
+
+Renderer-ul actual derivă din baza producătorului înregistrată. Navigarea compactă și spațiul dintre dovezi sunt schimbări ale bibliotecii, nu suprascrieri în consumator. [Arhiva surselor publicate](atf-reporting-1.0.0-j29-sources.jar) conține Java/resursele reale și POM-ul versionat; proveniența identifică sursele modificate ale producătorului și digestul arhivei. Commit-ul din amonte identifică baza, nu o publicație nemodificată. Controalele native ale producătorului și acceptarea consumatorului rămân separate.

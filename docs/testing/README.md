@@ -28,7 +28,7 @@ flowchart LR
 <details>
 <summary>Referințe — selecție și ciclu de viață</summary>
 
-[Selecția aplicației](../atf-governance/contracts/shop/evidence-contract.json); [Controale native ale ciclului de viață](../atf-junit/src/test/java/com/atf/junit/JUnitAdapterTest.java); [Contractul scenariilor](PracticeShop.md).
+[Selecția aplicației](../../atf-governance/contracts/shop/evidence-contract.json); [Controale native ale ciclului de viață](../../atf-junit/src/test/java/com/atf/junit/JUnitAdapterTest.java); [Contractul scenariilor](../PracticeShop.md).
 
 </details>
 
@@ -52,7 +52,7 @@ flowchart LR
 | Cumpărare cu un cont nou | UI_API | După înregistrarea explicită, dovezile cumpărării rămân corelate? |
 | Cumpărare cu un cont existent | UI_API | După autentificarea explicită, dovezile cumpărării rămân corelate? |
 
-[Contractul aplicației](PracticeShop.md) deține pregătirea contului și aserțiunile
+[Contractul aplicației](../PracticeShop.md) deține pregătirea contului și aserțiunile
 exacte. UI-only nu implică un verdict API. Operațiile de cont din setup sunt
 distincte de checkpoint-urile cumpărării; furnizorii nu repetă mutații pentru a repara dovezile.
 
@@ -69,13 +69,13 @@ distincte de checkpoint-urile cumpărării; furnizorii nu repetă mutații pentr
 Verificarea implicită execută componentele și guvernanța. Profilul ui adaugă cele
 șase metode ale aplicației; nu creează surse de teste separate pentru Selenium și Playwright.
 Rezultatele curente ale framework-ului și execuțiile istorice au locuri distincte în
-[catalogul artefactelor](../artifacts/README.md).
+[catalogul artefactelor](../../artifacts/README.md).
 
 <details>
 <summary>Rețete de execuție — selecția implicită și motoarele existente</summary>
 
-Execută din rădăcina reactorului după respectarea [configurației](Configuration.md)
-și a [cerințelor contului](PracticeShop.md).
+Execută din rădăcina reactorului după respectarea [configurației](../Configuration.md)
+și a [cerințelor contului](../PracticeShop.md).
 
 ```powershell
 mvn -B -ntp verify
@@ -102,5 +102,20 @@ Califică motoarele secvențial și reconciliază clasa, metoda și identitatea 
 nu doar numărul de teste. Memoria procesului JVM nativ este separată de browser;
 inițializarea, comparațiile și eliberarea au dovezi și costuri distincte.
 
-[Pregătirea furnizorului](../atf-playwright/README.md#browser-preparation) deține
-instalarea Chromium; [bunele practici](BestPractices.md) dețin redactarea testelor.
+[Pregătirea furnizorului](../../atf-playwright/README.md#browser-preparation) deține
+instalarea Chromium; [bunele practici](../BestPractices.md) dețin redactarea testelor.
+
+[Interpretarea rezultatelor](Results.md) explică citirea rezultatelor și dovezilor originale.
+
+## Bugete de pornire și eliberare
+
+Rulează selecția existentă completă o singură dată pe motor, într-un JVM secvențial. Astfel nu se repetă pornirea la rece a JVM-ului/SDK-ului și publicarea renderer-ului pentru fiecare clasă. Izolarea browser-ului rămâne pe invocare. Cache-urile de browser pregătite exclud prima instalare din această calificare.
+
+| Fază măsurată | Plafon de calificare | Responsabilitate |
+|---|---|---|
+| Achiziție browser | 60 s pe invocare | Provider-ul selectat și gazda/SDK-ul |
+| Pregătire scenariu | 60 s pe invocare | Fixture-ul aplicației |
+| Eliberare browser | 45 s pe invocare | Provider-ul selectat și gazda/SDK-ul |
+| Deschidere / închidere raport | 30 s / 60 s pe selecție | Adaptorul Reporting comun |
+
+Acestea sunt plafoane operaționale cu acoperire delimitată, nu garanții de viteză pe orice calculator. Măsurătorile monotone și selecția nativă exactă trebuie să însoțească acceptarea. Păstrează depășirea unui buget și investighează gazda, SDK-ul și responsabilul resursei înainte să modifici o limită. Timeout-ul observației aplicației este un contract separat al configurației.

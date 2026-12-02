@@ -47,7 +47,7 @@ flowchart LR
     Browser --> Test["Execuție test"]
     Test --> Evidence["Publicare comparații"]
     Evidence --> Cleanup["Eliberare resurse"]
-    Cleanup --> Close["Închidere Extent"]
+    Cleanup --> Close["Închidere Extent după selecție"]
 ```
 
 <details>
@@ -102,3 +102,5 @@ Ajutoarele de pagină ale aplicației depind doar de modulul UI neutru. Compozi�
 Etapele Shop dețin rutele aplicației și valorile independente. Furnizorii observă traficul aceluiași browser printr-un jurnal neutru; nu repetă mutațiile. RAG regăsește contextul citat din surse; guvernanța verifică dovezile de execuție. Niciunul nu este o dependență de execuție a testelor aplicației.
 
 Shop deține în același modul paginile reutilizabile și validarea din src/main, controalele de componentă și cele șase scenarii din src/test, iar contractul de revizie și toate controalele de guvernanță aparțin atf-governance/contracts/shop. JUnit și furnizorii sunt dependențe în scope test; pachetul reutilizabil nu exportă scenarii executabile.
+
+Durata de viață a browser-ului aparține invocării; durata raportului aparține selecției complete a motorului. Raportul comun nu partajează starea browser-ului sau verdictele de business. Raportul deținut de rădăcină se închide și când unele clase eșuează.

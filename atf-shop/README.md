@@ -62,7 +62,7 @@ mvn -B -ntp -Pui -pl atf-shop -am '-Dui.engine=playwright' verify
 mvn -B -ntp -Pui -pl atf-shop -am '-Dui.engine=selenium' verify
 ```
 
-Folosește [strategia de testare](../docs/Testing.md) pentru cel mai mic nivel de dovadă.
+Folosește [strategia de testare](../docs/testing/README.md) pentru cel mai mic nivel de dovadă.
 Citește HTML-ul original al aplicației prin [catalogul rapoartelor](../artifacts/README.md).
 
 </details>

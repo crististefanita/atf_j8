@@ -42,7 +42,7 @@ flowchart LR
 mvn -B -ntp -pl atf-playwright -am test
 ```
 
-Vezi [Testare](../docs/Testing.md) pentru selecția browser-ului, inițializare și dovezi.
+Vezi [Testare](../docs/testing/README.md) pentru selecția browser-ului, inițializare și dovezi.
 
 </details>
 
@@ -76,6 +76,6 @@ mvn -B -ntp -pl atf-playwright -am '-DskipTests' install
 mvn -B -ntp -f atf-playwright/pom.xml org.codehaus.mojo:exec-maven-plugin:3.5.0:java '-Dexec.mainClass=com.microsoft.playwright.CLI' '-Dexec.args=install chromium'
 ```
 
-Rulează apoi verificarea nivelului ales din [strategia de testare](../docs/Testing.md).
+Rulează apoi verificarea nivelului ales din [strategia de testare](../docs/testing/README.md).
 
 </details>

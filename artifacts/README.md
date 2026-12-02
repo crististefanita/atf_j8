@@ -22,7 +22,7 @@ flowchart LR
 <details>
 <summary>Referințe — retenție și verificare</summary>
 
-[Regulile catalogului](../atf-governance/src/main/java/com/atf/governance/evidence/ReportCatalogRules.java); [strategia de verificare](../docs/Testing.md); [procesul de revizie](../docs/RAG.md).
+[Regulile catalogului](../atf-governance/src/main/java/com/atf/governance/evidence/ReportCatalogRules.java); [strategia de verificare](../docs/testing/README.md); [procesul de revizie](../docs/RAG.md).
 
 </details>
 

@@ -23,7 +23,7 @@
         <atf.governancekit.version>1.0.0-g1</atf.governancekit.version>
     <maven.compiler.release>21</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <atf.reporting.version>1.0.0-j28</atf.reporting.version>
+    <atf.reporting.version>1.0.0-j29</atf.reporting.version>
     <junit.version>5.13.4</junit.version>
     <jackson.version>2.17.2</jackson.version>
     <atf.test.heap.max>512m</atf.test.heap.max>

@@ -1,24 +1,40 @@
 {
   "libraries": [
     {
-      "jar": "lib/atf-reporting-1.0.0-j28.jar",
-      "pom": "lib/atf-reporting-1.0.0-j28.pom",
-      "jarSha256": "31d54b14c6692bb4b4e7592631a736eb0d1bdbfdb7ff59d4de371d9c4d1ed586",
-      "pomSha256": "87950fe1827099ae0ff5c79cec66831b1082c1e09916d2bb03c9a4823a22b4b9",
-      "coordinate": "atf.api:atf-reporting:1.0.0-j28",
+      "jar": "lib/atf-reporting-1.0.0-j29.jar",
+      "pom": "lib/atf-reporting-1.0.0-j29.pom",
+      "jarSha256": "f9da5fd98a33b784540966e6001d7e8e77d9878c001f7e7ff376c28c587b1d34",
+      "pomSha256": "b09f1449848a75027f3579687079d50251482c074168046210d6f65d5334c3bb",
+      "coordinate": "atf.api:atf-reporting:1.0.0-j29",
       "producer": "atf_j0",
       "producerHead": "b26a24d3a6ac3d8a793aa3a45a37aee8ffa0abe4",
       "producerModule": "atf-reporting",
       "producerSource": "https://github.com/crististefanita/atf_j0/tree/b26a24d3a6ac3d8a793aa3a45a37aee8ffa0abe4/atf-reporting",
-      "distribution": "Fresh parentless publication; source unchanged, only the publication version differs from the producer POM.",
-      "nativeTests": 129,
+      "distribution": "Derived parentless publication from the named producer baseline. The compact navigation and nested evidence insets are corrected in library assets; the bundled source archive records the actual published source, including the versioned POM.",
+      "nativeTests": 130,
       "nativeTestFailures": 0,
       "nativeTestErrors": 0,
       "nativeTestSkips": 0,
       "allocationControls": 10,
       "javaRelease": 21,
-      "reproducibility": "One fresh versioned build and the producer build passed. No repeat-build byte identity is claimed.",
-      "acceptanceBoundary": "Producer controls qualify the library; consumer acceptance requires new both-engine native results and actual TAB MCP geometry."
+      "reproducibility": "Producer native verification passed 130 tests. The versioned publication reused those tested source bytes; repeat-build binary identity is not claimed.",
+      "acceptanceBoundary": "Producer controls qualify the library; consumer acceptance requires new both-engine native results and actual TAB MCP geometry.",
+      "sourceArchive": "lib/atf-reporting-1.0.0-j29-sources.jar",
+      "sourceArchiveSha256": "533474924b535453fa2d8e88ece3195f560f771e8d038025b3b7cd591572fe26",
+      "modifiedProducerInputs": [
+        {
+          "path": "pom.xml",
+          "sha256": "b09f1449848a75027f3579687079d50251482c074168046210d6f65d5334c3bb"
+        },
+        {
+          "path": "src/main/resources/atf/reporting/css/theme-navigation.css",
+          "sha256": "8fe20bf0217fdf9ce540ce22013054f4cf0146e0dcf497d7b92c3e8c5edf137d"
+        },
+        {
+          "path": "src/test/java/atf/reporting/standalone/ReportingStandaloneEvidenceLayoutTest.java",
+          "sha256": "5a9bb1b133e68635995c9ae91ce1f9622708526ccb44f51a7886168876a0e711"
+        }
+      ]
     }
   ],
   "governanceLibrary": {

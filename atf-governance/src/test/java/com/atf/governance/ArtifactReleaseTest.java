@@ -24,15 +24,18 @@ public final class ArtifactReleaseTest {
     @Test public void retainedHtmlKeepsNamedPassedScenariosAndReadableAuthoredComparisons() throws Exception {
         var root = RunConfiguration.findRoot(); var contract = ReviewContract.load(root);
         for (String release : ReportCatalogRules.releases(root)) for (String engine : List.of("playwright", "selenium")) {
+            var html = root.resolve("artifacts/releases/" + release + '/' + engine + "/extent-report.html");
+            var report = org.jsoup.Jsoup.parse(Files.readString(html));
+            var view = report.selectFirst("#test-view");
+            Assertions.assertNotNull(view, "REPORT-VIEW: Repair hint: preserve the original Tests view: " + html);
+            var headers = view.select("h5.test-status.text-pass");
+            Assertions.assertEquals(contract.scenarios().size(), headers.size(), "REPORT-SELECTION: Repair hint: preserve each selected scenario exactly once in the original engine report.");
             for (String identity : contract.scenarios().keySet()) {
                 String type = identity.substring(0, identity.indexOf('#'));
                 String simple = type.substring(type.lastIndexOf('.') + 1);
-                var html = root.resolve("artifacts/releases/" + release + '/' + engine + '/' + simple + "/extent-report.html");
-                var report = org.jsoup.Jsoup.parse(Files.readString(html));
-                var view = report.selectFirst("#test-view");
-                Assertions.assertNotNull(view, "REPORT-VIEW: Repair hint: preserve the original Tests view: " + html);
                 Assertions.assertTrue(view.select("h5.test-status.text-pass").stream().anyMatch(node -> node.text().equals(simple)),
                         "REPORT-IDENTITY: Repair hint: retain the selected original scenario header: " + html);
+            }
                 var rows = view.select("table.helm-validation-table > tbody > tr");
                 Assertions.assertFalse(rows.isEmpty(), "REPORT-COMPARISONS: Repair hint: preserve authored expected/actual comparisons: " + html);
                 for (var row : rows) {
@@ -40,7 +43,6 @@ public final class ArtifactReleaseTest {
                     Assertions.assertEquals(4, cells.size(), "REPORT-CELLS: Repair hint: keep criterion, expected, actual and verdict: " + html);
                     Assertions.assertEquals("\u2705", cells.getLast().text(), "REPORT-VERDICT: Repair hint: keep rejected runs outside the accepted Extent catalog: " + html);
                 }
-            }
         }
     }
 }
