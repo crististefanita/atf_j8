@@ -135,6 +135,6 @@ Observațiile absente păstrează celulele goale și verdictul respins în rapor
 <a id="actions-readability"></a>
 ## Lizibilitatea acțiunilor la 1100 px
 
-Biblioteca publicată j28 încadrează coloanele flexibile în spațiul gazdei și păstrează timpul, rezultatul și antetele. Țintele de peste 64 de caractere au detalii colapsate cu textul complet, redactat și escapetat. Calificarea cere toate rândurile ACTION, șase coloane și zero celule tăiate; simpla ascundere a overflow-ului nu reprezintă o corecție.
+Biblioteca Reporting publicată încadrează coloanele flexibile în spațiul gazdei și păstrează timpul, rezultatul și antetele. Țintele de peste 64 de caractere au detalii colapsate cu textul complet, redactat și escapetat. Calificarea cere toate rândurile ACTION, șase coloane și zero celule tăiate; simpla ascundere a overflow-ului nu reprezintă o corecție.
 
 RAG verifică geometria reală din TAB MCP, hash-ul HTML-ului selectat și inventarul acțiunilor din audit. [RenderingReview](../atf-rag/src/main/java/com/atf/rag/RenderingReview.java) refuză un badge PASS cu scroll sau acoperire incompletă și indică responsabilul și comanda de reverificare.
