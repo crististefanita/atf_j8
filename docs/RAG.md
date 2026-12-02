@@ -63,4 +63,15 @@ Politica nominală separă cele trei scenarii UI-only de cele trei scenarii UI/A
 
 Paritatea normalizează numai identitățile generate declarate și rutele products/carts, inclusiv ULID-uri cu litere mici. Totalurile, cantitățile, numele business și celelalte așteptări rămân exacte; controalele negative includ și oracole numerice lungi.
 
-Admiterea randării este obligatorie pentru calificarea curentă. Fiecare rând ACTION trebuie măsurat exact o dată în TAB MCP, cu șase coloane, geometrie reală în viewport-ul de 1100 px și zero celule tăiate. Un status PASS, textul CSS sau o singură secvență corectă nu pot substitui inventarul complet.
+Admiterea randării este obligatorie pentru calificarea curentă. Deschide toate
+secvențele Actions și reconciliază inventarul complet cu auditul sursă original.
+
+| Regulă | Observație obligatorie | Înlocuitor respins |
+|---|---|---|
+| `RAG-RENDER-PAGE` | Viewport real de 1100 px și reconciliere explicită a sursei/acțiunilor | Un status PASS sau un șir care pretinde că este boolean |
+| `RAG-RENDER-FIT` | Șase coloane, dimensiuni pozitive măsurate și zero celule tăiate | Overflow ascuns, geometrie imposibilă sau coloane omise |
+| `RAG-RENDER-COVERAGE` | Fiecare rând ACTION numărat exact o dată | O singură secvență corectă sau un inventar incomplet |
+
+Aceste controale resping dovezile incomplete; nu stabilesc completitudinea estetică
+sau business. Constatările indică [responsabilul raportării](Reporting.md#actions-readability)
+și comanda care verifică din nou contractul afectat.
