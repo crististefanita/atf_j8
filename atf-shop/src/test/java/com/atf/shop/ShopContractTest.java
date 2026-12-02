@@ -16,6 +16,7 @@ public final class ShopContractTest {
         Assertions.assertFalse(ShopApiRules.login(exchange("POST", "/users/login", 200, "{}", "{}" )).passed());
         Assertions.assertFalse(ShopApiRules.login(exchange("POST", "/users/login", 200, "{}", "{\"access_token\":\"[absent]\"}" )).passed());
     }
+
     @Test public void totalsAreFixedBeforeTheCreatedOrderIsObserved() {
         var expected = OrderExpectation.fromUi("12.35", 2);
         Assertions.assertEquals(new BigDecimal("24.70"), expected.total());

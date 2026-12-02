@@ -31,10 +31,15 @@ final class PlaywrightEngine implements UiEngine {
     }
 
     @Override public void navigate(URI url) { page.navigate(url.toString(), new Page.NavigateOptions().setWaitUntil(WaitUntilState.DOMCONTENTLOADED)); }
+
     @Override public void click(String css) { page.locator(css).first().click(); }
+
     @Override public void fill(String css, String value) { page.locator(css).first().fill(value); }
+
     @Override public String text(String css) { var locator = page.locator(css).first(); locator.waitFor(); return locator.innerText().strip(); }
+
     @Override public void select(String css, String label) { page.locator(css).first().selectOption(new com.microsoft.playwright.options.SelectOption().setLabel(label)); }
+
     @Override public ElementState observe(String css) {
         try { return DomSnapshot.from((java.util.Map<?,?>)page.evaluate(DomSnapshot.SCRIPT, css)); }
         catch (com.microsoft.playwright.PlaywrightException failure) {
@@ -44,13 +49,16 @@ final class PlaywrightEngine implements UiEngine {
             throw failure;
         }
     }
+
     @Override public void captureTraffic(URI origin) {
         if (traffic != null) throw new IllegalStateException("Traffic capture is already active");
         traffic = new TrafficJournal(origin, 128);
         network = new PlaywrightTraffic(context.newCDPSession(page), traffic, protocolBudget);
         if (eventPump == null) eventPump = browser.newBrowserCDPSession();
     }
+
     @Override public long trafficMarker() { pumpTraffic(); return traffic.marker(); }
+
     @Override public java.util.List<NetworkExchange> trafficSince(long marker) { pumpTraffic(); return traffic.since(marker); }
 
     private void pumpTraffic() {
@@ -63,9 +71,13 @@ final class PlaywrightEngine implements UiEngine {
         // A browser-scoped read dispatches events without borrowing a navigation-scoped JS context.
         eventPump.send("Browser.getVersion", new com.google.gson.JsonObject(), protocolBudget);
     }
+
     @Override public URI currentUrl() { pumpEvents(); return URI.create(page.url()); }
+
     @Override public byte[] screenshot() { return page.screenshot(new Page.ScreenshotOptions().setFullPage(false)); }
+
     @Override public String description() { return "Chromium " + browser.version(); }
+
     @Override public void close() {
         if (!closed) {
             closed = true;

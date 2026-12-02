@@ -86,10 +86,13 @@ public final class DocumentationRulesTest {
     }
 
     private static Path fixture() throws Exception { return Files.createTempDirectory(Path.of("target"), "document-probe-").toAbsolutePath(); }
+
     private static String legend() {
         return "<details>\n<summary>Legend</summary>\n\n- Arrows show delegation.\n- An explicit comparison owns acceptance.\n\n</details>\n\n";
     }
+
     private static String disclosure(String body) { return "<details>\n<summary>Execution recipe</summary>\n\n" + body + "\n\n</details>"; }
+
     private static void assertFinding(Path root, String text, String rule) {
         var findings = DocumentationRules.inspect(root, "README.md", text);
         Assertions.assertTrue(findings.stream().anyMatch(row -> row.rule().equals(rule) && row.path().equals("README.md")

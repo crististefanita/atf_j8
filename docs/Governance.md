@@ -75,6 +75,7 @@ flowchart LR
 | Check | Executable boundary | Repair |
 |---|---|---|
 | JAVA-SYNTAX | A complete Java parse precedes other source checks | Repair syntax; partial trees cannot qualify source |
+| CODE-METHOD-SEPARATION | Adjacent method or constructor declarations have a blank physical line | Keep documentation and annotations with their declaration; comment-internal lines cannot supply separation |
 | CODE-METHOD-SIZE / CODE-CLASS-SIZE | AST declarations span at most 100 / 320 physical lines | Split responsibilities, keeping the oracle and failure cause intact |
 | RUNNER-JUPITER / RUNNER-OWNER | Imports and fully qualified references obey the same owner | Keep Jupiter API in its adapter; retain component-only engines and launchers |
 | DOC-SUMMARY / DOC-COMMENT | Visible, balanced markup supplies disclosure labels | Close comments and label every collapsed detail |
@@ -89,6 +90,8 @@ Every maintained diagram needs its own legend and source-reference disclosure,
 including module READMEs. Mermaid comments and quoted labels cannot supply
 relationships; repeated edges or isolated nodes cannot inflate the flow.
 Maven wrappers and shell prompts obey the same collapsed-recipe contract.
+
+[Separation controls](../atf-governance/src/test/java/com/atf/governance/JavaSeparationRulesTest.java) exercise AST boundaries for constructors, interface methods, records and anonymous types. Literals and method bodies cannot invent declarations; comments cannot replace the physical separator.
 
 The declared size budgets keep code responsibilities small. Java 21 and Jupiter
 remain the selected baseline.

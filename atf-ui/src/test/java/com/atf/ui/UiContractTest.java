@@ -52,6 +52,7 @@ public final class UiContractTest {
     private static UiEngineProvider provider(Engine engine) {
         return new UiEngineProvider() {
             @Override public Engine engine() { return engine; }
+
             @Override public UiEngine open(RunConfiguration configuration) { throw new AssertionError("Selection cannot acquire a browser"); }
         };
     }
@@ -60,12 +61,19 @@ public final class UiContractTest {
         int reads;
         RuntimeException captureFailure, clickFailure;
         @Override public void navigate(URI url) { }
+
         @Override public void click(String css) { if (clickFailure != null) throw clickFailure; }
+
         @Override public void fill(String css, String value) { }
+
         @Override public String text(String css) { reads++; return "observed"; }
+
         @Override public URI currentUrl() { return URI.create("https://example.invalid/product/1"); }
+
         @Override public byte[] screenshot() { if (captureFailure != null) throw captureFailure; return new byte[0]; }
+
         @Override public String description() { return "Recording component port"; }
+
         @Override public void close() { }
     }
 }

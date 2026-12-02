@@ -19,6 +19,7 @@ public final class ProviderTest {
         Assertions.assertTrue(client.readTimeout().compareTo(configuration.timeout()) > 0);
         Assertions.assertFalse(SeleniumProvider.driverService(configuration).isRunning());
     }
+
     @Test public void providerIdentityAndWrongEngineAdmissionDoNotLaunchABrowser() {
         var provider = new SeleniumProvider(); Assertions.assertEquals(Engine.SELENIUM, provider.engine());
         var configuration = new RunConfiguration(Path.of("."), Engine.PLAYWRIGHT, true, Duration.ofSeconds(1),

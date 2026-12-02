@@ -26,13 +26,21 @@ public final class UiActions {
     }
 
     public void open(URI url) { action("Open page", url.toString(), () -> { engine.navigate(url); return null; }); }
+
     public void click(String title, String css) { action(title, css, () -> { engine.click(css); return null; }); }
+
     public void fill(String title, String css, String value) { action(title, css, () -> { engine.fill(css, value); return null; }); }
+
     public String readText(String title, String css) { return action(title, css, () -> engine.text(css)); }
+
     public void select(String title, String css, String label) { action(title, css, () -> { engine.select(css, label); return null; }); }
+
     public ElementState observe(String css) { return engine.observe(css); }
+
     public void captureTraffic(URI origin) { engine.captureTraffic(origin); }
+
     public long trafficMarker() { return engine.trafficMarker(); }
+
     public List<NetworkExchange> trafficSince(long marker) { return engine.trafficSince(marker); }
 
     public <T> T await(String title, String target, Supplier<T> observation, java.util.function.Predicate<T> ready) {
@@ -61,6 +69,7 @@ public final class UiActions {
     }
 
     public void expectNonBlank(String title, String actual) { validate(Comparison.nonBlank(title, actual), "observed text", System.nanoTime()); }
+
     public void expectText(String title, String css, String expected) {
         long started = System.nanoTime();
         String actual;

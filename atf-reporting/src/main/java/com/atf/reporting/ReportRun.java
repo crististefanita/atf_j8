@@ -50,6 +50,7 @@ public final class ReportRun implements AutoCloseable {
     }
 
     public RunConfiguration configuration() { return configuration; }
+
     public Path path() { return session.reportPath(); }
 
     public ReportCase openCase(String testClass, String testPackage, String title) {

@@ -142,10 +142,12 @@ public final class ReportCase implements UiAuditSink, AutoCloseable {
         // The published renderer represents a UI step as a request-shaped card, with no HTTP requirement.
         evidence.add(new ReportArtifactProfile.HttpExchange(label, false, false, List.of(), validations, status));
     }
+
     private void recordFailure(String label) {
         recordStep("THEN " + label, List.of(new ReportArtifactProfile.Assertions("Failure evidence",
                 List.of(new ReportArtifactProfile.Comparison("Failure cause", false)), AtfReportStatus.FAIL)), AtfReportStatus.FAIL);
     }
+
     ReportArtifactProfile.Scenario inventory() {
         if (!closed) throw new IllegalStateException("An unfinished invocation has no terminal inventory");
         return new ReportArtifactProfile.Scenario(testClass, title, AtfReportStatus.valueOf(finalOutcome.name()), phases);
@@ -155,16 +157,21 @@ public final class ReportCase implements UiAuditSink, AutoCloseable {
         return java.util.Map.of("testClass", testClass, "method", method, "title", title,
                 "outcome", finalOutcome == null ? "INCOMPLETE" : finalOutcome.name(), "events", List.copyOf(audit));
     }
+
     boolean hasApi() { return api; }
+
     boolean rejectedCaptureGap() { return rejected && missingApiBody; }
+
     private void startPhase(String title) {
         phaseName = title; evidence = new ArrayList<>(); phaseRejected = false; pendingActions.clear();
         phase = scenario.startPhase(title); timing = phase.measureExecution();
     }
+
     private void endPhase(AtfReportStatus status) {
         phases.add(new ReportArtifactProfile.Phase(phaseName, status, evidence));
         phase.complete(status); phase.close();
     }
+
     @Override public void close() {
         if (!closed) {
             failure("Invocation was not completed", new IllegalStateException("A report case must receive its terminal outcome"), null);

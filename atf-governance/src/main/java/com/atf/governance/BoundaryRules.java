@@ -62,7 +62,7 @@ public final class BoundaryRules {
             if (namespace.equals("atf.reporting") || namespace.startsWith("atf.reporting."))
                 findings.add(new Finding("LIBRARY-SOURCE", path, "Reporting implementation was copied",
                         "Consume the pinned JAR/POM in lib; keep only the ATF consumer adapter here."));
-            findings.addAll(JavaStructureRules.inspect(unit, positions, path));
+            findings.addAll(JavaStructureRules.inspect(unit, positions, path, code));
             new TreeScanner<Void,Void>() {
                 @Override public Void visitLiteral(LiteralTree node, Void unused) {
                     long first = positions.getStartPosition(unit, node), last = positions.getEndPosition(unit, node);
@@ -70,6 +70,7 @@ public final class BoundaryRules {
                         java.util.Arrays.fill(meaningful, (int)first, (int)last, ' ');
                     return null;
                 }
+
                 @Override public Void visitMemberSelect(MemberSelectTree node, Void unused) {
                     String name = node.toString();
                     if (name.matches(".*\\.[A-Z][\\w$]*(?:\\..*)?")) runnerReference(module, path, name, findings, observed,

@@ -10,7 +10,10 @@ public final class CatalogPage {
     private final UiActions ui;
 
     public CatalogPage(UiActions ui) { this.ui = ui; }
+
     public void open(URI baseUrl) { ui.open(baseUrl); }
+
     public String firstProductName() { return ui.readText("Observe first catalog product", NAME); }
+
     public void openFirstProduct() { ui.click("Open the selected product", CARD); }
 }

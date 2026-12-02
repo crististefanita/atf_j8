@@ -83,6 +83,8 @@ Keep annotated tests in `src/test`; reusable page helpers stay in their owner's
 values remain test data. Bounded waits observe the required condition; sleeps
 and weakened expectations do not repair an unstable test.
 
+Separate adjacent method and constructor declarations with a blank physical line, including bodyless interface methods. Keep documentation and annotations with their method. Comment-only and comment-internal blank lines cannot replace the separator; the rule uses the syntax tree rather than matching Java-like example text.
+
 Choose the smallest layer that can observe the failure. A negative control must
 reject the intended defect with its rule, source and repair hint, then accept the
 actual repair. Recording ports qualify components, not application acceptance.

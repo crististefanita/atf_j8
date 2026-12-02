@@ -33,6 +33,7 @@ flowchart LR
 | src/test | Private component checks and negative controls |
 | [Architecture](../docs/Architecture.md) | Cross-module composition and lifecycle |
 | [Best practices](../docs/BestPractices.md) | Documentation and test authoring standard |
+| [Java structure](src/main/java/com/atf/governance/JavaStructureRules.java) and [repair probes](src/test/java/com/atf/governance/JavaSeparationRulesTest.java) | AST physical budgets and declaration separation; comments and literals cannot supply false evidence |
 | [Technology controls](src/main/java/com/atf/governance/TechnologyRules.java) | Visible overview, closed technology table and selected declarations |
 
 ## Verification

@@ -37,6 +37,7 @@ public final class BrowserApiReportTest {
         Assertions.assertFalse(ReportEvidenceReview.inspect(altered, audit).isEmpty(),
                 "REPORT-EMPTY: Repair hint: preserve absent observations as real empty cells; never drop their position or the rejected verdict.");
     }
+
     @Test public void apiMismatchCannotHideBehindPassingUiEvidence() throws Exception {
         var run = run(); var report = run.openCase("ApiProbe", "com.atf.reporting", "UI and API must agree", "correlateOrder");
         report.ready("Component port");

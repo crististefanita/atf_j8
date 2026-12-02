@@ -5,5 +5,6 @@ import com.atf.core.RunConfiguration;
 
 public interface UiEngineProvider {
     Engine engine();
+
     UiEngine open(RunConfiguration configuration);
 }
