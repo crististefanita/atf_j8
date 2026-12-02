@@ -73,9 +73,13 @@ flowchart LR
 
 ## Source and artifact ownership
 
+Source rules share one admitted JavaSourceContext per native inventory gate. The profile supplies project boundaries; compatibility names call the common algorithms. Namespace changes cannot hide copied governance engines.
+
 | Check | Executable boundary | Repair |
 |---|---|---|
 | JAVA-SYNTAX | A complete Java parse precedes other source checks | Repair syntax; partial trees cannot qualify source |
+| GOV-SOURCE-BATCH / GOV-LEGACY-TYPE | One source task and one owner for common algorithms | Restore shared delegation; retain the copied-engine negative input and its actual repair |
+| RAG-OWNER-ROOT / REPORT-SOURCE-SCOPE | Declared current source and SPI owners exist and contain actual files | Restore the missing owner; preserve historical receipts and never reduce the profile to make a new capture pass |
 | CODE-METHOD-SEPARATION | Adjacent method or constructor declarations have a blank physical line | Keep documentation and annotations with their declaration; comment-internal lines cannot supply separation |
 | CODE-METHOD-SIZE / CODE-CLASS-SIZE | AST declarations span at most 100 / 320 physical lines | Split responsibilities, keeping the oracle and failure cause intact |
 | RUNNER-JUPITER / RUNNER-OWNER | Imports and fully qualified references obey the same owner | Keep Jupiter API in its adapter; retain component-only engines and launchers |

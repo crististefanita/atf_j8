@@ -11,6 +11,8 @@ The shared library separates mechanism from policy: maintain an algorithm fix on
 | Acceptance | Required inputs and actionable diagnostics | JUnit wrappers and suite selection |
 | Distribution | Identified JAR/POM and versioned guide | Integration and loaded-binary verification |
 
+The active publication is `atf.api:atf-governance-kit:1.0.0-g2` with neutral `atf.api:atf-core:1.0.0-c6`. Recorded historical evidence keeps its original versions and hashes.
+
 ## Verification flow
 
 ```mermaid
@@ -49,6 +51,17 @@ This project consumes the binary and retains native JUnit wrappers. Do not copy 
 - A wrapper may add documented checks. It must not drop required rules, hide violations or treat an empty inventory as success.
 
 ## Distribution and portability
+
+Reusable mechanisms and authority have separate owners:
+
+| Mechanism | Common execution | Local authority |
+|---|---|---|
+| Source admission | One admitted Java batch, spacing and namespace facts | Module graph, SDK owners and source budgets |
+| Documentation | Shared Markdown projection, diagram support and feedback schema | Labels, priorities, languages and legend limits |
+| Evidence identity | Canonical exact inventories and bounded Git reads | Required owners and current versus historical mode |
+| Native discovery | Required IDs and loaded publication checks | Existing tests, negative inputs and real repairs |
+
+Compatibility names remain thin facades. Renaming a copied implementation does not make it project policy; the shared ownership guard checks those sources through the same wrapper used by its negative control.
 
 Physical pairs in `lib/` and published POMs retain transitive dependencies. Bootstrap runs from the project root using relative paths; it requires no neighboring checkout or personal directory.
 

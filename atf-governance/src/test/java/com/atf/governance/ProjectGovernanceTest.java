@@ -1,6 +1,7 @@
 package com.atf.governance;
 
 import atf.governance.ProjectScope;
+import atf.governance.jvm.JavaSourceContext;
 import atf.governance.maven.MavenProject;
 import com.atf.core.RunConfiguration;
 import com.atf.governance.documentation.FeedbackRules;
@@ -31,18 +32,27 @@ public final class ProjectGovernanceTest {
 
     @Test public void ownedJavaSourcesRespectPackageAndSdkBoundaries() throws Exception {
         Path root = RunConfiguration.findRoot(); var findings = new java.util.ArrayList<BoundaryRules.Finding>();
-        for (String module : MODULES) {
-          for (String sourceSet : List.of("main", "test")) {
+        Assertions.assertEquals(MODULES, MavenProject.read(root.resolve("pom.xml")).modules(),
+                "GOV-MODULE-INVENTORY: Repair hint: align the explicit source-owner profile with the declared reactor before scanning; an omitted module cannot qualify an incomplete source inventory.");
+        var selected = new java.util.ArrayList<Path>();
+        for (String module : MODULES) for (String sourceSet : List.of("main", "test")) {
             Path java = root.resolve(module + "/src/" + sourceSet + "/java");
             Assertions.assertTrue(Files.isDirectory(java), "GOV-INVENTORY: Repair hint: restore required source root " + java);
-            List<String> requiredSources;
+            List<String> required;
             try (var files = Files.walk(java)) {
-                requiredSources = files.filter(Files::isRegularFile).filter(file -> file.toString().endsWith(".java"))
+                required = files.filter(Files::isRegularFile).filter(file -> file.toString().endsWith(".java"))
                         .map(file -> root.relativize(file).toString().replace('\\', '/')).toList();
             }
-            for (Path file : ProjectScope.required(root, requiredSources).files())
-                findings.addAll(BoundaryRules.inspect(module, root.relativize(file).toString(), Files.readString(file)));
-          }
+            selected.addAll(ProjectScope.required(root, required).files());
+        }
+        try (var context = JavaSourceContext.analyze(root, selected)) {
+            Assertions.assertEquals(1, context.taskCount(), "GOV-SOURCE-BATCH: Repair hint: share one admitted syntax task across the complete source inventory.");
+            for (var source : context.sources()) {
+                String relative = source.relativePath().toString().replace('\\', '/');
+                String module = relative.substring(0, relative.indexOf('/'));
+                findings.addAll(BoundaryRules.inspect(module, relative, source.text(), source.facts()));
+                findings.addAll(GovernanceOwnershipRules.inspectLegacy(relative, source.text(), source.facts()));
+            }
         }
         Assertions.assertTrue(findings.isEmpty(), findings.toString());
     }
