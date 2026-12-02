@@ -52,7 +52,7 @@ Empty required scope, missing files and omitted rules are refused. The [library 
 
 ## Acceptance boundary
 
-Retained browser evidence remains historical. Current-source acceptance stays BLOCKED until the existing application selection is requalified against changed execution owners. Library qualification, catalog checks and the EN/RO audit do not constitute a new browser execution.
+Current-source acceptance requires fresh execution of the existing selection, source-bound native evidence and actual rendered review. The final cohort is admitted separately from library and documentation checks. Historical reports remain external and cannot substitute for current qualification.
 
 ## Verification
 

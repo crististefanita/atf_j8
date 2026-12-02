@@ -4,7 +4,7 @@ Exactly one accepted cohort is published here. It contains the same six applicat
 
 | Release | Qualification |
 |---|---|
-| [20261202-143825-source-readability](20261202-143825-source-readability/README.md) | Historical selection pending replacement by the current final qualification |
+| [20261202-175848-final](20261202-175848-final/README.md) | Current final qualification: six existing scenarios per engine |
 
 Older reports, native XML, audits, captures and governance receipts stay in an explicit external evidence directory. A candidate replaces this cohort only after source, native, semantic and rendered admission.
 
