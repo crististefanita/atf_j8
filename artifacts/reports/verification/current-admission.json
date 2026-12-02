@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "scope": "CURRENT_SOURCE_ADMISSION_WITHOUT_BROWSER_EXECUTION",
+  "status": "BLOCKED",
+  "editionScope": "Both source editions; original execution records remain separate inside runs",
+  "runs": [
+    {
+      "schemaVersion": 1,
+      "tool": "com.atf.rag.RagReview",
+      "scope": "CURRENT_SOURCE_ADMISSION_WITHOUT_BROWSER_EXECUTION",
+      "edition": "en",
+      "startedAt": "2026-12-02T15:40:20.176Z",
+      "finishedAt": "2026-12-02T15:42:21.504Z",
+      "exitCode": 1,
+      "status": "BLOCKED",
+      "release": "20261202-source-readability",
+      "manifestSha256": "240439105ebae38d9b26685181e1b059cfb9175a7e51f190839d418fc8076eea",
+      "portableCommand": "java -Xmx512m -cp <native-rag-classpath> com.atf.rag.RagReview verify . artifacts/releases/20261202-source-readability",
+      "classpathSource": "Actual native RAG owner classpath for this edition",
+      "artifactPathBase": "artifacts/reports/verification",
+      "inputPathBase": "project",
+      "changedInputs": {
+        "lib/library-provenance.json": "ad3c923224b43146075c92238d2f4a4b42cfac64e20ab26f2c1f1f77767bb6fa",
+        "pom.xml": "c6ff3c052e4fcc7bf3aa000f3aa640fb8efc3b94d1835ae80104c31a26b8dc43"
+      },
+      "stdout": {
+        "path": "../current-review.json",
+        "sha256": "f3e986840bfc25102910464c882e52ac280136db91355f907bc577791b0a3f5b"
+      },
+      "stderr": {
+        "path": "current-admission.log",
+        "sha256": "c0980a4d50b8abfe216e72813b23071b3d53fafc3631ae63483d1ad272c4644c"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "tool": "com.atf.rag.RagReview",
+      "scope": "CURRENT_SOURCE_ADMISSION_WITHOUT_BROWSER_EXECUTION",
+      "edition": "ro",
+      "startedAt": "2026-12-02T15:42:21.536Z",
+      "finishedAt": "2026-12-02T15:44:01.392Z",
+      "exitCode": 1,
+      "status": "BLOCKED",
+      "release": "20261202-source-readability",
+      "manifestSha256": "240439105ebae38d9b26685181e1b059cfb9175a7e51f190839d418fc8076eea",
+      "portableCommand": "java -Xmx512m -cp <native-rag-classpath> com.atf.rag.RagReview verify . artifacts/releases/20261202-source-readability",
+      "classpathSource": "Actual native RAG owner classpath for this edition",
+      "artifactPathBase": "artifacts/reports/verification",
+      "inputPathBase": "project",
+      "changedInputs": {
+        "lib/library-provenance.json": "ad3c923224b43146075c92238d2f4a4b42cfac64e20ab26f2c1f1f77767bb6fa",
+        "pom.xml": "c6ff3c052e4fcc7bf3aa000f3aa640fb8efc3b94d1835ae80104c31a26b8dc43"
+      },
+      "stdout": {
+        "path": "../current-review.json",
+        "sha256": "f3e986840bfc25102910464c882e52ac280136db91355f907bc577791b0a3f5b"
+      },
+      "stderr": {
+        "path": "current-admission.log",
+        "sha256": "c0980a4d50b8abfe216e72813b23071b3d53fafc3631ae63483d1ad272c4644c"
+      }
+    }
+  ]
+}

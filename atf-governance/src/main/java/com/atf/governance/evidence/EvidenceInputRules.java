@@ -1,5 +1,6 @@
 package com.atf.governance.evidence;
 
+import atf.governance.ProjectScope;
 import com.atf.governance.BoundaryRules;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -46,13 +47,18 @@ public final class EvidenceInputRules {
     public static List<BoundaryRules.Finding> inspect(Path inputRoot, Set<String> required, Map<String,String> observed) throws Exception {
         Path root = inputRoot.toAbsolutePath().normalize();
         var findings = new ArrayList<BoundaryRules.Finding>();
+        if (required.isEmpty()) add(findings, "REPORT-SOURCE-SCOPE", "inputs", "Empty required evidence inventory",
+                "Declare the selected owner closure before checking its receipt; no inputs cannot establish evidence.");
         for (String path : new TreeSet<>(required)) if (!observed.containsKey(path))
             add(findings, "REPORT-SOURCE-MISSING", path, "Unbound selected-owner input",
                     "Bind every owned runtime source, service descriptor, selected model and library pair; a test-file digest alone is insufficient.");
         for (var entry : new java.util.TreeMap<>(observed).entrySet()) {
-            String path = entry.getKey(); Path file = root.resolve(path).normalize();
-            if (!required.contains(path) || !file.startsWith(root) || !Files.isRegularFile(file)
-                    || !file.toRealPath().startsWith(root.toRealPath())) {
+            String path = entry.getKey(); Path file = null;
+            if (required.contains(path)) {
+                try { file = ProjectScope.required(root, List.of(path)).files().getFirst(); }
+                catch (java.io.IOException | java.nio.file.InvalidPathException invalid) { file = null; }
+            }
+            if (file == null) {
                 add(findings, "REPORT-SOURCE-SCOPE", path, "Unowned or missing evidence input",
                         "Keep project-relative canonical paths inside the selected owner closure; do not bind unrelated providers or governance sources.");
             } else if (entry.getValue() == null || !entry.getValue().matches("[a-f0-9]{64}") || !digest(file).equals(entry.getValue()))

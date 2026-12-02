@@ -8,10 +8,15 @@
   </parent>
   <artifactId>atf-governance</artifactId>
   <dependencies>
+    <dependency>
+      <groupId>atf.api</groupId>
+      <artifactId>atf-governance-kit</artifactId>
+    </dependency>
     <dependency><groupId>com.atf</groupId><artifactId>atf-rag</artifactId><scope>test</scope></dependency>
     <dependency>
       <groupId>com.atf</groupId>
       <artifactId>atf-core</artifactId>
+      <scope>test</scope>
     </dependency>
     <dependency>
       <groupId>atf.api</groupId>
@@ -21,6 +26,11 @@
     <dependency>
       <groupId>org.junit.jupiter</groupId>
       <artifactId>junit-jupiter</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.platform</groupId>
+      <artifactId>junit-platform-launcher</artifactId>
       <scope>test</scope>
     </dependency>
   </dependencies>

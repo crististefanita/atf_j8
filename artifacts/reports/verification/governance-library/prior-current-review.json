@@ -1,0 +1,1 @@
+{"status":"BLOCKED","findings":[{"rule":"RAG-STALE","path":"lib/library-provenance.json","hint":"Repair hint: Requalify changed execution inputs; a historical run is not fresh acceptance."},{"rule":"RAG-STALE","path":"pom.xml","hint":"Repair hint: Requalify changed execution inputs; a historical run is not fresh acceptance."}]}

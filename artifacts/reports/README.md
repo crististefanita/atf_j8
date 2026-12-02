@@ -7,9 +7,10 @@ o execuție; verificarea framework-ului curent și recepțiile reviziei au respo
 |---|---|---|
 | Ce a făcut aplicația? | [Release-uri păstrate](../releases/README.md) | Fiecare motor cere propriul XML nominal și Extent original |
 | De ce a trecut un checkpoint? | Așteptat/observat, verdict și viewport în raportul său | Mecanica finalizată nu este o aserțiune business |
-| Framework-ul curent trece? | [Rezultate native ale framework-ului](verification/framework/results.json) | Componente și guvernanță; nu o execuție nouă a aplicației |
+| Ce a trecut framework-ul reținut? | [Rezultate native ale framework-ului](verification/framework/results.json) | Sursa capturată și domeniul nativ; fără o execuție nouă a aplicației |
 | Rezultatul RAG comun este curat? | [Calificarea modulului curat](verification/rag-packaging/results.json) | Componente native și inventarul observat al pachetului |
-| Dovezile asamblate au fost admise? | [Revizia finală](current-review.json) | Manifest legat și controale native ale artefactelor |
+| Dovezile reținute au fost admise? | [Revizia reținută](verification/retained-admission.json) | Manifestul original și controalele native ale artefactelor |
+| Sursa curentă a aplicației este admisă? | [Revizia curentă](current-review.json) | Modificările POM-ului rădăcină și ale catalogului rămân BLOCKED |
 | Ce susține aprecierea calității? | [Evaluare citată](quality-review.json) și [context recuperat](retrieved-context.json) | Interpretare consultativă, cu ediția sursă și limite explicite |
 
 ## Citește raportul aplicației
@@ -36,3 +37,5 @@ deschise rămân active în [feedback](../../docs/feedback/README.md).
 Pachetul recuperat indică ediția sursă. Ambele ramuri păstrează acel context original;
 explicațiile traduse se află în Markdown-ul pereche. HTML-ul de componentă controlat
 rămâne separat de rapoartele aplicației și nu califică comportamentul publicat.
+
+[Calificarea guvernanței comune](../../atf-governance/README.md) verifică biblioteca încărcată, domeniul local și identitățile native. Admiterea aplicației curente rămâne BLOCKED după modificarea POM-ului rădăcină și a catalogului; versiunea reținută pentru lizibilitate păstrează acceptarea originală.

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "edition": "en",
+  "scope": "ADOPTION_REGISTRY_REPAIR_AND_REQUIRED_UPSTREAM",
+  "startedAt": "2026-12-02T15:57:46.1893985Z",
+  "finishedAt": "2026-12-02T16:00:37.3305087Z",
+  "exitCode": 0,
+  "portableCommand": "mvn -o -B -ntp -pl atf-governance -am -Dtest=ConfigurationTest,ApiEvidenceTest,ReportAdapterTest,RagContractTest,SharedGovernanceAdoptionTest test",
+  "ownedMavenRepository": "../m2-j8",
+  "log": "repair-en.log",
+  "sourceDelta": "Only native-identities.txt: normalize six XML display parameter labels to existing Jupiter class#method registry form; all78 distinct method identities retained"
+}

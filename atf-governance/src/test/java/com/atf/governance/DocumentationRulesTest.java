@@ -11,6 +11,9 @@ public final class DocumentationRulesTest {
         Path root = fixture();
         assertFinding(root, "```\nexample\n```", "DOC-FENCE-LANGUAGE");
         assertFinding(root, "~~~java example\nexample\n~~~", "DOC-FENCE-LANGUAGE");
+        assertFinding(root, "![Owned diagram](missing.svg)", "DOC-LINK");
+        Files.writeString(root.resolve("owned.svg"), "<svg/>");
+        Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", "![Owned diagram](owned.svg)").isEmpty());
         for (String markup : List.of("<font size='2'>Contract</font>", "<span style='width:10px'>Contract</span>",
                 "<details style='color:red'><summary>Detail</summary></details>", "<style>body{width:200px}</style>"))
             assertFinding(root, markup, "DOC-STYLE");
@@ -82,6 +85,8 @@ public final class DocumentationRulesTest {
             Assertions.assertTrue(findings.stream().anyMatch(row -> row.rule().equals("DOC-DIAGRAM-RELATIONS") && !row.hint().isBlank()), findings.toString());
         }
         Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", valid.replace("flowchart LR", "graph TD") + context)
+                .stream().anyMatch(row -> row.rule().equals("DOC-DIRECTION")));
+        Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", valid.replace("flowchart LR", "flowchart LR\ndirection TD") + context)
                 .stream().anyMatch(row -> row.rule().equals("DOC-DIRECTION")));
     }
 

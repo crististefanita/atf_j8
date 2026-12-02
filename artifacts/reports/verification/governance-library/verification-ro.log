@@ -1,0 +1,245 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 24711 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] ATF                                                                [pom]
+[INFO] atf-core                                                           [jar]
+[INFO] atf-api                                                            [jar]
+[INFO] atf-reporting                                                      [jar]
+[INFO] atf-rag                                                            [jar]
+[INFO] atf-governance                                                     [jar]
+[INFO] 
+[INFO] -------------------------< com.atf:atf-parent >-------------------------
+[INFO] Building ATF 1.0.0-SNAPSHOT                                        [1/6]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[INFO] 
+[INFO] --- install:3.1.3:install-file (bootstrap-governance-core-library) @ atf-parent ---
+[INFO] Installing C:\work\atf\governance-unification-20261202\j8-ro\lib\atf-core-1.0.0-c5.jar to C:\work\atf\governance-unification-20261202\m2-j8\atf\api\atf-core\1.0.0-c5\atf-core-1.0.0-c5.jar
+[INFO] Installing C:\work\atf\governance-unification-20261202\j8-ro\lib\atf-core-1.0.0-c5.pom to C:\work\atf\governance-unification-20261202\m2-j8\atf\api\atf-core\1.0.0-c5\atf-core-1.0.0-c5.pom
+[INFO] 
+[INFO] --- install:3.1.3:install-file (bootstrap-governance-kit-library) @ atf-parent ---
+[INFO] Installing C:\work\atf\governance-unification-20261202\j8-ro\lib\atf-governance-kit-1.0.0-g1.jar to C:\work\atf\governance-unification-20261202\m2-j8\atf\api\atf-governance-kit\1.0.0-g1\atf-governance-kit-1.0.0-g1.jar
+[INFO] Installing C:\work\atf\governance-unification-20261202\j8-ro\lib\atf-governance-kit-1.0.0-g1.pom to C:\work\atf\governance-unification-20261202\m2-j8\atf\api\atf-governance-kit\1.0.0-g1\atf-governance-kit-1.0.0-g1.pom
+[INFO] 
+[INFO] --- install:3.1.3:install-file (published-reporting-pair) @ atf-parent ---
+[INFO] Installing C:\work\atf\governance-unification-20261202\j8-ro\lib\atf-reporting-1.0.0-j28.jar to C:\work\atf\governance-unification-20261202\j8-ro\target\published-reporting\atf\api\atf-reporting\1.0.0-j28\atf-reporting-1.0.0-j28.jar
+[INFO] Installing C:\work\atf\governance-unification-20261202\j8-ro\lib\atf-reporting-1.0.0-j28.pom to C:\work\atf\governance-unification-20261202\j8-ro\target\published-reporting\atf\api\atf-reporting\1.0.0-j28\atf-reporting-1.0.0-j28.pom
+[INFO] 
+[INFO] --------------------------< com.atf:atf-core >--------------------------
+[INFO] Building atf-core 1.0.0-SNAPSHOT                                   [2/6]
+[INFO]   from atf-core\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ atf-core ---
+[INFO] skip non existing resourceDirectory C:\work\atf\governance-unification-20261202\j8-ro\atf-core\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ atf-core ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 10 source files with javac [debug release 21] to target\classes
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ atf-core ---
+[INFO] skip non existing resourceDirectory C:\work\atf\governance-unification-20261202\j8-ro\atf-core\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ atf-core ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug release 21] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.3:test (default-test) @ atf-core ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.atf.core.ConfigurationTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.883 s -- in com.atf.core.ConfigurationTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --------------------------< com.atf:atf-api >---------------------------
+[INFO] Building atf-api 1.0.0-SNAPSHOT                                    [3/6]
+[INFO]   from atf-api\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ atf-api ---
+[INFO] skip non existing resourceDirectory C:\work\atf\governance-unification-20261202\j8-ro\atf-api\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ atf-api ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 3 source files with javac [debug release 21] to target\classes
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ atf-api ---
+[INFO] skip non existing resourceDirectory C:\work\atf\governance-unification-20261202\j8-ro\atf-api\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ atf-api ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug release 21] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.3:test (default-test) @ atf-api ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.atf.api.ApiEvidenceTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.245 s -- in com.atf.api.ApiEvidenceTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] -----------------------< com.atf:atf-reporting >------------------------
+[INFO] Building atf-reporting 1.0.0-SNAPSHOT                              [4/6]
+[INFO]   from atf-reporting\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ atf-reporting ---
+[INFO] skip non existing resourceDirectory C:\work\atf\governance-unification-20261202\j8-ro\atf-reporting\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ atf-reporting ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 5 source files with javac [debug release 21] to target\classes
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ atf-reporting ---
+[INFO] skip non existing resourceDirectory C:\work\atf\governance-unification-20261202\j8-ro\atf-reporting\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ atf-reporting ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 2 source files with javac [debug release 21] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.3:test (default-test) @ atf-reporting ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.atf.reporting.BrowserApiReportTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 50.57 s -- in com.atf.reporting.BrowserApiReportTest
+[INFO] Running com.atf.reporting.ReportAdapterTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 20.51 s -- in com.atf.reporting.ReportAdapterTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --------------------------< com.atf:atf-rag >---------------------------
+[INFO] Building atf-rag 1.0.0-SNAPSHOT                                    [5/6]
+[INFO]   from atf-rag\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ atf-rag ---
+[INFO] skip non existing resourceDirectory C:\work\atf\governance-unification-20261202\j8-ro\atf-rag\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ atf-rag ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 14 source files with javac [debug release 21] to target\classes
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ atf-rag ---
+[INFO] skip non existing resourceDirectory C:\work\atf\governance-unification-20261202\j8-ro\atf-rag\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ atf-rag ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 4 source files with javac [debug release 21] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.3:test (default-test) @ atf-rag ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.atf.rag.RagCliTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 11.33 s -- in com.atf.rag.RagCliTest
+[INFO] Running com.atf.rag.RagContractTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.532 s -- in com.atf.rag.RagContractTest
+[INFO] Running com.atf.rag.RenderingReviewTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.078 s -- in com.atf.rag.RenderingReviewTest
+[INFO] Running com.atf.rag.ReviewContractTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.433 s -- in com.atf.rag.ReviewContractTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 18, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] -----------------------< com.atf:atf-governance >-----------------------
+[INFO] Building atf-governance 1.0.0-SNAPSHOT                             [6/6]
+[INFO]   from atf-governance\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ atf-governance ---
+[INFO] skip non existing resourceDirectory C:\work\atf\governance-unification-20261202\j8-ro\atf-governance\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ atf-governance ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 14 source files with javac [debug release 21] to target\classes
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ atf-governance ---
+[INFO] Copying 1 resource from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ atf-governance ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 15 source files with javac [debug release 21] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.3:test (default-test) @ atf-governance ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.atf.governance.ApplicationAlignmentTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.700 s -- in com.atf.governance.ApplicationAlignmentTest
+[INFO] Running com.atf.governance.ApplicationOwnershipRulesTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.564 s -- in com.atf.governance.ApplicationOwnershipRulesTest
+[INFO] Running com.atf.governance.ArtifactReleaseTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 249.0 s -- in com.atf.governance.ArtifactReleaseTest
+[INFO] Running com.atf.governance.documentation.DiagramSupportRulesTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.829 s -- in com.atf.governance.documentation.DiagramSupportRulesTest
+[INFO] Running com.atf.governance.documentation.EditionParityRulesTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.144 s -- in com.atf.governance.documentation.EditionParityRulesTest
+[INFO] Running com.atf.governance.documentation.FeedbackRulesTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.108 s -- in com.atf.governance.documentation.FeedbackRulesTest
+[INFO] Running com.atf.governance.documentation.MarkdownAnchorsTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.099 s -- in com.atf.governance.documentation.MarkdownAnchorsTest
+[INFO] Running com.atf.governance.DocumentationRulesTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.320 s -- in com.atf.governance.DocumentationRulesTest
+[INFO] Running com.atf.governance.evidence.EvidenceInputRulesTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.627 s -- in com.atf.governance.evidence.EvidenceInputRulesTest
+[INFO] Running com.atf.governance.evidence.HistoricalEvidenceRulesTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.457 s -- in com.atf.governance.evidence.HistoricalEvidenceRulesTest
+[INFO] Running com.atf.governance.GovernanceRulesTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.313 s -- in com.atf.governance.GovernanceRulesTest
+[INFO] Running com.atf.governance.JavaGovernanceTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.604 s -- in com.atf.governance.JavaGovernanceTest
+[INFO] Running com.atf.governance.ProjectGovernanceTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 18.06 s -- in com.atf.governance.ProjectGovernanceTest
+[INFO] Running com.atf.governance.SharedGovernanceAdoptionTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.778 s -- in com.atf.governance.SharedGovernanceAdoptionTest
+[INFO] Running com.atf.governance.TechnologyRulesTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.270 s -- in com.atf.governance.TechnologyRulesTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 76, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for ATF 1.0.0-SNAPSHOT:
+[INFO] 
+[INFO] ATF ................................................ SUCCESS [  6.657 s]
+[INFO] atf-core ........................................... SUCCESS [ 16.903 s]
+[INFO] atf-api ............................................ SUCCESS [ 15.207 s]
+[INFO] atf-reporting ...................................... SUCCESS [01:22 min]
+[INFO] atf-rag ............................................ SUCCESS [ 24.906 s]
+[INFO] atf-governance ..................................... SUCCESS [05:01 min]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  07:29 min
+[INFO] Finished at: 2026-12-02T16:31:00+02:00
+[INFO] ------------------------------------------------------------------------

@@ -1,5 +1,6 @@
 package com.atf.governance;
 
+import atf.governance.markdown.MarkdownSource;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -45,11 +46,11 @@ public final class TranslationRules {
             String path = entry.getKey(), en = entry.getValue(), ro = romanian.get(path);
             if (ro == null) continue;
             findings.addAll(EditionParityRules.inspect(path, en, ro));
-            String narrative = ro.replaceAll("(?ms)^```.*?^```[^\\n]*", "");
+            String narrative = String.join("\n", MarkdownSource.parse(ro).visibleLines());
             if (en.equals(ro) || !Pattern.compile("[ăâîșțĂÂÎȘȚ]").matcher(narrative).find())
                 findings.add(new BoundaryRules.Finding("DOC-TRANSLATION", path, "Missing Romanian narrative",
                         "Translate the prose, not commands or public identifiers. Review the full meaning against live source; character detection alone is bounded."));
-            for (String paragraph : en.replaceAll("(?ms)^```.*?^```[^\\n]*", "").split("\\R\\s*\\R")) {
+            for (String paragraph : String.join("\n", MarkdownSource.parse(en).visibleLines()).split("\\R\\s*\\R")) {
                 String plain = paragraph.strip();
                 if (plain.length() < 120 || plain.startsWith("#") || plain.startsWith("|") || plain.startsWith("<") || plain.startsWith("mvn ")) continue;
                 String normalized = plain.replaceAll("\\s+", " ");

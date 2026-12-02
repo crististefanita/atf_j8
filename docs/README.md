@@ -34,6 +34,7 @@ flowchart LR
 | Citirea rezultatului | [Raportare](Reporting.md) | Checkpoint-uri, erori originale și dovezi randate |
 | Revizia cu sursa în context | [RAG](RAG.md) | Context citat, autoritatea politicii și admiterea dovezilor |
 | Revizia unei schimbări | [Guvernanță](Governance.md) | Reguli executabile, controale negative și indicații de reparare |
+| Reutilizarea guvernanței | [Biblioteca comună](ATF_Governance_Library.md) | Publicație fixată, politici locale și dovezi de adoptare |
 | Scrierea unui document sau test util | [Bune practici](BestPractices.md) | Structură concisă, responsabilitate și dovadă independentă |
 | Găsirea lucrărilor rămase | [Feedback activ](feedback/README.md) | ToDo-uri locale actuale și criterii verificabile de închidere |
 
