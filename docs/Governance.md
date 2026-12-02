@@ -31,6 +31,7 @@ să respingă intrarea modificată și să accepte corecția efectivă.
 
 | DOC-DOCS-ROUTE / DOC-GUIDE-ROUTE | Rute vizibile către harta documentației și ghidurile curente | Leagă harta din rădăcină și fiecare ghid din hartă; comentariile, exemplele și detaliile colapsate nu pot furniza ruta |
 
+| DOC-CURRENT-EVIDENCE | Ghidul verificării trimite la calificarea selectată în catalog | Actualizează traseul vizibil în ambele ediții; comentariile și exemplele ascunse nu pot furniza navigarea |
 | APP-OWNER-REACTOR / APP-OWNER-SCOPE / APP-OWNER-SELECTION | Un singur responsabil Shop pentru scenarii și helper-e | Păstrează runner-ul și furnizorii în scope test; profilul ui adaugă metodele existente fără suprimarea controalelor |
 
 ## Practici revizuite

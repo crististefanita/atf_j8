@@ -154,6 +154,16 @@ public final class TechnologyRules {
         return List.copyOf(findings);
     }
 
+    public static List<BoundaryRules.Finding> currentEvidenceRoute(String markdown, String current) {
+        String path = "artifacts/reports/verification/README.md";
+        String target = "../../releases/" + current + "/README.md";
+        if (current != null && current.matches("[A-Za-z0-9][A-Za-z0-9_.-]{0,95}")
+                && routingText(markdown).contains("](" + target + ")")) return List.of();
+        return List.of(new BoundaryRules.Finding("DOC-CURRENT-EVIDENCE", path, "Missing visible route to the selected qualification",
+                "Route current verification to the release selected by index.json; comments, examples and closed details cannot supply navigation. Preserve historical capture guides. Owner: "
+                        + path + ". Recheck: mvn -pl atf-governance -am verify."));
+    }
+
     private static String routingText(String markdown) {
         return operative(markdown).stream().filter(line -> line.depth() == 0).map(Line::text)
                 .map(line -> line.replaceAll("`+[^`]*`+", "")).collect(java.util.stream.Collectors.joining("\n"));
