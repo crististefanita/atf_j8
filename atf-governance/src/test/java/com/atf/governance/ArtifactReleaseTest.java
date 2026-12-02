@@ -4,6 +4,7 @@ import com.atf.core.RunConfiguration;
 import com.atf.rag.BundleReview;
 import com.atf.rag.EvidenceFiles;
 import com.atf.rag.ReleasePolicy;
+import com.atf.rag.RenderingReview;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -50,12 +51,13 @@ public final class ArtifactReleaseTest {
             String file = item.path("html").asText(); Assertions.assertTrue(reports.add(file));
             Assertions.assertEquals(EvidenceFiles.digest(EvidenceFiles.resolve(release, file)), item.path("sha256").asText());
             Assertions.assertTrue(item.path("checkpointRows").asInt() > 0);
-            Assertions.assertTrue(List.of("PASS", "PARTIAL").contains(item.path("status").asText()));
+            Assertions.assertEquals("PASS", item.path("status").asText(),
+                    "RENDER-STATUS: Repair hint: qualify the current selected originals; a partial review cannot establish Actions fit.");
             Assertions.assertTrue(item.path("sourceValuesMatched").asBoolean(),
                     "RENDER-VALUES: Repair hint: compare every visible UI/API comparison cell with the authored audit in TAB MCP; a screenshot or green badge alone is insufficient.");
             var audit = mapper.readTree(EvidenceFiles.resolve(release, file.substring(0, file.lastIndexOf('/') + 1) + "audit.json").toFile());
-            Assertions.assertTrue(com.atf.rag.RenderingReview.inspect(item, audit).isEmpty(),
-                    com.atf.rag.RenderingReview.inspect(item, audit).toString());
+            var geometry = RenderingReview.inspect(item, audit);
+            Assertions.assertTrue(geometry.isEmpty(), geometry.toString());
             int rows = 0, checkpoints = 0;
             for (var test : audit.path("cases")) for (var event : test.path("events")) {
                 if (event.path("kind").asText().equals("VALIDATION")) checkpoints++;
@@ -77,10 +79,6 @@ public final class ArtifactReleaseTest {
                     "RENDER-PAGE: Repair hint: remove document-level horizontal overflow before retaining the review.");
             Assertions.assertFalse(item.path("metrics").path("actionTables").isEmpty(),
                     "RENDER-ACTIONS: Repair hint: open and measure an actual action disclosure; closed tables cannot establish readable actions.");
-            for (var table : item.path("metrics").path("actionTables"))
-                if (table.path("scroll").asInt() > table.path("available").asInt() + 1)
-                    Assertions.assertEquals("PARTIAL", item.path("status").asText(),
-                            "RENDER-LIMIT: Repair hint: disclose internal overflow as PARTIAL and retain an owned feedback item; do not relabel an unresolved layout PASS.");
         }
         var selectedReports = new HashSet<String>();
         var manifest = mapper.readTree(release.resolve("release.json").toFile());

@@ -72,6 +72,9 @@ secvențele Actions și reconciliază inventarul complet cu auditul sursă origi
 | `RAG-RENDER-FIT` | Șase coloane, dimensiuni pozitive măsurate și zero celule tăiate | Overflow ascuns, geometrie imposibilă sau coloane omise |
 | `RAG-RENDER-COVERAGE` | Fiecare rând ACTION numărat exact o dată | O singură secvență corectă sau un inventar incomplet |
 
+Geometria folosește pixeli CSS cu o toleranță de rotunjire de cel mult un pixel.
+Șirurile numerice și numerele fracționare de rânduri sunt respinse, fără conversie implicită.
+
 Aceste controale resping dovezile incomplete; nu stabilesc completitudinea estetică
 sau business. Constatările indică [responsabilul raportării](Reporting.md#actions-readability)
 și comanda care verifică din nou contractul afectat.
