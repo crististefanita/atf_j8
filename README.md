@@ -14,7 +14,7 @@ captures become Extent evidence through the published Reporting library.
 |---|---|---|
 | Business | Six neutral application scenarios with explicit expected/observed comparisons | The consumer comparison decides acceptance |
 | Runtime | JUnit lifecycle plus the selected Playwright or Selenium provider | Provider mechanics remain behind the neutral UI contract |
-| Reporting | A published Reporting adapter and a stable Extent artifact | `GIVEN → WHEN → THEN → RESULT`, with the original HTML inspected after closure |
+| Reporting | A consumer adapter to the published Reporting library and a stable Extent artifact | `GIVEN → WHEN → THEN → RESULT`, with the original HTML inspected after closure |
 
 The [documentation map](docs/README.md) routes each question to one owner.
 
@@ -72,11 +72,11 @@ evidence. Versions below follow the selected project and publication POMs.
 | JUnit | 5.13.4 | Invocation lifecycle and native outcomes | [JUnit](atf-junit/pom.xml) |
 | Playwright | 1.65.1 | SDK-driven desktop browser provider | [Playwright](atf-playwright/pom.xml) |
 | Selenium | 4.54.0 | WebDriver desktop browser provider | [Selenium](atf-selenium/pom.xml) |
-| Reporting | 1.0.0-j30 | Published evidence API and renderer composition | [Adapter](atf-reporting/pom.xml) |
-| ExtentReports | 5.1.2 | HTML rendering inside the selected publication | [Published POM](lib/atf-reporting-1.0.0-j30.pom) |
-| Jackson | 2.17.2 | Reporting YAML and evidence JSON | [Published POM](lib/atf-reporting-1.0.0-j30.pom) |
-| FreeMarker | 2.3.32 | Templates inside the published renderer | [Published POM](lib/atf-reporting-1.0.0-j30.pom) |
-| Jsoup | 1.23.2 | Original HTML inspection and component contracts | [Published POM](lib/atf-reporting-1.0.0-j30.pom) |
+| Reporting | 1.0.0-j31 | Published evidence API and renderer composition | [Adapter](atf-reporting/pom.xml) |
+| ExtentReports | 5.1.2 | HTML rendering inside the selected publication | [Published POM](lib/atf-reporting-1.0.0-j31.pom) |
+| Jackson | 2.17.2 | Reporting YAML and evidence JSON | [Published POM](lib/atf-reporting-1.0.0-j31.pom) |
+| FreeMarker | 2.3.32 | Templates inside the published renderer | [Published POM](lib/atf-reporting-1.0.0-j31.pom) |
+| Jsoup | 1.23.2 | Original HTML inspection and component contracts | [Published POM](lib/atf-reporting-1.0.0-j31.pom) |
 | Mermaid | Markdown | Architecture and evidence-flow diagrams | [Practices](docs/BestPractices.md) |
 
 Maven's installed runtime is environment-specific. Java 21 is the project's

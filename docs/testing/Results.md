@@ -36,6 +36,7 @@ flowchart LR
 | FAIL | A comparison, operation, setup or cleanup failed | Preserve the first cause and supporting diagnostics before repair |
 | SKIP | Explicit disabling or a native abort prevented acceptance | Explain the missing proof; do not promote it to a pass |
 | Governance refusal | Evidence, ownership or documentation violates a contract | Follow the rule's owner, repair hint and recheck command |
+| Native PASS · budget overrun | The functional verdict remains; measured acquisition, release or publication exceeded its declared ceiling | Keep the cohort unadmitted; preserve timings and diagnose before another qualification |
 | Negative component control | The expected defect was rejected and a real repair accepted | Read the enclosing native result, not an inner diagnostic badge |
 
 ## Read one engine report

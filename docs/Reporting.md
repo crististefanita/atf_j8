@@ -133,7 +133,7 @@ Absent observations retain empty cells and the rejected verdict in the report. T
 <a id="actions-readability"></a>
 ## Actions readability at 1100 px
 
-The published Reporting library fits flexible columns to the host while preserving time, result and headers. Targets over 64 characters use a closed disclosure with complete redacted, escaped text. Qualification requires every ACTION row, six columns and zero clipped cells; hiding overflow is not a repair.
+The published Reporting library fits flexible columns to the host while preserving time, result and headers. Targets over 64 characters use a closed disclosure with complete redacted, escaped text. Visual qualification expands every long selector disclosure before checking every ACTION row and all six columns. Clipped cells and horizontal overflow after expansion reject qualification; hiding overflow is not a repair.
 
 Governance reconciles actual TAB MCP geometry, the selected HTML hash and the audit action inventory. [RenderingReview](../atf-governance/src/main/java/com/atf/governance/review/RenderingReview.java) rejects a PASS badge with scrolling or incomplete coverage and names its owner and recheck command.
 

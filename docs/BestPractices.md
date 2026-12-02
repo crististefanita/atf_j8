@@ -100,8 +100,9 @@ actual repair. Recording ports qualify components, not application acceptance.
   inputs require qualified execution; a replacement digest is not a new run.
 - Keep corresponding EN/RO paths, technical facts, recipes, links and diagram
   relationships. Translate the explanation and review its meaning.
-- Remove completed ToDos. Keep stable rules at their owner and run evidence in
-  artifacts; the feedback index only routes remaining work.
+- Remove completed ToDos. Keep stable rules at their owner, accepted original HTML
+  in artifacts and auxiliary run evidence outside the project. The feedback index
+  only routes remaining work.
 
 The [source controls](../atf-governance/README.md),
 [edition audit](../atf-governance/src/main/java/com/atf/governance/TranslationRules.java)

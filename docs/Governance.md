@@ -186,7 +186,7 @@ paths and prints actionable findings; it does not regenerate translations.
 | RAG-HTML / REPORT-VALUES | Original cells and checkpoint ownership | Restore source-authored expected/actual evidence and PNG |
 | RAG-RETENTION | Single final verified releases | Verify candidates before cleanup; preserve failures separately |
 
-Historical evidence is checked against pinned Git blobs without being relabeled as current acceptance. The [RAG process](RAG.md) separately requires semantic and visual review.
+Historical evidence is checked against pinned Git blobs without being relabeled as current acceptance. The [RAG process](RAG.md) separately requires semantic and visual review. Visual review expands every long selector disclosure and rejects horizontal clipping after expansion.
 
 [Diagram support rules](../atf-governance/src/main/java/com/atf/governance/documentation/DiagramSupportRules.java) and [refusal/repair probes](../atf-governance/src/test/java/com/atf/governance/documentation/DiagramSupportRulesTest.java) reject borrowed legends, paragraph padding, hidden examples and oversized items. Findings identify the document, rule, repair and recheck command.
 

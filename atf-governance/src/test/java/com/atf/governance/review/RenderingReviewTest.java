@@ -95,6 +95,44 @@ public final class RenderingReviewTest {
         Assertions.assertTrue(RenderingReview.inspectScenarioReviews(unusedCapture, audit).isEmpty());
     }
 
+    @Test public void everyScenarioMeasuresAndExpandsAllTargetDetailsBeforeAdmission() {
+        var audit = scenarioAudit(); var review = scenarioReview();
+        Assertions.assertTrue(RenderingReview.inspectScenarioReviews(review, audit).isEmpty());
+        for (String field : java.util.List.of("targetDetails", "expandedTargetDetails")) {
+            var missing = review.deepCopy();
+            var reading = (com.fasterxml.jackson.databind.node.ObjectNode) missing.path("scenarioReviews").get(1).path("metrics").path("reading");
+            reading.remove(field);
+            assertScenarioFinding(missing, audit, "RAG-RENDER-TARGETS");
+            reading.put(field, 2);
+            Assertions.assertTrue(RenderingReview.inspectScenarioReviews(missing, audit).isEmpty());
+
+            reading.put(field, 2.5);
+            assertScenarioFinding(missing, audit, "RAG-RENDER-TARGETS");
+            reading.put(field, 2);
+            Assertions.assertTrue(RenderingReview.inspectScenarioReviews(missing, audit).isEmpty());
+            reading.put(field, -1);
+            assertScenarioFinding(missing, audit, "RAG-RENDER-TARGETS");
+            reading.put(field, 2);
+            Assertions.assertTrue(RenderingReview.inspectScenarioReviews(missing, audit).isEmpty());
+            reading.put(field, "2");
+            assertScenarioFinding(missing, audit, "RAG-RENDER-TARGETS");
+            reading.put(field, 2);
+            Assertions.assertTrue(RenderingReview.inspectScenarioReviews(missing, audit).isEmpty());
+            reading.put(field, 4_294_967_298L);
+            assertScenarioFinding(missing, audit, "RAG-RENDER-TARGETS");
+            reading.put(field, 2);
+            Assertions.assertTrue(RenderingReview.inspectScenarioReviews(missing, audit).isEmpty());
+        }
+        var closed = review.deepCopy();
+        var reading = (com.fasterxml.jackson.databind.node.ObjectNode) closed.path("scenarioReviews").get(1).path("metrics").path("reading");
+        reading.put("expandedTargetDetails", 1);
+        assertScenarioFinding(closed, audit, "RAG-RENDER-TARGETS");
+        reading.put("expandedTargetDetails", 2);
+        Assertions.assertTrue(RenderingReview.inspectScenarioReviews(closed, audit).isEmpty());
+        reading.put("targetDetails", 0).put("expandedTargetDetails", 0);
+        Assertions.assertTrue(RenderingReview.inspectScenarioReviews(closed, audit).isEmpty(), "A measured zero is valid when this scenario has no Target details disclosures.");
+    }
+
     private static void assertScenarioFinding(com.fasterxml.jackson.databind.JsonNode review, com.fasterxml.jackson.databind.JsonNode audit, String rule) {
         var findings = RenderingReview.inspectScenarioReviews(review, audit);
         Assertions.assertTrue(findings.stream().anyMatch(finding -> finding.rule().equals(rule)), findings.toString());
@@ -122,7 +160,7 @@ public final class RenderingReviewTest {
             metrics.putArray("actionTables").addObject().put("available", 630).put("width", 630).put("scroll", 630)
                     .put("columns", 6).put("clippedCells", 0).put("rowCount", actions);
             var reading = metrics.putObject("reading").put("detailWidth", 790).put("smallestActionWidth", 630)
-                    .put("maxEvidenceInset", 90).put("maxStatusHeaderLines", 1);
+                    .put("maxEvidenceInset", 90).put("maxStatusHeaderLines", 1).put("targetDetails", 2).put("expandedTargetDetails", 2);
             var surfaces = reading.putArray("surfaces");
             for (String kind : java.util.List.of("wrapper", "detail", "evidence"))
                 surfaces.addObject().put("kind", kind).put("width", 790).put("scroll", 790);

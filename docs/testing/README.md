@@ -48,7 +48,7 @@ flowchart LR
 | Catalog identity | UI_ONLY | Does the selected product keep its identity on the detail page? |
 | Guest purchase | UI_API | Do UI and passive API evidence agree with the independent order expectations? |
 | Guest UI-only purchase | UI_ONLY | Does the UI satisfy the declared purchase expectations? |
-| Consolidated UI flow | UI_ONLY | Does one shared flow retain its ordered UI checkpoints? |
+| Consolidated UI flow | UI_ONLY | Does one consolidated UI checkpoint retain all ordered expectations from the flow? |
 | New-account purchase | UI_API | After explicit registration, does purchase evidence remain correlated? |
 | Existing-account purchase | UI_API | After explicit sign-in, does purchase evidence remain correlated? |
 
@@ -113,11 +113,11 @@ Run the complete existing selection once per engine in a sequential JVM. The JVM
 
 | Measured phase | Qualification ceiling | Ownership |
 |---|---|---|
-| Browser acquisition | 60 s per invocation | Selected provider and host/SDK |
+| Browser acquisition | 90 s for the first invocation; 60 s thereafter | Selected provider and host/SDK |
 | Scenario preparation | Measured separately | Application fixture and its bounded operations |
 | Browser release | 90 s per invocation | Selected provider and host/SDK |
 | Report open / close | 30 s / 60 s per selection | Shared Reporting adapter |
 
 These are scoped operational ceilings, not speed guarantees on every machine. Monotonic lifecycle measurements and the exact native selection must accompany acceptance. Preserve a budget overrun and investigate the host, SDK and resource owner before changing a limit. Application observation timeout is a separate configuration contract.
 
-Process-cold and process-warm samples use prepared SDK/browser caches; they do not measure installation on a clean machine. Record the sample conditions and measured costs in external qualification evidence. Application setup can contain several bounded UI operations, so its total is recorded separately from browser acquisition.
+The first invocation is process-cold; later invocations are process-warm. Their order must match the source-authored audit. Samples use prepared SDK/browser caches; they do not measure installation on a clean machine. Record the sample conditions and measured costs in external qualification evidence. Application setup can contain several bounded UI operations, so its total is recorded separately from browser acquisition.
