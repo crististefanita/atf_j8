@@ -1,0 +1,45 @@
+{
+  "Engine": "playwright",
+  "StartedAt": "2026-12-02T06:24:14.5473583Z",
+  "FinishedAt": "2026-12-02T06:29:36.6427454Z",
+  "ExitCode": 0,
+  "SourceCommit": "0b01c4547839e3a2a6adad87b315166ccc21cbab",
+  "Attempts": [
+    {
+      "Class": "com.atf.tests.ui.shop.ShopAuthenticatedUiIT",
+      "ExitCode": 0,
+      "StartedAt": "2026-12-02T06:24:14.7860842Z",
+      "FinishedAt": "2026-12-02T06:25:36.4539892Z"
+    },
+    {
+      "Class": "com.atf.tests.ui.shop.ShopNewAccountUiIT",
+      "ExitCode": 0,
+      "StartedAt": "2026-12-02T06:25:36.4641282Z",
+      "FinishedAt": "2026-12-02T06:26:38.6720890Z"
+    },
+    {
+      "Class": "com.atf.tests.ui.shop.ShopPurchaseUiIT",
+      "ExitCode": 0,
+      "StartedAt": "2026-12-02T06:26:38.6734156Z",
+      "FinishedAt": "2026-12-02T06:27:28.7862040Z"
+    },
+    {
+      "Class": "com.atf.tests.ui.shop.ShopSingleFlowUiIT",
+      "ExitCode": 0,
+      "StartedAt": "2026-12-02T06:27:28.7866172Z",
+      "FinishedAt": "2026-12-02T06:28:16.7262794Z"
+    },
+    {
+      "Class": "com.atf.tests.ui.shop.ShopUiOnlyPurchaseUiIT",
+      "ExitCode": 0,
+      "StartedAt": "2026-12-02T06:28:16.7280677Z",
+      "FinishedAt": "2026-12-02T06:29:05.1520616Z"
+    },
+    {
+      "Class": "com.atf.tests.ui.CatalogUiIT",
+      "ExitCode": 0,
+      "StartedAt": "2026-12-02T06:29:05.2253926Z",
+      "FinishedAt": "2026-12-02T06:29:36.6384686Z"
+    }
+  ]
+}

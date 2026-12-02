@@ -107,6 +107,7 @@ protect different boundaries. None alone certifies the entire project.
 - Separate explicit fixture preparation from evidence of requests observed in the browser.
 - Never replay a mutation to obtain a more convenient response. Preserve the cause and unsuccessful evidence.
 - Cite live source by path, digest and lines; reassess when retrieved bytes change.
+- Verify external references against committed primary source. The local link gate checks project-relative targets, not remote path availability.
 - Evaluate RAG and ATF quality with explicit limits. A score replaces neither evidence nor an active ToDo.
 
 The [application contract](PracticeShop.md) and [RAG process](RAG.md) define concrete responsibilities.

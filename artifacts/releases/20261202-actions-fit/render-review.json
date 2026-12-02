@@ -1,0 +1,961 @@
+{
+  "method": "TAB_MCP",
+  "viewportWidth": 1100,
+  "viewportHeight": 900,
+  "reports": [
+    {
+      "engine": "selenium",
+      "testClass": "com.atf.tests.ui.shop.ShopAuthenticatedUiIT",
+      "run": "selenium-20261202-061335013-8cdd91f0",
+      "html": "selenium/ShopAuthenticatedUiIT/extent-report.html",
+      "sha256": "bb2c4e35c53dbb9d3fde27ce3f9e2a9ee1bb9ae763fbd75449cb76ccb1c641d7",
+      "status": "PASS",
+      "sourceValuesMatched": true,
+      "actionValuesMatched": true,
+      "checkpointRows": 12,
+      "comparisonRows": 108,
+      "actionRows": 23,
+      "metrics": {
+        "pageWidth": 1100,
+        "pageScrollWidth": 1100,
+        "actionTables": [
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 1,
+            "scroll": 440,
+            "width": 440
+          },
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 3,
+            "scroll": 440,
+            "width": 440
+          },
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 1,
+            "scroll": 440,
+            "width": 440
+          },
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 3,
+            "scroll": 440,
+            "width": 440
+          },
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 3,
+            "scroll": 440,
+            "width": 440
+          },
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 1,
+            "scroll": 440,
+            "width": 440
+          },
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 7,
+            "scroll": 440,
+            "width": 439.6000061035156
+          },
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 2,
+            "scroll": 440,
+            "width": 440
+          },
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 1,
+            "scroll": 440,
+            "width": 440
+          },
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 1,
+            "scroll": 440,
+            "width": 440
+          }
+        ]
+      },
+      "captures": [
+        "rendering/selenium-ShopAuthenticatedUiIT-1100.jpg"
+      ],
+      "findings": [
+        "Every opened UI/API comparison and every ACTION row matches the original authored audit. All six columns fit the 1100 px viewport without clipped cells."
+      ],
+      "reviewedAt": "2026-12-02T06:16:54.151Z"
+    },
+    {
+      "engine": "selenium",
+      "testClass": "com.atf.tests.ui.shop.ShopNewAccountUiIT",
+      "run": "selenium-20261202-061537694-16fc9932",
+      "html": "selenium/ShopNewAccountUiIT/extent-report.html",
+      "sha256": "cc79e18120667aca83b6da2b2bcc27398a7acefd0d0ee018faa6e9dfea0c14cc",
+      "status": "PASS",
+      "sourceValuesMatched": true,
+      "actionValuesMatched": true,
+      "checkpointRows": 14,
+      "comparisonRows": 115,
+      "actionRows": 37,
+      "metrics": {
+        "pageWidth": 1100,
+        "pageScrollWidth": 1100,
+        "actionTables": [
+          {
+            "available": 424,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 14,
+            "scroll": 424,
+            "width": 424.3999938964844
+          },
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 1,
+            "scroll": 440,
+            "width": 440
+          },
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 3,
+            "scroll": 440,
+            "width": 440
+          },
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 1,
+            "scroll": 440,
+            "width": 440
+          },
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 3,
+            "scroll": 440,
+            "width": 440
+          },
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 3,
+            "scroll": 440,
+            "width": 440
+          },
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 1,
+            "scroll": 440,
+            "width": 440
+          },
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 7,
+            "scroll": 440,
+            "width": 439.6000061035156
+          },
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 2,
+            "scroll": 440,
+            "width": 440
+          },
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 1,
+            "scroll": 440,
+            "width": 440
+          },
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 1,
+            "scroll": 440,
+            "width": 440
+          }
+        ]
+      },
+      "captures": [
+        "rendering/selenium-ShopNewAccountUiIT-1100.jpg"
+      ],
+      "findings": [
+        "Every opened UI/API comparison and every ACTION row matches the original authored audit. All six columns fit the 1100 px viewport without clipped cells."
+      ],
+      "reviewedAt": "2026-12-02T06:18:36.146Z"
+    },
+    {
+      "engine": "selenium",
+      "testClass": "com.atf.tests.ui.shop.ShopPurchaseUiIT",
+      "run": "selenium-20261202-061725372-225c48f4",
+      "html": "selenium/ShopPurchaseUiIT/extent-report.html",
+      "sha256": "70eb46ae6256635a67d5c3d722e21a03ce46481ace2587c13b17afc614cf5dbe",
+      "status": "PASS",
+      "sourceValuesMatched": true,
+      "actionValuesMatched": true,
+      "checkpointRows": 10,
+      "comparisonRows": 111,
+      "actionRows": 24,
+      "metrics": {
+        "pageWidth": 1100,
+        "pageScrollWidth": 1100,
+        "actionTables": [
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 1,
+            "scroll": 440,
+            "width": 440
+          },
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 3,
+            "scroll": 440,
+            "width": 440
+          },
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 3,
+            "scroll": 440,
+            "width": 440
+          },
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 5,
+            "scroll": 440,
+            "width": 440
+          },
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 8,
+            "scroll": 440,
+            "width": 439.6000061035156
+          },
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 2,
+            "scroll": 440,
+            "width": 440
+          },
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 1,
+            "scroll": 440,
+            "width": 440
+          },
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 1,
+            "scroll": 440,
+            "width": 440
+          }
+        ]
+      },
+      "captures": [
+        "rendering/selenium-ShopPurchaseUiIT-1100.jpg"
+      ],
+      "findings": [
+        "Every opened UI/API comparison and every ACTION row matches the original authored audit. All six columns fit the 1100 px viewport without clipped cells."
+      ],
+      "reviewedAt": "2026-12-02T06:20:10.365Z"
+    },
+    {
+      "engine": "selenium",
+      "testClass": "com.atf.tests.ui.shop.ShopSingleFlowUiIT",
+      "run": "selenium-20261202-061910012-f849b41b",
+      "html": "selenium/ShopSingleFlowUiIT/extent-report.html",
+      "sha256": "44e45779fabb94f98dff299a6ce10de443434624eb598bdc4c1050fbe4243ae2",
+      "status": "PASS",
+      "sourceValuesMatched": true,
+      "actionValuesMatched": true,
+      "checkpointRows": 1,
+      "comparisonRows": 85,
+      "actionRows": 24,
+      "metrics": {
+        "pageWidth": 1100,
+        "pageScrollWidth": 1100,
+        "actionTables": [
+          {
+            "available": 424,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 24,
+            "scroll": 424,
+            "width": 424.3999938964844
+          }
+        ]
+      },
+      "captures": [
+        "rendering/selenium-ShopSingleFlowUiIT-1100.jpg",
+        "rendering/selenium-single-target-open-1100.jpg",
+        "rendering/selenium-single-actions-bottom-1100.jpg"
+      ],
+      "findings": [
+        "Every opened UI/API comparison and every ACTION row matches the original authored audit. All six columns fit the 1100 px viewport without clipped cells."
+      ],
+      "reviewedAt": "2026-12-02T06:21:29.280Z"
+    },
+    {
+      "engine": "selenium",
+      "testClass": "com.atf.tests.ui.shop.ShopUiOnlyPurchaseUiIT",
+      "run": "selenium-20261202-062114296-c83200b8",
+      "html": "selenium/ShopUiOnlyPurchaseUiIT/extent-report.html",
+      "sha256": "668f00d81ad2027c521aea8f7ef8a5eb2fff8fb9e83ebd250aec0f114c389da1",
+      "status": "PASS",
+      "sourceValuesMatched": true,
+      "actionValuesMatched": true,
+      "checkpointRows": 10,
+      "comparisonRows": 85,
+      "actionRows": 24,
+      "metrics": {
+        "pageWidth": 1100,
+        "pageScrollWidth": 1100,
+        "actionTables": [
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 1,
+            "scroll": 440,
+            "width": 440
+          },
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 3,
+            "scroll": 440,
+            "width": 440
+          },
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 3,
+            "scroll": 440,
+            "width": 440
+          },
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 5,
+            "scroll": 440,
+            "width": 440
+          },
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 8,
+            "scroll": 440,
+            "width": 439.6000061035156
+          },
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 2,
+            "scroll": 440,
+            "width": 440
+          },
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 1,
+            "scroll": 440,
+            "width": 440
+          },
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 1,
+            "scroll": 440,
+            "width": 440
+          }
+        ]
+      },
+      "captures": [
+        "rendering/selenium-ShopUiOnlyPurchaseUiIT-1100.jpg"
+      ],
+      "findings": [
+        "Every opened UI/API comparison and every ACTION row matches the original authored audit. All six columns fit the 1100 px viewport without clipped cells."
+      ],
+      "reviewedAt": "2026-12-02T06:23:46.613Z"
+    },
+    {
+      "engine": "selenium",
+      "testClass": "com.atf.tests.ui.CatalogUiIT",
+      "run": "selenium-20261202-062232952-8bdf8418",
+      "html": "selenium/CatalogUiIT/extent-report.html",
+      "sha256": "edc9d33fe7561291744bb14625fb6157cde1bba08dfe3fd602149c901026585f",
+      "status": "PASS",
+      "sourceValuesMatched": true,
+      "actionValuesMatched": true,
+      "checkpointRows": 4,
+      "comparisonRows": 4,
+      "actionRows": 3,
+      "metrics": {
+        "pageWidth": 1100,
+        "pageScrollWidth": 1100,
+        "actionTables": [
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 2,
+            "scroll": 440,
+            "width": 440
+          },
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 1,
+            "scroll": 440,
+            "width": 440
+          }
+        ]
+      },
+      "captures": [
+        "rendering/selenium-CatalogUiIT-1100.jpg"
+      ],
+      "findings": [
+        "Every opened UI/API comparison and every ACTION row matches the original authored audit. All six columns fit the 1100 px viewport without clipped cells."
+      ],
+      "reviewedAt": "2026-12-02T06:24:32.883Z"
+    },
+    {
+      "engine": "playwright",
+      "testClass": "com.atf.tests.ui.shop.ShopAuthenticatedUiIT",
+      "run": "playwright-20261202-062435602-133bbe39",
+      "html": "playwright/ShopAuthenticatedUiIT/extent-report.html",
+      "sha256": "0e5af49af54dd3e7329e45634ce9a240cbea34f4a9e98f70ce0bd9147866aa58",
+      "status": "PASS",
+      "sourceValuesMatched": true,
+      "actionValuesMatched": true,
+      "checkpointRows": 12,
+      "comparisonRows": 108,
+      "actionRows": 23,
+      "metrics": {
+        "pageWidth": 1100,
+        "pageScrollWidth": 1100,
+        "actionTables": [
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 1,
+            "scroll": 440,
+            "width": 440
+          },
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 3,
+            "scroll": 440,
+            "width": 440
+          },
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 1,
+            "scroll": 440,
+            "width": 440
+          },
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 3,
+            "scroll": 440,
+            "width": 440
+          },
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 3,
+            "scroll": 440,
+            "width": 440
+          },
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 1,
+            "scroll": 440,
+            "width": 440
+          },
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 7,
+            "scroll": 440,
+            "width": 439.6000061035156
+          },
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 2,
+            "scroll": 440,
+            "width": 440
+          },
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 1,
+            "scroll": 440,
+            "width": 440
+          },
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 1,
+            "scroll": 440,
+            "width": 440
+          }
+        ]
+      },
+      "captures": [
+        "rendering/playwright-ShopAuthenticatedUiIT-1100.jpg"
+      ],
+      "findings": [
+        "Every opened UI/API comparison and every ACTION row matches the original authored audit. All six columns fit the 1100 px viewport without clipped cells."
+      ],
+      "reviewedAt": "2026-12-02T06:26:09.511Z"
+    },
+    {
+      "engine": "playwright",
+      "testClass": "com.atf.tests.ui.shop.ShopNewAccountUiIT",
+      "run": "playwright-20261202-062550783-647ba05b",
+      "html": "playwright/ShopNewAccountUiIT/extent-report.html",
+      "sha256": "23881a02cfacc806f5bb9b14aa7b51b9a14f63c89132908057ff8e5b197cba59",
+      "status": "PASS",
+      "sourceValuesMatched": true,
+      "actionValuesMatched": true,
+      "checkpointRows": 14,
+      "comparisonRows": 115,
+      "actionRows": 37,
+      "metrics": {
+        "pageWidth": 1100,
+        "pageScrollWidth": 1100,
+        "actionTables": [
+          {
+            "available": 424,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 14,
+            "scroll": 424,
+            "width": 424.3999938964844
+          },
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 1,
+            "scroll": 440,
+            "width": 440
+          },
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 3,
+            "scroll": 440,
+            "width": 440
+          },
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 1,
+            "scroll": 440,
+            "width": 440
+          },
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 3,
+            "scroll": 440,
+            "width": 440
+          },
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 3,
+            "scroll": 440,
+            "width": 440
+          },
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 1,
+            "scroll": 440,
+            "width": 440
+          },
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 7,
+            "scroll": 440,
+            "width": 439.6000061035156
+          },
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 2,
+            "scroll": 440,
+            "width": 440
+          },
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 1,
+            "scroll": 440,
+            "width": 440
+          },
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 1,
+            "scroll": 440,
+            "width": 440
+          }
+        ]
+      },
+      "captures": [
+        "rendering/playwright-ShopNewAccountUiIT-1100.jpg"
+      ],
+      "findings": [
+        "Every opened UI/API comparison and every ACTION row matches the original authored audit. All six columns fit the 1100 px viewport without clipped cells."
+      ],
+      "reviewedAt": "2026-12-02T06:28:41.768Z"
+    },
+    {
+      "engine": "playwright",
+      "testClass": "com.atf.tests.ui.shop.ShopPurchaseUiIT",
+      "run": "playwright-20261202-062653569-a7282a16",
+      "html": "playwright/ShopPurchaseUiIT/extent-report.html",
+      "sha256": "f8cd96598868687efd6e89d7042e85e607032a47e5ce53d2e00d3b0a026105db",
+      "status": "PASS",
+      "sourceValuesMatched": true,
+      "actionValuesMatched": true,
+      "checkpointRows": 10,
+      "comparisonRows": 111,
+      "actionRows": 24,
+      "metrics": {
+        "pageWidth": 1100,
+        "pageScrollWidth": 1100,
+        "actionTables": [
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 1,
+            "scroll": 440,
+            "width": 440
+          },
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 3,
+            "scroll": 440,
+            "width": 440
+          },
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 3,
+            "scroll": 440,
+            "width": 440
+          },
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 5,
+            "scroll": 440,
+            "width": 440
+          },
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 8,
+            "scroll": 440,
+            "width": 439.6000061035156
+          },
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 2,
+            "scroll": 440,
+            "width": 440
+          },
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 1,
+            "scroll": 440,
+            "width": 440
+          },
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 1,
+            "scroll": 440,
+            "width": 440
+          }
+        ]
+      },
+      "captures": [
+        "rendering/playwright-ShopPurchaseUiIT-1100.jpg"
+      ],
+      "findings": [
+        "Every opened UI/API comparison and every ACTION row matches the original authored audit. All six columns fit the 1100 px viewport without clipped cells."
+      ],
+      "reviewedAt": "2026-12-02T06:29:55.469Z"
+    },
+    {
+      "engine": "playwright",
+      "testClass": "com.atf.tests.ui.shop.ShopSingleFlowUiIT",
+      "run": "playwright-20261202-062741228-6cd4c010",
+      "html": "playwright/ShopSingleFlowUiIT/extent-report.html",
+      "sha256": "ac96037485d22ff3de9921a5a12b7471ec852bb95e3c01a6202078bd703fe874",
+      "status": "PASS",
+      "sourceValuesMatched": true,
+      "actionValuesMatched": true,
+      "checkpointRows": 1,
+      "comparisonRows": 85,
+      "actionRows": 24,
+      "metrics": {
+        "pageWidth": 1100,
+        "pageScrollWidth": 1100,
+        "actionTables": [
+          {
+            "available": 424,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 24,
+            "scroll": 424,
+            "width": 424.3999938964844
+          }
+        ]
+      },
+      "captures": [
+        "rendering/playwright-ShopSingleFlowUiIT-1100.jpg"
+      ],
+      "findings": [
+        "Every opened UI/API comparison and every ACTION row matches the original authored audit. All six columns fit the 1100 px viewport without clipped cells."
+      ],
+      "reviewedAt": "2026-12-02T06:30:38.443Z"
+    },
+    {
+      "engine": "playwright",
+      "testClass": "com.atf.tests.ui.shop.ShopUiOnlyPurchaseUiIT",
+      "run": "playwright-20261202-062836918-a28fbba5",
+      "html": "playwright/ShopUiOnlyPurchaseUiIT/extent-report.html",
+      "sha256": "1fa1677d639ae0a3b860c9a10291020e657567bd3e68c7026465065911953282",
+      "status": "PASS",
+      "sourceValuesMatched": true,
+      "actionValuesMatched": true,
+      "checkpointRows": 10,
+      "comparisonRows": 85,
+      "actionRows": 24,
+      "metrics": {
+        "pageWidth": 1100,
+        "pageScrollWidth": 1100,
+        "actionTables": [
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 1,
+            "scroll": 440,
+            "width": 440
+          },
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 3,
+            "scroll": 440,
+            "width": 440
+          },
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 3,
+            "scroll": 440,
+            "width": 440
+          },
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 5,
+            "scroll": 440,
+            "width": 440
+          },
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 8,
+            "scroll": 440,
+            "width": 439.6000061035156
+          },
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 2,
+            "scroll": 440,
+            "width": 440
+          },
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 1,
+            "scroll": 440,
+            "width": 440
+          },
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 1,
+            "scroll": 440,
+            "width": 440
+          }
+        ]
+      },
+      "captures": [
+        "rendering/playwright-ShopUiOnlyPurchaseUiIT-1100.jpg"
+      ],
+      "findings": [
+        "Every opened UI/API comparison and every ACTION row matches the original authored audit. All six columns fit the 1100 px viewport without clipped cells."
+      ],
+      "reviewedAt": "2026-12-02T06:31:07.463Z"
+    },
+    {
+      "engine": "playwright",
+      "testClass": "com.atf.tests.ui.CatalogUiIT",
+      "run": "playwright-20261202-062915496-4a5a86d9",
+      "html": "playwright/CatalogUiIT/extent-report.html",
+      "sha256": "037ddc29575db7ee71e9e2ddfb159ca8c2d33fde990f6bc51b828a115c68bb10",
+      "status": "PASS",
+      "sourceValuesMatched": true,
+      "actionValuesMatched": true,
+      "checkpointRows": 4,
+      "comparisonRows": 4,
+      "actionRows": 3,
+      "metrics": {
+        "pageWidth": 1100,
+        "pageScrollWidth": 1100,
+        "actionTables": [
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 2,
+            "scroll": 440,
+            "width": 440
+          },
+          {
+            "available": 440,
+            "clippedCells": 0,
+            "columns": 6,
+            "rowCount": 1,
+            "scroll": 440,
+            "width": 440
+          }
+        ]
+      },
+      "captures": [
+        "rendering/playwright-CatalogUiIT-1100.jpg"
+      ],
+      "findings": [
+        "Every opened UI/API comparison and every ACTION row matches the original authored audit. All six columns fit the 1100 px viewport without clipped cells."
+      ],
+      "reviewedAt": "2026-12-02T06:31:24.611Z"
+    }
+  ]
+}

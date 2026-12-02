@@ -1,36 +1,36 @@
 {
   "Status": "PASS",
-  "Release": "20261201-practice-shop",
-  "Manifest": "../releases/20261201-practice-shop/release.json",
-  "ManifestSha256": "8953ca5e798228c8cd58af1ee4018cadbd872e3049904d2b460e26bbfa97dea1",
+  "Release": "20261202-actions-fit",
+  "Manifest": "../releases/20261202-actions-fit/release.json",
+  "ManifestSha256": "756a905e74431129f6c2d5b62a6867bc4a1497d74888df97553305201dbcfdff",
   "Scope": "FINAL_ARTIFACT_GOVERNANCE",
   "Checks": [
     {
       "Edition": "en",
-      "SourceCommit": "b9301842ad9b8dffc1e2ed170ceed0617ce49a8f",
-      "StartedAt": "2026-12-01T21:02:15.0321550Z",
-      "FinishedAt": "2026-12-01T21:03:58.8985481Z",
+      "SourceCommit": "461e36d50e337b3a65375a43daceb21d7ccea926",
+      "StartedAt": "2026-12-02T07:12:35.9737291Z",
+      "FinishedAt": "2026-12-02T07:14:29.8287970Z",
       "ExitCode": 0,
       "Tests": 2,
       "Failures": 0,
       "Errors": 0,
       "Skipped": 0,
       "Native": "verification/en/native-results.xml",
-      "NativeSha256": "23a40c77601dfe7cc7fa9c6c2006d0ae96dad21ddb3d07e15b8a1bd55255f3e5",
+      "NativeSha256": "78bbccff305ed190e33206b2f645a4987edd4ef63f671eb73e79084c81eba871",
       "Log": "verification/en/verification.log"
     },
     {
       "Edition": "ro",
-      "SourceCommit": "f6ff767df2173683d4c0775e54064413f6774144",
-      "StartedAt": "2026-12-01T21:03:58.9283456Z",
-      "FinishedAt": "2026-12-01T21:06:10.4180504Z",
+      "SourceCommit": "37bf294ec8be1291f477a67253b9a5c508f58b92",
+      "StartedAt": "2026-12-02T07:14:29.8528360Z",
+      "FinishedAt": "2026-12-02T07:17:17.5895888Z",
       "ExitCode": 0,
       "Tests": 2,
       "Failures": 0,
       "Errors": 0,
       "Skipped": 0,
       "Native": "verification/ro/native-results.xml",
-      "NativeSha256": "db1a4a9f173ccc67e97ef08817ccc4b833d82c015a45781501f876447897c881",
+      "NativeSha256": "0013b96a7d8639fd2b704ad4259e65f0f266265b4dcaeafcd9b13e05a78f2d6d",
       "Log": "verification/ro/verification.log"
     }
   ]

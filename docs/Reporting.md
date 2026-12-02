@@ -105,7 +105,7 @@ Use the separately selected `atf-debug-ui` inspector over read-only loopback
 and open its printed HTTP URL in TAB MCP. A Windows browser is not part of this
 review workflow. The inspector remains outside the ATF runtime dependencies.
 
-The [reference display contract](https://github.com/crististefanita/atf_j1/blob/main/docs/ATF_Reporting_Display_Contract.md)
+The [reference display contract](https://github.com/crististefanita/atf_j1/blob/bddf953c0fd35cd3d48fc6e07f938c9c353b293f/docs/reporting/ATF_Reporting_Display_Contract.md)
 requires semantic evidence before DOM, computed-style and interaction checks.
 Passing HTML markers alone does not establish readability.
 
