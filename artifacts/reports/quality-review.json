@@ -54,10 +54,10 @@
       "limits": "Policy extraction improves reuse; the existing six-scenario cohort and source mapping do not establish completeness for another application.",
       "citations": [
         {
-          "path": "atf-tests/governance/evidence-contract.json",
+          "path": "atf-shop/governance/evidence-contract.json",
           "firstLine": 1,
           "lastLine": 20,
-          "sha256": "248aebee5a768f27c9d17decb9894d14c8558baf28e4e89a079671d41958e302"
+          "sha256": "b97f45ce79fe73c6cfa4a1af333a7dfd261e21f9df433bec6b25ded249a72037"
         }
       ]
     },
@@ -98,8 +98,8 @@
       "family": "ATF",
       "score": 82,
       "status": "PARTIAL",
-      "rationale": "Both named selections retain original native results, bounded observations and no implicit mutation retry; fixture freshness is explicit.",
-      "limits": "The public demo may reset; host acquisition and release timing still need qualified cold/warm budgets.",
+      "rationale": "Both new Shop-owned named selections retain original native results, bounded 60-second observations and no implicit mutation retry; fixture freshness is explicit.",
+      "limits": "The initial Selenium registration address wait failed before submission at 20 seconds. One controlled 60-second requalification passed; the public demo, browser release latency and cold/warm acquisition budgets remain limits.",
       "citations": [
         {
           "path": "atf-shop/src/main/java/com/atf/shop/service/ShopFixtureBootstrap.java",
@@ -124,8 +124,8 @@
           "lastLine": 86
         },
         {
-          "path": "artifacts/releases/20261202-actions-fit/render-review.json",
-          "sha256": "8f2036baad9024fe1cfa9cce7af661ae1715a0499d4251672ccda98c2c4ecb35",
+          "path": "artifacts/releases/20261202-shop-owned/render-review.json",
+          "sha256": "f3861d6280c6517425e7542b23bbf331714e33a71c010b69c97836a7ce0c990d",
           "firstLine": 1,
           "lastLine": 20
         }

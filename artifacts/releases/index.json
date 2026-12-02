@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "current": "20261202-actions-fit",
+  "current": "20261202-shop-owned",
   "releases": [
-    "20261202-actions-fit",
-    "20261201-practice-shop"
+    "20261202-shop-owned",
+    "20261202-actions-fit"
   ]
 }

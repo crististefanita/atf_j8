@@ -13,11 +13,10 @@
 [INFO] atf-junit                                                          [jar]
 [INFO] atf-shop                                                           [jar]
 [INFO] atf-rag                                                            [jar]
-[INFO] atf-tests                                                          [jar]
 [INFO] atf-governance                                                     [jar]
 [INFO] 
 [INFO] -------------------------< com.atf:atf-parent >-------------------------
-[INFO] Building ATF 1.0.0-SNAPSHOT                                       [1/12]
+[INFO] Building ATF 1.0.0-SNAPSHOT                                       [1/11]
 [INFO]   from pom.xml
 [INFO] --------------------------------[ pom ]---------------------------------
 [INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
@@ -30,7 +29,7 @@
 [INFO] Installing C:\work\j8\atf\lib\atf-reporting-1.0.0-j28.pom to C:\work\j8\atf\target\published-reporting\atf\api\atf-reporting\1.0.0-j28\atf-reporting-1.0.0-j28.pom
 [INFO] 
 [INFO] --------------------------< com.atf:atf-core >--------------------------
-[INFO] Building atf-core 1.0.0-SNAPSHOT                                  [2/12]
+[INFO] Building atf-core 1.0.0-SNAPSHOT                                  [2/11]
 [INFO]   from atf-core\pom.xml
 [INFO] --------------------------------[ jar ]---------------------------------
 [INFO] 
@@ -58,7 +57,7 @@
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
 [INFO] Running com.atf.core.ConfigurationTest
-[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.902 s -- in com.atf.core.ConfigurationTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.543 s -- in com.atf.core.ConfigurationTest
 [INFO] 
 [INFO] Results:
 [INFO] 
@@ -69,7 +68,7 @@
 [INFO] Building jar: C:\work\j8\atf\atf-core\target\atf-core-1.0.0-SNAPSHOT.jar
 [INFO] 
 [INFO] --------------------------< com.atf:atf-api >---------------------------
-[INFO] Building atf-api 1.0.0-SNAPSHOT                                   [3/12]
+[INFO] Building atf-api 1.0.0-SNAPSHOT                                   [3/11]
 [INFO]   from atf-api\pom.xml
 [INFO] --------------------------------[ jar ]---------------------------------
 [INFO] 
@@ -97,7 +96,7 @@
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
 [INFO] Running com.atf.api.ApiEvidenceTest
-[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.962 s -- in com.atf.api.ApiEvidenceTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.241 s -- in com.atf.api.ApiEvidenceTest
 [INFO] 
 [INFO] Results:
 [INFO] 
@@ -108,7 +107,7 @@
 [INFO] Building jar: C:\work\j8\atf\atf-api\target\atf-api-1.0.0-SNAPSHOT.jar
 [INFO] 
 [INFO] ---------------------------< com.atf:atf-ui >---------------------------
-[INFO] Building atf-ui 1.0.0-SNAPSHOT                                    [4/12]
+[INFO] Building atf-ui 1.0.0-SNAPSHOT                                    [4/11]
 [INFO]   from atf-ui\pom.xml
 [INFO] --------------------------------[ jar ]---------------------------------
 [INFO] 
@@ -136,7 +135,7 @@
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
 [INFO] Running com.atf.ui.UiContractTest
-[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.244 s -- in com.atf.ui.UiContractTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.933 s -- in com.atf.ui.UiContractTest
 [INFO] 
 [INFO] Results:
 [INFO] 
@@ -147,7 +146,7 @@
 [INFO] Building jar: C:\work\j8\atf\atf-ui\target\atf-ui-1.0.0-SNAPSHOT.jar
 [INFO] 
 [INFO] -----------------------< com.atf:atf-playwright >-----------------------
-[INFO] Building atf-playwright 1.0.0-SNAPSHOT                            [5/12]
+[INFO] Building atf-playwright 1.0.0-SNAPSHOT                            [5/11]
 [INFO]   from atf-playwright\pom.xml
 [INFO] --------------------------------[ jar ]---------------------------------
 [INFO] 
@@ -175,11 +174,11 @@
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
 [INFO] Running com.atf.playwright.DurableTrafficTest
-[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.009 s -- in com.atf.playwright.DurableTrafficTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.756 s -- in com.atf.playwright.DurableTrafficTest
 [INFO] Running com.atf.playwright.NavigationTrafficTest
-[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.999 s -- in com.atf.playwright.NavigationTrafficTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.917 s -- in com.atf.playwright.NavigationTrafficTest
 [INFO] Running com.atf.playwright.ProviderTest
-[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.071 s -- in com.atf.playwright.ProviderTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.054 s -- in com.atf.playwright.ProviderTest
 [INFO] 
 [INFO] Results:
 [INFO] 
@@ -190,7 +189,7 @@
 [INFO] Building jar: C:\work\j8\atf\atf-playwright\target\atf-playwright-1.0.0-SNAPSHOT.jar
 [INFO] 
 [INFO] ------------------------< com.atf:atf-selenium >------------------------
-[INFO] Building atf-selenium 1.0.0-SNAPSHOT                              [6/12]
+[INFO] Building atf-selenium 1.0.0-SNAPSHOT                              [6/11]
 [INFO]   from atf-selenium\pom.xml
 [INFO] --------------------------------[ jar ]---------------------------------
 [INFO] 
@@ -218,7 +217,7 @@
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
 [INFO] Running com.atf.selenium.ProviderTest
-[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.350 s -- in com.atf.selenium.ProviderTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.447 s -- in com.atf.selenium.ProviderTest
 [INFO] 
 [INFO] Results:
 [INFO] 
@@ -229,7 +228,7 @@
 [INFO] Building jar: C:\work\j8\atf\atf-selenium\target\atf-selenium-1.0.0-SNAPSHOT.jar
 [INFO] 
 [INFO] -----------------------< com.atf:atf-reporting >------------------------
-[INFO] Building atf-reporting 1.0.0-SNAPSHOT                             [7/12]
+[INFO] Building atf-reporting 1.0.0-SNAPSHOT                             [7/11]
 [INFO]   from atf-reporting\pom.xml
 [INFO] --------------------------------[ jar ]---------------------------------
 [INFO] 
@@ -257,9 +256,9 @@
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
 [INFO] Running com.atf.reporting.BrowserApiReportTest
-[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 17.71 s -- in com.atf.reporting.BrowserApiReportTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 44.61 s -- in com.atf.reporting.BrowserApiReportTest
 [INFO] Running com.atf.reporting.ReportAdapterTest
-[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 28.65 s -- in com.atf.reporting.ReportAdapterTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 25.66 s -- in com.atf.reporting.ReportAdapterTest
 [INFO] 
 [INFO] Results:
 [INFO] 
@@ -270,7 +269,7 @@
 [INFO] Building jar: C:\work\j8\atf\atf-reporting\target\atf-reporting-1.0.0-SNAPSHOT.jar
 [INFO] 
 [INFO] -------------------------< com.atf:atf-junit >--------------------------
-[INFO] Building atf-junit 1.0.0-SNAPSHOT                                 [8/12]
+[INFO] Building atf-junit 1.0.0-SNAPSHOT                                 [8/11]
 [INFO]   from atf-junit\pom.xml
 [INFO] --------------------------------[ jar ]---------------------------------
 [INFO] 
@@ -298,7 +297,7 @@
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
 [INFO] Running com.atf.junit.JUnitAdapterTest
-[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 141.3 s -- in com.atf.junit.JUnitAdapterTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 86.70 s -- in com.atf.junit.JUnitAdapterTest
 [INFO] 
 [INFO] Results:
 [INFO] 
@@ -309,7 +308,7 @@
 [INFO] Building jar: C:\work\j8\atf\atf-junit\target\atf-junit-1.0.0-SNAPSHOT.jar
 [INFO] 
 [INFO] --------------------------< com.atf:atf-shop >--------------------------
-[INFO] Building atf-shop 1.0.0-SNAPSHOT                                  [9/12]
+[INFO] Building atf-shop 1.0.0-SNAPSHOT                                  [9/11]
 [INFO]   from atf-shop\pom.xml
 [INFO] --------------------------------[ jar ]---------------------------------
 [INFO] 
@@ -321,14 +320,14 @@
 [INFO] 
 [INFO] --- compiler:3.13.0:compile (default-compile) @ atf-shop ---
 [INFO] Recompiling the module because of changed dependency.
-[INFO] Compiling 13 source files with javac [debug release 21] to target\classes
+[INFO] Compiling 15 source files with javac [debug release 21] to target\classes
 [INFO] 
 [INFO] --- resources:3.5.0:testResources (default-testResources) @ atf-shop ---
 [INFO] skip non existing resourceDirectory C:\work\j8\atf\atf-shop\src\test\resources
 [INFO] 
 [INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ atf-shop ---
 [INFO] Recompiling the module because of changed dependency.
-[INFO] Compiling 2 source files with javac [debug release 21] to target\test-classes
+[INFO] Compiling 8 source files with javac [debug release 21] to target\test-classes
 [INFO] 
 [INFO] --- surefire:3.5.3:test (default-test) @ atf-shop ---
 [INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
@@ -337,9 +336,9 @@
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
 [INFO] Running com.atf.shop.flow.AccountStageTest
-[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.556 s -- in com.atf.shop.flow.AccountStageTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.268 s -- in com.atf.shop.flow.AccountStageTest
 [INFO] Running com.atf.shop.ShopContractTest
-[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.364 s -- in com.atf.shop.ShopContractTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.952 s -- in com.atf.shop.ShopContractTest
 [INFO] 
 [INFO] Results:
 [INFO] 
@@ -350,7 +349,7 @@
 [INFO] Building jar: C:\work\j8\atf\atf-shop\target\atf-shop-1.0.0-SNAPSHOT.jar
 [INFO] 
 [INFO] --------------------------< com.atf:atf-rag >---------------------------
-[INFO] Building atf-rag 1.0.0-SNAPSHOT                                  [10/12]
+[INFO] Building atf-rag 1.0.0-SNAPSHOT                                  [10/11]
 [INFO]   from atf-rag\pom.xml
 [INFO] --------------------------------[ jar ]---------------------------------
 [INFO] 
@@ -378,13 +377,13 @@
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
 [INFO] Running com.atf.rag.RagCliTest
-[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 13.29 s -- in com.atf.rag.RagCliTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 18.87 s -- in com.atf.rag.RagCliTest
 [INFO] Running com.atf.rag.RagContractTest
-[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.468 s -- in com.atf.rag.RagContractTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.184 s -- in com.atf.rag.RagContractTest
 [INFO] Running com.atf.rag.RenderingReviewTest
-[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.443 s -- in com.atf.rag.RenderingReviewTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.406 s -- in com.atf.rag.RenderingReviewTest
 [INFO] Running com.atf.rag.ReviewContractTest
-[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.674 s -- in com.atf.rag.ReviewContractTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.793 s -- in com.atf.rag.ReviewContractTest
 [INFO] 
 [INFO] Results:
 [INFO] 
@@ -394,35 +393,8 @@
 [INFO] --- jar:3.4.2:jar (default-jar) @ atf-rag ---
 [INFO] Building jar: C:\work\j8\atf\atf-rag\target\atf-rag-1.0.0-SNAPSHOT.jar
 [INFO] 
-[INFO] -------------------------< com.atf:atf-tests >--------------------------
-[INFO] Building atf-tests 1.0.0-SNAPSHOT                                [11/12]
-[INFO]   from atf-tests\pom.xml
-[INFO] --------------------------------[ jar ]---------------------------------
-[INFO] 
-[INFO] --- clean:3.5.0:clean (default-clean) @ atf-tests ---
-[INFO] Deleting C:\work\j8\atf\atf-tests\target
-[INFO] 
-[INFO] --- resources:3.5.0:resources (default-resources) @ atf-tests ---
-[INFO] skip non existing resourceDirectory C:\work\j8\atf\atf-tests\src\main\resources
-[INFO] 
-[INFO] --- compiler:3.13.0:compile (default-compile) @ atf-tests ---
-[INFO] Recompiling the module because of changed dependency.
-[INFO] Compiling 2 source files with javac [debug release 21] to target\classes
-[INFO] 
-[INFO] --- resources:3.5.0:testResources (default-testResources) @ atf-tests ---
-[INFO] skip non existing resourceDirectory C:\work\j8\atf\atf-tests\src\test\resources
-[INFO] 
-[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ atf-tests ---
-[INFO] Recompiling the module because of changed dependency.
-[INFO] Compiling 6 source files with javac [debug release 21] to target\test-classes
-[INFO] 
-[INFO] --- surefire:3.5.3:test (default-test) @ atf-tests ---
-[INFO] 
-[INFO] --- jar:3.4.2:jar (default-jar) @ atf-tests ---
-[INFO] Building jar: C:\work\j8\atf\atf-tests\target\atf-tests-1.0.0-SNAPSHOT.jar
-[INFO] 
 [INFO] -----------------------< com.atf:atf-governance >-----------------------
-[INFO] Building atf-governance 1.0.0-SNAPSHOT                           [12/12]
+[INFO] Building atf-governance 1.0.0-SNAPSHOT                           [11/11]
 [INFO]   from atf-governance\pom.xml
 [INFO] --------------------------------[ jar ]---------------------------------
 [INFO] 
@@ -441,7 +413,7 @@
 [INFO] 
 [INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ atf-governance ---
 [INFO] Recompiling the module because of changed dependency.
-[INFO] Compiling 12 source files with javac [debug release 21] to target\test-classes
+[INFO] Compiling 14 source files with javac [debug release 21] to target\test-classes
 [INFO] 
 [INFO] --- surefire:3.5.3:test (default-test) @ atf-governance ---
 [INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
@@ -450,33 +422,37 @@
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
 [INFO] Running com.atf.governance.ApplicationAlignmentTest
-[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.805 s -- in com.atf.governance.ApplicationAlignmentTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.240 s -- in com.atf.governance.ApplicationAlignmentTest
+[INFO] Running com.atf.governance.ApplicationOwnershipRulesTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.419 s -- in com.atf.governance.ApplicationOwnershipRulesTest
 [INFO] Running com.atf.governance.ArtifactReleaseTest
-[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 29.86 s -- in com.atf.governance.ArtifactReleaseTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 96.92 s -- in com.atf.governance.ArtifactReleaseTest
 [INFO] Running com.atf.governance.documentation.DiagramSupportRulesTest
-[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.858 s -- in com.atf.governance.documentation.DiagramSupportRulesTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.170 s -- in com.atf.governance.documentation.DiagramSupportRulesTest
 [INFO] Running com.atf.governance.documentation.EditionParityRulesTest
-[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.171 s -- in com.atf.governance.documentation.EditionParityRulesTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.243 s -- in com.atf.governance.documentation.EditionParityRulesTest
 [INFO] Running com.atf.governance.documentation.FeedbackRulesTest
-[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.145 s -- in com.atf.governance.documentation.FeedbackRulesTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.345 s -- in com.atf.governance.documentation.FeedbackRulesTest
 [INFO] Running com.atf.governance.documentation.MarkdownAnchorsTest
-[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.164 s -- in com.atf.governance.documentation.MarkdownAnchorsTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.178 s -- in com.atf.governance.documentation.MarkdownAnchorsTest
 [INFO] Running com.atf.governance.DocumentationRulesTest
-[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.163 s -- in com.atf.governance.DocumentationRulesTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.363 s -- in com.atf.governance.DocumentationRulesTest
 [INFO] Running com.atf.governance.evidence.EvidenceInputRulesTest
-[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.394 s -- in com.atf.governance.evidence.EvidenceInputRulesTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.340 s -- in com.atf.governance.evidence.EvidenceInputRulesTest
+[INFO] Running com.atf.governance.evidence.HistoricalEvidenceRulesTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.844 s -- in com.atf.governance.evidence.HistoricalEvidenceRulesTest
 [INFO] Running com.atf.governance.GovernanceRulesTest
-[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.081 s -- in com.atf.governance.GovernanceRulesTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.726 s -- in com.atf.governance.GovernanceRulesTest
 [INFO] Running com.atf.governance.JavaGovernanceTest
-[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.391 s -- in com.atf.governance.JavaGovernanceTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.354 s -- in com.atf.governance.JavaGovernanceTest
 [INFO] Running com.atf.governance.ProjectGovernanceTest
-[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 14.46 s -- in com.atf.governance.ProjectGovernanceTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 12.67 s -- in com.atf.governance.ProjectGovernanceTest
 [INFO] Running com.atf.governance.TechnologyRulesTest
-[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.410 s -- in com.atf.governance.TechnologyRulesTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.791 s -- in com.atf.governance.TechnologyRulesTest
 [INFO] 
 [INFO] Results:
 [INFO] 
-[INFO] Tests run: 64, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 72, Failures: 0, Errors: 0, Skipped: 0
 [INFO] 
 [INFO] 
 [INFO] --- jar:3.4.2:jar (default-jar) @ atf-governance ---
@@ -484,21 +460,20 @@
 [INFO] ------------------------------------------------------------------------
 [INFO] Reactor Summary for ATF 1.0.0-SNAPSHOT:
 [INFO] 
-[INFO] ATF ................................................ SUCCESS [  2.798 s]
-[INFO] atf-core ........................................... SUCCESS [ 39.422 s]
-[INFO] atf-api ............................................ SUCCESS [ 14.704 s]
-[INFO] atf-ui ............................................. SUCCESS [  4.239 s]
-[INFO] atf-playwright ..................................... SUCCESS [ 20.405 s]
-[INFO] atf-selenium ....................................... SUCCESS [ 13.232 s]
-[INFO] atf-reporting ...................................... SUCCESS [ 51.217 s]
-[INFO] atf-junit .......................................... SUCCESS [02:46 min]
-[INFO] atf-shop ........................................... SUCCESS [ 17.503 s]
-[INFO] atf-rag ............................................ SUCCESS [ 42.113 s]
-[INFO] atf-tests .......................................... SUCCESS [  4.951 s]
-[INFO] atf-governance ..................................... SUCCESS [01:18 min]
+[INFO] ATF ................................................ SUCCESS [  3.000 s]
+[INFO] atf-core ........................................... SUCCESS [ 43.173 s]
+[INFO] atf-api ............................................ SUCCESS [ 24.856 s]
+[INFO] atf-ui ............................................. SUCCESS [ 42.789 s]
+[INFO] atf-playwright ..................................... SUCCESS [ 27.763 s]
+[INFO] atf-selenium ....................................... SUCCESS [ 31.072 s]
+[INFO] atf-reporting ...................................... SUCCESS [01:19 min]
+[INFO] atf-junit .......................................... SUCCESS [01:41 min]
+[INFO] atf-shop ........................................... SUCCESS [ 22.233 s]
+[INFO] atf-rag ............................................ SUCCESS [ 54.593 s]
+[INFO] atf-governance ..................................... SUCCESS [02:33 min]
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------
-[INFO] Total time:  07:37 min
-[INFO] Finished at: 2026-12-02T12:17:57+02:00
+[INFO] Total time:  09:46 min
+[INFO] Finished at: 2026-12-02T14:06:10+02:00
 [INFO] ------------------------------------------------------------------------
