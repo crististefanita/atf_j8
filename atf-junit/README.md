@@ -1,11 +1,11 @@
 # JUnit lifecycle adapter
 
 The inherited Jupiter extension starts a fresh browser for each invocation,
-publishes auditable comparisons and closes the class report after cleanup.
+publishes auditable comparisons and closes one engine-selection report after all invocations.
 
 ```mermaid
 flowchart LR
-    Class["JUnit test class"] --> Setup["Acquire invocation"]
+    Class["JUnit engine selection"] --> Setup["Acquire invocation"]
     Setup --> Test["Business comparisons"]
     Test --> Cleanup["Release browser"]
     Cleanup --> Report["Inspect Extent HTML"]
@@ -14,7 +14,7 @@ flowchart LR
 <details>
 <summary>Legend — lifecycle and proof</summary>
 
-- Arrows show per-invocation setup, business comparisons, cleanup and class report closure.
+- Arrows show per-invocation setup, business comparisons, cleanup and selection report closure.
 - Jupiter owns the native outcome; Reporting checks the original artifact against its source inventory.
 - Successful release cannot erase a failed body or a missing comparison.
 
@@ -48,6 +48,12 @@ failure still rejects an aborted invocation. A disabled test allocates no resour
 mvn -B -ntp -pl atf-junit -am verify
 ```
 
-See [testing](../docs/Testing.md) for the application profile and native evidence.
+See [testing](../docs/testing/README.md) for the application profile and native evidence.
 
 </details>
+
+## Selection ownership and measured costs
+
+One native selection uses one sequential JVM and one report session. The Jupiter root store closes that session after every class has completed; each invocation still acquires and releases its own browser. Configuration stays immutable throughout the selection.
+
+The adjacent lifecycle.json records monotonic acquisition, preparation, release and report publication costs. Keep this diagnostic outside the published HTML catalog. A failed operation retains its native cause; a timing measurement never turns it into success.

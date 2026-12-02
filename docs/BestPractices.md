@@ -2,7 +2,7 @@
 
 Write for the reader's decision, then prove the contract at its owner. This guide
 owns authoring practices; [governance](Governance.md) maps executable rules,
-[testing](Testing.md) owns selection and [reporting](Reporting.md) owns evidence.
+[testing](testing/README.md) owns selection and [reporting](Reporting.md) owns evidence.
 
 ## A useful first screen
 

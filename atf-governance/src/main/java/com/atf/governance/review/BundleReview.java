@@ -64,17 +64,22 @@ public final class BundleReview {
             for (String finding : QualityReview.inspect(root, quality)) add(findings, "RAG-QUALITY", ReviewInputs.QUALITY, finding);
         }
         var engines = new HashSet<String>();
+        var inspectedHtml = new java.util.HashMap<String,List<String>>();
         var contracts = new java.util.HashMap<String,List<String>>();
         for (var engine : manifest.path("engines")) {
             String name = engine.path("engine").asText();
             if (!List.of("playwright", "selenium").contains(name) || !engines.add(name))
                 add(findings, "RAG-ENGINE", name, "Retain one unambiguous selection for each real engine.");
-            if (currentSource) inspectExecution(root, bundle, hashes, name, engine, manifest.path("sourceInputs"), contract, findings);
+            if (currentSource) {
+                inspectExecution(root, bundle, hashes, name, engine, manifest.path("sourceInputs"), contract, findings);
+                inspectSelection(bundle, hashes, engine, contract, findings);
+            }
             var methods = new HashSet<String>();
             for (var invocation : engine.path("invocations")) {
-                inspectInvocation(bundle, hashes, name, invocation, methods, findings, currentSource, contract);
+                inspectInvocation(bundle, hashes, name, invocation, methods, findings, currentSource, contract, inspectedHtml);
                 var audit = JsonEvidence.read(Files.readString(EvidenceFiles.resolve(bundle, invocation.path("audit").asText())));
                 String identity = invocation.path("testClass").asText() + '#' + invocation.path("method").asText();
+                audit = invocationAudit(audit, invocation);
                 var signature = EngineParity.signature(audit, contract.parity()); var previous = contracts.putIfAbsent(identity, signature);
                 if (previous != null && !previous.equals(signature)) add(findings, "RAG-PARITY", identity,
                         "Keep checkpoint order, UI/API ownership and independent expected values equivalent across engines; generated ids stay local.");
@@ -94,7 +99,7 @@ public final class BundleReview {
         if (!render.path("method").asText().equals("TAB_MCP")) add(findings, "RAG-RENDER-METHOD", "render-review.json", "Use actual TAB MCP measurements, not inferred CSS strings.");
         var selected = new HashSet<String>(); var reviewed = new HashSet<String>();
         for (var engine : manifest.path("engines")) for (var invocation : engine.path("invocations")) {
-            String html = invocation.path("html").asText(); selected.add(html);
+            String html = invocation.path("html").asText(); if (!selected.add(html)) continue;
             var matches = new ArrayList<JsonNode>();
             for (var item : render.path("reports")) if (item.path("html").asText().equals(html)) matches.add(item);
             if (matches.size() != 1) { add(findings, "RAG-RENDER-SELECTION", html, "Retain one review for this exact native invocation."); continue; }
@@ -103,6 +108,7 @@ public final class BundleReview {
                 add(findings, "RAG-RENDER-HASH", html, "Review the original selected HTML; another run cannot supply its geometry.");
             var audit = JsonEvidence.read(Files.readString(EvidenceFiles.resolve(bundle, invocation.path("audit").asText())));
             findings.addAll(RenderingReview.inspect(item, audit));
+            findings.addAll(RenderingReview.inspectReadingBudget(item));
             findings.addAll(RenderingReview.inspectCaptures(bundle, item, audit));
         }
         for (var item : render.path("reports")) if (!reviewed.add(item.path("html").asText()))
@@ -130,22 +136,50 @@ public final class BundleReview {
         }
         var execution = JsonEvidence.read(Files.readString(EvidenceFiles.resolve(bundle, path)));
         if (!execution.path("Engine").asText().equals(engine) || execution.path("ExitCode").asInt(-1) != 0
-                || execution.path("Attempts").size() != contract.scenarios().size())
+                || execution.path("Attempts").size() != 1 || execution.path("Attempts").path(0).path("ExitCode").asInt(-1) != 0)
             add(findings, "RAG-EXECUTION", path, "Retain the complete successful engine selection with its actual committed baseline.");
         for (String difference : PinnedSource.differences(root, execution.path("SourceCommit").asText(), ExecutionInputs.forEngine(inputs, engine)))
             add(findings, "RAG-EXECUTION-BASELINE", difference, "Requalify changed execution owners; a different engine receipt cannot borrow the reviewed source baseline.");
     }
 
+    private static void inspectSelection(Path bundle, JsonNode hashes, JsonNode selection, ReviewContract contract, List<Finding> findings) throws Exception {
+        var html = new HashSet<String>(); var audits = new HashSet<String>();
+        for (var invocation : selection.path("invocations")) {
+            html.add(invocation.path("html").asText()); audits.add(invocation.path("audit").asText());
+        }
+        if (html.size() != 1 || audits.size() != 1) {
+            add(findings, "RAG-ENGINE-REPORT", selection.path("engine").asText(), "Run the complete existing selection once per engine and retain its single original report and audit."); return;
+        }
+        String lifecycle = selection.path("lifecycle").asText();
+        if (!hashes.has(lifecycle)) { add(findings, "RAG-LIFECYCLE", lifecycle, "Bind the original monotonic lifecycle receipt."); return; }
+        var audit = JsonEvidence.read(Files.readString(EvidenceFiles.resolve(bundle, audits.iterator().next())));
+        var timings = JsonEvidence.read(Files.readString(EvidenceFiles.resolve(bundle, lifecycle)));
+        for (String finding : SelectionEvidenceRules.inspect(audit, timings, contract.scenarios().keySet()))
+            add(findings, "RAG-ENGINE-REPORT", lifecycle, finding);
+    }
+
     private static void inspectInvocation(Path bundle, JsonNode hashes, String engine, JsonNode item,
-                                          HashSet<String> methods, List<Finding> findings, boolean application, ReviewContract contract) throws Exception {
+                                          HashSet<String> methods, List<Finding> findings, boolean application, ReviewContract contract,
+                                          java.util.Map<String,List<String>> inspectedHtml) throws Exception {
         for (String key : List.of("html", "audit", "nativeXml")) if (!hashes.has(item.path(key).asText()))
             add(findings, "RAG-UNBOUND", key, "Bind the original HTML, audit projection and named native XML together.");
         var audit = JsonEvidence.read(Files.readString(EvidenceFiles.resolve(bundle, item.path("audit").asText())));
-        var sourceFindings = ReportEvidenceReview.inspect(EvidenceFiles.resolve(bundle, item.path("html").asText()), audit);
+        String htmlPath = item.path("html").asText();
+        String sourceKey = htmlPath + '|' + item.path("audit").asText();
+        var sourceFindings = inspectedHtml.get(sourceKey);
+        if (sourceFindings == null) {
+            sourceFindings = ReportEvidenceReview.inspect(EvidenceFiles.resolve(bundle, htmlPath), audit);
+            inspectedHtml.put(sourceKey, sourceFindings);
+        }
+        audit = invocationAudit(audit, item);
         if (application) {
             var observed = audit.path("cases").path(0);
             String identity = item.path("testClass").asText() + '#' + item.path("method").asText();
-            var published = ReportEvidenceReview.publishedContract(EvidenceFiles.resolve(bundle, item.path("html").asText()));
+            var published = inspectedHtml.get("published|" + htmlPath);
+            if (published == null) {
+                published = ReportEvidenceReview.publishedContract(EvidenceFiles.resolve(bundle, htmlPath));
+                inspectedHtml.put("published|" + htmlPath, published);
+            }
             for (String finding : EvidencePolicy.inspect(contract.scenarios().get(identity), published, audit, sourceFindings))
                 add(findings, "RAG-PUBLISHED-HTML", item.path("html").asText(), finding);
             for (var test : audit.path("cases")) for (var event : test.path("events"))
@@ -181,6 +215,16 @@ public final class BundleReview {
                 || !observed.path("outcome").asText().equals("PASS"))
             add(findings, "RAG-IDENTITY", method, "Match native class/method, engine and terminal audit outcome without duplicate selections.");
         if (observed.path("events").isEmpty()) add(findings, "RAG-EMPTY", method, "Retain source-authored business comparisons, not only a green runner result.");
+    }
+
+    static JsonNode invocationAudit(JsonNode audit, JsonNode invocation) {
+        var selected = ((com.fasterxml.jackson.databind.node.ObjectNode)audit).deepCopy();
+        var cases = selected.putArray("cases");
+        String type = invocation.path("testClass").asText(); type = type.substring(type.lastIndexOf('.') + 1);
+        for (var test : audit.path("cases"))
+            if (test.path("testClass").asText().equals(type) && test.path("method").equals(invocation.path("method")))
+                cases.add(test);
+        return selected;
     }
 
     private static void add(List<Finding> findings, String rule, String path, String hint) { findings.add(new Finding(rule, path, "Repair hint: " + hint)); }

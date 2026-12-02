@@ -142,8 +142,9 @@ public final class ProjectGovernanceTest {
     @Test public void documentationMapRoutesTheCurrentGuideInventoryWithoutRepeatingOwnership() throws Exception {
         Path root = RunConfiguration.findRoot();
         try (var files = Files.list(root.resolve("docs"))) {
-            var guides = files.filter(Files::isRegularFile).map(path -> path.getFileName().toString())
-                    .filter(name -> name.endsWith(".md") && !name.equals("README.md")).sorted().toList();
+            var guides = files.filter(path -> Files.isRegularFile(path) || Files.isRegularFile(path.resolve("README.md")))
+                    .map(path -> path.getFileName().toString() + (Files.isDirectory(path) ? "/README.md" : ""))
+                    .filter(name -> name.endsWith(".md") && !name.equals("README.md") && !name.equals("feedback/README.md")).sorted().toList();
             var findings = TechnologyRules.readingRoutes(Files.readString(root.resolve("README.md")),
                     Files.readString(root.resolve("docs/README.md")), guides);
             Assertions.assertTrue(findings.isEmpty(), findings.toString());

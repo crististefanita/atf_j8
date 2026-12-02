@@ -42,6 +42,6 @@ flowchart LR
 mvn -B -ntp -pl atf-core -am test
 ```
 
-Use [Testing](../docs/Testing.md) for browser opt-in, initialization and evidence.
+Use [Testing](../docs/testing/README.md) for browser opt-in, initialization and evidence.
 
 </details>

@@ -44,22 +44,22 @@ public final class OwnershipRulesTest {
 
     @Test public void reportCatalogRejectsAuxiliaryFilesAndEmptyFoldersAndAcceptsTheirRemoval() throws Exception {
         write("artifacts/README.md"); write("artifacts/releases/README.md");
-        String release = "artifacts/releases/20261202-120000-owned/"; write(release + "README.md");
-        for (String engine : List.of("selenium", "playwright")) write(release + engine + "/CaseIT/extent-report.html");
+        String release = "artifacts/releases/20261202-120000/"; write(release + "README.md");
+        for (String engine : List.of("selenium", "playwright")) write(release + engine + "/extent-report.html");
         Assertions.assertTrue(ReportCatalogRules.inspect(root, Set.of("CaseIT")).isEmpty());
         Path json = write(release + "release.json"); Path folder = Files.createDirectories(root.resolve("artifacts/reports/verification"));
         var rejected = ReportCatalogRules.inspect(root, Set.of("CaseIT"));
         assertRule(rejected, "REPORT-CONTENT"); assertRule(rejected, "REPORT-FOLDER");
         Files.delete(json); Files.delete(folder); Files.delete(folder.getParent());
         Assertions.assertTrue(ReportCatalogRules.inspect(root, Set.of("CaseIT")).isEmpty());
-        Files.delete(root.resolve(release + "selenium/CaseIT/extent-report.html"));
+        Files.delete(root.resolve(release + "selenium/extent-report.html"));
         assertRule(ReportCatalogRules.inspect(root, Set.of("CaseIT")), "REPORT-MISSING");
     }
 
     @Test public void sameDayCohortsRequireARealUtcTimestampInsteadOfTopicAlphabeticalOrder() throws Exception {
         write("artifacts/README.md"); write("artifacts/releases/README.md");
-        String release = "artifacts/releases/20261202-143825-owned/"; write(release + "README.md");
-        for (String engine : List.of("selenium", "playwright")) write(release + engine + "/CaseIT/extent-report.html");
+        String release = "artifacts/releases/20261202-143825/"; write(release + "README.md");
+        for (String engine : List.of("selenium", "playwright")) write(release + engine + "/extent-report.html");
         Assertions.assertTrue(ReportCatalogRules.inspect(root, Set.of("CaseIT")).isEmpty());
         Path old = root.resolve(release), missingTime = old.resolveSibling("20261202-owned");
         Files.move(old, missingTime); assertRule(ReportCatalogRules.inspect(root, Set.of("CaseIT")), "REPORT-RELEASE-NAME");
@@ -70,11 +70,11 @@ public final class OwnershipRulesTest {
 
     @Test public void aSecondPublishedCohortMustBeArchivedBeforeTheFinalCatalogCanPass() throws Exception {
         write("artifacts/README.md"); write("artifacts/releases/README.md");
-        String first = "artifacts/releases/20261202-120000-final/";
-        String second = "artifacts/releases/20261202-130000-final/";
+        String first = "artifacts/releases/20261202-120000/";
+        String second = "artifacts/releases/20261202-130000/";
         for (String release : List.of(first, second)) {
             write(release + "README.md");
-            for (String engine : List.of("playwright", "selenium")) write(release + engine + "/CaseIT/extent-report.html");
+            for (String engine : List.of("playwright", "selenium")) write(release + engine + "/extent-report.html");
         }
         assertRule(ReportCatalogRules.inspect(root, Set.of("CaseIT")), "REPORT-RETENTION");
         java.nio.file.Files.move(root.resolve(first), root.resolve("external-history"));

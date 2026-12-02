@@ -37,7 +37,7 @@ The application settings are [project-relative](../config/practice-shop.properti
 
 </details>
 
-[Stages and controls](../atf-shop/README.md), [shared test sources](../atf-shop/src/test/java/com/atf/shop/ui) and [test strategy](Testing.md) provide the implementation routes.
+[Stages and controls](../atf-shop/README.md), [shared test sources](../atf-shop/src/test/java/com/atf/shop/ui) and [test strategy](testing/README.md) provide the implementation routes.
 
 The public demo may reset its data and invalidate the local account. Run explicit preparation immediately before each qualification; verify sign-in, preserve a stale file in diagnostics outside the project and prepare a replacement explicitly. Tests never silently recreate the account or replay mutations.
 

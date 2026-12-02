@@ -62,7 +62,7 @@ mvn -B -ntp -Pui -pl atf-shop -am '-Dui.engine=playwright' verify
 mvn -B -ntp -Pui -pl atf-shop -am '-Dui.engine=selenium' verify
 ```
 
-Use the [testing strategy](../docs/Testing.md) to choose the smallest proof layer.
+Use the [testing strategy](../docs/testing/README.md) to choose the smallest proof layer.
 Read original application HTML through the [report catalog](../artifacts/README.md).
 
 </details>

@@ -29,7 +29,7 @@ flowchart LR
 |---|---|---|
 | Understand composition | [Architecture](Architecture.md) | Dependency direction, lifecycle and evidence ownership |
 | Configure the framework | [Configuration](Configuration.md) | Public settings, validation and portable paths |
-| Select verification | [Testing](Testing.md) | Layers, existing scenarios and proof limits |
+| Select verification | [Testing](testing/README.md) | Layers, existing scenarios and proof limits |
 | Understand the application | [Practice Shop](PracticeShop.md) | Shared journeys, fixture preparation and UI/API scope |
 | Read an outcome | [Reporting](Reporting.md) | Checkpoints, original failures and rendered evidence |
 | Review with source context | [RAG](RAG.md) | Cited context, policy authority and evidence admission |

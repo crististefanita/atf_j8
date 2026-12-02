@@ -33,8 +33,8 @@ public final class ReportCatalogRules {
         for (String release : releases) {
             if (!validIdentifier(release)) add(findings, "REPORT-RELEASE-NAME", release, "Invalid dated identifier");
             expected.add("releases/" + release + "/README.md");
-            for (String engine : List.of("playwright", "selenium")) for (String scenario : scenarios)
-                expected.add("releases/" + release + '/' + engine + '/' + scenario + "/extent-report.html");
+            for (String engine : List.of("playwright", "selenium"))
+                expected.add("releases/" + release + '/' + engine + "/extent-report.html");
         }
         Path artifacts = root.resolve("artifacts"); var observed = new HashSet<String>();
         try (var paths = Files.walk(artifacts)) {
@@ -59,7 +59,7 @@ public final class ReportCatalogRules {
     }
 
     private static boolean validIdentifier(String release) {
-        if (!release.matches("[0-9]{8}-[0-9]{6}-[a-z][a-z0-9-]+")) return false;
+        if (!release.matches("[0-9]{8}-[0-9]{6}")) return false;
         try {
             var format = java.time.format.DateTimeFormatter.ofPattern("uuuuMMdd-HHmmss")
                     .withResolverStyle(java.time.format.ResolverStyle.STRICT);

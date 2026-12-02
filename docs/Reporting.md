@@ -93,7 +93,7 @@ Component controls inspect the original DOM, reject altered verdicts and verify
 action cardinality and collapsed state. Browser audits additionally check
 disclosure interaction, layout and external-resource independence.
 
-See [testing strategy](Testing.md), [architecture](Architecture.md) and the
+See [testing strategy](testing/README.md), [architecture](Architecture.md) and the
 [report catalog](../artifacts/README.md) for selection and retained proof.
 
 <details>
@@ -136,3 +136,7 @@ Absent observations retain empty cells and the rejected verdict in the report. T
 The published Reporting library fits flexible columns to the host while preserving time, result and headers. Targets over 64 characters use a closed disclosure with complete redacted, escaped text. Qualification requires every ACTION row, six columns and zero clipped cells; hiding overflow is not a repair.
 
 Governance reconciles actual TAB MCP geometry, the selected HTML hash and the audit action inventory. [RenderingReview](../atf-governance/src/main/java/com/atf/governance/review/RenderingReview.java) rejects a PASS badge with scrolling or incomplete coverage and names its owner and recheck command.
+
+At 1100 px the shared renderer reserves a compact 240 px scenario list and bounds repeated evidence padding. Actual admission requires a detail surface of at least 760 px, an Actions table of at least 600 px and cumulative evidence inset of at most 100 px. These measurements supplement complete row reconciliation; they do not justify hiding content.
+
+One original report covers the whole engine selection. Choose each named scenario in its navigation list; its checkpoints, comparisons and outcome remain independent. [Result interpretation](testing/Results.md) explains the reading order.

@@ -22,7 +22,7 @@ flowchart LR
 <details>
 <summary>References — retention and verification</summary>
 
-[Catalog rules](../atf-governance/src/main/java/com/atf/governance/evidence/ReportCatalogRules.java); [verification strategy](../docs/Testing.md); [review process](../docs/RAG.md).
+[Catalog rules](../atf-governance/src/main/java/com/atf/governance/evidence/ReportCatalogRules.java); [verification strategy](../docs/testing/README.md); [review process](../docs/RAG.md).
 
 </details>
 

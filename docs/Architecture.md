@@ -47,7 +47,7 @@ flowchart LR
     Browser --> Test["Run test"]
     Test --> Evidence["Publish comparisons"]
     Evidence --> Cleanup["Release resources"]
-    Cleanup --> Close["Close Extent"]
+    Cleanup --> Close["Close Extent after selection"]
 ```
 
 <details>
@@ -102,3 +102,5 @@ Application page helpers depend only on the neutral UI module. JUnit composition
 Shop stages own application routes and independent expectations. Providers observe the same browser traffic through a neutral journal; they never replay mutations. RAG retrieves cited source context; governance checks execution evidence. Neither is a runtime dependency of application tests.
 
 Shop owns reusable pages and validation in src/main, component controls and the six scenarios in src/test, while the review contract and all governance controls belong to atf-governance/contracts/shop. JUnit and providers are test-scoped dependencies; the reusable package does not export executable scenarios.
+
+Browser lifetime belongs to an invocation; report lifetime belongs to the complete engine selection. Sharing the report does not share browser state or business verdicts. The root-owned report closes even when individual classes fail.

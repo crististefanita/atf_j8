@@ -21,7 +21,7 @@ The [documentation map](docs/README.md) routes each question to one owner.
 | Your next question | Reading route |
 |---|---|
 | How is ATF composed? | [Module ownership](#module-ownership) and [architecture](docs/Architecture.md) |
-| Which checks should run? | [Testing strategy](docs/Testing.md) and [configuration](docs/Configuration.md) |
+| Which checks should run? | [Testing strategy](docs/testing/README.md) and [configuration](docs/Configuration.md) |
 | Why trust an outcome? | [Reporting contract](docs/Reporting.md) and [original artifacts](artifacts/README.md) |
 | How should a change be reviewed? | [Best practices](docs/BestPractices.md) and [governance](docs/Governance.md) |
 
@@ -72,11 +72,11 @@ evidence. Versions below follow the selected project and publication POMs.
 | JUnit | 5.13.4 | Invocation lifecycle and native outcomes | [JUnit](atf-junit/pom.xml) |
 | Playwright | 1.65.1 | SDK-driven desktop browser provider | [Playwright](atf-playwright/pom.xml) |
 | Selenium | 4.54.0 | WebDriver desktop browser provider | [Selenium](atf-selenium/pom.xml) |
-| Reporting | 1.0.0-j28 | Published evidence API and renderer composition | [Adapter](atf-reporting/pom.xml) |
-| ExtentReports | 5.1.2 | HTML rendering inside the selected publication | [Published POM](lib/atf-reporting-1.0.0-j28.pom) |
-| Jackson | 2.17.2 | Reporting YAML and evidence JSON | [Published POM](lib/atf-reporting-1.0.0-j28.pom) |
-| FreeMarker | 2.3.32 | Templates inside the published renderer | [Published POM](lib/atf-reporting-1.0.0-j28.pom) |
-| Jsoup | 1.23.2 | Original HTML inspection and component contracts | [Published POM](lib/atf-reporting-1.0.0-j28.pom) |
+| Reporting | 1.0.0-j29 | Published evidence API and renderer composition | [Adapter](atf-reporting/pom.xml) |
+| ExtentReports | 5.1.2 | HTML rendering inside the selected publication | [Published POM](lib/atf-reporting-1.0.0-j29.pom) |
+| Jackson | 2.17.2 | Reporting YAML and evidence JSON | [Published POM](lib/atf-reporting-1.0.0-j29.pom) |
+| FreeMarker | 2.3.32 | Templates inside the published renderer | [Published POM](lib/atf-reporting-1.0.0-j29.pom) |
+| Jsoup | 1.23.2 | Original HTML inspection and component contracts | [Published POM](lib/atf-reporting-1.0.0-j29.pom) |
 | Mermaid | Markdown | Architecture and evidence-flow diagrams | [Practices](docs/BestPractices.md) |
 
 Maven's installed runtime is environment-specific. Java 21 is the project's
@@ -124,7 +124,7 @@ mvn -B -ntp -Pui '-Dui.engine=selenium' verify
 ```
 
 Default checks exercise components and governance. The ui profile adds the six real
-browser scenarios. [Testing](docs/Testing.md) explains prerequisites and proof limits.
+browser scenarios. [Testing](docs/testing/README.md) explains prerequisites and proof limits.
 
 </details>
 

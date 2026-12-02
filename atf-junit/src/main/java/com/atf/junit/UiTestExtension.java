@@ -6,7 +6,6 @@ import com.atf.reporting.ReportCase;
 import com.atf.reporting.ReportRun;
 import com.atf.ui.UiActions;
 import com.atf.ui.UiEngine;
-import org.junit.jupiter.api.extension.AfterAllCallback;
 import org.junit.jupiter.api.extension.AfterEachCallback;
 import org.junit.jupiter.api.extension.BeforeAllCallback;
 import org.junit.jupiter.api.extension.BeforeEachCallback;
@@ -14,8 +13,8 @@ import org.junit.jupiter.api.extension.ExtensionContext;
 import org.junit.jupiter.api.parallel.ExecutionMode;
 import org.opentest4j.TestAbortedException;
 
-/** Publishes one report per test class and preserves native failures through resource release. */
-public final class UiTestExtension implements BeforeAllCallback, BeforeEachCallback, AfterEachCallback, AfterAllCallback {
+/** Publishes one report per engine selection and preserves each invocation's resource and verdict ownership. */
+public final class UiTestExtension implements BeforeAllCallback, BeforeEachCallback, AfterEachCallback {
     private static final ExtensionContext.Namespace OWNER = ExtensionContext.Namespace.create(UiTestExtension.class);
 
     @Override public void beforeAll(ExtensionContext context) { requireSequential(context); }
@@ -23,19 +22,27 @@ public final class UiTestExtension implements BeforeAllCallback, BeforeEachCallb
     @Override public void beforeEach(ExtensionContext context) {
         requireSequential(context);
         var test = (BaseUiTest) context.getRequiredTestInstance();
-        var owner = classContext(context);
+        var owner = context.getRoot();
         var holder = owner.getStore(OWNER).getOrComputeIfAbsent("run",
-                key -> new ClassRun(new ReportRun(RunConfiguration.load(), context.getRequiredTestClass().getSimpleName())), ClassRun.class);
+                key -> new SelectionRun(RunConfiguration.load()), SelectionRun.class);
         var run = holder.run;
+        if (!run.configuration().equals(RunConfiguration.load()))
+            throw new IllegalStateException("UI-SELECTION: Keep one immutable engine configuration for the whole native selection.");
         var report = run.openCase(context.getRequiredTestClass().getSimpleName(),
                 context.getRequiredTestClass().getPackageName(), context.getDisplayName(), context.getRequiredTestMethod().getName());
         var current = new Invocation(run.configuration(), report);
+        current.holder = holder;
+        current.identity = context.getRequiredTestClass().getName() + '#' + context.getRequiredTestMethod().getName();
         test.invocation = current;
         try {
-            current.engine = test.openEngine(current.configuration);
+            long acquisition = System.nanoTime();
+            try { current.engine = test.openEngine(current.configuration); }
+            finally { current.acquireNanos = System.nanoTime() - acquisition; }
             current.actions = new UiActions(current.engine, report, current.configuration.timeout());
             report.beginSetup(current.engine.description());
-            test.prepareScenario();
+            long preparation = System.nanoTime();
+            try { test.prepareScenario(); }
+            finally { current.prepareNanos = System.nanoTime() - preparation; }
             report.ready();
         } catch (RuntimeException | Error failure) {
             Throwable primary = failure instanceof TestAbortedException
@@ -71,12 +78,14 @@ public final class UiTestExtension implements BeforeAllCallback, BeforeEachCallb
             try { current.report.beginCleanup(primary != null ? Outcome.FAIL : aborted ? Outcome.SKIP : Outcome.PASS); }
             catch (RuntimeException | Error failure) { primary = preserve(primary, failure); }
             boolean released = false;
+            long release = System.nanoTime();
             if (current.engine != null) try { current.engine.close(); released = true; }
             catch (RuntimeException | Error failure) {
                 primary = preserve(primary, failure);
                 try { current.report.failure("Browser cleanup failed", failure, null); }
                 catch (RuntimeException | Error diagnostic) { preserve(primary, diagnostic); }
             }
+            current.releaseNanos = System.nanoTime() - release;
             if (released) try { current.report.released(current.configuration.engine().id()); }
             catch (RuntimeException | Error diagnostic) { primary = preserve(primary, diagnostic); }
             try {
@@ -87,20 +96,15 @@ public final class UiTestExtension implements BeforeAllCallback, BeforeEachCallb
         } finally {
             try { current.report.close(); }
             catch (RuntimeException | Error failure) { primary = preserve(primary, failure); }
-            finally { test.invocation = null; }
+            finally {
+                current.holder.timings.add(java.util.Map.of("identity", current.identity,
+                        "acquireMillis", current.acquireNanos / 1e6, "prepareMillis", current.prepareNanos / 1e6,
+                        "releaseMillis", current.releaseNanos / 1e6));
+                test.invocation = null;
+            }
         }
         // Jupiter already owns an existing cause. Only a new cleanup/contract failure is thrown here.
         if (primary != null && original == null) rethrow(primary);
-    }
-
-    @Override public void afterAll(ExtensionContext context) {
-        var holder = context.getStore(OWNER).remove("run", ClassRun.class);
-        if (holder != null) holder.close();
-    }
-
-    private static ExtensionContext classContext(ExtensionContext context) {
-        while (context.getTestMethod().isPresent()) context = context.getParent().orElseThrow();
-        return context;
     }
 
     private static void requireSequential(ExtensionContext context) {
@@ -125,11 +129,31 @@ public final class UiTestExtension implements BeforeAllCallback, BeforeEachCallb
         throw new IllegalStateException("UI cleanup failed", cause);
     }
 
-    private static final class ClassRun implements AutoCloseable {
+    private static final class SelectionRun implements AutoCloseable {
         final ReportRun run;
-        ClassRun(ReportRun run) { this.run = run; }
+        final java.util.List<java.util.Map<String,Object>> timings = new java.util.ArrayList<>();
+        final long openNanos;
+        SelectionRun(RunConfiguration configuration) {
+            long start = System.nanoTime();
+            run = new ReportRun(configuration, "Application acceptance");
+            openNanos = System.nanoTime() - start;
+        }
 
-        @Override public void close() { run.close(); }
+        @Override public void close() throws Exception {
+            long start = System.nanoTime();
+            Throwable primary = null;
+            try { run.close(); }
+            catch (RuntimeException | Error failure) { primary = failure; }
+            finally {
+                var receipt = java.util.Map.of("schemaVersion", 1, "engine", run.configuration().engine().id(),
+                        "clock", "System.nanoTime", "reportOpenMillis", openNanos / 1e6,
+                        "reportCloseMillis", (System.nanoTime() - start) / 1e6, "invocations", timings);
+                try { java.nio.file.Files.writeString(run.path().resolveSibling("lifecycle.json"),
+                        new com.fasterxml.jackson.databind.ObjectMapper().writeValueAsString(receipt) + "\n"); }
+                catch (Exception diagnostic) { primary = preserve(primary, diagnostic); }
+            }
+            if (primary != null) rethrow(primary);
+        }
     }
 
     static final class Invocation {
@@ -138,6 +162,9 @@ public final class UiTestExtension implements BeforeAllCallback, BeforeEachCallb
         UiEngine engine;
         UiActions actions;
         Throwable setupFailure;
+        SelectionRun holder;
+        String identity;
+        long acquireNanos, prepareNanos, releaseNanos;
         Invocation(RunConfiguration configuration, ReportCase report) { this.configuration = configuration; this.report = report; }
     }
 }

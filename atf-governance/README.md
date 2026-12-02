@@ -63,6 +63,6 @@ Current-source acceptance requires fresh execution of the existing selection, so
 mvn -B -ntp -pl atf-governance -am verify
 ```
 
-Use [Testing](../docs/Testing.md) for the existing application selection and [Best practices](../docs/BestPractices.md) for authoring.
+Use [Testing](../docs/testing/README.md) for the existing application selection and [Best practices](../docs/BestPractices.md) for authoring.
 
 </details>

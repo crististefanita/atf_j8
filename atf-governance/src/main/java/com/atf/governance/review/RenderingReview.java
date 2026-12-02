@@ -9,6 +9,18 @@ import java.util.List;
 public final class RenderingReview {
     private RenderingReview() { }
 
+    public static List<BundleReview.Finding> inspectReadingBudget(JsonNode review) {
+        var findings = new ArrayList<BundleReview.Finding>(); var reading = review.path("metrics").path("reading");
+        for (String field : List.of("detailWidth", "smallestActionWidth", "maxEvidenceInset")) {
+            var value = reading.path(field); double measured = value.asDouble(Double.NaN);
+            boolean bounded = field.equals("detailWidth") ? measured >= 760 : field.equals("smallestActionWidth") ? measured >= 600 : measured >= 0 && measured <= 100;
+            if (!value.isNumber() || !Double.isFinite(measured) || !bounded)
+                add(findings, "RAG-RENDER-READING", review.path("html").asText(), "Measure " + field
+                        + " in every visible scenario at 1100 px: detail at least 760 px, Actions at least 600 px and cumulative evidence inset at most 100 px. Preserve hierarchy and complete values in the shared renderer.");
+        }
+        return List.copyOf(findings);
+    }
+
     public static List<BundleReview.Finding> inspect(JsonNode review, JsonNode audit) {
         var findings = new ArrayList<BundleReview.Finding>();
         String path = review.path("html").asText("render-review.json");

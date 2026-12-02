@@ -1,0 +1,57 @@
+# Read outcomes and evidence
+
+A result answers a declared question within a proof boundary. Read the original cause, comparisons and observed context before deciding whether a change is acceptable.
+
+```mermaid
+flowchart LR
+    Question["Business question"] --> Oracle["Independent expectation"]
+    Oracle --> Observation["Observed UI / API"]
+    Observation --> Verdict["Native outcome"]
+    Verdict --> Review["Original Extent evidence"]
+    Review --> Decision["Accept · repair · investigate"]
+```
+
+<details>
+<summary>Legend — meaning and limits</summary>
+
+- An action shows what happened; a comparison decides whether the expectation was satisfied.
+- UI-only evidence establishes a UI claim. Passive API evidence adds correlated exchanges without replaying mutations.
+- A passed framework control does not establish that the deployed application passed.
+- A native result and its original report describe the same invocation; another run cannot fill an evidence gap.
+
+</details>
+
+<details>
+<summary>References — result ownership</summary>
+
+[Strategy](README.md); [reporting contract](../Reporting.md); [native lifecycle](../../atf-junit/README.md); [accepted originals](../../artifacts/README.md).
+
+</details>
+
+## Interpret the result
+
+| Observation | Meaning | Next decision |
+|---|---|---|
+| PASS | Owned comparisons and lifecycle completed successfully | Check the scope and original expected/observed values |
+| FAIL | A comparison, operation, setup or cleanup failed | Preserve the first cause and supporting diagnostics before repair |
+| SKIP | Explicit disabling or a native abort prevented acceptance | Explain the missing proof; do not promote it to a pass |
+| Governance refusal | Evidence, ownership or documentation violates a contract | Follow the rule's owner, repair hint and recheck command |
+| Negative component control | The expected defect was rejected and a real repair accepted | Read the enclosing native result, not an inner diagnostic badge |
+
+## Read one engine report
+
+| Reading step | What to establish |
+|---|---|
+| Choose the scenario | Business intent and the named native method |
+| Read GIVEN and WHEN | Setup context and actions performed by this invocation |
+| Inspect THEN | Independent expectations, observed values and comparison verdicts |
+| Open evidence | Complete targets, captures and correlated API comparisons where applicable |
+| Check RESULT and cleanup | Terminal outcome and successful release without a suppressed cause |
+
+One original Extent report groups the existing scenarios for each configured engine. This groups publication only: every invocation keeps its own browser, data, comparisons and terminal outcome. Both engines must support the same business propositions.
+
+## Keep claims current
+
+The [release catalog](../../artifacts/releases/README.md) owns the accepted reports. Source identities, native XML, lifecycle measurements and rendered-review receipts remain external. Counts and timings are run facts, not a permanent strategy: retrieve them from the qualified evidence when investigating a result.
+
+Compare engine selections by named methods and authored contracts. A new source digest, a clean document or an attractive report cannot replace a fresh execution when executable owners change.

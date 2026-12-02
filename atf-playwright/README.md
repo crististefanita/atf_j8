@@ -42,7 +42,7 @@ flowchart LR
 mvn -B -ntp -pl atf-playwright -am test
 ```
 
-Use [Testing](../docs/Testing.md) for browser opt-in, initialization and evidence.
+Use [Testing](../docs/testing/README.md) for browser opt-in, initialization and evidence.
 
 </details>
 
@@ -75,6 +75,6 @@ mvn -B -ntp -pl atf-playwright -am '-DskipTests' install
 mvn -B -ntp -f atf-playwright/pom.xml org.codehaus.mojo:exec-maven-plugin:3.5.0:java '-Dexec.mainClass=com.microsoft.playwright.CLI' '-Dexec.args=install chromium'
 ```
 
-Then run the selected layer's verification from [testing strategy](../docs/Testing.md).
+Then run the selected layer's verification from [testing strategy](../docs/testing/README.md).
 
 </details>
