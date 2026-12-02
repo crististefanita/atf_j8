@@ -35,7 +35,9 @@ public final class OwnershipRulesTest {
 
     @Test public void copiedGovernanceTypesCannotHideBehindAnApplicationNamespace() throws Exception {
         String path = "atf-shop/src/test/java/com/atf/shop/ReviewContract.java";
-        assertRule(BoundaryRules.inspect("atf-shop", path, "package com.atf.shop; class ReviewContract {}"), "GOVERNANCE-OWNER");
+        for (String type : List.of("ReviewContract", "GenericNamingRules", "MarkdownAnchors"))
+            assertRule(BoundaryRules.inspect("atf-shop", path.replace("ReviewContract", type),
+                    "package com.atf.shop; class " + type + " {}"), "GOVERNANCE-OWNER");
         Assertions.assertTrue(BoundaryRules.inspect("atf-shop", path.replace("ReviewContract", "ShopValidationTest"),
                 "package com.atf.shop; class ShopValidationTest {}").isEmpty());
     }

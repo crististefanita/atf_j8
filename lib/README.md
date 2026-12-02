@@ -28,3 +28,7 @@ J0 deține codul bibliotecii, testele și [feedback-ul](https://github.com/crist
 
 Manifestul stă doar în lib/library-provenance.json. Căile jar/pom din înregistrări
 rămân relative la rădăcina proiectului; mutarea păstrează octeții originali.
+
+## Guvernanță comună
+
+[Governance Kit](README.Governance.md) furnizează algoritmii portabili; [contractul](../docs/ATF_Governance_Library.md) descrie distribuirea și acceptanța locală.

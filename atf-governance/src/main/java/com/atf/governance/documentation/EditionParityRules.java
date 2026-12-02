@@ -1,7 +1,8 @@
 package com.atf.governance.documentation;
 
 import com.atf.governance.BoundaryRules;
-import com.atf.governance.MarkdownStructureRules;
+import atf.governance.markdown.MarkdownSource;
+import atf.governance.markdown.MermaidGraph;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Pattern;
@@ -23,51 +24,26 @@ public final class EditionParityRules {
     }
 
     private static Projection project(String text) {
+        var source = MarkdownSource.parse(text);
         var executable = new ArrayList<String>(); var graphs = new ArrayList<String>(); var structure = new ArrayList<String>();
-        var visible = new MarkdownStructureRules(); var body = new StringBuilder();
-        String fence = null, language = "";
-        for (String raw : text.replace("\r\n", "\n").lines().toList()) {
-            String line = fence == null ? visible.visible(raw) : raw;
-            var marker = Pattern.compile("^ {0,3}(`{3,}|~{3,})(.*)$").matcher(line);
-            if (fence != null) {
-                if (line.strip().matches(Pattern.quote(fence.substring(0, 1)) + "{" + fence.length() + ",}\\s*")) {
-                    if (language.equals("mermaid")) graphs.add(graph(body.toString()));
-                    else executable.add(language + '\n' + body);
-                    fence = null; body.setLength(0);
-                } else body.append(line).append('\n');
-            } else if (marker.matches()) { fence = marker.group(1); language = marker.group(2).strip(); }
-            else {
-                String plain = line.strip().replaceAll("`+[^`]*`+", "code");
-                var heading = Pattern.compile("^(#{1,6})\\s+").matcher(plain);
-                if (heading.find()) structure.add("heading:" + heading.group(1).length());
-                if (plain.startsWith("|") && plain.endsWith("|"))
-                    structure.add(table(plain));
-                var tag = Pattern.compile("(?i)</?(?:details|summary)\\b[^>]*>").matcher(plain);
-                while (tag.find()) structure.add(tag.group().replaceAll("\\s+", " ").toLowerCase(java.util.Locale.ROOT));
+        for (var block : source.blocks()) {
+            if (!block.closed()) executable.add("unclosed:" + block.language() + '\n' + block.body());
+            else if (block.language().equals("mermaid")) graphs.add(MermaidGraph.parse(block.body()).projection().toString());
+            else executable.add(block.language() + '\n' + block.body());
+        }
+        for (var line : source.lines()) {
+            String plain = MarkdownSource.maskInlineCode(line.text()).strip();
+            var heading = Pattern.compile("^(#{1,6})\\s+").matcher(plain);
+            if (heading.find()) structure.add("heading:" + heading.group(1).length());
+            if (plain.startsWith("|") && plain.endsWith("|")) {
+                var cells = MarkdownSource.tableCells(plain);
+                var numbers = cells.stream().map(String::strip).filter(cell -> cell.matches("[0-9]+(?:\\.[0-9]+)*")).toList();
+                structure.add("table:" + cells.size() + ':' + numbers);
             }
+            var tag = Pattern.compile("(?i)</?(?:details|summary)\\b[^>]*>").matcher(plain);
+            while (tag.find()) structure.add(tag.group().replaceAll("\\s+", " ").toLowerCase(java.util.Locale.ROOT));
         }
-        if (fence != null) executable.add("unclosed:" + language + '\n' + body);
         return new Projection(executable, graphs, structure);
-    }
-
-    private static String graph(String source) {
-        var result = new StringBuilder();
-        for (String line : source.lines().toList()) {
-            if (line.strip().startsWith("%%{")) result.append(line);
-            else result.append(line.replaceAll("\"(?:\\\\.|[^\"\\\\])*\"", "\"\"")
-                    .replaceAll("(?m)%%.*$", "").replaceAll("\\[[^\\]]*\\]", "[]")
-                    .replaceAll("\\{[^}]*\\}", "{}").replaceAll("\\([^)]*\\)", "()")
-                    .replaceAll("\\|[^|]*\\|", "||").replaceAll("-\\.\\s+[^\\n]*?\\s+\\.->", "-.->"));
-            result.append('\n');
-        }
-        return result.toString().replaceAll("\\s+", "");
-    }
-
-    private static String table(String row) {
-        String[] cells = row.replace("\\|", "").split("\\|", -1);
-        var numeric = new ArrayList<String>();
-        for (String cell : cells) if (cell.strip().matches("[0-9]+(?:\\.[0-9]+)*")) numeric.add(cell.strip());
-        return "table:" + (cells.length - 2) + ':' + numeric;
     }
 
     private record Projection(List<String> executable, List<String> graphs, List<String> structure) { }

@@ -20,6 +20,7 @@ să respingă intrarea modificată și să accepte corecția efectivă.
 | DOC-DIAGRAM-SIZE | Diagramele de flux explică o relație utilă | Folosește minimum trei noduri și o legendă pentru fiecare diagramă |
 | REPORT-AUDIT / REPORT-NAME | Dovezile Extent rămân trasabile de la evenimentul sursă la HTML-ul păstrat | Păstrează `GIVEN → WHEN → THEN → RESULT`, valorile așteptat/observat și numele explicit `extent-report.html`; repară împreună adaptorul și proba componentei |
 | DOC-FENCE | Exemplele rămân distincte de markup-ul activ | Închide blocurile de cod; tag-urile literale nu pot ascunde comenzi necolapsate |
+| RETAINED-REVIEW-INTEGRITY | Admiterea păstrată și fiecare fișier legat | Conservă auditul original al documentelor la calea arhivată declarată; nu rescrie hash-uri istorice |
 | DOC-PAIR / DOC-TRANSLATION | Corespondența documentelor EN/RO | Păstrează căile, comenzile și țintele în timp ce traduci explicațiile |
 | RUNNER-JUPITER / RUNNER-OWNER | Un singur runner și un adaptor cu limite clare | Folosește adnotări Jupiter; API-ul său rămâne în atf-junit, iar motoarele și launcher-ele în test |
 | IMPORT-EXPLICIT | Dependențe Java vizibile | Înlocuiește importurile wildcard cu tipurile folosite efectiv |
@@ -57,7 +58,7 @@ flowchart LR
 <summary>Referințe — implementare și controale negative</summary>
 
 [Reguli Java](../atf-governance/src/main/java/com/atf/governance/BoundaryRules.java);
-[Structură Markdown](../atf-governance/src/main/java/com/atf/governance/MarkdownStructureRules.java);
+[Structură Markdown](../atf-governance/src/main/java/com/atf/governance/DocumentationRules.java);
 [Probe de cod](../atf-governance/src/test/java/com/atf/governance/JavaGovernanceTest.java);
 [Probe de documentație](../atf-governance/src/test/java/com/atf/governance/DocumentationRulesTest.java).
 
@@ -164,7 +165,8 @@ dovezilor. Scannerul sursei verifică și comentariile în engleză în afara li
 
 ```powershell
 mvn -B -ntp -pl atf-governance -am verify
-java -cp atf-governance/target/classes com.atf.governance.TranslationRules '<english-root>' '<romanian-root>'
+$governanceClasspath = "atf-governance/target/classes$([IO.Path]::PathSeparator)lib/*"
+java -cp $governanceClasspath com.atf.governance.TranslationRules '<english-root>' '<romanian-root>'
 ```
 
 Folosește rădăcinile existente ale celor două ediții. Auditul respinge căile lipsă
@@ -189,3 +191,14 @@ Dovezile istorice se verifică față de blob-urile Git fixate, fără să fie d
 [Regulile explicațiilor diagramelor](../atf-governance/src/main/java/com/atf/governance/documentation/DiagramSupportRules.java) și [probele de respingere/reparare](../atf-governance/src/test/java/com/atf/governance/documentation/DiagramSupportRulesTest.java) resping legendele împrumutate, paragrafele decorative, exemplele ascunse și elementele prea lungi. Constatările indică documentul, regula, repararea și comanda de reverificare.
 
 REPORT-HISTORICAL-BASELINE verifică intrările declarate față de obiectele Git fixate, inclusiv după mutarea căilor live. Nu rescrie dovezile capturate și nu transformă o execuție istorică în acceptanță curentă.
+
+## Admiterea bibliotecii comune
+
+[Modulul de guvernanță](../atf-governance/README.md) păstrează politicile locale și identitățile Jupiter. Mecanica comună vine din perechea fixată; implementările parsării nu sunt copiate în consumator.
+
+- `GOV-ROOT` / `GOV-INVENTORY-EMPTY` / `GOV-SCOPE` refuză domeniul obligatoriu gol, lipsă sau necanonic.
+- `GOV-COVERAGE-MISSING` refuză regulile comune obligatorii care nu au fost executate.
+- `GOV-ORIGIN` și `GOV-NATIVE-DISCOVERY` cer JAR-ul real și toate identitățile native anterioare.
+- Bugetele rămân locale: legende de 2–5 puncte, maximum 200 de caractere, proză de 500 de caractere și un singur fork de 128–512 MiB.
+
+Dovezile originale de browser nu sunt resemnate. Controlul integrității istorice rămâne separat de refuzul acceptanței curente pentru deriva POM-ului rădăcină. Calificarea componentei comune și auditul perechii sunt dovezi curente cu domeniu propriu.

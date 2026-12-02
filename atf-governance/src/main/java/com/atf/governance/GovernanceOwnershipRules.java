@@ -12,7 +12,7 @@ public final class GovernanceOwnershipRules {
     public static boolean ownsType(String name) {
         return name.contains("Governance") || java.util.Set.of("ReviewContract", "ReviewInputs", "ExecutionInputs", "PinnedSource",
                 "BundleReview", "EvidencePolicy", "EngineParity", "ParityPolicy", "QualityReview", "ReleasePolicy", "RenderingReview",
-                "EvidenceFiles", "DocumentationReceiptReview", "BoundaryRules", "MavenRules", "TechnologyRules", "JavaStructureRules", "DocumentationRules",
+                "EvidenceFiles", "DocumentationReceiptReview", "GenericNamingRules", "MarkdownAnchors", "BoundaryRules", "MavenRules", "TechnologyRules", "JavaStructureRules", "DocumentationRules",
                 "MarkdownStructureRules", "TranslationRules", "FeedbackRules", "EditionParityRules", "DiagramSupportRules",
                 "EvidenceInputRules", "HistoricalEvidenceRules", "ReportCatalogRules").contains(name);
     }

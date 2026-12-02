@@ -1,26 +1,12 @@
 package com.atf.governance;
 
-import java.io.StringReader;
+import atf.governance.maven.MavenProject;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
-import javax.xml.parsers.DocumentBuilderFactory;
 import org.w3c.dom.Element;
-import org.xml.sax.InputSource;
 
 /** Checks declared production edges, including scopes that an import scan cannot observe. */
 public final class MavenRules {
-    private static final Map<String,List<String>> EDGES = Map.ofEntries(
-            Map.entry("atf-core", List.of()),
-            Map.entry("atf-api", List.of("atf-core")),
-            Map.entry("atf-ui", List.of("atf-core", "atf-api")),
-            Map.entry("atf-playwright", List.of("atf-ui")),
-            Map.entry("atf-selenium", List.of("atf-ui")),
-            Map.entry("atf-reporting", List.of("atf-core")),
-            Map.entry("atf-junit", List.of("atf-ui", "atf-reporting")),
-            Map.entry("atf-shop", List.of("atf-ui")),
-            Map.entry("atf-rag", List.of()),
-            Map.entry("atf-governance", List.of("atf-core", "atf-api", "atf-reporting", "atf-rag")));
     private MavenRules() { }
 
     public static List<BoundaryRules.Finding> runnerMemory(String xml) throws Exception {
@@ -33,10 +19,10 @@ public final class MavenRules {
         boolean bounded = limits.size() == 1;
         if (bounded) {
             String value = limits.getFirst().substring(4).replace("${atf.test.heap.max}", heap).toLowerCase(java.util.Locale.ROOT);
-            bounded = value.matches("[0-9]{1,6}m") && Long.parseLong(value.substring(0, value.length() - 1)) >= 128
-                    && Long.parseLong(value.substring(0, value.length() - 1)) <= 512;
+            bounded = value.matches("[0-9]{1,6}m") && Long.parseLong(value.substring(0, value.length() - 1)) >= ConsumerGovernancePolicy.HEAP_MINIMUM_MIB
+                    && Long.parseLong(value.substring(0, value.length() - 1)) <= ConsumerGovernancePolicy.HEAP_MAXIMUM_MIB;
         }
-        if (bounded && "1".equals(xpath.evaluate(expression + "/forkCount", document))) return List.of();
+        if (bounded && ConsumerGovernancePolicy.FORKS.equals(xpath.evaluate(expression + "/forkCount", document))) return List.of();
         return List.of(new BoundaryRules.Finding("JUNIT-MEMORY", "pom.xml", "Unbounded or competing test forks",
                 "Declare one effective -Xmx of 128m..512m and forkCount 1; retain the bounded shared JVM policy instead of relying on the machine default."));
     }
@@ -52,7 +38,7 @@ public final class MavenRules {
             String repair = null;
             if (group.equals("com.atf") && artifact.equals("atf-tests"))
                 repair = "Keep application tests and helpers with atf-shop; do not reintroduce a forwarding test module.";
-            if (group.equals("com.atf") && production && !EDGES.getOrDefault(module, List.of()).contains(artifact))
+            if (group.equals("com.atf") && production && !ConsumerGovernancePolicy.PRODUCTION_EDGES.getOrDefault(module, List.of()).contains(artifact))
                 repair = "Keep production dependencies within the documented owner graph; application helpers depend only on atf-ui.";
             if (group.equals("com.atf") && artifact.equals("atf-governance") && !module.equals("atf-governance"))
                 repair = "Keep governance as a downstream verification owner in every scope; move governance tests and helpers there instead of importing it from another module.";
@@ -66,6 +52,8 @@ public final class MavenRules {
                 repair = "Declare browser SDKs only at their provider; application tests select provider modules in test scope.";
             if (group.equals("atf.api") && artifact.equals("atf-reporting") && production && !module.equals("atf-reporting"))
                 repair = "Consume the renderer through atf-reporting; direct verification dependencies belong in test scope.";
+            if (group.equals("atf.api") && artifact.equals("atf-governance-kit") && !module.equals("atf-governance"))
+                repair = "Keep shared governance tooling in atf-governance; application runtime modules must not acquire verification engines.";
             if (repair != null) findings.add(new BoundaryRules.Finding("MAVEN-OWNER", module + "/pom.xml",
                     group + ':' + artifact + ':' + (scope.isEmpty() ? "compile" : scope), repair));
         }
@@ -101,11 +89,7 @@ public final class MavenRules {
     }
 
     static org.w3c.dom.Document model(String xml) throws Exception {
-        var factory = DocumentBuilderFactory.newInstance();
-        factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
-        factory.setFeature("http://xml.org/sax/features/external-general-entities", false);
-        factory.setFeature("http://xml.org/sax/features/external-parameter-entities", false);
-        return factory.newDocumentBuilder().parse(new InputSource(new StringReader(xml)));
+        return MavenProject.parseDocument(xml);
     }
 
     private static String child(Element parent, String tag) {

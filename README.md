@@ -140,3 +140,7 @@ revizuirea testelor și documentației.
 
 [Catalogul local](lib/README.md) leagă coordonatele, octeții și proveniența.
 ATF adaugă adaptoare proprii și consumă renderer-ul fără o copie a implementării.
+
+## Guvernanță reutilizabilă
+
+[Contractul bibliotecii](docs/ATF_Governance_Library.md) și [ghidul de integrare](lib/README.Governance.md) separă regulile comune de politicile locale. Wrapper-ele JUnit ale proiectului păstrează selecția, fixture-urile negative și cerințele suplimentare.
