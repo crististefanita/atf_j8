@@ -11,7 +11,7 @@ public final class RagReview {
 
     public static void main(String[] args) throws Exception {
         if (args.length < 2 || !args[0].equals("inputs") && args.length < 3)
-            throw new IllegalArgumentException("Use RagReview inputs <root>, retrieve <root> <question> or verify <root> <bundle>");
+            throw new IllegalArgumentException("Use RagReview inputs <root>, review-inputs <root> <bundle>, retrieve <root> <question> or verify <root> <bundle>");
         Path root = Path.of(args[1]).toAbsolutePath().normalize();
         if (args[0].equals("inputs")) {
             var inputs = new java.util.TreeMap<String,String>();
@@ -26,6 +26,8 @@ public final class RagReview {
             var result = BundleReview.review(root, Path.of(args[2]).toAbsolutePath().normalize(), true);
             System.out.println(JsonEvidence.write(result));
             if (!result.status().equals("PASS")) throw new IllegalStateException("RAG admission blocked; follow owned repair hints");
+        } else if (args[0].equals("review-inputs")) {
+            System.out.println(JsonEvidence.write(ReviewInputs.capture(root, Path.of(args[2]).toAbsolutePath().normalize())));
         } else throw new IllegalArgumentException("Unknown read-only RAG operation");
     }
 }

@@ -85,7 +85,7 @@ public final class ArtifactReleaseTest {
             selectedReports.add(invocation.path("html").asText());
         Assertions.assertEquals(selectedReports, reports,
                 "RENDER-SELECTION: Repair hint: review the exact retained native selection; unrelated HTML cannot substitute for a missing scenario.");
-        var pair = mapper.readTree(release.resolve("documentation-parity.json").toFile());
+        var pair = mapper.readTree(root.resolve(com.atf.rag.ReviewInputs.DOCUMENTATION).toFile());
         Assertions.assertEquals("TranslationRules", pair.path("tool").asText());
         Assertions.assertEquals(0, pair.path("exitCode").asInt(-1));
         Assertions.assertTrue(pair.path("output").asText().startsWith("PASSED:"));

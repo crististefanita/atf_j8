@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "scenarios": [
+    {
+      "testClass": "com.atf.tests.ui.CatalogUiIT",
+      "method": "selectedProductKeepsItsIdentityOnTheDetailPage",
+      "evidence": "UI_ONLY"
+    },
+    {
+      "testClass": "com.atf.tests.ui.shop.ShopPurchaseUiIT",
+      "method": "configuredGuestCanCompletePurchase",
+      "evidence": "UI_API"
+    },
+    {
+      "testClass": "com.atf.tests.ui.shop.ShopUiOnlyPurchaseUiIT",
+      "method": "configuredGuestCanCompletePurchaseWithUiEvidenceOnly",
+      "evidence": "UI_ONLY"
+    },
+    {
+      "testClass": "com.atf.tests.ui.shop.ShopSingleFlowUiIT",
+      "method": "configuredGuestCompletesOneUiOnlyFlow",
+      "evidence": "UI_ONLY"
+    },
+    {
+      "testClass": "com.atf.tests.ui.shop.ShopNewAccountUiIT",
+      "method": "newAccountCanCompletePurchase",
+      "evidence": "UI_API"
+    },
+    {
+      "testClass": "com.atf.tests.ui.shop.ShopAuthenticatedUiIT",
+      "method": "existingAccountCanCompletePurchase",
+      "evidence": "UI_API"
+    }
+  ],
+  "parity": {
+    "expectedValues": [
+      {
+        "owner": "API",
+        "comparison": "API product id",
+        "format": "ULID"
+      },
+      {
+        "owner": "API",
+        "comparison": "API selected product belongs to search",
+        "format": "ULID"
+      },
+      {
+        "owner": "API",
+        "comparison": "API cart request product",
+        "format": "ULID"
+      },
+      {
+        "owner": "API",
+        "comparison": "API cart contains configured line",
+        "format": "ULID"
+      },
+      {
+        "owner": "API",
+        "comparison": "API order uses active cart",
+        "format": "ULID"
+      },
+      {
+        "owner": "API",
+        "comparison": "UI/API invoice correlation",
+        "format": "PREFIXED_TOKEN",
+        "prefix": "INV-"
+      }
+    ],
+    "routeSegments": [
+      "products",
+      "carts"
+    ]
+  },
+  "supportingSources": [
+    "atf-tests/governance/reference-alignment.json"
+  ],
+  "executionConfiguration": [
+    "config/practice-shop.properties"
+  ]
+}

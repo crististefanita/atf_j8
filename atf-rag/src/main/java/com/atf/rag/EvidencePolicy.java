@@ -3,19 +3,14 @@ package com.atf.rag;
 import com.fasterxml.jackson.databind.JsonNode;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Set;
 
 /** Applies the named UI/API policy without inventing evidence for a UI-only invocation. */
 final class EvidencePolicy {
-    private static final Set<String> UI_ONLY = Set.of(
-            "CatalogUiIT#selectedProductKeepsItsIdentityOnTheDetailPage",
-            "ShopUiOnlyPurchaseUiIT#configuredGuestCanCompletePurchaseWithUiEvidenceOnly",
-            "ShopSingleFlowUiIT#configuredGuestCompletesOneUiOnlyFlow");
     private EvidencePolicy() { }
 
-    static List<String> inspect(String identity, List<String> published, JsonNode audit, List<String> sourceFindings) {
-        boolean known = BundleReview.METHODS.stream().anyMatch(method -> method.endsWith('.' + identity));
-        boolean uiOnly = UI_ONLY.contains(identity), hasApi = false, compared = false, invalidShape = false;
+    static List<String> inspect(ReviewContract.Mode mode, List<String> published, JsonNode audit, List<String> sourceFindings) {
+        boolean known = mode != null;
+        boolean uiOnly = mode == ReviewContract.Mode.UI_ONLY, hasApi = false, compared = false, invalidShape = false;
         for (var test : audit.path("cases")) for (var event : test.path("events")) {
             hasApi |= !event.path("exchanges").isEmpty();
             compared |= event.path("kind").asText().equals("VALIDATION") && event.path("comparisons").isArray() && !event.path("comparisons").isEmpty();

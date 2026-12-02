@@ -48,3 +48,5 @@ Vezi [Testare](../docs/Testing.md) pentru selecția browser-ului, inițializare 
 </details>
 
 Profilul ui selectează catalogul și cele cinci scenarii de cumpărare. Pregătește contul existent conform [contractului scenariilor](../docs/PracticeShop.md). [Revizia RAG](../docs/RAG.md) evaluează calitatea RAG și ATF independent de verdictele testelor.
+
+[Contractul de dovezi](governance/README.md) deține selecția și regulile UI/API ale reviziei; acestea nu aparțin algoritmului RAG comun.

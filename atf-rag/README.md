@@ -33,3 +33,15 @@ Săgețile arată intrările reviziei. Controalele nu certifică înțelegerea s
 | Revizia calității | Axe RAG și ATF cu citări și limite explicite | Evaluare consultativă; absența dovezilor nu devine PASS |
 
 [Controalele de componentă](src/test/java/com/atf/rag/RagContractTest.java) verifică căi nesigure, citări expirate, artefacte modificate, selecții incomplete și rotație necalificată.
+
+## Limita politicii aplicației
+
+[Contractul aplicației](../atf-tests/governance/README.md) deține identitățile metodelor, politicile UI/API și regulile identităților generate. Selectorul este config/review-policy.json. Revizia leagă selectorul, contractul și referințele de octeții lor comiși; manifestul nu își poate alege singur autoritatea.
+
+| Intrare | Responsabil | Consecința schimbării |
+|---|---|---|
+| Java executat, resursele furnizorilor și configurația publică | Aplicație | Recalifică selecția motorului afectat |
+| Cohortă, politici și reguli ale identificatorilor | Guvernanța aplicației | Rulează controalele de componentă și emite o revizie nouă |
+| HTML, audit și XML nativ originale | Execuția păstrată | Păstrează octeții și versiunea sursă originale |
+
+[Controalele politicii](src/test/java/com/atf/rag/ReviewContractTest.java) califică și un vocabular al altei aplicații. Comparațiile rămân exacte dacă o regulă deținută nu le declară precis responsabilul și eticheta.

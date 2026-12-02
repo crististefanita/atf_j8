@@ -34,16 +34,21 @@ public final class SourceRetrieval {
     }
 
     public static List<String> inventory(Path root) throws Exception {
+        var declared = new java.util.HashSet<String>();
+        if (Files.isRegularFile(root.resolve(ReviewContract.SELECTOR))) {
+            var policy = ReviewContract.load(root);
+            declared.addAll(policy.inputs().keySet()); declared.addAll(policy.configurationFiles());
+        }
         try (var files = Files.walk(root)) {
             return files.filter(Files::isRegularFile).map(root::relativize).map(Path::toString)
-                    .map(path -> path.replace('\\', '/')).filter(SourceRetrieval::owned).sorted().toList();
+                    .map(path -> path.replace('\\', '/')).filter(path -> owned(path) || declared.contains(path)).sorted().toList();
         }
     }
 
     private static boolean owned(String path) {
         if (path.contains("/target/") || path.startsWith(".git/") || path.startsWith("artifacts/")
                 || path.contains(".local.") || path.startsWith("config/") && !path.equals("config/atf.properties")
-                && !path.equals("config/atf.yaml") && !path.equals("config/practice-shop.properties")) return false;
+                && !path.equals("config/atf.yaml")) return false;
         return path.equals("README.md") || path.equals("pom.xml") || path.startsWith("docs/") && path.endsWith(".md")
                 || path.startsWith("atf-") && (path.contains("/src/") && path.endsWith(".java")
                 || path.endsWith("/pom.xml") || path.endsWith("/README.md")) || path.startsWith("config/");

@@ -78,3 +78,25 @@ Geometria folosește pixeli CSS cu o toleranță de rotunjire de cel mult un pix
 Aceste controale resping dovezile incomplete; nu stabilesc completitudinea estetică
 sau business. Constatările indică [responsabilul raportării](Reporting.md#actions-readability)
 și comanda care verifică din nou contractul afectat.
+
+## Intrările reviziei și dovada execuției
+
+| Artefact | Ce fixează | Limită |
+|---|---|---|
+| release.json | Octeții și intrările execuției originale | Nu este rescris pentru o regulă nouă de revizie |
+| artifacts/reports/review-inputs.json | Manifestul exact, commit-ul și hash-urile politicii curente | Nu dovedește o execuție nouă a aplicației |
+| artifacts/reports/documentation-parity.json | Documentația EN/RO actuală | Înregistrarea istorică din release rămâne originală |
+| artifacts/reports/quality-review.json | Evaluarea curentă și citările actuale | Note consultative, distincte de verdictele native |
+
+[Contractul deținut de aplicație](../atf-tests/governance/README.md) este citit separat de inventarul executabil. O politică modificată trebuie comisă și verificată înaintea admiterii. Schimbarea oracolului sau a politicii nu poate împrumuta hash-ul unei revizii anterioare.
+
+<details>
+<summary>Capturarea intrărilor reviziei</summary>
+
+```powershell
+mvn -B -ntp -f atf-rag/pom.xml org.codehaus.mojo:exec-maven-plugin:3.5.0:java '-Dexec.mainClass=com.atf.rag.RagReview' '-Dexec.args=review-inputs . artifacts/releases/current-release'
+```
+
+Înlocuiește current-release cu identificatorul păstrat. Salvează JSON-ul returnat în artifacts/reports/review-inputs.json după verificarea commit-ului. Această comandă nu execută teste și nu schimbă release-ul.
+
+</details>
