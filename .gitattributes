@@ -5,3 +5,11 @@
 lib/*.pom -text whitespace=cr-at-eol
 # Published Extent originals remain byte-exact; navigation follows portable LF.
 artifacts/releases/**/extent-report.html -text -whitespace
+
+lib/*.jar -text
+
+lib/*.pom -text
+
+lib/*.zip -text
+
+lib/*-tools-loader.mjs -text

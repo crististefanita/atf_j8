@@ -40,6 +40,14 @@ public final class OwnershipRulesTest {
                     "package com.atf.shop; class " + type + " {}"), "GOVERNANCE-OWNER");
         Assertions.assertTrue(BoundaryRules.inspect("atf-shop", path.replace("ReviewContract", "ShopValidationTest"),
                 "package com.atf.shop; class ShopValidationTest {}").isEmpty());
+        String oldType = GovernanceProfiles.legacy().catalog().typeNames().stream().sorted().findFirst().orElseThrow();
+        String copied = "package relocated; class " + oldType + " {}";
+        String copiedPath = "atf-governance/src/main/java/relocated/" + oldType + ".java";
+        assertRule(GovernanceOwnershipRules.inspectLegacy(copiedPath, copied, atf.governance.jvm.JavaSourceFacts.parse(copied)), "GOV-LEGACY-TYPE");
+        String repaired = "package com.atf.governance; class ProjectSpecificCheck {}";
+        Assertions.assertTrue(GovernanceOwnershipRules.inspectLegacy(copiedPath, repaired,
+                atf.governance.jvm.JavaSourceFacts.parse(repaired)).isEmpty(), "Delete the copied engine; retain only a targeted local extension or an admitted delegating facade.");
+
     }
 
     @Test public void reportCatalogRejectsAuxiliaryFilesAndEmptyFoldersAndAcceptsTheirRemoval() throws Exception {

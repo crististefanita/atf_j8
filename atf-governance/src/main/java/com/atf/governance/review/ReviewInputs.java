@@ -16,6 +16,7 @@ public final class ReviewInputs {
     private ReviewInputs() { }
 
     public static Map<String, Object> capture(Path root, Path bundle) throws Exception {
+        ExecutionInputs.requireCurrentOwners(root);
         var contract = ReviewContract.load(root);
         var command = new ProcessBuilder("git", "rev-parse", "HEAD").directory(root.toFile()).start();
         String commit = new String(command.getInputStream().readAllBytes(), java.nio.charset.StandardCharsets.UTF_8).strip();

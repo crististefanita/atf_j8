@@ -73,9 +73,13 @@ flowchart LR
 
 ## Responsabilitatea sursei și a artefactului
 
+Regulile pentru surse împart un singur JavaSourceContext admis în controlul nativ al inventarului. Profilul declară granițele proiectului; numele de compatibilitate apelează algoritmii comuni. Schimbarea namespace-ului nu poate ascunde motoare de guvernanță copiate.
+
 | Control | Limită executabilă | Reparație |
 |---|---|---|
 | JAVA-SYNTAX | Parsarea Java completă precede celelalte verificări ale sursei | Repară sintaxa; arborii parțiali nu pot califica sursa |
+| GOV-SOURCE-BATCH / GOV-LEGACY-TYPE | Un singur task de surse și un singur responsabil pentru algoritmii comuni | Restaurează delegarea comună; păstrează proba negativă cu motorul copiat și repararea efectivă |
+| RAG-OWNER-ROOT / REPORT-SOURCE-SCOPE | Responsabilii surselor și SPI există și conțin fișiere reale | Restaurează responsabilul lipsă; păstrează dovezile istorice și nu reduce profilul pentru a trece o captură nouă |
 | CODE-METHOD-SEPARATION | Declarațiile consecutive de metode sau constructori au o linie fizică goală | Păstrează documentația și anotările la declarația lor; liniile din comentarii nu furnizează separarea |
 | CODE-METHOD-SIZE / CODE-CLASS-SIZE | Declarațiile AST au maximum 100 / 320 de linii fizice | Separă responsabilitățile, păstrând oracolul și cauza erorii |
 | RUNNER-JUPITER / RUNNER-OWNER | Importurile și referințele complete respectă același responsabil | Păstrează API-ul Jupiter în adaptor; motoarele și launcher-ele rămân de componentă |

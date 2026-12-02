@@ -1,12 +1,13 @@
 # Guvernanță
 
-Acest modul deține toate ajutoarele de guvernanță la nivelul proiectului, politicile și testele de guvernanță adnotate. Verificarea comportamentului unei componente rămâne lângă componenta respectivă.
+Acest modul deține politica proiectului, adaptoarele subțiri și testele de guvernanță adnotate. Biblioteca comună fixată deține mecanismele reutilizabile. Comportamentul unei componente rămâne lângă componenta verificată.
 
 ```mermaid
 flowchart LR
     Source["Cod și documentație"] --> Rules["Reguli de guvernanță cu proprietar"]
     Context["Citări RAG"] --> Rules
     Proof["Dovezi externe de execuție"] --> Rules
+    Shared["Mecanisme comune fixate"] --> Rules
     Rules --> Finding["Constatare · proprietar · remediere"]
     Finding --> Decision["Remediere verificată și revizie"]
 ```
@@ -29,7 +30,7 @@ flowchart LR
 
 | Locație | Responsabilitate |
 |---|---|
-| src/main/java/com/atf/governance | Reguli reutilizabile pentru surse, dependențe și documentație |
+| src/main/java/com/atf/governance | Profiluri locale, diagnosticări stabile și adaptoare subțiri |
 | src/main/java/com/atf/governance/review | Admiterea dovezilor, surse fixate, paritate, retenție, randare și CLI-ul de revizie |
 | src/main/java/com/atf/governance/evidence | Catalogul de artefacte și proprietatea intrărilor originale |
 | src/test/java/com/atf/governance | Teste de guvernanță adnotate, date sintetice și probe negative/de remediere |
@@ -43,12 +44,19 @@ Wrapper-ele Jupiter păstrează descoperirea nativă. Publicația fixată execut
 
 | Responsabil | Contract |
 |---|---|
-| Biblioteca comună | Parsare Java/XML/Markdown, ancore, proiecția grafurilor, structură și admitere explicită |
+| Biblioteca comună | Analiză Java în lot, declarații Maven și verificări Markdown profilate |
+| Mecanisme comune pentru dovezi | Inventare canonice, surse Git cu limite și selecție de cohorte fără scriere |
 | Adaptoarele locale | Numele pachetelor, graful modulelor, limitele legendelor, limbile și indicii stabili |
 | Testele native | Identități existente, controale negative/reparări și calificarea JAR-ului încărcat |
 | Execuția aplicației | Pagini de domeniu, etape și valori independente de business |
 
 Domeniul obligatoriu gol, fișierele lipsă și regulile omise sunt refuzate. [Ghidul bibliotecii](../docs/ATF_Governance_Library.md) descrie granița publicației; [adoptarea](src/test/java/com/atf/governance/SharedGovernanceAdoptionTest.java) verifică perechea efectiv încărcată.
+
+Un singur JavaSourceContext admis furnizează toate verificările din controlul nativ al inventarului. Fațadele de compatibilitate deleagă motorului comun; un scanner copiat sub alt namespace este refuzat. Graful modulelor, responsabilii surselor, bugetele runner-ului, limbile și etichetele diagramelor rămân date locale explicite.
+
+Dovezile curente și istorice folosesc politici Git separate. Schimbarea unui document, POM sau responsabil nu transformă o dovadă veche în acceptanță curentă. Identitățile native originale, controalele negative și intrările reparate rămân în acest modul.
+
+[Profilul responsabililor sursei](src/main/java/com/atf/governance/evidence/SourceOwnerProfile.java) declară rădăcinile Java și SPI obligatorii. Captura curentă refuză responsabili lipsă sau goi înaintea unei dovezi noi. Operația verify-captured păstrează domeniul istoric și nu aplică populația curentă a responsabililor.
 
 ## Limita acceptanței
 

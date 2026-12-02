@@ -11,6 +11,8 @@ Biblioteca comună separă mecanismul de politică: o corecție a algoritmului s
 | Acceptanță | Intrări obligatorii și diagnostice cu hint-uri | Wrapper-e JUnit și selecție de suită |
 | Distribuire | JAR/POM identificat și ghid versionat | Integrarea și verificarea binarului încărcat |
 
+Publicația activă este `atf.api:atf-governance-kit:1.0.0-g2`, cu dependența neutră `atf.api:atf-core:1.0.0-c6`. Dovezile istorice păstrează versiunile și hash-urile originale.
+
 ## Fluxul de verificare
 
 ```mermaid
@@ -49,6 +51,17 @@ Acest proiect consumă binarul și păstrează wrapper-ele JUnit native. Sursele
 - Un wrapper poate adăuga verificări documentate. Nu poate elimina reguli obligatorii, ascunde încălcări sau transforma un inventar gol în succes.
 
 ## Distribuire și portabilitate
+
+Mecanismele reutilizabile și autoritatea au responsabili separați:
+
+| Mecanism | Execuție comună | Autoritate locală |
+|---|---|---|
+| Admiterea surselor | Un lot Java admis, spațiere și namespace-uri | Graful modulelor, responsabili SDK și limite pentru surse |
+| Documentație | Proiecție Markdown, suport pentru diagrame și schemă de feedback | Etichete, priorități, limbi și limitele legendelor |
+| Identitatea dovezilor | Inventare canonice exacte și citiri Git cu limite | Responsabili obligatorii și mod curent sau istoric |
+| Descoperire nativă | Identități obligatorii și verificarea publicației încărcate | Teste existente, intrări negative și reparări reale |
+
+Numele de compatibilitate rămân fațade subțiri. Redenumirea unei implementări copiate nu o transformă în politică locală; controlul comun al responsabilității verifică aceste surse prin același wrapper folosit de proba negativă.
 
 Perechile fizice din `lib/` și POM-urile publicate păstrează dependențele tranzitive. Bootstrap-ul rulează din rădăcina proiectului și folosește căi relative; nu cere checkout-uri vecine sau directoare personale.
 
