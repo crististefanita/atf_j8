@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="com.atf.governance.ArtifactReleaseTest" time="45.202" tests="2" errors="0" skipped="0" failures="0">
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="com.atf.governance.ArtifactReleaseTest" time="46.406" tests="2" errors="0" skipped="0" failures="0">
   <properties>
     <property name="java.specification.version" value="21"/>
     <property name="sun.cpu.isalist" value="amd64"/>
@@ -15,7 +15,7 @@
     <property name="sun.java.launcher" value="SUN_STANDARD"/>
     <property name="user.country" value="US"/>
     <property name="sun.boot.library.path" value="C:\tools\Java21\jdk-21.0.12.1+1\bin"/>
-    <property name="sun.java.command" value="C:\Users\Cristi\AppData\Local\Temp\surefire4629200274942539400\surefirebooter-20261202141653968_3.jar C:\Users\Cristi\AppData\Local\Temp\surefire4629200274942539400 2026-12-02T14-16-53_103-jvmRun1 surefire-20261202141653968_1tmp surefire_0-20261202141653968_2tmp"/>
+    <property name="sun.java.command" value="C:\Users\Cristi\AppData\Local\Temp\surefire13030612184018754873\surefirebooter-20261202170702739_3.jar C:\Users\Cristi\AppData\Local\Temp\surefire13030612184018754873 2026-12-02T17-07-01_938-jvmRun1 surefire-20261202170702739_1tmp surefire_0-20261202170702739_2tmp"/>
     <property name="jdk.debug" value="release"/>
     <property name="test" value="ArtifactReleaseTest"/>
     <property name="surefire.test.class.path" value="C:\work\j8\atf-ro\atf-governance\target\test-classes;C:\work\j8\atf-ro\atf-governance\target\classes;C:\work\j8\cache\maven\com\atf\atf-rag\1.0.0-SNAPSHOT\atf-rag-1.0.0-SNAPSHOT.jar;C:\work\j8\cache\maven\com\atf\atf-api\1.0.0-SNAPSHOT\atf-api-1.0.0-SNAPSHOT.jar;C:\work\j8\cache\maven\com\fasterxml\jackson\core\jackson-databind\2.17.2\jackson-databind-2.17.2.jar;C:\work\j8\cache\maven\com\fasterxml\jackson\core\jackson-annotations\2.17.2\jackson-annotations-2.17.2.jar;C:\work\j8\cache\maven\com\atf\atf-reporting\1.0.0-SNAPSHOT\atf-reporting-1.0.0-SNAPSHOT.jar;C:\work\j8\cache\maven\com\atf\atf-core\1.0.0-SNAPSHOT\atf-core-1.0.0-SNAPSHOT.jar;C:\work\j8\cache\maven\atf\api\atf-reporting\1.0.0-j28\atf-reporting-1.0.0-j28.jar;C:\work\j8\cache\maven\org\jsoup\jsoup\1.23.2\jsoup-1.23.2.jar;C:\work\j8\cache\maven\com\fasterxml\jackson\dataformat\jackson-dataformat-yaml\2.17.2\jackson-dataformat-yaml-2.17.2.jar;C:\work\j8\cache\maven\org\yaml\snakeyaml\2.2\snakeyaml-2.2.jar;C:\work\j8\cache\maven\com\fasterxml\jackson\core\jackson-core\2.17.2\jackson-core-2.17.2.jar;C:\work\j8\cache\maven\com\aventstack\extentreports\5.1.2\extentreports-5.1.2.jar;C:\work\j8\cache\maven\io\reactivex\rxjava3\rxjava\3.1.6\rxjava-3.1.6.jar;C:\work\j8\cache\maven\org\reactivestreams\reactive-streams\1.0.4\reactive-streams-1.0.4.jar;C:\work\j8\cache\maven\org\projectlombok\lombok\1.18.26\lombok-1.18.26.jar;C:\work\j8\cache\maven\com\google\code\gson\gson\2.10.1\gson-2.10.1.jar;C:\work\j8\cache\maven\org\freemarker\freemarker\2.3.32\freemarker-2.3.32.jar;C:\work\j8\cache\maven\org\junit\jupiter\junit-jupiter\5.13.4\junit-jupiter-5.13.4.jar;C:\work\j8\cache\maven\org\junit\jupiter\junit-jupiter-api\5.13.4\junit-jupiter-api-5.13.4.jar;C:\work\j8\cache\maven\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\work\j8\cache\maven\org\junit\platform\junit-platform-commons\1.13.4\junit-platform-commons-1.13.4.jar;C:\work\j8\cache\maven\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\work\j8\cache\maven\org\junit\jupiter\junit-jupiter-params\5.13.4\junit-jupiter-params-5.13.4.jar;C:\work\j8\cache\maven\org\junit\jupiter\junit-jupiter-engine\5.13.4\junit-jupiter-engine-5.13.4.jar;C:\work\j8\cache\maven\org\junit\platform\junit-platform-engine\1.13.4\junit-platform-engine-1.13.4.jar;"/>
@@ -31,7 +31,7 @@
     <property name="line.separator" value="&#10;"/>
     <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
     <property name="java.specification.name" value="Java Platform API Specification"/>
-    <property name="surefire.real.class.path" value="C:\Users\Cristi\AppData\Local\Temp\surefire4629200274942539400\surefirebooter-20261202141653968_3.jar"/>
+    <property name="surefire.real.class.path" value="C:\Users\Cristi\AppData\Local\Temp\surefire13030612184018754873\surefirebooter-20261202170702739_3.jar"/>
     <property name="user.script" value=""/>
     <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
     <property name="java.runtime.version" value="21.0.12.1+1-LTS"/>
@@ -62,6 +62,6 @@
     <property name="maven.repo.local" value="C:/work/j8/cache/maven"/>
     <property name="java.class.version" value="65.0"/>
   </properties>
-  <testcase name="onlyTheLatestTwoIdentifiedEvidenceReleasesRemain" classname="com.atf.governance.ArtifactReleaseTest" time="42.501"/>
-  <testcase name="renderingAndPairedDocumentationReviewsBindTheActualFiles" classname="com.atf.governance.ArtifactReleaseTest" time="1.47"/>
+  <testcase name="onlyTheLatestTwoIdentifiedEvidenceReleasesRemain" classname="com.atf.governance.ArtifactReleaseTest" time="44.809"/>
+  <testcase name="renderingAndPairedDocumentationReviewsBindTheActualFiles" classname="com.atf.governance.ArtifactReleaseTest" time="1.378"/>
 </testsuite>

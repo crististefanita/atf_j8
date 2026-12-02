@@ -5,12 +5,12 @@
   "Editions": [
     {
       "Edition": "en",
-      "SourceCommit": "03e543cc98d2c19269f44e29948be9de38e32769",
-      "StartedAt": "2026-12-02T11:55:57.5868782Z",
-      "FinishedAt": "2026-12-02T12:06:11.0824076Z",
+      "SourceCommit": "90ca34419404e13450614ec5a5438b2f9e569dde",
+      "StartedAt": "2026-12-02T14:45:34.8644252Z",
+      "FinishedAt": "2026-12-02T14:55:16.9833189Z",
       "Command": "mvn -o -B -ntp -Dmaven.repo.local=C:/work/j8/cache/maven clean verify",
       "ExitCode": 0,
-      "Tests": 137,
+      "Tests": 143,
       "Failures": 0,
       "Errors": 0,
       "Skipped": 0,
@@ -20,181 +20,187 @@
           "Path": "en/atf-api/TEST-com.atf.api.ApiEvidenceTest.xml",
           "Class": "com.atf.api.ApiEvidenceTest",
           "Tests": 5,
-          "Sha256": "9b0c8a127a1fe5ce3fe403dc6e4e16931faec1debbb0f67d762007b2701fb6dc"
+          "Sha256": "0ceccaab0970146cc2967459349f70654879ee9a49ba28d3d53fe0886d0ecf2e"
         },
         {
           "Path": "en/atf-core/TEST-com.atf.core.ConfigurationTest.xml",
           "Class": "com.atf.core.ConfigurationTest",
           "Tests": 7,
-          "Sha256": "178d36ec89b38a6fcb8b467c8249eeb4e3ef555e0f31c2cd19c0fd1b6606610b"
+          "Sha256": "aea2f565a3ff2cf980306a2fe3bb83ac31fdcea687fa1559f0ee244b17a746f3"
         },
         {
           "Path": "en/atf-governance/TEST-com.atf.governance.ApplicationAlignmentTest.xml",
           "Class": "com.atf.governance.ApplicationAlignmentTest",
           "Tests": 3,
-          "Sha256": "70db7d7cae2c49702af55a758ca23d63e5a9ff8f259d9991fbd5c3a2a3c48e0f"
+          "Sha256": "4a0da9ebff9ee1e794ef04fe888458d1014e674f34263b2dbbbc6e61f749efad"
         },
         {
           "Path": "en/atf-governance/TEST-com.atf.governance.ApplicationOwnershipRulesTest.xml",
           "Class": "com.atf.governance.ApplicationOwnershipRulesTest",
           "Tests": 3,
-          "Sha256": "f999ff0bc9b7bda26de643509cc3dd2a09e2715308544ccb6e35c4e4b158f0eb"
+          "Sha256": "5b96413253bf4d2c23b6ad5af820b78ea7d8a6b0013c0c29b9d40668ba23537d"
         },
         {
           "Path": "en/atf-governance/TEST-com.atf.governance.ArtifactReleaseTest.xml",
           "Class": "com.atf.governance.ArtifactReleaseTest",
           "Tests": 2,
-          "Sha256": "4348dbd6ca17d8b2750191d8cbec543307574acca99fa8c871691ea3d5e0005f"
+          "Sha256": "e15d85be4c234c4ea887c5c390c05ffdee425e67736c395a6da8ebb0ab48c9b5"
         },
         {
           "Path": "en/atf-governance/TEST-com.atf.governance.documentation.DiagramSupportRulesTest.xml",
           "Class": "com.atf.governance.documentation.DiagramSupportRulesTest",
           "Tests": 7,
-          "Sha256": "9959e6f56c176234c97976ebc596931a5f59ee93eeda7e62230e359407eb520b"
+          "Sha256": "a3f15cbcd00709dc91dab6449f48b12091a6f8e24f6d3b3ea32f80b5267a8e84"
         },
         {
           "Path": "en/atf-governance/TEST-com.atf.governance.documentation.EditionParityRulesTest.xml",
           "Class": "com.atf.governance.documentation.EditionParityRulesTest",
           "Tests": 4,
-          "Sha256": "97ab0464931eaf53e8ae84e3aeb9447afd579010ae851ee9b8b530cfea6b1612"
+          "Sha256": "7556296392ff8f27598b08755eb605dc91fc0f5e07661b408f779edf290ad3fb"
         },
         {
           "Path": "en/atf-governance/TEST-com.atf.governance.documentation.FeedbackRulesTest.xml",
           "Class": "com.atf.governance.documentation.FeedbackRulesTest",
           "Tests": 3,
-          "Sha256": "1b850a590012db98cbc1823344b409871ea907dfccd92eaa25e84fa4dce9501e"
+          "Sha256": "ced6965dce6fd4eb3cc93df64b350e2de289c9a9b7024a1cd7c1b2675946b56d"
         },
         {
           "Path": "en/atf-governance/TEST-com.atf.governance.documentation.MarkdownAnchorsTest.xml",
           "Class": "com.atf.governance.documentation.MarkdownAnchorsTest",
           "Tests": 3,
-          "Sha256": "b5598e1f0f675fbe074157572b45adc1995b117ab30d76c9e1bbe8054e618bab"
+          "Sha256": "c9c1f310f35117506cce8d0c1393cb5d6b2757bbcd1012b5b34e89ba3c138c95"
         },
         {
           "Path": "en/atf-governance/TEST-com.atf.governance.DocumentationRulesTest.xml",
           "Class": "com.atf.governance.DocumentationRulesTest",
           "Tests": 7,
-          "Sha256": "4bc273d5ff754edb592df5a5e46ee6ccaa9fd3acf1458141ce7c583badddb5df"
+          "Sha256": "fca9cbd81c5a12ae5aca335e00a57d60f9c9eaeb257652202b57a974df0bacfd"
         },
         {
           "Path": "en/atf-governance/TEST-com.atf.governance.evidence.EvidenceInputRulesTest.xml",
           "Class": "com.atf.governance.evidence.EvidenceInputRulesTest",
           "Tests": 4,
-          "Sha256": "172946a1f14c21f2fa7dcfdf39008a2c6c520bfe10a353d990b870dd9a8b40d6"
+          "Sha256": "1c20953ec52c36379354374d1088e937db5f0955a28ac21f06abbbfe253cb314"
         },
         {
           "Path": "en/atf-governance/TEST-com.atf.governance.evidence.HistoricalEvidenceRulesTest.xml",
           "Class": "com.atf.governance.evidence.HistoricalEvidenceRulesTest",
           "Tests": 3,
-          "Sha256": "93e2107e94a9e5b72380924716fe52ebe5a1a8e4af20bbe0bf1d73bd1ee85e2b"
+          "Sha256": "4e391981581bebe931cb665b01a2c2448d10732440a9fe9b40350b1da199480c"
         },
         {
           "Path": "en/atf-governance/TEST-com.atf.governance.GovernanceRulesTest.xml",
           "Class": "com.atf.governance.GovernanceRulesTest",
           "Tests": 9,
-          "Sha256": "30f75c81362c16c295380087adb88be56a926328da4a272f9c054c33ae384ae2"
+          "Sha256": "7c94bc8193748993e1fb421d5e9ff9a4a9f4c569cc813e883ba62509c8a1d1ce"
         },
         {
           "Path": "en/atf-governance/TEST-com.atf.governance.JavaGovernanceTest.xml",
           "Class": "com.atf.governance.JavaGovernanceTest",
           "Tests": 5,
-          "Sha256": "fff4924dc9c9a92b600118146818946ad051da5fbada97c7ef3d0bf971125043"
+          "Sha256": "036969c116c90dbda50ff974df9199177dbc59cbc453e6e3b8a88267bb4c43bb"
+        },
+        {
+          "Path": "en/atf-governance/TEST-com.atf.governance.JavaSeparationRulesTest.xml",
+          "Class": "com.atf.governance.JavaSeparationRulesTest",
+          "Tests": 6,
+          "Sha256": "b1f1e2077e2e879cffcd22e8516ec0ffef25f294bd046fbb8f50e89dc13913f8"
         },
         {
           "Path": "en/atf-governance/TEST-com.atf.governance.ProjectGovernanceTest.xml",
           "Class": "com.atf.governance.ProjectGovernanceTest",
           "Tests": 13,
-          "Sha256": "a632c388ced7d6b1c386f53899fecb46edf7bf43b165ed2cb842ed4c75ffb039"
+          "Sha256": "19ecdadcfbde82fef510e06386b8c4c1797aee311d2fecbfaa13f61b7cf1d2f3"
         },
         {
           "Path": "en/atf-governance/TEST-com.atf.governance.TechnologyRulesTest.xml",
           "Class": "com.atf.governance.TechnologyRulesTest",
           "Tests": 6,
-          "Sha256": "2722ce4019c237d320473870a9efc078c0c4aa737e80ba3c192afa50f3fe50da"
+          "Sha256": "c25d0fa4da143506f4b5d15ff98bb8a65c378674d53aa42f697ed01d8620544f"
         },
         {
           "Path": "en/atf-junit/TEST-com.atf.junit.JUnitAdapterTest.xml",
           "Class": "com.atf.junit.JUnitAdapterTest",
           "Tests": 11,
-          "Sha256": "42ccb88a74818d69ee5b463cd8c8be51f5c59759c62ad52e60dc9a8bd3f838a2"
+          "Sha256": "b992982fef940b1895a89bf2d9ffca707c95317dcbdba6d1c08b71da4d8fca06"
         },
         {
           "Path": "en/atf-playwright/TEST-com.atf.playwright.DurableTrafficTest.xml",
           "Class": "com.atf.playwright.DurableTrafficTest",
           "Tests": 1,
-          "Sha256": "347c70e8dc001288d2e9726b5abf98e1cee4b63d7eb1f7b837805a3e336019de"
+          "Sha256": "bf57d9edfa0d9022dc2b4109e62e362bf4f37a2aa9ae68e134380d6ee45a615a"
         },
         {
           "Path": "en/atf-playwright/TEST-com.atf.playwright.NavigationTrafficTest.xml",
           "Class": "com.atf.playwright.NavigationTrafficTest",
           "Tests": 2,
-          "Sha256": "c97d935162d221911e0d58d652902258ccdc279de0c48ba4e06beaee0bd07b45"
+          "Sha256": "9bd0b5c1e9487eb541509ee498df65c7c92fc1266c6f9b1e40c2e317f1e1cc8b"
         },
         {
           "Path": "en/atf-playwright/TEST-com.atf.playwright.ProviderTest.xml",
           "Class": "com.atf.playwright.ProviderTest",
           "Tests": 2,
-          "Sha256": "1e784977f4ae78fce42d744b5ee4564750166d5c46a5757ba3c8ccbba60b16dc"
+          "Sha256": "4c7509056c65d8667a01fcef325883973c911159b9b58809acac4076b6d01cf9"
         },
         {
           "Path": "en/atf-rag/TEST-com.atf.rag.RagCliTest.xml",
           "Class": "com.atf.rag.RagCliTest",
           "Tests": 2,
-          "Sha256": "b6f93935374ccaf337abccb5b5e826f13f212d9342aebccc98bb22fd668a3f0f"
+          "Sha256": "05544df8881de1f55fe639217fa52408ac01cc38ae494899ee390f9ffce3aca2"
         },
         {
           "Path": "en/atf-rag/TEST-com.atf.rag.RagContractTest.xml",
           "Class": "com.atf.rag.RagContractTest",
           "Tests": 8,
-          "Sha256": "d45ce114e146b070980a3e0b15d0de2fbbb839f5d49c010a6f3a96289a3db2cb"
+          "Sha256": "8c4a99724461339022d7a98e99ad4597246220457bf5bb9d3a2118a51d6c42d2"
         },
         {
           "Path": "en/atf-rag/TEST-com.atf.rag.RenderingReviewTest.xml",
           "Class": "com.atf.rag.RenderingReviewTest",
           "Tests": 2,
-          "Sha256": "63555b06f8b168701cded3f69b5434312883f3ecbbc59968e5310095ec773754"
+          "Sha256": "775423408e33ed94ed79066930dd58d5c302efec5e2b1fb815461a812d2dacc1"
         },
         {
           "Path": "en/atf-rag/TEST-com.atf.rag.ReviewContractTest.xml",
           "Class": "com.atf.rag.ReviewContractTest",
           "Tests": 6,
-          "Sha256": "0f79066924d25ea4c44b2110303f03c709d7c506a48db674c908fff5beaf89ee"
+          "Sha256": "f23213eed140c0f2da494c3ad1654edd67163a0d52c8433be1a93557af9032fa"
         },
         {
           "Path": "en/atf-reporting/TEST-com.atf.reporting.BrowserApiReportTest.xml",
           "Class": "com.atf.reporting.BrowserApiReportTest",
           "Tests": 2,
-          "Sha256": "8cea92c56cb71e2c2eb12bd101f930d45005171aad4bc6e0f31fd6318f3a3f4b"
+          "Sha256": "f4c586e98c8574381460c171133b9db247b7cc04df6af1547ed628192101c98e"
         },
         {
           "Path": "en/atf-reporting/TEST-com.atf.reporting.ReportAdapterTest.xml",
           "Class": "com.atf.reporting.ReportAdapterTest",
           "Tests": 4,
-          "Sha256": "7dae7aab3304246680f0606a9c9974e03a89167eff673a71cf426234df8397ec"
+          "Sha256": "6a08196f8ad5bcba6e36d3f1606f4cf996476e2f39aa0135fcc32eaec5d5b087"
         },
         {
           "Path": "en/atf-selenium/TEST-com.atf.selenium.ProviderTest.xml",
           "Class": "com.atf.selenium.ProviderTest",
           "Tests": 2,
-          "Sha256": "c80531d79cd095e1e0065f248b5617f6f455516c0a97dbdcef4ef26f56204c5e"
+          "Sha256": "9b8b875228d0008b7a3d6700b220a1cb79cb8868f363073b7bb93fa8cc88bdc9"
         },
         {
           "Path": "en/atf-shop/TEST-com.atf.shop.flow.AccountStageTest.xml",
           "Class": "com.atf.shop.flow.AccountStageTest",
           "Tests": 1,
-          "Sha256": "ea5499c87a8f4d58ec12aef1c216f3b485dfe2e6ff53e2db43919df069cd0a0e"
+          "Sha256": "b6a6370af55c1d2c7703a93217c4d84088808065e69c57378fe7ad13da1ffbae"
         },
         {
           "Path": "en/atf-shop/TEST-com.atf.shop.ShopContractTest.xml",
           "Class": "com.atf.shop.ShopContractTest",
           "Tests": 6,
-          "Sha256": "46fee0171b60eec71b215fc1701a270b9a5751bd83eb5e37e2fa55330a7b0d27"
+          "Sha256": "7e3dd2568004dbd4e627d2048c6a746c7bad445a6fde6ec99d9293e534c7401e"
         },
         {
           "Path": "en/atf-ui/TEST-com.atf.ui.UiContractTest.xml",
           "Class": "com.atf.ui.UiContractTest",
           "Tests": 4,
-          "Sha256": "f379e3c881763b992b8aa82b22b13bfd1130de1651979b2c8b30ec8024feaa48"
+          "Sha256": "45578bfaf117433f7ad37674b31c6df3deb38040ecde709960a45fcb80fcd3a9"
         }
       ],
       "Reports": [
@@ -232,12 +238,12 @@
     },
     {
       "Edition": "ro",
-      "SourceCommit": "d6dd5c14a48f9dea9f9a93697f9688deb8a111e5",
-      "StartedAt": "2026-12-02T12:06:11.3240118Z",
-      "FinishedAt": "2026-12-02T12:12:58.6096288Z",
+      "SourceCommit": "6510818bdf22b14fbc8940ad524c8010c42beaaf",
+      "StartedAt": "2026-12-02T14:55:17.1259778Z",
+      "FinishedAt": "2026-12-02T15:03:50.6932799Z",
       "Command": "mvn -o -B -ntp -Dmaven.repo.local=C:/work/j8/cache/maven clean verify",
       "ExitCode": 0,
-      "Tests": 137,
+      "Tests": 143,
       "Failures": 0,
       "Errors": 0,
       "Skipped": 0,
@@ -247,181 +253,187 @@
           "Path": "ro/atf-api/TEST-com.atf.api.ApiEvidenceTest.xml",
           "Class": "com.atf.api.ApiEvidenceTest",
           "Tests": 5,
-          "Sha256": "78dda02653c48f89ba881df643572854cffd12483106c5c9b60e4d2f1bc3af7b"
+          "Sha256": "c1ea3e7f688b31daf57c45a1fdeb8b1e59238a08820dd34fbd0f087849317e17"
         },
         {
           "Path": "ro/atf-core/TEST-com.atf.core.ConfigurationTest.xml",
           "Class": "com.atf.core.ConfigurationTest",
           "Tests": 7,
-          "Sha256": "235de03e9366497d3db2e888e02ac09dd57dc2cd66faf620f02d00d46579b67c"
+          "Sha256": "72e62165ca58067a931877c533421b049e4256edfb178f224ef095871f99cd52"
         },
         {
           "Path": "ro/atf-governance/TEST-com.atf.governance.ApplicationAlignmentTest.xml",
           "Class": "com.atf.governance.ApplicationAlignmentTest",
           "Tests": 3,
-          "Sha256": "0ec3ae2e5f682a183b76a89daf4a89869fa461800ee6f3cea204c55f67d7fcc0"
+          "Sha256": "62d9eede4807a8cda666e27599986b96b8e52e7c72163dddfa125cbc8500b150"
         },
         {
           "Path": "ro/atf-governance/TEST-com.atf.governance.ApplicationOwnershipRulesTest.xml",
           "Class": "com.atf.governance.ApplicationOwnershipRulesTest",
           "Tests": 3,
-          "Sha256": "07f638ae8de9d8772f7ae2e125ed38f8662fbd7a091fe07fee144ed2e0bf4dee"
+          "Sha256": "6d833ce8027e7a3c8c8f9be78b67429369073a815d90d70e233029acf90387cb"
         },
         {
           "Path": "ro/atf-governance/TEST-com.atf.governance.ArtifactReleaseTest.xml",
           "Class": "com.atf.governance.ArtifactReleaseTest",
           "Tests": 2,
-          "Sha256": "137fda5e6ec79a7040d1b64274cd171fba0f5ed457704ebd9df96e36465ff5eb"
+          "Sha256": "3a53ab04b7e4e2326845bcfc93378b044f3ed67116cebc1acedd0aa8bcd85d68"
         },
         {
           "Path": "ro/atf-governance/TEST-com.atf.governance.documentation.DiagramSupportRulesTest.xml",
           "Class": "com.atf.governance.documentation.DiagramSupportRulesTest",
           "Tests": 7,
-          "Sha256": "141b7cdab9cdb178517fba33c97be0f4ac2e7985693fb95e5401240071faa3e7"
+          "Sha256": "9420f799b79713a7d71c55a3934e25dc36027a532520f427d1ae047b433c6b75"
         },
         {
           "Path": "ro/atf-governance/TEST-com.atf.governance.documentation.EditionParityRulesTest.xml",
           "Class": "com.atf.governance.documentation.EditionParityRulesTest",
           "Tests": 4,
-          "Sha256": "c3296e17d45c74c998987b79cec4ed0b8adef4c80fc889b409caf1202a069e19"
+          "Sha256": "ac157ebf2becc22649493cd9b91aab4cb3d9ae4921df4c74e43c53fd00ecdb73"
         },
         {
           "Path": "ro/atf-governance/TEST-com.atf.governance.documentation.FeedbackRulesTest.xml",
           "Class": "com.atf.governance.documentation.FeedbackRulesTest",
           "Tests": 3,
-          "Sha256": "e298e68837f059e6ce06772ac3cd46be2da26cc50bdc614f89ba2518d590afbe"
+          "Sha256": "3bc586bba57600708a25d1eb697fd33d1a316b66b14c30ea5b848711b9faa92a"
         },
         {
           "Path": "ro/atf-governance/TEST-com.atf.governance.documentation.MarkdownAnchorsTest.xml",
           "Class": "com.atf.governance.documentation.MarkdownAnchorsTest",
           "Tests": 3,
-          "Sha256": "cf82c709f6a6147d4a7d27e304f945b6e83b472eae2eeb8902720e8c19290c90"
+          "Sha256": "563a3a35ea45c721b8d2eaef52f639f23746187b593740659548789ac94f3308"
         },
         {
           "Path": "ro/atf-governance/TEST-com.atf.governance.DocumentationRulesTest.xml",
           "Class": "com.atf.governance.DocumentationRulesTest",
           "Tests": 7,
-          "Sha256": "d7649d889e329a0e5c71d7881aae8c0497c672f75b0ee774decfb8b6eb8ba440"
+          "Sha256": "cd502d95dd19182dc4847457aa3179833d5bcdbf630e96561d7015324392371c"
         },
         {
           "Path": "ro/atf-governance/TEST-com.atf.governance.evidence.EvidenceInputRulesTest.xml",
           "Class": "com.atf.governance.evidence.EvidenceInputRulesTest",
           "Tests": 4,
-          "Sha256": "bcb4b32e2d5ae4be7e5b8ce3ab180c0824d70358da48533bf5d2bb1e886297f0"
+          "Sha256": "e386f8f7522629966bf3b86d8eb50a638c62ca3ff41cb6cf0825f7dee5e3b129"
         },
         {
           "Path": "ro/atf-governance/TEST-com.atf.governance.evidence.HistoricalEvidenceRulesTest.xml",
           "Class": "com.atf.governance.evidence.HistoricalEvidenceRulesTest",
           "Tests": 3,
-          "Sha256": "dfe1160faa5bf3f26f81d00076a8b1c5f8c5b50a78f68a48fc003d709af52f5c"
+          "Sha256": "fa652a3a5a31f8611f91e4d9c3958786b3a9573dfb0256555ab715b64986eba7"
         },
         {
           "Path": "ro/atf-governance/TEST-com.atf.governance.GovernanceRulesTest.xml",
           "Class": "com.atf.governance.GovernanceRulesTest",
           "Tests": 9,
-          "Sha256": "6371bdd52f679f3df9b1401e125d8cb743977e5f9dcae0f97ff9838c0e92a9c2"
+          "Sha256": "3ee14364658cb1f5e9b552b657c5c5b9d1882d8e49d59b0d628d4a0be600dc56"
         },
         {
           "Path": "ro/atf-governance/TEST-com.atf.governance.JavaGovernanceTest.xml",
           "Class": "com.atf.governance.JavaGovernanceTest",
           "Tests": 5,
-          "Sha256": "ef5e65e281982f11f6d1b831f95458eb17de065c72a9aceff317351f4d573c4f"
+          "Sha256": "a2d8885640b65012f5d2fc9d8da3a973a50e28de939b1f9dce202e7a277aca06"
+        },
+        {
+          "Path": "ro/atf-governance/TEST-com.atf.governance.JavaSeparationRulesTest.xml",
+          "Class": "com.atf.governance.JavaSeparationRulesTest",
+          "Tests": 6,
+          "Sha256": "e92b838a4a6d80ea24636535d42c6f3726a8400b08bde40d18748864bc9be3eb"
         },
         {
           "Path": "ro/atf-governance/TEST-com.atf.governance.ProjectGovernanceTest.xml",
           "Class": "com.atf.governance.ProjectGovernanceTest",
           "Tests": 13,
-          "Sha256": "eddeecc7182d061229a20a825751792858d522f4e599560196b53fa49af07445"
+          "Sha256": "a0db8fb91e9684981de3ff5d106dd403c3c9c61815ed941342a4168767ed1e2a"
         },
         {
           "Path": "ro/atf-governance/TEST-com.atf.governance.TechnologyRulesTest.xml",
           "Class": "com.atf.governance.TechnologyRulesTest",
           "Tests": 6,
-          "Sha256": "ea937df1495704b3bbd2cd3a5fc840b4225795c838da3ef1694f658546ca218e"
+          "Sha256": "c56c60e2c92c7ad2c9bae7b8e69da634631391e5a36fba6f3e38fab01793dbee"
         },
         {
           "Path": "ro/atf-junit/TEST-com.atf.junit.JUnitAdapterTest.xml",
           "Class": "com.atf.junit.JUnitAdapterTest",
           "Tests": 11,
-          "Sha256": "2f635094a22cf298635615bd947b7fc0c598abc94498a160252bb6ac50a62237"
+          "Sha256": "b283e3c3d2d96c985da8817a84c94b6dd5f55dda16e6d80b318959c671900ca5"
         },
         {
           "Path": "ro/atf-playwright/TEST-com.atf.playwright.DurableTrafficTest.xml",
           "Class": "com.atf.playwright.DurableTrafficTest",
           "Tests": 1,
-          "Sha256": "40d93a657ad62aa70942fb356431586fdce60b4a1ca4a53bf4e868d43d79c59d"
+          "Sha256": "503b01566260393602a69e1041af0be4339c0b9b9c354734124d62c0d44481e7"
         },
         {
           "Path": "ro/atf-playwright/TEST-com.atf.playwright.NavigationTrafficTest.xml",
           "Class": "com.atf.playwright.NavigationTrafficTest",
           "Tests": 2,
-          "Sha256": "6921c044ff91bbceb867fbd62b37e4922432060e50b0a2d4f14ecbf1d549d042"
+          "Sha256": "044a6ad3d58df87234aaa47290fd9c447fab534daa24a10be6c131f3a4896ba2"
         },
         {
           "Path": "ro/atf-playwright/TEST-com.atf.playwright.ProviderTest.xml",
           "Class": "com.atf.playwright.ProviderTest",
           "Tests": 2,
-          "Sha256": "fcea111bdbd1529e05884995f42219aa3de89332038dd2c0d6216eda4fd420ee"
+          "Sha256": "238f307137df79bf1bbd6a568b27a375e57c9cc5d47d6c4bfadf39b82de0367d"
         },
         {
           "Path": "ro/atf-rag/TEST-com.atf.rag.RagCliTest.xml",
           "Class": "com.atf.rag.RagCliTest",
           "Tests": 2,
-          "Sha256": "79a0c4c91d0c550d75ae2b8abe367315723437b90f680b8aeb0360c449955cb3"
+          "Sha256": "15b47fdb883fdbab4448ba6a6acdc8705cf25fba19c6763ad1a85c7c43879988"
         },
         {
           "Path": "ro/atf-rag/TEST-com.atf.rag.RagContractTest.xml",
           "Class": "com.atf.rag.RagContractTest",
           "Tests": 8,
-          "Sha256": "ee73450c93df3316acbaddfea12ae0eaa03be6581bd59af94619e1fb7480400a"
+          "Sha256": "20301fbc250d2871d4a3e6eca4cac5e8fe53f82a0da0e949a018f4c80b41a7bc"
         },
         {
           "Path": "ro/atf-rag/TEST-com.atf.rag.RenderingReviewTest.xml",
           "Class": "com.atf.rag.RenderingReviewTest",
           "Tests": 2,
-          "Sha256": "d00d4fa6ba351be2017769ab6663f5a2c770ae1eedac28af92f0df26922ff245"
+          "Sha256": "d834f7507fe0c0134f3b65be935bf479aac3487e6832133ef099b7c5a32d7bfd"
         },
         {
           "Path": "ro/atf-rag/TEST-com.atf.rag.ReviewContractTest.xml",
           "Class": "com.atf.rag.ReviewContractTest",
           "Tests": 6,
-          "Sha256": "68cf7e6420d4a18905afae6cd87e08d3734ef4d3a0dda958bcfb3479c01e2ad0"
+          "Sha256": "46cdd9a1e2e21484b7bdb33991ad63b3a7f09955a2950139a5590cbf247b9226"
         },
         {
           "Path": "ro/atf-reporting/TEST-com.atf.reporting.BrowserApiReportTest.xml",
           "Class": "com.atf.reporting.BrowserApiReportTest",
           "Tests": 2,
-          "Sha256": "dbbed3e061425155c1e791414bb35e579c37dc48ff410b10868fca11b29dce38"
+          "Sha256": "07ae821e8b41bdda51e00d9ac4841fa48a7b3862cf6aa0c907c20b7abeab99fa"
         },
         {
           "Path": "ro/atf-reporting/TEST-com.atf.reporting.ReportAdapterTest.xml",
           "Class": "com.atf.reporting.ReportAdapterTest",
           "Tests": 4,
-          "Sha256": "1e0ce0fbdaadd16048bae6244ed26b9f91fa05a25f92c1d90c3ab96a77775267"
+          "Sha256": "3b6bba814c03b5c3cfd1d459e5dea729d6a9fa5e7758ef329beadcfe9c42ef27"
         },
         {
           "Path": "ro/atf-selenium/TEST-com.atf.selenium.ProviderTest.xml",
           "Class": "com.atf.selenium.ProviderTest",
           "Tests": 2,
-          "Sha256": "5a4f3a84e8916858ef24dd957be42b9346d0b7966d85f5626972d2e546b9eda1"
+          "Sha256": "5782ed87c355fe0fbc35c401800df5d7789d2ff3f632732b1d9b2b666b806f2e"
         },
         {
           "Path": "ro/atf-shop/TEST-com.atf.shop.flow.AccountStageTest.xml",
           "Class": "com.atf.shop.flow.AccountStageTest",
           "Tests": 1,
-          "Sha256": "87ac78a7d8db24a2205d6842738ceda183f20e9488c65ba409b4801cee23fc9a"
+          "Sha256": "3c97d355f7ecf54a13e7f320d104a311dcd4a02d13ebb34f22b5f9918907157b"
         },
         {
           "Path": "ro/atf-shop/TEST-com.atf.shop.ShopContractTest.xml",
           "Class": "com.atf.shop.ShopContractTest",
           "Tests": 6,
-          "Sha256": "1c14bf85eaa59884c56da04440dc73bbe36783c567d5aba394918c7e8cb3a166"
+          "Sha256": "7795ed9f34dc6a3d08817c820d9b44510764ea2e990da3be5d538ad3191e35d6"
         },
         {
           "Path": "ro/atf-ui/TEST-com.atf.ui.UiContractTest.xml",
           "Class": "com.atf.ui.UiContractTest",
           "Tests": 4,
-          "Sha256": "61c6c1aec6c92c1e188c2df8f21ceb2dc71d75b201518f7c38734b18791c07f4"
+          "Sha256": "2f57d04a7a15ee7d7ace10bdbaabe0aa5b5c85dec4bb59efa03589cc43009d15"
         }
       ],
       "Reports": [

@@ -99,7 +99,7 @@
       "score": 82,
       "status": "PARTIAL",
       "rationale": "Both new Shop-owned named selections retain original native results, bounded 60-second observations and no implicit mutation retry; fixture freshness is explicit.",
-      "limits": "The initial Selenium registration address wait failed before submission at 20 seconds. One controlled 60-second requalification passed; the public demo, browser release latency and cold/warm acquisition budgets remain limits.",
+      "limits": "Preparation observed an API timeout and HTTP 500, followed by fixture HTTP 401 after recovery. The invalid synthetic fixture was replaced once before qualification. Both selections passed with explicit 60-second observations; public-demo availability and cold/warm acquisition/release costs remain limits.",
       "citations": [
         {
           "path": "atf-shop/src/main/java/com/atf/shop/service/ShopFixtureBootstrap.java",
@@ -119,13 +119,13 @@
       "citations": [
         {
           "path": "atf-reporting/src/main/java/com/atf/reporting/ReportCase.java",
-          "sha256": "0508f3741a633a474017f95745812a88063413002ad69367f906adeb93f8fd7b",
+          "sha256": "f53de27b5593725cef7bfca4b652c35462a73b12f597fd046b6ec9a1a0a9af53",
           "firstLine": 67,
           "lastLine": 86
         },
         {
-          "path": "artifacts/releases/20261202-shop-owned/render-review.json",
-          "sha256": "f3861d6280c6517425e7542b23bbf331714e33a71c010b69c97836a7ce0c990d",
+          "path": "artifacts/releases/20261202-source-readability/render-review.json",
+          "sha256": "4d7c7f9febe54b0387272ed737eefd501592602a844d8ba57166a30f950de6e6",
           "firstLine": 1,
           "lastLine": 20
         }
