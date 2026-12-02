@@ -123,3 +123,17 @@ protejează limite diferite. Niciunul singur nu certifică întregul proiect.
 Pentru rapoarte, măsoară conținutul deschis în fereastra reală și păstrează inventarul sursă. Refuzul trebuie să indice regula exactă, fișierul, responsabilul și comanda de reverificare. Un control negativ trebuie să respingă defectul vizat și să accepte corecția reală; un eșec fără legătură nu este dovadă.
 
 [Harta documentației](README.md) trimite fiecare ghid la responsabilul său. Controalele legendelor impun o structură de lectură delimitată; autorii verifică în continuare că fiecare bullet explică diagrama reală și sursa live.
+
+## Intenția de business și granițele OOP
+
+| Proprietar | Contract | Dovadă independentă |
+|---|---|---|
+| Scenariul JUnit | O propoziție nominală de business, independentă de motor | Selecția fixată de șase metode și identitatea nativă |
+| ShopJourney și etapele | Compun responsabilitățile pentru cont, catalog și checkout | Pregătirea repetată și substituirea scenariului sunt respinse înaintea acțiunilor browserului |
+| Paginile și UI-ul neutru | Întorc observații prin portul selectat | Controalele de componentă ale furnizorilor și UI-ului |
+| Validarea domeniului | Decide valorile independente pentru sume, produse și facturi | Controale negative pentru comenzi și dovezi |
+| Adaptorul de raportare | Păstrează acțiunile și comparațiile scrise în sursă | Reconcilierea HTML/audit originală și revizia reală în TAB MCP |
+
+[Controalele de componentă ale fluxului](../atf-shop/src/test/java/com/atf/shop/flow/ShopJourneyTest.java) verifică ciclul existent al obiectului fără browser. [Intenția comună de cumpărare](../atf-shop/src/test/java/com/atf/shop/ui/ShopPurchaseUiIT.java) rămâne scurtă deoarece paginile, etapele și regulile domeniului dețin detaliile.
+
+Păstrează fluxul mutabil al fiecărei invocări privat acelei invocări. Nu repara un eșec schimbând valorile așteptate, înlocuind scenariul pregătit sau repetând o mutație. Mecanica raportului nu decide acceptarea de business.

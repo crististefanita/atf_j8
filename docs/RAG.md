@@ -37,7 +37,7 @@ flowchart LR
 | Execuție | Aceeași selecție JUnit existentă pe ambele motoare | Rezultate native originale; fără teste inventate sau emulator |
 | Audit | Extent original, audit JSON și XML | Metodă exactă, motor, comparații, capturi și proprietatea API-ului browserului |
 | Randare | Raport original în TAB MCP la 1100 px | Deschide secțiunile; reconciliază toate rândurile și cele șase coloane Actions fără decupare |
-| Păstrare | HTML acceptat și dovezi externe conservate | Ultimele două loturi lizibile; eșecurile rămân diagnostic |
+| Păstrare | HTML acceptat și dovezi externe conservate | Un singur lot final lizibil; eșecurile rămân diagnostic |
 
 ## Granița fizică a dovezilor
 

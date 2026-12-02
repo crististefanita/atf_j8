@@ -1,12 +1,11 @@
-# Versiuni Extent acceptate
+# Release-ul final Extent
 
-Fiecare folder datat păstrează cele șase rapoarte originale pentru fiecare motor. Rapoartele rămân legate de sursa executată efectiv; catalogul nu reetichetează rulările istorice.
+Aici este publicat exact un singur lot acceptat. El conține aceleași șase scenarii ale aplicației pe Playwright și Selenium; identificatorul folderului păstrează momentul original al capturii în UTC.
 
-| Lot | Acoperire |
+| Release | Calificare |
 |---|---|
-| [20261202-143825-source-readability](20261202-143825-source-readability/README.md) | Selecția curentă păstrată: șase scenarii pe motor |
-| [20261202-113708-shop-owned](20261202-113708-shop-owned/README.md) | Selecția anterioară păstrată: șase scenarii pe motor |
+| [20261202-143825-source-readability](20261202-143825-source-readability/README.md) | Selecție istorică în așteptarea înlocuirii cu actuala calificare finală |
 
-Păstrează ultimele două loturi acceptate. Conservă dovezile auxiliare în afara proiectului înainte de retragerea unui lot. [Proprietatea catalogului](../README.md) definește granița fișierelor.
+Rapoartele vechi, XML-ul nativ, auditurile, capturile și recipisele de guvernanță rămân într-un director extern explicit de dovezi. Un candidat înlocuiește acest lot doar după admiterea surselor, rezultatelor native, semanticii și randării.
 
-Folosește identificatori YYYYMMDD-HHMMSS-topic în UTC, preluați din momentul capturii originale. Astfel ordonezi loturile din aceeași zi fără un fișier de index separat.
+[Proprietatea catalogului](../README.md) definește fișierele permise. Numele folosesc YYYYMMDD-HHMMSS-topic, astfel încât captura păstrată rămâne identificabilă fără un index în proiect.

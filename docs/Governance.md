@@ -184,7 +184,7 @@ Folosește rădăcinile existente ale celor două ediții. Auditul respinge căi
 | RAG-SOURCE / RAG-STALE | Inventar de surse și configurație complet | Recalifică sursele schimbate; nu actualiza doar hash-urile |
 | RAG-NATIVE / RAG-IDENTITY | Metodă, motor și rezultat nominal | Păstrează XML-ul selecției reale, fără a înlocui identitatea prin număr |
 | RAG-HTML / REPORT-VALUES | Celule originale și responsabilitatea checkpoint-ului | Restaurează dovezile așteptat/observat și PNG-ul sursă |
-| RAG-RETENTION | Ultimele două release-uri verificate | Verifică noii candidați înaintea curățării; păstrează eșecurile separat |
+| RAG-RETENTION | Un singur lot final release-uri verificate | Verifică noii candidați înaintea curățării; păstrează eșecurile separat |
 
 Dovezile istorice se verifică față de blob-urile Git fixate, fără să fie declarate acceptanță curentă. [Procesul RAG](RAG.md) cere separat revizie semantică și vizuală.
 

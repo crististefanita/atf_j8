@@ -1,6 +1,6 @@
 # Catalogul rapoartelor Extent
 
-Aici sunt publicate doar HTML-urile Extent originale acceptate și ghidurile de lectură. [Versiunile](releases/README.md) grupează cele șase scenarii existente pe motoare și păstrează ultimele două loturi acceptate.
+Aici sunt publicate doar HTML-urile Extent originale acceptate și ghidurile de lectură. [Versiunile](releases/README.md) grupează cele șase scenarii existente pe motoare și publică un singur lot final acceptat.
 
 ```mermaid
 flowchart LR
@@ -28,7 +28,7 @@ flowchart LR
 
 | Locație | Conținut | Ciclu de viață |
 |---|---|---|
-| releases/date-topic/engine/scenario/extent-report.html | Raportul original al aplicației | Ultimele două loturi acceptate |
+| releases/date-topic/engine/scenario/extent-report.html | Raportul original al aplicației | Un singur lot final acceptat |
 | target/atf-reports | Rapoarte brute locale și fișiere de audit | Ieșire de compilare ignorată; niciodată acceptare automată |
 | Director extern de dovezi | Audit original, XML nativ, manifeste și recipise de revizie | Păstrare înainte de curățare; în afara catalogului |
 

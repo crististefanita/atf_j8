@@ -68,6 +68,19 @@ public final class OwnershipRulesTest {
         Files.move(invalid, old); Assertions.assertTrue(ReportCatalogRules.inspect(root, Set.of("CaseIT")).isEmpty());
     }
 
+    @Test public void aSecondPublishedCohortMustBeArchivedBeforeTheFinalCatalogCanPass() throws Exception {
+        write("artifacts/README.md"); write("artifacts/releases/README.md");
+        String first = "artifacts/releases/20261202-120000-final/";
+        String second = "artifacts/releases/20261202-130000-final/";
+        for (String release : List.of(first, second)) {
+            write(release + "README.md");
+            for (String engine : List.of("playwright", "selenium")) write(release + engine + "/CaseIT/extent-report.html");
+        }
+        assertRule(ReportCatalogRules.inspect(root, Set.of("CaseIT")), "REPORT-RETENTION");
+        java.nio.file.Files.move(root.resolve(first), root.resolve("external-history"));
+        Assertions.assertTrue(ReportCatalogRules.inspect(root, Set.of("CaseIT")).isEmpty());
+    }
+
     @Test public void dependencyModelsRejectGovernanceInEveryOtherProductionOwner() throws Exception {
         String dependency = "<dependency><groupId>com.atf</groupId><artifactId>atf-governance</artifactId></dependency>";
         for (String module : List.of("atf-shop", "atf-rag", "atf-core", "atf-reporting")) for (String scope : List.of("", "test", "provided", "runtime")) {

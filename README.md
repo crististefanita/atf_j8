@@ -51,7 +51,7 @@ flowchart LR
 <details>
 <summary>Referințe — sursă și limita reviziei</summary>
 
-[Scenariul aplicației](atf-shop/src/test/java/com/atf/shop/ui/CatalogUiIT.java); [Ciclul Jupiter](atf-junit/src/main/java/com/atf/junit/UiTestExtension.java).
+[Scenariul aplicației](atf-shop/src/test/java/com/atf/shop/ui/ShopPurchaseUiIT.java); [Ciclul Jupiter](atf-junit/src/main/java/com/atf/junit/UiTestExtension.java).
 
 </details>
 

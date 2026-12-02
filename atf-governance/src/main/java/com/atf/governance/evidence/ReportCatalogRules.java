@@ -28,8 +28,8 @@ public final class ReportCatalogRules {
         var findings = new ArrayList<BoundaryRules.Finding>();
         var releases = releases(root); var expected = new HashSet<String>();
         expected.add("README.md"); expected.add("releases/README.md");
-        if (releases.isEmpty() || releases.size() > 2)
-            add(findings, "REPORT-RETENTION", "artifacts/releases", "Expected one or two accepted report cohorts");
+        if (releases.size() != 1)
+            add(findings, "REPORT-RETENTION", "artifacts/releases", "Publish exactly one accepted final report cohort");
         for (String release : releases) {
             if (!validIdentifier(release)) add(findings, "REPORT-RELEASE-NAME", release, "Invalid dated identifier");
             expected.add("releases/" + release + "/README.md");
