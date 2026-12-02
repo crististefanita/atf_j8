@@ -76,8 +76,8 @@ sensul operației de browser încheiate.
 
 ## Contractul de prezentare
 
-Pachetele păstrate conțin HTML-ul și XML-ul nativ originale lângă o chitanță de
-verificare. Hash-urile `sourceInputs` leagă testul de helper-ele paginilor,
+Pachetele externe de dovezi conțin HTML-ul și XML-ul nativ originale lângă o chitanță de
+verificare. Catalogul publicat conține doar HTML Extent și ghiduri de lectură. Hash-urile `sourceInputs` leagă testul de helper-ele paginilor,
 lifecycle, acțiuni și furnizorul selectat care au produs dovezile. Guvernanța
 respinge surse învechite sau artefacte alterate; chitanța trecută nu certifică așezarea.
 
@@ -94,7 +94,7 @@ Controalele de componentă inspectează DOM-ul original, resping verdictele alte
 interacțiunea, așezarea și independența față de resurse externe.
 
 Vezi [strategia de testare](Testing.md), [arhitectura](Architecture.md) și
-[catalogul rapoartelor](../artifacts/reports/README.md) pentru selecție și dovezi.
+[catalogul rapoartelor](../artifacts/README.md) pentru selecție și dovezi.
 
 <details>
 <summary>Revizia randării și limita renderer-ului partajat</summary>
@@ -120,7 +120,7 @@ Checkpoint-urile UI+API atașează cererile și răspunsurile observate în acel
 | UI | Valori așteptate/observate și captură completă | Comparație în ordinea checkpoint-urilor |
 | API | Schimburi pasive cu câmpuri private redactate | Origine exactă și delimitare la începutul cererii |
 | audit.json | Proiecție a evenimentelor sursă, metodă, motor și hash-uri PNG | Reconciliere cu XML-ul nominal și HTML-ul original |
-| Release | Fișiere originale și intrări de execuție fixate | Admitere RAG înaintea retenției |
+| Release | Fișiere originale și intrări de execuție fixate | Admitere prin guvernanță înaintea retenției |
 
 Inspectorul publicat verifică structura comună și profilul UI simplu. Profilul său nu descrie complet containerul UI+API imbricat; adaptorul completează verificarea pe HTML-ul original cu responsabilitatea checkpoint-ului, cardinalitate, celule și hash-uri PNG. Testul negativ respinge un total API greșit chiar dacă UI trece.
 
@@ -135,4 +135,4 @@ Observațiile absente păstrează celulele goale și verdictul respins în rapor
 
 Biblioteca Reporting publicată încadrează coloanele flexibile în spațiul gazdei și păstrează timpul, rezultatul și antetele. Țintele de peste 64 de caractere au detalii colapsate cu textul complet, redactat și escapetat. Calificarea cere toate rândurile ACTION, șase coloane și zero celule tăiate; simpla ascundere a overflow-ului nu reprezintă o corecție.
 
-RAG verifică geometria reală din TAB MCP, hash-ul HTML-ului selectat și inventarul acțiunilor din audit. [RenderingReview](../atf-rag/src/main/java/com/atf/rag/RenderingReview.java) refuză un badge PASS cu scroll sau acoperire incompletă și indică responsabilul și comanda de reverificare.
+Guvernanța verifică geometria reală din TAB MCP, hash-ul HTML-ului selectat și inventarul acțiunilor din audit. [RenderingReview](../atf-governance/src/main/java/com/atf/governance/review/RenderingReview.java) refuză un badge PASS cu scroll sau acoperire incompletă și indică responsabilul și comanda de reverificare.

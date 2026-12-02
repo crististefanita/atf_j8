@@ -155,12 +155,12 @@ public final class TechnologyRules {
     }
 
     public static List<BoundaryRules.Finding> currentEvidenceRoute(String markdown, String current) {
-        String path = "artifacts/reports/verification/README.md";
-        String target = "../../releases/" + current + "/README.md";
+        String path = "artifacts/releases/README.md";
+        String target = current + "/README.md";
         if (current != null && current.matches("[A-Za-z0-9][A-Za-z0-9_.-]{0,95}")
                 && routingText(markdown).contains("](" + target + ")")) return List.of();
         return List.of(new BoundaryRules.Finding("DOC-CURRENT-EVIDENCE", path, "Missing visible route to the selected qualification",
-                "Route current verification to the release selected by index.json; comments, examples and closed details cannot supply navigation. Preserve historical capture guides. Owner: "
+                "Route the catalog to the newest retained dated release; comments, examples and closed details cannot supply navigation. Preserve historical capture guides. Owner: "
                         + path + ". Recheck: mvn -pl atf-governance -am verify."));
     }
 

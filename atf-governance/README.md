@@ -1,50 +1,51 @@
 # Guvernanță
 
-Limitele sursei, hash-urile artefactelor fizice și documentația lizibilă sunt verificate prin controale negative independente și indicații de reparare.
+Acest modul deține toate ajutoarele de guvernanță la nivelul proiectului, politicile și testele de guvernanță adnotate. Verificarea comportamentului unei componente rămâne lângă componenta respectivă.
 
 ```mermaid
 flowchart LR
-    Source["Intrări proprii"] --> Rules["Reguli de delimitare"]
-    Rules --> Finding["Diagnostic + indicație"]
-    Finding --> Proof["Reparare verificată"]
+    Source["Cod și documentație"] --> Rules["Reguli de guvernanță cu proprietar"]
+    Context["Citări RAG"] --> Rules
+    Proof["Dovezi externe de execuție"] --> Rules
+    Rules --> Finding["Constatare · proprietar · remediere"]
+    Finding --> Decision["Remediere verificată și revizie"]
 ```
 
 <details>
-<summary>Legendă — responsabilitate și dovezi</summary>
+<summary>Legendă — responsabilitate și limite</summary>
 
-- Săgețile urmăresc intrările deținute până la o constatare exactă și o reparație verificată independent.
-- Controalele negative trebuie să numească regula, sursa și o indicație utilă de remediere.
-- Verificările structurale nu certifică fiecare afirmație business, traducere sau diagramă randată.
+- Toate deciziile de politică și controalele lor negative au același proprietar de guvernanță.
+- Regăsirea furnizează date citate; modulele de execuție nu importă guvernanța.
+- O verificare structurală trecută nu certifică înțelegerea semantică completă și nu înlocuiește revizia reală în browser.
 
 </details>
 
 <details>
-<summary>Referințe — sursă și limita verificării</summary>
+<summary>Referințe — reguli și proces</summary>
 
-[Implementare](src/main/java/com/atf/governance/BoundaryRules.java); [Verificare](src/test/java/com/atf/governance/ProjectGovernanceTest.java).
+[Granițe](src/main/java/com/atf/governance/BoundaryRules.java); [probe de proprietate](src/test/java/com/atf/governance/OwnershipRulesTest.java); [proces de revizie](../docs/RAG.md).
 
 </details>
 
-## Responsabilitate
-
-| Sursă | Rol |
+| Locație | Responsabilitate |
 |---|---|
-| [Punct de intrare](src/test/java/com/atf/governance/ProjectGovernanceTest.java) | Respinge deriva surselor, dependențelor și documentelor cu indicații de reparare |
-| src/test | Verificări private ale componentelor și controale negative |
-| [Arhitectură](../docs/Architecture.md) | Compoziția modulelor și ciclul de viață |
-| [Bune practici](../docs/BestPractices.md) | Standard de redactare pentru documentație și teste |
-| [Structura Java](src/main/java/com/atf/governance/JavaStructureRules.java) și [probe de reparare](src/test/java/com/atf/governance/JavaSeparationRulesTest.java) | Bugete fizice AST și separarea declarațiilor; comentariile și literalii nu pot furniza dovezi false |
-| [Controale de tehnologii](src/main/java/com/atf/governance/TechnologyRules.java) | Prezentare vizibilă, tabel colapsat și declarații selectate |
+| src/main/java/com/atf/governance | Reguli reutilizabile pentru surse, dependențe și documentație |
+| src/main/java/com/atf/governance/review | Admiterea dovezilor, surse fixate, paritate, retenție, randare și CLI-ul de revizie |
+| src/main/java/com/atf/governance/evidence | Catalogul de artefacte și proprietatea intrărilor originale |
+| src/test/java/com/atf/governance | Teste de guvernanță adnotate, date sintetice și probe negative/de remediere |
+| [contracts/shop](contracts/shop/README.md) | Selecția Shop și politicile sale; fără dependență de execuție |
+
+Autoverificarea raportului rămâne în atf-reporting deoarece ReportRun o apelează la finalizarea raportului. Testele pentru validarea sumelor, conturilor și comenzilor Shop rămân în atf-shop deoarece verifică componente ale aplicației.
 
 ## Verificare
 
 <details>
-<summary>Rulează responsabilul cu dependențele necesare din reactor</summary>
+<summary>Rulează proprietarul și dependențele necesare din reactor</summary>
 
 ```powershell
-mvn -B -ntp -pl atf-governance -am test
+mvn -B -ntp -pl atf-governance -am verify
 ```
 
-Vezi [Testare](../docs/Testing.md) pentru selecția browser-ului, inițializare și dovezi.
+Folosește [Testare](../docs/Testing.md) pentru selecția existentă a aplicației și [Bune practici](../docs/BestPractices.md) pentru redactare.
 
 </details>

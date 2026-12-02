@@ -100,7 +100,7 @@ prin perechea Reporting publicată. Setările UI folosesc
 | atf-reporting | Adaptorul consumator către renderer-ul publicat | [Raportare](atf-reporting/README.md) |
 | atf-junit | Invocări JUnit, rezultate și curățare | [JUnit](atf-junit/README.md) |
 | atf-shop | Scenarii Practice Shop, pagini, validare de domeniu și pregătirea datelor | [Shop](atf-shop/README.md) |
-| atf-rag | Context citat și admiterea dovezilor | [RAG](atf-rag/README.md) |
+| atf-rag | Regăsirea surselor cu citări limitate | [RAG](atf-rag/README.md) |
 | atf-governance | Controale pentru surse, artefacte și documentație | [Guvernanță](atf-governance/README.md) |
 
 ## Executarea aceluiași scenariu

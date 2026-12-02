@@ -38,5 +38,4 @@ flowchart LR
 | Găsirea lucrărilor rămase | [Feedback activ](feedback/README.md) | ToDo-uri locale actuale și criterii verificabile de închidere |
 
 README-urile modulelor dețin punctele de intrare, limitele și verificarea componentelor.
-[Artefactele](../artifacts/README.md) separă reviziile curente de dovezile imuabile
-ale aplicației. Comenzile rămân în secțiuni etichetate și colapsate.
+[Artefactele](../artifacts/README.md) dețin catalogul Extent publicat; dovezile auxiliare de revizie rămân în afara proiectului. Comenzile rămân în secțiuni etichetate și colapsate.

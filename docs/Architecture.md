@@ -99,6 +99,6 @@ comparațiilor din sursă. Cardurile UI nu cer dovezi HTTP inventate.
 
 Ajutoarele de pagină ale aplicației depind doar de modulul UI neutru. Compoziția JUnit și ambii furnizori de browser sunt dependențe de test ale modulului aplicației; fiecare furnizor și adaptorul de raportare își păstrează propriile verificări de componentă.
 
-Etapele Shop dețin rutele aplicației și valorile independente. Furnizorii observă traficul aceluiași browser printr-un jurnal neutru; nu repetă mutațiile. RAG citește contextul și dovezile, fără să devină o dependență de execuție a testelor.
+Etapele Shop dețin rutele aplicației și valorile independente. Furnizorii observă traficul aceluiași browser printr-un jurnal neutru; nu repetă mutațiile. RAG regăsește contextul citat din surse; guvernanța verifică dovezile de execuție. Niciunul nu este o dependență de execuție a testelor aplicației.
 
-Shop deține în același modul paginile reutilizabile și validarea din src/main, controalele de componentă și cele șase scenarii din src/test, plus contractul de revizie din governance. JUnit și furnizorii sunt dependențe în scope test; pachetul reutilizabil nu exportă scenarii executabile.
+Shop deține în același modul paginile reutilizabile și validarea din src/main, controalele de componentă și cele șase scenarii din src/test, iar contractul de revizie și toate controalele de guvernanță aparțin atf-governance/contracts/shop. JUnit și furnizorii sunt dependențe în scope test; pachetul reutilizabil nu exportă scenarii executabile.

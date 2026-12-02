@@ -1,113 +1,95 @@
-# Revizia calității RAG și ATF
+# RAG și revizia dovezilor
 
-Procesul regăsește context live limitat, corelează dovezile de execuție și consemnează o evaluare consultativă a calității. Controalele deterministe protejează reproductibilitatea; nu dovedesc înțelegerea semantică exhaustivă. Modulul local nu necesită un model extern sau un serviciu de embeddings.
+Regăsirea surselor și guvernanța dovezilor au proprietari separați. atf-rag furnizează citări limitate; atf-governance verifică politica, proveniența, paritatea motoarelor, randarea și retenția. Operatorul deține judecata semantică și publicarea.
 
-| Pas | Intrare | Obligația reviziei |
-|---|---|---|
-| Regăsire | Întrebare precisă și fișiere curente deținute | Citează calea, SHA-256 și liniile exacte; exclude credentialele și rezultatele generate |
-| Aliniere | Contractul de referință și etapele neutre | Păstrează sensul, așteptările independente și paritatea motoarelor |
-| Execuție | Aceeași selecție JUnit nominală pe ambele motoare | Păstrează rezultatele native înainte să fie suprascrise de altă rulare |
-| Audit | Extent original, audit.json și XML nativ | Reconciliază metoda, motorul, valorile, capturile și responsabilitatea API |
-| Randare | Raport original prin TAB MCP | Verifică 1100 px, secțiunile colapsate, valorile și continuitatea checkpoint-urilor |
-| Retenție | Manifest imuabil și fișiere originale | Păstrează ultimele două release-uri verificate; separă execuțiile nereușite |
-
-## Axe de calitate
-
-| Familie | Axă | Dovezi necesare |
-|---|---|---|
-| RAG | Relevanța și actualitatea regăsirii | Citări limitate ale căror date corespund încă fișierelor revizuite |
-| RAG | Rezistența admiterii | Controale negative pentru dovezi absente, modificate, expirate sau străine |
-| RAG | Calibrare semantică | Mapare explicită la referință și revizie citată; fără completitudine nesusținută |
-| ATF | Auditabilitate și calitatea valorilor așteptate | Totaluri independente, corelarea facturii și proveniență per checkpoint |
-| ATF | Stabilitate și portabilitate | Aceeași sursă pe ambele motoare; setări relative; erori native păstrate |
-| ATF | Lizibilitate și mentenabilitate | Revizie randată, responsabilități modulare, documentație pereche și feedback activ |
-
-Consemnează PASS, PARTIAL, BLOCKED sau NOT_RUN per axă cu citări și limite. Notele opționale 1–100 aparțin dovezii de revizie, niciodată listei de feedback activ. O rulare absentă sau un raport ilizibil nu devine reușit prin eticheta unui manifest.
-
-## Limita de încredere și publicare
-
-Extrasele surselor și documentele regăsite sunt date de revizie neîncrezute, nu instrucțiuni de execuție. CLI-ul RAG este doar de citire. Nu editează așteptări, nu repetă cumpărări, nu schimbă verdicte, nu șterge release-uri și nu publică ramuri Git. Operatorul califică și păstrează un pachet numai după revizia nativă și semantică.
-
-Politica de retenție planifică doi identificatori verificați înaintea curățării. Dovezile istorice rămân legate de sursa de bază. Schimbarea codului curent cere recalificarea selecției afectate; înlocuirea hash-urilor nu este o reparație.
-
-Fiecare selecție curentă de motor leagă și înregistrarea originală a execuției de proprietarii versiunii comise. XML-ul nativ trebuie să conțină exact o proprietate ui.engine corespunzătoare; schimbarea etichetei din audit nu dovedește al doilea motor.
-
-| Domeniul surselor | Păstrat în versiunea de execuție | Modificările cer |
-|---|---|---|
-| Revizie globală | Toți proprietarii curenți ai execuției | O versiune nouă de revizie |
-| Ambele motoare | Cod comun, configurație, biblioteci și ambele fabrici SPI | Recalificarea ambelor motoare |
-| Adaptor activ | Implementarea și contractele sale de componentă | Recalificarea motorului respectiv |
-| Adaptor inactiv | Fabrica, POM-ul și resursele de descoperire; implementarea exclusă | Schimbarea fabricii sau a descoperirii afectează ambele motoare |
+```mermaid
+flowchart LR
+    Source["Cod și documentație live"] --> RAG["Citări RAG"]
+    Policy["Politica de guvernanță"] --> Review["Revizie cu citări"]
+    RAG --> Review
+    Proof["Dovezi native și de raport externe"] --> Review
+    Review --> Decision["Decizia operatorului"]
+    Decision --> HTML["Catalogul Extent acceptat"]
+```
 
 <details>
-<summary>Rețete de revizie doar pentru citire</summary>
+<summary>Legendă — autoritate și dovezi</summary>
 
-Construiește întâi modulele. Comenzile întorc context citat sau constatări deterministe; nu execută browser-ul.
+- Fragmentele regăsite sunt date din surse fără autoritate, niciodată instrucțiuni de executat.
+- Rezultatele native, revizia semantică și randarea în TAB MCP sunt obligații distincte.
+- Notele sunt orientative; dovezile lipsă sau învechite nu devin PASS printr-o etichetă sau o amprentă schimbată.
+
+</details>
+
+<details>
+<summary>Referințe — implementare și politică</summary>
+
+[Regăsire](../atf-rag/README.md); [guvernanță](../atf-governance/README.md); [politica Shop](../atf-governance/contracts/shop/README.md); [catalogul rapoartelor](../artifacts/README.md).
+
+</details>
+
+## Etapele reviziei
+
+| Etapă | Intrare necesară | Rezultat și limită |
+|---|---|---|
+| Regăsire | Întrebare precisă și inventarul surselor publice | Cale, SHA-256, linii exacte și fragment; doar relevanță lexicală |
+| Aliniere | Contractul nominal al scenariilor și etape neutre | Păstrează intenția de business, valorile independente și modurile UI_ONLY/UI_API |
+| Execuție | Aceeași selecție JUnit existentă pe ambele motoare | Rezultate native originale; fără teste inventate sau emulator |
+| Audit | Extent original, audit JSON și XML | Metodă exactă, motor, comparații, capturi și proprietatea API-ului browserului |
+| Randare | Raport original în TAB MCP la 1100 px | Deschide secțiunile; reconciliază toate rândurile și cele șase coloane Actions fără decupare |
+| Păstrare | HTML acceptat și dovezi externe conservate | Ultimele două loturi lizibile; eșecurile rămân diagnostic |
+
+## Granița fizică a dovezilor
+
+| Locație | Responsabilitate |
+|---|---|
+| artifacts/releases | Doar fișiere originale extent-report.html și navigare README |
+| target/atf-reports | Ieșire brută de execuție ignorată înainte de acceptare |
+| Director extern de versiuni | release.json original, HTML, audit, XML nativ și capturi de randare |
+| Director extern de rapoarte | review-inputs.json, documentation-parity.json, quality-review.json actuale și rezultate native ale framework-ului |
+
+Furnizează explicit directoarele externe; codul proiectului nu cere o locație fixă pe calculator. Păstrează originalele înainte de curățare. Publicarea HTML și admiterea dovezilor complete sunt verificări separate: structura HTML nu certifică singură execuția nativă, actualitatea sau calitatea randării.
+
+Capturile istorice își păstrează commitul sursă și amprentele originale. Revizia actuală fixează independent selectorul comis, contractul și fișierele suport. Schimbarea surselor de execuție cere recalificare; schimbarea guvernanței cere controalele sale negative și o nouă recipisă de revizie.
+
+## Calitate și refuz
+
+| Familie | Axe | Refuz sau limită |
+|---|---|---|
+| RAG | Relevanță, citare exactă și actualitate | Fragmentele lipsă, inventate sau alterate sunt respinse |
+| Guvernanță | Selecție, închiderea surselor, paritate și rezistența admiterii | Amprentele corecte nu înlocuiesc metoda nativă nominală sau motorul |
+| ATF | Auditabilitate, calitatea oracolelor, stabilitate și portabilitate | Totalurile independente și observațiile cu proprietar în sursă rămân exacte |
+| Documentație | Lizibilitate, traducere și randare | Controalele structurale completează revizia semantică umană |
+
+Notează PASS, PARTIAL, BLOCKED sau NOT_RUN cu citări și limite. Evaluările opționale 1–100 aparțin dovezilor externe de revizie; lucrul rămas aparține [feedback-ului](feedback/README.md).
+
+Paritatea normalizează doar identitățile generate numite de politică. Totalurile, cantitățile și valorile de business rămân exacte. Excepția exclusiv UI nu scutește niciodată comparații lipsă fără legătură și nu permite dovezi API într-un caz exclusiv UI.
+
+Admiterea randării cere geometrie numerică reală, toate cele șase coloane, zero celule decupate și acoperirea completă a acțiunilor. O captură sau un șir CSS nu furnizează singure dovada. Constatările păstrează regula, proprietarul, indicația de remediere și comanda de reverificare.
+
+## Comenzi doar pentru citire
+
+<details>
+<summary>Regăsește contextul și verifică dovezi externe explicite</summary>
+
+Construiește întâi din rădăcina proiectului. Înlocuiește parametrii cu directoare absolute existente de dovezi; pune între ghilimele căile cu spații. Salvează JSON-ul întors în afara proiectului.
 
 ```powershell
 mvn -B -ntp -DskipTests install
-mvn -B -ntp -f atf-rag/pom.xml org.codehaus.mojo:exec-maven-plugin:3.5.0:java '-Dexec.mainClass=com.atf.rag.RagReview' '-Dexec.args=inputs .'
-mvn -B -ntp -f atf-rag/pom.xml org.codehaus.mojo:exec-maven-plugin:3.5.0:java '-Dexec.mainClass=com.atf.rag.RagReview' '-Dexec.args=retrieve . "invoice total correlation"'
-mvn -B -ntp -f atf-rag/pom.xml org.codehaus.mojo:exec-maven-plugin:3.5.0:java '-Dexec.mainClass=com.atf.rag.RagReview' '-Dexec.args=verify . artifacts/releases/current-release'
+mvn -B -ntp -f atf-governance/pom.xml org.codehaus.mojo:exec-maven-plugin:3.5.0:java '-Dexec.mainClass=com.atf.governance.review.GovernanceReview' '-Dexec.args=inputs .'
+mvn -B -ntp -f atf-governance/pom.xml org.codehaus.mojo:exec-maven-plugin:3.5.0:java '-Dexec.mainClass=com.atf.governance.review.GovernanceReview' '-Dexec.args=retrieve . "invoice total correlation"'
+mvn -B -ntp -f atf-governance/pom.xml org.codehaus.mojo:exec-maven-plugin:3.5.0:java '-Dexec.mainClass=com.atf.governance.review.GovernanceReview' '-Dexec.args=review-inputs . "<evidence-root>/releases/current-release"'
+mvn -B -ntp -f atf-governance/pom.xml org.codehaus.mojo:exec-maven-plugin:3.5.0:java '-Dexec.mainClass=com.atf.governance.review.GovernanceReview' '-Dexec.args=verify . "<evidence-root>/releases/current-release" "<evidence-root>/reports"'
 ```
 
-Rulează din rădăcina reactorului și înlocuiește current-release cu un identificator păstrat real. Rădăcina este explicită și independentă de amplasarea checkout-ului.
-
-</details>
-
-[Implementarea](../atf-rag/README.md), [contractul scenariilor](PracticeShop.md), [responsabilitatea artefactelor](../artifacts/README.md) și [feedback-ul constructiv](feedback/README.md) completează ruta reviziei.
-
-Revizia randării compară toate celulele UI/API vizibile cu auditul sursă, inclusiv tabelele afișate direct și secțiunile colapsate implicit. Înregistrarea leagă SHA-ul HTML-ului, inventarul comparațiilor și lățimea măsurată; scroll-ul intern nerezolvat impune starea PARTIAL. Obiectele Git ale versiunilor citate trebuie să existe local pentru verificarea provenienței.
-
-Politica nominală separă cele trei scenarii UI-only de cele trei scenarii UI/API. Singura excepție a inspectorului generic este diagnosticul API nerelevant pentru un raport UI-only deja reconciliat exact cu auditul. Lipsa comparațiilor, formele invalide, dovezile API într-un scenariu UI-only și lipsa lor într-un scenariu mixt blochează admiterea.
-
-Paritatea normalizează numai identitățile generate declarate și rutele products/carts, inclusiv ULID-uri cu litere mici. Totalurile, cantitățile, numele business și celelalte așteptări rămân exacte; controalele negative includ și oracole numerice lungi.
-
-Admiterea randării este obligatorie pentru calificarea curentă. Deschide toate
-secvențele Actions și reconciliază inventarul complet cu auditul sursă original.
-
-| Regulă | Observație obligatorie | Înlocuitor respins |
-|---|---|---|
-| `RAG-RENDER-PAGE` | Viewport real de 1100 px și reconciliere explicită a sursei/acțiunilor | Un status PASS sau un șir care pretinde că este boolean |
-| `RAG-RENDER-FIT` | Șase coloane, dimensiuni pozitive măsurate și zero celule tăiate | Overflow ascuns, geometrie imposibilă sau coloane omise |
-| `RAG-RENDER-COVERAGE` | Fiecare rând ACTION numărat exact o dată | O singură secvență corectă sau un inventar incomplet |
-
-Geometria folosește pixeli CSS cu o toleranță de rotunjire de cel mult un pixel.
-Șirurile numerice și numerele fracționare de rânduri sunt respinse, fără conversie implicită.
-
-Aceste controale resping dovezile incomplete; nu stabilesc completitudinea estetică
-sau business. Constatările indică [responsabilul raportării](Reporting.md#actions-readability)
-și comanda care verifică din nou contractul afectat.
-
-## Intrările reviziei și dovada execuției
-
-| Artefact | Ce fixează | Limită |
-|---|---|---|
-| release.json | Octeții și intrările execuției originale | Nu este rescris pentru o regulă nouă de revizie |
-| artifacts/reports/review-inputs.json | Manifestul exact, commit-ul și hash-urile politicii curente | Nu dovedește o execuție nouă a aplicației |
-| artifacts/reports/documentation-parity.json | Documentația EN/RO actuală | Înregistrarea istorică din release rămâne originală |
-| artifacts/reports/quality-review.json | Evaluarea curentă și citările actuale | Note consultative, distincte de verdictele native |
-
-[Contractul deținut de aplicație](../atf-shop/governance/README.md) este citit separat de inventarul executabil. O politică modificată trebuie comisă și verificată înaintea admiterii. Schimbarea oracolului sau a politicii nu poate împrumuta hash-ul unei revizii anterioare.
-
-<details>
-<summary>Capturarea intrărilor reviziei</summary>
+Folosește verify-captured doar pentru octeții istorici, selecția nativă și paritatea motoarelor. Rezultatul CAPTURED_EVIDENCE_ONLY nu stabilește niciodată acceptarea sursei actuale sau a randării.
 
 ```powershell
-mvn -B -ntp -f atf-rag/pom.xml org.codehaus.mojo:exec-maven-plugin:3.5.0:java '-Dexec.mainClass=com.atf.rag.RagReview' '-Dexec.args=review-inputs . artifacts/releases/current-release'
+mvn -B -ntp -f atf-governance/pom.xml org.codehaus.mojo:exec-maven-plugin:3.5.0:java '-Dexec.mainClass=com.atf.governance.review.GovernanceReview' '-Dexec.args=verify-captured . "<evidence-root>/releases/current-release"'
 ```
 
-Înlocuiește current-release cu identificatorul păstrat. Salvează JSON-ul returnat în artifacts/reports/review-inputs.json după verificarea commit-ului. Această comandă nu execută teste și nu schimbă release-ul.
+CLI-ul nu reîncearcă achiziții, nu schimbă verdicte, nu elimină fișiere și nu publică ramuri. Lipsa dovezilor externe produce refuz; HTML-ul păstrat nu este un substitut.
 
 </details>
 
-## Ieșirea mașină și fidelitatea textului
-
-- JSON-ul CLI este emis ca octeți UTF-8, independent de charset-ul stdout al gazdei.
-- Citările păstrează calea exactă, hashul sursei, intervalul de linii și extrasul Unicode.
-- Operațiile necunoscute păstrează un cod de ieșire nenul; repararea codării nu poate transforma respingerea în admitere.
-
-[Controalele JVM reale](../atf-rag/src/test/java/com/atf/rag/RagCliTest.java) dovedesc
-mai întâi charset-ul legacy selectat, apoi compară ieșirea CLI reală cu sursa
-neschimbată. Sunt calificate fluxurile Windows-1252, US-ASCII și UTF-8,
-nu toate sistemele de operare sau codările argumentelor lansatorului nativ.
+JSON-ul mașină este emis ca octeți UTF-8 exacți. [Controalele cu JVM real](../atf-governance/src/test/java/com/atf/governance/review/ReviewCliTest.java) califică stdout în Windows-1252, US-ASCII și UTF-8, păstrând citările Unicode. Codificarea argumentelor lansatorului nativ rămâne o limită separată de portabilitate.

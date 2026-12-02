@@ -1,10 +1,12 @@
-# Release-uri de dovezi
+# Versiuni Extent acceptate
 
-Fiecare identificator deține fișiere originale și un release.json exact. Păstrăm cel mult ultimele două release-uri verificate; index.json declară selecția curentă și precedenta. Pachetele nereușite rămân în diagnosticul local și nu sunt promovate ca acceptanță.
+Fiecare folder datat păstrează cele șase rapoarte originale pentru fiecare motor. Rapoartele rămân legate de sursa executată efectiv; catalogul nu reetichetează rulările istorice.
 
-| Pachet | Domeniu | Interpretare |
-|---|---|---|
-| [20261202-source-readability](20261202-source-readability/README.md) | Șase metode pe fiecare motor | Surse formatate; dovezi originale și Actions la 1100 px |
-| [20261202-shop-owned](20261202-shop-owned/README.md) | Șase metode pe fiecare motor | Proprietar Shop; comparații complete și Actions la 1100 px |
+| Lot | Acoperire |
+|---|---|
+| [20261202-143825-source-readability](20261202-143825-source-readability/README.md) | Selecția curentă păstrată: șase scenarii pe motor |
+| [20261202-113708-shop-owned](20261202-113708-shop-owned/README.md) | Selecția anterioară păstrată: șase scenarii pe motor |
 
-Înaintea rotației verifică integritatea, selecția nominală și limitele dovezilor. [Politica de retenție](../../atf-rag/src/main/java/com/atf/rag/ReleasePolicy.java) planifică fără ștergere automată; [procesul RAG](../../docs/RAG.md) cere calificare înainte de curățare.
+Păstrează ultimele două loturi acceptate. Conservă dovezile auxiliare în afara proiectului înainte de retragerea unui lot. [Proprietatea catalogului](../README.md) definește granița fișierelor.
+
+Folosește identificatori YYYYMMDD-HHMMSS-topic în UTC, preluați din momentul capturii originale. Astfel ordonezi loturile din aceeași zi fără un fișier de index separat.

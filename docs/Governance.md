@@ -140,7 +140,7 @@ P1 blochează corectitudinea, P2 este important, iar P3 este minor.
 Elimină rândul după acceptanță; nu păstra rânduri CLOSED.
 
 Notele aparțin dovezilor de revizie citate; cercetarea comparativă rămâne în afara listei active. Practicile
-stabile aparțin acestui ghid. Dovezile de execuție aparțin artefactelor, nu feedback-ului.
+stabile aparțin acestui ghid. Doar HTML-ul Extent acceptat aparține artefactelor. Păstrează recipisele de execuție și guvernanță într-un director extern explicit de dovezi, în afara feedback-ului.
 
 Politici pure pentru surse: [inventarul de intrări](../atf-governance/src/main/java/com/atf/governance/evidence/EvidenceInputRules.java)
 și [paritatea edițiilor](../atf-governance/src/main/java/com/atf/governance/documentation/EditionParityRules.java).

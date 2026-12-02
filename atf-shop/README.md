@@ -25,7 +25,7 @@ flowchart LR
 <details>
 <summary>Referințe — responsabili executabili și selecție calificată</summary>
 
-[Intrarea catalogului](src/test/java/com/atf/shop/ui/CatalogUiIT.java); [Parcursul cumpărării](src/main/java/com/atf/shop/flow/ShopJourney.java); [Contractul de revizie](governance/README.md).
+[Intrarea catalogului](src/test/java/com/atf/shop/ui/CatalogUiIT.java); [Parcursul cumpărării](src/main/java/com/atf/shop/flow/ShopJourney.java); [Contractul de revizie](../atf-governance/contracts/shop/README.md).
 
 </details>
 
@@ -38,7 +38,7 @@ flowchart LR
 | src/main — service și config | Selecția schimburilor pasive și pregătirea explicită a datelor sintetice | Pregătirea este separată de dovezile observate în browser |
 | src/test — responsabili de componentă | Reguli și controale de eșec/reparare în pachetul testat | Fără concluzii despre aplicația publicată |
 | src/test — ui | Aceleași șase metode adnotate ale aplicației pentru oricare motor | Activare explicită; fără surse de teste duplicate pe motor |
-| governance | Selecție nominală, politică UI/API și maparea referinței fixate | Datele reviziei rămân în afara JAR-ului runtime reutilizabil |
+| [Politica de guvernanță](../atf-governance/contracts/shop/README.md) | Deținută separat de atf-governance | Fără politici sau teste de guvernanță în execuția Shop |
 
 Dependențele de compoziție JUnit, Playwright și Selenium folosesc scope test.
 Modulul publicat conține cod reutilizabil al aplicației; scenariile adnotate rămân
@@ -63,6 +63,6 @@ mvn -B -ntp -Pui -pl atf-shop -am '-Dui.engine=selenium' verify
 ```
 
 Folosește [strategia de testare](../docs/Testing.md) pentru cel mai mic nivel de dovadă.
-Citește HTML-ul original al aplicației prin [catalogul rapoartelor](../artifacts/reports/README.md).
+Citește HTML-ul original al aplicației prin [catalogul rapoartelor](../artifacts/README.md).
 
 </details>

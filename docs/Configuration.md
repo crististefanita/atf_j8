@@ -14,7 +14,7 @@ achiziției browser-ului; o proprietate ui necunoscută identifică greșeala de
 | ui.browser.binary | nesetat | Fișier browser existent, opțional |
 | ui.driver.binary | nesetat | Fișier driver Selenium, opțional |
 | app.base.url | https://practicesoftwaretesting.com | HTTP(S), fără credențiale în URL |
-| reports.directory | artifacts/runs | Rezultat relativ la proiect sau explicit absolut |
+| reports.directory | target/atf-reports | Rezultat relativ la proiect sau explicit absolut |
 
 Cheile binare opționale lipsesc din fișierul implicit. Suprascrierile JVM
 `-Dui.browser.binary` și `-Dui.driver.binary` rămân disponibile pentru executabile

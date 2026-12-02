@@ -1,13 +1,35 @@
-# Artefacte și responsabilitate
+# Catalogul rapoartelor Extent
 
-Artefactele păstrează dovezile originale, separate de surse și rețete. [Catalogul rapoartelor](reports/README.md) oferă ruta de citire; [release-urile](releases/README.md) păstrează cel mult ultimele două calificări identificate.
+Aici sunt publicate doar HTML-urile Extent originale acceptate și ghidurile de lectură. [Versiunile](releases/README.md) grupează cele șase scenarii existente pe motoare și păstrează ultimele două loturi acceptate.
 
-| Zonă | Conținut | Retenție |
+```mermaid
+flowchart LR
+    Native["Execuție nativă"] --> Review["Audit și revizie de randare"]
+    Review --> HTML["Originale Extent acceptate"]
+    Review --> Proof["Dovezi auxiliare în afara proiectului"]
+    HTML --> Catalog["Lot datat · motor · scenariu"]
+```
+
+<details>
+<summary>Legendă — lectură și dovezi</summary>
+
+- HTML-ul publicat păstrează pașii, comparațiile și capturile încorporate originale.
+- JSON-urile, XML-urile, capturile de viewport și recipisele EN/RO sau de guvernanță rămân într-un director extern explicit de dovezi.
+- Citirea unui raport trecut nu dovedește o execuție nouă după modificarea surselor.
+
+</details>
+
+<details>
+<summary>Referințe — retenție și verificare</summary>
+
+[Regulile catalogului](../atf-governance/src/main/java/com/atf/governance/evidence/ReportCatalogRules.java); [strategia de verificare](../docs/Testing.md); [procesul de revizie](../docs/RAG.md).
+
+</details>
+
+| Locație | Conținut | Ciclu de viață |
 |---|---|---|
-| runs | Rezultate brute și diagnostic local | Ignorate de Git; păstrează erorile până la rezolvarea lor |
-| releases | Extent original, XML nominal, audit și manifeste | Ultimele două release-uri verificate |
-| reports | Revizie curentă, rezultate native și rapoarte originale de componentă | HTML-ul aplicației rămâne în releases |
+| releases/date-topic/engine/scenario/extent-report.html | Raportul original al aplicației | Ultimele două loturi acceptate |
+| target/atf-reports | Rapoarte brute locale și fișiere de audit | Ieșire de compilare ignorată; niciodată acceptare automată |
+| Director extern de dovezi | Audit original, XML nativ, manifeste și recipise de revizie | Păstrare înainte de curățare; în afara catalogului |
 
-Fiecare HTML se numește extent-report.html. Un rezultat pe un motor nu dovedește celălalt. Un raport de componentă nu certifică aplicația reală.
-
-Califică noul pachet înainte să planifici curățarea. [RAG](../docs/RAG.md) verifică sursa, selecția și integritatea; revizia semantică și randarea în TAB MCP rămân obligații distincte.
+Directorul este portabil: nu este necesară o cale a calculatorului pentru a citi HTML-ul păstrat. Căile dovezilor externe sunt furnizate explicit [CLI-ului de guvernanță](../docs/RAG.md).

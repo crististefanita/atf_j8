@@ -1,4 +1,4 @@
 {
   "schemaVersion": 1,
-  "contract": "atf-shop/governance/evidence-contract.json"
+  "contract": "atf-governance/contracts/shop/evidence-contract.json"
 }

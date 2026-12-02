@@ -28,7 +28,7 @@ flowchart LR
 <details>
 <summary>Referințe — selecție și ciclu de viață</summary>
 
-[Selecția aplicației](../atf-shop/governance/evidence-contract.json); [Controale native ale ciclului de viață](../atf-junit/src/test/java/com/atf/junit/JUnitAdapterTest.java); [Contractul scenariilor](PracticeShop.md).
+[Selecția aplicației](../atf-governance/contracts/shop/evidence-contract.json); [Controale native ale ciclului de viață](../atf-junit/src/test/java/com/atf/junit/JUnitAdapterTest.java); [Contractul scenariilor](PracticeShop.md).
 
 </details>
 
@@ -68,7 +68,7 @@ distincte de checkpoint-urile cumpărării; furnizorii nu repetă mutații pentr
 Verificarea implicită execută componentele și guvernanța. Profilul ui adaugă cele
 șase metode ale aplicației; nu creează surse de teste separate pentru Selenium și Playwright.
 Rezultatele curente ale framework-ului și execuțiile istorice au locuri distincte în
-[catalogul artefactelor](../artifacts/reports/README.md).
+[catalogul artefactelor](../artifacts/README.md).
 
 <details>
 <summary>Rețete de execuție — selecția implicită și motoarele existente</summary>
