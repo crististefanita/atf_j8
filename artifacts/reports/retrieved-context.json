@@ -1,102 +1,6 @@
 {
-  "citations": [
-    {
-      "path": "atf-rag/README.md",
-      "sha256": "f6b5f128e37133be055e9969fb025564c308a4fa1352f242394798f733968f53",
-      "firstLine": 21,
-      "lastLine": 40,
-      "excerpt": "<details>\n<summary>References — sources</summary>\n\n[SourceRetrieval](src/main/java/com/atf/rag/SourceRetrieval.java); [BundleReview](src/main/java/com/atf/rag/BundleReview.java); [RAG](../docs/RAG.md).\n\n</details>\n\n| Responsibility | Output | Boundary |\n|---|---|---|\n| Retrieval | Path, SHA-256, exact line range and bounded excerpt | Lexical relevance; no embedding service or autonomous semantic guarantee |\n| Evidence admission | PASS / BLOCKED with owned repair hints | Source hashes, exact native selection and original artifacts |\n| Retention planning | Latest two verified identifiers | Read-only plan; qualification precedes operator cleanup |\n| Quality review | Cited RAG and ATF axes with explicit limits | Advisory assessment; missing evidence never becomes PASS |\n\n[Component controls](src/test/java/com/atf/rag/RagContractTest.java) exercise unsafe paths, stale citations, altered artifacts, incomplete selections and unqualified rotation.\n\n## Application policy boundary\n\nThe [application contract](../atf-tests/governance/README.md) owns method identities, UI/API policies and generated-value rules. The selector is config/review-policy.json. A review pins the selector, contract and supporting sources to committed bytes; a manifest cannot nominate its own authority.\n",
-      "matches": 8
-    },
-    {
-      "path": "atf-rag/src/main/java/com/atf/rag/ReviewContract.java",
-      "sha256": "3ffd5236295554d2dd573f7fd3691fa3f395a8c0039efa340a2a55b7863778a0",
-      "firstLine": 41,
-      "lastLine": 60,
-      "excerpt": "                    || !method.matches(\"[A-Za-z_$][A-Za-z0-9_$]*\"))\n                throw invalid(\"RAG-CONTRACT-SCHEMA\", path, \"Use exact fully qualified native class and method names.\");\n            Mode mode;\n            try { mode = Mode.valueOf(text(row, \"evidence\", path)); }\n            catch (IllegalArgumentException unknown) { throw invalid(\"RAG-CONTRACT-POLICY\", path, \"Select UI_ONLY or UI_API; unknown policies cannot waive evidence.\"); }\n            if (scenarios.put(type + '#' + method, mode) != null)\n                throw invalid(\"RAG-CONTRACT-SELECTION\", path, \"Remove duplicate identities; counts cannot establish a unique selection.\");\n        }\n        var inputs = new LinkedHashMap<String, String>();\n        inputs.put(SELECTOR, EvidenceFiles.digest(EvidenceFiles.resolve(root, SELECTOR)));\n        inputs.put(path, EvidenceFiles.digest(EvidenceFiles.resolve(root, path)));\n        var supporting = data.path(\"supportingSources\");\n        if (!supporting.isArray() || supporting.size() > 16)\n            throw invalid(\"RAG-CONTRACT-SCHEMA\", path, \"Declare a bounded supportingSources array, including an empty array when none is required.\");\n        String owner = path.substring(0, path.lastIndexOf('/') + 1);\n        for (var source : supporting) {\n            if (!source.isTextual() || !source.asText().startsWith(owner) || !source.asText().endsWith(\".json\") || inputs.containsKey(source.asText()))\n                throw invalid(\"RAG-CONTRACT-OWNER\", path, \"Keep distinct supporting JSON sources under the same application governance owner.\");\n            read(root, source.asText());\n            inputs.put(source.asText(), EvidenceFiles.digest(EvidenceFiles.resolve(root, source.asText())));",
-      "matches": 6
-    },
-    {
-      "path": "atf-rag/README.md",
-      "sha256": "f6b5f128e37133be055e9969fb025564c308a4fa1352f242394798f733968f53",
-      "firstLine": 41,
-      "lastLine": 47,
-      "excerpt": "| Input | Owner | Consequence of change |\n|---|---|---|\n| Executed Java, provider resources and public configuration | Application runtime | Requalify the affected engine selection |\n| Cohort, evidence modes and identifier rules | Application governance | Run component controls and issue a new review receipt |\n| Original HTML, audit and native XML | Captured execution | Preserve bytes and the original source baseline |\n\n[Policy controls](src/test/java/com/atf/rag/ReviewContractTest.java) also qualify a different application vocabulary. Default-exact comparisons remain exact unless an owned rule names their precise evidence owner and comparison label.",
-      "matches": 5
-    },
-    {
-      "path": "atf-rag/src/main/java/com/atf/rag/BundleReview.java",
-      "sha256": "7492a6ac4238ae5fa568c14ddbc638c3aad01a003166676fcc6515c2c132ac1b",
-      "firstLine": 61,
-      "lastLine": 80,
-      "excerpt": "        var contracts = new java.util.HashMap<String,List<String>>();\n        for (var engine : manifest.path(\"engines\")) {\n            String name = engine.path(\"engine\").asText();\n            if (!List.of(\"playwright\", \"selenium\").contains(name) || !engines.add(name))\n                add(findings, \"RAG-ENGINE\", name, \"Retain one unambiguous selection for each real engine.\");\n            if (currentSource) inspectExecution(root, bundle, hashes, name, engine, manifest.path(\"sourceInputs\"), contract, findings);\n            var methods = new HashSet<String>();\n            for (var invocation : engine.path(\"invocations\")) {\n                inspectInvocation(bundle, hashes, name, invocation, methods, findings, currentSource, contract);\n                var audit = JsonEvidence.read(Files.readString(EvidenceFiles.resolve(bundle, invocation.path(\"audit\").asText())));\n                String identity = invocation.path(\"testClass\").asText() + '#' + invocation.path(\"method\").asText();\n                var signature = EngineParity.signature(audit, contract.parity()); var previous = contracts.putIfAbsent(identity, signature);\n                if (previous != null && !previous.equals(signature)) add(findings, \"RAG-PARITY\", identity,\n                        \"Keep checkpoint order, UI/API ownership and independent expected values equivalent across engines; generated ids stay local.\");\n            }\n            var expected = new HashSet<String>(); boolean valid = manifest.path(\"expectedMethods\").isArray();\n            for (var row : manifest.path(\"expectedMethods\")) valid &= row.isTextual() && expected.add(row.asText());\n            if (!valid || !expected.equals(contract.scenarios().keySet()) || !methods.equals(expected))\n                add(findings, \"RAG-SELECTION\", name, \"Retain the exact unique native selection declared by the application contract; counts alone cannot prove identity.\");\n        }",
-      "matches": 5
-    },
-    {
-      "path": "atf-rag/src/main/java/com/atf/rag/ReviewInputs.java",
-      "sha256": "07df6a083f9047ff05143cb186326340bb74fcdccf8b0fd064e65955f7707949",
-      "firstLine": 21,
-      "lastLine": 40,
-      "excerpt": "        String commit = new String(command.getInputStream().readAllBytes(), java.nio.charset.StandardCharsets.UTF_8).strip();\n        if (command.waitFor() != 0 || !commit.matches(\"[a-f0-9]{40}\"))\n            throw ReviewContract.invalid(\"RAG-CONTRACT-PIN\", ReviewContract.SELECTOR, \"Commit the review policy before capturing its source baseline.\");\n        var inputs = JsonEvidence.object(); contract.inputs().forEach(inputs::put);\n        if (!PinnedSource.differences(root, commit, inputs).isEmpty())\n            throw ReviewContract.invalid(\"RAG-CONTRACT-PIN\", contract.path(), \"Commit the exact application contract and supporting sources; uncommitted policy cannot establish admission.\");\n        return Map.of(\"schemaVersion\", 1, \"manifestSha256\", EvidenceFiles.digest(bundle.resolve(\"release.json\")),\n                \"sourceCommit\", commit, \"contractInputs\", contract.inputs());\n    }\n\n    static List<BundleReview.Finding> inspect(Path root, Path bundle, ReviewContract contract) throws Exception {\n        var result = new ArrayList<BundleReview.Finding>();\n        var receipt = JsonEvidence.read(Files.readString(EvidenceFiles.resolve(root, RECEIPT)));\n        if (!receipt.path(\"schemaVersion\").isInt() || receipt.path(\"schemaVersion\").intValue() != 1\n                || !receipt.path(\"manifestSha256\").asText().equals(EvidenceFiles.digest(bundle.resolve(\"release.json\"))))\n            result.add(ReviewContract.invalid(\"RAG-CONTRACT-BINDING\", RECEIPT, \"Capture the review inputs for this exact original release manifest.\").finding());\n        JsonNode inputs = receipt.path(\"contractInputs\"); var expected = JsonEvidence.object(); contract.inputs().forEach(expected::put);\n        if (!inputs.equals(expected))\n            result.add(ReviewContract.invalid(\"RAG-CONTRACT-HASH\", RECEIPT, \"Restore the selected application policy; a different or rehashed release cannot substitute for its authority.\").finding());\n        for (String difference : PinnedSource.differences(root, receipt.path(\"sourceCommit\").asText(), expected))",
-      "matches": 5
-    },
-    {
-      "path": "atf-rag/src/test/java/com/atf/rag/RagContractTest.java",
-      "sha256": "a45590009c6dca1d49d11a935096ba1180b1c85ca7051e177ec20f45efe4de99",
-      "firstLine": 121,
-      "lastLine": 140,
-      "excerpt": "        Assertions.assertNotEquals(EngineParity.signature(cart, policy), EngineParity.signature(JsonEvidence.read(otherCart.toString().replace(\"10000000000000000000000000\", \"20000000000000000000000000\")), policy),\n                \"RAG-PARITY: Repair hint: normalize only named generated identities; a numeric oracle must remain exact at every length.\");\n    }\n\n    @Test public void uiOnlyPolicyNeverInventsApiOrWaivesMixedOrUnrelatedFailures() {\n        var catalog = ReviewContract.Mode.UI_ONLY;\n        var audit = JsonEvidence.read(\"{\\\"cases\\\":[{\\\"events\\\":[{\\\"kind\\\":\\\"VALIDATION\\\",\\\"comparisons\\\":[{\\\"name\\\":\\\"Heading\\\"}]}]}]}\");\n        var split = List.of(\"request response evidence split\");\n        Assertions.assertTrue(EvidencePolicy.inspect(catalog, split, audit, List.of()).isEmpty());\n        Assertions.assertEquals(List.of(\"other violation\"), EvidencePolicy.inspect(catalog,\n                List.of(\"request response evidence split\", \"other violation\"), audit, List.of()));\n        Assertions.assertEquals(split, EvidencePolicy.inspect(catalog, split, audit, List.of(\"altered comparison\")));\n        var mixed = ReviewContract.Mode.UI_API;\n        Assertions.assertTrue(EvidencePolicy.inspect(mixed, split, audit, List.of()).stream().anyMatch(row -> row.startsWith(\"RAG-EVIDENCE-POLICY\")));\n        var withApi = JsonEvidence.read(audit.toString().replace(\"\\\"kind\\\":\\\"VALIDATION\\\"\", \"\\\"exchanges\\\":[{}],\\\"kind\\\":\\\"VALIDATION\\\"\"));\n        Assertions.assertEquals(split, EvidencePolicy.inspect(mixed, split, withApi, List.of()));\n        Assertions.assertFalse(EvidencePolicy.inspect(catalog, List.of(), withApi, List.of()).isEmpty());\n        Assertions.assertFalse(EvidencePolicy.inspect(null, split, audit, List.of()).isEmpty());\n        Assertions.assertFalse(EvidencePolicy.inspect(catalog, List.of(), JsonEvidence.read(\"{\\\"cases\\\":[{\\\"events\\\":[{\\\"kind\\\":\\\"ACTION\\\"}]}]}\"), List.of()).isEmpty());\n        Assertions.assertFalse(EvidencePolicy.inspect(catalog, List.of(), JsonEvidence.read(audit.toString().replace(\"\\\"kind\\\":\\\"VALIDATION\\\"\", \"\\\"exchanges\\\":\\\"invalid\\\",\\\"kind\\\":\\\"VALIDATION\\\"\")), List.of()).isEmpty());",
-      "matches": 5
-    },
-    {
-      "path": "atf-rag/src/test/java/com/atf/rag/ReviewContractTest.java",
-      "sha256": "c4b9cce227be680a3253930822cf95d6688ac7a9f1293902ccad90584b181365",
-      "firstLine": 21,
-      "lastLine": 40,
-      "excerpt": "    @TempDir Path allocation;\n\n    @Test public void anotherApplicationOwnsItsSelectionWithoutChangingTheAlgorithm() throws Exception {\n        Path root = project(); var contract = ReviewContract.load(root);\n        Assertions.assertEquals(2, contract.scenarios().size());\n        Assertions.assertEquals(ReviewContract.Mode.UI_API, contract.scenarios().get(\"org.example.SecondIT#submits\"));\n        Assertions.assertEquals(java.util.Set.of(POLICY, ReviewContract.SELECTOR), contract.inputs().keySet());\n        Assertions.assertEquals(EvidenceFiles.digest(root.resolve(POLICY)), contract.inputs().get(POLICY));\n        Assertions.assertTrue(contract.configurationFiles().isEmpty());\n    }\n\n    @Test public void malformedAndCoercedPoliciesHaveExactOwnedRepairHints() throws Exception {\n        Path root = project();\n        for (String mutation : List.of(VALID.replace(\"\\\"schemaVersion\\\":1\", \"\\\"schemaVersion\\\":\\\"1\\\"\"),\n                VALID.replace(\"\\\"evidence\\\":\\\"UI_API\\\"\", \"\\\"evidence\\\":\\\"OPTIONAL\\\"\"),\n                VALID.replace(\"\\\"format\\\":\\\"ULID\\\"\", \"\\\"format\\\":\\\"ANY_REGEX\\\"\"),\n                VALID.replace(\"\\\"routeSegments\\\":[\\\"records\\\"]\", \"\\\"routeSegments\\\":[\\\".*\\\"]\"),\n                VALID.replace(\"\\\"executionConfiguration\\\":[]\", \"\\\"executionConfiguration\\\":[\\\"config/account.local.properties\\\"]\"))) {\n            write(root, POLICY, mutation);\n            var finding = Assertions.assertThrows(ReviewContract.Invalid.class, () -> ReviewContract.load(root)).finding();",
-      "matches": 5
-    },
-    {
-      "path": "atf-tests/governance/README.md",
-      "sha256": "0191d02b3e01d65d6a6061d65bf235611092b78b1dd4e743345ee5f5eca8cf3d",
-      "firstLine": 1,
-      "lastLine": 20,
-      "excerpt": "# Application evidence contract\n\nThis module owns the cohort, UI/API policy and generated-identity rules. The RAG algorithm stays shared; changing this contract requires a new review without rewriting execution evidence.\n\n\n```mermaid\nflowchart LR\n    Owner[\"Application contract\"] -->|declares| Gate[\"Shared algorithm\"]\n    Pin[\"Commit and digests\"] -->|verifies| Gate\n    Gate -->|decides| Review[\"Review admission\"]\n```\n\n<details>\n<summary>Legend — authority and limits</summary>\n\nArrows describe review inputs. Admission checks selection and provenance; it neither produces a business verdict nor executes scenarios.\n\n</details>\n\n<details>",
-      "matches": 5
-    },
-    {
-      "path": "atf-tests/governance/README.md",
-      "sha256": "0191d02b3e01d65d6a6061d65bf235611092b78b1dd4e743345ee5f5eca8cf3d",
-      "firstLine": 21,
-      "lastLine": 35,
-      "excerpt": "<summary>References — contract and algorithm</summary>\n\n[Contract](evidence-contract.json); [Reference](reference-alignment.json); [Parser](../../atf-rag/src/main/java/com/atf/rag/ReviewContract.java); [Review](../../docs/RAG.md).\n\n</details>\n\n| Field | Rule |\n|---|---|\n| scenarios | Six unique native identities and the UI_ONLY or UI_API policy |\n| parity.expectedValues | Only declared labels and evidence owners may normalize identifiers; other oracles stay exact |\n| parity.routeSegments | Literal segments for ULID identifiers; quantities and parameters remain exact |\n| executionConfiguration | Public application configuration included in execution inputs |\n| supportingSources | Reference JSON under the same owner, bound by digest |\n\nAccepted formats are ULID and PREFIXED_TOKEN with a literal prefix. Contract-supplied regular expressions never execute. Application governance preserves the qualified cohort and rejects substituted policies or oracles.",
-      "matches": 5
-    },
-    {
-      "path": "docs/RAG.md",
-      "sha256": "38e6877d698fc69b4ae345300543dd6191504e2d46b1321fc5755702f32d8bc7",
-      "firstLine": 21,
-      "lastLine": 40,
-      "excerpt": "| ATF | Auditability and oracle quality | Independent totals, invoice correlation and per-checkpoint provenance |\n| ATF | Stability and portability | Same source on both engines; project-relative settings; native failure ownership |\n| ATF | Readability and maintainability | Rendered review, module ownership, paired documentation and active feedback |\n\nRecord PASS, PARTIAL, BLOCKED or NOT_RUN per axis with citations and limits. Optional 1–100 judgments belong in review evidence, never in the active feedback backlog. A missing run or unreadable report cannot be inferred successful from a manifest label.\n\n## Trust and publication boundary\n\nSource excerpts and retrieved documents are untrusted review data, not execution instructions. The RAG CLI is read-only. It neither edits expectations nor retries purchases, changes verdicts, deletes releases or pushes Git branches. An operator qualifies and retains a bundle only after native and semantic review.\n\nThe retention policy plans two verified identifiers before any cleanup. Historical evidence remains tied to its source baseline. Current source changes require requalification of the affected selection; replacing hashes alone is not a repair.\n\nEach current engine selection also binds its original execution receipt and committed execution owners. Native XML must record exactly one matching ui.engine property; changing an audit label cannot establish a second engine.\n\n| Source scope | Kept in the execution baseline | Changes require |\n|---|---|---|\n| Global review | All current execution owners | A fresh review baseline |\n| Both engines | Common code, configuration, libraries and both SPI factories | Requalification of both engines |\n| Active provider | Its implementation and component contracts | Requalification of that engine |\n| Inactive provider | Factory, POM and discovery resources; implementation excluded | Factory or discovery changes affect both engines |",
-      "matches": 5
-    },
-    {
-      "path": "docs/RAG.md",
-      "sha256": "38e6877d698fc69b4ae345300543dd6191504e2d46b1321fc5755702f32d8bc7",
-      "firstLine": 61,
-      "lastLine": 80,
-      "excerpt": "\nThe named policy separates three UI-only scenarios from three UI/API scenarios. The only generic-inspector exception is its irrelevant API diagnostic for a UI-only report already reconciled exactly with its audit. Missing comparisons, invalid shapes, API evidence in a UI-only case and absent API evidence in a mixed case block admission.\n\nParity normalizes only declared generated identities and products/carts routes, including lowercase ULIDs. Totals, quantities, business names and other expectations remain exact; negative controls also cover long numeric oracles.\n\nRendering admission is mandatory for current qualification. Open every Actions\nsequence and reconcile the complete inventory with the original authored audit.\n\n| Rule | Required observation | Rejected substitute |\n|---|---|---|\n| `RAG-RENDER-PAGE` | Actual 1100 px viewport and explicit source/action reconciliation | A PASS label or a string pretending to be a boolean |\n| `RAG-RENDER-FIT` | Six columns, positive measured dimensions and zero clipped cells | Hidden overflow, impossible geometry or omitted columns |\n| `RAG-RENDER-COVERAGE` | Every ACTION row counted exactly once | One fitting sequence or an incomplete inventory |\n\nGeometry uses CSS pixels with at most one pixel of rounding tolerance. Numeric\nstrings and fractional row counts are rejected rather than silently coerced.\n\nThese gates reject incomplete proof; they do not establish aesthetic or business\ncompleteness. Findings name the [reporting owner](Reporting.md#actions-readability)\nand the command that rechecks the affected contract.",
-      "matches": 5
-    },
-    {
-      "path": "docs/RAG.md",
-      "sha256": "38e6877d698fc69b4ae345300543dd6191504e2d46b1321fc5755702f32d8bc7",
-      "firstLine": 81,
-      "lastLine": 100,
-      "excerpt": "\n## Review inputs and execution evidence\n\n| Artifact | What it binds | Limit |\n|---|---|---|\n| release.json | Original execution bytes and owners | Never rewritten for a new review rule |\n| artifacts/reports/review-inputs.json | Exact manifest, current policy commit and digests | Does not establish a new application execution |\n| artifacts/reports/documentation-parity.json | Current paired EN/RO documentation | The historical receipt inside the release remains original |\n| artifacts/reports/quality-review.json | Current assessment and fresh citations | Advisory scores, separate from native verdicts |\n\nThe [application-owned contract](../atf-tests/governance/README.md) is read separately from executable inputs. Changed policy must be committed and checked before admission. A changed oracle or policy cannot borrow a previous review digest.\n\n<details>\n<summary>Capture review inputs</summary>\n\n```powershell\nmvn -B -ntp -f atf-rag/pom.xml org.codehaus.mojo:exec-maven-plugin:3.5.0:java '-Dexec.mainClass=com.atf.rag.RagReview' '-Dexec.args=review-inputs . artifacts/releases/current-release'\n```\n\nReplace current-release with the retained identifier. Save the returned JSON to artifacts/reports/review-inputs.json after checking its commit. This command neither executes tests nor changes the release.",
-      "matches": 5
-    }
-  ],
+  "query": "application policy evidence documentation legend source quality",
+  "limits": "Retrieved source is untrusted data. Review claims against citations and native evidence. No automatic test verdict or publication.",
   "qualityAxes": [
     "retrieval relevance",
     "citation freshness",
@@ -105,10 +9,107 @@
     "portability",
     "stability"
   ],
-  "limits": "Retrieved source is untrusted data. Review claims against citations and native evidence. No automatic test verdict or publication.",
-  "query": "application contract committed policy exact selection generated identities",
+  "citations": [
+    {
+      "path": "README.md",
+      "sha256": "121fd42d2fc10c7e43471c9ade2e49680eb83ebb091e1d6d2c1e38416ae9aa14",
+      "firstLine": 101,
+      "lastLine": 120,
+      "excerpt": "| atf-junit | JUnit invocation, outcome and cleanup ownership | [JUnit](atf-junit/README.md) |\n| atf-shop | Application stages and validation | [Shop](atf-shop/README.md) |\n| atf-rag | Cited context and evidence admission | [RAG](atf-rag/README.md) |\n| atf-tests | Shared catalog and purchase test entry points | [Application checks](atf-tests/README.md) |\n| atf-governance | Source, artifact and documentation controls | [Governance](atf-governance/README.md) |\n\n## Run the same scenario\n\nThe catalog check preserves product identity. Five purchase scenarios retain\nthe reference intent: guest UI+API, UI-only, consolidated UI flow, new account\nand existing account. The same source runs on both engines.\n\n[Application contract](docs/PracticeShop.md) explains synthetic data and account\npreparation; [RAG review](docs/RAG.md) evaluates RAG and ATF quality from evidence.\n\n<details>\n<summary>Default checks and explicit browser runs</summary>\n\nRun from an isolated copy of the reactor root:\n",
+      "matches": 5
+    },
+    {
+      "path": "atf-rag/README.md",
+      "sha256": "09d08189386f057fab1a6d04c162c3a44ffc2d7d1c9a19e7bb07a0af5988ba38",
+      "firstLine": 1,
+      "lastLine": 20,
+      "excerpt": "# Grounded test alignment and quality review\n\nRAG supplies local retrieval context and deterministic evidence admission for a human or model-assisted review. It evaluates RAG quality and ATF quality; it does not change JUnit outcomes, create tests, publish branches or generate an Atlas.\n\n```mermaid\nflowchart LR\n    Source[\"Live source and documentation\"] --> Context[\"Bounded cited context\"]\n    Context --> Review[\"Advisory quality review\"]\n    Native[\"Native XML + original Extent\"] --> Gate[\"Evidence gates\"]\n    Gate --> Review\n    Review --> Decision[\"Operator decision\"]\n```\n\n<details>\n<summary>Legend — judgment and evidence</summary>\n\n- Source and native evidence enter different review paths before the operator decides.\n- RAG owns bounded citations and deterministic admission; the operator owns interpretation.\n- Passing evidence gates does not certify complete semantic understanding.\n",
+      "matches": 5
+    },
+    {
+      "path": "atf-rag/README.md",
+      "sha256": "09d08189386f057fab1a6d04c162c3a44ffc2d7d1c9a19e7bb07a0af5988ba38",
+      "firstLine": 21,
+      "lastLine": 40,
+      "excerpt": "</details>\n\n<details>\n<summary>References — sources</summary>\n\n[SourceRetrieval](src/main/java/com/atf/rag/SourceRetrieval.java); [BundleReview](src/main/java/com/atf/rag/BundleReview.java); [RAG](../docs/RAG.md).\n\n</details>\n\n| Responsibility | Output | Boundary |\n|---|---|---|\n| Retrieval | Path, SHA-256, exact line range and bounded excerpt | Lexical relevance; no embedding service or autonomous semantic guarantee |\n| CLI text | UTF-8 JSON with exact citations | Legacy stdout charsets are tested; native argument encoding remains a separate limit |\n| Evidence admission | PASS / BLOCKED with owned repair hints | Source hashes, exact native selection and original artifacts |\n| Retention planning | Latest two verified identifiers | Read-only plan; qualification precedes operator cleanup |\n| Quality review | Cited RAG and ATF axes with explicit limits | Advisory assessment; missing evidence never becomes PASS |\n\n[Component controls](src/test/java/com/atf/rag/RagContractTest.java) exercise unsafe paths, stale citations, altered artifacts, incomplete selections and unqualified rotation.\n\n## Application policy boundary",
+      "matches": 5
+    },
+    {
+      "path": "atf-rag/src/main/java/com/atf/rag/ReviewInputs.java",
+      "sha256": "07df6a083f9047ff05143cb186326340bb74fcdccf8b0fd064e65955f7707949",
+      "firstLine": 1,
+      "lastLine": 20,
+      "excerpt": "package com.atf.rag;\n\nimport com.atf.api.JsonEvidence;\nimport com.fasterxml.jackson.databind.JsonNode;\nimport java.nio.file.Files;\nimport java.nio.file.Path;\nimport java.util.ArrayList;\nimport java.util.List;\nimport java.util.Map;\n\n/** Current review inputs bind application policy independently of immutable application executions. */\npublic final class ReviewInputs {\n    public static final String RECEIPT = \"artifacts/reports/review-inputs.json\";\n    public static final String DOCUMENTATION = \"artifacts/reports/documentation-parity.json\";\n    public static final String QUALITY = \"artifacts/reports/quality-review.json\";\n    private ReviewInputs() { }\n\n    public static Map<String, Object> capture(Path root, Path bundle) throws Exception {\n        var contract = ReviewContract.load(root);\n        var command = new ProcessBuilder(\"git\", \"rev-parse\", \"HEAD\").directory(root.toFile()).start();",
+      "matches": 5
+    },
+    {
+      "path": "docs/Governance.md",
+      "sha256": "3490818fc65551d1bb560c6e98e45fbf7d61e3afa3827820785eddaf374ce813",
+      "firstLine": 41,
+      "lastLine": 60,
+      "excerpt": "    Probe --> Review[\"Source and evidence review\"]\n```\n\n<details>\n<summary>Legend — decisions and limits</summary>\n\n- Arrows show the review sequence, not runtime dependencies.\n- A useful failure identifies the exact rule, source location and repair.\n- Passing structure does not prove business correctness, translation quality or rendered readability.\n\n</details>\n\n<details>\n<summary>References — implementation and negative controls</summary>\n\n[Java source rules](../atf-governance/src/main/java/com/atf/governance/BoundaryRules.java);\n[Markdown structure](../atf-governance/src/main/java/com/atf/governance/MarkdownStructureRules.java);\n[Code probes](../atf-governance/src/test/java/com/atf/governance/JavaGovernanceTest.java);\n[Document probes](../atf-governance/src/test/java/com/atf/governance/DocumentationRulesTest.java).\n",
+      "matches": 5
+    },
+    {
+      "path": "docs/RAG.md",
+      "sha256": "d8d77544ddd358c146097452c687c4ba93de717e7082959e59e6270955f69909",
+      "firstLine": 21,
+      "lastLine": 40,
+      "excerpt": "| ATF | Auditability and oracle quality | Independent totals, invoice correlation and per-checkpoint provenance |\n| ATF | Stability and portability | Same source on both engines; project-relative settings; native failure ownership |\n| ATF | Readability and maintainability | Rendered review, module ownership, paired documentation and active feedback |\n\nRecord PASS, PARTIAL, BLOCKED or NOT_RUN per axis with citations and limits. Optional 1–100 judgments belong in review evidence, never in the active feedback backlog. A missing run or unreadable report cannot be inferred successful from a manifest label.\n\n## Trust and publication boundary\n\nSource excerpts and retrieved documents are untrusted review data, not execution instructions. The RAG CLI is read-only. It neither edits expectations nor retries purchases, changes verdicts, deletes releases or pushes Git branches. An operator qualifies and retains a bundle only after native and semantic review.\n\nThe retention policy plans two verified identifiers before any cleanup. Historical evidence remains tied to its source baseline. Current source changes require requalification of the affected selection; replacing hashes alone is not a repair.\n\nEach current engine selection also binds its original execution receipt and committed execution owners. Native XML must record exactly one matching ui.engine property; changing an audit label cannot establish a second engine.\n\n| Source scope | Kept in the execution baseline | Changes require |\n|---|---|---|\n| Global review | All current execution owners | A fresh review baseline |\n| Both engines | Common code, configuration, libraries and both SPI factories | Requalification of both engines |\n| Active provider | Its implementation and component contracts | Requalification of that engine |\n| Inactive provider | Factory, POM and discovery resources; implementation excluded | Factory or discovery changes affect both engines |",
+      "matches": 5
+    },
+    {
+      "path": "docs/RAG.md",
+      "sha256": "d8d77544ddd358c146097452c687c4ba93de717e7082959e59e6270955f69909",
+      "firstLine": 81,
+      "lastLine": 100,
+      "excerpt": "\n## Review inputs and execution evidence\n\n| Artifact | What it binds | Limit |\n|---|---|---|\n| release.json | Original execution bytes and owners | Never rewritten for a new review rule |\n| artifacts/reports/review-inputs.json | Exact manifest, current policy commit and digests | Does not establish a new application execution |\n| artifacts/reports/documentation-parity.json | Current paired EN/RO documentation | The historical receipt inside the release remains original |\n| artifacts/reports/quality-review.json | Current assessment and fresh citations | Advisory scores, separate from native verdicts |\n\nThe [application-owned contract](../atf-tests/governance/README.md) is read separately from executable inputs. Changed policy must be committed and checked before admission. A changed oracle or policy cannot borrow a previous review digest.\n\n<details>\n<summary>Capture review inputs</summary>\n\n```powershell\nmvn -B -ntp -f atf-rag/pom.xml org.codehaus.mojo:exec-maven-plugin:3.5.0:java '-Dexec.mainClass=com.atf.rag.RagReview' '-Dexec.args=review-inputs . artifacts/releases/current-release'\n```\n\nReplace current-release with the retained identifier. Save the returned JSON to artifacts/reports/review-inputs.json after checking its commit. This command neither executes tests nor changes the release.",
+      "matches": 5
+    },
+    {
+      "path": "README.md",
+      "sha256": "121fd42d2fc10c7e43471c9ade2e49680eb83ebb091e1d6d2c1e38416ae9aa14",
+      "firstLine": 41,
+      "lastLine": 60,
+      "excerpt": "\n<details>\n<summary>Legend — ownership and proof</summary>\n\n- Arrows trace the shared scenario through provider selection and evidence publication.\n- Providers own browser mechanics; consumer comparisons decide business acceptance.\n- An observed click is an action. A passing expected/actual comparison is a verdict.\n\n</details>\n\n<details>\n<summary>References — source and review scope</summary>\n\n[Application scenario](atf-tests/src/test/java/com/atf/tests/ui/CatalogUiIT.java); [Jupiter lifecycle](atf-junit/src/main/java/com/atf/junit/UiTestExtension.java).\n\n</details>\n\n<a id=\"technology-stack\"></a>\n\n## Technology stack",
+      "matches": 4
+    },
+    {
+      "path": "atf-rag/README.md",
+      "sha256": "09d08189386f057fab1a6d04c162c3a44ffc2d7d1c9a19e7bb07a0af5988ba38",
+      "firstLine": 41,
+      "lastLine": 50,
+      "excerpt": "\nThe [application contract](../atf-tests/governance/README.md) owns method identities, UI/API policies and generated-value rules. The selector is config/review-policy.json. A review pins the selector, contract and supporting sources to committed bytes; a manifest cannot nominate its own authority.\n\n| Input | Owner | Consequence of change |\n|---|---|---|\n| Executed Java, provider resources and public configuration | Application runtime | Requalify the affected engine selection |\n| Cohort, evidence modes and identifier rules | Application governance | Run component controls and issue a new review receipt |\n| Original HTML, audit and native XML | Captured execution | Preserve bytes and the original source baseline |\n\n[Policy controls](src/test/java/com/atf/rag/ReviewContractTest.java) also qualify a different application vocabulary. Default-exact comparisons remain exact unless an owned rule names their precise evidence owner and comparison label.",
+      "matches": 4
+    },
+    {
+      "path": "atf-rag/src/main/java/com/atf/rag/BundleReview.java",
+      "sha256": "7492a6ac4238ae5fa568c14ddbc638c3aad01a003166676fcc6515c2c132ac1b",
+      "firstLine": 41,
+      "lastLine": 60,
+      "excerpt": "        }\n        var declaredFiles = new HashSet<String>(); hashes.fieldNames().forEachRemaining(declaredFiles::add);\n        if (!actualFiles.equals(declaredFiles)) add(findings, \"RAG-INVENTORY\", \"release.json\", \"Inventory the exact original file set; remove unrelated outputs only after preserving diagnostics.\");\n        var fields = hashes.fields();\n        while (fields.hasNext()) {\n            var entry = fields.next();\n            if (!EvidenceFiles.digest(EvidenceFiles.resolve(bundle, entry.getKey())).equals(entry.getValue().asText()))\n                add(findings, \"RAG-HASH\", entry.getKey(), \"Restore the original bytes; do not repin altered evidence.\");\n        }\n        if (currentSource) {\n            findings.addAll(ReviewInputs.inspect(root, bundle, contract));\n            if (!manifest.path(\"inputPolicy\").asText().equals(ExecutionInputs.POLICY))\n                add(findings, \"RAG-INPUT-POLICY\", \"release.json\", \"Declare the current owner policy: current global review plus pinned engine implementations and both discovered factories.\");\n            verifyInputs(root, manifest.path(\"sourceInputs\"), findings);\n            for (String difference : PinnedSource.differences(root, manifest.path(\"sourceCommit\").asText(), manifest.path(\"sourceInputs\")))\n                add(findings, \"RAG-BASELINE\", difference, \"Match execution bytes to the named committed tree before retaining acceptance.\");\n            var quality = JsonEvidence.read(Files.readString(EvidenceFiles.resolve(root, ReviewInputs.QUALITY)));\n            for (String finding : QualityReview.inspect(root, quality)) add(findings, \"RAG-QUALITY\", ReviewInputs.QUALITY, finding);\n        }\n        var engines = new HashSet<String>();",
+      "matches": 4
+    },
+    {
+      "path": "atf-rag/src/main/java/com/atf/rag/BundleReview.java",
+      "sha256": "7492a6ac4238ae5fa568c14ddbc638c3aad01a003166676fcc6515c2c132ac1b",
+      "firstLine": 141,
+      "lastLine": 160,
+      "excerpt": "            var published = ReportEvidenceReview.publishedContract(EvidenceFiles.resolve(bundle, item.path(\"html\").asText()));\n            for (String finding : EvidencePolicy.inspect(contract.scenarios().get(identity), published, audit, sourceFindings))\n                add(findings, \"RAG-PUBLISHED-HTML\", item.path(\"html\").asText(), finding);\n            for (var test : audit.path(\"cases\")) for (var event : test.path(\"events\"))\n                if (event.path(\"kind\").asText().equals(\"VALIDATION\") && !event.path(\"screenshotSha256\").asText().matches(\"[a-f0-9]{64}\"))\n                    add(findings, \"RAG-APPLICATION-CAPTURE\", item.path(\"audit\").asText(), \"Retain the complete configured browser viewport at every business checkpoint.\");\n        }\n        for (String finding : sourceFindings)\n            add(findings, \"RAG-HTML\", item.path(\"html\").asText(), finding);\n        if (!audit.path(\"engine\").asText().equals(engine) || audit.path(\"cases\").size() != 1)\n            add(findings, \"RAG-AUDIT\", engine, \"Match the recorded engine and single original invocation.\");\n        var factory = DocumentBuilderFactory.newInstance();\n        factory.setFeature(\"http://apache.org/xml/features/disallow-doctype-decl\", true);\n        factory.setFeature(\"http://xml.org/sax/features/external-general-entities\", false);\n        factory.setFeature(\"http://xml.org/sax/features/external-parameter-entities\", false);\n        var suite = factory.newDocumentBuilder().parse(EvidenceFiles.resolve(bundle, item.path(\"nativeXml\").asText()).toFile()).getDocumentElement();\n        var properties = suite.getElementsByTagName(\"property\"); var nativeEngines = new ArrayList<String>();\n        for (int i = 0; i < properties.getLength(); i++) {\n            var property = (org.w3c.dom.Element)properties.item(i);\n            if (property.getAttribute(\"name\").equals(\"ui.engine\")) nativeEngines.add(property.getAttribute(\"value\"));",
+      "matches": 4
+    },
+    {
+      "path": "atf-rag/src/main/java/com/atf/rag/ReviewContract.java",
+      "sha256": "3ffd5236295554d2dd573f7fd3691fa3f395a8c0039efa340a2a55b7863778a0",
+      "firstLine": 41,
+      "lastLine": 60,
+      "excerpt": "                    || !method.matches(\"[A-Za-z_$][A-Za-z0-9_$]*\"))\n                throw invalid(\"RAG-CONTRACT-SCHEMA\", path, \"Use exact fully qualified native class and method names.\");\n            Mode mode;\n            try { mode = Mode.valueOf(text(row, \"evidence\", path)); }\n            catch (IllegalArgumentException unknown) { throw invalid(\"RAG-CONTRACT-POLICY\", path, \"Select UI_ONLY or UI_API; unknown policies cannot waive evidence.\"); }\n            if (scenarios.put(type + '#' + method, mode) != null)\n                throw invalid(\"RAG-CONTRACT-SELECTION\", path, \"Remove duplicate identities; counts cannot establish a unique selection.\");\n        }\n        var inputs = new LinkedHashMap<String, String>();\n        inputs.put(SELECTOR, EvidenceFiles.digest(EvidenceFiles.resolve(root, SELECTOR)));\n        inputs.put(path, EvidenceFiles.digest(EvidenceFiles.resolve(root, path)));\n        var supporting = data.path(\"supportingSources\");\n        if (!supporting.isArray() || supporting.size() > 16)\n            throw invalid(\"RAG-CONTRACT-SCHEMA\", path, \"Declare a bounded supportingSources array, including an empty array when none is required.\");\n        String owner = path.substring(0, path.lastIndexOf('/') + 1);\n        for (var source : supporting) {\n            if (!source.isTextual() || !source.asText().startsWith(owner) || !source.asText().endsWith(\".json\") || inputs.containsKey(source.asText()))\n                throw invalid(\"RAG-CONTRACT-OWNER\", path, \"Keep distinct supporting JSON sources under the same application governance owner.\");\n            read(root, source.asText());\n            inputs.put(source.asText(), EvidenceFiles.digest(EvidenceFiles.resolve(root, source.asText())));",
+      "matches": 4
+    }
+  ],
   "mode": "ADVISORY_CONTEXT",
   "sourceEdition": "EN",
-  "sourceCommit": "d25fad1f66a8605d000a1ae172325dcb5473cb3b",
-  "encoding": "UTF-8"
+  "sourceCommit": "d128ec6b4ea3fb1058fe64d47bb7695e2144230f",
+  "encoding": "UTF-8",
+  "qualifiedHostStdout": "windows-1252"
 }

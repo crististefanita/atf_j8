@@ -1,37 +1,43 @@
 {
   "Status": "PASS",
-  "Scope": "CLEAN_RAG_COMPONENTS_AND_PACKAGE_CONTENT",
-  "PortableCommand": "mvn -B -ntp -pl atf-rag clean install",
+  "Scope": "RAG_PACKAGE_WITHIN_CLEAN_REACTOR",
+  "PortableCommand": "mvn -B -ntp clean verify",
   "Editions": [
     {
       "Edition": "en",
-      "SourceCommit": "d25fad1f66a8605d000a1ae172325dcb5473cb3b",
-      "StartedAt": "2026-12-02T09:02:19.0227823Z",
-      "FinishedAt": "2026-12-02T09:02:41.5483935Z",
+      "SourceCommit": "d128ec6b4ea3fb1058fe64d47bb7695e2144230f",
+      "StartedAt": "2026-12-02T10:10:00.9223941Z",
+      "FinishedAt": "2026-12-02T10:17:58.3548112Z",
+      "ObservedAt": "2026-12-02T10:24:14.3167417Z",
       "ExitCode": 0,
-      "Tests": 16,
+      "Tests": 18,
       "Failures": 0,
       "Errors": 0,
       "Skipped": 0,
       "Native": [
         {
-          "Path": "en/TEST-com.atf.rag.RagContractTest.xml",
-          "Tests": 8,
-          "Sha256": "91781003981c25e3d9f4e3bdd51371c07ae8f75249e78b593f38f4f0f5b7ceae"
-        },
-        {
-          "Path": "en/TEST-com.atf.rag.RenderingReviewTest.xml",
+          "Path": "../framework/en/atf-rag/TEST-com.atf.rag.RagCliTest.xml",
           "Tests": 2,
-          "Sha256": "257a07afbd45d77b9e8f62df42fcb6fe2a1b0fb94018f6014e675f8cc866fdfa"
+          "Sha256": "43f3dde65580f6e51bb376f0ec3e0e1647d197ab035a2feef7604ce5a9c7080e"
         },
         {
-          "Path": "en/TEST-com.atf.rag.ReviewContractTest.xml",
+          "Path": "../framework/en/atf-rag/TEST-com.atf.rag.RagContractTest.xml",
+          "Tests": 8,
+          "Sha256": "e1a34e9325ca1a318011a5037b4cdf728ee07c30ccd945e7b9128c7586ac9f2d"
+        },
+        {
+          "Path": "../framework/en/atf-rag/TEST-com.atf.rag.RenderingReviewTest.xml",
+          "Tests": 2,
+          "Sha256": "cede91ceaaa156509097725720e8e268e9f4e81937ffa439b44e536117454a34"
+        },
+        {
+          "Path": "../framework/en/atf-rag/TEST-com.atf.rag.ReviewContractTest.xml",
           "Tests": 6,
-          "Sha256": "545aac9121f599dfc873b457bd868a8a7d6cbfc150617ce4503967e06bc60896"
+          "Sha256": "c0c542e5acc1fea2221b76d03fc89a581a5153d87a0317e5aa63e2fbdeb14259"
         }
       ],
-      "Log": "en/verification.log",
-      "JarSha256": "3c49f33ae4815cf7150338449caeaa917d6cd51eb601622f6ede90fb25c4ffd7",
+      "Log": "../framework/verify-en.log",
+      "JarSha256": "9e9a893c9e85dbe12ff62afc6678071c901b6f0dead35795875810f08524f858",
       "JarEntries": [
         "META-INF/",
         "META-INF/MANIFEST.MF",
@@ -69,33 +75,39 @@
     },
     {
       "Edition": "ro",
-      "SourceCommit": "bad6c2a80ee376096ede579e11cbdb67dceceb8e",
-      "StartedAt": "2026-12-02T09:02:41.5566448Z",
-      "FinishedAt": "2026-12-02T09:03:10.1948155Z",
+      "SourceCommit": "1b3da8f352117c9e9aae7d6d6d0666f8395d2346",
+      "StartedAt": "2026-12-02T10:17:58.637423Z",
+      "FinishedAt": "2026-12-02T10:23:23.3844229Z",
+      "ObservedAt": "2026-12-02T10:24:14.9385495Z",
       "ExitCode": 0,
-      "Tests": 16,
+      "Tests": 18,
       "Failures": 0,
       "Errors": 0,
       "Skipped": 0,
       "Native": [
         {
-          "Path": "ro/TEST-com.atf.rag.RagContractTest.xml",
-          "Tests": 8,
-          "Sha256": "1d9ddb20fe7dc31893945b9d6cf1f0cd1bc83552a9a01bcaa487ade04bef0d01"
-        },
-        {
-          "Path": "ro/TEST-com.atf.rag.RenderingReviewTest.xml",
+          "Path": "../framework/ro/atf-rag/TEST-com.atf.rag.RagCliTest.xml",
           "Tests": 2,
-          "Sha256": "6fe59a79236e6903f8b9418b6f57afbb97e097d9dc56d259b3d12350affa771f"
+          "Sha256": "fc32bc573e52b76663cfbe51d0de1a8336e9691f9f6ea6eb2202301bbedb7b1b"
         },
         {
-          "Path": "ro/TEST-com.atf.rag.ReviewContractTest.xml",
+          "Path": "../framework/ro/atf-rag/TEST-com.atf.rag.RagContractTest.xml",
+          "Tests": 8,
+          "Sha256": "428c31dc575aff75e7d75338b17360c87845f7a0cb8cbd3417f99ca3e49ae9f0"
+        },
+        {
+          "Path": "../framework/ro/atf-rag/TEST-com.atf.rag.RenderingReviewTest.xml",
+          "Tests": 2,
+          "Sha256": "9f68adcf86517806dc269ba221303d300b6cc2de6885ae02a04a89e752dfeb18"
+        },
+        {
+          "Path": "../framework/ro/atf-rag/TEST-com.atf.rag.ReviewContractTest.xml",
           "Tests": 6,
-          "Sha256": "e372163575e571ed86bc2ec8e3291acd1c3a629573f7b7223ec2d1968a737d1b"
+          "Sha256": "35b153f512cd67e588ce66b50ab84c498cc5df89751b00a2880ff86f80af789c"
         }
       ],
-      "Log": "ro/verification.log",
-      "JarSha256": "3c49f33ae4815cf7150338449caeaa917d6cd51eb601622f6ede90fb25c4ffd7",
+      "Log": "../framework/verify-ro.log",
+      "JarSha256": "9e9a893c9e85dbe12ff62afc6678071c901b6f0dead35795875810f08524f858",
       "JarEntries": [
         "META-INF/",
         "META-INF/MANIFEST.MF",

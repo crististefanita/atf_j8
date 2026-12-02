@@ -22,6 +22,9 @@
 [INFO] --------------------------------[ pom ]---------------------------------
 [INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
 [INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ atf-parent ---
+[INFO] Deleting C:\work\j8\atf-ro\target
+[INFO] 
 [INFO] --- install:3.1.3:install-file (published-reporting-pair) @ atf-parent ---
 [INFO] Installing C:\work\j8\atf-ro\lib\atf-reporting-1.0.0-j28.jar to C:\work\j8\atf-ro\target\published-reporting\atf\api\atf-reporting\1.0.0-j28\atf-reporting-1.0.0-j28.jar
 [INFO] Installing C:\work\j8\atf-ro\lib\atf-reporting-1.0.0-j28.pom to C:\work\j8\atf-ro\target\published-reporting\atf\api\atf-reporting\1.0.0-j28\atf-reporting-1.0.0-j28.pom
@@ -31,17 +34,22 @@
 [INFO]   from atf-core\pom.xml
 [INFO] --------------------------------[ jar ]---------------------------------
 [INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ atf-core ---
+[INFO] Deleting C:\work\j8\atf-ro\atf-core\target
+[INFO] 
 [INFO] --- resources:3.5.0:resources (default-resources) @ atf-core ---
 [INFO] skip non existing resourceDirectory C:\work\j8\atf-ro\atf-core\src\main\resources
 [INFO] 
 [INFO] --- compiler:3.13.0:compile (default-compile) @ atf-core ---
-[INFO] Nothing to compile - all classes are up to date.
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 10 source files with javac [debug release 21] to target\classes
 [INFO] 
 [INFO] --- resources:3.5.0:testResources (default-testResources) @ atf-core ---
 [INFO] skip non existing resourceDirectory C:\work\j8\atf-ro\atf-core\src\test\resources
 [INFO] 
 [INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ atf-core ---
-[INFO] Nothing to compile - all classes are up to date.
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug release 21] to target\test-classes
 [INFO] 
 [INFO] --- surefire:3.5.3:test (default-test) @ atf-core ---
 [INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
@@ -50,7 +58,7 @@
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
 [INFO] Running com.atf.core.ConfigurationTest
-[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.740 s -- in com.atf.core.ConfigurationTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.207 s -- in com.atf.core.ConfigurationTest
 [INFO] 
 [INFO] Results:
 [INFO] 
@@ -58,23 +66,29 @@
 [INFO] 
 [INFO] 
 [INFO] --- jar:3.4.2:jar (default-jar) @ atf-core ---
+[INFO] Building jar: C:\work\j8\atf-ro\atf-core\target\atf-core-1.0.0-SNAPSHOT.jar
 [INFO] 
 [INFO] --------------------------< com.atf:atf-api >---------------------------
 [INFO] Building atf-api 1.0.0-SNAPSHOT                                   [3/12]
 [INFO]   from atf-api\pom.xml
 [INFO] --------------------------------[ jar ]---------------------------------
 [INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ atf-api ---
+[INFO] Deleting C:\work\j8\atf-ro\atf-api\target
+[INFO] 
 [INFO] --- resources:3.5.0:resources (default-resources) @ atf-api ---
 [INFO] skip non existing resourceDirectory C:\work\j8\atf-ro\atf-api\src\main\resources
 [INFO] 
 [INFO] --- compiler:3.13.0:compile (default-compile) @ atf-api ---
-[INFO] Nothing to compile - all classes are up to date.
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 3 source files with javac [debug release 21] to target\classes
 [INFO] 
 [INFO] --- resources:3.5.0:testResources (default-testResources) @ atf-api ---
 [INFO] skip non existing resourceDirectory C:\work\j8\atf-ro\atf-api\src\test\resources
 [INFO] 
 [INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ atf-api ---
-[INFO] Nothing to compile - all classes are up to date.
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug release 21] to target\test-classes
 [INFO] 
 [INFO] --- surefire:3.5.3:test (default-test) @ atf-api ---
 [INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
@@ -83,7 +97,7 @@
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
 [INFO] Running com.atf.api.ApiEvidenceTest
-[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.229 s -- in com.atf.api.ApiEvidenceTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.932 s -- in com.atf.api.ApiEvidenceTest
 [INFO] 
 [INFO] Results:
 [INFO] 
@@ -91,23 +105,29 @@
 [INFO] 
 [INFO] 
 [INFO] --- jar:3.4.2:jar (default-jar) @ atf-api ---
+[INFO] Building jar: C:\work\j8\atf-ro\atf-api\target\atf-api-1.0.0-SNAPSHOT.jar
 [INFO] 
 [INFO] ---------------------------< com.atf:atf-ui >---------------------------
 [INFO] Building atf-ui 1.0.0-SNAPSHOT                                    [4/12]
 [INFO]   from atf-ui\pom.xml
 [INFO] --------------------------------[ jar ]---------------------------------
 [INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ atf-ui ---
+[INFO] Deleting C:\work\j8\atf-ro\atf-ui\target
+[INFO] 
 [INFO] --- resources:3.5.0:resources (default-resources) @ atf-ui ---
 [INFO] skip non existing resourceDirectory C:\work\j8\atf-ro\atf-ui\src\main\resources
 [INFO] 
 [INFO] --- compiler:3.13.0:compile (default-compile) @ atf-ui ---
-[INFO] Nothing to compile - all classes are up to date.
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 5 source files with javac [debug release 21] to target\classes
 [INFO] 
 [INFO] --- resources:3.5.0:testResources (default-testResources) @ atf-ui ---
 [INFO] skip non existing resourceDirectory C:\work\j8\atf-ro\atf-ui\src\test\resources
 [INFO] 
 [INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ atf-ui ---
-[INFO] Nothing to compile - all classes are up to date.
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug release 21] to target\test-classes
 [INFO] 
 [INFO] --- surefire:3.5.3:test (default-test) @ atf-ui ---
 [INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
@@ -116,7 +136,7 @@
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
 [INFO] Running com.atf.ui.UiContractTest
-[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.330 s -- in com.atf.ui.UiContractTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.221 s -- in com.atf.ui.UiContractTest
 [INFO] 
 [INFO] Results:
 [INFO] 
@@ -124,23 +144,29 @@
 [INFO] 
 [INFO] 
 [INFO] --- jar:3.4.2:jar (default-jar) @ atf-ui ---
+[INFO] Building jar: C:\work\j8\atf-ro\atf-ui\target\atf-ui-1.0.0-SNAPSHOT.jar
 [INFO] 
 [INFO] -----------------------< com.atf:atf-playwright >-----------------------
 [INFO] Building atf-playwright 1.0.0-SNAPSHOT                            [5/12]
 [INFO]   from atf-playwright\pom.xml
 [INFO] --------------------------------[ jar ]---------------------------------
 [INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ atf-playwright ---
+[INFO] Deleting C:\work\j8\atf-ro\atf-playwright\target
+[INFO] 
 [INFO] --- resources:3.5.0:resources (default-resources) @ atf-playwright ---
 [INFO] Copying 1 resource from src\main\resources to target\classes
 [INFO] 
 [INFO] --- compiler:3.13.0:compile (default-compile) @ atf-playwright ---
-[INFO] Nothing to compile - all classes are up to date.
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 3 source files with javac [debug release 21] to target\classes
 [INFO] 
 [INFO] --- resources:3.5.0:testResources (default-testResources) @ atf-playwright ---
 [INFO] skip non existing resourceDirectory C:\work\j8\atf-ro\atf-playwright\src\test\resources
 [INFO] 
 [INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ atf-playwright ---
-[INFO] Nothing to compile - all classes are up to date.
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 3 source files with javac [debug release 21] to target\test-classes
 [INFO] 
 [INFO] --- surefire:3.5.3:test (default-test) @ atf-playwright ---
 [INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
@@ -149,11 +175,11 @@
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
 [INFO] Running com.atf.playwright.DurableTrafficTest
-[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.587 s -- in com.atf.playwright.DurableTrafficTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.589 s -- in com.atf.playwright.DurableTrafficTest
 [INFO] Running com.atf.playwright.NavigationTrafficTest
-[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.794 s -- in com.atf.playwright.NavigationTrafficTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.634 s -- in com.atf.playwright.NavigationTrafficTest
 [INFO] Running com.atf.playwright.ProviderTest
-[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.065 s -- in com.atf.playwright.ProviderTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.043 s -- in com.atf.playwright.ProviderTest
 [INFO] 
 [INFO] Results:
 [INFO] 
@@ -161,23 +187,29 @@
 [INFO] 
 [INFO] 
 [INFO] --- jar:3.4.2:jar (default-jar) @ atf-playwright ---
+[INFO] Building jar: C:\work\j8\atf-ro\atf-playwright\target\atf-playwright-1.0.0-SNAPSHOT.jar
 [INFO] 
 [INFO] ------------------------< com.atf:atf-selenium >------------------------
 [INFO] Building atf-selenium 1.0.0-SNAPSHOT                              [6/12]
 [INFO]   from atf-selenium\pom.xml
 [INFO] --------------------------------[ jar ]---------------------------------
 [INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ atf-selenium ---
+[INFO] Deleting C:\work\j8\atf-ro\atf-selenium\target
+[INFO] 
 [INFO] --- resources:3.5.0:resources (default-resources) @ atf-selenium ---
 [INFO] Copying 1 resource from src\main\resources to target\classes
 [INFO] 
 [INFO] --- compiler:3.13.0:compile (default-compile) @ atf-selenium ---
-[INFO] Nothing to compile - all classes are up to date.
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 3 source files with javac [debug release 21] to target\classes
 [INFO] 
 [INFO] --- resources:3.5.0:testResources (default-testResources) @ atf-selenium ---
 [INFO] skip non existing resourceDirectory C:\work\j8\atf-ro\atf-selenium\src\test\resources
 [INFO] 
 [INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ atf-selenium ---
-[INFO] Nothing to compile - all classes are up to date.
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug release 21] to target\test-classes
 [INFO] 
 [INFO] --- surefire:3.5.3:test (default-test) @ atf-selenium ---
 [INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
@@ -186,7 +218,7 @@
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
 [INFO] Running com.atf.selenium.ProviderTest
-[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.601 s -- in com.atf.selenium.ProviderTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.367 s -- in com.atf.selenium.ProviderTest
 [INFO] 
 [INFO] Results:
 [INFO] 
@@ -194,23 +226,29 @@
 [INFO] 
 [INFO] 
 [INFO] --- jar:3.4.2:jar (default-jar) @ atf-selenium ---
+[INFO] Building jar: C:\work\j8\atf-ro\atf-selenium\target\atf-selenium-1.0.0-SNAPSHOT.jar
 [INFO] 
 [INFO] -----------------------< com.atf:atf-reporting >------------------------
 [INFO] Building atf-reporting 1.0.0-SNAPSHOT                             [7/12]
 [INFO]   from atf-reporting\pom.xml
 [INFO] --------------------------------[ jar ]---------------------------------
 [INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ atf-reporting ---
+[INFO] Deleting C:\work\j8\atf-ro\atf-reporting\target
+[INFO] 
 [INFO] --- resources:3.5.0:resources (default-resources) @ atf-reporting ---
 [INFO] skip non existing resourceDirectory C:\work\j8\atf-ro\atf-reporting\src\main\resources
 [INFO] 
 [INFO] --- compiler:3.13.0:compile (default-compile) @ atf-reporting ---
-[INFO] Nothing to compile - all classes are up to date.
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 5 source files with javac [debug release 21] to target\classes
 [INFO] 
 [INFO] --- resources:3.5.0:testResources (default-testResources) @ atf-reporting ---
 [INFO] skip non existing resourceDirectory C:\work\j8\atf-ro\atf-reporting\src\test\resources
 [INFO] 
 [INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ atf-reporting ---
-[INFO] Nothing to compile - all classes are up to date.
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 2 source files with javac [debug release 21] to target\test-classes
 [INFO] 
 [INFO] --- surefire:3.5.3:test (default-test) @ atf-reporting ---
 [INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
@@ -219,9 +257,9 @@
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
 [INFO] Running com.atf.reporting.BrowserApiReportTest
-[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 21.37 s -- in com.atf.reporting.BrowserApiReportTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 15.29 s -- in com.atf.reporting.BrowserApiReportTest
 [INFO] Running com.atf.reporting.ReportAdapterTest
-[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 19.79 s -- in com.atf.reporting.ReportAdapterTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 12.53 s -- in com.atf.reporting.ReportAdapterTest
 [INFO] 
 [INFO] Results:
 [INFO] 
@@ -229,23 +267,29 @@
 [INFO] 
 [INFO] 
 [INFO] --- jar:3.4.2:jar (default-jar) @ atf-reporting ---
+[INFO] Building jar: C:\work\j8\atf-ro\atf-reporting\target\atf-reporting-1.0.0-SNAPSHOT.jar
 [INFO] 
 [INFO] -------------------------< com.atf:atf-junit >--------------------------
 [INFO] Building atf-junit 1.0.0-SNAPSHOT                                 [8/12]
 [INFO]   from atf-junit\pom.xml
 [INFO] --------------------------------[ jar ]---------------------------------
 [INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ atf-junit ---
+[INFO] Deleting C:\work\j8\atf-ro\atf-junit\target
+[INFO] 
 [INFO] --- resources:3.5.0:resources (default-resources) @ atf-junit ---
 [INFO] skip non existing resourceDirectory C:\work\j8\atf-ro\atf-junit\src\main\resources
 [INFO] 
 [INFO] --- compiler:3.13.0:compile (default-compile) @ atf-junit ---
-[INFO] Nothing to compile - all classes are up to date.
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 2 source files with javac [debug release 21] to target\classes
 [INFO] 
 [INFO] --- resources:3.5.0:testResources (default-testResources) @ atf-junit ---
 [INFO] skip non existing resourceDirectory C:\work\j8\atf-ro\atf-junit\src\test\resources
 [INFO] 
 [INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ atf-junit ---
-[INFO] Nothing to compile - all classes are up to date.
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 2 source files with javac [debug release 21] to target\test-classes
 [INFO] 
 [INFO] --- surefire:3.5.3:test (default-test) @ atf-junit ---
 [INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
@@ -254,7 +298,7 @@
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
 [INFO] Running com.atf.junit.JUnitAdapterTest
-[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 60.66 s -- in com.atf.junit.JUnitAdapterTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 62.21 s -- in com.atf.junit.JUnitAdapterTest
 [INFO] 
 [INFO] Results:
 [INFO] 
@@ -262,23 +306,29 @@
 [INFO] 
 [INFO] 
 [INFO] --- jar:3.4.2:jar (default-jar) @ atf-junit ---
+[INFO] Building jar: C:\work\j8\atf-ro\atf-junit\target\atf-junit-1.0.0-SNAPSHOT.jar
 [INFO] 
 [INFO] --------------------------< com.atf:atf-shop >--------------------------
 [INFO] Building atf-shop 1.0.0-SNAPSHOT                                  [9/12]
 [INFO]   from atf-shop\pom.xml
 [INFO] --------------------------------[ jar ]---------------------------------
 [INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ atf-shop ---
+[INFO] Deleting C:\work\j8\atf-ro\atf-shop\target
+[INFO] 
 [INFO] --- resources:3.5.0:resources (default-resources) @ atf-shop ---
 [INFO] skip non existing resourceDirectory C:\work\j8\atf-ro\atf-shop\src\main\resources
 [INFO] 
 [INFO] --- compiler:3.13.0:compile (default-compile) @ atf-shop ---
-[INFO] Nothing to compile - all classes are up to date.
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 13 source files with javac [debug release 21] to target\classes
 [INFO] 
 [INFO] --- resources:3.5.0:testResources (default-testResources) @ atf-shop ---
 [INFO] skip non existing resourceDirectory C:\work\j8\atf-ro\atf-shop\src\test\resources
 [INFO] 
 [INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ atf-shop ---
-[INFO] Nothing to compile - all classes are up to date.
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 2 source files with javac [debug release 21] to target\test-classes
 [INFO] 
 [INFO] --- surefire:3.5.3:test (default-test) @ atf-shop ---
 [INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
@@ -287,9 +337,9 @@
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
 [INFO] Running com.atf.shop.flow.AccountStageTest
-[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.821 s -- in com.atf.shop.flow.AccountStageTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.609 s -- in com.atf.shop.flow.AccountStageTest
 [INFO] Running com.atf.shop.ShopContractTest
-[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.118 s -- in com.atf.shop.ShopContractTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.189 s -- in com.atf.shop.ShopContractTest
 [INFO] 
 [INFO] Results:
 [INFO] 
@@ -297,17 +347,21 @@
 [INFO] 
 [INFO] 
 [INFO] --- jar:3.4.2:jar (default-jar) @ atf-shop ---
+[INFO] Building jar: C:\work\j8\atf-ro\atf-shop\target\atf-shop-1.0.0-SNAPSHOT.jar
 [INFO] 
 [INFO] --------------------------< com.atf:atf-rag >---------------------------
 [INFO] Building atf-rag 1.0.0-SNAPSHOT                                  [10/12]
 [INFO]   from atf-rag\pom.xml
 [INFO] --------------------------------[ jar ]---------------------------------
 [INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ atf-rag ---
+[INFO] Deleting C:\work\j8\atf-ro\atf-rag\target
+[INFO] 
 [INFO] --- resources:3.5.0:resources (default-resources) @ atf-rag ---
 [INFO] Copying 0 resource from src\main\resources to target\classes
 [INFO] 
 [INFO] --- compiler:3.13.0:compile (default-compile) @ atf-rag ---
-[INFO] Recompiling the module because of changed source code.
+[INFO] Recompiling the module because of changed dependency.
 [INFO] Compiling 14 source files with javac [debug release 21] to target\classes
 [INFO] 
 [INFO] --- resources:3.5.0:testResources (default-testResources) @ atf-rag ---
@@ -315,7 +369,7 @@
 [INFO] 
 [INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ atf-rag ---
 [INFO] Recompiling the module because of changed dependency.
-[INFO] Compiling 3 source files with javac [debug release 21] to target\test-classes
+[INFO] Compiling 4 source files with javac [debug release 21] to target\test-classes
 [INFO] 
 [INFO] --- surefire:3.5.3:test (default-test) @ atf-rag ---
 [INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
@@ -323,16 +377,18 @@
 [INFO] -------------------------------------------------------
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
+[INFO] Running com.atf.rag.RagCliTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.926 s -- in com.atf.rag.RagCliTest
 [INFO] Running com.atf.rag.RagContractTest
-[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.175 s -- in com.atf.rag.RagContractTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.454 s -- in com.atf.rag.RagContractTest
 [INFO] Running com.atf.rag.RenderingReviewTest
-[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.111 s -- in com.atf.rag.RenderingReviewTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.060 s -- in com.atf.rag.RenderingReviewTest
 [INFO] Running com.atf.rag.ReviewContractTest
-[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.832 s -- in com.atf.rag.ReviewContractTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.295 s -- in com.atf.rag.ReviewContractTest
 [INFO] 
 [INFO] Results:
 [INFO] 
-[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 18, Failures: 0, Errors: 0, Skipped: 0
 [INFO] 
 [INFO] 
 [INFO] --- jar:3.4.2:jar (default-jar) @ atf-rag ---
@@ -343,39 +399,49 @@
 [INFO]   from atf-tests\pom.xml
 [INFO] --------------------------------[ jar ]---------------------------------
 [INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ atf-tests ---
+[INFO] Deleting C:\work\j8\atf-ro\atf-tests\target
+[INFO] 
 [INFO] --- resources:3.5.0:resources (default-resources) @ atf-tests ---
 [INFO] skip non existing resourceDirectory C:\work\j8\atf-ro\atf-tests\src\main\resources
 [INFO] 
 [INFO] --- compiler:3.13.0:compile (default-compile) @ atf-tests ---
-[INFO] Nothing to compile - all classes are up to date.
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 2 source files with javac [debug release 21] to target\classes
 [INFO] 
 [INFO] --- resources:3.5.0:testResources (default-testResources) @ atf-tests ---
 [INFO] skip non existing resourceDirectory C:\work\j8\atf-ro\atf-tests\src\test\resources
 [INFO] 
 [INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ atf-tests ---
-[INFO] Nothing to compile - all classes are up to date.
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 6 source files with javac [debug release 21] to target\test-classes
 [INFO] 
 [INFO] --- surefire:3.5.3:test (default-test) @ atf-tests ---
 [INFO] 
 [INFO] --- jar:3.4.2:jar (default-jar) @ atf-tests ---
+[INFO] Building jar: C:\work\j8\atf-ro\atf-tests\target\atf-tests-1.0.0-SNAPSHOT.jar
 [INFO] 
 [INFO] -----------------------< com.atf:atf-governance >-----------------------
 [INFO] Building atf-governance 1.0.0-SNAPSHOT                           [12/12]
 [INFO]   from atf-governance\pom.xml
 [INFO] --------------------------------[ jar ]---------------------------------
 [INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ atf-governance ---
+[INFO] Deleting C:\work\j8\atf-ro\atf-governance\target
+[INFO] 
 [INFO] --- resources:3.5.0:resources (default-resources) @ atf-governance ---
 [INFO] skip non existing resourceDirectory C:\work\j8\atf-ro\atf-governance\src\main\resources
 [INFO] 
 [INFO] --- compiler:3.13.0:compile (default-compile) @ atf-governance ---
-[INFO] Nothing to compile - all classes are up to date.
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 14 source files with javac [debug release 21] to target\classes
 [INFO] 
 [INFO] --- resources:3.5.0:testResources (default-testResources) @ atf-governance ---
 [INFO] skip non existing resourceDirectory C:\work\j8\atf-ro\atf-governance\src\test\resources
 [INFO] 
 [INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ atf-governance ---
 [INFO] Recompiling the module because of changed dependency.
-[INFO] Compiling 11 source files with javac [debug release 21] to target\test-classes
+[INFO] Compiling 12 source files with javac [debug release 21] to target\test-classes
 [INFO] 
 [INFO] --- surefire:3.5.3:test (default-test) @ atf-governance ---
 [INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
@@ -384,52 +450,55 @@
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
 [INFO] Running com.atf.governance.ApplicationAlignmentTest
-[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.465 s -- in com.atf.governance.ApplicationAlignmentTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.088 s -- in com.atf.governance.ApplicationAlignmentTest
 [INFO] Running com.atf.governance.ArtifactReleaseTest
-[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 333.9 s -- in com.atf.governance.ArtifactReleaseTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 93.80 s -- in com.atf.governance.ArtifactReleaseTest
+[INFO] Running com.atf.governance.documentation.DiagramSupportRulesTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.830 s -- in com.atf.governance.documentation.DiagramSupportRulesTest
 [INFO] Running com.atf.governance.documentation.EditionParityRulesTest
-[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.235 s -- in com.atf.governance.documentation.EditionParityRulesTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.174 s -- in com.atf.governance.documentation.EditionParityRulesTest
 [INFO] Running com.atf.governance.documentation.FeedbackRulesTest
-[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.051 s -- in com.atf.governance.documentation.FeedbackRulesTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.086 s -- in com.atf.governance.documentation.FeedbackRulesTest
 [INFO] Running com.atf.governance.documentation.MarkdownAnchorsTest
-[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.533 s -- in com.atf.governance.documentation.MarkdownAnchorsTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.070 s -- in com.atf.governance.documentation.MarkdownAnchorsTest
 [INFO] Running com.atf.governance.DocumentationRulesTest
-[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.322 s -- in com.atf.governance.DocumentationRulesTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.142 s -- in com.atf.governance.DocumentationRulesTest
 [INFO] Running com.atf.governance.evidence.EvidenceInputRulesTest
-[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.312 s -- in com.atf.governance.evidence.EvidenceInputRulesTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.209 s -- in com.atf.governance.evidence.EvidenceInputRulesTest
 [INFO] Running com.atf.governance.GovernanceRulesTest
-[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.379 s -- in com.atf.governance.GovernanceRulesTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.453 s -- in com.atf.governance.GovernanceRulesTest
 [INFO] Running com.atf.governance.JavaGovernanceTest
-[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.933 s -- in com.atf.governance.JavaGovernanceTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.202 s -- in com.atf.governance.JavaGovernanceTest
 [INFO] Running com.atf.governance.ProjectGovernanceTest
-[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 18.19 s -- in com.atf.governance.ProjectGovernanceTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.753 s -- in com.atf.governance.ProjectGovernanceTest
 [INFO] Running com.atf.governance.TechnologyRulesTest
-[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.940 s -- in com.atf.governance.TechnologyRulesTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.118 s -- in com.atf.governance.TechnologyRulesTest
 [INFO] 
 [INFO] Results:
 [INFO] 
-[INFO] Tests run: 55, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 64, Failures: 0, Errors: 0, Skipped: 0
 [INFO] 
 [INFO] 
 [INFO] --- jar:3.4.2:jar (default-jar) @ atf-governance ---
+[INFO] Building jar: C:\work\j8\atf-ro\atf-governance\target\atf-governance-1.0.0-SNAPSHOT.jar
 [INFO] ------------------------------------------------------------------------
 [INFO] Reactor Summary for ATF 1.0.0-SNAPSHOT:
 [INFO] 
-[INFO] ATF ................................................ SUCCESS [  3.027 s]
-[INFO] atf-core ........................................... SUCCESS [ 24.311 s]
-[INFO] atf-api ............................................ SUCCESS [ 15.629 s]
-[INFO] atf-ui ............................................. SUCCESS [  8.003 s]
-[INFO] atf-playwright ..................................... SUCCESS [  7.351 s]
-[INFO] atf-selenium ....................................... SUCCESS [ 13.005 s]
-[INFO] atf-reporting ...................................... SUCCESS [ 45.028 s]
-[INFO] atf-junit .......................................... SUCCESS [01:03 min]
-[INFO] atf-shop ........................................... SUCCESS [  4.960 s]
-[INFO] atf-rag ............................................ SUCCESS [ 27.744 s]
-[INFO] atf-tests .......................................... SUCCESS [  0.549 s]
-[INFO] atf-governance ..................................... SUCCESS [06:22 min]
+[INFO] ATF ................................................ SUCCESS [  1.921 s]
+[INFO] atf-core ........................................... SUCCESS [ 16.448 s]
+[INFO] atf-api ............................................ SUCCESS [  9.216 s]
+[INFO] atf-ui ............................................. SUCCESS [  4.109 s]
+[INFO] atf-playwright ..................................... SUCCESS [  6.455 s]
+[INFO] atf-selenium ....................................... SUCCESS [  6.552 s]
+[INFO] atf-reporting ...................................... SUCCESS [ 33.320 s]
+[INFO] atf-junit .......................................... SUCCESS [01:06 min]
+[INFO] atf-shop ........................................... SUCCESS [ 12.013 s]
+[INFO] atf-rag ............................................ SUCCESS [ 28.329 s]
+[INFO] atf-tests .......................................... SUCCESS [  2.418 s]
+[INFO] atf-governance ..................................... SUCCESS [02:01 min]
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------
-[INFO] Total time:  09:58 min
-[INFO] Finished at: 2026-12-02T10:53:52+02:00
+[INFO] Total time:  05:10 min
+[INFO] Finished at: 2026-12-02T12:23:23+02:00
 [INFO] ------------------------------------------------------------------------
