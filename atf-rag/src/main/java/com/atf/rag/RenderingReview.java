@@ -15,9 +15,10 @@ public final class RenderingReview {
         var metrics = review.path("metrics");
         if (!review.path("status").asText().equals("PASS") || !review.path("sourceValuesMatched").equals(BooleanNode.TRUE)
                 || !review.path("actionValuesMatched").equals(BooleanNode.TRUE)
-                || metrics.path("pageWidth").asInt() != 1100 || metrics.path("pageScrollWidth").asInt() != 1100)
+                || !integerEquals(metrics.path("pageWidth"), 1100) || !integerEquals(metrics.path("pageScrollWidth"), 1100))
             add(findings, "RAG-RENDER-PAGE", path, "Require the actual 1100 px viewport, source reconciliation and a fitting document.");
-        int expected = 0, observed = 0;
+        int expected = 0;
+        long observed = 0;
         for (var test : audit.path("cases")) for (var event : test.path("events"))
             if (event.path("kind").asText().equals("ACTION")) expected++;
         var tables = metrics.path("actionTables");
@@ -25,15 +26,20 @@ public final class RenderingReview {
         for (var table : tables) {
             observed += table.path("rowCount").asInt();
             double available = table.path("available").asDouble(), width = table.path("width").asDouble(), scroll = table.path("scroll").asDouble();
-            if (!Double.isFinite(available) || !Double.isFinite(width) || !Double.isFinite(scroll)
+            if (!table.path("available").isNumber() || !table.path("width").isNumber() || !table.path("scroll").isNumber()
+                    || !Double.isFinite(available) || !Double.isFinite(width) || !Double.isFinite(scroll)
                     || available <= 0 || width <= 0 || scroll < width - 1 || width > available + 1 || scroll > available + 1
-                    || table.path("rowCount").asInt() <= 0
-                    || table.path("columns").asInt() != 6 || table.path("clippedCells").asInt(-1) != 0)
+                    || !table.path("rowCount").isIntegralNumber() || !table.path("rowCount").canConvertToInt() || table.path("rowCount").asInt() <= 0
+                    || !integerEquals(table.path("columns"), 6) || !integerEquals(table.path("clippedCells"), 0))
                 add(findings, "RAG-RENDER-FIT", path, "Repair the published renderer; shrinking the viewport, hiding overflow or omitting columns cannot establish readable actions.");
         }
-        if (expected == 0 || observed != expected || review.path("actionRows").asInt() != expected)
+        if (expected == 0 || observed != expected || !integerEquals(review.path("actionRows"), expected))
             add(findings, "RAG-RENDER-COVERAGE", path, "Match every authored ACTION row exactly once; a single fitting checkpoint cannot certify the report.");
         return List.copyOf(findings);
+    }
+
+    private static boolean integerEquals(JsonNode value, int expected) {
+        return value.isIntegralNumber() && value.canConvertToInt() && value.intValue() == expected;
     }
 
     private static void add(List<BundleReview.Finding> findings, String rule, String path, String repair) {

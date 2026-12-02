@@ -72,6 +72,9 @@ sequence and reconcile the complete inventory with the original authored audit.
 | `RAG-RENDER-FIT` | Six columns, positive measured dimensions and zero clipped cells | Hidden overflow, impossible geometry or omitted columns |
 | `RAG-RENDER-COVERAGE` | Every ACTION row counted exactly once | One fitting sequence or an incomplete inventory |
 
+Geometry uses CSS pixels with at most one pixel of rounding tolerance. Numeric
+strings and fractional row counts are rejected rather than silently coerced.
+
 These gates reject incomplete proof; they do not establish aesthetic or business
 completeness. Findings name the [reporting owner](Reporting.md#actions-readability)
 and the command that rechecks the affected contract.
