@@ -30,6 +30,7 @@ flowchart LR
 | Responsabilitate | Rezultat | Limită |
 |---|---|---|
 | Regăsire | Cale, SHA-256, interval exact de linii și extras limitat | Relevanță lexicală; fără serviciu de embeddings sau garanție semantică autonomă |
+| Text CLI | JSON UTF-8 cu citări exacte | Charset-urile stdout legacy sunt testate; codarea argumentelor native rămâne o limită separată |
 | Admiterea dovezilor | PASS / BLOCKED cu indicii de reparare | Hash-uri ale surselor, selecție nativă exactă și artefacte originale |
 | Planificarea retenției | Ultimii doi identificatori verificați | Plan de citire; calificarea precedă curățarea de către operator |
 | Revizia calității | Axe RAG și ATF cu citări și limite explicite | Evaluare consultativă; absența dovezilor nu devine PASS |

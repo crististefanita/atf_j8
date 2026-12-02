@@ -162,9 +162,11 @@ public final class ProjectGovernanceTest {
         for (List<String> markers : List.of(List.of("## At a glance", "## Privire de ansamblu"),
                 List.of("## Technology stack", "## Tehnologii folosite"),
                 List.of("## Module ownership", "## Responsabilitatea modulelor"),
-                List.of("## The evidence flow", "## Fluxul dovezilor"),
-                List.of("Technical recipes stay collapsed", "Rețetele tehnice rămân")))
+                List.of("## The evidence flow", "## Fluxul dovezilor")))
             Assertions.assertTrue(markers.stream().anyMatch(readme::contains), "DOC-ORIENTATION: Repair hint: keep the business/runtime/reporting overview before operational detail: " + markers);
+        var recipeFindings = DocumentationRules.inspect(root, "README.md", readme).stream()
+                .filter(row -> List.of("DOC-COMMAND", "DOC-DISCLOSURE", "DOC-SUMMARY").contains(row.rule())).toList();
+        Assertions.assertTrue(recipeFindings.isEmpty(), "DOC-DISCLOSURE: Repair hint: qualify actual closed, labeled recipes rather than requiring a fixed authoring sentence: " + recipeFindings);
 
         String architecture = Files.readString(root.resolve("docs/Architecture.md"));
         Assertions.assertTrue(architecture.contains("## Module ownership") || architecture.contains("## Responsabilitatea modulelor"));
