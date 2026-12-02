@@ -44,13 +44,18 @@ public final class MarkdownStructureRules {
                 }
             } else if (!closing) {
                 summaries.push(false);
-                if (Pattern.compile("(?i)(?<![-\\w])open(?:\\s|=|$)").matcher(tags.group(3).strip()).find())
+                if (hasOpenAttribute(tags.group(3)))
                     add(findings, "DOC-DISCLOSURE", path, number, "Expanded detail", "Keep recipes and support material collapsed by default.");
             } else if (summaries.isEmpty())
                 add(findings, "DOC-DISCLOSURE", path, number, "Unmatched closing tag", "Balance each operative details element outside examples and comments.");
             else if (!summaries.pop())
                 add(findings, "DOC-SUMMARY", path, number, "Disclosure has no concise label", "Add a nonblank summary on one line so readers can choose what to open.");
         }
+    }
+
+    public static boolean hasOpenAttribute(String attributes) {
+        String names = attributes.replaceAll("\"[^\"]*\"|'[^']*'", "");
+        return Pattern.compile("(?i)(?:^|\\s)open(?:\\s|=|$)").matcher(names.strip()).find();
     }
 
     void command(String line, String path, int number, List<BoundaryRules.Finding> findings) {

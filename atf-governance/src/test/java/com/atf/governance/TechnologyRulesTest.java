@@ -84,4 +84,21 @@ public final class TechnologyRulesTest {
                 .append(TechnologyRules.owners(selected).get(name)).append(") |\n"));
         return text.append("\n</details>\n").toString();
     }
+
+    @Test public void visibleReadingRoutesFollowTheActualGuideInventoryAndRejectDecorativeLinks() {
+        String root = "# Framework\n\n[Map](docs/README.md)\n";
+        String index = "# Documentation\n\n| Decision | Owner |\n|---|---|\n| Verify | [Testing](Testing.md) |\n";
+        Assertions.assertTrue(TechnologyRules.readingRoutes(root, index, java.util.List.of("Testing.md")).isEmpty());
+        for (String hidden : new String[]{"<!-- " + index + " -->", "```markdown\n" + index + "```\n",
+                "<details>\n<summary>Support</summary>\n" + index + "</details>", "`[Testing](Testing.md)`"}) {
+            var findings = TechnologyRules.readingRoutes(root, hidden, java.util.List.of("Testing.md"));
+            Assertions.assertTrue(findings.stream().anyMatch(row -> row.rule().equals("DOC-GUIDE-ROUTE")
+                    && row.path().equals("docs/README.md") && row.hint().contains("Recheck:")), findings.toString());
+        }
+        Assertions.assertTrue(TechnologyRules.readingRoutes(root, index, java.util.List.of("Testing.md", "NewGuide.md"))
+                .stream().anyMatch(row -> row.observed().contains("NewGuide.md")));
+        Assertions.assertTrue(TechnologyRules.readingRoutes("`[Map](docs/README.md)`", index, java.util.List.of("Testing.md"))
+                .stream().anyMatch(row -> row.rule().equals("DOC-DOCS-ROUTE")));
+        Assertions.assertTrue(TechnologyRules.readingRoutes(root, index + "\n[New](NewGuide.md)", java.util.List.of("Testing.md", "NewGuide.md")).isEmpty());
+    }
 }

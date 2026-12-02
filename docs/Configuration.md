@@ -55,7 +55,7 @@ Păstrează căile specifice mașinii în suprascrieri locale, nu în valorile m
 
 Testele Playwright cer executabile de browser pregătite. Furnizorul oprește
 instalarea automată doar în procesul driver pe care îl deține; nu schimbă
-mediul shell-ului. Pregătește Chromium prin comanda din [testare](Testing.md)
+mediul shell-ului. Pregătește Chromium prin comanda din [pregătirea furnizorului](../atf-playwright/README.md#browser-preparation)
 sau transmite explicit un executabil existent.
 
 ```powershell

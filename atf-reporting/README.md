@@ -16,9 +16,9 @@ flowchart LR
 <details>
 <summary>Legendă — responsabilitate și dovezi</summary>
 
-- Săgețile arată cum observările neutre devin un artefact Extent publicat.
+- Săgețile transformă observațiile neutre într-un artefact Extent original.
 - Adaptorul deține maparea evenimentelor; biblioteca selectată deține HTML-ul, resursele și interacțiunea.
-- Dovezile de componentă verifică GIVEN, WHEN, THEN și RESULT. Nu certifică așezarea adaptabilă; F-035 rămâne deschis.
+- Controalele de componentă califică structura auditului. Lizibilitatea adaptivă cere o revizie separată a randării.
 
 </details>
 

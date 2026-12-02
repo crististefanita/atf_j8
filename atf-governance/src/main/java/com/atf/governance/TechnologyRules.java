@@ -142,6 +142,23 @@ public final class TechnologyRules {
 
     private record Line(int number, String text, int depth) { }
 
+    public static List<BoundaryRules.Finding> readingRoutes(String root, String index, List<String> guides) {
+        var findings = new ArrayList<BoundaryRules.Finding>();
+        String rootLinks = routingText(root), indexLinks = routingText(index);
+        if (!rootLinks.contains("](docs/README.md)"))
+            findings.add(new BoundaryRules.Finding("DOC-DOCS-ROUTE", "README.md", "Missing visible documentation map",
+                    "Link docs/README.md from the visible reader routes. Comments, examples and closed details cannot supply navigation. Recheck: mvn -pl atf-governance -am verify."));
+        for (String guide : guides) if (!indexLinks.contains("](" + guide + ")"))
+            findings.add(new BoundaryRules.Finding("DOC-GUIDE-ROUTE", "docs/README.md", "Missing visible route to " + guide,
+                    "Route every maintained top-level guide to its owner in the documentation map; avoid duplicating its content. Recheck: mvn -pl atf-governance -am verify."));
+        return List.copyOf(findings);
+    }
+
+    private static String routingText(String markdown) {
+        return operative(markdown).stream().filter(line -> line.depth() == 0).map(Line::text)
+                .map(line -> line.replaceAll("`+[^`]*`+", "")).collect(java.util.stream.Collectors.joining("\n"));
+    }
+
     private static List<Line> operative(String markdown) {
         var result = new ArrayList<Line>(); var reader = new MarkdownStructureRules();
         String fence = null; int depth = 0, number = 0;

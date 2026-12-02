@@ -25,7 +25,6 @@ flowchart LR
 
 </details>
 
-
 ## Responsabilitate
 
 | Sursă | Rol |
@@ -47,7 +46,6 @@ Vezi [Testare](../docs/Testing.md) pentru selecția browser-ului, inițializare 
 
 </details>
 
-Păstrează runtime-ul în main și verificarea privată în test. Configurarea este capturată înaintea achiziției resurselor.
 
 Evenimentele reale de cerere și finalizare completează jurnalul neutru. Corpul indisponibil rămâne declarat astfel; nu este refăcut printr-o cerere separată. [Contractul API](../atf-api/README.md) separă capturarea de validarea aplicației.
 
@@ -58,3 +56,26 @@ Adaptorul citește răspunsurile finalizate dintr-un buffer CDP durabil și limi
 Citirea URL-ului distribuie mai întâi evenimentele de navigare aflate în coadă. Metadata memorată de SDK nu poate ține artificial o așteptare pe ruta veche; o probă de componentă verifică această tranziție fără evaluarea contextului JavaScript al paginii.
 
 O citire DOM invalidată de navigare întoarce o observație absentă o singură dată. Bugetul existent al apelantului permite o citire ulterioară; nicio acțiune nu este repetată. Închiderea browser-ului și celelalte erori de evaluare se propagă nemodificate, conform [controalelor de navigare](src/test/java/com/atf/playwright/NavigationTrafficTest.java).
+
+<a id="browser-preparation"></a>
+
+## Pregătirea browser-ului gestionat
+
+SDK-ul și Chromium instalat trebuie să aparțină aceleiași versiuni selectate.
+Păstrează runtime-ul Node ales de SDK; folosește un executabil explicit doar
+conform [configurației](../docs/Configuration.md).
+
+<details>
+<summary>Pregătire o singură dată — artefacte locale și Chromium</summary>
+
+Prima comandă pregătește dependențele fără să execute teste; nu este o calificare.
+A doua instalează browser-ul deținut de SDK. Execută din rădăcina reactorului.
+
+```powershell
+mvn -B -ntp -pl atf-playwright -am '-DskipTests' install
+mvn -B -ntp -f atf-playwright/pom.xml org.codehaus.mojo:exec-maven-plugin:3.5.0:java '-Dexec.mainClass=com.microsoft.playwright.CLI' '-Dexec.args=install chromium'
+```
+
+Rulează apoi verificarea nivelului ales din [strategia de testare](../docs/Testing.md).
+
+</details>

@@ -25,7 +25,6 @@ flowchart LR
 
 </details>
 
-
 ## Responsabilitate
 
 | Sursă | Rol |
@@ -47,7 +46,6 @@ Vezi [Testare](../docs/Testing.md) pentru selecția browser-ului, inițializare 
 
 </details>
 
-Păstrează runtime-ul în main și verificarea privată în test. Configurarea este capturată înaintea achiziției resurselor.
 
 Jurnalul performance și comenzile CDP generice citesc traficul sesiunii Chrome. Nu se folosesc clase CDP generate pentru o versiune fixă și nu se repetă cereri. Duratele provin din timestamp-urile CDP. [Contractul API](../atf-api/README.md) păstrează aceeași semantică precum Playwright.
 

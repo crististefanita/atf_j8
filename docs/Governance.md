@@ -26,6 +26,11 @@ să respingă intrarea modificată și să accepte corecția efectivă.
 | JUNIT-MEMORY | JVM de testare cu limite clare | Păstrează un singur heap de 128m..512m, un fork și verificarea memoriei native |
 | DOC-DIAGRAM-RELATIONS / DOC-REFERENCES | Diagrame utile și trasabile | Păstrează două relații reale distincte, legendă locală și referințe sursă colapsate |
 
+| DOC-LEGEND-POSITION / DOC-LEGEND-COLLAPSE | O legendă locală urmează direct fiecare diagramă | Păstrează eticheta prima, secțiunea colapsată și explicațiile fără imbricare |
+| DOC-LEGEND-BULLETS / DOC-LEGEND-READING | Explicații schematice în locul blocurilor de paragrafe | Folosește 2–5 bullet-uri directe de cel mult 200 de caractere sursă; păstrează relația și limita dovezii |
+
+| DOC-DOCS-ROUTE / DOC-GUIDE-ROUTE | Rute vizibile către harta documentației și ghidurile curente | Leagă harta din rădăcină și fiecare ghid din hartă; comentariile, exemplele și detaliile colapsate nu pot furniza ruta |
+
 ## Practici revizuite
 
 ```mermaid
@@ -174,3 +179,5 @@ Folosește rădăcinile existente ale celor două ediții. Auditul respinge căi
 | RAG-RETENTION | Ultimele două release-uri verificate | Verifică noii candidați înaintea curățării; păstrează eșecurile separat |
 
 Dovezile istorice se verifică față de blob-urile Git fixate, fără să fie declarate acceptanță curentă. [Procesul RAG](RAG.md) cere separat revizie semantică și vizuală.
+
+[Regulile explicațiilor diagramelor](../atf-governance/src/main/java/com/atf/governance/documentation/DiagramSupportRules.java) și [probele de respingere/reparare](../atf-governance/src/test/java/com/atf/governance/documentation/DiagramSupportRulesTest.java) resping legendele împrumutate, paragrafele decorative, exemplele ascunse și elementele prea lungi. Constatările indică documentul, regula, repararea și comanda de reverificare.

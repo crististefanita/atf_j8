@@ -4,17 +4,19 @@ Punctele de intrare JUnit și ajutoarele simple de catalog rămân aici. Etapele
 
 ```mermaid
 flowchart LR
-    Intent["Intenția catalogului"] --> Pages["Pagini ale aplicației"]
-    Pages --> UI["Acțiuni UI comune"]
-    UI --> Verdict["Comparații auditabile"]
+    Cases["Șase metode comune"] --> Pages["Pagini de catalog"]
+    Cases --> Shop["Etape Shop"]
+    Pages --> UI["Acțiuni UI neutre"]
+    Shop --> UI
+    UI --> Verdict["Comparații cu responsabil"]
 ```
 
 <details>
 <summary>Legendă — responsabilitate și dovezi</summary>
 
-- Săgețile urmăresc intenția catalogului prin helper-ele paginilor și acțiunile neutre până la comparații explicite.
-- Aceeași metodă citește catalogul publicat prin oricare furnizor configurat.
-- Se observă textul acțiunii de cumpărare; stocul, activarea și cumpărarea sunt în afara scenariului.
+- Săgețile arată cum traseele de catalog și cumpărare converg spre același contract UI neutru.
+- Fiecare dintre cele șase metode folosește furnizorul configurat și păstrează responsabilul explicit al comparației.
+- Modurile UI-only și UI+API au limite diferite ale dovezilor; selecția furnizorului nu le poate schimba intenția business.
 
 </details>
 
@@ -24,7 +26,6 @@ flowchart LR
 [Implementare](src/main/java/com/atf/tests/ui/ProductPage.java); [Verificare](src/test/java/com/atf/tests/ui/CatalogUiIT.java).
 
 </details>
-
 
 ## Responsabilitate
 

@@ -18,11 +18,9 @@ flowchart LR
 <details>
 <summary>Legendă — responsabilități independente ale dovezilor</summary>
 
-Săgețile arată responsabilitatea publicării. `GIVEN` stabilește contextul configurat,
-`WHEN` înregistrează mecanica încheiată, iar `THEN` leagă observația de comparația
-așteptat/observat. Captura oferă context și nu decide dacă așteptarea a fost
-îndeplinită; `RESULT` este verdictul explicit. Fiecare acțiune încheiată este
-atașată o singură dată.
+- Săgețile leagă evenimentele scrise în sursă de dovezile checkpoint-ului și de verdictul explicit.
+- GIVEN stabilește contextul; WHEN înregistrează mecanica; THEN deține comparațiile așteptat/observat.
+- Viewport-ul complet oferă contextul paginii, nu un verdict. Fiecare acțiune finalizată aparține unui singur checkpoint.
 
 </details>
 

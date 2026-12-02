@@ -7,9 +7,6 @@ Playwright sau Selenium înaintea inițializării.
 Fiecare invocare deține propriul browser. Comparațiile explicite și capturile
 complete devin dovezi Extent prin biblioteca Reporting publicată.
 
-Lanțul de audit al raportului este vizibil intenționat: `GIVEN` inițializare,
-`WHEN` mecanică, checkpoint-uri `THEN` cu așteptat/observat și un `RESULT` final.
-HTML-ul păstrat folosește numele explicit `extent-report.html`.
 
 ## Privire de ansamblu
 
@@ -19,11 +16,14 @@ HTML-ul păstrat folosește numele explicit `extent-report.html`.
 | Runtime | Ciclul JUnit și furnizorul Playwright sau Selenium selectat | Mecanica furnizorului rămâne în spatele contractului UI neutru |
 | Raportare | Un adaptor Reporting publicat și un artefact Extent stabil | `GIVEN → WHEN → THEN → RESULT`, cu HTML-ul original inspectat după închidere |
 
-Începe cu [tehnologiile folosite](#technology-stack), apoi urmărește
-[responsabilitatea modulelor](#module-ownership), [arhitectura](docs/Architecture.md)
-și [contractul de raportare](docs/Reporting.md). Rețetele tehnice rămân
-colapsate, astfel încât povestea business să fie vizibilă înaintea detaliilor
-de execuție.
+[Harta documentației](docs/README.md) trimite fiecare întrebare la un responsabil.
+
+| Următoarea întrebare | Traseu de lectură |
+|---|---|
+| Cum este compus ATF? | [Responsabilitatea modulelor](#module-ownership) și [arhitectura](docs/Architecture.md) |
+| Ce verificări trebuie executate? | [Strategia de testare](docs/Testing.md) și [configurația](docs/Configuration.md) |
+| De ce putem avea încredere în rezultat? | [Contractul de raportare](docs/Reporting.md) și [artefactele originale](artifacts/README.md) |
+| Cum se revizuiește o schimbare? | [Bune practici](docs/BestPractices.md) și [guvernanță](docs/Governance.md) |
 
 ## Fluxul dovezilor
 
@@ -42,7 +42,9 @@ flowchart LR
 <details>
 <summary>Legendă — responsabilitate și dovezi</summary>
 
-Săgețile continue arată apelurile și publicarea dovezilor. Furnizorii execută mecanica; comparațiile consumatorului decid acceptanța business. Un clic încheiat este o observație, iar o comparație trecută este un verdict explicit.
+- Săgețile urmăresc scenariul comun prin selecția furnizorului și publicarea dovezilor.
+- Furnizorii dețin mecanica browser-ului; comparațiile consumatorului decid acceptanța business.
+- Un clic observat este o acțiune. O comparație așteptat/observat trecută este un verdict.
 
 </details>
 

@@ -1,0 +1,42 @@
+# Harta documentației
+
+Alege decizia pe care trebuie să o iei. README-ul rădăcină explică proiectul;
+această hartă trimite la detalii fără să repete cataloage de module sau tabele de tehnologii.
+
+```mermaid
+flowchart LR
+    Question["Întrebarea cititorului"] --> Design["Arhitectură și configurație"]
+    Question --> Proof["Testare și raportare"]
+    Question --> Change["Guvernanță și redactare"]
+```
+
+<details>
+<summary>Legendă — trasee de lectură</summary>
+
+- Săgețile trimit întrebarea cititorului la responsabilul stabil al documentației.
+- Traseele descriu ordinea lecturii, nu dependențe software sau ordinea execuției.
+
+</details>
+
+<details>
+<summary>Referințe — responsabilii proiectului și redactării</summary>
+
+[Prezentarea proiectului](../README.md); [Contractul de redactare](BestPractices.md); [Regulile executabile](../atf-governance/README.md).
+
+</details>
+
+| Decizia cititorului | Responsabil | Ce explică |
+|---|---|---|
+| Înțelegerea compoziției | [Arhitectură](Architecture.md) | Direcția dependențelor, ciclul de viață și responsabilitatea dovezilor |
+| Configurarea framework-ului | [Configurație](Configuration.md) | Setări publice, validare și căi portabile |
+| Alegerea verificării | [Testare](Testing.md) | Niveluri, scenarii existente și limite ale dovezilor |
+| Înțelegerea aplicației | [Practice Shop](PracticeShop.md) | Parcursuri comune, pregătirea datelor și limitele UI/API |
+| Citirea rezultatului | [Raportare](Reporting.md) | Checkpoint-uri, erori originale și dovezi randate |
+| Revizia cu sursa în context | [RAG](RAG.md) | Context citat, autoritatea politicii și admiterea dovezilor |
+| Revizia unei schimbări | [Guvernanță](Governance.md) | Reguli executabile, controale negative și indicații de reparare |
+| Scrierea unui document sau test util | [Bune practici](BestPractices.md) | Structură concisă, responsabilitate și dovadă independentă |
+| Găsirea lucrărilor rămase | [Feedback activ](feedback/README.md) | ToDo-uri locale actuale și criterii verificabile de închidere |
+
+README-urile modulelor dețin punctele de intrare, limitele și verificarea componentelor.
+[Artefactele](../artifacts/README.md) separă reviziile curente de dovezile imuabile
+ale aplicației. Comenzile rămân în secțiuni etichetate și colapsate.

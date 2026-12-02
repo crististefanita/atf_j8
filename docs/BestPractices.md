@@ -23,7 +23,13 @@ spre declarații. O dependență de test a producătorului nu este runner-ul sel
 - Atribuie fiecărei diagrame o întrebare: compoziție, ciclu de viață sau responsabilitatea dovezilor.
 - Folosește un flux orizontal cu actori și relații semnificative. Etichetele scurte
   descriu rolul; textul apropiat explică limita.
-- Urmează fiecare diagramă cu propria legendă și propriile referințe sursă, colapsate.
+- Pune propria secțiune Legendă, colapsată, imediat sub diagramă, urmată de o
+  secțiune Referințe separată, colapsată, cu legături reale spre sursă.
+- Scrie 2–5 bullet-uri Markdown neindentate în fiecare legendă, cu o singură idee:
+  relație, responsabilitate sau limită a dovezii. Păstrează fiecare element în 200
+  de caractere sursă; indentează doar liniile de continuare.
+- Înlocuiește paragrafele explicative cu acele bullet-uri. Comentariile, exemplele
+  în blocuri de cod, secțiunile imbricate și bullet-urile decorative nu pot furniza explicația reală.
 - Folosește tabele pentru fapte paralele și liste pentru deciziile de revizie. Mută
   explicațiile lungi din celulele înguste, în loc să forțezi lățimea paginii sau fonturile.
 - Folosește Markdown semantic și blocuri cu limbaj declarat. Prezentarea paginii aparține
@@ -113,3 +119,5 @@ protejează limite diferite. Niciunul singur nu certifică întregul proiect.
 [Contractul aplicației](PracticeShop.md) și [procesul RAG](RAG.md) definesc responsabilitățile concrete.
 
 Pentru rapoarte, măsoară conținutul deschis în fereastra reală și păstrează inventarul sursă. Refuzul trebuie să indice regula exactă, fișierul, responsabilul și comanda de reverificare. Un control negativ trebuie să respingă defectul vizat și să accepte corecția reală; un eșec fără legătură nu este dovadă.
+
+[Harta documentației](README.md) trimite fiecare ghid la responsabilul său. Controalele legendelor impun o structură de lectură delimitată; autorii verifică în continuare că fiecare bullet explică diagrama reală și sursa live.

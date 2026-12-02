@@ -14,7 +14,9 @@ flowchart LR
 <details>
 <summary>Legendă — judecată și dovezi</summary>
 
-Săgețile arată intrările reviziei. Controalele nu certifică înțelegerea semantică exhaustivă.
+- Sursa și dovezile native urmează trasee de revizie diferite înaintea deciziei operatorului.
+- RAG deține citările delimitate și admiterea deterministă; operatorul deține interpretarea.
+- Trecerea controalelor dovezilor nu certifică înțelegerea semantică completă.
 
 </details>
 

@@ -13,7 +13,9 @@ flowchart LR
 <details>
 <summary>Legendă — autoritate și limite</summary>
 
-Săgețile descriu intrările reviziei. Admiterea verifică selecția și proveniența; nu produce un verdict business și nu execută scenarii.
+- Săgețile aduc politica aplicației și hashurile comise în algoritmul comun de admitere.
+- Aplicația deține metodele selectate, modurile dovezilor și regulile identificatorilor.
+- Admiterea verifică proveniența și selecția; nu execută scenarii și nu decide corectitudinea business.
 
 </details>
 

@@ -25,7 +25,6 @@ flowchart LR
 
 </details>
 
-
 ## Responsabilitate
 
 | Sursă | Rol |
@@ -46,5 +45,3 @@ mvn -B -ntp -pl atf-core -am test
 Vezi [Testare](../docs/Testing.md) pentru selecția browser-ului, inițializare și dovezi.
 
 </details>
-
-Păstrează runtime-ul în main și verificarea privată în test. Configurarea este capturată înaintea achiziției resurselor.

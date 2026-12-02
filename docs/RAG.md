@@ -100,3 +100,14 @@ mvn -B -ntp -f atf-rag/pom.xml org.codehaus.mojo:exec-maven-plugin:3.5.0:java '-
 Înlocuiește current-release cu identificatorul păstrat. Salvează JSON-ul returnat în artifacts/reports/review-inputs.json după verificarea commit-ului. Această comandă nu execută teste și nu schimbă release-ul.
 
 </details>
+
+## Ieșirea mașină și fidelitatea textului
+
+- JSON-ul CLI este emis ca octeți UTF-8, independent de charset-ul stdout al gazdei.
+- Citările păstrează calea exactă, hashul sursei, intervalul de linii și extrasul Unicode.
+- Operațiile necunoscute păstrează un cod de ieșire nenul; repararea codării nu poate transforma respingerea în admitere.
+
+[Controalele JVM reale](../atf-rag/src/test/java/com/atf/rag/RagCliTest.java) dovedesc
+mai întâi charset-ul legacy selectat, apoi compară ieșirea CLI reală cu sursa
+neschimbată. Sunt calificate fluxurile Windows-1252, US-ASCII și UTF-8,
+nu toate sistemele de operare sau codările argumentelor lansatorului nativ.

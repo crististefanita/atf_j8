@@ -1,126 +1,80 @@
 # Strategia de testare
 
-Păstrează așteptările business independente de motorul browser-ului. Folosește
-verificări de componentă pentru erori și acceptanță în browser real pentru aplicație.
+Verifică un contract la cel mai mic nivel care îi poate observa eșecul. Componentele
+și guvernanța protejează framework-ul; cele șase scenarii comune existente observă
+aplicația publicată prin Playwright sau Selenium.
 
 ```mermaid
 flowchart LR
     Case["Test business comun"] --> Choice{"ui.engine"}
     Choice --> PW["Playwright"]
     Choice --> SE["Selenium"]
-    PW --> Site["Demo Practice Shop"]
+    PW --> Site["Practice Shop"]
     SE --> Site
-    Site --> Facts["Stare observată"]
-    Facts --> Verdict["Așteptat / observat"]
+    Site --> Facts["UI observat și API pasiv"]
+    Facts --> Verdict["Comparații independente"]
     Verdict --> Report["Dovezi Extent"]
 ```
 
 <details>
 <summary>Legendă — selecție și dovezi</summary>
 
-Săgețile arată execuția și fluxul dovezilor. Schimbarea furnizorului păstrează
-testul și valorile așteptate. Observarea paginii sau încheierea unui clic nu decide
-verdictul business; o comparație explicită îl decide.
+- Selecția furnizorului schimbă mecanica browser-ului, păstrând aceeași metodă și aceleași valori așteptate.
+- Scenariile UI-only dețin dovezi UI; scenariile UI+API corelează schimburile pasive din acel browser.
+- Observarea paginii sau finalizarea unei acțiuni nu reprezintă acceptanță; comparația independentă decide verdictul.
 
 </details>
 
 <details>
-<summary>Referințe — sursă și limita reviziei</summary>
+<summary>Referințe — selecție și ciclu de viață</summary>
 
-[Scenariul aplicației](../atf-tests/src/test/java/com/atf/tests/ui/CatalogUiIT.java); [Controalele native](../atf-junit/src/test/java/com/atf/junit/JUnitAdapterTest.java).
+[Selecția aplicației](../atf-tests/governance/evidence-contract.json); [Controale native ale ciclului de viață](../atf-junit/src/test/java/com/atf/junit/JUnitAdapterTest.java); [Contractul scenariilor](PracticeShop.md).
 
 </details>
 
-## Alege nivelul care poate observa defectul
+## Alege nivelul care poate observa eșecul
 
-| Nivel | Decizie | Dovezi |
+| Nivel | Ce decide | Limita dovezii |
 |---|---|---|
-| Componente | Configurare, maparea evenimentelor și ciclul de viață | Rezultate native JUnit și controale negative |
-| Guvernanță | Identități generice, dependențe și structura documentelor | Constatări cu sursă și indicație de reparare |
-| Aplicație | Produsul selectat își păstrează identitatea | Aceeași metodă prin fiecare furnizor de browser real |
-| Artefact | Dovezile publicate rămân lizibile și corecte | DOM original, PNG-uri complete și interacțiune în browser |
+| Componente | Contractele configurației, capturării traficului, mapării evenimentelor și ciclului de viață | Intrările controlate nu califică aplicația publicată |
+| Guvernanță | Limitele sursei, structura documentației și integritatea dovezilor | O structură validă nu demonstrează corectitudinea semantică completă |
+| Aplicație | Identitatea din catalog și cele cinci intenții de cumpărare existente | Fiecare selecție reală de motor cere propriile rezultate native |
+| Revizia artefactelor | Concordanța HTML-ului original cu auditul și rezultatele native | Admiterea DOM și lizibilitatea randării sunt verificări separate |
 
-## Catalog și cumpărare
+## Selecția existentă a aplicației
 
-[CatalogUiIT](../atf-tests/src/test/java/com/atf/tests/ui/CatalogUiIT.java) nu are
-ramificații după motor. [Ajutoarele de pagină](../atf-tests/src/main/java/com/atf/tests/ui)
-folosesc doar contractul UI comun.
-
-| Comparație | Stare observată |
-|---|---|
-| Un produs din catalog are nume | Numele primului produs vizibil |
-| Detaliile produsului au fost accesate | Ruta curentă începe cu /product/ |
-| Numele selectat este păstrat | Numele din detaliu coincide cu cel capturat din catalog |
-| Acțiunea de cumpărare este vizibilă | Textul afișat al acțiunii este Add to cart |
-
-Scenariul citește catalogul public. Nu dovedește acoperirea întregii aplicații.
-Porturile de componentă izolează comportamentul framework-ului; nu înlocuiesc
-aplicația publicată.
-
-Comparația acțiunii de cumpărare verifică textul afișat. Nu stabilește
-disponibilitatea stocului, un control activ sau o cumpărare încheiată.
-
-## Validare înaintea achiziției browser-ului
-
-Componentele configurării resping atât construcția directă invalidă, cât și
-proprietățile incorecte. Extensia Jupiter respinge paralelismul global sau modul
-CONCURRENT înaintea deschiderii unui raport sau browser. Probele prin launcher
-păstrează cauza originală și disting succesul, abandonul și eșecul.
-
-| Eveniment nativ | Rezultat în raport | Acceptanță |
+| Scenariu | Modul dovezilor | Întrebarea de acceptanță |
 |---|---|---|
-| Comparație și curățare reușite | PASS | Invocarea nativă reușește |
-| Abandon Jupiter intenționat după inițializarea browser-ului | SKIP | Invocarea nativă este abandonată |
-| Inițializare browser abandonată | FAIL | Cauza originală rămâne; nicio sesiune validă nu a fost achiziționată |
-| Eroare setup/body, lipsă comparație sau eroare cleanup | FAIL | Invocarea nativă eșuează |
-| Test dezactivat | Fără artefact | Jupiter îl omite înaintea alocării resurselor |
+| Identitatea din catalog | UI_ONLY | Produsul selectat își păstrează identitatea pe pagina de detalii? |
+| Cumpărare ca vizitator | UI_API | Dovezile UI și API pasive corespund așteptărilor independente ale comenzii? |
+| Cumpărare ca vizitator doar prin UI | UI_ONLY | UI-ul satisface așteptările declarate ale cumpărării? |
+| Flux UI consolidat | UI_ONLY | Un singur flux comun păstrează checkpoint-urile UI în ordine? |
+| Cumpărare cu un cont nou | UI_API | După înregistrarea explicită, dovezile cumpărării rămân corelate? |
+| Cumpărare cu un cont existent | UI_API | După autentificarea explicită, dovezile cumpărării rămân corelate? |
 
-JUnit Jupiter 5.13.4 și Platform 1.13.4 sunt aliniate prin JUnit BOM.
-Surefire 3.5.3 selectează furnizorul JUnit Platform. Controalele componentei folosesc
-launcher-ul real cu porturi de înregistrare; observațiile descriu comportamentul
-framework-ului și nu stabilesc acceptanța aplicației.
+[Contractul aplicației](PracticeShop.md) deține pregătirea contului și aserțiunile
+exacte. UI-only nu implică un verdict API. Operațiile de cont din setup sunt
+distincte de checkpoint-urile cumpărării; furnizorii nu repetă mutații pentru a repara dovezile.
 
-Fiecare fork Surefire are heap maxim 512 MiB, metaspace maxim 192 MiB și un
-singur fork reutilizat per modul. Guvernanța verifică politica POM și memoria
-nativă. Califică motoarele secvențial; inițializarea și curățarea rămân vizibile
-independent de comparațiile din corp.
+## Potrivește schimbarea cu dovada sa
 
-## Interpretarea rezultatului
+| Responsabil schimbat | Verificare necesară | Păstrează neschimbat |
+|---|---|---|
+| Runtime executabil, scenariu sau setări publice | Controalele responsabilului și selecțiile existente de motoare afectate | Așteptările independente și cauzele originale ale erorilor |
+| Algoritm RAG sau de guvernanță | Probele relevante de respingere/reparare și verificarea framework-ului | Dovezile originale ale aplicației, când toate hashurile intrărilor executabile corespund |
+| Documentație | Revizia sursei, controalele structurale și auditul real al perechilor | Faptele tehnice, sensul rețetelor și corespondența căilor EN/RO |
+| Publicația Reporting | Dovezile producătorului, controalele consumatorului și revizia randării originale | Perechea publicată exactă și valorile auditului scrise în sursă |
 
-- Verify implicit selectează componente și guvernanță. Profilul ui adaugă
-  toate cele șase metode ale aplicației prin motorul configurat.
-- Controalele negative pot genera diagnosticări interne FAIL. Testele exterioare
-  verifică atât cauza originală, cât și rezultatul nativ JUnit.
-- O invocare omisă rămâne distinctă de eroare. Eroarea exclusivă la curățare sau
-  un corp trecut fără comparații raportate respinge rularea.
-- XML-ul nativ și codul de ieșire identifică selecția executată. Copiile
-  rapoartelor sunt artefacte de prezentare, nu execuții suplimentare.
-
-[Contractul de raportare](Reporting.md) explică responsabilitatea checkpoint-urilor,
-previzualizarea comună de 240 de caractere și capturile complete ale viewport-ului.
-
-[Bunele practici](BestPractices.md) acoperă intenția lizibilă, valorile așteptate
-independente și controalele negative constructive. Responsabilii modulelor păstrează
-testele de componentă; modulul aplicației păstrează scenariul business comun și helperele de pagină.
+Verificarea implicită execută componentele și guvernanța. Profilul ui adaugă cele
+șase metode ale aplicației; nu creează surse de teste separate pentru Selenium și Playwright.
+Rezultatele curente ale framework-ului și execuțiile istorice au locuri distincte în
+[catalogul artefactelor](../artifacts/reports/README.md).
 
 <details>
-<summary>Pregătire și comenzi de execuție</summary>
+<summary>Rețete de execuție — selecția implicită și motoarele existente</summary>
 
-Rulează din rădăcina unei copii izolate a reactorului. Prima comandă pregătește
-artefactele locale și nu execută teste:
-
-```powershell
-mvn -B -ntp -DskipTests install
-```
-
-Instalează Chromium desktop gestionat de SDK când nu configurezi un executabil explicit:
-
-```powershell
-mvn -B -ntp -f atf-playwright/pom.xml org.codehaus.mojo:exec-maven-plugin:3.5.0:java '-Dexec.mainClass=com.microsoft.playwright.CLI' '-Dexec.args=install chromium'
-```
-
-Păstrează Node-ul selectat de SDK. Selenium Manager rezolvă Chrome și driverul
-normal; executabilele explicite compatibile sunt descrise în [configurare](Configuration.md).
+Execută din rădăcina reactorului după respectarea [configurației](Configuration.md)
+și a [cerințelor contului](PracticeShop.md).
 
 ```powershell
 mvn -B -ntp verify
@@ -128,25 +82,24 @@ mvn -B -ntp -Pui '-Dui.engine=playwright' verify
 mvn -B -ntp -Pui '-Dui.engine=selenium' verify
 ```
 
-Rulează motoarele separat. Compară aceeași clasă, metodă și identitate a sursei în
-ambele înregistrări native. Indisponibilitatea demo-ului este acceptanță eșuată;
-păstrează dovezile și așteptarea originală.
+După mutarea responsabilității resurselor, folosește o construcție curată a modulului
+pentru ca resursele șterse să nu rămână în classpath-ul incremental. Păstrează
+diagnosticele nereușite în afara release-urilor calificate; un hash nou nu reprezintă o execuție nouă.
 
 </details>
 
-## Selecția completă a aplicației
+## Interpretarea rezultatelor
 
-Verificarea de catalog rămâne doar de citire. Cele cinci [scenarii de cumpărare](PracticeShop.md) adaugă comenzi sintetice în demo și păstrează variantele UI-only și UI+API distincte. Fiecare metodă este comună ambelor motoare; nicio ramificare după motor nu intră în etapele business.
-
-| Grup | Responsabilitate | Limită |
+| Rezultat | Interpretare | Limită de revizie |
 |---|---|---|
-| Catalog | Identitatea produsului și acțiunea vizibilă | Nu dovedește o cumpărare |
-| Vizitator | UI+API, checkpoint-uri UI sau un flux consolidat | Aceeași intenție, politici de dovezi distincte |
-| Conturi | Cont nou și cont existent, cu autentificare în SETUP | Pregătirea explicită a contului existent precedă rularea |
-| RAG | Context citat, selecție și calitate RAG/ATF | Revizie consultativă; fără schimbarea verdictelor |
+| PASS | Ciclul de viață și comparațiile deținute au trecut | Un test UI fără comparații nu poate deveni PASS |
+| FAIL | Cauza operației, comparației sau ciclului de viață rămâne vizibilă | Eliberarea reușită nu șterge eșecul corpului |
+| SKIP | Omiterea explicită sau anularea consumatorului rămâne distinctă | Inițializarea eșuată și curățarea eșuată nu devin SKIP |
+| Controale negative | Testul exterior a confirmat respingerea și repararea așteptate | Diagnosticele FAIL interioare nu sunt execuții suplimentare ale aplicației |
 
-Rularea ambelor motoare cere același produs, cantitate, metodă de plată și total independent. Identificatorii generați și duratele pot diferi. XML-ul nativ nominal, audit.json și HTML-ul original se păstrează împreună; numărul de teste singur nu demonstrează paritatea.
+Califică motoarele secvențial și reconciliază clasa, metoda și identitatea sursei,
+nu doar numărul de teste. Memoria procesului JVM nativ este separată de browser;
+inițializarea, comparațiile și eliberarea au dovezi și costuri distincte.
 
-Pregătește contul conform [contractului aplicației](PracticeShop.md) înainte de profilul ui. [Procesul RAG](RAG.md) verifică sursele și dovezile înaintea retenției.
-
-La calificare, contul existent poate fi executat primul, imediat după pregătirea explicită. Metodele rămân independente; colectează toate cele șase selecții nominale pe fiecare motor, pe aceleași surse. După schimbări runtime, califică modulele responsabile și actualizează pachetul de dovezi înaintea verificării complete, care respinge rapoartele expirate.
+[Pregătirea furnizorului](../atf-playwright/README.md#browser-preparation) deține
+instalarea Chromium; [bunele practici](BestPractices.md) dețin redactarea testelor.

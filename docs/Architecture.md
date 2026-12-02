@@ -8,28 +8,28 @@ adaptoare consumatoare, astfel încât o pagină nu importă WebDriver sau Playw
 
 ```mermaid
 flowchart LR
-    Core["atf-core\nsetări și comparații"] --> UI["atf-ui\ncontract neutru"]
-    UI --> Providers["Playwright / Selenium\nmecanica furnizorului"]
-    Tests["atf-tests\nverificări aplicație"] --> UI
-    Tests --> Shop["atf-shop"]
+    Tests["atf-tests"] --> UI["atf-ui"]
+    Tests -. test .-> Shop["atf-shop"]
+    Tests -. test .-> JUnit["atf-junit"]
+    Tests -. test .-> PW["atf-playwright"]
+    Tests -. test .-> SE["atf-selenium"]
     Shop --> UI
+    PW --> UI
+    SE --> UI
+    JUnit --> UI
+    JUnit --> Reporting["atf-reporting"]
+    Reporting --> Core["atf-core"]
+    UI --> Core
     UI --> API["atf-api"]
-    RAG["atf-rag"] --> API
-    JUnit["atf-junit\nadaptor ciclu de viață"]
-    Reporting["atf-reporting\nadaptor consumator"]
-    Tests --> JUnit
-    JUnit --> Reporting
-    Governance["atf-governance\ncontroale sursă și documente"] -. inspectează .-> Core
-    Governance -. inspectează .-> Reporting
+    API --> Core
 ```
 
 <details>
 <summary>Legendă — responsabilitate și direcția dependențelor</summary>
 
-Săgețile continue arată compoziția runtime. Săgețile punctate arată doar
-inspecția de guvernanță; guvernanța nu devine dependență runtime a scenariului
-aplicației. Testele aplicației dețin așteptările business, furnizorii dețin
-mecanica browser-ului, iar Reporting deține limita renderer-ului publicat.
+- Săgețile continue merg de la consumator la dependența de compilare; cele punctate arată compoziția în scope test.
+- Furnizorii depind de contractul UI neutru. Core nu depinde de UI sau de un furnizor.
+- Vederea arată compoziția runtime și a aplicației; catalogul rădăcină acoperă și RAG și guvernanța.
 
 </details>
 
@@ -39,6 +39,8 @@ mecanica browser-ului, iar Reporting deține limita renderer-ului publicat.
 [Regulile modulelor](../atf-governance/src/main/java/com/atf/governance/MavenRules.java); [Ciclul Jupiter](../atf-junit/src/main/java/com/atf/junit/UiTestExtension.java).
 
 </details>
+
+## Ciclul de viață al invocării
 
 ```mermaid
 flowchart LR
@@ -53,7 +55,9 @@ flowchart LR
 <details>
 <summary>Legendă — responsabilitate și dovezi</summary>
 
-Diagrama arată ordinea execuției, nu dependențele Maven. Configurarea greșită precede alocarea browser-ului. O eroare ulterioară de curățare este suprimată pe cauza primară existentă; o eroare exclusiv de curățare respinge totuși execuția.
+- Săgețile arată ordinea execuției, separat de direcția dependențelor Maven.
+- Configurația invalidă eșuează înaintea alocării browser-ului; fiecare invocare deține achiziția și eliberarea.
+- Curățarea păstrează eroarea primară. O eroare exclusiv de curățare respinge totuși invocarea.
 
 </details>
 

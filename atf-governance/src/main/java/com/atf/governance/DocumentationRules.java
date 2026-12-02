@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Pattern;
 import com.atf.governance.documentation.MarkdownAnchors;
+import com.atf.governance.documentation.DiagramSupportRules;
 
 /** Bounded structural reading checks; editorial truth still needs source review. */
 public final class DocumentationRules {
@@ -86,11 +87,7 @@ public final class DocumentationRules {
                 if (narrative.get(index).strip().startsWith("#") || diagrams.stream().anyMatch(next -> next.start() == position)) break;
                 adjacent.append(narrative.get(index)).append('\n');
             }
-            if (!adjacent.toString().contains("Legend"))
-                add(findings, "DOC-LEGEND", relative, "Diagram has no adjacent legend", "Explain this diagram's arrows and proof boundary before the next section or diagram.");
-            if (!Pattern.compile("(?s)<summary>(?:References|Referințe).*?</summary>.*?\\[[^\\]]+\\]\\([^)]+\\).*?</details>").matcher(adjacent).find())
-                add(findings, "DOC-REFERENCES", relative, "Diagram has no adjacent source references",
-                        "Add a closed References disclosure after this legend, linking the actual source and its proof boundary.");
+            findings.addAll(DiagramSupportRules.inspect(relative, diagram.end() + 2, adjacent.toString()));
         }
     }
     private static void inspectFlow(String source, String relative, List<BoundaryRules.Finding> findings) {
