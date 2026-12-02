@@ -1,0 +1,123 @@
+{
+  "mode": "ADVISORY",
+  "axes": [
+    {
+      "id": "retrieval",
+      "family": "RAG",
+      "score": 90,
+      "status": "PARTIAL",
+      "rationale": "Bounded local retrieval carries exact fresh source citations and excludes generated outputs and local account files.",
+      "limits": "Lexical ranking does not establish semantic completeness.",
+      "citations": [
+        {
+          "path": "atf-rag/src/main/java/com/atf/rag/SourceRetrieval.java",
+          "sha256": "8f570577a1f140a4d074da8e037986eb57f00f110d929193ad9fc858c3160ace",
+          "firstLine": 16,
+          "lastLine": 35
+        }
+      ]
+    },
+    {
+      "id": "admission",
+      "family": "RAG",
+      "score": 95,
+      "status": "PASS",
+      "rationale": "Admission reconciles pinned execution owners, hashes, named native methods and original checkpoint evidence; negative controls reject substituted proof.",
+      "limits": "Gates validate the stated contract, not every possible defect in the deployed application.",
+      "citations": [
+        {
+          "path": "atf-rag/src/main/java/com/atf/rag/BundleReview.java",
+          "sha256": "487b7b700d888dd35e7d6f9f58b2c96dc3e2c1a493e651eadc9a361ac1a1cd38",
+          "firstLine": 120,
+          "lastLine": 139
+        }
+      ]
+    },
+    {
+      "id": "semantic-calibration",
+      "family": "RAG",
+      "score": 87,
+      "status": "PARTIAL",
+      "rationale": "Five pinned source scenarios map to neutral local journeys with explicit UI/API policies; review is grounded in live source and twelve original reports.",
+      "limits": "Reference mapping and human review remain necessary; retrieval alone cannot certify business completeness.",
+      "citations": [
+        {
+          "path": "atf-tests/src/test/java/com/atf/tests/ui/shop/ShopPurchaseUiIT.java",
+          "sha256": "3f3f1790e932187349e960a4c37f2f2b2f1c8c675bf6b2034f3902dee89922b1",
+          "firstLine": 12,
+          "lastLine": 18
+        }
+      ]
+    },
+    {
+      "id": "auditability",
+      "family": "ATF",
+      "score": 95,
+      "status": "PASS",
+      "rationale": "Checkpoints retain independent expectations, original passive exchanges, screenshot ownership and native identities for both engines.",
+      "limits": "UI-only policies deliberately provide no API conclusions; the public demo is observed at execution time.",
+      "citations": [
+        {
+          "path": "atf-shop/src/main/java/com/atf/shop/validation/ShopApiRules.java",
+          "sha256": "1ef3e7219090f964f6da8c7592c3f40036336546f5185d8b3ff42c41cfe57c82",
+          "firstLine": 72,
+          "lastLine": 91
+        }
+      ]
+    },
+    {
+      "id": "portability",
+      "family": "ATF",
+      "score": 91,
+      "status": "PARTIAL",
+      "rationale": "Application settings and retained links are project relative; neutral tests run through both configured providers.",
+      "limits": "Browser availability and the published Java reporting dependency remain environment prerequisites.",
+      "citations": [
+        {
+          "path": "atf-core/src/main/java/com/atf/core/RunConfiguration.java",
+          "sha256": "f3a6c3e0685c6225656f12455fcfc2f355488da5368c8a284e046b71b1e569ca",
+          "firstLine": 28,
+          "lastLine": 47
+        }
+      ]
+    },
+    {
+      "id": "stability",
+      "family": "ATF",
+      "score": 82,
+      "status": "PARTIAL",
+      "rationale": "Both named selections retain original native results, bounded observations and no implicit mutation retry; fixture freshness is explicit.",
+      "limits": "The public demo may reset; host acquisition and release timing still need qualified cold/warm budgets.",
+      "citations": [
+        {
+          "path": "atf-shop/src/main/java/com/atf/shop/service/ShopFixtureBootstrap.java",
+          "sha256": "f8d05cad0d5737de400000c6d61e146af2623fe1c1114f8d627d03a0e94bfb63",
+          "firstLine": 36,
+          "lastLine": 42
+        }
+      ]
+    },
+    {
+      "id": "readability",
+      "family": "ATF",
+      "score": 90,
+      "status": "PARTIAL",
+      "rationale": "TAB MCP reconciles every authored ACTION and UI/API comparison with the selected originals; all six Actions columns fit at 1100 px.",
+      "limits": "Repeated UI/API evidence indentation still reduces the reading budget at 1100 px. Geometry admission is not a complete aesthetic or semantic judgment.",
+      "citations": [
+        {
+          "path": "atf-reporting/src/main/java/com/atf/reporting/ReportCase.java",
+          "sha256": "0508f3741a633a474017f95745812a88063413002ad69367f906adeb93f8fd7b",
+          "firstLine": 67,
+          "lastLine": 86
+        },
+        {
+          "path": "artifacts/releases/20261202-actions-fit/render-review.json",
+          "sha256": "8f2036baad9024fe1cfa9cce7af661ae1715a0499d4251672ccda98c2c4ecb35",
+          "firstLine": 1,
+          "lastLine": 20
+        }
+      ]
+    }
+  ]
+}

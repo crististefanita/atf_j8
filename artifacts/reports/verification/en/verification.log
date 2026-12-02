@@ -1,5 +1,5 @@
 [INFO] Scanning for projects...
-[INFO] Loaded 24706 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] Loaded 24707 auto-discovered prefixes for remote repository central (prefixes-central.txt)
 [INFO] 
 [INFO] -----------------------< com.atf:atf-governance >-----------------------
 [INFO] Building atf-governance 1.0.0-SNAPSHOT
@@ -26,7 +26,7 @@
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
 [INFO] Running com.atf.governance.ArtifactReleaseTest
-[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 84.57 s -- in com.atf.governance.ArtifactReleaseTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 96.73 s -- in com.atf.governance.ArtifactReleaseTest
 [INFO] 
 [INFO] Results:
 [INFO] 
@@ -35,6 +35,6 @@
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------
-[INFO] Total time:  01:33 min
-[INFO] Finished at: 2026-12-01T23:03:57+02:00
+[INFO] Total time:  01:47 min
+[INFO] Finished at: 2026-12-02T09:14:29+02:00
 [INFO] ------------------------------------------------------------------------

@@ -4,7 +4,7 @@ Fiecare identificator deține fișiere originale și un release.json exact. Păs
 
 | Pachet | Domeniu | Interpretare |
 |---|---|---|
+| [20261202-actions-fit](20261202-actions-fit/README.md) | Șase metode pe fiecare motor | Dovezi native și UI/API; Actions verificat la 1100 px |
 | [20261201-practice-shop](20261201-practice-shop/README.md) | Șase metode pe fiecare motor | Dovezi native și UI/API; randare parțială la 1100 px |
-| [20261201-catalog-baseline](20261201-catalog-baseline/README.md) | Catalog pe ambele motoare și componentă Reporting | Istoric, legat de sursa sa fixată |
 
 Înaintea rotației verifică integritatea, selecția nominală și limitele dovezilor. [Politica de retenție](../../atf-rag/src/main/java/com/atf/rag/ReleasePolicy.java) planifică fără ștergere automată; [procesul RAG](../../docs/RAG.md) cere calificare înainte de curățare.

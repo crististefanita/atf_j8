@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "current": "20261201-practice-shop",
+  "current": "20261202-actions-fit",
   "releases": [
-    "20261201-practice-shop",
-    "20261201-catalog-baseline"
+    "20261202-actions-fit",
+    "20261201-practice-shop"
   ]
 }

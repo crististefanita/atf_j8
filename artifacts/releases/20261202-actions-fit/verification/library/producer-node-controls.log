@@ -1,0 +1,18 @@
+✔ Actions fit a 440px host without sacrificing headers or metadata (9.3349ms)
+✔ Actions fit a 438px host without sacrificing headers or metadata (2.4568ms)
+✔ Actions fit a 420px host without sacrificing headers or metadata (0.1848ms)
+✔ Actions fit a 600px host without sacrificing headers or metadata (0.1699ms)
+✔ Parent padding is part of the actual width budget (2.4561ms)
+✔ An earlier oversized table cannot preserve its own overflow after resize (0.2875ms)
+✔ Wide hosts give flexible content the surplus (0.2653ms)
+✔ Other data table policies keep their original measured minimum (0.1647ms)
+✔ Impossible metadata is exposed, not clipped or hidden (0.3094ms)
+✔ Empty measurements remain finite and conserve the host (0.4793ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 428.4497

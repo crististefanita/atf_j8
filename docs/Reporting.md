@@ -105,7 +105,7 @@ Folosește inspectorul separat `atf-debug-ui` prin loopback doar în citire și
 deschide URL-ul HTTP afișat în TAB MCP. Browser-ul Windows nu face parte din
 acest flux. Inspectorul rămâne în afara dependențelor runtime ATF.
 
-[Contractul de afișare de referință](https://github.com/crististefanita/atf_j1/blob/main/docs/ATF_Reporting_Display_Contract.md)
+[Contractul de afișare de referință](https://github.com/crististefanita/atf_j1/blob/bddf953c0fd35cd3d48fc6e07f938c9c353b293f/docs/reporting/ATF_Reporting_Display_Contract.md)
 cere dovezi semantice înaintea verificării DOM, stilului calculat și interacțiunii.
 Prezența markerilor HTML nu stabilește singură lizibilitatea.
 

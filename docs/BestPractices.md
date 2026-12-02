@@ -107,6 +107,7 @@ protejează limite diferite. Niciunul singur nu certifică întregul proiect.
 - Separă pregătirea explicită a datelor de dovezile cererilor observate în browser.
 - Nu repeta mutații pentru a obține un răspuns mai convenabil. Păstrează cauza și dovada nereușită.
 - Citează sursa live prin cale, hash și linii; reevaluează după schimbarea datelor consultate.
+- Verifică referințele externe în sursa primară comisă. Controlul local al linkurilor verifică țintele relative la proiect, nu disponibilitatea căilor externe.
 - Evaluează calitatea RAG și ATF cu limite explicite. O notă nu înlocuiește dovada sau un ToDo activ.
 
 [Contractul aplicației](PracticeShop.md) și [procesul RAG](RAG.md) definesc responsabilitățile concrete.
