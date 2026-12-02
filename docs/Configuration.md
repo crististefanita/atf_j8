@@ -1,6 +1,8 @@
 # Configuration contract
 
-[config/atf.properties](../config/atf.properties) is captured once per JUnit test class.
+[config/atf.properties](../config/atf.properties) supplies the immutable configuration
+captured when the first invocation opens the engine-selection report. The adapter
+reloads the settings before each invocation and rejects changes within that selection.
 JVM properties override its supported keys. Invalid values fail before acquiring
 a browser; an unknown ui-prefixed property identifies the misspelled setting.
 

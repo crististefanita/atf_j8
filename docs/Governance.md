@@ -201,4 +201,7 @@ The [governance module](../atf-governance/README.md) retains local policy and Ju
 - `GOV-ORIGIN` and `GOV-NATIVE-DISCOVERY` require the actual JAR and every prior native identity.
 - Budgets remain local: 2–5 legend bullets, 200 characters each, 500-character prose and one 128–512 MiB fork.
 
-Original browser evidence is not re-signed. Historical integrity remains separate from the current-acceptance refusal caused by root-POM drift. Shared component qualification and the paired audit are current evidence with their own scope.
+Original browser evidence keeps its captured bytes and input identities. Historical
+integrity does not establish current acceptance: changed executable inputs require
+fresh qualified execution. Shared component qualification and the paired audit
+retain separate scopes and cannot substitute for application evidence.

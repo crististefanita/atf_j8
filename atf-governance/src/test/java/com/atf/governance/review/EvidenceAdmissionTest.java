@@ -12,6 +12,32 @@ import org.junit.jupiter.api.io.TempDir;
 public final class EvidenceAdmissionTest {
     @TempDir Path root;
 
+    @Test public void semanticallyEquivalentLineEndingsCannotBorrowACommittedByteIdentity() throws Exception {
+        Path project = Files.createDirectories(root.resolve("pinned"));
+        Files.writeString(project.resolve(".gitattributes"), "* text=auto eol=lf\n");
+        Path metadata = project.resolve("provenance.json"); String original = "{\n  \"library\": \"owned\"\n}\n";
+        Files.writeString(metadata, original);
+        git(project, "init"); git(project, "add", ".");
+        git(project, "-c", "user.name=ATF Component", "-c", "user.email=component@example.test", "commit", "--no-gpg-sign", "-m", "Pin fixture bytes");
+        String commit = git(project, "rev-parse", "HEAD");
+        var inputs = JsonEvidence.object().put("provenance.json", EvidenceFiles.digest(metadata));
+        Assertions.assertTrue(PinnedSource.differences(project, commit, inputs).isEmpty());
+        Files.writeString(metadata, original.replace("\n", "\r\n"));
+        inputs.put("provenance.json", EvidenceFiles.digest(metadata));
+        Assertions.assertEquals(JsonEvidence.read(original), JsonEvidence.read(Files.readString(metadata)));
+        Assertions.assertFalse(PinnedSource.differences(project, commit, inputs).isEmpty(),
+                "RAG-BASELINE: Repair hint: matching JSON meaning cannot replace the exact committed execution bytes");
+        Files.writeString(metadata, original); inputs.put("provenance.json", EvidenceFiles.digest(metadata));
+        Assertions.assertTrue(PinnedSource.differences(project, commit, inputs).isEmpty());
+    }
+
+    private static String git(Path project, String... arguments) throws Exception {
+        var command = new java.util.ArrayList<String>(); command.add("git"); command.addAll(List.of(arguments));
+        var process = new ProcessBuilder(command).directory(project.toFile()).redirectErrorStream(true).start();
+        String output = new String(process.getInputStream().readAllBytes(), java.nio.charset.StandardCharsets.UTF_8).strip();
+        Assertions.assertEquals(0, process.waitFor(), "Repair hint: the isolated Git fixture must execute: " + output); return output;
+    }
+
     @Test public void canonicalPathsAndRetentionRejectUnsafeOrUnqualifiedCandidates() throws Exception {
         write("owned.txt", "bytes");
         for (String path : List.of("../owned.txt", "/owned.txt", "C:/owned.txt", "./owned.txt", "missing.txt", "a\\b", "a//b"))
@@ -68,13 +94,17 @@ public final class EvidenceAdmissionTest {
                 String[] parts = identity.split("#"); String name = parts[0].substring(parts[0].lastIndexOf('.') + 1);
                 String base = engine + '/' + parts[0].replace('.', '/') + '/';
                 var audit = JsonEvidence.object().put("engine", engine);
-                var test = audit.putArray("cases").addObject().put("testClass", name).put("method", parts[1]).put("outcome", "PASS");
+                var test = audit.putArray("cases").addObject().put("testClass", name).put("method", parts[1]).put("title", "Product identity scenario").put("outcome", "PASS");
                 String product = parts[0].contains("alpha") ? "Alpha" : "Beta";
                 var event = test.putArray("events").addObject().put("kind", "VALIDATION").put("title", "Product identity");
                 event.putArray("comparisons").addObject().put("name", "Product").put("expected", product).put("actual", product).put("passed", true);
                 var item = invocations.addObject().put("testClass", parts[0]).put("method", parts[1]);
-                String html = "<div id='test-view'><div class='card'><div class='card-header'><div class='card-title'><a class='node'><span>THEN Product identity</span></a></div></div>"
-                        + "<div class='atf-ui-assertions' data-atf-evidence-owner='ui'><table class='helm-validation-table'><tbody><tr><td>Product</td><td>" + product + "</td><td>" + product + "</td><td>✅</td></tr></tbody></table></div></div></div>";
+                String html = "<div id='test-view'><div class='test-list'><div class='test-list-wrapper'><ul class='test-list-item'><li class='test-item'>"
+                        + "<div class='test-detail'><p class='name'>" + name + "</p></div><div class='test-contents'><div class='detail-head'><div class='info'><h5>" + name + "</h5></div></div>"
+                        + "<div class='mt-4'><div class='accordion'><div class='card'><div class='card-header'><div class='card-title'><a class='node'><span>Product identity scenario</span></a></div></div>"
+                        + "<div class='accordion'><div class='card'><div class='card-header'><div class='card-title'><a class='node'><span>THEN Product identity</span></a></div></div>"
+                        + "<div class='atf-ui-assertions' data-atf-evidence-owner='ui'><table class='helm-validation-table'><tbody><tr><td>Product</td><td>" + product + "</td><td>" + product + "</td><td>✅</td></tr></tbody></table></div>"
+                        + "</div></div></div></div></div></div></li></ul></div></div><div class='test-content'><div class='test-content-detail'><div class='detail-body'></div></div></div></div>";
                 for (String key : List.of("html", "audit", "nativeXml")) {
                     String relative = base + (key.equals("html") ? "extent-report.html" : key.equals("audit") ? "audit.json" : "native-results.xml");
                     String content = key.equals("html") ? html : key.equals("audit") ? audit.toString()

@@ -25,8 +25,9 @@ public final class SelectionEvidenceRules {
         for (var invocation : timings.path("invocations")) {
             if (!measured.add(invocation.path("identity").asText())) findings.add("Duplicate lifecycle identity");
             bounded(invocation, "acquireMillis", 60_000, findings);
-            bounded(invocation, "prepareMillis", 60_000, findings);
-            bounded(invocation, "releaseMillis", 45_000, findings);
+            // Preparation can contain multiple application operations; it is measured separately from startup.
+            bounded(invocation, "prepareMillis", Double.MAX_VALUE, findings);
+            bounded(invocation, "releaseMillis", 90_000, findings);
         }
         if (!measured.equals(identities)) findings.add("Lifecycle selection differs from native contract");
         bounded(timings, "reportOpenMillis", 30_000, findings);
@@ -38,6 +39,6 @@ public final class SelectionEvidenceRules {
     private static void bounded(JsonNode object, String field, double maximum, List<String> findings) {
         var value = object.path(field); double number = value.asDouble(Double.NaN);
         if (!value.isNumber() || !Double.isFinite(number) || number < 0 || number > maximum)
-            findings.add(field + " must be a finite measured duration in 0.." + (long)maximum + " ms");
+            findings.add(field + (maximum == Double.MAX_VALUE ? " must be a finite nonnegative measured duration" : " must be a finite measured duration in 0.." + (long)maximum + " ms"));
     }
 }

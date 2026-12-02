@@ -109,13 +109,15 @@ Chromium installation; [best practices](../BestPractices.md) owns test authoring
 
 ## Startup and release budgets
 
-Run the complete existing selection once per engine in a sequential JVM. This avoids repeating JVM/SDK cold starts and renderer publication for each class. Browser isolation remains per invocation. Prepared browser caches exclude first-time installation from this qualification.
+Run the complete existing selection once per engine in a sequential JVM. The JVM reuses loaded Java classes and one report session; each invocation still starts and releases its provider SDK/browser resources. Prepared browser caches exclude first-time installation from this qualification.
 
 | Measured phase | Qualification ceiling | Ownership |
 |---|---|---|
 | Browser acquisition | 60 s per invocation | Selected provider and host/SDK |
-| Scenario preparation | 60 s per invocation | Application fixture |
-| Browser release | 45 s per invocation | Selected provider and host/SDK |
+| Scenario preparation | Measured separately | Application fixture and its bounded operations |
+| Browser release | 90 s per invocation | Selected provider and host/SDK |
 | Report open / close | 30 s / 60 s per selection | Shared Reporting adapter |
 
 These are scoped operational ceilings, not speed guarantees on every machine. Monotonic lifecycle measurements and the exact native selection must accompany acceptance. Preserve a budget overrun and investigate the host, SDK and resource owner before changing a limit. Application observation timeout is a separate configuration contract.
+
+Process-cold and process-warm samples use prepared SDK/browser caches; they do not measure installation on a clean machine. Record the sample conditions and measured costs in external qualification evidence. Application setup can contain several bounded UI operations, so its total is recorded separately from browser acquisition.

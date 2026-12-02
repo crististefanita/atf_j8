@@ -1,11 +1,11 @@
 {
   "libraries": [
     {
-      "jar": "lib/atf-reporting-1.0.0-j29.jar",
-      "pom": "lib/atf-reporting-1.0.0-j29.pom",
-      "jarSha256": "f9da5fd98a33b784540966e6001d7e8e77d9878c001f7e7ff376c28c587b1d34",
-      "pomSha256": "b09f1449848a75027f3579687079d50251482c074168046210d6f65d5334c3bb",
-      "coordinate": "atf.api:atf-reporting:1.0.0-j29",
+      "jar": "lib/atf-reporting-1.0.0-j30.jar",
+      "pom": "lib/atf-reporting-1.0.0-j30.pom",
+      "jarSha256": "93b165bebedd2496ba89334bd38661bbdf503a14c3dd9d511fd2f29b5a376365",
+      "pomSha256": "b86fa217aad8bdfdaaa1d44f3791776b6cc5cb64dc6313ff17f061276c01fadc",
+      "coordinate": "atf.api:atf-reporting:1.0.0-j30",
       "producer": "atf_j0",
       "producerHead": "b26a24d3a6ac3d8a793aa3a45a37aee8ffa0abe4",
       "producerModule": "atf-reporting",
@@ -19,20 +19,20 @@
       "javaRelease": 21,
       "reproducibility": "Producer native verification passed 130 tests. The versioned publication reused those tested source bytes; repeat-build binary identity is not claimed.",
       "acceptanceBoundary": "Producer controls qualify the library; consumer acceptance requires new both-engine native results and actual TAB MCP geometry.",
-      "sourceArchive": "lib/atf-reporting-1.0.0-j29-sources.jar",
-      "sourceArchiveSha256": "533474924b535453fa2d8e88ece3195f560f771e8d038025b3b7cd591572fe26",
+      "sourceArchive": "lib/atf-reporting-1.0.0-j30-sources.jar",
+      "sourceArchiveSha256": "e9be202ba94232742ac4eec6661eaa99887671ae69583ccbb9c11a41f7c22917",
       "modifiedProducerInputs": [
         {
           "path": "pom.xml",
-          "sha256": "b09f1449848a75027f3579687079d50251482c074168046210d6f65d5334c3bb"
+          "sha256": "b86fa217aad8bdfdaaa1d44f3791776b6cc5cb64dc6313ff17f061276c01fadc"
         },
         {
           "path": "src/main/resources/atf/reporting/css/theme-navigation.css",
-          "sha256": "8fe20bf0217fdf9ce540ce22013054f4cf0146e0dcf497d7b92c3e8c5edf137d"
+          "sha256": "64e8522db6e4c82131015b0a6e02edd8ae072c8b3f661ea4944c85a3fa73a818"
         },
         {
           "path": "src/test/java/atf/reporting/standalone/ReportingStandaloneEvidenceLayoutTest.java",
-          "sha256": "5a9bb1b133e68635995c9ae91ce1f9622708526ccb44f51a7886168876a0e711"
+          "sha256": "15c449a934062e3affd024e0a645a0075b7f0eb15d9e31f4dff7b7a6f11f3699"
         }
       ]
     }

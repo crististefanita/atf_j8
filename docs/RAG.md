@@ -93,3 +93,9 @@ The CLI never retries purchases, changes verdicts, removes files or pushes branc
 </details>
 
 Machine JSON is emitted as exact UTF-8 bytes. [Actual JVM controls](../atf-governance/src/test/java/com/atf/governance/review/ReviewCliTest.java) qualify Windows-1252, US-ASCII and UTF-8 stdout while preserving Unicode citations. Native launcher argument encoding remains a separate portability limit.
+
+## Whole-selection evidence
+
+One native invocation produces one original engine report and a full audit. Every selected method binds its own original native XML to that same report. Admission projects only the exact case when checking its UI-only or UI/API policy; another scenario cannot supply missing proof. Lifecycle measurements retain separate acquisition, application preparation, release and publication costs.
+
+Before a fresh selection, reconcile every execution input with its committed bytes, including text line endings and the physical library pair. After execution, inspect every named scenario in TAB MCP and reconcile its complete comparison/action inventory. Internal layout overflow and stacked Status headers remain refusals even when the document itself fits.
