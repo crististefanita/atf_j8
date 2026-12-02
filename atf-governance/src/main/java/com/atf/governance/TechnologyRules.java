@@ -1,5 +1,6 @@
 package com.atf.governance;
 
+import atf.governance.markdown.MarkdownSource;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -70,19 +71,19 @@ public final class TechnologyRules {
         for (Line line : section) {
             if (!line.text().startsWith("|")) continue;
             if (!body.contains(line)) add(findings, "Table outside the technology disclosure at line " + line.number(), "Move the secondary table into its labeled disclosure.");
-            String[] cells = line.text().split("\\|", -1);
-            if (cells.length != 6) { add(findings, "Malformed technology row at line " + line.number(), "Keep four concise columns: technology, selection, role and declaration."); continue; }
-            String name = cells[1].replace("`", "").strip();
+            var cells = MarkdownSource.tableCells(line.text());
+            if (cells.size() != 4) { add(findings, "Malformed technology row at line " + line.number(), "Keep four concise columns: technology, selection, role and declaration."); continue; }
+            String name = cells.get(0).replace("`", "").strip();
             if (!selected.containsKey(name)) {
                 if (!name.isEmpty() && !name.matches("[-: ]+") && !List.of("Technology", "Tehnologie").contains(name))
                     add(findings, "No selected source for " + name, "Add an explicit source binding before advertising another technology in the public stack.");
                 continue;
             }
-            if (rows.put(name, cells[2].replace("`", "").strip()) != null)
+            if (rows.put(name, cells.get(1).replace("`", "").strip()) != null)
                 add(findings, name + " occurs more than once", "Keep one concise, source-backed row per selected technology.");
-            if (cells[3].isBlank() || !cells[4].matches(".*\\[[^\\]]+\\]\\([^)]+\\).*"))
+            if (cells.get(2).isBlank() || !cells.get(3).matches(".*\\[[^\\]]+\\]\\([^)]+\\).*"))
                 add(findings, name + " has no role or owner", "Explain why the technology is used and link to the responsible project source.");
-            else if (!cells[4].contains("](" + owners.get(name) + ")"))
+            else if (!cells.get(3).contains("](" + owners.get(name) + ")"))
                 add(findings, name + " points to another owner", "Link this technology to " + owners.get(name) + "; a valid but unrelated link does not establish ownership.");
         }
         selected.forEach((name, version) -> {
@@ -170,23 +171,10 @@ public final class TechnologyRules {
     }
 
     private static List<Line> operative(String markdown) {
-        var result = new ArrayList<Line>(); var reader = new MarkdownStructureRules();
-        String fence = null; int depth = 0, number = 0;
-        for (String raw : markdown.lines().toList()) {
-            number++;
-            String line = fence == null ? reader.visible(raw).strip() : raw.strip();
-            if (fence != null) {
-                if (line.matches(Pattern.quote(fence.substring(0, 1)) + "{" + fence.length() + ",}\\s*")) fence = null;
-                continue;
-            }
-            var marker = Pattern.compile("^(`{3,}|~{3,}).*$").matcher(line);
-            if (marker.matches()) { fence = marker.group(1); continue; }
-            result.add(new Line(number, line, depth));
-            var tags = Pattern.compile("(?i)<(/?)details\\b[^>]*>").matcher(line.replaceAll("`+[^`]*`+", ""));
-            while (tags.find()) depth = Math.max(0, depth + (tags.group(1).isEmpty() ? 1 : -1));
-        }
-        return List.copyOf(result);
+        return MarkdownSource.parse(markdown).lines().stream()
+                .map(line -> new Line(line.number(), line.text().strip(), line.depth())).toList();
     }
+
 
     private static void add(List<BoundaryRules.Finding> findings, String observed, String hint) {
         findings.add(new BoundaryRules.Finding("DOC-TECHNOLOGY", "README.md", observed, hint));

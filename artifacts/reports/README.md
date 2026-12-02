@@ -7,9 +7,10 @@ execution; current framework verification and review receipts have separate owne
 |---|---|---|
 | What did the application do? | [Retained releases](../releases/README.md) | Each engine needs its own named native XML and original Extent |
 | Why did a checkpoint pass? | Expected/actual values, verdict and viewport inside its report | Completed mechanics are not a business assertion |
-| Does the current framework pass? | [Native framework results](verification/framework/results.json) | Components and governance; not a new application execution |
+| What did the retained framework pass? | [Native framework results](verification/framework/results.json) | Captured source and native scope; no new application execution |
 | Is the shared RAG output clean? | [Clean module qualification](verification/rag-packaging/results.json) | Native components and the observed package inventory |
-| Was the assembled evidence admitted? | [Final review](current-review.json) | Bound manifest and native artifact checks |
+| Was the retained evidence admitted? | [Retained review](verification/retained-admission.json) | Original manifest and native artifact checks |
+| Is the current application source admitted? | [Current review](current-review.json) | Changed root POM and catalog remain BLOCKED |
 | What supports the quality judgment? | [Cited assessment](quality-review.json) and [retrieved context](retrieved-context.json) | Advisory interpretation, with explicit source edition and limits |
 
 ## Read an application report
@@ -36,3 +37,5 @@ target readability remain active in [feedback](../../docs/feedback/README.md).
 The retrieval packet names its source edition. Both branches retain that original
 context; translated explanations live in paired Markdown. Controlled component
 HTML remains separate from the application reports and does not qualify deployed behavior.
+
+[Shared governance qualification](../../atf-governance/README.md) checks the loaded library, local scope and native identities. Current application admission remains BLOCKED after root POM and catalog changes; the retained readability release preserves its original acceptance.

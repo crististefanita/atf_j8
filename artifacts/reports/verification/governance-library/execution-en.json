@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "edition": "en",
+  "scope": "SHARED_GOVERNANCE_AND_REACTOR_DEPENDENCIES",
+  "startedAt": "2026-12-02T14:14:15.2403787Z",
+  "finishedAt": "2026-12-02T14:20:45.0511879Z",
+  "exitCode": 0,
+  "portableCommand": "mvn -B -ntp -pl atf-governance -am test",
+  "ownedMavenRepository": "../m2-j8",
+  "log": "verification-en.log"
+}

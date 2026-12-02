@@ -36,6 +36,23 @@ flowchart LR
 | [Java structure](src/main/java/com/atf/governance/JavaStructureRules.java) and [repair probes](src/test/java/com/atf/governance/JavaSeparationRulesTest.java) | AST physical budgets and declaration separation; comments and literals cannot supply false evidence |
 | [Technology controls](src/main/java/com/atf/governance/TechnologyRules.java) | Visible overview, closed technology table and selected declarations |
 
+## Shared library and local policy
+
+Jupiter wrappers retain native discovery. The pinned publication executes common mechanics; [consumer policy](src/main/java/com/atf/governance/ConsumerGovernancePolicy.java) declares scope, ownership and budgets.
+
+| Owner | Contract |
+|---|---|
+| Shared library | Java/XML/Markdown parsing, anchors, graph projection, structure and explicit admission |
+| Local adapters | Package identities, module graph, legend budgets, languages and stable hints |
+| Native tests | Existing identities, negative/repaired controls and loaded-JAR qualification |
+| Application and RAG | Scenarios, business authority and retained evidence provenance |
+
+Empty required scope, missing files and omitted rules are refused. The [library guide](../docs/ATF_Governance_Library.md) explains the publication boundary; [adoption controls](src/test/java/com/atf/governance/SharedGovernanceAdoptionTest.java) verify the actual loaded pair.
+
+## Acceptance boundary
+
+Retained browser evidence remains historical. The changed root POM and publication catalog invalidate current-source acceptance: the gate explicitly requires `RAG-STALE` for `pom.xml` while preserving original bytes. Library qualification and the EN/RO audit do not constitute a new browser execution.
+
 ## Verification
 
 <details>

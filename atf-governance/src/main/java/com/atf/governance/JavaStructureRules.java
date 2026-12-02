@@ -1,36 +1,47 @@
 package com.atf.governance;
 
+import atf.governance.jvm.JavaSourceFacts;
 import com.sun.source.tree.ClassTree;
-import com.sun.source.tree.CompilationUnitTree;
 import com.sun.source.tree.MethodTree;
 import com.sun.source.tree.Tree;
-import com.sun.source.util.SourcePositions;
 import com.sun.source.util.TreeScanner;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Physical AST spans are maintainability limits, not semantic quality scores. */
+/** Consumer budgets apply to actual shared AST declaration spans, including comments and blank lines. */
 final class JavaStructureRules {
     private JavaStructureRules() { }
 
-    static List<BoundaryRules.Finding> inspect(CompilationUnitTree unit, SourcePositions positions, String path, String source) {
-        var findings = new ArrayList<BoundaryRules.Finding>();
-        new TreeScanner<Void,Void>() {
-            @Override public Void visitMethod(MethodTree method, Void unused) {
-                if (method.getBody() != null) measure(method, method.getName().toString(), 100, "CODE-METHOD-SIZE");
-                return super.visitMethod(method, unused);
-            }
 
+    static List<BoundaryRules.Finding> inspect(JavaSourceFacts source, String path, String code) {
+        var findings = new ArrayList<BoundaryRules.Finding>();
+        for (var declaration : source.declarations()) {
+            if (declaration.start() < 0 || declaration.end() <= declaration.start()) continue;
+            boolean method = declaration.kind().equals("METHOD");
+            if (method && !declaration.hasBody()) continue;
+            int maximum = method ? ConsumerGovernancePolicy.METHOD_LINES : ConsumerGovernancePolicy.CLASS_LINES;
+            long firstLine = source.tree().getLineMap().getLineNumber(declaration.start());
+            long lines = source.tree().getLineMap().getLineNumber(declaration.end() - 1) - firstLine + 1;
+            if (lines > maximum) findings.add(new BoundaryRules.Finding(method ? "CODE-METHOD-SIZE" : "CODE-CLASS-SIZE", path,
+                    declaration.name() + " at line " + firstLine + " spans " + lines + " lines; maximum " + maximum,
+                    "Split by responsibility with named helpers or collaborators; keep the oracle and failure ownership intact. Comments and blank lines inside the declaration count."));
+        }
+        inspectSeparation(source, path, code, findings);
+        return List.copyOf(findings);
+    }
+
+    private static void inspectSeparation(JavaSourceFacts source, String path, String code, List<BoundaryRules.Finding> findings) {
+        new TreeScanner<Void,Void>() {
             @Override public Void visitClass(ClassTree type, Void unused) {
-                measure(type, type.getSimpleName().toString(), 320, "CODE-CLASS-SIZE");
                 MethodTree previous = null;
                 for (Tree member : type.getMembers()) {
                     if (member instanceof MethodTree next) {
                         if (previous != null) {
-                            long end = positions.getEndPosition(unit, previous), start = positions.getStartPosition(unit, next);
-                            if (end >= 0 && start >= end && start <= source.length() && !blankLineInGap(source.substring((int)end, (int)start)))
+                            long end = source.positions().getEndPosition(source.tree(), previous);
+                            long start = source.positions().getStartPosition(source.tree(), next);
+                            if (end >= 0 && start >= end && start <= code.length() && !blankLineInGap(code.substring((int)end, (int)start)))
                                 findings.add(new BoundaryRules.Finding("CODE-METHOD-SEPARATION", path,
-                                        previous.getName() + " -> " + next.getName() + " at line " + unit.getLineMap().getLineNumber(start),
+                                        previous.getName() + " -> " + next.getName() + " at line " + source.tree().getLineMap().getLineNumber(start),
                                         "Insert a blank physical line between adjacent methods or constructors. Keep annotations and leading documentation with their declaration; comment-only and comment-internal blank lines do not count. Owner: atf-governance/src/main/java/com/atf/governance/JavaStructureRules.java. Recheck: mvn -pl atf-governance -am verify."));
                         }
                         previous = next;
@@ -38,18 +49,7 @@ final class JavaStructureRules {
                 }
                 return super.visitClass(type, unused);
             }
-
-            private void measure(Tree node, String name, int maximum, String rule) {
-                long first = positions.getStartPosition(unit, node), end = positions.getEndPosition(unit, node);
-                if (first < 0 || end <= first) return;
-                long line = unit.getLineMap().getLineNumber(first);
-                long lines = unit.getLineMap().getLineNumber(end - 1) - line + 1;
-                if (lines > maximum) findings.add(new BoundaryRules.Finding(rule, path,
-                        name + " at line " + line + " spans " + lines + " lines; maximum " + maximum,
-                        "Split by responsibility with named helpers or collaborators; keep the oracle and failure ownership intact. Comments and blank lines inside the declaration count."));
-            }
-        }.scan(unit, null);
-        return List.copyOf(findings);
+        }.scan(source.tree(), null);
     }
 
     static boolean blankLineInGap(String gap) {

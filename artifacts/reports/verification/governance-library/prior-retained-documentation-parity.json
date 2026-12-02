@@ -1,0 +1,127 @@
+{
+  "tool": "TranslationRules",
+  "exitCode": 0,
+  "output": "PASSED: paired paths, Romanian narrative, commands, links, diagrams and reading structure",
+  "documents": {
+    "artifacts/README.md": {
+      "enSha256": "30b7d1ae38b1fdac55f3a7c97b6139a62402e7b632b5b1d0b04423488a439b01",
+      "roSha256": "55b73e16ca39f751c3cfc85c329ad034d8c122290b3bce85fa58434edb4c664f"
+    },
+    "artifacts/releases/20261202-actions-fit/README.md": {
+      "enSha256": "fa58a0628a980aa2acca09d5780d9b9dd0afb0fc4926c77a44b3f88573ffb38b",
+      "roSha256": "971c52b929af6c158e8c3e62e50a5695d47707a2a4e3ffd748e8f654dc980a80"
+    },
+    "artifacts/releases/20261202-actions-fit/verification/README.md": {
+      "enSha256": "a28a940728f355744297ae2a9cb7129c32e3f04d12c1e086397850408fb41a34",
+      "roSha256": "6e9b37288423bc65dccee55fc8cf578d02503910fd4b2bfe75d0c2c591c0e266"
+    },
+    "artifacts/releases/20261202-shop-owned/README.md": {
+      "enSha256": "be27d8fbd029fa5cfccd043e6b90e77fc4f04fe6dc99822a91aa746f8c785b7a",
+      "roSha256": "f747be096ee65f56074b3ac6500add261cf1e0257b484922acd1fe5d2edd696f"
+    },
+    "artifacts/releases/README.md": {
+      "enSha256": "5dff849c43973d9e1c11137c8721b7b70fadb9301ea5a007191df98cf1ad7254",
+      "roSha256": "42d90f0e8bb4e5553944d0c4a98cf01a51ed5c9d852d22e2c74c4ddf29b54147"
+    },
+    "artifacts/reports/README.md": {
+      "enSha256": "4b2b39a5d7cad39425990b08b150ff50cfd7baa5d8a71955e46a8a559ca576f4",
+      "roSha256": "179c44fab49fbcab7b0079ba44b8e14e26a4b0a705b69656b1e5493e84c62787"
+    },
+    "artifacts/reports/verification/README.md": {
+      "enSha256": "2a5ad3672a373d6bc8f87ab1a33883a743a00eb2c1c79e16666e42f58f868ebd",
+      "roSha256": "b241be0142a290cb964cff4508a385855ecd19a9029cca4c5c149e1134a9cf08"
+    },
+    "atf-api/README.md": {
+      "enSha256": "6631389d90f3f0c3e68b5beb8dce90b9973fab8d4b2999953f9dcb6e3e5e2e04",
+      "roSha256": "8e5626ba3e71214eb8afd6785401cb52b2ffc48e83726397751631dd87f60a36"
+    },
+    "atf-core/README.md": {
+      "enSha256": "98c3b6e98332086912377aa32a6f0dc92a9fb3a417087235811dcbea5f82ba71",
+      "roSha256": "085fc0134b6a15f77853527c8a1ea9d1eb8b6c063b7c3b63b7e2ac83aa107fb3"
+    },
+    "atf-governance/README.md": {
+      "enSha256": "88aa7d5558eed205a8292ea43dbd683e3cff124205c618f188834cbe3e8ffd45",
+      "roSha256": "1ece9b20d8903cd075c7f3eb60666d09e6df6db6f4a0576adbdee64223468ef7"
+    },
+    "atf-junit/README.md": {
+      "enSha256": "6bdb357ac1fbe6fd243fcb0904a2a1cf49742bc2773e930bd94d090e3319758a",
+      "roSha256": "e02c8004a2274bcd8487ca40148207748b5f2ea5223d62a369e229d1ddd546c9"
+    },
+    "atf-playwright/README.md": {
+      "enSha256": "3b123ee808c74bd7fd5c88cd49c700bbb757eaa87a96b4b1b8795ec97c3ea6ec",
+      "roSha256": "8e006c6eb18596d27d5e74e0d096df8eb8be62073eb7a0bad58c09cf8542dbea"
+    },
+    "atf-rag/README.md": {
+      "enSha256": "68617c8b9f1fcb4c51bac5af0124a304dae5fbb768bba2a323b18846a4f1667d",
+      "roSha256": "79ef04a5163af761abdf2dd56fb3e35722d15963d998cf86fa2a0fc526d332ed"
+    },
+    "atf-reporting/README.md": {
+      "enSha256": "07a09a4ece6c2671076b0f6b8281ca4054cfe54e926bac3c8e5307c3d84438ff",
+      "roSha256": "caf296d910adc77963b75c21205eae031c1c3cb68d06e0f02db0f0ae1944596f"
+    },
+    "atf-selenium/README.md": {
+      "enSha256": "e0015f032ea78777e4b925045ddb6c81addbea95c74ea81ecfeceb38e2f624fe",
+      "roSha256": "b3fe478122b5d96fe6d56c1d09adc1fb308046fe205039352f82caaa62b905ec"
+    },
+    "atf-shop/governance/README.md": {
+      "enSha256": "826f49d137e94ddaa94ccfd585045b992f135b8c2fd5573499ffa392f654b9f3",
+      "roSha256": "64744ca47b149892dd6d118eef2a4cf9d1282cd9907c33359dbba060ea5584d5"
+    },
+    "atf-shop/README.md": {
+      "enSha256": "39a4ae7f1aedc76c934a0d0556bfcc4ba9406ede6cb2455aa5b8e31cb315291b",
+      "roSha256": "d051a20ea0b2725de3f5465fd4243e338dd8614c1aaf992e93525017d9fa0de7"
+    },
+    "atf-ui/README.md": {
+      "enSha256": "3d9581686f09e8bce5547ebd8b86f0ff272ca81b7d6f1806209c151086b662ac",
+      "roSha256": "dddb343b2f517f108db7fcf7fb239f3659dd95e7227a02e15d490c01f5cbe996"
+    },
+    "docs/Architecture.md": {
+      "enSha256": "e54077b3c04a839fcc86f11f49c40c2ae7da2fd682e90276dc78f287a44c7d47",
+      "roSha256": "97a795e371f9172833cb6ae3e5e77d6b49af5d44f050cd456a28019295e673f8"
+    },
+    "docs/BestPractices.md": {
+      "enSha256": "443eb638b982153381a72790987b85f2a0c20777baeb465f5f8a7a7372b35860",
+      "roSha256": "2593c3233ac1332a0242371656cdd480ef0698525aaaf21ff7db833114438268"
+    },
+    "docs/Configuration.md": {
+      "enSha256": "4f76aef5c358f695c89b4fc621935aae747408a59b3995bf0fb83d4a59e96133",
+      "roSha256": "3ee5c07a29ea73b081f329abeba42a96e2afc4784b38ea25b6b4ce353e6c6528"
+    },
+    "docs/feedback/README.md": {
+      "enSha256": "3e069da086875abd18f803474a7b90188618c96628bc6216da2f25daa1d7fb3a",
+      "roSha256": "467440265f208b61e940e53e9572d603d8f2f5d08e99c1b45e6b5340c6766348"
+    },
+    "docs/Governance.md": {
+      "enSha256": "77d66b6e33bc4e6634b0d4e31e8c3e7e187a0bdbb8001f0b4f243c13d0bd1565",
+      "roSha256": "809dcfa9b1b4fb53def3a79132636d07524ccbb3a6d8dec1b3c37910856e1649"
+    },
+    "docs/PracticeShop.md": {
+      "enSha256": "56218a3324f138c46bf446e1a8af2c00a4cf40b3be6e38d97edbeef2f39539df",
+      "roSha256": "14b72fb0cf8b6b2f58205f9bab5a83452e3c6662ddb5ca37acc83c7826fa1367"
+    },
+    "docs/RAG.md": {
+      "enSha256": "6f65aea9c57f93f9db034d44149b03f1a88a2f843ccbfd080d9674a479aae597",
+      "roSha256": "c0f826fa7320248386616cdd8477f903121072305df021069044f485b4f82089"
+    },
+    "docs/README.md": {
+      "enSha256": "18875898ca785c7a0e09568759afab9c08f18d6b7a8ab51782c2f40e3aae5e9a",
+      "roSha256": "933328f578e20ebf7312b1ead2b13e59325bc0924cae4806cfa82b03ea0056e2"
+    },
+    "docs/Reporting.md": {
+      "enSha256": "cd0760d160cb812833715c5125ab39ee0bae9840b89757822d25925879f8cec9",
+      "roSha256": "3af6195a15a39060a9c27f768bd219a098e57d39700f00ac33f1b719509d2b53"
+    },
+    "docs/Testing.md": {
+      "enSha256": "55e7767bad6b005fd9f6fb4395e03e11044ef478cf55697af72f2822bfdca572",
+      "roSha256": "9b355bba7dc5a4193a3e12174712d35424246bcf46d27983f3f1992669d8d1ab"
+    },
+    "lib/README.md": {
+      "enSha256": "5eb9154c7a201399866ce58ee0a3f756617fb751dbf7380c78a927e074f58a84",
+      "roSha256": "f0df058c513ba1415c15e64caa90059abc753c5e7b70ca500e04cf893685437d"
+    },
+    "README.md": {
+      "enSha256": "77a3245a16b28290f1cb5e7c828028beb42afefba30b7e0f21b4a27405ecf657",
+      "roSha256": "c30a146b9edf6bcf729b30521e7e46b69621cac89d8f5090f675bd9715494004"
+    }
+  }
+}

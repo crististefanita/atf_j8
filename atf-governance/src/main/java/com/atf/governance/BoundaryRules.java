@@ -1,90 +1,57 @@
 package com.atf.governance;
 
-import com.sun.source.tree.CompilationUnitTree;
-import com.sun.source.tree.MemberSelectTree;
-import com.sun.source.tree.LiteralTree;
-import com.sun.source.util.JavacTask;
-import com.sun.source.util.TreeScanner;
-import com.sun.source.util.Trees;
-import java.net.URI;
+import atf.governance.jvm.JavaSourceFacts;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
-import javax.tools.SimpleJavaFileObject;
-import javax.tools.ToolProvider;
 
 /** Structural source checks; literal examples never become SDK references. */
 public final class BoundaryRules {
     public record Finding(String rule, String path, String observed, String hint) {
         @Override public String toString() { return rule + " " + path + ": " + observed + " | Repair hint: " + hint; }
     }
-    private static final Map<String,String> SDK_OWNERS = Map.of(
-            "com.microsoft.playwright", "atf-playwright", "org.openqa.selenium", "atf-selenium",
-            "com.aventstack", "published Reporting library");
     private BoundaryRules() { }
 
     public static List<Finding> inspect(String module, String path, String code) throws Exception {
         var findings = new ArrayList<Finding>();
-        char[] meaningful = code.toCharArray();
-        var compiler = ToolProvider.getSystemJavaCompiler();
-        if (compiler == null) throw new IllegalStateException("Governance requires JDK 21, not a JRE");
-        var input = new SimpleJavaFileObject(URI.create("string:///Source.java"), javax.tools.JavaFileObject.Kind.SOURCE) {
-            @Override public CharSequence getCharContent(boolean ignoreEncodingErrors) { return code; }
-        };
-        try (var manager = compiler.getStandardFileManager(null, null, java.nio.charset.StandardCharsets.UTF_8)) {
-            var diagnostics = new javax.tools.DiagnosticCollector<javax.tools.JavaFileObject>();
-            var task = (JavacTask)compiler.getTask(null, manager, diagnostics, List.of("-proc:none"), null, List.of(input));
-            CompilationUnitTree unit = task.parse().iterator().next();
-            for (var diagnostic : diagnostics.getDiagnostics())
-                if (diagnostic.getKind() == javax.tools.Diagnostic.Kind.ERROR)
-                    findings.add(new Finding("JAVA-SYNTAX", path, "line " + diagnostic.getLineNumber() + ": " + diagnostic.getMessage(java.util.Locale.ROOT),
-                            "Repair Java syntax before assessing package, runner or maintainability rules; a partial tree is not accepted source."));
-            if (!findings.isEmpty()) return List.copyOf(findings);
-            var observed = new java.util.HashSet<String>();
-            var positions = Trees.instance(task).getSourcePositions();
-            for (var declaration : unit.getImports()) {
-                String name = declaration.getQualifiedIdentifier().toString();
-                if (name.endsWith(".*")) findings.add(new Finding("IMPORT-EXPLICIT", path, name,
-                        "Name each imported type or static member explicitly so dependencies remain reviewable."));
-                runnerReference(module, path, name, findings, observed, unit.getLineMap().getLineNumber(positions.getStartPosition(unit, declaration)));
-            }
-            String namespace = unit.getPackageName() == null ? "" : unit.getPackageName().toString();
-            String family = "com.atf." + module.substring("atf-".length());
-            String portablePath = path.replace('\\', '/');
-            int sourceRoot = portablePath.indexOf("/java/");
-            if (sourceRoot >= 0 && !portablePath.substring(sourceRoot + 6).equals(namespace.replace('.', '/') + '/'
-                    + portablePath.substring(portablePath.lastIndexOf('/') + 1)))
-                findings.add(new Finding("PACKAGE-PATH", path, namespace,
-                        "Align the Java package and source directory together; update imports, service descriptors and relative documentation links in the same change."));
-            if (!(namespace.equals(family) || namespace.startsWith(family + '.')))
-                findings.add(new Finding("PACKAGE-OWNER", path, namespace,
-                        "Move the source below " + family + " and update its relative path and imports together."));
-            if (namespace.equals("atf.reporting") || namespace.startsWith("atf.reporting."))
-                findings.add(new Finding("LIBRARY-SOURCE", path, "Reporting implementation was copied",
-                        "Consume the pinned JAR/POM in lib; keep only the ATF consumer adapter here."));
-            findings.addAll(JavaStructureRules.inspect(unit, positions, path, code));
-            new TreeScanner<Void,Void>() {
-                @Override public Void visitLiteral(LiteralTree node, Void unused) {
-                    long first = positions.getStartPosition(unit, node), last = positions.getEndPosition(unit, node);
-                    if (first >= 0 && last >= first && last <= meaningful.length)
-                        java.util.Arrays.fill(meaningful, (int)first, (int)last, ' ');
-                    return null;
-                }
-
-                @Override public Void visitMemberSelect(MemberSelectTree node, Void unused) {
-                    String name = node.toString();
-                    if (name.matches(".*\\.[A-Z][\\w$]*(?:\\..*)?")) runnerReference(module, path, name, findings, observed,
-                            unit.getLineMap().getLineNumber(positions.getStartPosition(unit, node)));
-                    SDK_OWNERS.forEach((sdk, owner) -> {
-                        if ((name.equals(sdk) || name.startsWith(sdk + '.')) && !module.equals(owner) && observed.add(sdk))
-                            findings.add(new Finding("SDK-OWNER", path, sdk + " is owned by " + owner,
-                                    "Keep vendor types inside their adapter; tests and pages use the neutral UI API. Renderer assets stay in the published Reporting JAR."));
-                    });
-                    return super.visitMemberSelect(node, unused);
-                }
-            }.scan(unit, null);
+        final JavaSourceFacts source;
+        try { source = JavaSourceFacts.parse(code); }
+        catch (IllegalArgumentException invalid) {
+            return List.of(new Finding("JAVA-SYNTAX", path, invalid.getMessage(),
+                    "Repair Java syntax before assessing package, runner or maintainability rules; a partial tree is not accepted source."));
         }
-        if (new String(meaningful).matches("(?s).*[ăâîșțĂÂÎȘȚ].*"))
+        var observed = new java.util.HashSet<String>();
+        for (String name : source.imports()) {
+            long line = source.references().stream().filter(reference -> reference.name().equals(name))
+                    .mapToLong(JavaSourceFacts.Reference::line).findFirst().orElse(1);
+            if (name.endsWith(".*")) findings.add(new Finding("IMPORT-EXPLICIT", path, name + " at line " + line,
+                    "Name each imported type or static member explicitly so dependencies remain reviewable."));
+            runnerReference(module, path, name, findings, observed, line);
+        }
+        String namespace = source.packageName();
+        String family = ConsumerGovernancePolicy.PACKAGE_PREFIX + module.substring("atf-".length());
+        String portablePath = path.replace('\\', '/');
+        int sourceRoot = portablePath.indexOf("/java/");
+        if (sourceRoot >= 0 && !portablePath.substring(sourceRoot + 6).equals(namespace.replace('.', '/') + '/'
+                + portablePath.substring(portablePath.lastIndexOf('/') + 1)))
+            findings.add(new Finding("PACKAGE-PATH", path, namespace,
+                    "Align the Java package and source directory together; update imports, service descriptors and relative documentation links in the same change."));
+        if (!(namespace.equals(family) || namespace.startsWith(family + '.')))
+            findings.add(new Finding("PACKAGE-OWNER", path, namespace,
+                    "Move the source below " + family + " and update its relative path and imports together."));
+        if (namespace.equals("atf.reporting") || namespace.startsWith("atf.reporting."))
+            findings.add(new Finding("LIBRARY-SOURCE", path, "Reporting implementation was copied",
+                    "Consume the pinned JAR/POM in lib; keep only the ATF consumer adapter here."));
+        findings.addAll(JavaStructureRules.inspect(source, path, code));
+        for (var reference : source.references()) {
+            String name = reference.name();
+            if (name.matches(".*\\.[A-Z][\\w$]*(?:\\..*)?")) runnerReference(module, path, name, findings, observed, reference.line());
+            ConsumerGovernancePolicy.SDK_OWNERS.forEach((sdk, owner) -> {
+                if ((name.equals(sdk) || name.startsWith(sdk + '.')) && !module.equals(owner) && observed.add(sdk))
+                    findings.add(new Finding("SDK-OWNER", path, sdk + " is owned by " + owner,
+                            "Keep vendor types inside their adapter; tests and pages use the neutral UI API. Renderer assets stay in the published Reporting JAR."));
+            });
+        }
+        if (source.literalMasked().matches("(?s).*[ăâîșțĂÂÎȘȚ].*"))
             findings.add(new Finding("CODE-ENGLISH", path, "Romanian-specific characters in identifiers or comments",
                     "Write identifiers, comments and technical diagnostics in English. Localized product strings remain data; this bounded guard complements human language review."));
         return List.copyOf(findings);

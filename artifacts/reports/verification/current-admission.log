@@ -1,0 +1,2 @@
+Exception in thread "main" java.lang.IllegalStateException: RAG admission blocked; follow owned repair hints
+	at com.atf.rag.RagReview.main(RagReview.java:29)

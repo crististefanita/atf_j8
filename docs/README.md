@@ -34,6 +34,7 @@ flowchart LR
 | Read an outcome | [Reporting](Reporting.md) | Checkpoints, original failures and rendered evidence |
 | Review with source context | [RAG](RAG.md) | Cited context, policy authority and evidence admission |
 | Review a change | [Governance](Governance.md) | Executable rules, negative controls and repair hints |
+| Reuse governance | [Shared library](ATF_Governance_Library.md) | Pinned publication, local policy and adoption evidence |
 | Write a useful document or test | [Best practices](BestPractices.md) | Concise structure, ownership and independent proof |
 | Find pending work | [Active feedback](feedback/README.md) | Current local ToDos and observable closure criteria |
 

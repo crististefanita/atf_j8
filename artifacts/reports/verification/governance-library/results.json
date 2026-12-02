@@ -1,0 +1,685 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "scope": "SHARED_GOVERNANCE_AND_REACTOR_DEPENDENCIES",
+  "completeReactor": false,
+  "browserExecution": false,
+  "library": {
+    "coordinate": "atf.api:atf-governance-kit:1.0.0-g1",
+    "jarSha256": "2b1d1480c601bd620e1f4f2b414682a823e9dc10dfeb93e4dc9cb0fcedd93932",
+    "pomSha256": "16bdc38f6e422c6378fcd3274bd39dcb788ae31049c373821fec2aec5709db39",
+    "producerSourceInputsSha256": "15f482143cf2fdd57525869ffda512a2dcca578c4355538051d445e1300018a1"
+  },
+  "nativeDiscovery": {
+    "preservedBaselineMethods": 78,
+    "governanceMethods": 82,
+    "additionalAdoptionMethods": 4,
+    "baselineAuthority": "Latest live retained framework native XML; actual Jupiter discovery verifies every identity"
+  },
+  "sourceBases": {
+    "en": "2d872f87a8be55d576d27a1ac7ab4cb442b986fd",
+    "ro": "b37de84953602ca1af1be308bb234d450124ae22"
+  },
+  "qualifiedDistinctControls": 236,
+  "nativeExecutions": {
+    "total": 264,
+    "passed": 263,
+    "initialFailures": 1,
+    "resolvedByAffectedRepair": 1,
+    "remainingFailures": 0,
+    "enInitial": {
+      "tests": 118,
+      "passed": 117,
+      "failures": 1
+    },
+    "enRepair": {
+      "tests": 28,
+      "passed": 28,
+      "failures": 0,
+      "governanceTests": 4
+    },
+    "roFull": {
+      "tests": 118,
+      "passed": 118,
+      "failures": 0
+    }
+  },
+  "repairBoundary": {
+    "path": "atf-governance/src/test/resources/governance/native-identities.txt",
+    "change": "Six XML display parameter labels normalized to existing class#method registry form; all78 distinct method identities retained",
+    "initialRegistry": "artifacts/reports/verification/governance-library/latest/initial-en/native-identities.txt",
+    "initialRegistrySha256": "384f0d405049979d4b3c973762a2ba0860cc4ba7055de114c8003b800b1262bd",
+    "repairedRegistrySha256": "e40b6eaa4582ebadab8646cb3666f75f4d9bb0806e444bf0b01c2ec0a11f350e",
+    "initialFailure": "SharedGovernanceAdoptionTest.nativeJupiterDiscoveryPreservesEveryPreviouslyOwnedIdentity",
+    "initialNative": "artifacts/reports/verification/governance-library/latest/initial-en/atf-governance/TEST-com.atf.governance.SharedGovernanceAdoptionTest.xml",
+    "scope": "Other118-selection source bytes unchanged; actual affected repair replaces the discovery result. No fully-green EN full-command claim."
+  },
+  "documentation": {
+    "path": "artifacts/reports/documentation-parity.json",
+    "sha256": "f311be34ac730248aad51c11981e5cacd52077d55e06496e0fea97f1d4c70481",
+    "maintainedPaths": 32
+  },
+  "currentApplicationAdmission": {
+    "status": "BLOCKED",
+    "changedInputs": [
+      "pom.xml",
+      "lib/library-provenance.json"
+    ],
+    "limits": "Historical application execution is preserved; no fresh browser acceptance is claimed.",
+    "receipts": [
+      {
+        "edition": "en",
+        "path": "artifacts/reports/verification/current-admission.json",
+        "record": "/runs/0",
+        "sha256": "d110a75073c63425b9272953dd749721794a2e3ab2de045d4c6a8d07eea73319"
+      },
+      {
+        "edition": "ro",
+        "path": "artifacts/reports/verification/current-admission.json",
+        "record": "/runs/1",
+        "sha256": "d110a75073c63425b9272953dd749721794a2e3ab2de045d4c6a8d07eea73319"
+      }
+    ]
+  },
+  "historicalMetadata": {
+    "admission": "artifacts/reports/verification/retained-admission.json",
+    "documentation": "artifacts/reports/verification/retained-documentation-parity.json",
+    "priorSharedQualification": "artifacts/reports/verification/governance-library/prior-results.json",
+    "limits": "The previous shared qualification retains its original source bases and native captures; current refreshed proof is stored under latest.",
+    "admissionSha256": "9316f60de7e14b456924e862ebf86817ce6f26f2758c56eb3804d5fb004a09e1",
+    "documentationSha256": "ddc21095be7bb2a282b47decf55c48de98d43a5e6be0c68b655b7c0d127f03ac"
+  },
+  "runs": [
+    {
+      "edition": "en",
+      "sourceBase": "2d872f87a8be55d576d27a1ac7ab4cb442b986fd",
+      "qualificationMode": "Initial full selection plus affected registry repair",
+      "initialExecution": {
+        "schemaVersion": 1,
+        "edition": "en",
+        "scope": "SHARED_GOVERNANCE_AND_REACTOR_DEPENDENCIES",
+        "startedAt": "2026-12-02T15:44:49.4780596Z",
+        "finishedAt": "2026-12-02T15:55:01.5492692Z",
+        "exitCode": 1,
+        "portableCommand": "mvn -o -B -ntp -pl atf-governance -am test",
+        "ownedMavenRepository": "../m2-j8",
+        "log": "verification-en.log"
+      },
+      "repairExecution": {
+        "schemaVersion": 1,
+        "edition": "en",
+        "scope": "ADOPTION_REGISTRY_REPAIR_AND_REQUIRED_UPSTREAM",
+        "startedAt": "2026-12-02T15:57:46.1893985Z",
+        "finishedAt": "2026-12-02T16:00:37.3305087Z",
+        "exitCode": 0,
+        "portableCommand": "mvn -o -B -ntp -pl atf-governance -am -Dtest=ConfigurationTest,ApiEvidenceTest,ReportAdapterTest,RagContractTest,SharedGovernanceAdoptionTest test",
+        "ownedMavenRepository": "../m2-j8",
+        "log": "repair-en.log",
+        "sourceDelta": "Only native-identities.txt: normalize six XML display parameter labels to existing Jupiter class#method registry form; all78 distinct method identities retained"
+      },
+      "tests": 118,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "owners": [
+        {
+          "module": "atf-core",
+          "tests": 7,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "module": "atf-api",
+          "tests": 5,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "module": "atf-reporting",
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "module": "atf-rag",
+          "tests": 18,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "module": "atf-governance",
+          "tests": 82,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ],
+      "native": [
+        {
+          "path": "artifacts/reports/verification/governance-library/latest/en/atf-core/TEST-com.atf.core.ConfigurationTest.xml",
+          "execution": "REPAIR",
+          "tests": 7,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "c9af11f8e577f104e7f3529fa8b431802419770130bb4b965cd8b4f8b567fcda"
+        },
+        {
+          "path": "artifacts/reports/verification/governance-library/latest/en/atf-api/TEST-com.atf.api.ApiEvidenceTest.xml",
+          "execution": "REPAIR",
+          "tests": 5,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "4353900c8611c65c7a52ce9bdb788fe33b2a4121a25ec630544b513c14eae029"
+        },
+        {
+          "path": "artifacts/reports/verification/governance-library/latest/en/atf-reporting/TEST-com.atf.reporting.BrowserApiReportTest.xml",
+          "execution": "INITIAL_OR_FULL",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "6bc68e7e94df1e33495a35b9234acc1b2fc00f709190cf570da052269456f0a7"
+        },
+        {
+          "path": "artifacts/reports/verification/governance-library/latest/en/atf-reporting/TEST-com.atf.reporting.ReportAdapterTest.xml",
+          "execution": "REPAIR",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "40129d4843052c3344705639bfdb371fe0407379eed45a936ee8d8eb7710a60a"
+        },
+        {
+          "path": "artifacts/reports/verification/governance-library/latest/en/atf-rag/TEST-com.atf.rag.RagCliTest.xml",
+          "execution": "INITIAL_OR_FULL",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "13f286f5a91a3b7d958ae710201abf600ad3b78be7357adfab024ba9b94efc2a"
+        },
+        {
+          "path": "artifacts/reports/verification/governance-library/latest/en/atf-rag/TEST-com.atf.rag.RagContractTest.xml",
+          "execution": "REPAIR",
+          "tests": 8,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "8312f8a9be6414978c29332d02d46bab17766c2148452c1396a949a3170f022a"
+        },
+        {
+          "path": "artifacts/reports/verification/governance-library/latest/en/atf-rag/TEST-com.atf.rag.RenderingReviewTest.xml",
+          "execution": "INITIAL_OR_FULL",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "1b5898aae5ad5475fcdc9fcfdfb45472ffa347fca18f3d0f5a81db445717625a"
+        },
+        {
+          "path": "artifacts/reports/verification/governance-library/latest/en/atf-rag/TEST-com.atf.rag.ReviewContractTest.xml",
+          "execution": "INITIAL_OR_FULL",
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "7abbf89a020db6c89f44c3a6e00f388dd67478bec7244963d2f99ec68f7c7c89"
+        },
+        {
+          "path": "artifacts/reports/verification/governance-library/latest/en/atf-governance/TEST-com.atf.governance.ApplicationAlignmentTest.xml",
+          "execution": "INITIAL_OR_FULL",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "c01c2adf34efc4995e7a7c481e2b2df3c6a0c2905cced9148ab960602a364791"
+        },
+        {
+          "path": "artifacts/reports/verification/governance-library/latest/en/atf-governance/TEST-com.atf.governance.ApplicationOwnershipRulesTest.xml",
+          "execution": "INITIAL_OR_FULL",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "39aa71ffef08bc8a1965e2687da9aa96cdf0d96434edbdd6a13c26ef5c8b58fd"
+        },
+        {
+          "path": "artifacts/reports/verification/governance-library/latest/en/atf-governance/TEST-com.atf.governance.ArtifactReleaseTest.xml",
+          "execution": "INITIAL_OR_FULL",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "c60aff02cfc1261412aec7361b2521b32bb5e21f4ea1c60444abcb17ea11e92d"
+        },
+        {
+          "path": "artifacts/reports/verification/governance-library/latest/en/atf-governance/TEST-com.atf.governance.documentation.DiagramSupportRulesTest.xml",
+          "execution": "INITIAL_OR_FULL",
+          "tests": 7,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "ab39740871f4ce9886515687d35ae7c918527cf2eb9f8f6be79e30fd6b226fc8"
+        },
+        {
+          "path": "artifacts/reports/verification/governance-library/latest/en/atf-governance/TEST-com.atf.governance.documentation.EditionParityRulesTest.xml",
+          "execution": "INITIAL_OR_FULL",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "fbdcf06c20fbbc522c568915d345c38078d2fecb7b0fcd4a1ac4acf1c1b92697"
+        },
+        {
+          "path": "artifacts/reports/verification/governance-library/latest/en/atf-governance/TEST-com.atf.governance.documentation.FeedbackRulesTest.xml",
+          "execution": "INITIAL_OR_FULL",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "3a0b87d2de654a94203e398e4c00cf90f2036671d5671837aa6bc2007afdee62"
+        },
+        {
+          "path": "artifacts/reports/verification/governance-library/latest/en/atf-governance/TEST-com.atf.governance.documentation.MarkdownAnchorsTest.xml",
+          "execution": "INITIAL_OR_FULL",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "80f5c298a65a13c5eaae747652d9d9a632ce01cea06e096facad1afa22be0606"
+        },
+        {
+          "path": "artifacts/reports/verification/governance-library/latest/en/atf-governance/TEST-com.atf.governance.DocumentationRulesTest.xml",
+          "execution": "INITIAL_OR_FULL",
+          "tests": 7,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "d80b0198b3c04a08fb0556de1f90962fb67c21de5a8ac0aa498d8a4acceebe62"
+        },
+        {
+          "path": "artifacts/reports/verification/governance-library/latest/en/atf-governance/TEST-com.atf.governance.evidence.EvidenceInputRulesTest.xml",
+          "execution": "INITIAL_OR_FULL",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "f9a47972d2cdcdbc055e7c8d4ea2b7b104821bc88430362d08154050edbb712d"
+        },
+        {
+          "path": "artifacts/reports/verification/governance-library/latest/en/atf-governance/TEST-com.atf.governance.evidence.HistoricalEvidenceRulesTest.xml",
+          "execution": "INITIAL_OR_FULL",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "645a9c854953f5e588342b3bacc0aaea3409c783f04fa441ef8b4f58294606fc"
+        },
+        {
+          "path": "artifacts/reports/verification/governance-library/latest/en/atf-governance/TEST-com.atf.governance.GovernanceRulesTest.xml",
+          "execution": "INITIAL_OR_FULL",
+          "tests": 9,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "05d74b93527e9261a82b06d43436c883f9343699453f55f3328684d040888444"
+        },
+        {
+          "path": "artifacts/reports/verification/governance-library/latest/en/atf-governance/TEST-com.atf.governance.JavaGovernanceTest.xml",
+          "execution": "INITIAL_OR_FULL",
+          "tests": 5,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "0a6643a2b47b7edd645981cc86c0e8d689b30d19fea36cc6d25c4be8f9c6ae07"
+        },
+        {
+          "path": "artifacts/reports/verification/governance-library/latest/en/atf-governance/TEST-com.atf.governance.JavaSeparationRulesTest.xml",
+          "execution": "INITIAL_OR_FULL",
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "cff65e9a8ced126d73c3b7fe65993a3d53289e0c366b81966b4644820a19c426"
+        },
+        {
+          "path": "artifacts/reports/verification/governance-library/latest/en/atf-governance/TEST-com.atf.governance.ProjectGovernanceTest.xml",
+          "execution": "INITIAL_OR_FULL",
+          "tests": 13,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "d9e50458ac82266b16f94c844f7f64e96c93250f6536d8fc032d7311bc4b41fe"
+        },
+        {
+          "path": "artifacts/reports/verification/governance-library/latest/en/atf-governance/TEST-com.atf.governance.SharedGovernanceAdoptionTest.xml",
+          "execution": "REPAIR",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "01ec8501663b75b27602986d83530e06082b9848b39b21d760fd39749892efcf"
+        },
+        {
+          "path": "artifacts/reports/verification/governance-library/latest/en/atf-governance/TEST-com.atf.governance.TechnologyRulesTest.xml",
+          "execution": "INITIAL_OR_FULL",
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "95eb5faf5670c20c53d9c97fcd236bda045a010a48c77727e80d14720645f2b1"
+        }
+      ],
+      "sourceInputs": {
+        "path": "artifacts/reports/verification/governance-library/latest/inputs-en.json",
+        "sha256": "ac63d4b24c4e0c9037fc4f9efe66145364fb4dee486b92d0351fb1c3aafe8efa"
+      },
+      "log": {
+        "path": "artifacts/reports/verification/governance-library/latest/verification-en.log",
+        "sha256": "acc12d137a9886eabf740fa3f9cceada62be67df87e8bafe18bf14790300083d"
+      }
+    },
+    {
+      "edition": "ro",
+      "sourceBase": "b37de84953602ca1af1be308bb234d450124ae22",
+      "qualificationMode": "One complete selected reactor command",
+      "initialExecution": {
+        "schemaVersion": 1,
+        "edition": "ro",
+        "scope": "SHARED_GOVERNANCE_AND_REACTOR_DEPENDENCIES",
+        "startedAt": "2026-12-02T16:00:48.2443728Z",
+        "finishedAt": "2026-12-02T16:09:15.4417933Z",
+        "exitCode": 0,
+        "portableCommand": "mvn -o -B -ntp -pl atf-governance -am test",
+        "ownedMavenRepository": "../m2-j8",
+        "log": "verification-ro.log"
+      },
+      "repairExecution": null,
+      "tests": 118,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "owners": [
+        {
+          "module": "atf-core",
+          "tests": 7,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "module": "atf-api",
+          "tests": 5,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "module": "atf-reporting",
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "module": "atf-rag",
+          "tests": 18,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "module": "atf-governance",
+          "tests": 82,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ],
+      "native": [
+        {
+          "path": "artifacts/reports/verification/governance-library/latest/ro/atf-core/TEST-com.atf.core.ConfigurationTest.xml",
+          "execution": "INITIAL_OR_FULL",
+          "tests": 7,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "519c4ef176dd54c3639a07b025a4e6dd65135948954e40856e5fccb130770b06"
+        },
+        {
+          "path": "artifacts/reports/verification/governance-library/latest/ro/atf-api/TEST-com.atf.api.ApiEvidenceTest.xml",
+          "execution": "INITIAL_OR_FULL",
+          "tests": 5,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "3c12534329013dd64229edc7388f623b6052482eb9843e84fe87a868f1e46090"
+        },
+        {
+          "path": "artifacts/reports/verification/governance-library/latest/ro/atf-reporting/TEST-com.atf.reporting.BrowserApiReportTest.xml",
+          "execution": "INITIAL_OR_FULL",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "009961474088efd737eb918b6bd6708e1c00e5e5dc14948896e019901fd1df4f"
+        },
+        {
+          "path": "artifacts/reports/verification/governance-library/latest/ro/atf-reporting/TEST-com.atf.reporting.ReportAdapterTest.xml",
+          "execution": "INITIAL_OR_FULL",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "d85ea269d1ee3f6dd775b30405be8d216aac6b0fef5f4320fe121275b882fa16"
+        },
+        {
+          "path": "artifacts/reports/verification/governance-library/latest/ro/atf-rag/TEST-com.atf.rag.RagCliTest.xml",
+          "execution": "INITIAL_OR_FULL",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "f867942ac0e8b7e3b8364b53e2439d16fb984902afeb949e1f9407bb3c85a43b"
+        },
+        {
+          "path": "artifacts/reports/verification/governance-library/latest/ro/atf-rag/TEST-com.atf.rag.RagContractTest.xml",
+          "execution": "INITIAL_OR_FULL",
+          "tests": 8,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "1d1dd835253bcb3d98be4f7df572a4d000336b53f82a88d2b85117e6dde9b7be"
+        },
+        {
+          "path": "artifacts/reports/verification/governance-library/latest/ro/atf-rag/TEST-com.atf.rag.RenderingReviewTest.xml",
+          "execution": "INITIAL_OR_FULL",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "795470c22b93d6b9668700e8f5687fde2e3001f7daa6c770ca482eba5d76cfc5"
+        },
+        {
+          "path": "artifacts/reports/verification/governance-library/latest/ro/atf-rag/TEST-com.atf.rag.ReviewContractTest.xml",
+          "execution": "INITIAL_OR_FULL",
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "21bc6d7b4c57d4d08d6c0f9155547151663927957b1c4f2d6bec76e7941a8fcc"
+        },
+        {
+          "path": "artifacts/reports/verification/governance-library/latest/ro/atf-governance/TEST-com.atf.governance.ApplicationAlignmentTest.xml",
+          "execution": "INITIAL_OR_FULL",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "1ece6e05b226598f705494805d6c445385a1bf8bd9720607b1305e72ea0d90c0"
+        },
+        {
+          "path": "artifacts/reports/verification/governance-library/latest/ro/atf-governance/TEST-com.atf.governance.ApplicationOwnershipRulesTest.xml",
+          "execution": "INITIAL_OR_FULL",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "1608cfcaf696cd94bd095feeeafcdf0eb8e923902734a81b9920c27082f1176b"
+        },
+        {
+          "path": "artifacts/reports/verification/governance-library/latest/ro/atf-governance/TEST-com.atf.governance.ArtifactReleaseTest.xml",
+          "execution": "INITIAL_OR_FULL",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "05a24ac35b507c5c61ad2b710a398d227f57810108a5bc21618b10b37486b52e"
+        },
+        {
+          "path": "artifacts/reports/verification/governance-library/latest/ro/atf-governance/TEST-com.atf.governance.documentation.DiagramSupportRulesTest.xml",
+          "execution": "INITIAL_OR_FULL",
+          "tests": 7,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "16557813fa425ae821c55548df22169ec137a315666bce5df8e9d880403d12d2"
+        },
+        {
+          "path": "artifacts/reports/verification/governance-library/latest/ro/atf-governance/TEST-com.atf.governance.documentation.EditionParityRulesTest.xml",
+          "execution": "INITIAL_OR_FULL",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "f4405306d1c652fdd1b727bce123b54d15e43993d6290e669b5ae4c791fbc6a3"
+        },
+        {
+          "path": "artifacts/reports/verification/governance-library/latest/ro/atf-governance/TEST-com.atf.governance.documentation.FeedbackRulesTest.xml",
+          "execution": "INITIAL_OR_FULL",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "12942a6e45e3c95fb68d02432bf6e934ac7593266c99296a219c658066bd50c0"
+        },
+        {
+          "path": "artifacts/reports/verification/governance-library/latest/ro/atf-governance/TEST-com.atf.governance.documentation.MarkdownAnchorsTest.xml",
+          "execution": "INITIAL_OR_FULL",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "eaea41f8a1e513c3cb26130588f2e8297266078532745cc98aa1c528a137d0f2"
+        },
+        {
+          "path": "artifacts/reports/verification/governance-library/latest/ro/atf-governance/TEST-com.atf.governance.DocumentationRulesTest.xml",
+          "execution": "INITIAL_OR_FULL",
+          "tests": 7,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "944ec4092d4267771467b3bef971a67e64c40aad432cf524e1b6fb739a7fcbfc"
+        },
+        {
+          "path": "artifacts/reports/verification/governance-library/latest/ro/atf-governance/TEST-com.atf.governance.evidence.EvidenceInputRulesTest.xml",
+          "execution": "INITIAL_OR_FULL",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "19e7574a688a94c2151a3f870aed2b7e45e422e77dd6cbc596f2c9d445534ad5"
+        },
+        {
+          "path": "artifacts/reports/verification/governance-library/latest/ro/atf-governance/TEST-com.atf.governance.evidence.HistoricalEvidenceRulesTest.xml",
+          "execution": "INITIAL_OR_FULL",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "9e520f6c0ea0cb8b37ae2204b428eebff5b4e73bad72e2ff287ec94e2b2988c4"
+        },
+        {
+          "path": "artifacts/reports/verification/governance-library/latest/ro/atf-governance/TEST-com.atf.governance.GovernanceRulesTest.xml",
+          "execution": "INITIAL_OR_FULL",
+          "tests": 9,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "1015e4f39d5565c45f341f7ee8847ee2464e57ba045aaaf96a4cf307587f64d9"
+        },
+        {
+          "path": "artifacts/reports/verification/governance-library/latest/ro/atf-governance/TEST-com.atf.governance.JavaGovernanceTest.xml",
+          "execution": "INITIAL_OR_FULL",
+          "tests": 5,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "d0986c264b927c88be29ac94c28cd7b33495f671cbdda93283c0edc40a93a36f"
+        },
+        {
+          "path": "artifacts/reports/verification/governance-library/latest/ro/atf-governance/TEST-com.atf.governance.JavaSeparationRulesTest.xml",
+          "execution": "INITIAL_OR_FULL",
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "19d841ab5219711f4a43de63be563abf80b100c0ad98cf0cf1eb87d143809768"
+        },
+        {
+          "path": "artifacts/reports/verification/governance-library/latest/ro/atf-governance/TEST-com.atf.governance.ProjectGovernanceTest.xml",
+          "execution": "INITIAL_OR_FULL",
+          "tests": 13,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "22dfe51d8a98ea2472563e69fca8d88dbeabfe59546142dccf8dc036ebde127a"
+        },
+        {
+          "path": "artifacts/reports/verification/governance-library/latest/ro/atf-governance/TEST-com.atf.governance.SharedGovernanceAdoptionTest.xml",
+          "execution": "INITIAL_OR_FULL",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "de53d8db4d7356cf1140b5a584e97b0399b6c828aed19ccd87827aee8fa31e39"
+        },
+        {
+          "path": "artifacts/reports/verification/governance-library/latest/ro/atf-governance/TEST-com.atf.governance.TechnologyRulesTest.xml",
+          "execution": "INITIAL_OR_FULL",
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "sha256": "66348c1809b3ff2c4ab406a1cd9b288b12a08776546f6c40ee84956fb9c88180"
+        }
+      ],
+      "sourceInputs": {
+        "path": "artifacts/reports/verification/governance-library/latest/inputs-ro.json",
+        "sha256": "e59f13e6a0b5f942d40f80e3ab1af8c18c8bc2c6b2eda3029e447aaaa3d8e405"
+      },
+      "log": {
+        "path": "artifacts/reports/verification/governance-library/latest/verification-ro.log",
+        "sha256": "8d8120634c969676a097cea06639c4c220e5b4761962791ecb2b832b8a9b922b"
+      }
+    }
+  ],
+  "immutableApplicationEvidence": [
+    {
+      "release": "20261202-source-readability",
+      "manifestSha256": "240439105ebae38d9b26685181e1b059cfb9175a7e51f190839d418fc8076eea",
+      "sourceCommit": "5dfa61f7fe648e84f50cc6b04d006ddde9c65512"
+    },
+    {
+      "release": "20261202-shop-owned",
+      "manifestSha256": "6d54b319f46661bbf4fac3aff5b8485f674e321ce95ca7c05c9e5a051c09bc93",
+      "sourceCommit": "9a3f9d38b20401fdcee635241f2b638a49712da9"
+    }
+  ]
+}

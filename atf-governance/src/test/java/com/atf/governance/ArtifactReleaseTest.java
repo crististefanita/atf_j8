@@ -34,13 +34,39 @@ public final class ArtifactReleaseTest {
             Assertions.assertTrue(baseline.isEmpty(), baseline.toString());
             planned.add(new ReleasePolicy.Release(id, manifest.path("capturedAt").asText(), true));
         }
+        Path reports = root.resolve("artifacts/reports");
+        var retainedReview = new ObjectMapper().readTree(reports.resolve("verification/retained-admission.json").toFile());
+        var retainedFiles = retainedReview.path("Files");
+        Assertions.assertTrue(retainedFiles.isObject() && !retainedFiles.isEmpty() && retainedFiles.has("documentation-parity.json"),
+                "RETAINED-REVIEW-INTEGRITY: Repair hint: preserve the captured nonempty inventory, including its original documentation audit.");
+        var captured = retainedFiles.fields();
+        while (captured.hasNext()) {
+            var entry = captured.next();
+            String path = entry.getKey().equals("documentation-parity.json")
+                    ? "verification/retained-documentation-parity.json" : entry.getKey();
+            Assertions.assertEquals(entry.getValue().asText(), EvidenceFiles.digest(EvidenceFiles.resolve(reports, path)),
+                    "RETAINED-REVIEW-INTEGRITY: Repair hint: restore captured bytes at the documented archive path; rewriting an old hash does not qualify changed input: " + entry.getKey());
+        }
         var actual = new HashSet<String>();
         try (var directories = Files.list(releases)) { directories.filter(Files::isDirectory).forEach(path -> actual.add(path.getFileName().toString())); }
         Assertions.assertEquals(ids, actual, "RELEASE-LAYOUT: Repair hint: preserve diagnostics separately and retain only declared release folders.");
         Assertions.assertEquals(2, ids.size()); Assertions.assertEquals(ids, new HashSet<>(ReleasePolicy.retain(planned)));
         Assertions.assertTrue(ids.contains(index.path("current").asText()));
-        var verdict = BundleReview.review(root, releases.resolve(index.path("current").asText()), true);
-        Assertions.assertEquals("PASS", verdict.status(), verdict.findings().toString());
+        Path retained = releases.resolve(index.path("current").asText());
+        var historical = BundleReview.review(root, retained, false);
+        Assertions.assertEquals("PASS", historical.status(), historical.findings().toString());
+        var current = BundleReview.review(root, retained, true);
+        Assertions.assertEquals("BLOCKED", current.status(),
+                "RAG-FRESHNESS: Repair hint: qualify changed execution inputs; historical success cannot accept the new root POM.");
+        Assertions.assertTrue(current.findings().stream().anyMatch(finding -> finding.rule().equals("RAG-STALE")
+                && finding.path().equals("pom.xml") && !finding.hint().isBlank()), current.findings().toString());
+        var stalePaths = current.findings().stream().filter(finding -> finding.rule().equals("RAG-STALE"))
+                .map(BundleReview.Finding::path).collect(java.util.stream.Collectors.toSet());
+        Assertions.assertEquals(java.util.Set.of("pom.xml", "lib/library-provenance.json"), stalePaths,
+                "RAG-MIGRATION-SCOPE: Repair hint: investigate any additional execution drift; this migration is not a general release waiver.");
+        var original = new ObjectMapper().readTree(retained.resolve("release.json").toFile()).path("sourceInputs");
+        Assertions.assertFalse(original.path("pom.xml").asText().equals(EvidenceFiles.digest(root.resolve("pom.xml"))),
+                "RAG-PROVENANCE: Repair hint: preserve the old manifest; rehashing a changed POM is not fresh acceptance.");
     }
 
     @Test public void renderingAndPairedDocumentationReviewsBindTheActualFiles() throws Exception {

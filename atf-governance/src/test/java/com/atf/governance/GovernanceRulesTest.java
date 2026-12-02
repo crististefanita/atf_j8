@@ -25,6 +25,9 @@ public final class GovernanceRulesTest {
                 "package com.atf.ui; import org.testng.annotations.Test; class Probe {}");
         Assertions.assertTrue(oldRunner.stream().anyMatch(row -> row.rule().equals("RUNNER-JUPITER")
                 && row.path().endsWith("Probe.java") && row.hint().contains("assertion order")));
+        var delayed = BoundaryRules.inspect("atf-ui", "Probe.java",
+                "package com.atf.ui;\n\nimport org.testng.annotations.Test;\nclass Probe {}");
+        Assertions.assertTrue(delayed.stream().anyMatch(row -> row.rule().equals("RUNNER-JUPITER") && row.observed().contains("line 3")));
         var misplaced = BoundaryRules.inspect("atf-ui", "atf-ui/src/main/java/com/atf/ui/Probe.java",
                 "package com.atf.ui; import org.junit.jupiter.api.Test; class Probe {}");
         Assertions.assertTrue(misplaced.stream().anyMatch(row -> row.rule().equals("RUNNER-OWNER")));
