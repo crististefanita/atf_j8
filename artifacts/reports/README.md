@@ -17,3 +17,5 @@ revizia originală parțială a randării. Release-ul curent califică Actions l
 [Recepția verificării finale](current-review.json) leagă manifestul păstrat de verificările native ale guvernanței după asamblarea dovezilor. Rezultatele complete ale reactorului și rapoartele controlate ale componentelor rămân în release; această recepție nu le înlocuiește.
 
 Revizia curentă păstrează review-inputs.json, documentation-parity.json și quality-review.json în acest director. Rezultatele complete ale framework-ului sunt în verification/framework. Rapoartele aplicației și manifestul lor original rămân în release; o revizie nouă nu pretinde o execuție nouă.
+
+Pachetul de citări indică ediția sursă. Ambele ramuri păstrează acel context original; explicațiile traduse se află în documentele Markdown pereche.

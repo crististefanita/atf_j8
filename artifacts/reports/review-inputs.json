@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "d25fad1f66a8605d000a1ae172325dcb5473cb3b",
+  "contractInputs": {
+    "atf-tests/governance/evidence-contract.json": "248aebee5a768f27c9d17decb9894d14c8558baf28e4e89a079671d41958e302",
+    "atf-tests/governance/reference-alignment.json": "88ee58bcef280324756c2c6dd1927a8c515c80a0ef46294818443e1f8d085943",
+    "config/review-policy.json": "75bbaedbe2ead996707dbf6e225ccbfd47b7ec75dd803b8b126ebf3fe114c276"
+  },
+  "manifestSha256": "756a905e74431129f6c2d5b62a6867bc4a1497d74888df97553305201dbcfdff"
+}

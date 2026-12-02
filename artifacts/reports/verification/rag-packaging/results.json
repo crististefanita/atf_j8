@@ -1,0 +1,135 @@
+{
+  "Status": "PASS",
+  "Scope": "CLEAN_RAG_COMPONENTS_AND_PACKAGE_CONTENT",
+  "PortableCommand": "mvn -B -ntp -pl atf-rag clean install",
+  "Editions": [
+    {
+      "Edition": "en",
+      "SourceCommit": "d25fad1f66a8605d000a1ae172325dcb5473cb3b",
+      "StartedAt": "2026-12-02T09:02:19.0227823Z",
+      "FinishedAt": "2026-12-02T09:02:41.5483935Z",
+      "ExitCode": 0,
+      "Tests": 16,
+      "Failures": 0,
+      "Errors": 0,
+      "Skipped": 0,
+      "Native": [
+        {
+          "Path": "en/TEST-com.atf.rag.RagContractTest.xml",
+          "Tests": 8,
+          "Sha256": "91781003981c25e3d9f4e3bdd51371c07ae8f75249e78b593f38f4f0f5b7ceae"
+        },
+        {
+          "Path": "en/TEST-com.atf.rag.RenderingReviewTest.xml",
+          "Tests": 2,
+          "Sha256": "257a07afbd45d77b9e8f62df42fcb6fe2a1b0fb94018f6014e675f8cc866fdfa"
+        },
+        {
+          "Path": "en/TEST-com.atf.rag.ReviewContractTest.xml",
+          "Tests": 6,
+          "Sha256": "545aac9121f599dfc873b457bd868a8a7d6cbfc150617ce4503967e06bc60896"
+        }
+      ],
+      "Log": "en/verification.log",
+      "JarSha256": "3c49f33ae4815cf7150338449caeaa917d6cd51eb601622f6ede90fb25c4ffd7",
+      "JarEntries": [
+        "META-INF/",
+        "META-INF/MANIFEST.MF",
+        "com/",
+        "com/atf/",
+        "com/atf/rag/",
+        "META-INF/maven/",
+        "META-INF/maven/com.atf/",
+        "META-INF/maven/com.atf/atf-rag/",
+        "com/atf/rag/BundleReview$Finding.class",
+        "com/atf/rag/BundleReview$Result.class",
+        "com/atf/rag/BundleReview.class",
+        "com/atf/rag/EngineParity.class",
+        "com/atf/rag/EvidenceFiles.class",
+        "com/atf/rag/EvidencePolicy.class",
+        "com/atf/rag/ExecutionInputs.class",
+        "com/atf/rag/ParityPolicy$ValueRule.class",
+        "com/atf/rag/ParityPolicy.class",
+        "com/atf/rag/PinnedSource.class",
+        "com/atf/rag/QualityReview.class",
+        "com/atf/rag/RagReview.class",
+        "com/atf/rag/ReleasePolicy$Release.class",
+        "com/atf/rag/ReleasePolicy.class",
+        "com/atf/rag/RenderingReview.class",
+        "com/atf/rag/ReviewContract$Invalid.class",
+        "com/atf/rag/ReviewContract$Mode.class",
+        "com/atf/rag/ReviewContract.class",
+        "com/atf/rag/ReviewInputs.class",
+        "com/atf/rag/SourceRetrieval$Citation.class",
+        "com/atf/rag/SourceRetrieval.class",
+        "META-INF/maven/com.atf/atf-rag/pom.xml",
+        "META-INF/maven/com.atf/atf-rag/pom.properties"
+      ],
+      "RetiredPolicyAbsent": true
+    },
+    {
+      "Edition": "ro",
+      "SourceCommit": "bad6c2a80ee376096ede579e11cbdb67dceceb8e",
+      "StartedAt": "2026-12-02T09:02:41.5566448Z",
+      "FinishedAt": "2026-12-02T09:03:10.1948155Z",
+      "ExitCode": 0,
+      "Tests": 16,
+      "Failures": 0,
+      "Errors": 0,
+      "Skipped": 0,
+      "Native": [
+        {
+          "Path": "ro/TEST-com.atf.rag.RagContractTest.xml",
+          "Tests": 8,
+          "Sha256": "1d9ddb20fe7dc31893945b9d6cf1f0cd1bc83552a9a01bcaa487ade04bef0d01"
+        },
+        {
+          "Path": "ro/TEST-com.atf.rag.RenderingReviewTest.xml",
+          "Tests": 2,
+          "Sha256": "6fe59a79236e6903f8b9418b6f57afbb97e097d9dc56d259b3d12350affa771f"
+        },
+        {
+          "Path": "ro/TEST-com.atf.rag.ReviewContractTest.xml",
+          "Tests": 6,
+          "Sha256": "e372163575e571ed86bc2ec8e3291acd1c3a629573f7b7223ec2d1968a737d1b"
+        }
+      ],
+      "Log": "ro/verification.log",
+      "JarSha256": "3c49f33ae4815cf7150338449caeaa917d6cd51eb601622f6ede90fb25c4ffd7",
+      "JarEntries": [
+        "META-INF/",
+        "META-INF/MANIFEST.MF",
+        "com/",
+        "com/atf/",
+        "com/atf/rag/",
+        "META-INF/maven/",
+        "META-INF/maven/com.atf/",
+        "META-INF/maven/com.atf/atf-rag/",
+        "com/atf/rag/BundleReview$Finding.class",
+        "com/atf/rag/BundleReview$Result.class",
+        "com/atf/rag/BundleReview.class",
+        "com/atf/rag/EngineParity.class",
+        "com/atf/rag/EvidenceFiles.class",
+        "com/atf/rag/EvidencePolicy.class",
+        "com/atf/rag/ExecutionInputs.class",
+        "com/atf/rag/ParityPolicy$ValueRule.class",
+        "com/atf/rag/ParityPolicy.class",
+        "com/atf/rag/PinnedSource.class",
+        "com/atf/rag/QualityReview.class",
+        "com/atf/rag/RagReview.class",
+        "com/atf/rag/ReleasePolicy$Release.class",
+        "com/atf/rag/ReleasePolicy.class",
+        "com/atf/rag/RenderingReview.class",
+        "com/atf/rag/ReviewContract$Invalid.class",
+        "com/atf/rag/ReviewContract$Mode.class",
+        "com/atf/rag/ReviewContract.class",
+        "com/atf/rag/ReviewInputs.class",
+        "com/atf/rag/SourceRetrieval$Citation.class",
+        "com/atf/rag/SourceRetrieval.class",
+        "META-INF/maven/com.atf/atf-rag/pom.xml",
+        "META-INF/maven/com.atf/atf-rag/pom.properties"
+      ],
+      "RetiredPolicyAbsent": true
+    }
+  ]
+}
