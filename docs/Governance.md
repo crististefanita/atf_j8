@@ -31,6 +31,7 @@ reject an altered input and accept its actual repair.
 
 | DOC-DOCS-ROUTE / DOC-GUIDE-ROUTE | Visible routes to the documentation map and current guides | Link the map from the root and every guide from the map; comments, examples and closed details cannot supply the route |
 
+| DOC-CURRENT-EVIDENCE | Verification guide routes to the catalog-selected qualification | Update the visible route in both editions; comments and hidden examples cannot supply navigation |
 | APP-OWNER-REACTOR / APP-OWNER-SCOPE / APP-OWNER-SELECTION | One Shop owner for scenarios and helpers | Keep runner and providers test-scoped; the ui profile adds existing methods without suppressing controls |
 
 ## Reviewed practices

@@ -2,14 +2,16 @@
 
 | Scope | Evidence | Boundary |
 |---|---|---|
-| Current framework | [Native summary](framework/results.json) | Fresh component and governance controls for both editions |
-| Clean RAG package | [Module qualification](rag-packaging/results.json) | Native RAG controls after cleaning; retired application policy absent from reusable output |
+| Current framework | [Native summary](framework/results.json) | Fresh components and governance for both editions |
+| Clean RAG package | [Module qualification](rag-packaging/results.json) | Eighteen native RAG controls; retired application policy absent from reusable output |
 | Final admission | en and ro native-results.xml and verification.log | Checks after assembling the review packet |
-| Captured application | [Original release](../../releases/20261202-actions-fit/README.md) | Existing two-engine executions; unchanged runtime inputs and original HTML |
+| Deployed application | [Current qualification](../../releases/20261202-shop-owned/README.md) | Six existing Shop-owned methods on each engine; original HTML, audit and native identity |
 
-The current review evaluates a new policy implementation. It reuses qualified
-application evidence only after every executable owner digest matches. It does
-not claim a fresh application execution. Controlled component reports under
-framework are separate from the application reports.
+The current application qualification follows the move to Shop ownership.
+Its guide records execution budgets and review limits. Earlier captures keep
+their original source baselines in the [release catalog](../../releases/README.md).
 
-Native XML is retained once under framework. The clean-package receipt links to those originals without duplicate copies.
+Framework controls do not certify deployed behavior. Their original component
+Extent reports stay under framework, separate from the application reports.
+Native XML is retained once there; the clean-package receipt links to those
+originals without duplicating them.

@@ -125,6 +125,9 @@ public final class ProjectGovernanceTest {
         Assertions.assertFalse(readme.contains("main_RO") || readme.contains("main_ro"));
         var feedback = FeedbackRules.inspect("docs/feedback/README.md", Files.readString(root.resolve("docs/feedback/README.md")));
         Assertions.assertTrue(feedback.isEmpty(), feedback.toString());
+        String current = new ObjectMapper().readTree(root.resolve("artifacts/releases/index.json").toFile()).path("current").asText();
+        var route = TechnologyRules.currentEvidenceRoute(Files.readString(root.resolve("artifacts/reports/verification/README.md")), current);
+        Assertions.assertTrue(route.isEmpty(), route.toString());
     }
 
     @Test public void documentationMapRoutesTheCurrentGuideInventoryWithoutRepeatingOwnership() throws Exception {

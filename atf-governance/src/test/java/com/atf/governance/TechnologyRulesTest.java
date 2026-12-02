@@ -8,6 +8,20 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 public final class TechnologyRulesTest {
+    @Test public void currentEvidenceNavigationCannotBeBorrowedFromHistoryOrHiddenExamples() {
+        String current = "20261202-owner-qualified";
+        String valid = "| Application | [Current](../../releases/" + current + "/README.md) | Native selection |";
+        Assertions.assertTrue(TechnologyRules.currentEvidenceRoute(valid, current).isEmpty());
+        for (String invalid : java.util.List.of(valid.replace(current, "20261201-previous"), "<!-- " + valid + " -->",
+                "```markdown\n" + valid + "\n```", "`" + valid + "`",
+                "<details>\n<summary>Example</summary>\n" + valid + "\n</details>")) {
+            var findings = TechnologyRules.currentEvidenceRoute(invalid, current);
+            Assertions.assertTrue(findings.stream().anyMatch(row -> row.rule().equals("DOC-CURRENT-EVIDENCE")
+                    && row.hint().contains("Owner:") && row.hint().contains("Recheck:")), findings.toString());
+            Assertions.assertTrue(TechnologyRules.currentEvidenceRoute(valid, current).isEmpty());
+        }
+    }
+
     @Test public void selectedVersionsComeFromTheActualProjectAndPublicationModels() throws Exception {
         Path original = RunConfiguration.findRoot();
         Path fixture = Files.createTempDirectory(Path.of("target"), "technology-model-").toAbsolutePath();
