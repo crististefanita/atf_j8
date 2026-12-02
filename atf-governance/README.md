@@ -1,50 +1,51 @@
 # Governance
 
-Source boundaries, physical artifact hashes and readable documentation are checked with independent negative controls and repair hints.
+This module owns all cross-project governance helpers, policy data and annotated governance tests. Component behavior stays with the component it verifies.
 
 ```mermaid
 flowchart LR
-    Source["Owned inputs"] --> Rules["Boundary rules"]
-    Rules --> Finding["Finding + repair hint"]
-    Finding --> Proof["Verified repair"]
+    Source["Code and documentation"] --> Rules["Owned governance rules"]
+    Context["RAG citations"] --> Rules
+    Proof["External execution proof"] --> Rules
+    Rules --> Finding["Finding · owner · repair hint"]
+    Finding --> Decision["Verified repair and review"]
 ```
 
 <details>
-<summary>Legend — ownership and proof</summary>
+<summary>Legend — responsibility and limits</summary>
 
-- Arrows trace owned inputs to an exact finding and an independently checked repair.
-- Negative controls must name the rule, source and useful repair hint.
-- Structural checks do not certify every business claim, translation or rendered diagram.
+- All policy decisions and their negative controls share one governance owner.
+- Retrieval supplies cited data; runtime modules do not import governance.
+- A passing structural check cannot certify semantic completeness or replace an actual browser review.
 
 </details>
 
 <details>
-<summary>References — source and proof boundary</summary>
+<summary>References — rules and process</summary>
 
-[Implementation](src/main/java/com/atf/governance/BoundaryRules.java); [Verification](src/test/java/com/atf/governance/ProjectGovernanceTest.java).
+[Boundaries](src/main/java/com/atf/governance/BoundaryRules.java); [ownership probes](src/test/java/com/atf/governance/OwnershipRulesTest.java); [review process](../docs/RAG.md).
 
 </details>
 
-## Ownership
-
-| Source | Responsibility |
+| Location | Responsibility |
 |---|---|
-| [Entry point](src/test/java/com/atf/governance/ProjectGovernanceTest.java) | Rejects source, dependency and documentation drift with repair hints |
-| src/test | Private component checks and negative controls |
-| [Architecture](../docs/Architecture.md) | Cross-module composition and lifecycle |
-| [Best practices](../docs/BestPractices.md) | Documentation and test authoring standard |
-| [Java structure](src/main/java/com/atf/governance/JavaStructureRules.java) and [repair probes](src/test/java/com/atf/governance/JavaSeparationRulesTest.java) | AST physical budgets and declaration separation; comments and literals cannot supply false evidence |
-| [Technology controls](src/main/java/com/atf/governance/TechnologyRules.java) | Visible overview, closed technology table and selected declarations |
+| src/main/java/com/atf/governance | Reusable source, dependency and documentation rules |
+| src/main/java/com/atf/governance/review | Evidence admission, source pins, parity, retention, rendering and review CLI |
+| src/main/java/com/atf/governance/evidence | Artifact catalog and original input ownership |
+| src/test/java/com/atf/governance | Annotated governance tests, synthetic fixtures and negative/repair probes |
+| [contracts/shop](contracts/shop/README.md) | Shop selection and policy data; no runtime dependency |
+
+Runtime report self-checks remain in atf-reporting because ReportRun invokes them while finalizing a report. Shop money, account and order validation tests remain in atf-shop because they verify application components.
 
 ## Verification
 
 <details>
-<summary>Run the owner with its required reactor dependencies</summary>
+<summary>Run the owner and its required reactor dependencies</summary>
 
 ```powershell
-mvn -B -ntp -pl atf-governance -am test
+mvn -B -ntp -pl atf-governance -am verify
 ```
 
-Use [Testing](../docs/Testing.md) for browser opt-in, initialization and evidence.
+Use [Testing](../docs/Testing.md) for the existing application selection and [Best practices](../docs/BestPractices.md) for authoring.
 
 </details>

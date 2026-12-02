@@ -76,8 +76,8 @@ browser operation itself as failed.
 
 ## Presentation contract
 
-Retained bundles keep the original HTML and native XML beside a verification
-receipt. Its `sourceInputs` digests bind the test to the page helpers, lifecycle,
+External evidence bundles keep the original HTML and native XML beside a verification
+receipt. The published catalog contains only Extent HTML and reading guides. Its `sourceInputs` digests bind the test to the page helpers, lifecycle,
 actions and selected provider that produced the evidence. Governance rejects
 stale sources or altered artifacts; a passing receipt does not certify layout.
 
@@ -94,7 +94,7 @@ action cardinality and collapsed state. Browser audits additionally check
 disclosure interaction, layout and external-resource independence.
 
 See [testing strategy](Testing.md), [architecture](Architecture.md) and the
-[report catalog](../artifacts/reports/README.md) for selection and retained proof.
+[report catalog](../artifacts/README.md) for selection and retained proof.
 
 <details>
 <summary>Rendered review and upstream display scope</summary>
@@ -120,7 +120,7 @@ UI+API checkpoints attach requests and responses observed in the same browser. V
 | UI | Expected/actual values and full capture | Comparison in authored checkpoint order |
 | API | Passive exchanges with private fields redacted | Exact origin and request-start fence |
 | audit.json | Source-event projection, method, engine and PNG digests | Reconcile named native XML and original HTML |
-| Release | Original files and pinned execution inputs | RAG admission before retention |
+| Release | Original files and pinned execution inputs | Governance admission before retention |
 
 The published inspector checks common structure and the simple UI profile. Its profile does not fully describe the nested UI+API container; the adapter complements it on the original HTML with checkpoint ownership, cardinality, cells and PNG digests. A negative control rejects an API total mismatch even when UI passes.
 
@@ -135,4 +135,4 @@ Absent observations retain empty cells and the rejected verdict in the report. T
 
 The published Reporting library fits flexible columns to the host while preserving time, result and headers. Targets over 64 characters use a closed disclosure with complete redacted, escaped text. Qualification requires every ACTION row, six columns and zero clipped cells; hiding overflow is not a repair.
 
-RAG reconciles actual TAB MCP geometry, the selected HTML hash and the audit action inventory. [RenderingReview](../atf-rag/src/main/java/com/atf/rag/RenderingReview.java) rejects a PASS badge with scrolling or incomplete coverage and names its owner and recheck command.
+Governance reconciles actual TAB MCP geometry, the selected HTML hash and the audit action inventory. [RenderingReview](../atf-governance/src/main/java/com/atf/governance/review/RenderingReview.java) rejects a PASS badge with scrolling or incomplete coverage and names its owner and recheck command.

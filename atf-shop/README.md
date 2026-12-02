@@ -25,7 +25,7 @@ flowchart LR
 <details>
 <summary>References — executable owners and qualified selection</summary>
 
-[Catalog entry point](src/test/java/com/atf/shop/ui/CatalogUiIT.java); [Purchase journey](src/main/java/com/atf/shop/flow/ShopJourney.java); [Review contract](governance/README.md).
+[Catalog entry point](src/test/java/com/atf/shop/ui/CatalogUiIT.java); [Purchase journey](src/main/java/com/atf/shop/flow/ShopJourney.java); [Review contract](../atf-governance/contracts/shop/README.md).
 
 </details>
 
@@ -38,7 +38,7 @@ flowchart LR
 | src/main — service and config | Passive exchange selection and explicit synthetic fixture preparation | Preparation is separate from evidence observed in the browser |
 | src/test — component owners | Rules and failure/repair controls at their tested package | No application deployment claim |
 | src/test — ui | The same six annotated application methods for either engine | Explicit opt-in; no duplicate engine-specific test sources |
-| governance | Named selection, UI/API policy and pinned reference mapping | Review data stays outside the reusable runtime JAR |
+| [Governance policy](../atf-governance/contracts/shop/README.md) | Owned separately by atf-governance | No policy data or governance tests in the Shop runtime |
 
 JUnit, Playwright and Selenium composition dependencies use test scope. The
 published module contains reusable application code; annotated scenarios remain
@@ -63,6 +63,6 @@ mvn -B -ntp -Pui -pl atf-shop -am '-Dui.engine=selenium' verify
 ```
 
 Use the [testing strategy](../docs/Testing.md) to choose the smallest proof layer.
-Read original application HTML through the [report catalog](../artifacts/reports/README.md).
+Read original application HTML through the [report catalog](../artifacts/README.md).
 
 </details>

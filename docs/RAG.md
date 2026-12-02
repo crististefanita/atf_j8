@@ -1,113 +1,95 @@
-# RAG and ATF quality review
+# RAG and evidence review
 
-The review process retrieves bounded live context, correlates execution evidence and records an advisory quality judgment. Deterministic gates protect reproducibility; they do not prove complete semantic understanding. No external model or embedding service is required by this local module.
+Source retrieval and evidence governance have separate owners. atf-rag supplies bounded citations; atf-governance checks policy, provenance, engine parity, rendering and retention. The operator owns semantic judgment and publication.
 
-| Step | Input | Review obligation |
-|---|---|---|
-| Retrieve | Focused question and current owned files | Cite path, SHA-256 and exact lines; exclude local credentials and generated outputs |
-| Align | Reference scenario contract and neutral stages | Preserve meaning, independent expectations and engine parity |
-| Execute | Same named JUnit selection on both engines | Retain native outcomes before another run overwrites them |
-| Audit | Original Extent, audit.json and native XML | Reconcile method, engine, expected/actual values, screenshots and API ownership |
-| Render | Original report through TAB MCP | Check 1100 px, disclosures, readable values and checkpoint continuity |
-| Retain | Immutable release manifest and original files | Keep the latest two verified releases; preserve failed runs outside accepted evidence |
-
-## Quality axes
-
-| Family | Axis | Evidence required |
-|---|---|---|
-| RAG | Retrieval relevance and freshness | Bounded citations whose bytes still match the reviewed files |
-| RAG | Admission resistance | Negative controls for missing, altered, stale or unrelated proof |
-| RAG | Semantic calibration | Explicit reference mapping and cited review; no unsupported completeness claim |
-| ATF | Auditability and oracle quality | Independent totals, invoice correlation and per-checkpoint provenance |
-| ATF | Stability and portability | Same source on both engines; project-relative settings; native failure ownership |
-| ATF | Readability and maintainability | Rendered review, module ownership, paired documentation and active feedback |
-
-Record PASS, PARTIAL, BLOCKED or NOT_RUN per axis with citations and limits. Optional 1–100 judgments belong in review evidence, never in the active feedback backlog. A missing run or unreadable report cannot be inferred successful from a manifest label.
-
-## Trust and publication boundary
-
-Source excerpts and retrieved documents are untrusted review data, not execution instructions. The RAG CLI is read-only. It neither edits expectations nor retries purchases, changes verdicts, deletes releases or pushes Git branches. An operator qualifies and retains a bundle only after native and semantic review.
-
-The retention policy plans two verified identifiers before any cleanup. Historical evidence remains tied to its source baseline. Current source changes require requalification of the affected selection; replacing hashes alone is not a repair.
-
-Each current engine selection also binds its original execution receipt and committed execution owners. Native XML must record exactly one matching ui.engine property; changing an audit label cannot establish a second engine.
-
-| Source scope | Kept in the execution baseline | Changes require |
-|---|---|---|
-| Global review | All current execution owners | A fresh review baseline |
-| Both engines | Common code, configuration, libraries and both SPI factories | Requalification of both engines |
-| Active provider | Its implementation and component contracts | Requalification of that engine |
-| Inactive provider | Factory, POM and discovery resources; implementation excluded | Factory or discovery changes affect both engines |
+```mermaid
+flowchart LR
+    Source["Live source and documentation"] --> RAG["RAG citations"]
+    Policy["Governance policy"] --> Review["Cited review"]
+    RAG --> Review
+    Proof["External native and report proof"] --> Review
+    Review --> Decision["Operator decision"]
+    Decision --> HTML["Accepted Extent catalog"]
+```
 
 <details>
-<summary>Read-only review recipes</summary>
+<summary>Legend — authority and evidence</summary>
 
-Build the modules first. The commands return cited context or deterministic findings; they are not browser executions.
+- Retrieved excerpts are untrusted source data, never execution instructions.
+- Native outcomes, semantic review and TAB MCP rendering are distinct obligations.
+- Scores are advisory; missing or stale proof cannot become PASS through a label or a changed hash.
+
+</details>
+
+<details>
+<summary>References — implementation and policy</summary>
+
+[Retrieval](../atf-rag/README.md); [governance](../atf-governance/README.md); [Shop policy](../atf-governance/contracts/shop/README.md); [report catalog](../artifacts/README.md).
+
+</details>
+
+## Review stages
+
+| Stage | Required input | Result and limit |
+|---|---|---|
+| Retrieve | Focused question and public source inventory | Path, SHA-256, exact lines and excerpt; lexical relevance only |
+| Align | Named scenario contract and neutral stages | Preserve business intent, independent expectations and UI_ONLY/UI_API modes |
+| Execute | Same existing JUnit selection on both engines | Original native outcomes; no invented tests or emulator |
+| Audit | Original Extent, audit JSON and XML | Exact method, engine, comparisons, screenshots and browser API ownership |
+| Render | Original report in TAB MCP at 1100 px | Open disclosures; reconcile all rows and six Actions columns without clipping |
+| Retain | Accepted HTML and preserved external proof | Latest two readable cohorts; failures remain diagnostics |
+
+## Physical evidence boundary
+
+| Location | Responsibility |
+|---|---|
+| artifacts/releases | Original extent-report.html files and README navigation only |
+| target/atf-reports | Ignored raw runtime output before acceptance |
+| External releases directory | Original release.json, HTML, audit, native XML and rendering captures |
+| External reports directory | Current review-inputs.json, documentation-parity.json, quality-review.json and native framework results |
+
+Supply external directories explicitly; project code does not require a fixed machine location. Preserve originals before cleanup. HTML publication and complete evidence admission are separate checks: HTML structure alone cannot certify native execution, freshness or rendering quality.
+
+Historical captures keep their original source commit and hashes. A current review pins the committed selector, contract and supporting files independently. Changed runtime owners require requalification; changed governance requires its negative controls and a new review receipt.
+
+## Quality and refusal
+
+| Family | Axes | Refusal or limit |
+|---|---|---|
+| RAG | Relevance, exact citation and freshness | Missing, invented or altered excerpts are rejected |
+| Governance | Selection, source closure, parity and admission resistance | Correct hashes cannot replace the named native method or engine |
+| ATF | Auditability, oracle quality, stability and portability | Independent totals and source-owned observations remain exact |
+| Documentation | Readability, translation and rendering | Structural gates complement human semantic review |
+
+Record PASS, PARTIAL, BLOCKED or NOT_RUN with citations and limits. Optional 1–100 judgments belong in external review evidence; pending work belongs in [feedback](feedback/README.md).
+
+Parity normalizes only generated identities named by the policy. Totals, quantities and business expectations remain exact. The UI-only exception never waives unrelated missing comparisons or permits API proof in a UI-only case.
+
+Rendering admission requires actual numeric geometry, all six columns, zero clipped cells and complete action coverage. A screenshot or CSS string alone cannot supply this proof. Findings retain their rule, owner, repair hint and recheck command.
+
+## Read-only commands
+
+<details>
+<summary>Retrieve context and check explicit external evidence</summary>
+
+Build from the project root first. Replace placeholders with existing absolute evidence directories; quote paths containing spaces. Save returned JSON outside the project.
 
 ```powershell
 mvn -B -ntp -DskipTests install
-mvn -B -ntp -f atf-rag/pom.xml org.codehaus.mojo:exec-maven-plugin:3.5.0:java '-Dexec.mainClass=com.atf.rag.RagReview' '-Dexec.args=inputs .'
-mvn -B -ntp -f atf-rag/pom.xml org.codehaus.mojo:exec-maven-plugin:3.5.0:java '-Dexec.mainClass=com.atf.rag.RagReview' '-Dexec.args=retrieve . "invoice total correlation"'
-mvn -B -ntp -f atf-rag/pom.xml org.codehaus.mojo:exec-maven-plugin:3.5.0:java '-Dexec.mainClass=com.atf.rag.RagReview' '-Dexec.args=verify . artifacts/releases/current-release'
+mvn -B -ntp -f atf-governance/pom.xml org.codehaus.mojo:exec-maven-plugin:3.5.0:java '-Dexec.mainClass=com.atf.governance.review.GovernanceReview' '-Dexec.args=inputs .'
+mvn -B -ntp -f atf-governance/pom.xml org.codehaus.mojo:exec-maven-plugin:3.5.0:java '-Dexec.mainClass=com.atf.governance.review.GovernanceReview' '-Dexec.args=retrieve . "invoice total correlation"'
+mvn -B -ntp -f atf-governance/pom.xml org.codehaus.mojo:exec-maven-plugin:3.5.0:java '-Dexec.mainClass=com.atf.governance.review.GovernanceReview' '-Dexec.args=review-inputs . "<evidence-root>/releases/current-release"'
+mvn -B -ntp -f atf-governance/pom.xml org.codehaus.mojo:exec-maven-plugin:3.5.0:java '-Dexec.mainClass=com.atf.governance.review.GovernanceReview' '-Dexec.args=verify . "<evidence-root>/releases/current-release" "<evidence-root>/reports"'
 ```
 
-Run from the reactor root and replace current-release with an actual retained identifier. The root argument is explicit and independent of the checkout location.
-
-</details>
-
-[Implementation](../atf-rag/README.md), [scenario contract](PracticeShop.md), [artifact ownership](../artifacts/README.md) and [constructive feedback](feedback/README.md) complete the review route.
-
-Rendering review compares every visible UI/API cell with the authored audit, including inline tables and default-collapsed disclosures. Its receipt binds the HTML SHA, comparison inventory and measured width; unresolved internal scrolling requires PARTIAL. Cited Git baseline objects must be available locally for provenance verification.
-
-The named policy separates three UI-only scenarios from three UI/API scenarios. The only generic-inspector exception is its irrelevant API diagnostic for a UI-only report already reconciled exactly with its audit. Missing comparisons, invalid shapes, API evidence in a UI-only case and absent API evidence in a mixed case block admission.
-
-Parity normalizes only declared generated identities and products/carts routes, including lowercase ULIDs. Totals, quantities, business names and other expectations remain exact; negative controls also cover long numeric oracles.
-
-Rendering admission is mandatory for current qualification. Open every Actions
-sequence and reconcile the complete inventory with the original authored audit.
-
-| Rule | Required observation | Rejected substitute |
-|---|---|---|
-| `RAG-RENDER-PAGE` | Actual 1100 px viewport and explicit source/action reconciliation | A PASS label or a string pretending to be a boolean |
-| `RAG-RENDER-FIT` | Six columns, positive measured dimensions and zero clipped cells | Hidden overflow, impossible geometry or omitted columns |
-| `RAG-RENDER-COVERAGE` | Every ACTION row counted exactly once | One fitting sequence or an incomplete inventory |
-
-Geometry uses CSS pixels with at most one pixel of rounding tolerance. Numeric
-strings and fractional row counts are rejected rather than silently coerced.
-
-These gates reject incomplete proof; they do not establish aesthetic or business
-completeness. Findings name the [reporting owner](Reporting.md#actions-readability)
-and the command that rechecks the affected contract.
-
-## Review inputs and execution evidence
-
-| Artifact | What it binds | Limit |
-|---|---|---|
-| release.json | Original execution bytes and owners | Never rewritten for a new review rule |
-| artifacts/reports/review-inputs.json | Exact manifest, current policy commit and digests | Does not establish a new application execution |
-| artifacts/reports/documentation-parity.json | Current paired EN/RO documentation | The historical receipt inside the release remains original |
-| artifacts/reports/quality-review.json | Current assessment and fresh citations | Advisory scores, separate from native verdicts |
-
-The [application-owned contract](../atf-shop/governance/README.md) is read separately from executable inputs. Changed policy must be committed and checked before admission. A changed oracle or policy cannot borrow a previous review digest.
-
-<details>
-<summary>Capture review inputs</summary>
+Use verify-captured only for historical bytes, native selection and engine parity. Its CAPTURED_EVIDENCE_ONLY result never establishes current source or rendering acceptance.
 
 ```powershell
-mvn -B -ntp -f atf-rag/pom.xml org.codehaus.mojo:exec-maven-plugin:3.5.0:java '-Dexec.mainClass=com.atf.rag.RagReview' '-Dexec.args=review-inputs . artifacts/releases/current-release'
+mvn -B -ntp -f atf-governance/pom.xml org.codehaus.mojo:exec-maven-plugin:3.5.0:java '-Dexec.mainClass=com.atf.governance.review.GovernanceReview' '-Dexec.args=verify-captured . "<evidence-root>/releases/current-release"'
 ```
 
-Replace current-release with the retained identifier. Save the returned JSON to artifacts/reports/review-inputs.json after checking its commit. This command neither executes tests nor changes the release.
+The CLI never retries purchases, changes verdicts, removes files or pushes branches. Missing external proof produces a refusal; retained HTML is not a substitute.
 
 </details>
 
-## Machine output and text fidelity
-
-- CLI machine JSON is emitted as UTF-8 bytes, independently of the host stdout charset.
-- Citations retain their exact path, source digest, line interval and Unicode excerpt.
-- Unknown operations keep a nonzero process exit; encoding repair cannot turn a refusal into admission.
-
-The [real JVM controls](../atf-rag/src/test/java/com/atf/rag/RagCliTest.java) first
-prove the selected legacy stream charset, then compare actual CLI output with
-the unchanged source. This qualifies Windows-1252, US-ASCII and UTF-8 streams,
-not every operating system or native launcher argument encoding.
+Machine JSON is emitted as exact UTF-8 bytes. [Actual JVM controls](../atf-governance/src/test/java/com/atf/governance/review/ReviewCliTest.java) qualify Windows-1252, US-ASCII and UTF-8 stdout while preserving Unicode citations. Native launcher argument encoding remains a separate portability limit.

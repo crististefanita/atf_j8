@@ -3,7 +3,7 @@ reporting:
   bodyMaxDisplayCharacters: 12000
   extent:
     enabled: true
-    outputDirectory: artifacts/runs
+    outputDirectory: target/atf-reports
     outputDirectoryBase: project
     fileName: extent-report.html
     timestampEnabled: false

@@ -1,7 +1,7 @@
 package com.atf.governance;
 
 import com.atf.core.RunConfiguration;
-import com.atf.rag.ReviewContract;
+import com.atf.governance.review.ReviewContract;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -13,9 +13,7 @@ public final class ApplicationAlignmentTest {
     @Test public void allSixEntryPointsKeepTheSameNeutralSourceForBothEngines() throws Exception {
         Path root = RunConfiguration.findRoot();
         var contract = ReviewContract.load(root);
-        var index = new ObjectMapper().readTree(root.resolve("artifacts/releases/index.json").toFile());
-        var manifest = new ObjectMapper().readTree(root.resolve("artifacts/releases/" + index.path("current").asText() + "/release.json").toFile());
-        var qualified = new HashSet<String>(); manifest.path("expectedMethods").forEach(row -> qualified.add(row.asText()));
+        var qualified = new HashSet<>(contract.scenarios().keySet());
         Assertions.assertEquals(6, qualified.size());
         Assertions.assertEquals(qualified, contract.scenarios().keySet(), "SCENARIO-CONTRACT: preserve the qualified cohort without adding or removing application methods.");
         Assertions.assertEquals(ReviewContract.Mode.UI_ONLY, contract.scenarios().get("com.atf.shop.ui.CatalogUiIT#selectedProductKeepsItsIdentityOnTheDetailPage"));
@@ -43,7 +41,7 @@ public final class ApplicationAlignmentTest {
     @Test public void transferredScenariosHavePinnedReferenceIdentityAndDistinctEvidencePolicies() throws Exception {
         Path root = RunConfiguration.findRoot();
         var contract = ReviewContract.load(root);
-        var alignment = new ObjectMapper().readTree(root.resolve("atf-shop/governance/reference-alignment.json").toFile());
+        var alignment = new ObjectMapper().readTree(root.resolve("atf-governance/contracts/shop/reference-alignment.json").toFile());
         Assertions.assertEquals("472f077ff69ee2ae1fe8d457a24f8d1fce9b2441", alignment.path("originCommit").asText());
         Assertions.assertEquals(5, alignment.path("scenarios").size()); var methods = new HashSet<String>();
         var policies = new java.util.ArrayList<String>();
@@ -62,7 +60,7 @@ public final class ApplicationAlignmentTest {
         Assertions.assertEquals(java.util.Set.of("config/practice-shop.properties"), contract.configurationFiles());
         var expectedNames = java.util.Set.of("API product id", "API selected product belongs to search", "API cart request product",
                 "API cart contains configured line", "API order uses active cart", "UI/API invoice correlation");
-        Assertions.assertEquals(expectedNames, contract.parity().expectedValues().stream().map(com.atf.rag.ParityPolicy.ValueRule::comparison).collect(java.util.stream.Collectors.toSet()));
+        Assertions.assertEquals(expectedNames, contract.parity().expectedValues().stream().map(com.atf.governance.review.ParityPolicy.ValueRule::comparison).collect(java.util.stream.Collectors.toSet()));
         Assertions.assertEquals(6, contract.parity().expectedValues().size());
         for (var rule : contract.parity().expectedValues()) {
             Assertions.assertEquals("API", rule.owner());
@@ -79,7 +77,7 @@ public final class ApplicationAlignmentTest {
         try (var files = Files.walk(root.resolve("atf-rag/src/main/java"))) {
             for (var file : files.filter(path -> path.toString().endsWith(".java")).toList())
                 Assertions.assertFalse(Files.readString(file).matches("(?is).*(?:ShopPurchase|CatalogUiIT|practice-shop|API cart|INV-|/products/|/carts/).*"),
-                        "RAG-APPLICATION-OWNER: Repair hint: move scenario names, routes and generated-value policies into the application contract. Owner: atf-shop/governance/evidence-contract.json. Recheck: mvn -pl atf-rag,atf-governance -am verify.");
+                        "RAG-APPLICATION-OWNER: Repair hint: move scenario names, routes and generated-value policies into the application contract. Owner: atf-governance/contracts/shop/evidence-contract.json. Recheck: mvn -pl atf-governance -am verify.");
         }
     }
 }

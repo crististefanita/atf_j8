@@ -140,7 +140,7 @@ closure criterion. P1 blocks correctness, P2 is material, and P3 is minor.
 Remove an item when its criterion passes; do not retain CLOSED rows.
 
 Ratings belong in cited review evidence; comparative research stays outside the active backlog. Stable practices
-belong in this guide. Execution evidence belongs in artifacts, not in feedback.
+belong in this guide. Only accepted Extent HTML belongs in artifacts. Keep execution and governance receipts in an explicit external evidence directory, outside feedback.
 
 Pure source policies: [input inventory](../atf-governance/src/main/java/com/atf/governance/evidence/EvidenceInputRules.java)
 and [edition parity](../atf-governance/src/main/java/com/atf/governance/documentation/EditionParityRules.java).

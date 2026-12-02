@@ -19,8 +19,8 @@ public final class MavenRules {
             Map.entry("atf-reporting", List.of("atf-core")),
             Map.entry("atf-junit", List.of("atf-ui", "atf-reporting")),
             Map.entry("atf-shop", List.of("atf-ui")),
-            Map.entry("atf-rag", List.of("atf-api", "atf-reporting")),
-            Map.entry("atf-governance", List.of("atf-core")));
+            Map.entry("atf-rag", List.of()),
+            Map.entry("atf-governance", List.of("atf-core", "atf-api", "atf-reporting", "atf-rag")));
     private MavenRules() { }
 
     public static List<BoundaryRules.Finding> runnerMemory(String xml) throws Exception {
@@ -54,6 +54,8 @@ public final class MavenRules {
                 repair = "Keep application tests and helpers with atf-shop; do not reintroduce a forwarding test module.";
             if (group.equals("com.atf") && production && !EDGES.getOrDefault(module, List.of()).contains(artifact))
                 repair = "Keep production dependencies within the documented owner graph; application helpers depend only on atf-ui.";
+            if (group.equals("com.atf") && artifact.equals("atf-governance") && !module.equals("atf-governance"))
+                repair = "Keep governance as a downstream verification owner in every scope; move governance tests and helpers there instead of importing it from another module.";
             if (group.equals("org.testng") || group.equals("junit") || group.equals("org.junit.vintage"))
                 repair = "Use JUnit Jupiter only; remove the retired runner or Vintage engine from every scope.";
             if ((group.equals("org.junit.jupiter") || group.equals("org.junit.platform")) && production

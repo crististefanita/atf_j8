@@ -1,0 +1,85 @@
+package com.atf.governance;
+
+import com.atf.governance.evidence.ReportCatalogRules;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.List;
+import java.util.Set;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+
+public final class OwnershipRulesTest {
+    @TempDir Path root;
+
+    @Test public void misplacedPolicyAndEmptyLegacyFoldersHaveAnOwnedRepair() throws Exception {
+        Path old = Files.createDirectories(root.resolve("atf-shop/governance"));
+        assertRule(GovernanceOwnershipRules.inspect(root), "GOVERNANCE-OWNER");
+        Path policy = Files.writeString(old.resolve("evidence-contract.json"), "{}");
+        Path owner = Files.createDirectories(root.resolve("atf-governance/contracts/shop"));
+        Files.move(policy, owner.resolve(policy.getFileName())); Files.delete(old);
+        Assertions.assertTrue(GovernanceOwnershipRules.inspect(root).isEmpty());
+        Path source = Files.createDirectories(root.resolve("atf-shop/src/main/java/com/atf/shop"));
+        Files.writeString(source.resolve("ShopContractTest.java"), "domain validation");
+        Assertions.assertTrue(GovernanceOwnershipRules.inspect(root).isEmpty(), "Component contract checks remain with their actual runtime owner.");
+    }
+
+    @Test public void governanceImportsAndQualifiedCallsCannotLeakIntoOtherOwners() throws Exception {
+        String path = "atf-shop/src/test/java/com/atf/shop/Probe.java";
+        for (String source : List.of("package com.atf.shop; import com.atf.governance.BoundaryRules; class Probe {}",
+                "package com.atf.shop; class Probe { com.atf.governance.review.ReviewContract contract; }"))
+            assertRule(BoundaryRules.inspect("atf-shop", path, source), "GOVERNANCE-DEPENDENCY");
+        Assertions.assertTrue(BoundaryRules.inspect("atf-shop", path,
+                "package com.atf.shop; class Probe { String example = \"com.atf.governance.BoundaryRules\"; }").isEmpty());
+    }
+
+    @Test public void copiedGovernanceTypesCannotHideBehindAnApplicationNamespace() throws Exception {
+        String path = "atf-shop/src/test/java/com/atf/shop/ReviewContract.java";
+        assertRule(BoundaryRules.inspect("atf-shop", path, "package com.atf.shop; class ReviewContract {}"), "GOVERNANCE-OWNER");
+        Assertions.assertTrue(BoundaryRules.inspect("atf-shop", path.replace("ReviewContract", "ShopValidationTest"),
+                "package com.atf.shop; class ShopValidationTest {}").isEmpty());
+    }
+
+    @Test public void reportCatalogRejectsAuxiliaryFilesAndEmptyFoldersAndAcceptsTheirRemoval() throws Exception {
+        write("artifacts/README.md"); write("artifacts/releases/README.md");
+        String release = "artifacts/releases/20261202-120000-owned/"; write(release + "README.md");
+        for (String engine : List.of("selenium", "playwright")) write(release + engine + "/CaseIT/extent-report.html");
+        Assertions.assertTrue(ReportCatalogRules.inspect(root, Set.of("CaseIT")).isEmpty());
+        Path json = write(release + "release.json"); Path folder = Files.createDirectories(root.resolve("artifacts/reports/verification"));
+        var rejected = ReportCatalogRules.inspect(root, Set.of("CaseIT"));
+        assertRule(rejected, "REPORT-CONTENT"); assertRule(rejected, "REPORT-FOLDER");
+        Files.delete(json); Files.delete(folder); Files.delete(folder.getParent());
+        Assertions.assertTrue(ReportCatalogRules.inspect(root, Set.of("CaseIT")).isEmpty());
+        Files.delete(root.resolve(release + "selenium/CaseIT/extent-report.html"));
+        assertRule(ReportCatalogRules.inspect(root, Set.of("CaseIT")), "REPORT-MISSING");
+    }
+
+    @Test public void sameDayCohortsRequireARealUtcTimestampInsteadOfTopicAlphabeticalOrder() throws Exception {
+        write("artifacts/README.md"); write("artifacts/releases/README.md");
+        String release = "artifacts/releases/20261202-143825-owned/"; write(release + "README.md");
+        for (String engine : List.of("selenium", "playwright")) write(release + engine + "/CaseIT/extent-report.html");
+        Assertions.assertTrue(ReportCatalogRules.inspect(root, Set.of("CaseIT")).isEmpty());
+        Path old = root.resolve(release), missingTime = old.resolveSibling("20261202-owned");
+        Files.move(old, missingTime); assertRule(ReportCatalogRules.inspect(root, Set.of("CaseIT")), "REPORT-RELEASE-NAME");
+        Path invalid = old.resolveSibling("20261302-240000-owned");
+        Files.move(missingTime, invalid); assertRule(ReportCatalogRules.inspect(root, Set.of("CaseIT")), "REPORT-RELEASE-NAME");
+        Files.move(invalid, old); Assertions.assertTrue(ReportCatalogRules.inspect(root, Set.of("CaseIT")).isEmpty());
+    }
+
+    @Test public void dependencyModelsRejectGovernanceInEveryOtherProductionOwner() throws Exception {
+        String dependency = "<dependency><groupId>com.atf</groupId><artifactId>atf-governance</artifactId></dependency>";
+        for (String module : List.of("atf-shop", "atf-rag", "atf-core", "atf-reporting")) for (String scope : List.of("", "test", "provided", "runtime")) {
+            String scoped = dependency.replace("</dependency>", "<scope>" + scope + "</scope></dependency>");
+            assertRule(MavenRules.inspect(module, "<project><dependencies>" + scoped + "</dependencies></project>"), "MAVEN-OWNER");
+        }
+    }
+
+    private Path write(String relative) throws Exception {
+        Path file = root.resolve(relative); Files.createDirectories(file.getParent()); return Files.writeString(file, "original bytes");
+    }
+
+    private static void assertRule(List<BoundaryRules.Finding> findings, String rule) {
+        Assertions.assertTrue(findings.stream().anyMatch(row -> row.rule().equals(rule) && !row.path().isBlank()
+                && !row.observed().isBlank() && !row.hint().isBlank()), findings.toString());
+    }
+}

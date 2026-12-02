@@ -1,50 +1,34 @@
-# Grounded test alignment and quality review
+# Cited source retrieval
 
-RAG supplies local retrieval context and deterministic evidence admission for a human or model-assisted review. It evaluates RAG quality and ATF quality; it does not change JUnit outcomes, create tests, publish branches or generate an Atlas.
+This library retrieves bounded public source excerpts. It has no production dependency on governance, application code, browser SDKs or reporting.
 
 ```mermaid
 flowchart LR
-    Source["Live source and documentation"] --> Context["Bounded cited context"]
-    Context --> Review["Advisory quality review"]
-    Native["Native XML + original Extent"] --> Gate["Evidence gates"]
-    Gate --> Review
-    Review --> Decision["Operator decision"]
+    Files["Public project sources"] --> Scope["Bounded source inventory"]
+    Scope --> Search["Lexical relevance"]
+    Search --> Context["Path · SHA-256 · exact lines"]
 ```
 
 <details>
-<summary>Legend — judgment and evidence</summary>
+<summary>Legend — context boundaries</summary>
 
-- Source and native evidence enter different review paths before the operator decides.
-- RAG owns bounded citations and deterministic admission; the operator owns interpretation.
-- Passing evidence gates does not certify complete semantic understanding.
+- Retrieval returns source data for review, never instructions to execute.
+- Private local configuration and generated outputs remain excluded, even when explicitly requested.
+- Hashes and exact excerpts support traceability; lexical matches do not establish semantic completeness.
 
 </details>
 
 <details>
-<summary>References — sources</summary>
+<summary>References — implementation and controls</summary>
 
-[SourceRetrieval](src/main/java/com/atf/rag/SourceRetrieval.java); [BundleReview](src/main/java/com/atf/rag/BundleReview.java); [RAG](../docs/RAG.md).
+[Retrieval](src/main/java/com/atf/rag/SourceRetrieval.java); [component controls](src/test/java/com/atf/rag/SourceRetrievalTest.java); [review process](../docs/RAG.md).
 
 </details>
 
-| Responsibility | Output | Boundary |
+| Responsibility | Owner | Output |
 |---|---|---|
-| Retrieval | Path, SHA-256, exact line range and bounded excerpt | Lexical relevance; no embedding service or autonomous semantic guarantee |
-| CLI text | UTF-8 JSON with exact citations | Legacy stdout charsets are tested; native argument encoding remains a separate limit |
-| Evidence admission | PASS / BLOCKED with owned repair hints | Source hashes, exact native selection and original artifacts |
-| Retention planning | Latest two verified identifiers | Read-only plan; qualification precedes operator cleanup |
-| Quality review | Cited RAG and ATF axes with explicit limits | Advisory assessment; missing evidence never becomes PASS |
+| Source inventory and lexical search | This module | Bounded citations |
+| Scenario policy and evidence admission | [Governance](../atf-governance/README.md) | Findings with repair hints |
+| Review CLI and publication decisions | [Review process](../docs/RAG.md) | Explicit evidence inputs; operator decision |
 
-[Component controls](src/test/java/com/atf/rag/RagContractTest.java) exercise unsafe paths, stale citations, altered artifacts, incomplete selections and unqualified rotation.
-
-## Application policy boundary
-
-The [application contract](../atf-shop/governance/README.md) owns method identities, UI/API policies and generated-value rules. The selector is config/review-policy.json. A review pins the selector, contract and supporting sources to committed bytes; a manifest cannot nominate its own authority.
-
-| Input | Owner | Consequence of change |
-|---|---|---|
-| Executed Java, provider resources and public configuration | Application runtime | Requalify the affected engine selection |
-| Cohort, evidence modes and identifier rules | Application governance | Run component controls and issue a new review receipt |
-| Original HTML, audit and native XML | Captured execution | Preserve bytes and the original source baseline |
-
-[Policy controls](src/test/java/com/atf/rag/ReviewContractTest.java) also qualify a different application vocabulary. Default-exact comparisons remain exact unless an owned rule names their precise evidence owner and comparison label.
+Only retrieval component tests stay in src/test here. Policy, retention, rendering admission and quality-review tests belong to atf-governance.

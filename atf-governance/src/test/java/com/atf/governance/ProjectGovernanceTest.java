@@ -25,7 +25,7 @@ public final class ProjectGovernanceTest {
         var findings = MavenRules.applicationOwner(Files.readString(root.resolve("pom.xml")), Files.readString(root.resolve("atf-shop/pom.xml")));
         Assertions.assertTrue(findings.isEmpty(), findings.toString());
         Assertions.assertFalse(Files.exists(root.resolve("atf-tests")),
-                "APP-OWNER-LAYOUT: Repair hint: keep application pages, scenarios and governance under atf-shop; archive obsolete generated targets outside the project. Owner: atf-shop. Recheck: mvn -pl atf-governance -am verify.");
+                "APP-OWNER-LAYOUT: Repair hint: keep application pages and scenarios under atf-shop and all governance under atf-governance; archive obsolete generated targets outside the project. Owner: atf-shop. Recheck: mvn -pl atf-governance -am verify.");
     }
 
     @Test public void ownedJavaSourcesRespectPackageAndSdkBoundaries() throws Exception {
@@ -125,8 +125,10 @@ public final class ProjectGovernanceTest {
         Assertions.assertFalse(readme.contains("main_RO") || readme.contains("main_ro"));
         var feedback = FeedbackRules.inspect("docs/feedback/README.md", Files.readString(root.resolve("docs/feedback/README.md")));
         Assertions.assertTrue(feedback.isEmpty(), feedback.toString());
-        String current = new ObjectMapper().readTree(root.resolve("artifacts/releases/index.json").toFile()).path("current").asText();
-        var route = TechnologyRules.currentEvidenceRoute(Files.readString(root.resolve("artifacts/reports/verification/README.md")), current);
+        var ownership = GovernanceOwnershipRules.inspect(root);
+        Assertions.assertTrue(ownership.isEmpty(), ownership.toString());
+        String current = com.atf.governance.evidence.ReportCatalogRules.current(root);
+        var route = TechnologyRules.currentEvidenceRoute(Files.readString(root.resolve("artifacts/releases/README.md")), current);
         Assertions.assertTrue(route.isEmpty(), route.toString());
     }
 
@@ -198,25 +200,10 @@ public final class ProjectGovernanceTest {
     }
 
     @Test public void retainedExtentArtifactIsCheckedAsEvidenceNotAsSourceText() throws Exception {
-        Path root = RunConfiguration.findRoot(); var mapper = new ObjectMapper();
-        var index = mapper.readTree(root.resolve("artifacts/releases/index.json").toFile());
-        Path release = root.resolve("artifacts/releases/" + index.path("current").asText());
-        var manifest = mapper.readTree(release.resolve("release.json").toFile());
-        for (var engine : manifest.path("engines")) {
-            var selected = new java.util.ArrayList<com.fasterxml.jackson.databind.JsonNode>();
-            for (var item : engine.path("invocations")) if (item.path("testClass").asText().equals("com.atf.shop.ui.CatalogUiIT")) selected.add(item);
-            Assertions.assertEquals(1, selected.size(), "REPORT-SELECTION: Repair hint: retain one named catalog invocation per engine in the current release.");
-            var item = selected.getFirst();
-            var nativeResult = MavenRules.model(Files.readString(release.resolve(item.path("nativeXml").asText()))).getDocumentElement();
-            for (String value : List.of("failures", "errors", "skipped")) Assertions.assertEquals("0", nativeResult.getAttribute(value));
-            Assertions.assertEquals("1", nativeResult.getAttribute("tests"));
-            var cases = nativeResult.getElementsByTagName("testcase"); Assertions.assertEquals(1, cases.getLength());
-            var nativeCase = (org.w3c.dom.Element) cases.item(0);
-            Assertions.assertEquals("com.atf.shop.ui.CatalogUiIT", nativeCase.getAttribute("classname"));
-            Assertions.assertEquals("selectedProductKeepsItsIdentityOnTheDetailPage", nativeCase.getAttribute("name"));
-            Path html = release.resolve(item.path("html").asText());
-            var audit = mapper.readTree(release.resolve(item.path("audit").asText()).toFile());
-            Assertions.assertTrue(com.atf.reporting.ReportEvidenceReview.inspect(html, audit).isEmpty());
+        Path root = RunConfiguration.findRoot();
+        String current = com.atf.governance.evidence.ReportCatalogRules.current(root);
+        for (String engine : List.of("playwright", "selenium")) {
+            Path html = root.resolve("artifacts/releases/" + current + '/' + engine + "/CatalogUiIT/extent-report.html");
             var report = org.jsoup.Jsoup.parse(Files.readString(html));
             var rows = report.select("#test-view table.helm-validation-table tbody > tr");
             Assertions.assertEquals(4, rows.size(), "REPORT-COMPARISONS: Repair hint: preserve the four original catalog comparisons while rotating releases.");

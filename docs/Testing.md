@@ -28,7 +28,7 @@ flowchart LR
 <details>
 <summary>References — selection and lifecycle</summary>
 
-[Application selection](../atf-shop/governance/evidence-contract.json); [Native lifecycle controls](../atf-junit/src/test/java/com/atf/junit/JUnitAdapterTest.java); [Scenario contract](PracticeShop.md).
+[Application selection](../atf-governance/contracts/shop/evidence-contract.json); [Native lifecycle controls](../atf-junit/src/test/java/com/atf/junit/JUnitAdapterTest.java); [Scenario contract](PracticeShop.md).
 
 </details>
 
@@ -68,7 +68,7 @@ distinct from purchase checkpoints; the providers never replay a mutation to rep
 Default verification runs components and governance. The ui profile adds the six
 application methods; it does not create separate Selenium and Playwright test sources.
 Current framework results and historical executions have separate homes in the
-[artifact catalog](../artifacts/reports/README.md).
+[artifact catalog](../artifacts/README.md).
 
 <details>
 <summary>Execution recipes — default and existing browser selections</summary>

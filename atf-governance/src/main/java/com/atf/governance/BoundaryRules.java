@@ -64,6 +64,13 @@ public final class BoundaryRules {
                         "Consume the pinned JAR/POM in lib; keep only the ATF consumer adapter here."));
             findings.addAll(JavaStructureRules.inspect(unit, positions, path, code));
             new TreeScanner<Void,Void>() {
+                @Override public Void visitClass(com.sun.source.tree.ClassTree node, Void unused) {
+                    if (!module.equals("atf-governance") && GovernanceOwnershipRules.ownsType(node.getSimpleName().toString()))
+                        findings.add(new Finding("GOVERNANCE-OWNER", path, node.getSimpleName().toString(),
+                                "Move the governance type and its annotated controls to atf-governance; changing only the package does not change its owner. Owner: atf-governance. Recheck: mvn -pl atf-governance -am verify."));
+                    return super.visitClass(node, unused);
+                }
+
                 @Override public Void visitLiteral(LiteralTree node, Void unused) {
                     long first = positions.getStartPosition(unit, node), last = positions.getEndPosition(unit, node);
                     if (first >= 0 && last >= first && last <= meaningful.length)
@@ -91,6 +98,9 @@ public final class BoundaryRules {
     }
 
     private static void runnerReference(String module, String path, String name, List<Finding> findings, java.util.Set<String> observed, long line) {
+        if (name.startsWith("com.atf.governance.") && !module.equals("atf-governance") && observed.add("GOVERNANCE-DEPENDENCY"))
+            findings.add(new Finding("GOVERNANCE-DEPENDENCY", path, name + " at line " + line,
+                    "Move governance checks and helpers into atf-governance, not into application or reusable runtime modules. Owner: atf-governance. Recheck: mvn -pl atf-governance -am verify."));
         boolean jupiter = name.equals("org.junit.jupiter") || name.startsWith("org.junit.jupiter.");
         boolean platform = name.equals("org.junit.platform") || name.startsWith("org.junit.platform.");
         if ((name.startsWith("org.testng.") || name.startsWith("junit.framework.")

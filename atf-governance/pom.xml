@@ -8,7 +8,9 @@
   </parent>
   <artifactId>atf-governance</artifactId>
   <dependencies>
-    <dependency><groupId>com.atf</groupId><artifactId>atf-rag</artifactId><scope>test</scope></dependency>
+    <dependency><groupId>com.atf</groupId><artifactId>atf-api</artifactId></dependency>
+    <dependency><groupId>com.atf</groupId><artifactId>atf-reporting</artifactId></dependency>
+    <dependency><groupId>com.atf</groupId><artifactId>atf-rag</artifactId></dependency>
     <dependency>
       <groupId>com.atf</groupId>
       <artifactId>atf-core</artifactId>

@@ -3,10 +3,5 @@
 *.png binary
 *.jpg binary
 lib/*.pom -text whitespace=cr-at-eol
-# Retained evidence stays byte-exact; maintained Markdown keeps portable LF.
-artifacts/releases/** -text -whitespace
-artifacts/releases/**/*.md text eol=lf whitespace
-artifacts/reports/**/*.xml -text whitespace=cr-at-eol
-artifacts/reports/**/*.log -text -whitespace
-artifacts/reports/verification/** -text -whitespace
-artifacts/reports/verification/**/*.md text eol=lf whitespace
+# Published Extent originals remain byte-exact; navigation follows portable LF.
+artifacts/releases/**/extent-report.html -text -whitespace

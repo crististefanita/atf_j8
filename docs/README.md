@@ -38,5 +38,4 @@ flowchart LR
 | Find pending work | [Active feedback](feedback/README.md) | Current local ToDos and observable closure criteria |
 
 Module READMEs own their entry points, boundaries and component verification.
-[Artifacts](../artifacts/README.md) owns the distinction between current reviews
-and immutable application evidence. Commands remain in labeled closed disclosures.
+[Artifacts](../artifacts/README.md) owns the published Extent catalog; auxiliary review evidence stays outside the project. Commands remain in labeled closed disclosures.
