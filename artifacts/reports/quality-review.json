@@ -4,16 +4,28 @@
     {
       "id": "retrieval",
       "family": "RAG",
-      "score": 91,
+      "score": 92,
       "status": "PARTIAL",
-      "rationale": "Bounded local retrieval carries exact fresh source citations and excludes generated outputs and local account files.",
-      "limits": "Lexical ranking does not establish semantic completeness. This capture explicitly selects UTF-8; default CLI encoding still needs a non-UTF-8 subprocess round-trip control (F-058).",
+      "rationale": "Bounded cited retrieval excludes generated/private inputs. Actual JVM controls preserve exact Unicode citations under Windows-1252, US-ASCII and UTF-8 output streams.",
+      "limits": "Lexical ranking does not establish semantic completeness. Native launcher argument encoding and operating-system portability are not fully qualified.",
       "citations": [
         {
           "path": "atf-rag/src/main/java/com/atf/rag/SourceRetrieval.java",
-          "sha256": "938810e24d73de03d92ceda645c93e8490e683aae1c4fd0b2306ac7cdcf96396",
           "firstLine": 16,
-          "lastLine": 35
+          "lastLine": 35,
+          "sha256": "938810e24d73de03d92ceda645c93e8490e683aae1c4fd0b2306ac7cdcf96396"
+        },
+        {
+          "path": "atf-rag/src/main/java/com/atf/rag/RagReview.java",
+          "firstLine": 30,
+          "lastLine": 39,
+          "sha256": "5c6437330b55c5c824bfd7da224771af35251dfa22ce80f5c9eb82d56c892a2a"
+        },
+        {
+          "path": "atf-rag/src/test/java/com/atf/rag/RagCliTest.java",
+          "firstLine": 20,
+          "lastLine": 48,
+          "sha256": "f2769e0294094810e308d54b39e28f9e20f71a2f317fabea86388af651c07c29"
         }
       ]
     },
