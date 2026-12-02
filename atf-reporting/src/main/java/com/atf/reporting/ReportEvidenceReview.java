@@ -22,10 +22,64 @@ public final class ReportEvidenceReview {
         var view = org.jsoup.Jsoup.parse(Files.readString(html)).selectFirst("#test-view");
         if (view == null) return List.of("REPORT-OWNER: Repair hint: restore the original Tests view.");
         var findings = new ArrayList<String>();
-        var groups = view.select(".atf-ui-assertions[data-atf-evidence-owner=ui], .atf-ui-assertions[data-atf-evidence-owner=api]");
+        var rendered = new java.util.HashMap<String,java.util.ArrayDeque<Element>>();
+        int ownedGroups = 0, ownedImages = 0;
+        // The original artifact stores each class here; the browser clones its test-contents into test-content-detail.
+        for (var item : view.select(".test-list > .test-list-wrapper > .test-list-item > .test-item")) {
+            var name = item.selectFirst("> .test-detail > .name");
+            var contents = item.selectFirst("> .test-contents");
+            var heading = contents == null ? null : contents.selectFirst("> .detail-head .info > h5");
+            if (name == null || heading == null || name.text().isBlank() || !name.text().equals(heading.text())) {
+                findings.add("REPORT-CASE: Repair hint: preserve the matching rendered class list and detail heading.");
+                continue;
+            }
+            var scenarios = contents.select("> .mt-4 > .accordion > .card");
+            if (scenarios.isEmpty()) findings.add("REPORT-CASE: Repair hint: preserve every original rendered scenario under its class.");
+            for (var scenario : scenarios) {
+                var title = scenario.selectFirst("> .card-header .card-title > a.node > span");
+                if (title == null || title.text().isBlank()) {
+                    findings.add("REPORT-CASE: Repair hint: preserve the original scenario title under its rendered class.");
+                    continue;
+                }
+                rendered.computeIfAbsent(caseKey(name.text(), title.text()), key -> new java.util.ArrayDeque<>()).add(scenario);
+                ownedGroups += scenario.select(".atf-ui-assertions[data-atf-evidence-owner=ui], .atf-ui-assertions[data-atf-evidence-owner=api]").size();
+                ownedImages += scenario.select("a[data-atf-screenshot=base64]").size();
+            }
+        }
+        if (!audit.path("cases").isArray() || audit.path("cases").isEmpty())
+            findings.add("REPORT-CASE: Repair hint: retain the original source-authored scenario inventory.");
+        for (var test : audit.path("cases")) {
+            if (!test.path("testClass").isTextual() || !test.path("title").isTextual()) {
+                findings.add("REPORT-CASE: Repair hint: retain the source-authored class and scenario title.");
+                continue;
+            }
+            String key = caseKey(test.path("testClass").asText(), test.path("title").asText());
+            var matches = rendered.get(key);
+            if (matches == null || matches.isEmpty()) {
+                findings.add("REPORT-CASE: Repair hint: restore the rendered scenario for " + test.path("testClass").asText() + " / " + test.path("title").asText() + '.');
+                continue;
+            }
+            for (String finding : inspectCase(matches.removeFirst(), test))
+                findings.add(finding + " Case: " + test.path("testClass").asText() + " / " + test.path("title").asText() + '.');
+        }
+        if (rendered.values().stream().anyMatch(matches -> !matches.isEmpty()))
+            findings.add("REPORT-CASE: Repair hint: retain exactly the original rendered scenarios, including repeated invocations.");
+        if (ownedGroups != view.select(".atf-ui-assertions[data-atf-evidence-owner=ui], .atf-ui-assertions[data-atf-evidence-owner=api]").size()
+                || ownedImages != view.select("a[data-atf-screenshot=base64]").size())
+            findings.add("REPORT-CASE: Repair hint: keep every comparison and screenshot inside its original rendered scenario.");
+        return List.copyOf(findings);
+    }
+
+    private static String caseKey(String testClass, String title) {
+        return testClass.replaceAll("\\s+", " ").strip() + '\0' + title.replaceAll("\\s+", " ").strip();
+    }
+
+    private static List<String> inspectCase(Element scenario, JsonNode test) throws Exception {
+        var findings = new ArrayList<String>();
+        var groups = scenario.select(".atf-ui-assertions[data-atf-evidence-owner=ui], .atf-ui-assertions[data-atf-evidence-owner=api]");
         int index = 0;
         var expectedImages = new ArrayList<String>();
-        for (var test : audit.path("cases")) for (var event : test.path("events")) {
+        for (var event : test.path("events")) {
             String image = event.path("screenshotSha256").asText(); if (!image.isBlank()) expectedImages.add(image);
             if (event.path("kind").asText().equals("FAILURE")) {
                 if (index >= groups.size()) { findings.add("REPORT-FAILURE: Repair hint: preserve the original diagnostic group."); continue; }
@@ -47,7 +101,7 @@ public final class ReportEvidenceReview {
         }
         if (index != groups.size()) findings.add("REPORT-EXTRA: Repair hint: preserve exact source-to-HTML comparison cardinality.");
         var images = new ArrayList<String>();
-        for (var image : view.select("a[data-atf-screenshot=base64]")) {
+        for (var image : scenario.select("a[data-atf-screenshot=base64]")) {
             String href = image.attr("href");
             if (!href.startsWith("data:image/png;base64,")) { findings.add("REPORT-PNG: Repair hint: retain the original inline PNG."); continue; }
             byte[] png = Base64.getDecoder().decode(href.substring("data:image/png;base64,".length()));

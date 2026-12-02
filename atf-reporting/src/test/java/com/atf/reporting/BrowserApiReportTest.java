@@ -66,6 +66,89 @@ public final class BrowserApiReportTest {
                 "REPORT-API: Repair hint: removing a nested API group must fail even when the remaining UI table is correct.");
     }
 
+    @Test public void aSharedReportCannotMoveACompleteCheckpointsEvidenceIntoAnotherScenario() throws Exception {
+        var run = run();
+        addCase(run, "FirstProbe", "Shared scenario", "first", "First", png(0xff0011));
+        addCase(run, "SecondProbe", "Shared scenario", "second", "Second", png(0x0033ff));
+        run.close();
+        String original = Files.readString(run.path());
+        var audit = new com.fasterxml.jackson.databind.ObjectMapper().readTree(run.path().resolveSibling("audit.json").toFile());
+        Assertions.assertTrue(ReportEvidenceReview.inspect(run.path(), audit).isEmpty());
+        var document = org.jsoup.Jsoup.parse(original);
+        var scenarios = document.select("#test-view .test-contents > .mt-4 > .accordion > .card");
+        Assertions.assertEquals(2, scenarios.size());
+        var groups = document.select("#test-view .atf-ui-assertions").stream().map(org.jsoup.nodes.Element::outerHtml).toList();
+        var images = document.select("#test-view a[data-atf-screenshot=base64]").eachAttr("href");
+        var secondCheckpoint = scenarios.get(1).select(".card").stream().filter(card -> {
+            var title = card.selectFirst("> .card-header .card-title > a.node > span");
+            return title != null && title.text().equals("THEN Shared checkpoint");
+        }).findFirst().orElseThrow();
+        scenarios.getFirst().appendChild(secondCheckpoint);
+        Assertions.assertEquals(groups, document.select("#test-view .atf-ui-assertions").stream().map(org.jsoup.nodes.Element::outerHtml).toList(),
+                "The negative control must preserve the complete global comparison sequence.");
+        Assertions.assertEquals(images, document.select("#test-view a[data-atf-screenshot=base64]").eachAttr("href"),
+                "The negative control must preserve the complete global PNG sequence.");
+        Path altered = run.path().resolveSibling("borrowed-scenario-evidence.html");
+        Files.writeString(altered, document.outerHtml());
+        Assertions.assertTrue(ReportEvidenceReview.inspect(altered, audit).stream().anyMatch(finding -> finding.startsWith("REPORT-EXTRA") || finding.startsWith("REPORT-ROWS")),
+                "REPORT-CASE: Repair hint: a complete checkpoint must remain inside its own rendered scenario.");
+        Files.writeString(altered, original);
+        Assertions.assertTrue(ReportEvidenceReview.inspect(altered, audit).isEmpty());
+
+        for (String mutation : List.of("missing", "extra", "class", "title")) {
+            document = org.jsoup.Jsoup.parse(original);
+            scenarios = document.select("#test-view .test-contents > .mt-4 > .accordion > .card");
+            if (mutation.equals("missing")) scenarios.get(1).remove();
+            else if (mutation.equals("extra")) scenarios.get(1).parent().appendChild(scenarios.get(1).clone());
+            else if (mutation.equals("class")) document.select("#test-view .test-contents > .detail-head .info > h5").get(1).text("UnrelatedProbe");
+            else scenarios.get(1).selectFirst("> .card-header .card-title > a.node > span").text("Unrelated scenario");
+            Files.writeString(altered, document.outerHtml());
+            Assertions.assertTrue(ReportEvidenceReview.inspect(altered, audit).stream().anyMatch(finding -> finding.startsWith("REPORT-CASE")), mutation);
+            Files.writeString(altered, original);
+            Assertions.assertTrue(ReportEvidenceReview.inspect(altered, audit).isEmpty());
+        }
+    }
+
+    @Test public void repeatedClassAndTitleInvocationsKeepIndependentComparisonsAndPngs() throws Exception {
+        var run = run();
+        addCase(run, "RepeatedProbe", "Repeated scenario", "sameMethod", "First", png(0x110000));
+        addCase(run, "RepeatedProbe", "Repeated scenario", "sameMethod", "Second", png(0x000011));
+        run.close();
+        String original = Files.readString(run.path());
+        var audit = new com.fasterxml.jackson.databind.ObjectMapper().readTree(run.path().resolveSibling("audit.json").toFile());
+        Assertions.assertTrue(ReportEvidenceReview.inspect(run.path(), audit).isEmpty());
+        var document = org.jsoup.Jsoup.parse(original);
+        var scenarios = document.select("#test-view .test-contents > .mt-4 > .accordion > .card");
+        Assertions.assertEquals(2, scenarios.size());
+        scenarios.get(0).before(scenarios.get(1));
+        Path altered = run.path().resolveSibling("mixed-repeated-invocations.html");
+        Files.writeString(altered, document.outerHtml());
+        var findings = ReportEvidenceReview.inspect(altered, audit);
+        Assertions.assertTrue(findings.stream().anyMatch(finding -> finding.startsWith("REPORT-VALUES")), findings.toString());
+        Assertions.assertTrue(findings.stream().anyMatch(finding -> finding.startsWith("REPORT-PNG")), findings.toString());
+        Files.writeString(altered, original);
+        Assertions.assertTrue(ReportEvidenceReview.inspect(altered, audit).isEmpty());
+    }
+
+    private static void addCase(ReportRun run, String testClass, String title, String method, String value, byte[] png) {
+        var report = run.openCase(testClass, "com.atf.reporting", title, method);
+        report.ready("Component port");
+        var exchange = new NetworkExchange(1, "GET", URI.create("https://api.example.invalid/records/" + value), 200,
+                "", "{\"value\":\"" + value + "\"}", "application/json", 1);
+        report.accept(new UiAuditEvent(UiAuditEvent.Kind.VALIDATION, "Shared checkpoint", "component observation",
+                List.of(Comparison.text("UI value", value, value)), png, 1, null,
+                List.of(new NetworkValidation(exchange, List.of(Comparison.text("API value", value, value))))));
+        report.beginCleanup(Outcome.PASS); Assertions.assertEquals(Outcome.PASS, report.finish(Outcome.PASS));
+    }
+
+    private static byte[] png(int color) throws Exception {
+        var image = new java.awt.image.BufferedImage(2, 2, java.awt.image.BufferedImage.TYPE_INT_RGB);
+        image.setRGB(0, 0, color);
+        var bytes = new java.io.ByteArrayOutputStream();
+        javax.imageio.ImageIO.write(image, "png", bytes);
+        return bytes.toByteArray();
+    }
+
     private static ReportRun run() throws Exception {
         var config = new RunConfiguration(RunConfiguration.findRoot(), Engine.PLAYWRIGHT, true, Duration.ofSeconds(1),
                 800, 600, URI.create("https://component.example.invalid"), null, null,

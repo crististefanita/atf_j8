@@ -38,22 +38,24 @@ flowchart LR
 
 </details>
 
-## Ciclul de viață al invocării
+## Ciclul de viață al selecției și invocării
 
 ```mermaid
 flowchart LR
-    Config["Capturare setări"] --> Provider["Selecție furnizor"]
-    Provider --> Browser["Achiziție browser"]
+    Config["Capturare setări ale selecției"] --> Session["Deschidere raport unic"]
+    Session --> Browser["Achiziție browser al invocării"]
     Browser --> Test["Execuție test"]
     Test --> Evidence["Publicare comparații"]
-    Evidence --> Cleanup["Eliberare resurse"]
-    Cleanup --> Close["Închidere Extent după selecție"]
+    Evidence --> Cleanup["Eliberare browser al invocării"]
+    Cleanup --> More{"Mai sunt invocări?"}
+    More -->|da| Browser
+    More -->|nu| Close["Închidere raport al selecției"]
 ```
 
 <details>
 <summary>Legendă — responsabilitate și dovezi</summary>
 
-- Săgețile arată ordinea execuției, separat de direcția dependențelor Maven.
+- Săgețile deschid un raport al selecției, repetă lucrul invocărilor și închid raportul după ultima invocare.
 - Configurația invalidă eșuează înaintea alocării browser-ului; fiecare invocare deține achiziția și eliberarea.
 - Curățarea păstrează eroarea primară. O eroare exclusiv de curățare respinge totuși invocarea.
 
@@ -92,15 +94,15 @@ Capturile păstrează întregul viewport configurat. Biblioteca încadrează ima
 și îi păstrează proporțiile; adaptorul nu decupează pagina și nu copiază renderer-ul.
 Raportul este publicat după închiderea tuturor invocărilor.
 
-Callback-urile Jupiter admit execuția secvențială înaintea alocării. Fiecare
-invocare primește un browser nou; clasa deține sesiunea de raportare. Ultimul
-callback închide și inspectează HTML-ul față de inventarul fazelor și
-comparațiilor din sursă. Cardurile UI nu cer dovezi HTTP inventate.
+Callback-urile Jupiter admit execuția secvențială înaintea alocării. Stocul rădăcină
+deține o sesiune de raportare pentru întreaga selecție a motorului și o închide după
+toate invocările, inclusiv când o clasă eșuează. Inspectarea HTML verifică inventarul
+fazelor și comparațiilor din sursă. Fiecare invocare deține un browser nou, starea
+mutabilă a scenariului și verdictul propriu; raportul comun nu le partajează.
+Cardurile UI nu cer dovezi HTTP inventate.
 
 Ajutoarele de pagină ale aplicației depind doar de modulul UI neutru. Compoziția JUnit și ambii furnizori de browser sunt dependențe de test ale modulului aplicației; fiecare furnizor și adaptorul de raportare își păstrează propriile verificări de componentă.
 
 Etapele Shop dețin rutele aplicației și valorile independente. Furnizorii observă traficul aceluiași browser printr-un jurnal neutru; nu repetă mutațiile. RAG regăsește contextul citat din surse; guvernanța verifică dovezile de execuție. Niciunul nu este o dependență de execuție a testelor aplicației.
 
 Shop deține în același modul paginile reutilizabile și validarea din src/main, controalele de componentă și cele șase scenarii din src/test, iar contractul de revizie și toate controalele de guvernanță aparțin atf-governance/contracts/shop. JUnit și furnizorii sunt dependențe în scope test; pachetul reutilizabil nu exportă scenarii executabile.
-
-Durata de viață a browser-ului aparține invocării; durata raportului aparține selecției complete a motorului. Raportul comun nu partajează starea browser-ului sau verdictele de business. Raportul deținut de rădăcină se închide și când unele clase eșuează.

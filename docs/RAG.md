@@ -93,3 +93,9 @@ CLI-ul nu reîncearcă achiziții, nu schimbă verdicte, nu elimină fișiere ș
 </details>
 
 JSON-ul mașină este emis ca octeți UTF-8 exacți. [Controalele cu JVM real](../atf-governance/src/test/java/com/atf/governance/review/ReviewCliTest.java) califică stdout în Windows-1252, US-ASCII și UTF-8, păstrând citările Unicode. Codificarea argumentelor lansatorului nativ rămâne o limită separată de portabilitate.
+
+## Dovezi pentru selecția completă
+
+O singură invocare nativă produce un raport original al motorului și un audit complet. Fiecare metodă selectată leagă propriul XML nativ original de același raport. Acceptarea proiectează doar cazul exact când verifică politica exclusiv UI sau UI/API; un alt scenariu nu poate furniza dovada lipsă. Măsurătorile păstrează separat achiziția, pregătirea aplicației, eliberarea și publicarea.
+
+Înaintea unei selecții noi, reconciliază fiecare intrare de execuție cu octeții comiși, inclusiv sfârșiturile de linie și perechea fizică a bibliotecii. După execuție, inspectează fiecare scenariu nominal în TAB MCP și reconciliază inventarul complet al comparațiilor/acțiunilor. Depășirea internă a layout-ului și antetele Status împărțite pe linii rămân refuzuri, chiar dacă documentul încape.

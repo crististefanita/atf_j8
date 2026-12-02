@@ -72,11 +72,11 @@ publicate. Versiunile urmează POM-urile selectate ale proiectului și publicaț
 | JUnit | 5.13.4 | Ciclul invocărilor și rezultate native | [JUnit](atf-junit/pom.xml) |
 | Playwright | 1.65.1 | Furnizor de browser desktop prin SDK | [Playwright](atf-playwright/pom.xml) |
 | Selenium | 4.54.0 | Furnizor de browser desktop prin WebDriver | [Selenium](atf-selenium/pom.xml) |
-| Reporting | 1.0.0-j29 | API publicat pentru dovezi și compoziția renderer-ului | [Adaptor](atf-reporting/pom.xml) |
-| ExtentReports | 5.1.2 | Randare HTML în publicația selectată | [POM publicat](lib/atf-reporting-1.0.0-j29.pom) |
-| Jackson | 2.17.2 | YAML de raportare și JSON pentru dovezi | [POM publicat](lib/atf-reporting-1.0.0-j29.pom) |
-| FreeMarker | 2.3.32 | Șabloane în renderer-ul publicat | [POM publicat](lib/atf-reporting-1.0.0-j29.pom) |
-| Jsoup | 1.23.2 | Inspecția HTML-ului original și contracte de componentă | [POM publicat](lib/atf-reporting-1.0.0-j29.pom) |
+| Reporting | 1.0.0-j30 | API publicat pentru dovezi și compoziția renderer-ului | [Adaptor](atf-reporting/pom.xml) |
+| ExtentReports | 5.1.2 | Randare HTML în publicația selectată | [POM publicat](lib/atf-reporting-1.0.0-j30.pom) |
+| Jackson | 2.17.2 | YAML de raportare și JSON pentru dovezi | [POM publicat](lib/atf-reporting-1.0.0-j30.pom) |
+| FreeMarker | 2.3.32 | Șabloane în renderer-ul publicat | [POM publicat](lib/atf-reporting-1.0.0-j30.pom) |
+| Jsoup | 1.23.2 | Inspecția HTML-ului original și contracte de componentă | [POM publicat](lib/atf-reporting-1.0.0-j30.pom) |
 | Mermaid | Markdown | Diagrame de arhitectură și flux al dovezilor | [Practici](docs/BestPractices.md) |
 
 Runtime-ul Maven instalat depinde de mediu. Java 21 este ținta de compilare a

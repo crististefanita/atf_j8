@@ -28,8 +28,10 @@ flowchart LR
 
 | Locație | Conținut | Ciclu de viață |
 |---|---|---|
-| releases/date-topic/engine/scenario/extent-report.html | Raportul original al aplicației | Un singur lot final acceptat |
+| releases/YYYYMMDD-HHMMSS/engine/extent-report.html | Raportul original al aplicației | Un singur lot final acceptat |
 | target/atf-reports | Rapoarte brute locale și fișiere de audit | Ieșire de compilare ignorată; niciodată acceptare automată |
 | Director extern de dovezi | Audit original, XML nativ, manifeste și recipise de revizie | Păstrare înainte de curățare; în afara catalogului |
 
 Directorul este portabil: nu este necesară o cale a calculatorului pentru a citi HTML-ul păstrat. Căile dovezilor externe sunt furnizate explicit [CLI-ului de guvernanță](../docs/RAG.md).
+
+Fiecare motor are un singur raport original pentru selecția sa existentă completă. Navigarea păstrează scenariile nominale și rezultatele independente. Directorul cu dată și oră nu are sufix tematic sau final; dovezile auxiliare și rapoartele vechi rămân externe.

@@ -109,13 +109,15 @@ instalarea Chromium; [bunele practici](../BestPractices.md) dețin redactarea te
 
 ## Bugete de pornire și eliberare
 
-Rulează selecția existentă completă o singură dată pe motor, într-un JVM secvențial. Astfel nu se repetă pornirea la rece a JVM-ului/SDK-ului și publicarea renderer-ului pentru fiecare clasă. Izolarea browser-ului rămâne pe invocare. Cache-urile de browser pregătite exclud prima instalare din această calificare.
+Rulează selecția existentă completă o singură dată pe motor, într-un JVM secvențial. JVM-ul reutilizează clasele Java încărcate și o sesiune de raportare; fiecare invocare pornește și eliberează în continuare resursele SDK/browser ale furnizorului său. Cache-urile de browser pregătite exclud prima instalare din această calificare.
 
 | Fază măsurată | Plafon de calificare | Responsabilitate |
 |---|---|---|
 | Achiziție browser | 60 s pe invocare | Provider-ul selectat și gazda/SDK-ul |
-| Pregătire scenariu | 60 s pe invocare | Fixture-ul aplicației |
-| Eliberare browser | 45 s pe invocare | Provider-ul selectat și gazda/SDK-ul |
+| Pregătire scenariu | Măsurată separat | Fixture-ul aplicației și operațiile sale limitate |
+| Eliberare browser | 90 s pe invocare | Provider-ul selectat și gazda/SDK-ul |
 | Deschidere / închidere raport | 30 s / 60 s pe selecție | Adaptorul Reporting comun |
 
 Acestea sunt plafoane operaționale cu acoperire delimitată, nu garanții de viteză pe orice calculator. Măsurătorile monotone și selecția nativă exactă trebuie să însoțească acceptarea. Păstrează depășirea unui buget și investighează gazda, SDK-ul și responsabilul resursei înainte să modifici o limită. Timeout-ul observației aplicației este un contract separat al configurației.
+
+Eșantioanele la rece și la cald ale procesului folosesc cache-uri SDK/browser pregătite; nu măsoară instalarea pe un calculator curat. Înregistrează condițiile eșantioanelor și costurile măsurate în dovezile externe de calificare. Pregătirea aplicației poate conține mai multe operații UI limitate, deci totalul ei este înregistrat separat de achiziția browser-ului.

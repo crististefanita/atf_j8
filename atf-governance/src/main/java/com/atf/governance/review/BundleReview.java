@@ -110,6 +110,7 @@ public final class BundleReview {
             findings.addAll(RenderingReview.inspect(item, audit));
             findings.addAll(RenderingReview.inspectReadingBudget(item));
             findings.addAll(RenderingReview.inspectCaptures(bundle, item, audit));
+            findings.addAll(RenderingReview.inspectScenarioReviews(item, audit));
         }
         for (var item : render.path("reports")) if (!reviewed.add(item.path("html").asText()))
             add(findings, "RAG-RENDER-SELECTION", "render-review.json", "Remove duplicate reviews after retaining the exact selection.");

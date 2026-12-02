@@ -201,4 +201,7 @@ REPORT-HISTORICAL-BASELINE verifică intrările declarate față de obiectele Gi
 - `GOV-ORIGIN` și `GOV-NATIVE-DISCOVERY` cer JAR-ul real și toate identitățile native anterioare.
 - Bugetele rămân locale: legende de 2–5 puncte, maximum 200 de caractere, proză de 500 de caractere și un singur fork de 128–512 MiB.
 
-Dovezile originale de browser nu sunt resemnate. Controlul integrității istorice rămâne separat de refuzul acceptanței curente pentru deriva POM-ului rădăcină. Calificarea componentei comune și auditul perechii sunt dovezi curente cu domeniu propriu.
+Dovezile originale de browser își păstrează octeții capturați și identitățile intrărilor.
+Integritatea istorică nu stabilește acceptarea curentă: intrările executabile schimbate
+cer o execuție nouă calificată. Calificarea componentei comune și auditul perechii
+își păstrează domeniile distincte și nu înlocuiesc dovezile aplicației.

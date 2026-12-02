@@ -1,6 +1,8 @@
 # Contractul configurării
 
-[config/atf.properties](../config/atf.properties) este capturat o dată pe clasă de test JUnit.
+[config/atf.properties](../config/atf.properties) furnizează configurația imuabilă
+capturată când prima invocare deschide raportul selecției de motor. Adaptorul
+recitește setările înaintea fiecărei invocări și respinge schimbările din aceeași selecție.
 Proprietățile JVM suprascriu cheile susținute. Valorile greșite eșuează înaintea
 achiziției browser-ului; o proprietate ui necunoscută identifică greșeala de scriere.
 
