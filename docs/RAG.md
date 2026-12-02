@@ -88,7 +88,7 @@ and the command that rechecks the affected contract.
 | artifacts/reports/documentation-parity.json | Current paired EN/RO documentation | The historical receipt inside the release remains original |
 | artifacts/reports/quality-review.json | Current assessment and fresh citations | Advisory scores, separate from native verdicts |
 
-The [application-owned contract](../atf-tests/governance/README.md) is read separately from executable inputs. Changed policy must be committed and checked before admission. A changed oracle or policy cannot borrow a previous review digest.
+The [application-owned contract](../atf-shop/governance/README.md) is read separately from executable inputs. Changed policy must be committed and checked before admission. A changed oracle or policy cannot borrow a previous review digest.
 
 <details>
 <summary>Capture review inputs</summary>

@@ -6,5 +6,28 @@
   <dependencies>
     <dependency><groupId>com.atf</groupId><artifactId>atf-ui</artifactId></dependency>
     <dependency><groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter</artifactId><scope>test</scope></dependency>
+    <dependency><groupId>com.atf</groupId><artifactId>atf-junit</artifactId><scope>test</scope></dependency>
+    <dependency><groupId>com.atf</groupId><artifactId>atf-playwright</artifactId><scope>test</scope></dependency>
+    <dependency><groupId>com.atf</groupId><artifactId>atf-selenium</artifactId><scope>test</scope></dependency>
   </dependencies>
+  <profiles>
+    <profile>
+      <id>ui</id>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-surefire-plugin</artifactId>
+            <configuration>
+              <includes>
+                <include>**/*Test.java</include>
+                <include>**/*UiIT.java</include>
+              </includes>
+              <failIfNoTests>true</failIfNoTests>
+            </configuration>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
 </project>

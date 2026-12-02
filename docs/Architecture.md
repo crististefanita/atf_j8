@@ -8,12 +8,10 @@ consumer adapters, so a page never imports WebDriver or Playwright.
 
 ```mermaid
 flowchart LR
-    Tests["atf-tests"] --> UI["atf-ui"]
-    Tests -. test .-> Shop["atf-shop"]
-    Tests -. test .-> JUnit["atf-junit"]
-    Tests -. test .-> PW["atf-playwright"]
-    Tests -. test .-> SE["atf-selenium"]
-    Shop --> UI
+    Shop["atf-shop"] --> UI["atf-ui"]
+    Shop -. test .-> JUnit["atf-junit"]
+    Shop -. test .-> PW["atf-playwright"]
+    Shop -. test .-> SE["atf-selenium"]
     PW --> UI
     SE --> UI
     JUnit --> UI
@@ -102,3 +100,5 @@ UI cards never require invented HTTP evidence.
 Application page helpers depend only on the neutral UI module. JUnit composition and both browser providers are test-scoped dependencies of the application module; each provider and the reporting adapter keep their own component checks.
 
 Shop stages own application routes and independent expectations. Providers observe the same browser traffic through a neutral journal; they never replay mutations. RAG reads context and evidence without becoming a runtime dependency of application tests.
+
+Shop owns reusable pages and validation in src/main, component controls and the six scenarios in src/test, and the review contract in governance. JUnit and providers are test-scoped dependencies; the reusable package does not export executable scenarios.

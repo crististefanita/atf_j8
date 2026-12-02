@@ -18,7 +18,15 @@ public final class ProjectGovernanceTest {
                 "JUNIT-MEMORY: Repair hint: run this gate in the configured bounded Surefire fork, not an unbounded JVM.");
     }
     private static final List<String> MODULES = List.of("atf-core", "atf-api", "atf-ui", "atf-playwright", "atf-selenium",
-            "atf-reporting", "atf-junit", "atf-shop", "atf-rag", "atf-tests", "atf-governance");
+            "atf-reporting", "atf-junit", "atf-shop", "atf-rag", "atf-governance");
+
+    @Test public void shopOwnsTheApplicationCompositionAndNoForwardingModuleRemains() throws Exception {
+        Path root = RunConfiguration.findRoot();
+        var findings = MavenRules.applicationOwner(Files.readString(root.resolve("pom.xml")), Files.readString(root.resolve("atf-shop/pom.xml")));
+        Assertions.assertTrue(findings.isEmpty(), findings.toString());
+        Assertions.assertFalse(Files.exists(root.resolve("atf-tests")),
+                "APP-OWNER-LAYOUT: Repair hint: keep application pages, scenarios and governance under atf-shop; archive obsolete generated targets outside the project. Owner: atf-shop. Recheck: mvn -pl atf-governance -am verify.");
+    }
 
     @Test public void ownedJavaSourcesRespectPackageAndSdkBoundaries() throws Exception {
         Path root = RunConfiguration.findRoot(); var findings = new java.util.ArrayList<BoundaryRules.Finding>();
@@ -77,7 +85,7 @@ public final class ProjectGovernanceTest {
     }
 
     @Test public void applicationTestsUseOneNeutralScenarioForBothEngines() throws Exception {
-        String source = Files.readString(RunConfiguration.findRoot().resolve("atf-tests/src/test/java/com/atf/tests/ui/CatalogUiIT.java"));
+        String source = Files.readString(RunConfiguration.findRoot().resolve("atf-shop/src/test/java/com/atf/shop/ui/CatalogUiIT.java"));
         Assertions.assertFalse(source.contains("org.openqa.selenium")); Assertions.assertFalse(source.contains("com.microsoft.playwright"));
         Assertions.assertFalse(source.matches("(?s).*\\b(?:if|switch)\\s*\\(.*"), "Repair hint: put engine variation behind UiEngineProvider, not in the business test.");
         Assertions.assertTrue(source.contains("@DisplayName") || source.contains("@org.junit.jupiter.api.DisplayName"),
@@ -193,7 +201,7 @@ public final class ProjectGovernanceTest {
         var manifest = mapper.readTree(release.resolve("release.json").toFile());
         for (var engine : manifest.path("engines")) {
             var selected = new java.util.ArrayList<com.fasterxml.jackson.databind.JsonNode>();
-            for (var item : engine.path("invocations")) if (item.path("testClass").asText().equals("com.atf.tests.ui.CatalogUiIT")) selected.add(item);
+            for (var item : engine.path("invocations")) if (item.path("testClass").asText().equals("com.atf.shop.ui.CatalogUiIT")) selected.add(item);
             Assertions.assertEquals(1, selected.size(), "REPORT-SELECTION: Repair hint: retain one named catalog invocation per engine in the current release.");
             var item = selected.getFirst();
             var nativeResult = MavenRules.model(Files.readString(release.resolve(item.path("nativeXml").asText()))).getDocumentElement();
@@ -201,7 +209,7 @@ public final class ProjectGovernanceTest {
             Assertions.assertEquals("1", nativeResult.getAttribute("tests"));
             var cases = nativeResult.getElementsByTagName("testcase"); Assertions.assertEquals(1, cases.getLength());
             var nativeCase = (org.w3c.dom.Element) cases.item(0);
-            Assertions.assertEquals("com.atf.tests.ui.CatalogUiIT", nativeCase.getAttribute("classname"));
+            Assertions.assertEquals("com.atf.shop.ui.CatalogUiIT", nativeCase.getAttribute("classname"));
             Assertions.assertEquals("selectedProductKeepsItsIdentityOnTheDetailPage", nativeCase.getAttribute("name"));
             Path html = release.resolve(item.path("html").asText());
             var audit = mapper.readTree(release.resolve(item.path("audit").asText()).toFile());

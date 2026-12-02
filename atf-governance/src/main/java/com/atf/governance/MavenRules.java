@@ -20,7 +20,6 @@ public final class MavenRules {
             Map.entry("atf-junit", List.of("atf-ui", "atf-reporting")),
             Map.entry("atf-shop", List.of("atf-ui")),
             Map.entry("atf-rag", List.of("atf-api", "atf-reporting")),
-            Map.entry("atf-tests", List.of("atf-ui")),
             Map.entry("atf-governance", List.of("atf-core")));
     private MavenRules() { }
 
@@ -51,6 +50,8 @@ public final class MavenRules {
             String group = child(dependency, "groupId"), artifact = child(dependency, "artifactId"), scope = child(dependency, "scope");
             boolean production = scope.isEmpty() || scope.equals("compile") || scope.equals("runtime");
             String repair = null;
+            if (group.equals("com.atf") && artifact.equals("atf-tests"))
+                repair = "Keep application tests and helpers with atf-shop; do not reintroduce a forwarding test module.";
             if (group.equals("com.atf") && production && !EDGES.getOrDefault(module, List.of()).contains(artifact))
                 repair = "Keep production dependencies within the documented owner graph; application helpers depend only on atf-ui.";
             if (group.equals("org.testng") || group.equals("junit") || group.equals("org.junit.vintage"))
@@ -66,6 +67,34 @@ public final class MavenRules {
             if (repair != null) findings.add(new BoundaryRules.Finding("MAVEN-OWNER", module + "/pom.xml",
                     group + ':' + artifact + ':' + (scope.isEmpty() ? "compile" : scope), repair));
         }
+        return List.copyOf(findings);
+    }
+
+    public static List<BoundaryRules.Finding> applicationOwner(String parentXml, String ownerXml) throws Exception {
+        var findings = new ArrayList<BoundaryRules.Finding>();
+        var xpath = javax.xml.xpath.XPathFactory.newInstance().newXPath();
+        var parent = model(parentXml); var owner = model(ownerXml);
+        if (!"1".equals(xpath.evaluate("count(/project/modules/module[text()='atf-shop'])", parent))
+                || !"0".equals(xpath.evaluate("count(/project/modules/module[text()='atf-tests'])", parent)))
+            findings.add(new BoundaryRules.Finding("APP-OWNER-REACTOR", "pom.xml", "Ambiguous application owner",
+                    "Declare atf-shop once and remove the retired forwarding module. Owner: pom.xml. Recheck: mvn -pl atf-governance -am verify."));
+        for (String artifact : List.of("atf-junit", "atf-playwright", "atf-selenium", "junit-jupiter")) {
+            String group = artifact.equals("junit-jupiter") ? "org.junit.jupiter" : "com.atf";
+            String dependency = "/project/dependencies/dependency[groupId='" + group + "' and artifactId='" + artifact + "']";
+            if (!"1".equals(xpath.evaluate("count(" + dependency + ")", owner))
+                    || !"test".equals(xpath.evaluate(dependency + "/scope", owner)))
+                findings.add(new BoundaryRules.Finding("APP-OWNER-SCOPE", "atf-shop/pom.xml", artifact + " is not one test-scoped dependency",
+                        "Keep lifecycle and both providers in test scope; reusable application helpers depend on the neutral UI contract. Owner: atf-shop/pom.xml. Recheck: mvn -pl atf-governance -am verify."));
+        }
+        String selection = "/project/profiles/profile[id='ui']/build/plugins/plugin[artifactId='maven-surefire-plugin']/configuration";
+        var includes = (org.w3c.dom.NodeList) xpath.evaluate(selection + "/includes/include", owner, javax.xml.xpath.XPathConstants.NODESET);
+        var patterns = new ArrayList<String>();
+        for (int i = 0; i < includes.getLength(); i++) patterns.add(includes.item(i).getTextContent().strip());
+        if (!patterns.equals(List.of("**/*Test.java", "**/*UiIT.java"))
+                || !"true".equals(xpath.evaluate(selection + "/failIfNoTests", owner))
+                || !"0".equals(xpath.evaluate("count(//skipTests[text()='true'] | //maven.test.skip[text()='true'])", owner)))
+            findings.add(new BoundaryRules.Finding("APP-OWNER-SELECTION", "atf-shop/pom.xml", "Incomplete or suppressed opt-in selection",
+                    "Keep component checks by default and add the existing UiIT methods only through the ui profile, with failIfNoTests true. Owner: atf-shop/pom.xml. Recheck: mvn -pl atf-shop -am verify."));
         return List.copyOf(findings);
     }
 

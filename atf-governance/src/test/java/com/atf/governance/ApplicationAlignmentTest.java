@@ -18,10 +18,10 @@ public final class ApplicationAlignmentTest {
         var qualified = new HashSet<String>(); manifest.path("expectedMethods").forEach(row -> qualified.add(row.asText()));
         Assertions.assertEquals(6, qualified.size());
         Assertions.assertEquals(qualified, contract.scenarios().keySet(), "SCENARIO-CONTRACT: preserve the qualified cohort without adding or removing application methods.");
-        Assertions.assertEquals(ReviewContract.Mode.UI_ONLY, contract.scenarios().get("com.atf.tests.ui.CatalogUiIT#selectedProductKeepsItsIdentityOnTheDetailPage"));
+        Assertions.assertEquals(ReviewContract.Mode.UI_ONLY, contract.scenarios().get("com.atf.shop.ui.CatalogUiIT#selectedProductKeepsItsIdentityOnTheDetailPage"));
         for (String identity : contract.scenarios().keySet()) {
             String[] parts = identity.split("#");
-            Path file = root.resolve("atf-tests/src/test/java/" + parts[0].replace('.', '/') + ".java");
+            Path file = root.resolve("atf-shop/src/test/java/" + parts[0].replace('.', '/') + ".java");
             String source = Files.readString(file);
             Assertions.assertTrue((source.contains("@Test") || source.contains("@org.junit.jupiter.api.Test")) && source.contains(parts[1] + "()")
                     && (source.contains("@DisplayName") || source.contains("@org.junit.jupiter.api.DisplayName")),
@@ -43,7 +43,7 @@ public final class ApplicationAlignmentTest {
     @Test public void transferredScenariosHavePinnedReferenceIdentityAndDistinctEvidencePolicies() throws Exception {
         Path root = RunConfiguration.findRoot();
         var contract = ReviewContract.load(root);
-        var alignment = new ObjectMapper().readTree(root.resolve("atf-tests/governance/reference-alignment.json").toFile());
+        var alignment = new ObjectMapper().readTree(root.resolve("atf-shop/governance/reference-alignment.json").toFile());
         Assertions.assertEquals("472f077ff69ee2ae1fe8d457a24f8d1fce9b2441", alignment.path("originCommit").asText());
         Assertions.assertEquals(5, alignment.path("scenarios").size()); var methods = new HashSet<String>();
         var policies = new java.util.ArrayList<String>();
@@ -79,7 +79,7 @@ public final class ApplicationAlignmentTest {
         try (var files = Files.walk(root.resolve("atf-rag/src/main/java"))) {
             for (var file : files.filter(path -> path.toString().endsWith(".java")).toList())
                 Assertions.assertFalse(Files.readString(file).matches("(?is).*(?:ShopPurchase|CatalogUiIT|practice-shop|API cart|INV-|/products/|/carts/).*"),
-                        "RAG-APPLICATION-OWNER: Repair hint: move scenario names, routes and generated-value policies into the application contract. Owner: atf-tests/governance/evidence-contract.json. Recheck: mvn -pl atf-rag,atf-governance -am verify.");
+                        "RAG-APPLICATION-OWNER: Repair hint: move scenario names, routes and generated-value policies into the application contract. Owner: atf-shop/governance/evidence-contract.json. Recheck: mvn -pl atf-rag,atf-governance -am verify.");
         }
     }
 }

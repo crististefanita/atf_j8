@@ -28,7 +28,7 @@ flowchart LR
 <details>
 <summary>References — selection and lifecycle</summary>
 
-[Application selection](../atf-tests/governance/evidence-contract.json); [Native lifecycle controls](../atf-junit/src/test/java/com/atf/junit/JUnitAdapterTest.java); [Scenario contract](PracticeShop.md).
+[Application selection](../atf-shop/governance/evidence-contract.json); [Native lifecycle controls](../atf-junit/src/test/java/com/atf/junit/JUnitAdapterTest.java); [Scenario contract](PracticeShop.md).
 
 </details>
 

@@ -31,6 +31,8 @@ reject an altered input and accept its actual repair.
 
 | DOC-DOCS-ROUTE / DOC-GUIDE-ROUTE | Visible routes to the documentation map and current guides | Link the map from the root and every guide from the map; comments, examples and closed details cannot supply the route |
 
+| APP-OWNER-REACTOR / APP-OWNER-SCOPE / APP-OWNER-SELECTION | One Shop owner for scenarios and helpers | Keep runner and providers test-scoped; the ui profile adds existing methods without suppressing controls |
+
 ## Reviewed practices
 
 ```mermaid
@@ -181,3 +183,5 @@ paths and prints actionable findings; it does not regenerate translations.
 Historical evidence is checked against pinned Git blobs without being relabeled as current acceptance. The [RAG process](RAG.md) separately requires semantic and visual review.
 
 [Diagram support rules](../atf-governance/src/main/java/com/atf/governance/documentation/DiagramSupportRules.java) and [refusal/repair probes](../atf-governance/src/test/java/com/atf/governance/documentation/DiagramSupportRulesTest.java) reject borrowed legends, paragraph padding, hidden examples and oversized items. Findings identify the document, rule, repair and recheck command.
+
+REPORT-HISTORICAL-BASELINE checks declared inputs against pinned Git objects, including after live paths move. It neither rewrites captured evidence nor turns historical execution into current acceptance.

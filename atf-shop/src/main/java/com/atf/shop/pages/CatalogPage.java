@@ -1,4 +1,4 @@
-package com.atf.tests.ui;
+package com.atf.shop.pages;
 
 import com.atf.ui.UiActions;
 import java.net.URI;

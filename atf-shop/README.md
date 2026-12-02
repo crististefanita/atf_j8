@@ -1,15 +1,68 @@
-# Practice Shop application services
+# Practice Shop — scenarios and application services
 
-Application stages express catalog, identity and checkout intent through the neutral UI contract. The same source executes on both engines; selectors, API routes and money oracles stay here rather than leaking into providers.
+This module owns the application's intent from catalog selection to invoice
+confirmation. Reusable pages, stages and independent expectations stay together;
+the six existing JUnit methods select Playwright or Selenium through configuration.
 
-| Owner | Purpose | Proof |
+```mermaid
+flowchart LR
+    Tests["Six shared scenarios"] --> Pages["Catalog and purchase helpers"]
+    Pages --> UI["Neutral UI contract"]
+    UI --> Facts["UI and passive API observations"]
+    Facts --> Compare["Independent expectations"]
+    Compare --> Report["Auditable Extent checkpoints"]
+```
+
+<details>
+<summary>Legend — application and evidence ownership</summary>
+
+- Scenarios compose application helpers; providers supply mechanics through the neutral UI contract.
+- Domain comparisons own expected values, including identity, quantity and independent money totals.
+- UI-only methods claim UI proof; UI+API methods correlate exchanges from the same browser without replaying mutations.
+
+</details>
+
+<details>
+<summary>References — executable owners and qualified selection</summary>
+
+[Catalog entry point](src/test/java/com/atf/shop/ui/CatalogUiIT.java); [Purchase journey](src/main/java/com/atf/shop/flow/ShopJourney.java); [Review contract](governance/README.md).
+
+</details>
+
+## Source ownership
+
+| Area | Owns | Boundary |
 |---|---|---|
-| flow | Compose catalog, account and checkout stages | Explicit checkpoints and one attempt per mutation |
-| pages | Common CSS/XPath controls | Same selectors on Playwright and Selenium |
-| validation | Independent price × quantity, invoice identity and API correlation | Component negatives reject unrelated or inconsistent observations |
-| service | Passive browser API selection and explicit account preparation | Request-start fences; fixture preparation is separate |
-| config | Project-owned product, address and ignored account fixture | Fail on missing or unknown settings |
+| src/main — pages and flow | Catalog controls, shared stages and journey composition | Neutral UI types; no runner or provider SDK imports |
+| src/main — validation | Product/cart identity, invoice correlation and independent totals | Observations cannot define their own expected result |
+| src/main — service and config | Passive exchange selection and explicit synthetic fixture preparation | Preparation is separate from evidence observed in the browser |
+| src/test — component owners | Rules and failure/repair controls at their tested package | No application deployment claim |
+| src/test — ui | The same six annotated application methods for either engine | Explicit opt-in; no duplicate engine-specific test sources |
+| governance | Named selection, UI/API policy and pinned reference mapping | Review data stays outside the reusable runtime JAR |
 
-UI-only variants publish no API assertions. Passive traffic may still settle asynchronous address lookup; it does not change their evidence scope. New-account registration and existing-account sign-in happen in SETUP, before purchase checkpoints.
+JUnit, Playwright and Selenium composition dependencies use test scope. The
+published module contains reusable application code; annotated scenarios remain
+local test sources. The [scenario contract](../docs/PracticeShop.md) owns exact
+business scope, account preparation and application settings.
 
-[Scenario contract](../docs/PracticeShop.md), [settings](../config/practice-shop.properties), [negative controls](src/test/java/com/atf/shop/ShopContractTest.java) and [business tests](../atf-tests/README.md) define the transfer boundary.
+## Verification and report reading
+
+Default verification runs the module's component controls. The ui profile adds
+the existing six real application scenarios. New-account registration and
+existing-account sign-in happen in SETUP, before purchase checkpoints.
+
+<details>
+<summary>Owner checks and existing engine selections</summary>
+
+Run from the reactor root after satisfying the [scenario prerequisites](../docs/PracticeShop.md).
+
+```powershell
+mvn -B -ntp -pl atf-shop -am verify
+mvn -B -ntp -Pui -pl atf-shop -am '-Dui.engine=playwright' verify
+mvn -B -ntp -Pui -pl atf-shop -am '-Dui.engine=selenium' verify
+```
+
+Use the [testing strategy](../docs/Testing.md) to choose the smallest proof layer.
+Read original application HTML through the [report catalog](../artifacts/reports/README.md).
+
+</details>

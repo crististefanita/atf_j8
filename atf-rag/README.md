@@ -39,7 +39,7 @@ flowchart LR
 
 ## Application policy boundary
 
-The [application contract](../atf-tests/governance/README.md) owns method identities, UI/API policies and generated-value rules. The selector is config/review-policy.json. A review pins the selector, contract and supporting sources to committed bytes; a manifest cannot nominate its own authority.
+The [application contract](../atf-shop/governance/README.md) owns method identities, UI/API policies and generated-value rules. The selector is config/review-policy.json. A review pins the selector, contract and supporting sources to committed bytes; a manifest cannot nominate its own authority.
 
 | Input | Owner | Consequence of change |
 |---|---|---|

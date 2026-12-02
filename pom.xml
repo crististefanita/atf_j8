@@ -16,7 +16,6 @@
     <module>atf-junit</module>
     <module>atf-shop</module>
     <module>atf-rag</module>
-    <module>atf-tests</module>
     <module>atf-governance</module>
   </modules>
   <properties>
@@ -104,11 +103,6 @@
       <dependency>
         <groupId>com.atf</groupId>
         <artifactId>atf-junit</artifactId>
-        <version>${project.version}</version>
-      </dependency>
-      <dependency>
-        <groupId>com.atf</groupId>
-        <artifactId>atf-tests</artifactId>
         <version>${project.version}</version>
       </dependency>
       <dependency>

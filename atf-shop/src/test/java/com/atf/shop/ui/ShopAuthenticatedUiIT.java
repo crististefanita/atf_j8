@@ -1,4 +1,4 @@
-package com.atf.tests.ui.shop;
+package com.atf.shop.ui;
 
 import com.atf.core.RunConfiguration;
 import com.atf.junit.BaseUiTest;

@@ -12,14 +12,16 @@ import org.junit.jupiter.api.io.TempDir;
 public final class EvidenceInputRulesTest {
     @Test public void closureIncludesCoreSpiModelsAndOnlyTheSelectedProvider(@TempDir Path root) throws Exception {
         write(root, "atf-core/src/main/java/com/atf/core/Comparison.java", "comparison");
+        write(root, "atf-api/src/main/java/com/atf/api/JsonEvidence.java", "json owner");
         write(root, "atf-playwright/src/main/resources/META-INF/services/com.atf.ui.UiEngineProvider", "provider");
         write(root, "atf-selenium/src/main/java/com/atf/selenium/SeleniumEngine.java", "other provider");
-        write(root, "atf-tests/src/test/java/com/atf/tests/ui/CatalogSupport.java", "owned test support");
+        write(root, "atf-shop/src/test/java/com/atf/shop/ui/CatalogSupport.java", "owned test support");
         var selected = EvidenceInputRules.required(root, "playwright", "1.0");
         Assertions.assertTrue(selected.contains("atf-core/src/main/java/com/atf/core/Comparison.java"));
+        Assertions.assertTrue(selected.contains("atf-api/src/main/java/com/atf/api/JsonEvidence.java"));
         Assertions.assertTrue(selected.contains("atf-playwright/src/main/resources/META-INF/services/com.atf.ui.UiEngineProvider"));
         Assertions.assertTrue(selected.contains("atf-junit/pom.xml"));
-        Assertions.assertTrue(selected.contains("atf-tests/src/test/java/com/atf/tests/ui/CatalogSupport.java"));
+        Assertions.assertTrue(selected.contains("atf-shop/src/test/java/com/atf/shop/ui/CatalogSupport.java"));
         Assertions.assertTrue(selected.contains("lib/atf-reporting-1.0.jar"));
         Assertions.assertTrue(selected.contains("config/atf.yaml"));
         Assertions.assertTrue(selected.contains("lib/library-provenance.json"));
@@ -27,6 +29,8 @@ public final class EvidenceInputRulesTest {
         Assertions.assertFalse(selected.stream().anyMatch(path -> path.startsWith("atf-selenium/")));
         var component = EvidenceInputRules.required(root, "reporting-component", "1.0");
         Assertions.assertFalse(component.stream().anyMatch(path -> path.startsWith("atf-junit/")));
+        Assertions.assertFalse(component.stream().anyMatch(path -> path.startsWith("atf-ui/") || path.startsWith("atf-shop/") || path.startsWith("atf-api/")));
+        Assertions.assertFalse(selected.stream().anyMatch(path -> path.startsWith("atf-tests/")));
     }
 
     @Test public void omittedInputsCannotPassEvenWhenAllRemainingDigestsAreCorrect(@TempDir Path root) throws Exception {
