@@ -26,7 +26,7 @@
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
 [INFO] Running com.atf.governance.ArtifactReleaseTest
-[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 22.51 s -- in com.atf.governance.ArtifactReleaseTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 45.20 s -- in com.atf.governance.ArtifactReleaseTest
 [INFO] 
 [INFO] Results:
 [INFO] 
@@ -35,6 +35,6 @@
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------
-[INFO] Total time:  29.878 s
-[INFO] Finished at: 2026-12-02T12:25:51+02:00
+[INFO] Total time:  01:04 min
+[INFO] Finished at: 2026-12-02T14:17:44+02:00
 [INFO] ------------------------------------------------------------------------
