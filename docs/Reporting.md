@@ -135,6 +135,6 @@ Absent observations retain empty cells and the rejected verdict in the report. T
 <a id="actions-readability"></a>
 ## Actions readability at 1100 px
 
-Published library j28 fits flexible columns to the host while preserving time, result and headers. Targets over 64 characters use a closed disclosure with complete redacted, escaped text. Qualification requires every ACTION row, six columns and zero clipped cells; hiding overflow is not a repair.
+The published Reporting library fits flexible columns to the host while preserving time, result and headers. Targets over 64 characters use a closed disclosure with complete redacted, escaped text. Qualification requires every ACTION row, six columns and zero clipped cells; hiding overflow is not a repair.
 
 RAG reconciles actual TAB MCP geometry, the selected HTML hash and the audit action inventory. [RenderingReview](../atf-rag/src/main/java/com/atf/rag/RenderingReview.java) rejects a PASS badge with scrolling or incomplete coverage and names its owner and recheck command.
