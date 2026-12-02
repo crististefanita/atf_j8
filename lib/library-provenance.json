@@ -1,30 +1,30 @@
 {
   "libraries": [
     {
-      "jar": "lib/atf-reporting-1.0.0-j30.jar",
-      "pom": "lib/atf-reporting-1.0.0-j30.pom",
-      "jarSha256": "93b165bebedd2496ba89334bd38661bbdf503a14c3dd9d511fd2f29b5a376365",
-      "pomSha256": "b86fa217aad8bdfdaaa1d44f3791776b6cc5cb64dc6313ff17f061276c01fadc",
-      "coordinate": "atf.api:atf-reporting:1.0.0-j30",
+      "jar": "lib/atf-reporting-1.0.0-j31.jar",
+      "pom": "lib/atf-reporting-1.0.0-j31.pom",
+      "jarSha256": "51ae7dc147990dedc67ed7b443acd51df1ff164ab6b56266d85ba386392a567f",
+      "pomSha256": "5c9b68b7f58b582aee24206a15e29884ecd1fa8b92c51804c17c620704545582",
+      "coordinate": "atf.api:atf-reporting:1.0.0-j31",
       "producer": "atf_j0",
       "producerHead": "b26a24d3a6ac3d8a793aa3a45a37aee8ffa0abe4",
       "producerModule": "atf-reporting",
       "producerSource": "https://github.com/crististefanita/atf_j0/tree/b26a24d3a6ac3d8a793aa3a45a37aee8ffa0abe4/atf-reporting",
-      "distribution": "Derived parentless publication from the named producer baseline. The compact navigation and nested evidence insets are corrected in library assets; the bundled source archive records the actual published source, including the versioned POM.",
-      "nativeTests": 130,
+      "distribution": "Derived parentless publication from the named producer baseline. Compact navigation and evidence insets are library changes. The evidence contract computes the exact Locale.ROOT RESPONSE DURATION marker once per HTML evaluation. The source archive contains the actual published Java/resources and versioned POM.",
+      "nativeTests": 133,
       "nativeTestFailures": 0,
       "nativeTestErrors": 0,
       "nativeTestSkips": 0,
       "allocationControls": 10,
       "javaRelease": 21,
-      "reproducibility": "Producer native verification passed 130 tests. The versioned publication reused those tested source bytes; repeat-build binary identity is not claimed.",
+      "reproducibility": "Producer native verification passed 133 tests in 19 original XML suites. The staged publication uses the recorded tested source bytes; repeat-build binary identity is not claimed.",
       "acceptanceBoundary": "Producer controls qualify the library; consumer acceptance requires new both-engine native results and actual TAB MCP geometry.",
-      "sourceArchive": "lib/atf-reporting-1.0.0-j30-sources.jar",
-      "sourceArchiveSha256": "e9be202ba94232742ac4eec6661eaa99887671ae69583ccbb9c11a41f7c22917",
+      "sourceArchive": "lib/atf-reporting-1.0.0-j31-sources.jar",
+      "sourceArchiveSha256": "4c0362247dcde5842b5550817c284a38862fbe0012748af9d941e6fbd48a58cd",
       "modifiedProducerInputs": [
         {
           "path": "pom.xml",
-          "sha256": "b86fa217aad8bdfdaaa1d44f3791776b6cc5cb64dc6313ff17f061276c01fadc"
+          "sha256": "5c9b68b7f58b582aee24206a15e29884ecd1fa8b92c51804c17c620704545582"
         },
         {
           "path": "src/main/resources/atf/reporting/css/theme-navigation.css",
@@ -33,6 +33,14 @@
         {
           "path": "src/test/java/atf/reporting/standalone/ReportingStandaloneEvidenceLayoutTest.java",
           "sha256": "15c449a934062e3affd024e0a645a0075b7f0eb15d9e31f4dff7b7a6f11f3699"
+        },
+        {
+          "path": "src/main/java/atf/reporting/artifact/contract/ReportArtifactEvidenceContracts.java",
+          "sha256": "82f6edf4c09ffeda5038e10db0e870f9ad8c244d8508d802e06ce607c8f9c06a"
+        },
+        {
+          "path": "src/test/java/atf/reporting/standalone/artifact/ReportingStandaloneDurationMarkerTest.java",
+          "sha256": "e314ee1d53d89a7768dd36b0ac638aa43068e24f15117ef42cb81913f5042ef0"
         }
       ]
     }

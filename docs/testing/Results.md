@@ -36,6 +36,7 @@ flowchart LR
 | FAIL | O comparație, operație, pregătire sau eliberare a eșuat | Păstrează prima cauză și diagnosticele de sprijin înaintea reparării |
 | SKIP | Dezactivarea explicită sau un abandon nativ a împiedicat acceptarea | Explică dovada lipsă; nu o transforma în succes |
 | Refuz de guvernanță | Dovezile, responsabilitatea sau documentația încalcă un contract | Urmează responsabilul regulii, indicația de reparare și comanda de reverificare |
+| PASS nativ · buget depășit | Verdictul funcțional rămâne; achiziția, eliberarea sau publicarea măsurată a depășit plafonul declarat | Menține cohorta neadmisă; păstrează timpii și investighează înaintea unei calificări noi |
 | Control negativ de componentă | Defectul așteptat a fost respins și o reparare reală acceptată | Citește rezultatul nativ exterior, nu un indicator intern de diagnostic |
 
 ## Citește raportul unui motor

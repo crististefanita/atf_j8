@@ -100,8 +100,9 @@ reparația reală. Porturile de înregistrare califică componentele, nu accepta
   schimbate cer o rulare calificată; înlocuirea unui hash nu reprezintă o rulare nouă.
 - Păstrează corespondente căile EN/RO, faptele tehnice, rețetele, legăturile și relațiile
   diagramelor. Tradu explicația și revizuiește sensul său.
-- Elimină ToDo-urile încheiate. Păstrează regulile stabile la responsabil și dovezile de rulare
-  în artefacte; indexul de feedback îndrumă doar spre lucrările rămase.
+- Elimină ToDo-urile încheiate. Păstrează regulile stabile la responsabil, HTML-ul original
+  acceptat în artefacte și dovezile auxiliare de rulare în afara proiectului. Indexul
+  de feedback îndrumă doar spre lucrările rămase.
 
 [Controalele de sursă](../atf-governance/README.md),
 [auditul edițiilor](../atf-governance/src/main/java/com/atf/governance/TranslationRules.java)

@@ -48,7 +48,7 @@ flowchart LR
 | Identitatea din catalog | UI_ONLY | Produsul selectat își păstrează identitatea pe pagina de detalii? |
 | Cumpărare ca vizitator | UI_API | Dovezile UI și API pasive corespund așteptărilor independente ale comenzii? |
 | Cumpărare ca vizitator doar prin UI | UI_ONLY | UI-ul satisface așteptările declarate ale cumpărării? |
-| Flux UI consolidat | UI_ONLY | Un singur flux comun păstrează checkpoint-urile UI în ordine? |
+| Flux UI consolidat | UI_ONLY | Un singur checkpoint UI consolidat păstrează toate așteptările fluxului în ordine? |
 | Cumpărare cu un cont nou | UI_API | După înregistrarea explicită, dovezile cumpărării rămân corelate? |
 | Cumpărare cu un cont existent | UI_API | După autentificarea explicită, dovezile cumpărării rămân corelate? |
 
@@ -113,11 +113,11 @@ Rulează selecția existentă completă o singură dată pe motor, într-un JVM 
 
 | Fază măsurată | Plafon de calificare | Responsabilitate |
 |---|---|---|
-| Achiziție browser | 60 s pe invocare | Provider-ul selectat și gazda/SDK-ul |
+| Achiziție browser | 90 s pentru prima invocare; apoi 60 s | Provider-ul selectat și gazda/SDK-ul |
 | Pregătire scenariu | Măsurată separat | Fixture-ul aplicației și operațiile sale limitate |
 | Eliberare browser | 90 s pe invocare | Provider-ul selectat și gazda/SDK-ul |
 | Deschidere / închidere raport | 30 s / 60 s pe selecție | Adaptorul Reporting comun |
 
 Acestea sunt plafoane operaționale cu acoperire delimitată, nu garanții de viteză pe orice calculator. Măsurătorile monotone și selecția nativă exactă trebuie să însoțească acceptarea. Păstrează depășirea unui buget și investighează gazda, SDK-ul și responsabilul resursei înainte să modifici o limită. Timeout-ul observației aplicației este un contract separat al configurației.
 
-Eșantioanele la rece și la cald ale procesului folosesc cache-uri SDK/browser pregătite; nu măsoară instalarea pe un calculator curat. Înregistrează condițiile eșantioanelor și costurile măsurate în dovezile externe de calificare. Pregătirea aplicației poate conține mai multe operații UI limitate, deci totalul ei este înregistrat separat de achiziția browser-ului.
+Prima invocare este la rece în proces; cele următoare sunt la cald. Ordinea lor trebuie să corespundă auditului din sursă. Eșantioanele folosesc cache-uri SDK/browser pregătite; nu măsoară instalarea pe un calculator curat. Înregistrează condițiile eșantioanelor și costurile măsurate în dovezile externe de calificare. Pregătirea aplicației poate conține mai multe operații UI limitate, deci totalul ei este înregistrat separat de achiziția browser-ului.

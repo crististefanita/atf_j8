@@ -63,6 +63,11 @@ public final class RenderingReview {
             selected.putArray("cases").add(expected.get(identity));
             findings.addAll(inspect(scenario, selected));
             findings.addAll(inspectReadingBudget(scenario));
+            var reading = scenario.path("metrics").path("reading");
+            var targets = reading.path("targetDetails"); var expandedTargets = reading.path("expandedTargetDetails");
+            if (!nonnegativeInteger(targets) || !nonnegativeInteger(expandedTargets) || targets.intValue() != expandedTargets.intValue())
+                add(findings, "RAG-RENDER-TARGETS", path, "Measure nonnegative integer targetDetails and expandedTargetDetails for " + identity
+                        + "; open every actual Target details disclosure before recording scenario geometry and captures.");
             findings.addAll(inspectComparisonCoverage(scenario, selected));
             var childCaptures = captures(scenario.path("captures"), path, findings);
             if (!parentCaptures.containsAll(childCaptures))
@@ -151,6 +156,10 @@ public final class RenderingReview {
 
     private static boolean integerEquals(JsonNode value, int expected) {
         return value.isIntegralNumber() && value.canConvertToInt() && value.intValue() == expected;
+    }
+
+    private static boolean nonnegativeInteger(JsonNode value) {
+        return value.isIntegralNumber() && value.canConvertToInt() && value.intValue() >= 0;
     }
 
     private static void add(List<BundleReview.Finding> findings, String rule, String path, String repair) {
