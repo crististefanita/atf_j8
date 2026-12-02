@@ -8,3 +8,5 @@ artifacts/releases/** -text -whitespace
 artifacts/releases/**/*.md text eol=lf whitespace
 artifacts/reports/**/*.xml -text whitespace=cr-at-eol
 artifacts/reports/**/*.log -text -whitespace
+artifacts/reports/verification/** -text -whitespace
+artifacts/reports/verification/**/*.md text eol=lf whitespace

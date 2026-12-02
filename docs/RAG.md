@@ -78,3 +78,25 @@ strings and fractional row counts are rejected rather than silently coerced.
 These gates reject incomplete proof; they do not establish aesthetic or business
 completeness. Findings name the [reporting owner](Reporting.md#actions-readability)
 and the command that rechecks the affected contract.
+
+## Review inputs and execution evidence
+
+| Artifact | What it binds | Limit |
+|---|---|---|
+| release.json | Original execution bytes and owners | Never rewritten for a new review rule |
+| artifacts/reports/review-inputs.json | Exact manifest, current policy commit and digests | Does not establish a new application execution |
+| artifacts/reports/documentation-parity.json | Current paired EN/RO documentation | The historical receipt inside the release remains original |
+| artifacts/reports/quality-review.json | Current assessment and fresh citations | Advisory scores, separate from native verdicts |
+
+The [application-owned contract](../atf-tests/governance/README.md) is read separately from executable inputs. Changed policy must be committed and checked before admission. A changed oracle or policy cannot borrow a previous review digest.
+
+<details>
+<summary>Capture review inputs</summary>
+
+```powershell
+mvn -B -ntp -f atf-rag/pom.xml org.codehaus.mojo:exec-maven-plugin:3.5.0:java '-Dexec.mainClass=com.atf.rag.RagReview' '-Dexec.args=review-inputs . artifacts/releases/current-release'
+```
+
+Replace current-release with the retained identifier. Save the returned JSON to artifacts/reports/review-inputs.json after checking its commit. This command neither executes tests nor changes the release.
+
+</details>

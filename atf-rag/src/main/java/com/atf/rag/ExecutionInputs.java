@@ -13,10 +13,13 @@ public final class ExecutionInputs {
 
     public static Set<String> required(Path root) throws Exception {
         var inputs = new TreeSet<String>();
+        var review = ReviewContract.load(root).inputs().keySet();
         for (String path : SourceRetrieval.inventory(root)) if (!path.endsWith(".md")
+                && !review.contains(path)
                 && !path.startsWith("atf-governance/") && !path.startsWith("atf-rag/")) inputs.add(path);
-        for (String module : java.util.List.of("atf-core", "atf-api", "atf-ui", "atf-playwright", "atf-selenium",
-                "atf-reporting", "atf-junit", "atf-shop", "atf-tests")) {
+        var modules = inputs.stream().filter(path -> path.endsWith("/pom.xml"))
+                .map(path -> path.substring(0, path.lastIndexOf('/'))).toList();
+        for (String module : modules) {
             Path resources = root.resolve(module + "/src/main/resources");
             if (Files.isDirectory(resources)) try (var files = Files.walk(resources)) {
                 files.filter(Files::isRegularFile).forEach(file -> inputs.add(root.relativize(file).toString().replace('\\', '/')));

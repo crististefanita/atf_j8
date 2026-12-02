@@ -37,6 +37,7 @@ public final class RagContractTest {
     }
 
     @Test public void inventedOrMissingSelectionCannotBeAdmittedByAGreenManifest() throws Exception {
+        contract();
         var manifest = JsonEvidence.object().put("schemaVersion", 1).put("sourceCommit", "a".repeat(40));
         manifest.putObject("files").put("owned.txt", EvidenceFiles.digest(write("owned.txt", "bytes")));
         manifest.putArray("expectedMethods").add("invented#test");
@@ -68,71 +69,73 @@ public final class RagContractTest {
     }
 
     @Test public void namedSelectionIsAdmittedThenRejectsAnUnrelatedNativeMethod() throws Exception {
+        var contract = contract();
         var manifest = JsonEvidence.object().put("schemaVersion", 1).put("sourceCommit", "a".repeat(40));
         var hashes = manifest.putObject("files"); var engines = manifest.putArray("engines");
-        var selection = manifest.putArray("expectedMethods"); BundleReview.METHODS.stream().sorted().forEach(selection::add);
+        var selection = manifest.putArray("expectedMethods"); contract.scenarios().keySet().stream().sorted().forEach(selection::add);
         for (String engine : List.of("playwright", "selenium")) {
             var invocations = engines.addObject().put("engine", engine).putArray("invocations");
-            for (String identity : BundleReview.METHODS.stream().sorted().toList()) {
+            for (String identity : contract.scenarios().keySet().stream().sorted().toList()) {
                 String[] parts = identity.split("#"); String name = parts[0].substring(parts[0].lastIndexOf('.') + 1);
-                String base = engine + '/' + name + '/';
+                String base = engine + '/' + parts[0].replace('.', '/') + '/';
                 var audit = JsonEvidence.object().put("engine", engine);
                 var test = audit.putArray("cases").addObject().put("testClass", name).put("method", parts[1]).put("outcome", "PASS");
+                String product = parts[0].contains("alpha") ? "Alpha" : "Beta";
                 var event = test.putArray("events").addObject().put("kind", "VALIDATION").put("title", "Product identity");
-                event.putArray("comparisons").addObject().put("name", "Product").put("expected", "Pliers").put("actual", "Pliers").put("passed", true);
-                var item = invocations.addObject();
+                event.putArray("comparisons").addObject().put("name", "Product").put("expected", product).put("actual", product).put("passed", true);
+                var item = invocations.addObject().put("testClass", parts[0]).put("method", parts[1]);
                 String html = "<div id='test-view'><div class='card'><div class='card-header'><div class='card-title'><a class='node'><span>THEN Product identity</span></a></div></div>"
-                        + "<div class='atf-ui-assertions' data-atf-evidence-owner='ui'><table class='helm-validation-table'><tbody><tr><td>Product</td><td>Pliers</td><td>Pliers</td><td>✅</td></tr></tbody></table></div></div></div>";
+                        + "<div class='atf-ui-assertions' data-atf-evidence-owner='ui'><table class='helm-validation-table'><tbody><tr><td>Product</td><td>" + product + "</td><td>" + product + "</td><td>✅</td></tr></tbody></table></div></div></div>";
                 for (String key : List.of("html", "audit", "nativeXml")) {
                     String relative = base + (key.equals("html") ? "extent-report.html" : key.equals("audit") ? "audit.json" : "native-results.xml");
                     String content = key.equals("html") ? html : key.equals("audit") ? audit.toString()
                             : "<testsuite tests='1' failures='0' errors='0' skipped='0'><properties><property name='ui.engine' value='" + engine + "'/></properties><testcase classname='" + parts[0] + "' name='" + parts[1] + "'/></testsuite>";
-                    hashes.put(relative, EvidenceFiles.digest(write(relative, content))); item.put(key, relative);
+                    hashes.put(relative, EvidenceFiles.digest(write("bundle/" + relative, content))); item.put(key, relative);
                 }
             }
         }
-        write("release.json", manifest.toString());
-        Assertions.assertEquals("PASS", BundleReview.review(root, root, false).status());
+        write("bundle/release.json", manifest.toString());
+        var admitted = BundleReview.review(root, root.resolve("bundle"), false);
+        Assertions.assertEquals("PASS", admitted.status(), admitted.findings().toString());
         String path = engines.get(0).path("invocations").path(0).path("nativeXml").asText();
-        String original = Files.readString(root.resolve(path));
-        hashes.put(path, EvidenceFiles.digest(write(path, original.replace("value='playwright'", "value='selenium'")))); write("release.json", manifest.toString());
-        Assertions.assertTrue(BundleReview.review(root, root, false).findings().stream().anyMatch(row -> row.rule().equals("RAG-NATIVE-ENGINE")));
-        hashes.put(path, EvidenceFiles.digest(write(path, original)));
-        String altered = Files.readString(root.resolve(path)).replace("selectedProductKeepsItsIdentityOnTheDetailPage", "unrelatedMethod");
-        hashes.put(path, EvidenceFiles.digest(write(path, altered))); write("release.json", manifest.toString());
-        Assertions.assertTrue(BundleReview.review(root, root, false).findings().stream().anyMatch(row -> row.rule().equals("RAG-IDENTITY") || row.rule().equals("RAG-SELECTION")),
+        String original = Files.readString(root.resolve("bundle/" + path));
+        hashes.put(path, EvidenceFiles.digest(write("bundle/" + path, original.replace("value='playwright'", "value='selenium'")))); write("bundle/release.json", manifest.toString());
+        Assertions.assertTrue(BundleReview.review(root, root.resolve("bundle"), false).findings().stream().anyMatch(row -> row.rule().equals("RAG-NATIVE-ENGINE")));
+        hashes.put(path, EvidenceFiles.digest(write("bundle/" + path, original)));
+        String altered = Files.readString(root.resolve("bundle/" + path)).replace("keepsIdentity", "unrelatedMethod");
+        hashes.put(path, EvidenceFiles.digest(write("bundle/" + path, altered))); write("bundle/release.json", manifest.toString());
+        Assertions.assertTrue(BundleReview.review(root, root.resolve("bundle"), false).findings().stream().anyMatch(row -> row.rule().equals("RAG-IDENTITY") || row.rule().equals("RAG-SELECTION")),
                 "Repair hint: a correctly hashed native file still needs the actual named method and matching audit.");
     }
 
-    @Test public void engineParityIgnoresGeneratedInvoicesButRejectsChangedOraclesAndPolicies() {
-        var first = JsonEvidence.read("{\"cases\":[{\"events\":[{\"kind\":\"VALIDATION\",\"title\":\"Order\",\"comparisons\":[{\"name\":\"Invoice\",\"expected\":\"INV-1\"},{\"name\":\"Total\",\"expected\":\"24.02\"}]}]}]}");
-        var second = JsonEvidence.read(first.toString().replace("INV-1", "INV-2"));
-        Assertions.assertEquals(EngineParity.signature(first), EngineParity.signature(second));
-        Assertions.assertNotEquals(EngineParity.signature(first), EngineParity.signature(JsonEvidence.read(second.toString().replace("24.02", "25.00"))));
-        Assertions.assertNotEquals(EngineParity.signature(first), EngineParity.signature(JsonEvidence.read(second.toString().replace("Order", "Different checkpoint"))));
-        var cart = JsonEvidence.read("{\"cases\":[{\"events\":[{\"exchanges\":[{\"exchange\":{\"method\":\"GET\",\"url\":\"https://api.example.invalid/carts/01m8sky3stbfd642367n679ent\"},\"comparisons\":[{\"name\":\"API order uses active cart\",\"expected\":\"01m8sky3stbfd642367n679ent\"},{\"name\":\"Independent total\",\"expected\":\"10000000000000000000000000\"}]}]}]}]}");
+    @Test public void engineParityIgnoresDeclaredIdentifiersButRejectsChangedOraclesAndPolicies() {
+        var policy = new ParityPolicy(List.of(new ParityPolicy.ValueRule("UI", "Reference", "PREFIXED_TOKEN", "REF-"), new ParityPolicy.ValueRule("API", "Record identity", "ULID", "")), List.of("records"));
+        var first = JsonEvidence.read("{\"cases\":[{\"events\":[{\"kind\":\"VALIDATION\",\"title\":\"Order\",\"comparisons\":[{\"name\":\"Reference\",\"expected\":\"REF-1\"},{\"name\":\"Total\",\"expected\":\"24.02\"}]}]}]}");
+        var second = JsonEvidence.read(first.toString().replace("REF-1", "REF-2"));
+        Assertions.assertEquals(EngineParity.signature(first, policy), EngineParity.signature(second, policy));
+        Assertions.assertNotEquals(EngineParity.signature(first, policy), EngineParity.signature(JsonEvidence.read(second.toString().replace("24.02", "25.00")), policy));
+        Assertions.assertNotEquals(EngineParity.signature(first, policy), EngineParity.signature(JsonEvidence.read(second.toString().replace("Order", "Different checkpoint")), policy));
+        var cart = JsonEvidence.read("{\"cases\":[{\"events\":[{\"exchanges\":[{\"exchange\":{\"method\":\"GET\",\"url\":\"https://api.example.invalid/records/01m8sky3stbfd642367n679ent\"},\"comparisons\":[{\"name\":\"Record identity\",\"expected\":\"01m8sky3stbfd642367n679ent\"},{\"name\":\"Independent total\",\"expected\":\"10000000000000000000000000\"}]}]}]}]}");
         var otherCart = JsonEvidence.read(cart.toString().replace("01m8sky3stbfd642367n679ent", "01M8SHN6ZA7G6K78E157HNTWYF"));
-        Assertions.assertEquals(EngineParity.signature(cart), EngineParity.signature(otherCart));
-        Assertions.assertEquals(EngineParity.signature(JsonEvidence.read(cart.toString().replace("API order uses active cart", "API cart request product"))),
-                EngineParity.signature(JsonEvidence.read(otherCart.toString().replace("API order uses active cart", "API cart request product"))));
-        Assertions.assertNotEquals(EngineParity.signature(cart), EngineParity.signature(JsonEvidence.read(otherCart.toString().replace("10000000000000000000000000", "20000000000000000000000000"))),
+        Assertions.assertEquals(EngineParity.signature(cart, policy), EngineParity.signature(otherCart, policy));
+        Assertions.assertNotEquals(EngineParity.signature(cart, policy), EngineParity.signature(JsonEvidence.read(otherCart.toString().replace("10000000000000000000000000", "20000000000000000000000000")), policy),
                 "RAG-PARITY: Repair hint: normalize only named generated identities; a numeric oracle must remain exact at every length.");
     }
 
     @Test public void uiOnlyPolicyNeverInventsApiOrWaivesMixedOrUnrelatedFailures() {
-        String catalog = "CatalogUiIT#selectedProductKeepsItsIdentityOnTheDetailPage";
+        var catalog = ReviewContract.Mode.UI_ONLY;
         var audit = JsonEvidence.read("{\"cases\":[{\"events\":[{\"kind\":\"VALIDATION\",\"comparisons\":[{\"name\":\"Heading\"}]}]}]}");
         var split = List.of("request response evidence split");
         Assertions.assertTrue(EvidencePolicy.inspect(catalog, split, audit, List.of()).isEmpty());
         Assertions.assertEquals(List.of("other violation"), EvidencePolicy.inspect(catalog,
                 List.of("request response evidence split", "other violation"), audit, List.of()));
         Assertions.assertEquals(split, EvidencePolicy.inspect(catalog, split, audit, List.of("altered comparison")));
-        String mixed = "ShopPurchaseUiIT#configuredGuestCanCompletePurchase";
+        var mixed = ReviewContract.Mode.UI_API;
         Assertions.assertTrue(EvidencePolicy.inspect(mixed, split, audit, List.of()).stream().anyMatch(row -> row.startsWith("RAG-EVIDENCE-POLICY")));
         var withApi = JsonEvidence.read(audit.toString().replace("\"kind\":\"VALIDATION\"", "\"exchanges\":[{}],\"kind\":\"VALIDATION\""));
         Assertions.assertEquals(split, EvidencePolicy.inspect(mixed, split, withApi, List.of()));
         Assertions.assertFalse(EvidencePolicy.inspect(catalog, List.of(), withApi, List.of()).isEmpty());
-        Assertions.assertFalse(EvidencePolicy.inspect("Invented#method", split, audit, List.of()).isEmpty());
+        Assertions.assertFalse(EvidencePolicy.inspect(null, split, audit, List.of()).isEmpty());
         Assertions.assertFalse(EvidencePolicy.inspect(catalog, List.of(), JsonEvidence.read("{\"cases\":[{\"events\":[{\"kind\":\"ACTION\"}]}]}"), List.of()).isEmpty());
         Assertions.assertFalse(EvidencePolicy.inspect(catalog, List.of(), JsonEvidence.read(audit.toString().replace("\"kind\":\"VALIDATION\"", "\"exchanges\":\"invalid\",\"kind\":\"VALIDATION\"")), List.of()).isEmpty());
     }
@@ -155,6 +158,13 @@ public final class RagContractTest {
         Assertions.assertNotEquals(selenium, ExecutionInputs.forEngine(inputs, "selenium"),
                 "RAG-OWNER-SCOPE: Repair hint: common selection, configuration and factory changes invalidate both engines; only an inactive implementation is independent.");
         Assertions.assertThrows(IllegalArgumentException.class, () -> ExecutionInputs.forEngine(inputs, "invented"));
+    }
+
+    private ReviewContract contract() throws Exception {
+        write("atf-example/pom.xml", "<project/>");
+        write(ReviewContract.SELECTOR, "{\"schemaVersion\":1,\"contract\":\"atf-example/governance/evidence.json\"}");
+        write("atf-example/governance/evidence.json", "{\"schemaVersion\":1,\"scenarios\":[{\"testClass\":\"org.example.alpha.CheckIT\",\"method\":\"keepsIdentity\",\"evidence\":\"UI_ONLY\"},{\"testClass\":\"org.example.beta.CheckIT\",\"method\":\"keepsIdentity\",\"evidence\":\"UI_API\"}],\"parity\":{\"expectedValues\":[],\"routeSegments\":[]},\"executionConfiguration\":[],\"supportingSources\":[]}");
+        return ReviewContract.load(root);
     }
 
     private Path write(String relative, String text) throws Exception {

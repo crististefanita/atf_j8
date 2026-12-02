@@ -8,29 +8,24 @@ import java.util.List;
 public final class EngineParity {
     private EngineParity() { }
 
-    public static List<String> signature(JsonNode audit) {
+    public static List<String> signature(JsonNode audit, ParityPolicy policy) {
         var result = new ArrayList<String>();
         for (var test : audit.path("cases")) for (var event : test.path("events")) {
             result.add(event.path("phase").asText() + '|' + event.path("kind").asText() + '|' + event.path("title").asText());
-            comparisons(result, event.path("comparisons"), "UI");
+            comparisons(result, event.path("comparisons"), "UI", policy);
             for (var network : event.path("exchanges")) {
                 var exchange = network.path("exchange");
-                result.add("API|" + exchange.path("method").asText() + '|' + exchange.path("url").asText()
-                        .replaceAll("(?i)(/(?:products|carts)/)[0-9A-HJKMNP-TV-Z]{26}(?=[/?#]|$)", "$1{generated-id}"));
-                comparisons(result, network.path("comparisons"), "API");
+                result.add("API|" + exchange.path("method").asText() + '|' + policy.url(exchange.path("url").asText()));
+                comparisons(result, network.path("comparisons"), "API", policy);
             }
         }
         return List.copyOf(result);
     }
 
-    private static void comparisons(List<String> result, JsonNode rows, String owner) {
+    private static void comparisons(List<String> result, JsonNode rows, String owner, ParityPolicy policy) {
         for (var row : rows) {
             String name = row.path("name").asText(), value = row.path("expected").asText();
-            if (name.toLowerCase(java.util.Locale.ROOT).contains("invoice")) value = value.replaceAll("INV-[A-Za-z0-9-]+", "INV-{generated}");
-            if (java.util.Set.of("API product id", "API selected product belongs to search", "API cart request product",
-                    "API cart contains configured line", "API order uses active cart").contains(name))
-                value = value.replaceAll("(?i)\\b[0-9A-HJKMNP-TV-Z]{26}\\b", "{generated-id}");
-            result.add(owner + '|' + name + '|' + value);
+            result.add(owner + '|' + name + '|' + policy.expected(owner, name, value));
         }
     }
 }

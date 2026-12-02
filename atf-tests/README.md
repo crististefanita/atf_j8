@@ -48,3 +48,5 @@ Use [Testing](../docs/Testing.md) for browser opt-in, initialization and evidenc
 </details>
 
 The ui profile selects the catalog check and all five purchase scenarios. Prepare the existing account using the [scenario contract](../docs/PracticeShop.md). The [RAG review](../docs/RAG.md) evaluates RAG and ATF quality independently of test verdicts.
+
+The [evidence contract](governance/README.md) owns review selection and UI/API rules; these do not belong in the shared RAG algorithm.

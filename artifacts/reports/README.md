@@ -15,3 +15,5 @@ its original partial rendering review. The current release qualifies Actions at
 target readability remain separate items in [feedback](../../docs/feedback/README.md).
 
 The [final review receipt](current-review.json) binds the retained manifest to native governance checks after evidence assembly. Full reactor results and controlled component reports remain in the release; this receipt does not replace them.
+
+The current review keeps review-inputs.json, documentation-parity.json and quality-review.json in this directory. Complete framework results live under verification/framework. Application reports and their original manifest remain in the release; a new review does not claim a new execution.

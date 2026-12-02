@@ -33,3 +33,15 @@ Arrows show inputs to review. Gates do not certify complete semantic understandi
 | Quality review | Cited RAG and ATF axes with explicit limits | Advisory assessment; missing evidence never becomes PASS |
 
 [Component controls](src/test/java/com/atf/rag/RagContractTest.java) exercise unsafe paths, stale citations, altered artifacts, incomplete selections and unqualified rotation.
+
+## Application policy boundary
+
+The [application contract](../atf-tests/governance/README.md) owns method identities, UI/API policies and generated-value rules. The selector is config/review-policy.json. A review pins the selector, contract and supporting sources to committed bytes; a manifest cannot nominate its own authority.
+
+| Input | Owner | Consequence of change |
+|---|---|---|
+| Executed Java, provider resources and public configuration | Application runtime | Requalify the affected engine selection |
+| Cohort, evidence modes and identifier rules | Application governance | Run component controls and issue a new review receipt |
+| Original HTML, audit and native XML | Captured execution | Preserve bytes and the original source baseline |
+
+[Policy controls](src/test/java/com/atf/rag/ReviewContractTest.java) also qualify a different application vocabulary. Default-exact comparisons remain exact unless an owned rule names their precise evidence owner and comparison label.
