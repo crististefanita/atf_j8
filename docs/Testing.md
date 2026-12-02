@@ -63,6 +63,7 @@ distinct from purchase checkpoints; the providers never replay a mutation to rep
 | Executable runtime, scenario or public settings | Owner controls and affected existing engine selections | Independent expectations and original failure causes |
 | RAG or governance algorithm | Relevant negative/repair probes and framework verification | Original application evidence, when every executable input digest still matches |
 | Documentation | Source review, structural controls and the actual paired audit | Technical facts, recipe semantics and EN/RO path correspondence |
+| Shared governance publication | Producer proof, loaded JAR, admitted scope and preserved native discovery | Local policy and historical evidence; a changed POM cannot reaccept an old execution |
 | Reporting publication | Producer proof, consumer controls and original rendered review | The exact published pair and source-authored audit values |
 
 Default verification runs components and governance. The ui profile adds the six

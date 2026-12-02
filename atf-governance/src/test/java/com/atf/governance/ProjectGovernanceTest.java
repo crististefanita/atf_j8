@@ -1,5 +1,7 @@
 package com.atf.governance;
 
+import atf.governance.ProjectScope;
+import atf.governance.maven.MavenProject;
 import com.atf.core.RunConfiguration;
 import com.atf.governance.documentation.FeedbackRules;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -17,8 +19,7 @@ public final class ProjectGovernanceTest {
         Assertions.assertTrue(Runtime.getRuntime().maxMemory() <= 512L * 1024 * 1024,
                 "JUNIT-MEMORY: Repair hint: run this gate in the configured bounded Surefire fork, not an unbounded JVM.");
     }
-    private static final List<String> MODULES = List.of("atf-core", "atf-api", "atf-ui", "atf-playwright", "atf-selenium",
-            "atf-reporting", "atf-junit", "atf-shop", "atf-rag", "atf-governance");
+    private static final List<String> MODULES = ConsumerGovernancePolicy.MODULES;
 
     @Test public void shopOwnsTheApplicationCompositionAndNoForwardingModuleRemains() throws Exception {
         Path root = RunConfiguration.findRoot();
@@ -33,11 +34,14 @@ public final class ProjectGovernanceTest {
         for (String module : MODULES) {
           for (String sourceSet : List.of("main", "test")) {
             Path java = root.resolve(module + "/src/" + sourceSet + "/java");
-            if (!Files.isDirectory(java)) continue;
+            Assertions.assertTrue(Files.isDirectory(java), "GOV-INVENTORY: Repair hint: restore required source root " + java);
+            List<String> requiredSources;
             try (var files = Files.walk(java)) {
-                for (Path file : files.filter(path -> path.toString().endsWith(".java")).toList())
-                    findings.addAll(BoundaryRules.inspect(module, root.relativize(file).toString(), Files.readString(file)));
+                requiredSources = files.filter(Files::isRegularFile).filter(file -> file.toString().endsWith(".java"))
+                        .map(file -> root.relativize(file).toString().replace('\\', '/')).toList();
             }
+            for (Path file : ProjectScope.required(root, requiredSources).files())
+                findings.addAll(BoundaryRules.inspect(module, root.relativize(file).toString(), Files.readString(file)));
           }
         }
         Assertions.assertTrue(findings.isEmpty(), findings.toString());
@@ -94,6 +98,9 @@ public final class ProjectGovernanceTest {
 
     @Test public void productionDependencyScopesAndReusableIdentitiesHaveOwnedHints() throws Exception {
         Path root = RunConfiguration.findRoot(); var findings = new java.util.ArrayList<BoundaryRules.Finding>();
+        Assertions.assertEquals(MODULES, MavenProject.read(root.resolve("pom.xml")).modules(),
+                "GOV-MODULES: Repair hint: explicitly admit every selected module in the consumer policy.");
+        ProjectScope.required(root, MODULES.stream().map(module -> module + "/pom.xml").toList());
         for (String module : MODULES) findings.addAll(MavenRules.inspect(module, Files.readString(root.resolve(module + "/pom.xml"))));
         try (var files = Files.walk(root)) {
             for (Path file : files.filter(Files::isRegularFile).filter(path -> {

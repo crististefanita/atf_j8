@@ -37,6 +37,23 @@ flowchart LR
 
 Runtime report self-checks remain in atf-reporting because ReportRun invokes them while finalizing a report. Shop money, account and order validation tests remain in atf-shop because they verify application components.
 
+## Shared library and local policy
+
+Jupiter wrappers retain native discovery. The pinned publication executes common mechanics; [consumer policy](src/main/java/com/atf/governance/ConsumerGovernancePolicy.java) declares scope, ownership and budgets.
+
+| Owner | Contract |
+|---|---|
+| Shared library | Java/XML/Markdown parsing, anchors, graph projection, structure and explicit admission |
+| Local adapters | Package identities, module graph, legend budgets, languages and stable hints |
+| Native tests | Existing identities, negative/repaired controls and loaded-JAR qualification |
+| Application runtime | Domain pages, stages and independent business expectations |
+
+Empty required scope, missing files and omitted rules are refused. The [library guide](../docs/ATF_Governance_Library.md) explains the publication boundary; [adoption controls](src/test/java/com/atf/governance/SharedGovernanceAdoptionTest.java) verify the actual loaded pair.
+
+## Acceptance boundary
+
+Retained browser evidence remains historical. Current-source acceptance stays BLOCKED until the existing application selection is requalified against changed execution owners. Library qualification, catalog checks and the EN/RO audit do not constitute a new browser execution.
+
 ## Verification
 
 <details>

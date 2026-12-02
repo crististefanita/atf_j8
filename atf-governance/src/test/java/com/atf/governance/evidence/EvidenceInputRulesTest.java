@@ -34,6 +34,8 @@ public final class EvidenceInputRulesTest {
     }
 
     @Test public void omittedInputsCannotPassEvenWhenAllRemainingDigestsAreCorrect(@TempDir Path root) throws Exception {
+        Assertions.assertTrue(EvidenceInputRules.inspect(root, Set.of(), Map.of()).stream()
+                .anyMatch(row -> row.rule().equals("REPORT-SOURCE-SCOPE") && !row.hint().isBlank()));
         write(root, "core.java", "core"); write(root, "provider.service", "provider");
         var required = Set.of("core.java", "provider.service");
         var receipt = new TreeMap<>(Map.of("core.java", EvidenceInputRules.digest(root.resolve("core.java"))));

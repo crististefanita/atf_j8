@@ -28,3 +28,7 @@ J0 owns library code, tests and [feedback](https://github.com/crististefanita/at
 
 The manifest belongs only at lib/library-provenance.json. Recorded jar/pom
 paths stay relative to the project root; relocation preserves original bytes.
+
+## Shared governance
+
+[Governance Kit](README.Governance.md) supplies portable algorithms; the [contract](../docs/ATF_Governance_Library.md) describes distribution and local acceptance.

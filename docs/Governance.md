@@ -20,6 +20,7 @@ reject an altered input and accept its actual repair.
 | DOC-DIAGRAM-SIZE | Flow diagrams explain a meaningful relationship | Use at least three named nodes and a legend for each diagram |
 | REPORT-AUDIT / REPORT-NAME | Extent evidence remains traceable from source event to retained HTML | Keep `GIVEN → WHEN → THEN → RESULT`, expected/actual values and the explicit `extent-report.html` name; repair the adapter and component proof together |
 | DOC-FENCE | Examples remain distinct from operative markup | Close code fences; literal disclosure tags cannot hide an uncollapsed recipe |
+| RETAINED-REVIEW-INTEGRITY | Retained admission and every bound file | Preserve the original document audit at its documented archive path; do not rewrite historical hashes |
 | DOC-PAIR / DOC-TRANSLATION | EN/RO document correspondence | Preserve paths, commands and link targets while translating narrative |
 | RUNNER-JUPITER / RUNNER-OWNER | One runner and a bounded lifecycle adapter | Use Jupiter annotations; keep its API in atf-junit and engines/launchers in test scope |
 | IMPORT-EXPLICIT | Visible Java dependencies | Replace wildcard imports with the types actually used |
@@ -57,7 +58,7 @@ flowchart LR
 <summary>References — implementation and negative controls</summary>
 
 [Java source rules](../atf-governance/src/main/java/com/atf/governance/BoundaryRules.java);
-[Markdown structure](../atf-governance/src/main/java/com/atf/governance/MarkdownStructureRules.java);
+[Markdown structure](../atf-governance/src/main/java/com/atf/governance/DocumentationRules.java);
 [Code probes](../atf-governance/src/test/java/com/atf/governance/JavaGovernanceTest.java);
 [Document probes](../atf-governance/src/test/java/com/atf/governance/DocumentationRulesTest.java).
 
@@ -164,7 +165,8 @@ The source scanner also checks English comments outside data literals.
 
 ```powershell
 mvn -B -ntp -pl atf-governance -am verify
-java -cp atf-governance/target/classes com.atf.governance.TranslationRules '<english-root>' '<romanian-root>'
+$governanceClasspath = "atf-governance/target/classes$([IO.Path]::PathSeparator)lib/*"
+java -cp $governanceClasspath com.atf.governance.TranslationRules '<english-root>' '<romanian-root>'
 ```
 
 Use existing source roots for the two editions. The pair audit rejects missing
@@ -189,3 +191,14 @@ Historical evidence is checked against pinned Git blobs without being relabeled 
 [Diagram support rules](../atf-governance/src/main/java/com/atf/governance/documentation/DiagramSupportRules.java) and [refusal/repair probes](../atf-governance/src/test/java/com/atf/governance/documentation/DiagramSupportRulesTest.java) reject borrowed legends, paragraph padding, hidden examples and oversized items. Findings identify the document, rule, repair and recheck command.
 
 REPORT-HISTORICAL-BASELINE checks declared inputs against pinned Git objects, including after live paths move. It neither rewrites captured evidence nor turns historical execution into current acceptance.
+
+## Shared-library admission
+
+The [governance module](../atf-governance/README.md) retains local policy and Jupiter identities. Common mechanics come from the pinned pair; parser implementations are not copied into the consumer.
+
+- `GOV-ROOT` / `GOV-INVENTORY-EMPTY` / `GOV-SCOPE` refuse empty, missing or noncanonical required scope.
+- `GOV-COVERAGE-MISSING` refuses required shared rules that were not executed.
+- `GOV-ORIGIN` and `GOV-NATIVE-DISCOVERY` require the actual JAR and every prior native identity.
+- Budgets remain local: 2–5 legend bullets, 200 characters each, 500-character prose and one 128–512 MiB fork.
+
+Original browser evidence is not re-signed. Historical integrity remains separate from the current-acceptance refusal caused by root-POM drift. Shared component qualification and the paired audit are current evidence with their own scope.

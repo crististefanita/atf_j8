@@ -140,3 +140,7 @@ reviewing tests and documentation.
 
 The [local library catalog](lib/README.md) binds coordinates, bytes and provenance.
 ATF adds its own adapters; it consumes the renderer without a source fork.
+
+## Reusable governance
+
+The [library contract](docs/ATF_Governance_Library.md) and [integration guide](lib/README.Governance.md) separate shared rules from local policies. Project JUnit wrappers retain selection, negative fixtures and additional requirements.
