@@ -52,7 +52,7 @@ Domeniul obligatoriu gol, fișierele lipsă și regulile omise sunt refuzate. [G
 
 ## Limita acceptanței
 
-Dovezile de browser păstrate rămân istorice. Acceptarea sursei actuale rămâne BLOCKED până la recalificarea selecției existente a aplicației față de sursele de execuție schimbate. Calificarea bibliotecii, verificările catalogului și auditul EN/RO nu constituie o nouă execuție în browser.
+Acceptarea sursei actuale cere execuția nouă a selecției existente, dovezi native legate de surse și revizie reală a randării. Lotul final este admis separat de verificările bibliotecii și documentației. Rapoartele istorice rămân externe și nu înlocuiesc calificarea actuală.
 
 ## Verificare
 

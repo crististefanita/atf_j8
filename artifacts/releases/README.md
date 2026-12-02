@@ -4,7 +4,7 @@ Aici este publicat exact un singur lot acceptat. El conține aceleași șase sce
 
 | Release | Calificare |
 |---|---|
-| [20261202-143825-source-readability](20261202-143825-source-readability/README.md) | Selecție istorică în așteptarea înlocuirii cu actuala calificare finală |
+| [20261202-175848-final](20261202-175848-final/README.md) | Calificarea finală actuală: șase scenarii existente pe motor |
 
 Rapoartele vechi, XML-ul nativ, auditurile, capturile și recipisele de guvernanță rămân într-un director extern explicit de dovezi. Un candidat înlocuiește acest lot doar după admiterea surselor, rezultatelor native, semanticii și randării.
 
