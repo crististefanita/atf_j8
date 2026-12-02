@@ -1,12 +1,11 @@
-# Accepted Extent releases
+# Final Extent release
 
-Each dated folder preserves the six original reports for each engine. Reports remain tied to the source actually executed; this catalog does not relabel historical runs.
+Exactly one accepted cohort is published here. It contains the same six application scenarios on Playwright and Selenium; the folder identifier records the original UTC capture time.
 
-| Cohort | Scope |
+| Release | Qualification |
 |---|---|
-| [20261202-143825-source-readability](20261202-143825-source-readability/README.md) | Current retained selection: six scenarios per engine |
-| [20261202-113708-shop-owned](20261202-113708-shop-owned/README.md) | Previous retained selection: six scenarios per engine |
+| [20261202-143825-source-readability](20261202-143825-source-readability/README.md) | Historical selection pending replacement by the current final qualification |
 
-Keep the latest two accepted cohorts. Preserve auxiliary proof outside the project before retiring a cohort. [Catalog ownership](../README.md) defines the file boundary.
+Older reports, native XML, audits, captures and governance receipts stay in an explicit external evidence directory. A candidate replaces this cohort only after source, native, semantic and rendered admission.
 
-Use YYYYMMDD-HHMMSS-topic identifiers in UTC, taken from the original capture time. This orders same-day cohorts without a separate index file.
+[Catalog ownership](../README.md) defines the allowed files. Naming uses YYYYMMDD-HHMMSS-topic, so the retained capture remains identifiable without an in-project index file.

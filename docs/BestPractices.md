@@ -123,3 +123,17 @@ The [application contract](PracticeShop.md) and [RAG process](RAG.md) define con
 For reports, measure opened content in the actual viewport and retain its source inventory. A refusal must identify the exact rule, file, owner and recheck command. A negative control must reject its intended defect and accept a real repair; an unrelated failure is not proof.
 
 The [documentation map](README.md) routes each guide to its owner. Legend checks enforce a bounded reading structure; authors still verify that each bullet explains the actual diagram and its live source.
+
+## Business intent and OOP boundaries
+
+| Owner | Contract | Independent proof |
+|---|---|---|
+| JUnit scenario | One named business proposition, independent of engine | Frozen six-method selection and native identity |
+| ShopJourney and stages | Compose account, catalog and checkout responsibilities | Repeated preparation and scenario substitution are rejected before browser actions |
+| Pages and neutral UI | Return observations through the selected port | Provider and UI component controls |
+| Domain validation | Decide independent money, product and invoice expectations | Negative order and evidence controls |
+| Reporting adapter | Preserve authored actions and comparisons | Original HTML/audit reconciliation and actual TAB MCP review |
+
+[Journey component controls](../atf-shop/src/test/java/com/atf/shop/flow/ShopJourneyTest.java) check the existing object lifecycle without a browser. [Shared purchase intent](../atf-shop/src/test/java/com/atf/shop/ui/ShopPurchaseUiIT.java) remains small because pages, stages and domain rules own the details.
+
+Keep each invocation's mutable journey private to that invocation. Do not repair a failure by changing expected values, replacing a prepared scenario or repeating a mutation. Report mechanics never decide business acceptance.

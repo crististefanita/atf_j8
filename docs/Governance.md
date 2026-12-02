@@ -184,7 +184,7 @@ paths and prints actionable findings; it does not regenerate translations.
 | RAG-SOURCE / RAG-STALE | Complete source and configuration inventory | Requalify changed sources; do not merely replace digests |
 | RAG-NATIVE / RAG-IDENTITY | Named method, engine and outcome | Retain actual selection XML; a count cannot replace identity |
 | RAG-HTML / REPORT-VALUES | Original cells and checkpoint ownership | Restore source-authored expected/actual evidence and PNG |
-| RAG-RETENTION | Latest two verified releases | Verify candidates before cleanup; preserve failures separately |
+| RAG-RETENTION | Single final verified releases | Verify candidates before cleanup; preserve failures separately |
 
 Historical evidence is checked against pinned Git blobs without being relabeled as current acceptance. The [RAG process](RAG.md) separately requires semantic and visual review.
 

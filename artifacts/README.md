@@ -1,6 +1,6 @@
 # Extent report catalog
 
-Only accepted original Extent HTML and reading guides are published here. [Releases](releases/README.md) groups the existing six scenarios by engine and retains the latest two accepted cohorts.
+Only accepted original Extent HTML and reading guides are published here. [Releases](releases/README.md) groups the existing six scenarios by engine and publishes one accepted final cohort.
 
 ```mermaid
 flowchart LR
@@ -28,7 +28,7 @@ flowchart LR
 
 | Location | Content | Lifecycle |
 |---|---|---|
-| releases/date-topic/engine/scenario/extent-report.html | Original application report | Latest two accepted cohorts |
+| releases/date-topic/engine/scenario/extent-report.html | Original application report | One accepted final cohort |
 | target/atf-reports | Local raw reports and audit files | Ignored build output; never automatic acceptance |
 | External evidence directory | Original audit, native XML, manifests and review receipts | Preserve before cleanup; not part of this catalog |
 

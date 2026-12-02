@@ -37,7 +37,7 @@ flowchart LR
 | Execute | Same existing JUnit selection on both engines | Original native outcomes; no invented tests or emulator |
 | Audit | Original Extent, audit JSON and XML | Exact method, engine, comparisons, screenshots and browser API ownership |
 | Render | Original report in TAB MCP at 1100 px | Open disclosures; reconcile all rows and six Actions columns without clipping |
-| Retain | Accepted HTML and preserved external proof | Latest two readable cohorts; failures remain diagnostics |
+| Retain | Accepted HTML and preserved external proof | One readable final cohort; failures remain diagnostics |
 
 ## Physical evidence boundary
 

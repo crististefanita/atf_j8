@@ -51,7 +51,7 @@ flowchart LR
 <details>
 <summary>References — source and review scope</summary>
 
-[Application scenario](atf-shop/src/test/java/com/atf/shop/ui/CatalogUiIT.java); [Jupiter lifecycle](atf-junit/src/main/java/com/atf/junit/UiTestExtension.java).
+[Application scenario](atf-shop/src/test/java/com/atf/shop/ui/ShopPurchaseUiIT.java); [Jupiter lifecycle](atf-junit/src/main/java/com/atf/junit/UiTestExtension.java).
 
 </details>
 

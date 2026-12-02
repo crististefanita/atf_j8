@@ -16,10 +16,11 @@ public final class EvidenceAdmissionTest {
         write("owned.txt", "bytes");
         for (String path : List.of("../owned.txt", "/owned.txt", "C:/owned.txt", "./owned.txt", "missing.txt", "a\\b", "a//b"))
             Assertions.assertThrows(IllegalArgumentException.class, () -> EvidenceFiles.resolve(root, path));
+        Assertions.assertThrows(IllegalArgumentException.class, () -> ReleasePolicy.retain(List.of()));
         var old = new ReleasePolicy.Release("release-old", "2026-01-01T00:00:00Z", true);
         var mid = new ReleasePolicy.Release("release-mid", "2026-02-01T00:00:00Z", true);
         var latest = new ReleasePolicy.Release("release-new", "2026-03-01T00:00:00Z", true);
-        Assertions.assertEquals(List.of("release-new", "release-mid"), ReleasePolicy.retain(List.of(mid, latest, old)));
+        Assertions.assertEquals(List.of("release-new"), ReleasePolicy.retain(List.of(mid, latest, old)));
         Assertions.assertThrows(IllegalArgumentException.class, () -> ReleasePolicy.retain(List.of(old, old)));
         Assertions.assertThrows(IllegalArgumentException.class, () -> ReleasePolicy.retain(List.of(new ReleasePolicy.Release("release-bad", old.capturedAt(), false))));
     }
