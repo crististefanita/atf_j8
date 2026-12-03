@@ -13,24 +13,39 @@ public final class ShopJourney {
     private ShopEvidence evidence;
     private ShopScenario prepared;
 
-    public ShopJourney(UiActions ui, URI baseUrl, ShopSettings settings) { this.ui = ui; this.baseUrl = baseUrl; this.settings = settings; }
+    public ShopJourney(UiActions ui, URI baseUrl, ShopSettings settings) {
+        this.ui = ui;
+        this.baseUrl = baseUrl;
+        this.settings = settings;
+    }
 
     public void prepare(ShopScenario scenario) {
-        if (prepared != null) throw new IllegalStateException("A Shop journey cannot be prepared twice");
+        if (prepared != null) {
+            throw new IllegalStateException("A Shop journey cannot be prepared twice");
+        }
         evidence = new ShopEvidence(ui, scenario.unified());
         // Passive browser observations also settle application-owned address lookup for UI-only flows.
         ui.captureTraffic(settings.api());
-        if (scenario.authenticated()) new AccountStage(ui, settings, evidence, baseUrl).prepare(scenario);
+        if (scenario.authenticated()) {
+            new AccountStage(ui, settings, evidence, baseUrl).prepare(scenario);
+        }
         prepared = scenario;
     }
 
     public void purchase(ShopScenario scenario) {
-        if (prepared == null) prepare(scenario);
-        if (prepared != scenario) throw new IllegalStateException("Prepared scenario does not match the purchase policy");
+        if (prepared == null) {
+            prepare(scenario);
+        }
+        if (prepared != scenario) {
+            throw new IllegalStateException("Prepared scenario does not match the purchase policy");
+        }
         try {
             var product = new CatalogStage(ui, evidence, settings, scenario.api()).prepare(baseUrl);
             new CheckoutStage(ui, settings, evidence, scenario, product).complete();
             evidence.finish();
-        } catch (RuntimeException | AssertionError failure) { evidence.interrupted(failure); throw failure; }
+        } catch (RuntimeException | AssertionError failure) {
+            evidence.interrupted(failure);
+            throw failure;
+        }
     }
 }

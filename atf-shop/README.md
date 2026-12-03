@@ -51,6 +51,8 @@ Default verification runs the module's component controls. The ui profile adds
 the existing six real application scenarios. New-account registration and
 existing-account sign-in happen in SETUP, before purchase checkpoints.
 
+For style changes, apply the published Checkstyle profile to both Shop Java source sets. Preserve the original XML and confirm that the shared reader covered the complete inventory. Rerun the Shop component suite. [Quality profile and evidence](../docs/ATF_Governance_Library.md)
+
 <details>
 <summary>Owner checks and existing engine selections</summary>
 

@@ -20,11 +20,17 @@ public final class ShopApiRules {
     }
 
     public static NetworkValidation search(NetworkExchange search, String name, String id) {
-        var rows = response(search, 200); var request = search.requestJson().isBlank() ? JsonEvidence.object() : JsonEvidence.read(search.requestJson());
+        var rows = response(search, 200);
+        var request = search.requestJson().isBlank() ? JsonEvidence.object() : JsonEvidence.read(search.requestJson());
         String query = request.path("q").asText(query(search, "q"));
         rows.add(Comparison.text("API search query", name, query));
-        var products = JsonEvidence.read(search.responseJson()).path("data"); boolean found = false;
-        for (var product : products) if (product.path("id").asText().equals(id) && product.path("name").asText().equals(name)) found = true;
+        var products = JsonEvidence.read(search.responseJson()).path("data");
+        boolean found = false;
+        for (var product : products) {
+            if (product.path("id").asText().equals(id) && product.path("name").asText().equals(name)) {
+                found = true;
+            }
+        }
         rows.add(new Comparison("API selected product belongs to search", name + " / " + id, found ? name + " / " + id : "missing from search result", found));
         return new NetworkValidation(search, rows);
     }
@@ -37,14 +43,16 @@ public final class ShopApiRules {
     }
 
     public static NetworkValidation login(NetworkExchange exchange) {
-        var rows = response(exchange, 200); var body = JsonEvidence.read(exchange.responseJson());
+        var rows = response(exchange, 200);
+        var body = JsonEvidence.read(exchange.responseJson());
         boolean token = List.of("access_token", "accessToken", "token").stream().anyMatch(key -> body.path(key).asText().equals("[redacted]"));
         rows.add(new Comparison("API login token", "present token, value redacted", token ? "present token, value redacted" : "token unavailable", token));
         return new NetworkValidation(exchange, rows);
     }
 
     public static NetworkValidation cartAddition(NetworkExchange exchange, String productId, int quantity) {
-        var rows = response(exchange, 200); var body = JsonEvidence.read(exchange.requestJson());
+        var rows = response(exchange, 200);
+        var body = JsonEvidence.read(exchange.requestJson());
         rows.add(Comparison.text("API cart request product", productId, body.path("product_id").asText()));
         rows.add(new Comparison("API cart request quantity", Integer.toString(quantity), body.path("quantity").asText(),
                 body.path("quantity").isIntegralNumber() && body.path("quantity").asInt() == quantity));
@@ -52,10 +60,15 @@ public final class ShopApiRules {
     }
 
     public static NetworkValidation cartState(NetworkExchange exchange, String productId, int quantity) {
-        var rows = response(exchange, 200); var items = JsonEvidence.read(exchange.responseJson()).path("cart_items");
+        var rows = response(exchange, 200);
+        var items = JsonEvidence.read(exchange.responseJson()).path("cart_items");
         boolean found = false;
-        for (var item : items) if (item.path("product_id").asText().equals(productId) && item.path("quantity").isIntegralNumber()
-                && item.path("quantity").asInt() == quantity) found = true;
+        for (var item : items) {
+            if (item.path("product_id").asText().equals(productId) && item.path("quantity").isIntegralNumber()
+                    && item.path("quantity").asInt() == quantity) {
+                found = true;
+            }
+        }
         rows.add(new Comparison("API cart contains configured line", productId + " quantity=" + quantity,
                 found ? productId + " quantity=" + quantity : "matching line absent", found));
         return new NetworkValidation(exchange, rows);
@@ -70,7 +83,8 @@ public final class ShopApiRules {
     }
 
     public static NetworkValidation order(NetworkExchange exchange, String confirmation, OrderExpectation expected, String cartId) {
-        var rows = response(exchange, 0); var body = JsonEvidence.read(exchange.responseJson());
+        var rows = response(exchange, 0);
+        var body = JsonEvidence.read(exchange.responseJson());
         rows.add(Comparison.nonBlank("API order id", body.path("id").asText()));
         rows.add(Comparison.nonBlank("API invoice number", body.path("invoice_number").asText()));
         rows.add(Comparison.text("UI/API invoice correlation", body.path("invoice_number").asText(), OrderExpectation.invoice(confirmation)));
@@ -89,10 +103,14 @@ public final class ShopApiRules {
     }
 
     private static String query(NetworkExchange exchange, String key) {
-        if (exchange.url().getRawQuery() == null) return "";
+        if (exchange.url().getRawQuery() == null) {
+            return "";
+        }
         for (String part : exchange.url().getRawQuery().split("&")) {
             String[] pair = part.split("=", 2);
-            if (pair.length == 2 && pair[0].equals(key)) return java.net.URLDecoder.decode(pair[1], java.nio.charset.StandardCharsets.UTF_8);
+            if (pair.length == 2 && pair[0].equals(key)) {
+                return java.net.URLDecoder.decode(pair[1], java.nio.charset.StandardCharsets.UTF_8);
+            }
         }
         return "";
     }
