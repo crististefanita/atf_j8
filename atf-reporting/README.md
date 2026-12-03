@@ -1,6 +1,6 @@
 # Reporting adapter
 
-ATF maps neutral events into the published Reporting API. It supplies full comparisons, measured evidence and original failures; the shared library owns Extent and every asset. Each retained file is named `extent-report.html` so the audit artifact is recognisable without inspecting a generic index file.
+The adapter sends actions, expected and observed values, and original failures to the published Reporting API. The producer owns the Extent renderer, styles and interaction. The consumer keeps each original as `extent-report.html` and verifies that the input evidence reaches the report. [Reporting publication](../lib/README.md)
 
 `ReportRun.REPORT_FILE_NAME` is the consumer source of truth for the filename;
 `config/atf.yaml` records the same value as the reviewable external contract. A change

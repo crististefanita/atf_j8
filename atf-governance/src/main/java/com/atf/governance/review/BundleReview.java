@@ -222,7 +222,7 @@ public final class BundleReview {
                         "Match ui.engine exactly once in the original suite properties for " + engine + ".");
 
             if (!suite.counterText().get("tests").equals("1")) {
-                add(findings, "RAG-NATIVE", relative, "Retain exactly one named native method per invocation bundle.");
+                add(findings, "RAG-NATIVE", relative, "Retain exactly one direct testcase and its original count per invocation bundle.");
                 return false;
             }
             boolean zeroCounters = List.of("failures", "errors", "skipped").stream()
@@ -232,7 +232,7 @@ public final class BundleReview {
             return true;
         } catch (NativeXmlReports.InvalidReport invalid) {
             String rule = invalid.code().equals("REPORT-XML") ? "RAG-EVIDENCE-INVALID" : "RAG-NATIVE";
-            add(findings, rule, relative, "Restore the original native XML for " + identity + ". " + invalid.getMessage());
+            add(findings, rule, relative, "Restore the original native XML with one direct testcase for " + identity + ". " + invalid.getMessage());
             return false;
         }
     }

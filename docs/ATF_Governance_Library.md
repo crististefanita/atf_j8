@@ -80,6 +80,8 @@ Run the local wrappers for current consumer qualification. Historical receipts r
 
 For static analyzer reviews, retain the original XML, pinned tool version and selected source files. The [shared analyzer reader](https://github.com/crististefanita/atf_j0/blob/351f868a1e9012f9b95937858230c6f24c259209/atf-governance-kit/src/main/java/atf/governance/reports/NativeAnalyzerReports.java) admits native reports against the declared scope. The consumer reviews the actionable findings and records repairs in feedback.
 
+The optional published Node reader cross-checks Surefire identities and numerical results. The Java admission gate verifies direct suite ownership, exact counter text and browser engine evidence. Record the tool version, report scope and result when using the independent check. [Producer tool contract](https://github.com/crististefanita/atf_j0/blob/db44704c/atf-governance-kit/toolkit/README.md)
+
 <details>
 <summary><strong>Commands — Maven preparation</strong></summary>
 

@@ -16,24 +16,47 @@ public final class QualityReview {
     public static List<String> inspect(Path root, JsonNode review) throws Exception {
         var findings = new ArrayList<String>(); var observed = new HashSet<String>();
         if (!review.path("mode").asText().equals("ADVISORY")) findings.add("RAG-QUALITY: Repair hint: keep quality judgments separate from native verdicts.");
-        for (var axis : review.path("axes")) {
+        var axes = review.path("axes");
+        if (!axes.isArray()) {
+            findings.add("RAG-QUALITY: Repair hint: provide the required axes as a JSON array.");
+            return List.copyOf(findings);
+        }
+        for (var axis : axes) {
             String id = axis.path("id").asText(); observed.add(id);
             String family = List.of("retrieval", "admission", "semantic-calibration").contains(id) ? "RAG" : "ATF";
+            var score = axis.path("score");
+            var citations = axis.path("citations");
             if (!axis.path("family").asText().equals(family) || !List.of("PASS", "PARTIAL", "BLOCKED", "NOT_RUN").contains(axis.path("status").asText())
-                    || axis.path("score").asInt() < 1 || axis.path("score").asInt() > 100
-                    || axis.path("rationale").asText().isBlank() || axis.path("limits").asText().isBlank() || axis.path("citations").isEmpty())
-                findings.add("RAG-QUALITY: Repair hint: provide family, status, 1..100 judgment, rationale, limits and citations for " + id);
-            for (var citation : axis.path("citations")) {
+                    || !positiveInteger(score) || score.intValue() > 100
+                    || !nonblankText(axis.path("rationale")) || !nonblankText(axis.path("limits"))
+                    || !citations.isArray() || citations.isEmpty())
+                findings.add("RAG-QUALITY: Repair hint: provide family, status, an integer score from 1 to 100, rationale, limits and a citation array for " + id);
+            if (!citations.isArray()) continue;
+            for (var citation : citations) {
+                var first = citation.path("firstLine");
+                var last = citation.path("lastLine");
+                String hint = "RAG-CITATION: Repair hint: cite exact current source bytes and a real integer line range for " + id;
+                if (!positiveInteger(first) || !positiveInteger(last) || last.intValue() < first.intValue()) {
+                    findings.add(hint);
+                    continue;
+                }
                 Path file = EvidenceFiles.resolve(root, citation.path("path").asText());
                 long lines;
                 try (var source = java.nio.file.Files.lines(file)) { lines = source.count(); }
-                if (!CanonicalFiles.digest(file).equals(citation.path("sha256").asText()) || citation.path("firstLine").asInt() < 1
-                        || citation.path("lastLine").asInt() < citation.path("firstLine").asInt() || citation.path("lastLine").asInt() > lines)
-                    findings.add("RAG-CITATION: Repair hint: cite exact current source bytes and a real line range for " + id);
+                if (!CanonicalFiles.digest(file).equals(citation.path("sha256").asText()) || last.intValue() > lines)
+                    findings.add(hint);
             }
         }
-        if (!observed.equals(AXES) || review.path("axes").size() != AXES.size())
+        if (!observed.equals(AXES) || axes.size() != AXES.size())
             findings.add("RAG-QUALITY: Repair hint: evaluate all distinct RAG and ATF axes without duplicate or invented dimensions.");
         return List.copyOf(findings);
+    }
+
+    private static boolean positiveInteger(JsonNode value) {
+        return value.isIntegralNumber() && value.canConvertToInt() && value.intValue() > 0;
+    }
+
+    private static boolean nonblankText(JsonNode value) {
+        return value.isTextual() && !value.textValue().isBlank();
     }
 }
