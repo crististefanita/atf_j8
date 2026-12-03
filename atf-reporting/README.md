@@ -1,6 +1,6 @@
-# Reporting adapter
+# Adaptor de raportare
 
-ATF mapează evenimentele neutre în API-ul Reporting publicat. Furnizează comparații complete, dovezi măsurate și eșecurile originale; biblioteca partajată deține Extent și toate resursele. Fiecare fișier păstrat se numește `extent-report.html`, astfel încât artefactul de audit este recognoscibil fără inspectarea unui index generic.
+Adaptorul trimite acțiunile, valorile așteptate și observate și eșecurile originale către API-ul Reporting publicat. Producătorul întreține motorul de randare Extent, stilurile și interacțiunile. Consumatorul păstrează fiecare raport original ca `extent-report.html` și verifică dacă dovezile transmise apar în raport. [Publicația Reporting](../lib/README.md)
 
 `ReportRun.REPORT_FILE_NAME` este sursa de adevăr a consumatorului pentru nume;
 `config/atf.yaml` consemnează aceeași valoare ca un contract extern revizuibil. Orice

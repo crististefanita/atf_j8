@@ -63,6 +63,10 @@ Capturile istorice își păstrează commitul sursă și amprentele originale. R
 
 Notează PASS, PARTIAL, BLOCKED sau NOT_RUN cu citări și limite. Evaluările opționale 1–100 aparțin dovezilor externe de revizie; lucrul rămas aparține [feedback-ului](feedback/README.md).
 
+Folosește numere întregi JSON pentru note și liniile citate. Fiecare axă conține o listă nevidă de citări, o justificare și o limită. Fiecare citare leagă amprenta fișierului de un interval inclusiv de linii.
+
+Suita Surefire originală deține rezultatul testului. Admiterea cere un singur element `testcase` cu numele așteptat, direct sub suită, și motorul selectat în proprietățile suitei.
+
 Paritatea normalizează doar identitățile generate numite de politică. Totalurile, cantitățile și valorile de business rămân exacte. Excepția exclusiv UI nu scutește niciodată comparații lipsă fără legătură și nu permite dovezi API într-un caz exclusiv UI.
 
 Admiterea randării cere geometrie numerică reală, toate cele șase coloane, zero celule decupate și acoperirea completă a acțiunilor. O captură sau un șir CSS nu furnizează singure dovada. Constatările păstrează regula, proprietarul, indicația de remediere și comanda de reverificare.

@@ -91,15 +91,38 @@ public final class EvidenceAdmissionTest {
 
     @Test public void scoresCannotReplaceMissingOrStaleCitations() throws Exception {
         var review = JsonEvidence.object().put("mode", "ADVISORY");
-        var axis = review.putArray("axes").addObject().put("id", "retrieval").put("family", "RAG")
+        var axes = review.putArray("axes");
+        var axis = axes.addObject().put("id", "retrieval").put("family", "RAG")
                 .put("status", "PASS").put("score", 100).put("rationale", "Review").put("limits", "Lexical only");
         Path source = write("source.java", "class Source {}\n");
-        axis.putArray("citations").addObject().put("path", "source.java").put("sha256", CanonicalFiles.digest(source)).put("firstLine", 1).put("lastLine", 1);
+        var citations = axis.putArray("citations");
+        var citation = citations.addObject().put("path", "source.java").put("sha256", CanonicalFiles.digest(source))
+                .put("firstLine", 1).put("lastLine", 1);
         Assertions.assertTrue(QualityReview.inspect(root, review).stream().anyMatch(row -> row.startsWith("RAG-QUALITY")));
+        for (String id : List.of("admission", "semantic-calibration")) axes.add(axis.deepCopy().put("id", id));
+        for (String id : List.of("auditability", "portability", "stability", "readability"))
+            axes.add(axis.deepCopy().put("id", id).put("family", "ATF"));
+        Assertions.assertTrue(QualityReview.inspect(root, review).isEmpty());
+
+        for (String score : List.of("true", "\"98\"", "99.5", "4294967395", "101")) {
+            axis.set("score", JsonEvidence.read(score));
+            Assertions.assertTrue(QualityReview.inspect(root, review).stream()
+                    .anyMatch(row -> row.startsWith("RAG-QUALITY") && row.contains("integer score")), score);
+        }
+        axis.put("score", 100);
+        for (String line : List.of("true", "\"1\"", "1.5", "4294967297", "2")) {
+            citation.set("lastLine", JsonEvidence.read(line));
+            Assertions.assertTrue(QualityReview.inspect(root, review).stream().anyMatch(row -> row.startsWith("RAG-CITATION")), line);
+        }
+        citation.put("lastLine", 1);
+        axis.set("citations", JsonEvidence.object().set("reference", citation));
+        Assertions.assertTrue(QualityReview.inspect(root, review).stream()
+                .anyMatch(row -> row.startsWith("RAG-QUALITY") && row.contains("citation array")));
+        axis.set("citations", citations);
         write("source.java", "class Revised {}\n");
         Assertions.assertTrue(QualityReview.inspect(root, review).stream().anyMatch(row -> row.startsWith("RAG-CITATION")));
-        axis.put("score", 101);
-        Assertions.assertTrue(QualityReview.inspect(root, review).stream().anyMatch(row -> row.startsWith("RAG-QUALITY")));
+        write("source.java", "class Source {}\n");
+        Assertions.assertTrue(QualityReview.inspect(root, review).isEmpty());
     }
 
     @Test public void namedSelectionIsAdmittedThenRejectsAnUnrelatedNativeMethod() throws Exception {
@@ -156,6 +179,16 @@ public final class EvidenceAdmissionTest {
         Assertions.assertEquals("BLOCKED", unsuccessful.status(), "Repair hint: a consistent native failure still blocks admission.");
         Assertions.assertTrue(unsuccessful.findings().stream()
                 .anyMatch(row -> row.rule().equals("RAG-NATIVE") && row.path().equals(path)));
+        String nestedCase = original.replace("<testcase ", "<system-out><testcase ")
+                .replace("/></testsuite>", "/></system-out></testsuite>");
+        hashes.put(path, CanonicalFiles.digest(write("bundle/" + path, nestedCase)));
+        write("bundle/release.json", manifest.toString());
+        var nested = BundleReview.review(root, root.resolve("bundle"), false);
+        Assertions.assertEquals("BLOCKED", nested.status(),
+                "Repair hint: diagnostic output cannot supply the native testcase.");
+        Assertions.assertTrue(nested.findings().stream().anyMatch(row -> row.rule().equals("RAG-NATIVE")
+                        && row.path().equals(path) && row.hint().contains("direct testcase")),
+                nested.findings()::toString);
         String misplaced = original.replace("<properties>", "<system-out><properties>")
                 .replace("</properties>", "</properties></system-out>");
         String duplicateEngine = original.replace("</properties>", "<property name='ui.engine' value='playwright'/></properties>");
@@ -175,11 +208,13 @@ public final class EvidenceAdmissionTest {
                             row.rule().equals(entry.getValue()) && row.path().equals(path) && !row.hint().isBlank()),
                     () -> "Repair hint: require one suite-owned engine and exact native counters: " + rejected.findings());
         }
-        hashes.put(path, CanonicalFiles.digest(write("bundle/" + path, original)));
-        String altered = Files.readString(root.resolve("bundle/" + path)).replace("keepsIdentity", "unrelatedMethod");
+        String altered = original.replace("keepsIdentity", "unrelatedMethod");
         hashes.put(path, CanonicalFiles.digest(write("bundle/" + path, altered))); write("bundle/release.json", manifest.toString());
-        Assertions.assertTrue(BundleReview.review(root, root.resolve("bundle"), false).findings().stream().anyMatch(row -> row.rule().equals("RAG-IDENTITY") || row.rule().equals("RAG-SELECTION")),
-                "Repair hint: a correctly hashed native file still needs the actual named method and matching audit.");
+        var wrongMethod = BundleReview.review(root, root.resolve("bundle"), false);
+        Assertions.assertEquals("BLOCKED", wrongMethod.status());
+        Assertions.assertTrue(wrongMethod.findings().stream().anyMatch(row -> row.rule().equals("RAG-NATIVE")
+                        && row.path().equals(path) && row.hint().contains("REPORT-NATIVE-TESTS")),
+                wrongMethod.findings()::toString);
         String external = "<!DOCTYPE testsuite SYSTEM 'file:///unowned-native-evidence'>" + original;
         hashes.put(path, CanonicalFiles.digest(write("bundle/" + path, external))); write("bundle/release.json", manifest.toString());
         Assertions.assertTrue(BundleReview.review(root, root.resolve("bundle"), false).findings().stream()

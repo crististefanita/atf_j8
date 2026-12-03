@@ -80,6 +80,8 @@ Rulează adaptoarele JUnit locale pentru calificarea versiunii curente. Dovezile
 
 Pentru reviziile de analiză statică, păstrează XML-ul original, versiunea fixată a instrumentului și fișierele sursă selectate. [Cititorul comun al rapoartelor](https://github.com/crististefanita/atf_j0/blob/351f868a1e9012f9b95937858230c6f24c259209/atf-governance-kit/src/main/java/atf/governance/reports/NativeAnalyzerReports.java) admite rapoartele native față de domeniul declarat. Consumatorul analizează constatările aplicabile și consemnează remedierile în feedback.
 
+Cititorul Node publicat opțional verifică independent identitățile Surefire și rezultatele numerice. Admiterea Java verifică apartenența directă la suită, forma exactă a contoarelor și dovada motorului. Consemnează versiunea instrumentului, domeniul și rezultatul verificării. [Contractul instrumentelor](https://github.com/crististefanita/atf_j0/blob/db44704c/atf-governance-kit/toolkit/README.md)
+
 <details>
 <summary><strong>Comenzi — pregătire Maven</strong></summary>
 
