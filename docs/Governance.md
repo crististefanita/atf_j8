@@ -151,7 +151,7 @@ Pure source policies: [input inventory](../atf-governance/src/main/java/com/atf/
 and [edition parity](../atf-governance/src/main/java/com/atf/governance/TranslationRules.java).
 
 [Local anchors](../atf-governance/src/main/java/com/atf/governance/DocumentationRules.java)
-and [feedback rules](../atf-governance/src/main/java/com/atf/governance/documentation/FeedbackRules.java)
+and the [shared check with the local feedback profile](../atf-governance/src/main/java/com/atf/governance/GovernanceProfiles.java)
 complete the document guards without adding browser scenarios.
 
 ## Translation and language limits

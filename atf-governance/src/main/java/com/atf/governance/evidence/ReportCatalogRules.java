@@ -22,7 +22,7 @@ public final class ReportCatalogRules {
         return releases.getLast();
     }
 
-    public static List<BoundaryRules.Finding> inspect(Path root, Set<String> scenarios) throws Exception {
+    public static List<BoundaryRules.Finding> inspect(Path root) throws Exception {
         var findings = new ArrayList<BoundaryRules.Finding>();
         var releases = releases(root); var expected = new HashSet<String>();
         expected.add("README.md"); expected.add("releases/README.md");

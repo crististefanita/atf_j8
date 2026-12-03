@@ -1,5 +1,6 @@
 package com.atf.governance.review;
 
+import atf.governance.evidence.CanonicalFiles;
 import com.atf.api.JsonEvidence;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -15,7 +16,7 @@ public final class SourceInputReviewTest {
 
     @Test public void exactOwnedInventoryUsesCurrentBytesAndPreservesStaleDiagnostics() throws Exception {
         Path file = write("owned.txt", "original\n");
-        var observed = JsonEvidence.object().put("owned.txt", EvidenceFiles.digest(file));
+        var observed = JsonEvidence.object().put("owned.txt", CanonicalFiles.digest(file));
         Assertions.assertTrue(BundleReview.inspectInputs(root, Set.of("owned.txt"), observed).isEmpty());
         Files.writeString(file, "changed\n");
         var stale = BundleReview.inspectInputs(root, Set.of("owned.txt"), observed);
@@ -35,7 +36,7 @@ public final class SourceInputReviewTest {
         Assertions.assertEquals(List.of("RAG-SOURCE-MISSING"), BundleReview.inspectInputs(root, Set.of("owned.txt"), observed)
                 .stream().map(BundleReview.Finding::rule).toList());
         Assertions.assertFalse(BundleReview.inspectInputs(root, Set.of(), observed).isEmpty());
-        observed.put("owned.txt", EvidenceFiles.digest(file)).put("extra.txt", EvidenceFiles.digest(extra));
+        observed.put("owned.txt", CanonicalFiles.digest(file)).put("extra.txt", CanonicalFiles.digest(extra));
         Assertions.assertEquals(List.of("RAG-SOURCE-MISSING"), BundleReview.inspectInputs(root, Set.of("owned.txt"), observed)
                 .stream().map(BundleReview.Finding::rule).toList());
         observed.put("extra.txt", "0".repeat(64));
@@ -53,7 +54,7 @@ public final class SourceInputReviewTest {
                     () -> BundleReview.inspectInputs(root, Set.of(relative), observed), relative);
             Assertions.assertTrue(invalid.getMessage().contains("RAG-PATH"), relative);
         }
-        var repaired = JsonEvidence.object().put("owned.txt", EvidenceFiles.digest(root.resolve("owned.txt")));
+        var repaired = JsonEvidence.object().put("owned.txt", CanonicalFiles.digest(root.resolve("owned.txt")));
         Assertions.assertTrue(BundleReview.inspectInputs(root, Set.of("owned.txt"), repaired).isEmpty());
     }
 

@@ -6,8 +6,8 @@ The Governance Kit is consumed as a pinned JAR/POM with an explicit local profil
 
 | Shared mechanism | Local decision | Consumer proof |
 |---|---|---|
-| Markdown and routes | Language, legend limits and required testing links | [Documentation tests](../atf-governance/src/test/java/com/atf/governance/DocumentationRulesTest.java) |
-| Java source inventory and Maven facts | Required source sets, module direction and SDK ownership | [Project checks](../atf-governance/src/test/java/com/atf/governance/ProjectGovernanceTest.java) |
+| Markdown, feedback and identity rules | Language, legend limits, pending feedback format and published names | [Project checks](../atf-governance/src/test/java/com/atf/governance/ProjectGovernanceTest.java) |
+| Java source, Maven and copy detection | Required source sets, module direction and SDK ownership | [Ownership tests](../atf-governance/src/test/java/com/atf/governance/OwnershipRulesTest.java) |
 | Java test declarations | Shop scenario identities and one test source for both engines | [Scenario alignment](../atf-governance/src/test/java/com/atf/governance/ApplicationAlignmentTest.java) |
 | Inventory and native XML | Source owners, browser engine and report identity | [Evidence admission](../atf-governance/src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java) |
 | Publication identity | Loaded Governance Kit and Extent JAR/POM pairs | [Kit adoption](../atf-governance/src/test/java/com/atf/governance/SharedGovernanceAdoptionTest.java) · [Extent pair](../atf-governance/src/test/java/com/atf/governance/ProjectGovernanceTest.java) |
@@ -49,6 +49,8 @@ flowchart LR
 ## Boundaries and customization
 
 The [consumer policy](../atf-governance/src/main/java/com/atf/governance/ConsumerGovernancePolicy.java) owns the module graph and diagnostic budgets. The [Shop contract](../atf-governance/contracts/shop/README.md) owns the selected scenario identities and their cross-engine proof. Native tests exercise the published mechanisms against these local decisions.
+
+Native tests invoke the shared rules directly for feedback, naming and copied-source ownership. Source and artifact fingerprints use the same published inventory mechanism. The local decisions specify approved files, Extent cohort membership and the evidence required for each Shop scenario.
 
 | Feedback scope | Owner | Closure evidence |
 |---|---|---|

@@ -11,6 +11,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Set;
 
@@ -48,14 +49,11 @@ public final class BundleReview {
             if (entry.escaped()) add(findings, "RAG-PATH", entry.relative(), "Keep evidence inside its canonical bundle owner.");
             if (!entry.directory() && !entry.relative().endsWith(".md") && !entry.relative().equals("release.json")) actualFiles.add(entry.relative());
         }
-        var declaredFiles = new HashSet<String>(); hashes.fieldNames().forEachRemaining(declaredFiles::add);
-        if (!actualFiles.equals(declaredFiles)) add(findings, "RAG-INVENTORY", "release.json", "Inventory the exact original file set; remove unrelated outputs only after preserving diagnostics.");
-        var fields = hashes.fields();
-        while (fields.hasNext()) {
-            var entry = fields.next();
-            if (!EvidenceFiles.digest(EvidenceFiles.resolve(bundle, entry.getKey())).equals(entry.getValue().asText()))
-                add(findings, "RAG-HASH", entry.getKey(), "Restore the original bytes; do not repin altered evidence.");
-        }
+        var declaredFiles = new LinkedHashMap<String, String>();
+        hashes.fields().forEachRemaining(entry -> declaredFiles.put(entry.getKey(), entry.getValue().asText()));
+        if (!actualFiles.equals(declaredFiles.keySet())) add(findings, "RAG-INVENTORY", "release.json", "Inventory the exact original file set; remove unrelated outputs only after preserving diagnostics.");
+        for (String stale : EvidenceFiles.staleDeclared(bundle, declaredFiles))
+            add(findings, "RAG-HASH", stale, "Restore the original bytes; do not repin altered evidence.");
         if (currentSource) {
             findings.addAll(ReviewInputs.inspect(root, bundle, contract, review));
             if (!manifest.path("inputPolicy").asText().equals(ExecutionInputs.POLICY))
@@ -109,7 +107,7 @@ public final class BundleReview {
             for (var item : render.path("reports")) if (item.path("html").asText().equals(html)) matches.add(item);
             if (matches.size() != 1) { add(findings, "RAG-RENDER-SELECTION", html, "Retain one review for this exact native invocation."); continue; }
             var item = matches.getFirst();
-            if (!EvidenceFiles.digest(EvidenceFiles.resolve(bundle, html)).equals(item.path("sha256").asText()))
+            if (!CanonicalFiles.digest(EvidenceFiles.resolve(bundle, html)).equals(item.path("sha256").asText()))
                 add(findings, "RAG-RENDER-HASH", html, "Review the original selected HTML; another run cannot supply its geometry.");
             var audit = JsonEvidence.read(Files.readString(EvidenceFiles.resolve(bundle, invocation.path("audit").asText())));
             findings.addAll(RenderingReview.inspect(item, audit));
@@ -132,17 +130,10 @@ public final class BundleReview {
         inputs.fields().forEachRemaining(entry -> observed.put(entry.getKey(), entry.getValue().asText()));
         if (expected.isEmpty() || !observed.keySet().equals(expected))
             add(findings, "RAG-SOURCE-MISSING", "release.json", "Bind the complete runtime, test and configuration owner closure without unrelated inputs.");
-        if (observed.isEmpty()) return List.copyOf(findings);
         // The consumer owns the exact inventory above. Shared mechanics check every declared file,
         // including rejected extras, preserving stale/path diagnostics independently of scope.
-        for (var entry : CanonicalFiles.inspect(root, observed.keySet(), observed)) {
-            if (entry.kind() == CanonicalFiles.Kind.STALE)
-                add(findings, "RAG-STALE", entry.path(), "Requalify changed execution inputs; a historical run is not fresh acceptance.");
-            else if (entry.kind() == CanonicalFiles.Kind.OUTSIDE_SCOPE) {
-                EvidenceFiles.resolve(root, entry.path());
-                throw new IllegalArgumentException("RAG-PATH: declared execution input changed canonical ownership during inspection");
-            } else throw new IllegalStateException("Declared input verification returned an inconsistent inventory");
-        }
+        for (String stale : EvidenceFiles.staleDeclared(root, observed))
+            add(findings, "RAG-STALE", stale, "Requalify changed execution inputs; a historical run is not fresh acceptance.");
         return List.copyOf(findings);
     }
 
