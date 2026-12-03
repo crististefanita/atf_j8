@@ -6,8 +6,8 @@ Integrarea Governance Kit folosește o pereche JAR/POM fixată și un profil loc
 
 | Mecanism comun | Decizie locală | Dovadă la consumator |
 |---|---|---|
-| Markdown și legături | Limbă, limite pentru legende și legături obligatorii pentru testare | [Testele documentației](../atf-governance/src/test/java/com/atf/governance/DocumentationRulesTest.java) |
-| Inventar Java și fapte Maven | Surse obligatorii, sensul dependențelor și responsabilul SDK | [Verificările proiectului](../atf-governance/src/test/java/com/atf/governance/ProjectGovernanceTest.java) |
+| Reguli Markdown, feedback și identitate | Limbă, limite ale legendelor, formatul feedbackului activ și denumiri publicate | [Verificările proiectului](../atf-governance/src/test/java/com/atf/governance/ProjectGovernanceTest.java) |
+| Surse Java, Maven și detectarea copiilor | Surse obligatorii, sensul dependențelor și responsabilul SDK | [Testele de responsabilitate](../atf-governance/src/test/java/com/atf/governance/OwnershipRulesTest.java) |
 | Declarații de teste Java | Identitățile scenariilor Shop și o singură sursă de test pentru ambele motoare | [Alinierea scenariilor](../atf-governance/src/test/java/com/atf/governance/ApplicationAlignmentTest.java) |
 | Inventar și XML nativ | Responsabilii surselor, motorul browserului și identitatea raportului | [Admiterea dovezilor](../atf-governance/src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java) |
 | Identitatea publicației | Perechile JAR/POM încărcate pentru Governance Kit și Extent | [Adoptarea kitului](../atf-governance/src/test/java/com/atf/governance/SharedGovernanceAdoptionTest.java) · [Perechea Extent](../atf-governance/src/test/java/com/atf/governance/ProjectGovernanceTest.java) |
@@ -49,6 +49,8 @@ flowchart LR
 ## Granițe și personalizare
 
 [Politica de consum](../atf-governance/src/main/java/com/atf/governance/ConsumerGovernancePolicy.java) definește graful modulelor și limitele verificate. [Contractul Shop](../atf-governance/contracts/shop/README.md) stabilește identitățile scenariilor selectate și dovezile pentru ambele motoare. Testele native aplică mecanismele publicate acestor decizii locale.
+
+Testele native apelează direct regulile comune pentru feedback, denumiri și detectarea codului copiat. Amprentele surselor și artefactelor folosesc același mecanism publicat de inventariere. Deciziile locale stabilesc fișierele aprobate, componența lotului Extent și dovezile necesare fiecărui scenariu Shop.
 
 | Domeniul feedbackului | Responsabil | Dovadă de închidere |
 |---|---|---|

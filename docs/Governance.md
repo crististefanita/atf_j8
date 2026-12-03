@@ -151,7 +151,7 @@ Politici pure pentru surse: [inventarul de intrări](../atf-governance/src/main/
 și [paritatea edițiilor](../atf-governance/src/main/java/com/atf/governance/TranslationRules.java).
 
 [Ancorele locale](../atf-governance/src/main/java/com/atf/governance/DocumentationRules.java)
-și [regulile feedback-ului](../atf-governance/src/main/java/com/atf/governance/documentation/FeedbackRules.java)
+și [verificarea comună cu profilul local de feedback](../atf-governance/src/main/java/com/atf/governance/GovernanceProfiles.java)
 completează verificările documentelor, fără a adăuga scenarii în browser.
 
 ## Limitele traducerii și ale verificării limbii

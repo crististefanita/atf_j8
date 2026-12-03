@@ -1,6 +1,8 @@
 package com.atf.governance.review;
 
+import atf.governance.evidence.CanonicalFiles;
 import com.atf.api.JsonEvidence;
+import com.atf.governance.evidence.ReportCatalogRules;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
@@ -19,14 +21,14 @@ public final class EvidenceAdmissionTest {
         git(project, "init"); git(project, "add", ".");
         git(project, "-c", "user.name=ATF Component", "-c", "user.email=component@example.test", "commit", "--no-gpg-sign", "-m", "Pin fixture bytes");
         String commit = git(project, "rev-parse", "HEAD");
-        var inputs = JsonEvidence.object().put("provenance.json", EvidenceFiles.digest(metadata));
+        var inputs = JsonEvidence.object().put("provenance.json", CanonicalFiles.digest(metadata));
         Assertions.assertTrue(PinnedSource.differences(project, commit, inputs).isEmpty());
         Files.writeString(metadata, original.replace("\n", "\r\n"));
-        inputs.put("provenance.json", EvidenceFiles.digest(metadata));
+        inputs.put("provenance.json", CanonicalFiles.digest(metadata));
         Assertions.assertEquals(JsonEvidence.read(original), JsonEvidence.read(Files.readString(metadata)));
         Assertions.assertFalse(PinnedSource.differences(project, commit, inputs).isEmpty(),
                 "RAG-BASELINE: Repair hint: matching JSON meaning cannot replace the exact committed execution bytes");
-        Files.writeString(metadata, original); inputs.put("provenance.json", EvidenceFiles.digest(metadata));
+        Files.writeString(metadata, original); inputs.put("provenance.json", CanonicalFiles.digest(metadata));
         Assertions.assertTrue(PinnedSource.differences(project, commit, inputs).isEmpty());
     }
 
@@ -38,22 +40,30 @@ public final class EvidenceAdmissionTest {
     }
 
     @Test public void canonicalPathsAndRetentionRejectUnsafeOrUnqualifiedCandidates() throws Exception {
-        write("owned.txt", "bytes");
+        Path owned = write("owned.txt", "bytes");
         for (String path : List.of("../owned.txt", "/owned.txt", "C:/owned.txt", "./owned.txt", "missing.txt", "a\\b", "a//b"))
             Assertions.assertThrows(IllegalArgumentException.class, () -> EvidenceFiles.resolve(root, path));
-        Assertions.assertThrows(IllegalArgumentException.class, () -> ReleasePolicy.retain(List.of()));
-        var old = new ReleasePolicy.Release("release-old", "2026-01-01T00:00:00Z", true);
-        var mid = new ReleasePolicy.Release("release-mid", "2026-02-01T00:00:00Z", true);
-        var latest = new ReleasePolicy.Release("release-new", "2026-03-01T00:00:00Z", true);
-        Assertions.assertEquals(List.of("release-new"), ReleasePolicy.retain(List.of(mid, latest, old)));
-        Assertions.assertThrows(IllegalArgumentException.class, () -> ReleasePolicy.retain(List.of(old, old)));
-        Assertions.assertThrows(IllegalArgumentException.class, () -> ReleasePolicy.retain(List.of(new ReleasePolicy.Release("release-bad", old.capturedAt(), false))));
+        Assertions.assertEquals(owned.toRealPath(), EvidenceFiles.resolve(root, "owned.txt").toRealPath());
+
+        write("artifacts/README.md", "Artifacts");
+        write("artifacts/releases/README.md", "Releases");
+        var empty = ReportCatalogRules.inspect(root);
+        Assertions.assertTrue(empty.stream().anyMatch(row -> row.rule().equals("REPORT-RETENTION")), empty.toString());
+
+        String cohort = "artifacts/releases/20261203-090000/";
+        write(cohort + "README.md", "Release");
+        write(cohort + "playwright/extent-report.html", "Original Playwright report");
+        var incomplete = ReportCatalogRules.inspect(root);
+        Assertions.assertTrue(incomplete.stream().anyMatch(row -> row.rule().equals("REPORT-MISSING")
+                && row.path().equals(cohort + "selenium/extent-report.html")), incomplete.toString());
+        write(cohort + "selenium/extent-report.html", "Original Selenium report");
+        Assertions.assertTrue(ReportCatalogRules.inspect(root).isEmpty());
     }
 
     @Test public void inventedOrMissingSelectionCannotBeAdmittedByAGreenManifest() throws Exception {
         contract();
         var manifest = JsonEvidence.object().put("schemaVersion", 1).put("sourceCommit", "a".repeat(40));
-        manifest.putObject("files").put("owned.txt", EvidenceFiles.digest(write("owned.txt", "bytes")));
+        var hashes = manifest.putObject("files").put("owned.txt", CanonicalFiles.digest(write("owned.txt", "bytes")));
         manifest.putArray("expectedMethods").add("invented#test");
         manifest.putArray("engines").addObject().put("engine", "playwright").putArray("invocations");
         write("release.json", manifest.toString());
@@ -62,7 +72,17 @@ public final class EvidenceAdmissionTest {
         Assertions.assertTrue(result.findings().stream().anyMatch(row -> row.rule().equals("RAG-SELECTION")));
         Assertions.assertTrue(result.findings().stream().allMatch(row -> row.hint().startsWith("Repair hint:")));
         write("owned.txt", "altered");
-        Assertions.assertTrue(BundleReview.review(root, root, false).findings().stream().anyMatch(row -> row.rule().equals("RAG-HASH")));
+        Assertions.assertTrue(BundleReview.review(root, root, false).findings().stream()
+                .anyMatch(row -> row.rule().equals("RAG-HASH") && row.path().equals("owned.txt")));
+        write("owned.txt", "bytes");
+        Assertions.assertTrue(BundleReview.review(root, root, false).findings().stream().noneMatch(row -> row.rule().equals("RAG-HASH")));
+
+        hashes.put("../borrowed.txt", "0".repeat(64));
+        write("release.json", manifest.toString());
+        var escaped = BundleReview.review(root, root, false);
+        Assertions.assertEquals("BLOCKED", escaped.status());
+        Assertions.assertEquals(List.of("RAG-EVIDENCE-INVALID"), escaped.findings().stream().map(BundleReview.Finding::rule).toList());
+
         write("release.json", "{\"schemaVersion\":1,\"schemaVersion\":2}");
         var malformed = BundleReview.review(root, root, false);
         Assertions.assertEquals("BLOCKED", malformed.status());
@@ -74,7 +94,7 @@ public final class EvidenceAdmissionTest {
         var axis = review.putArray("axes").addObject().put("id", "retrieval").put("family", "RAG")
                 .put("status", "PASS").put("score", 100).put("rationale", "Review").put("limits", "Lexical only");
         Path source = write("source.java", "class Source {}\n");
-        axis.putArray("citations").addObject().put("path", "source.java").put("sha256", EvidenceFiles.digest(source)).put("firstLine", 1).put("lastLine", 1);
+        axis.putArray("citations").addObject().put("path", "source.java").put("sha256", CanonicalFiles.digest(source)).put("firstLine", 1).put("lastLine", 1);
         Assertions.assertTrue(QualityReview.inspect(root, review).stream().anyMatch(row -> row.startsWith("RAG-QUALITY")));
         write("source.java", "class Revised {}\n");
         Assertions.assertTrue(QualityReview.inspect(root, review).stream().anyMatch(row -> row.startsWith("RAG-CITATION")));
@@ -108,7 +128,7 @@ public final class EvidenceAdmissionTest {
                     String relative = base + (key.equals("html") ? "extent-report.html" : key.equals("audit") ? "audit.json" : "native-results.xml");
                     String content = key.equals("html") ? html : key.equals("audit") ? audit.toString()
                             : "<testsuite tests='1' failures='0' errors='0' skipped='0'><properties><property name='ui.engine' value='" + engine + "'/></properties><testcase classname='" + parts[0] + "' name='" + parts[1] + "'/></testsuite>";
-                    hashes.put(relative, EvidenceFiles.digest(write("bundle/" + relative, content))); item.put(key, relative);
+                    hashes.put(relative, CanonicalFiles.digest(write("bundle/" + relative, content))); item.put(key, relative);
                 }
             }
         }
@@ -119,7 +139,7 @@ public final class EvidenceAdmissionTest {
         String original = Files.readString(root.resolve("bundle/" + path));
         for (String outcome : List.of("failure", "error", "skipped")) {
             String contradictory = original.replace("/></testsuite>", "><" + outcome + "/></testcase></testsuite>");
-            hashes.put(path, EvidenceFiles.digest(write("bundle/" + path, contradictory)));
+            hashes.put(path, CanonicalFiles.digest(write("bundle/" + path, contradictory)));
             write("bundle/release.json", manifest.toString());
             var rejected = BundleReview.review(root, root.resolve("bundle"), false);
             Assertions.assertEquals("BLOCKED", rejected.status(),
@@ -130,7 +150,7 @@ public final class EvidenceAdmissionTest {
         }
         String failed = original.replace("failures='0'", "failures='1'")
                 .replace("/></testsuite>", "><failure/></testcase></testsuite>");
-        hashes.put(path, EvidenceFiles.digest(write("bundle/" + path, failed)));
+        hashes.put(path, CanonicalFiles.digest(write("bundle/" + path, failed)));
         write("bundle/release.json", manifest.toString());
         var unsuccessful = BundleReview.review(root, root.resolve("bundle"), false);
         Assertions.assertEquals("BLOCKED", unsuccessful.status(), "Repair hint: a consistent native failure still blocks admission.");
@@ -138,24 +158,24 @@ public final class EvidenceAdmissionTest {
                 .anyMatch(row -> row.rule().equals("RAG-NATIVE") && row.path().equals(path)));
         String misplaced = original.replace("<properties>", "<system-out><properties>")
                 .replace("</properties>", "</properties></system-out>");
-        hashes.put(path, EvidenceFiles.digest(write("bundle/" + path, misplaced)));
+        hashes.put(path, CanonicalFiles.digest(write("bundle/" + path, misplaced)));
         write("bundle/release.json", manifest.toString());
         var wrongOwner = BundleReview.review(root, root.resolve("bundle"), false);
         Assertions.assertEquals("BLOCKED", wrongOwner.status(), "Repair hint: read ui.engine only from suite properties.");
         Assertions.assertTrue(wrongOwner.findings().stream()
                 .anyMatch(row -> row.rule().equals("RAG-NATIVE-ENGINE") && row.path().equals(path)));
-        hashes.put(path, EvidenceFiles.digest(write("bundle/" + path, original.replace("value='playwright'", "value='selenium'")))); write("bundle/release.json", manifest.toString());
+        hashes.put(path, CanonicalFiles.digest(write("bundle/" + path, original.replace("value='playwright'", "value='selenium'")))); write("bundle/release.json", manifest.toString());
         Assertions.assertTrue(BundleReview.review(root, root.resolve("bundle"), false).findings().stream().anyMatch(row -> row.rule().equals("RAG-NATIVE-ENGINE")));
-        hashes.put(path, EvidenceFiles.digest(write("bundle/" + path, original)));
+        hashes.put(path, CanonicalFiles.digest(write("bundle/" + path, original)));
         String altered = Files.readString(root.resolve("bundle/" + path)).replace("keepsIdentity", "unrelatedMethod");
-        hashes.put(path, EvidenceFiles.digest(write("bundle/" + path, altered))); write("bundle/release.json", manifest.toString());
+        hashes.put(path, CanonicalFiles.digest(write("bundle/" + path, altered))); write("bundle/release.json", manifest.toString());
         Assertions.assertTrue(BundleReview.review(root, root.resolve("bundle"), false).findings().stream().anyMatch(row -> row.rule().equals("RAG-IDENTITY") || row.rule().equals("RAG-SELECTION")),
                 "Repair hint: a correctly hashed native file still needs the actual named method and matching audit.");
         String external = "<!DOCTYPE testsuite SYSTEM 'file:///unowned-native-evidence'>" + original;
-        hashes.put(path, EvidenceFiles.digest(write("bundle/" + path, external))); write("bundle/release.json", manifest.toString());
+        hashes.put(path, CanonicalFiles.digest(write("bundle/" + path, external))); write("bundle/release.json", manifest.toString());
         Assertions.assertTrue(BundleReview.review(root, root.resolve("bundle"), false).findings().stream()
                 .anyMatch(row -> row.rule().equals("RAG-EVIDENCE-INVALID")), "Repair hint: native XML cannot resolve DTD resources.");
-        hashes.put(path, EvidenceFiles.digest(write("bundle/" + path, original))); write("bundle/release.json", manifest.toString());
+        hashes.put(path, CanonicalFiles.digest(write("bundle/" + path, original))); write("bundle/release.json", manifest.toString());
         Assertions.assertEquals("PASS", BundleReview.review(root, root.resolve("bundle"), false).status());
     }
 

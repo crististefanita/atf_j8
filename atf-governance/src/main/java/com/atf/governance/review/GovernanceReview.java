@@ -1,5 +1,6 @@
 package com.atf.governance.review;
 
+import atf.governance.evidence.CanonicalFiles;
 import com.atf.rag.SourceRetrieval;
 import com.atf.api.JsonEvidence;
 import java.nio.charset.StandardCharsets;
@@ -17,7 +18,7 @@ public final class GovernanceReview {
         Path root = Path.of(args[1]).toAbsolutePath().normalize();
         if (args[0].equals("inputs")) {
             var inputs = new java.util.TreeMap<String,String>();
-            for (String relative : ExecutionInputs.required(root)) inputs.put(relative, EvidenceFiles.digest(EvidenceFiles.resolve(root, relative)));
+            for (String relative : ExecutionInputs.required(root)) inputs.put(relative, CanonicalFiles.digest(EvidenceFiles.resolve(root, relative)));
             emit(Map.of("inputPolicy", ExecutionInputs.POLICY, "sourceInputs", inputs));
         } else if (args[0].equals("retrieve")) {
             var citations = SourceRetrieval.retrieve(root, args[2], 12, ReviewContract.retrievalInputs(root));

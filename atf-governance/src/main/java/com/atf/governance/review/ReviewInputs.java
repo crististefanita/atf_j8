@@ -1,5 +1,6 @@
 package com.atf.governance.review;
 
+import atf.governance.evidence.CanonicalFiles;
 import com.atf.api.JsonEvidence;
 import com.fasterxml.jackson.databind.JsonNode;
 import java.nio.file.Files;
@@ -25,7 +26,7 @@ public final class ReviewInputs {
         var inputs = JsonEvidence.object(); contract.inputs().forEach(inputs::put);
         if (!PinnedSource.differences(root, commit, inputs).isEmpty())
             throw ReviewContract.invalid("RAG-CONTRACT-PIN", contract.path(), "Commit the exact application contract and supporting sources; uncommitted policy cannot establish admission.");
-        return Map.of("schemaVersion", 1, "manifestSha256", EvidenceFiles.digest(bundle.resolve("release.json")),
+        return Map.of("schemaVersion", 1, "manifestSha256", CanonicalFiles.digest(bundle.resolve("release.json")),
                 "sourceCommit", commit, "contractInputs", contract.inputs());
     }
 
@@ -37,7 +38,7 @@ public final class ReviewInputs {
         var result = new ArrayList<BundleReview.Finding>();
         var receipt = JsonEvidence.read(Files.readString(EvidenceFiles.resolve(review, RECEIPT)));
         if (!receipt.path("schemaVersion").isInt() || receipt.path("schemaVersion").intValue() != 1
-                || !receipt.path("manifestSha256").asText().equals(EvidenceFiles.digest(bundle.resolve("release.json"))))
+                || !receipt.path("manifestSha256").asText().equals(CanonicalFiles.digest(bundle.resolve("release.json"))))
             result.add(ReviewContract.invalid("RAG-CONTRACT-BINDING", RECEIPT, "Capture the review inputs for this exact original release manifest.").finding());
         JsonNode inputs = receipt.path("contractInputs"); var expected = JsonEvidence.object(); contract.inputs().forEach(expected::put);
         if (!inputs.equals(expected))

@@ -16,7 +16,7 @@ public final class ArtifactReleaseTest {
         Set<String> scenarios = ReviewContract.load(root).scenarios().keySet().stream()
                 .map(identity -> identity.substring(0, identity.indexOf('#')))
                 .map(type -> type.substring(type.lastIndexOf('.') + 1)).collect(Collectors.toSet());
-        var findings = ReportCatalogRules.inspect(root, scenarios);
+        var findings = ReportCatalogRules.inspect(root);
         Assertions.assertTrue(findings.isEmpty(), findings.toString());
         Assertions.assertEquals(6, scenarios.size(), "REPORT-SELECTION: preserve the existing cohort; do not add application scenarios during ownership changes.");
     }

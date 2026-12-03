@@ -1,5 +1,6 @@
 package com.atf.governance.evidence;
 
+import atf.governance.evidence.CanonicalFiles;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Map;
@@ -47,17 +48,17 @@ public final class EvidenceInputRulesTest {
                 .anyMatch(row -> row.rule().equals("REPORT-SOURCE-SCOPE") && !row.hint().isBlank()));
         write(root, "core.java", "core"); write(root, "provider.service", "provider");
         var required = Set.of("core.java", "provider.service");
-        var receipt = new TreeMap<>(Map.of("core.java", EvidenceInputRules.digest(root.resolve("core.java"))));
+        var receipt = new TreeMap<>(Map.of("core.java", CanonicalFiles.digest(root.resolve("core.java"))));
         var findings = EvidenceInputRules.inspect(root, required, receipt);
         Assertions.assertTrue(findings.stream().anyMatch(row -> row.rule().equals("REPORT-SOURCE-MISSING")
                 && row.path().equals("provider.service") && !row.hint().isBlank()), findings.toString());
-        receipt.put("provider.service", EvidenceInputRules.digest(root.resolve("provider.service")));
+        receipt.put("provider.service", CanonicalFiles.digest(root.resolve("provider.service")));
         Assertions.assertTrue(EvidenceInputRules.inspect(root, required, receipt).isEmpty());
     }
 
     @Test public void alteredCoreInputFailsWithoutChangingTheScenarioSource(@TempDir Path root) throws Exception {
         write(root, "comparison.java", "expected equals observed");
-        var receipt = Map.of("comparison.java", EvidenceInputRules.digest(root.resolve("comparison.java")));
+        var receipt = Map.of("comparison.java", CanonicalFiles.digest(root.resolve("comparison.java")));
         write(root, "comparison.java", "always passes");
         Assertions.assertTrue(EvidenceInputRules.inspect(root, receipt.keySet(), receipt).stream()
                 .anyMatch(row -> row.rule().equals("REPORT-STALE") && row.path().equals("comparison.java")));
@@ -67,8 +68,8 @@ public final class EvidenceInputRulesTest {
 
     @Test public void unrelatedAndEscapingPathsFailInsteadOfExpandingTheProofBoundary(@TempDir Path root) throws Exception {
         write(root, "owned.java", "source"); write(root, "other.java", "other");
-        var receipt = Map.of("owned.java", EvidenceInputRules.digest(root.resolve("owned.java")),
-                "other.java", EvidenceInputRules.digest(root.resolve("other.java")), "../outside.java", "0".repeat(64));
+        var receipt = Map.of("owned.java", CanonicalFiles.digest(root.resolve("owned.java")),
+                "other.java", CanonicalFiles.digest(root.resolve("other.java")), "../outside.java", "0".repeat(64));
         var findings = EvidenceInputRules.inspect(root, Set.of("owned.java"), receipt);
         Assertions.assertEquals(2, findings.stream().filter(row -> row.rule().equals("REPORT-SOURCE-SCOPE")).count());
         Assertions.assertThrows(IllegalArgumentException.class, () -> EvidenceInputRules.required(root, "unknown", "1.0"));

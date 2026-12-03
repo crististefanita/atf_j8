@@ -54,6 +54,4 @@ public final class EvidenceInputRules {
                     "Bind the complete selected owner closure using canonical paths and exact source digests. Preserve old evidence and qualify replacements; unrelated providers and governance sources cannot expand this proof boundary.");
         }).toList();
     }
-
-    public static String digest(Path file) throws Exception { return atf.governance.evidence.CanonicalFiles.digest(file); }
 }

@@ -1,5 +1,6 @@
 package com.atf.governance.review;
 
+import atf.governance.evidence.CanonicalFiles;
 import com.atf.api.JsonEvidence;
 import java.nio.ByteBuffer;
 import java.nio.charset.Charset;
@@ -41,7 +42,7 @@ public final class ReviewCliTest {
             var citation = context.path("citations").get(0);
             Assertions.assertEquals("docs/Understanding-\u0218.md", citation.path("path").asText());
             Assertions.assertEquals(excerpt, citation.path("excerpt").asText(), "RAG-CLI-UTF8: preserve exact source characters.");
-            Assertions.assertEquals(EvidenceFiles.digest(source), citation.path("sha256").asText());
+            Assertions.assertEquals(CanonicalFiles.digest(source), citation.path("sha256").asText());
             Assertions.assertEquals(1, citation.path("firstLine").asInt());
             Assertions.assertEquals(3, citation.path("lastLine").asInt());
         }

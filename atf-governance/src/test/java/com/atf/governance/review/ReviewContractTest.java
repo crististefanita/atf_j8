@@ -1,5 +1,6 @@
 package com.atf.governance.review;
 
+import atf.governance.evidence.CanonicalFiles;
 import com.atf.api.JsonEvidence;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import java.nio.file.Files;
@@ -27,7 +28,7 @@ public final class ReviewContractTest {
         Assertions.assertEquals(2, contract.scenarios().size());
         Assertions.assertEquals(ReviewContract.Mode.UI_API, contract.scenarios().get("org.example.SecondIT#submits"));
         Assertions.assertEquals(java.util.Set.of(POLICY, ReviewContract.SELECTOR), contract.inputs().keySet());
-        Assertions.assertEquals(EvidenceFiles.digest(root.resolve(POLICY)), contract.inputs().get(POLICY));
+        Assertions.assertEquals(CanonicalFiles.digest(root.resolve(POLICY)), contract.inputs().get(POLICY));
         Assertions.assertTrue(contract.configurationFiles().isEmpty());
     }
 
