@@ -4,16 +4,21 @@ import atf.governance.Admission;
 import atf.governance.LibraryIdentity;
 import atf.governance.ProjectScope;
 import atf.governance.documentation.links.DocumentationLocalLinks;
+import atf.governance.documentation.profiled.FeedbackTableRules;
 import atf.governance.documentation.profiled.TechnologyOverviewRules;
+import atf.governance.documentation.profiled.TextIdentityRules;
 import atf.governance.evidence.CanonicalFiles;
+import atf.governance.evidence.CohortRules;
 import atf.governance.jvm.JavaDeclarationSpacing;
 import atf.governance.jvm.JavaSourceContext;
 import atf.governance.jvm.JavaTestDeclarations;
 import atf.governance.jvm.layers.JavaLayerRules;
+import atf.governance.markdown.MarkdownCodeSpans;
 import atf.governance.markdown.MarkdownSource;
 import atf.governance.maven.MavenProject;
 import atf.governance.ownership.LegacyImplementationRules;
 import atf.governance.publication.PublishedLibrary;
+import atf.governance.reports.NativeAnalyzerReports;
 import atf.governance.reports.NativeTestReports;
 import atf.governance.reports.NativeXmlReports;
 import atf.governance.sources.SourceInventory;
@@ -56,10 +61,11 @@ public final class SharedGovernanceAdoptionTest {
         Assertions.assertFalse(role.path("sourceIncluded").asBoolean(true));
         Assertions.assertFalse(role.path("provisional").asBoolean(), "GOV-PUBLICATION: Repair hint: seal the source-bound qualification before declaring final consumer acceptance.");
         var loaded = LibraryIdentity.loaded(MarkdownSource.class);
-        for (Class<?> mechanism : List.of(DocumentationLocalLinks.class, TechnologyOverviewRules.class,
-                CanonicalFiles.class, SourceRoot.class, SourceInventory.class, JavaDeclarationSpacing.class,
+        for (Class<?> mechanism : List.of(DocumentationLocalLinks.class, FeedbackTableRules.class,
+                TechnologyOverviewRules.class, TextIdentityRules.class, MarkdownCodeSpans.class,
+                CanonicalFiles.class, CohortRules.class, SourceRoot.class, SourceInventory.class, JavaDeclarationSpacing.class,
                 JavaSourceContext.class, JavaTestDeclarations.class, JavaLayerRules.class, MavenProject.class,
-                LegacyImplementationRules.class, NativeTestReports.class, NativeXmlReports.class))
+                LegacyImplementationRules.class, NativeAnalyzerReports.class, NativeTestReports.class, NativeXmlReports.class))
             Assertions.assertEquals(loaded, LibraryIdentity.loaded(mechanism),
                     "GOV-PUBLICATION: Repair hint: load " + mechanism.getName() + " from the declared Governance Kit JAR.");
         var accepted = PublishedLibrary.verify(root, descriptor(role), loaded);

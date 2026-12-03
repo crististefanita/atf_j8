@@ -1,5 +1,6 @@
 package com.atf.governance.review;
 
+import atf.governance.evidence.CanonicalFiles;
 import com.atf.api.JsonEvidence;
 import com.fasterxml.jackson.databind.JsonNode;
 import java.nio.file.Files;
@@ -46,8 +47,8 @@ public record ReviewContract(String path, Map<String, Mode> scenarios, ParityPol
                 throw invalid("RAG-CONTRACT-SELECTION", path, "Remove duplicate identities; counts cannot establish a unique selection.");
         }
         var inputs = new LinkedHashMap<String, String>();
-        inputs.put(SELECTOR, EvidenceFiles.digest(EvidenceFiles.resolve(root, SELECTOR)));
-        inputs.put(path, EvidenceFiles.digest(EvidenceFiles.resolve(root, path)));
+        inputs.put(SELECTOR, CanonicalFiles.digest(EvidenceFiles.resolve(root, SELECTOR)));
+        inputs.put(path, CanonicalFiles.digest(EvidenceFiles.resolve(root, path)));
         var supporting = data.path("supportingSources");
         if (!supporting.isArray() || supporting.size() > 16)
             throw invalid("RAG-CONTRACT-SCHEMA", path, "Declare a bounded supportingSources array, including an empty array when none is required.");
@@ -56,7 +57,7 @@ public record ReviewContract(String path, Map<String, Mode> scenarios, ParityPol
             if (!source.isTextual() || !source.asText().startsWith(owner) || !source.asText().endsWith(".json") || inputs.containsKey(source.asText()))
                 throw invalid("RAG-CONTRACT-OWNER", path, "Keep distinct supporting JSON sources under the same application governance owner.");
             read(root, source.asText());
-            inputs.put(source.asText(), EvidenceFiles.digest(EvidenceFiles.resolve(root, source.asText())));
+            inputs.put(source.asText(), CanonicalFiles.digest(EvidenceFiles.resolve(root, source.asText())));
         }
         var configuration = data.path("executionConfiguration"); var names = new java.util.HashSet<String>();
         if (!configuration.isArray() || configuration.size() > 16)

@@ -1,8 +1,6 @@
 package com.atf.governance;
 
 import atf.governance.evidence.CanonicalFiles;
-import atf.governance.jvm.JavaSourceFacts;
-import atf.governance.ownership.LegacyImplementationRules;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Set;
@@ -28,10 +26,5 @@ public final class GovernanceOwnershipRules {
                 Set.of("governance", "evidence-contract.json", "reference-alignment.json")).stream().map(path ->
                 new BoundaryRules.Finding("GOVERNANCE-OWNER", path, "Governance file or folder outside its module",
                         "Move policy data to atf-governance/contracts/<application>, helpers to src/main and annotated tests to src/test; remove empty legacy folders and update the selector and both editions. Owner: atf-governance. Recheck: " + ConsumerGovernancePolicy.RECHECK + ".")).toList();
-    }
-
-    public static List<BoundaryRules.Finding> inspectLegacy(String path, String text, JavaSourceFacts facts) {
-        return LegacyImplementationRules.inspect(Path.of(path), text, facts, GovernanceProfiles.legacy()).stream()
-                .map(finding -> new BoundaryRules.Finding(finding.code(), finding.file().toString(), "line " + finding.line() + ": " + finding.observed(), finding.hint())).toList();
     }
 }

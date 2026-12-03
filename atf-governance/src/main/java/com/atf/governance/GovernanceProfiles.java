@@ -12,6 +12,7 @@ import java.util.regex.Pattern;
 
 /** Project identities and budgets configure the shared mechanisms; no scanner is implemented here. */
 public final class GovernanceProfiles {
+    public static final Pattern NUMBERED_IDENTITY = Pattern.compile("(?i)(?<![\\w.-])(?:atf[._/\\\\ -]+)?j\\d+(?![a-z0-9])");
     public static final atf.governance.documentation.links.DocumentationLocalLinks.Profile DOCUMENT_LINKS =
             atf.governance.documentation.links.DocumentationLocalLinks.Profile.references();
     public static final DocumentationParityRules.Profile EDITIONS = new DocumentationParityRules.Profile(true, true, true, true);
@@ -50,20 +51,17 @@ public final class GovernanceProfiles {
                         "atf.governance.jvm.JavaDeclarationSpacing"),
                 facade("MavenRules", "atf.governance.maven.MavenPolicyRules"),
                 facade("TechnologyRules", "atf.governance.documentation.profiled.TechnologyOverviewRules", "atf.governance.maven.MavenDependencyRules"),
-                facade("GenericNamingRules", "atf.governance.documentation.profiled.TextIdentityRules"),
                 facade("TranslationRules", "atf.governance.documentation.profiled.EditionLanguageRules"),
                 facade("DocumentationRules", "atf.governance.markdown.MarkdownChecks", "atf.governance.documentation.profiled.DiagramSupportRules",
                         "atf.governance.documentation.links.DocumentationLocalLinks", "atf.governance.evidence.CanonicalFiles"),
                 facade("documentation.TestingDocumentationRules", "atf.governance.documentation.profiled.TechnologyOverviewRules"),
                 facade("GovernanceOwnershipRules", "atf.governance.evidence.CanonicalFiles"),
-                facade("documentation.FeedbackRules", "atf.governance.documentation.profiled.FeedbackTableRules"),
                 facade("evidence.EvidenceInputRules", "atf.governance.evidence.CanonicalFiles"),
                 facade("evidence.HistoricalEvidenceRules", "atf.governance.evidence.GitPinnedFiles"),
                 facade("evidence.ReportCatalogRules", "atf.governance.evidence.CanonicalFiles", "atf.governance.evidence.CohortRules"),
                 facade("review.EvidenceFiles", "atf.governance.evidence.CanonicalFiles"),
                 facade("review.PinnedSource", "atf.governance.evidence.GitPinnedFiles"),
-                facade("review.DocumentationReceiptReview", "atf.governance.evidence.CanonicalFiles"),
-                facade("review.ReleasePolicy", "atf.governance.evidence.CohortRules")));
+                facade("review.DocumentationReceiptReview", "atf.governance.evidence.CanonicalFiles")));
     }
 
     private static atf.governance.ownership.LegacyImplementationRules.Facade facade(String relativeType, String... targets) {

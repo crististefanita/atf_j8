@@ -1,5 +1,6 @@
 package com.atf.governance.evidence;
 
+import atf.governance.evidence.CanonicalFiles;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -14,7 +15,7 @@ public final class HistoricalEvidenceRulesTest {
 
     @Test public void aMovedLivePathDoesNotInvalidateItsOriginalCommittedBytes() throws Exception {
         Path old = root.resolve("old-owner/Test.java"); Files.createDirectories(old.getParent()); Files.writeString(old, "owned original\n");
-        String hash = EvidenceInputRules.digest(old), commit = commit();
+        String hash = CanonicalFiles.digest(old), commit = commit();
         Path next = root.resolve("application/Test.java"); Files.createDirectories(next.getParent()); Files.move(old, next);
         Assertions.assertTrue(HistoricalEvidenceRules.inspect(root, commit, Map.of("old-owner/Test.java", hash)).isEmpty());
         Files.writeString(next, "changed current source\n");
@@ -24,9 +25,9 @@ public final class HistoricalEvidenceRulesTest {
 
     @Test public void rehashedReplacementsAndMissingPinnedFilesRetainAnOwnedRefusal() throws Exception {
         Path source = root.resolve("Source.java"); Files.writeString(source, "original\n");
-        String original = EvidenceInputRules.digest(source), commit = commit();
+        String original = CanonicalFiles.digest(source), commit = commit();
         Files.writeString(source, "replacement\n");
-        assertRefusal(commit, Map.of("Source.java", EvidenceInputRules.digest(source)), "Source.java");
+        assertRefusal(commit, Map.of("Source.java", CanonicalFiles.digest(source)), "Source.java");
         assertRefusal(commit, Map.of("Missing.java", original), "Missing.java");
         Assertions.assertTrue(HistoricalEvidenceRules.inspect(root, commit, Map.of("Source.java", original)).isEmpty());
     }

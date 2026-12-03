@@ -2,14 +2,16 @@ package com.atf.governance;
 
 import atf.governance.LibraryIdentity;
 import atf.governance.ProjectScope;
+import atf.governance.documentation.profiled.FeedbackTableRules;
+import atf.governance.documentation.profiled.TextIdentityRules;
 import atf.governance.evidence.CanonicalFiles;
 import atf.governance.jvm.JavaSourceContext;
 import atf.governance.maven.MavenProject;
+import atf.governance.ownership.LegacyImplementationRules;
 import atf.governance.publication.PublishedLibrary;
 import atf.governance.sources.SourceInventory;
 import atf.governance.sources.SourceRoot;
 import com.atf.core.RunConfiguration;
-import com.atf.governance.documentation.FeedbackRules;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -46,10 +48,12 @@ public final class ProjectGovernanceTest {
                 String relative = source.relativePath().toString().replace('\\', '/');
                 String module = relative.substring(0, relative.indexOf('/'));
                 findings.addAll(BoundaryRules.inspect(module, relative, source.text(), source.facts()));
-                findings.addAll(GovernanceOwnershipRules.inspectLegacy(relative, source.text(), source.facts()));
             }
+            var sharedOwnership = LegacyImplementationRules.inspect(context, GovernanceProfiles.legacy());
+            Assertions.assertAll(
+                    () -> Assertions.assertTrue(findings.isEmpty(), findings::toString),
+                    () -> Assertions.assertTrue(sharedOwnership.isEmpty(), sharedOwnership::toString));
         }
-        Assertions.assertTrue(findings.isEmpty(), findings.toString());
     }
 
     @Test public void requiredSourceSetsRejectMissingEmptyAndRedirectedInputs(@TempDir Path root) throws Exception {
@@ -193,7 +197,10 @@ public final class ProjectGovernanceTest {
                     || (relative.startsWith("artifacts/") && !relative.endsWith(".md"))) continue;
             Assertions.assertFalse(entry.escaped(),
                     "GENERIC-IDENTITY-SCOPE: Repair hint: keep reviewed source and documentation inside the checkout: " + relative);
-            findings.addAll(GenericNamingRules.inspect(relative, Files.readString(entry.path())));
+            TextIdentityRules.inspect(relative, Files.readString(entry.path()), GovernanceProfiles.NUMBERED_IDENTITY,
+                    relative.endsWith(".md")).forEach(identity -> findings.add(new BoundaryRules.Finding(
+                            "GENERIC-IDENTITY", relative, identity,
+                            "Use com.atf.<owner>, com.atf Maven coordinates and generic document titles. Keep checkout identity outside reusable sources; preserve third-party publication provenance.")));
         }
         Assertions.assertTrue(findings.isEmpty(), findings.toString());
     }
@@ -211,8 +218,10 @@ public final class ProjectGovernanceTest {
         Assertions.assertFalse(Files.exists(root.resolve("atf-atlas"))); Assertions.assertFalse(Files.exists(root.resolve("AGENTS.md")));
         String readme = Files.readString(root.resolve("README.md"));
         Assertions.assertFalse(readme.contains("main_RO") || readme.contains("main_ro"));
-        var feedback = FeedbackRules.inspect("docs/feedback/README.md", Files.readString(root.resolve("docs/feedback/README.md")));
-        Assertions.assertTrue(feedback.isEmpty(), feedback.toString());
+        String feedbackPath = "docs/feedback/README.md";
+        var feedback = FeedbackTableRules.inspect(Files.readString(root.resolve(feedbackPath)), GovernanceProfiles.FEEDBACK);
+        Assertions.assertTrue(feedback.isEmpty(), () -> feedback.stream().map(check -> new BoundaryRules.Finding(
+                check.code(), feedbackPath, "line " + check.line() + ": " + check.observed(), check.hint())).toList().toString());
         var ownership = GovernanceOwnershipRules.inspect(root);
         Assertions.assertTrue(ownership.isEmpty(), ownership.toString());
         String current = com.atf.governance.evidence.ReportCatalogRules.current(root);
