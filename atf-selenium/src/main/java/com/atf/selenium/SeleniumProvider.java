@@ -5,7 +5,6 @@ import com.atf.core.Engine;
 import com.atf.core.RunConfiguration;
 import com.atf.ui.UiEngine;
 import com.atf.ui.UiEngineProvider;
-import java.time.Duration;
 import org.openqa.selenium.Dimension;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -14,8 +13,6 @@ import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.remote.http.ClientConfig;
 
 public final class SeleniumProvider implements UiEngineProvider {
-    private static final Duration QUIT_RESPONSE_BUDGET = Duration.ofSeconds(60);
-
     @Override public Engine engine() { return Engine.SELENIUM; }
 
     @Override public UiEngine open(RunConfiguration configuration) {
@@ -59,7 +56,6 @@ public final class SeleniumProvider implements UiEngineProvider {
     }
 
     static ClientConfig clientConfiguration(RunConfiguration configuration) {
-        var client = ClientConfig.defaultConfig().connectionTimeout(configuration.timeout());
-        return client.withFilter(client.filter().andThen(new SessionQuitFilter(QUIT_RESPONSE_BUDGET)));
+        return ClientConfig.defaultConfig().connectionTimeout(configuration.timeout());
     }
 }
