@@ -158,14 +158,23 @@ public final class EvidenceAdmissionTest {
                 .anyMatch(row -> row.rule().equals("RAG-NATIVE") && row.path().equals(path)));
         String misplaced = original.replace("<properties>", "<system-out><properties>")
                 .replace("</properties>", "</properties></system-out>");
-        hashes.put(path, CanonicalFiles.digest(write("bundle/" + path, misplaced)));
-        write("bundle/release.json", manifest.toString());
-        var wrongOwner = BundleReview.review(root, root.resolve("bundle"), false);
-        Assertions.assertEquals("BLOCKED", wrongOwner.status(), "Repair hint: read ui.engine only from suite properties.");
-        Assertions.assertTrue(wrongOwner.findings().stream()
-                .anyMatch(row -> row.rule().equals("RAG-NATIVE-ENGINE") && row.path().equals(path)));
-        hashes.put(path, CanonicalFiles.digest(write("bundle/" + path, original.replace("value='playwright'", "value='selenium'")))); write("bundle/release.json", manifest.toString());
-        Assertions.assertTrue(BundleReview.review(root, root.resolve("bundle"), false).findings().stream().anyMatch(row -> row.rule().equals("RAG-NATIVE-ENGINE")));
+        String duplicateEngine = original.replace("</properties>", "<property name='ui.engine' value='playwright'/></properties>");
+        var rejectedReports = java.util.Map.of(
+                misplaced, "RAG-NATIVE-ENGINE",
+                duplicateEngine, "RAG-NATIVE-ENGINE",
+                original.replace("value='playwright'", "value='selenium'"), "RAG-NATIVE-ENGINE",
+                original.replace("tests='1'", "tests='01'"), "RAG-NATIVE",
+                original.replace("failures='0'", "failures='00'"), "RAG-NATIVE",
+                original.replace("errors='0'", "errors='invalid'"), "RAG-NATIVE");
+        for (var entry : rejectedReports.entrySet()) {
+            hashes.put(path, CanonicalFiles.digest(write("bundle/" + path, entry.getKey())));
+            write("bundle/release.json", manifest.toString());
+            var rejected = BundleReview.review(root, root.resolve("bundle"), false);
+            Assertions.assertEquals("BLOCKED", rejected.status());
+            Assertions.assertTrue(rejected.findings().stream().anyMatch(row ->
+                            row.rule().equals(entry.getValue()) && row.path().equals(path) && !row.hint().isBlank()),
+                    () -> "Repair hint: require one suite-owned engine and exact native counters: " + rejected.findings());
+        }
         hashes.put(path, CanonicalFiles.digest(write("bundle/" + path, original)));
         String altered = Files.readString(root.resolve("bundle/" + path)).replace("keepsIdentity", "unrelatedMethod");
         hashes.put(path, CanonicalFiles.digest(write("bundle/" + path, altered))); write("bundle/release.json", manifest.toString());

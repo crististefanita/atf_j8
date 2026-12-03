@@ -40,7 +40,7 @@ flowchart LR
 
 - The [project POM](../pom.xml) declares bootstrap and delivered versions.
 - The [integration guide](../lib/README.Governance.md) separates shared mechanisms from local ownership.
-- The [shared native reader](https://github.com/crististefanita/atf_j0/blob/efb945f81e8703c3b957bdcb1720464aa6b5f106/atf-governance-kit/src/main/java/atf/governance/reports/NativeTestReports.java) reconciles Surefire identities, counters and outcomes.
+- The [shared native reader](https://github.com/crististefanita/atf_j0/blob/351f868a1e9012f9b95937858230c6f24c259209/atf-governance-kit/src/main/java/atf/governance/reports/NativeTestReports.java) reconciles Surefire identities, counters and outcomes.
 - The [consumer adoption example](https://github.com/crististefanita/atf_j1/blob/5e9b60b6ca303a7b551886e68de8d2816608954b/atf-tests/src/test/java/atf/api/tests/governance/library/GovernanceLibraryAdoptionTest.java#L32) exercises a shared rule with an invalid input and its repair.
 - The [local admission test](../atf-governance/src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java) applies that pattern to native reports and engine ownership.
 
@@ -73,12 +73,12 @@ For parallel consumer runs, use distinct owned Maven local repositories through 
 
 The producer qualified g6 with 137 native tests. The consumer discovery guard records three transferred cases and verifies the sealed source and producer report name.
 
-- The producer covers declaration forms, comments and annotation formatting. [Producer spacing tests](https://github.com/crististefanita/atf_j0/blob/efb945f81e8703c3b957bdcb1720464aa6b5f106/atf-governance-kit/src/test/java/atf/governance/jvm/JavaDeclarationSpacingTest.java)
+- The producer covers declaration forms, comments and annotation formatting. [Producer spacing tests](https://github.com/crististefanita/atf_j0/blob/351f868a1e9012f9b95937858230c6f24c259209/atf-governance-kit/src/test/java/atf/governance/jvm/JavaDeclarationSpacingTest.java)
 - The consumer checks the selected blank-line policy, file and line diagnostics, and a repaired input. [Consumer spacing tests](../atf-governance/src/test/java/com/atf/governance/JavaSeparationRulesTest.java)
 
 Run the local wrappers for current consumer qualification. Historical receipts retain their original scope, inputs and artifact hashes.
 
-For static analyzer reviews, retain the original XML, pinned tool version and selected source files. The [shared analyzer reader](https://github.com/crististefanita/atf_j0/blob/efb945f81e8703c3b957bdcb1720464aa6b5f106/atf-governance-kit/src/main/java/atf/governance/reports/NativeAnalyzerReports.java) admits native reports against the declared scope. The consumer reviews the actionable findings and records repairs in feedback.
+For static analyzer reviews, retain the original XML, pinned tool version and selected source files. The [shared analyzer reader](https://github.com/crististefanita/atf_j0/blob/351f868a1e9012f9b95937858230c6f24c259209/atf-governance-kit/src/main/java/atf/governance/reports/NativeAnalyzerReports.java) admits native reports against the declared scope. The consumer reviews the actionable findings and records repairs in feedback.
 
 <details>
 <summary><strong>Commands — Maven preparation</strong></summary>
