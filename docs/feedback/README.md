@@ -8,4 +8,3 @@ stabilesc când se elimină rândul. Contractele stabile aparțin
 |---|---|---|---|
 | F-069 | P3 | [Adaptor de raportare](../../atf-reporting/README.md) | Corelează rapoartele Extent originale cu dovezile de execuție salvate. Verifică dacă raportul Selenium se închide în cel mult 60 de secunde. Trimite producătorului defectele de randare |
 | F-070 | P3 | [Guvernanță](../../atf-governance/README.md) | Adoptă o proiecție publicată care leagă fiecare metodă de test Java de proprietar, adnotări și linia din sursă. Verifică contractul Shop cu probele existente de încălcare și remediere |
-| F-073 | P3 | [Shop](../../atf-shop/README.md) | Aplică pe clase regulile publicate pentru instrucțiuni și acolade. Elimină ambele tipuri de constatări din fiecare clasă migrată și rulează din nou testele de componentă Shop |

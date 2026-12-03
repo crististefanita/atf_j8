@@ -26,16 +26,18 @@ public final class ShopValidationTest {
         var expected = OrderExpectation.fromUi("12.35", 2);
         Assertions.assertEquals(new BigDecimal("24.70"), expected.total());
         Assertions.assertTrue(OrderExpectation.money("$24.70", expected.total()));
-        for (String invalid : new String[]{"$24.71", "24.70", "$2,470", "$24.70 extra"})
+        for (String invalid : new String[]{"$24.71", "24.70", "$2,470", "$24.70 extra"}) {
             Assertions.assertFalse(OrderExpectation.money(invalid, expected.total()));
+        }
         Assertions.assertThrows(IllegalArgumentException.class, () -> OrderExpectation.fromUi("1,234.50", 2));
         Assertions.assertThrows(IllegalArgumentException.class, () -> OrderExpectation.fromUi("0.00", 2));
     }
 
     @Test public void invoiceTokensRejectPrefixesAmbiguityAndDamagedIdentifiers() {
         Assertions.assertEquals("INV-202600001", OrderExpectation.invoice("Thanks for your order! INV-202600001."));
-        for (String invalid : new String[]{"INV-", "prefixINV-123", "X-INV-123", "INV-1/extra", "INV-1 INV-2", "Thanks for your order!"})
+        for (String invalid : new String[]{"INV-", "prefixINV-123", "X-INV-123", "INV-1/extra", "INV-1 INV-2", "Thanks for your order!"}) {
             Assertions.assertEquals("", OrderExpectation.invoice(invalid), invalid);
+        }
     }
 
     @Test public void anOrderMustMatchItsUiInvoiceActiveCartAndIndependentTotal() {
@@ -43,8 +45,9 @@ public final class ShopValidationTest {
         String request = "{\"cart_id\":\"cart-a\"}";
         String response = "{\"id\":\"order-a\",\"invoice_number\":\"INV-123\",\"total\":24.70}";
         Assertions.assertTrue(ShopApiRules.order(exchange("POST", "/invoices", 201, request, response), "Thanks for your order! INV-123", expected, "cart-a").passed());
-        for (String wrong : new String[]{response.replace("24.70", "12.35"), response.replace("INV-123", "INV-other"), response.replace("\"order-a\"", "\"\"")})
+        for (String wrong : new String[]{response.replace("24.70", "12.35"), response.replace("INV-123", "INV-other"), response.replace("\"order-a\"", "\"\"")}) {
             Assertions.assertFalse(ShopApiRules.order(exchange("POST", "/invoices", 201, request, wrong), "Thanks for your order! INV-123", expected, "cart-a").passed());
+        }
         Assertions.assertFalse(ShopApiRules.order(exchange("POST", "/invoices", 201, request.replace("cart-a", "cart-b"), response), "INV-123", expected, "cart-a").passed());
         Assertions.assertTrue(ShopApiRules.order(exchange("POST", "/invoices", 200, request, response), "INV-123", expected, "cart-a").passed(), "Reference order contract admits successful 2xx responses");
     }

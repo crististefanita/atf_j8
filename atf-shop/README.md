@@ -51,6 +51,8 @@ Verificarea implicită execută controalele de componentă ale modulului. Profil
 adaugă cele șase scenarii reale existente ale aplicației. Înregistrarea contului nou
 și autentificarea contului existent au loc în SETUP, înaintea checkpoint-urilor cumpărării.
 
+Pentru modificări de stil, aplică profilul Checkstyle publicat ambelor seturi de surse Java din Shop. Păstrează XML-ul original și confirmă că cititorul comun a verificat inventarul complet. Rulează din nou testele de componentă Shop. [Profilul de calitate și dovezile](../docs/ATF_Governance_Library.md)
+
 <details>
 <summary>Controalele responsabilului și selecțiile existente de motoare</summary>
 

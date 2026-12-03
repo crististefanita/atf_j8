@@ -14,7 +14,10 @@ public final class ShopEvidence {
     private final boolean unified;
     private final List<Comparison> accumulated = new ArrayList<>();
 
-    public ShopEvidence(UiActions ui, boolean unified) { this.ui = ui; this.unified = unified; }
+    public ShopEvidence(UiActions ui, boolean unified) {
+        this.ui = ui;
+        this.unified = unified;
+    }
 
     public ElementState ready(ShopControl control) {
         return ui.await("Visible " + control.label(), control.selector(), () -> ui.observe(control.selector()), ElementState::visible);
@@ -42,20 +45,35 @@ public final class ShopEvidence {
     }
 
     public void checkpoint(String title, List<Comparison> comparisons, List<NetworkValidation> api) {
-        if (!unified) { ui.checkpoint(title, "Practice Shop", comparisons, api); return; }
-        if (!api.isEmpty()) throw new IllegalArgumentException("The imported unified variant owns UI evidence only");
+        if (!unified) {
+            ui.checkpoint(title, "Practice Shop", comparisons, api);
+            return;
+        }
+        if (!api.isEmpty()) {
+            throw new IllegalArgumentException("The imported unified variant owns UI evidence only");
+        }
         accumulated.addAll(comparisons.stream().map(row -> new Comparison(title + " · " + row.name(), row.expected(), row.actual(), row.passed())).toList());
-        if (comparisons.stream().anyMatch(row -> !row.passed())) ui.checkpoint("Purchase flow interrupted", "Practice Shop", List.copyOf(accumulated), List.of());
+        if (comparisons.stream().anyMatch(row -> !row.passed())) {
+            ui.checkpoint("Purchase flow interrupted", "Practice Shop", List.copyOf(accumulated), List.of());
+        }
     }
 
     public void finish() {
-        if (unified) ui.checkpoint("Complete guest purchase flow", "Practice Shop", List.copyOf(accumulated), List.of());
+        if (unified) {
+            ui.checkpoint("Complete guest purchase flow", "Practice Shop", List.copyOf(accumulated), List.of());
+        }
     }
 
     public void interrupted(Throwable primary) {
-        if (!unified || accumulated.isEmpty()) return;
+        if (!unified || accumulated.isEmpty()) {
+            return;
+        }
         accumulated.add(new Comparison("Purchase completion", "complete journey", "interrupted before completion", false));
         try { ui.checkpoint("Purchase flow interrupted", "Practice Shop", List.copyOf(accumulated), List.of()); }
-        catch (RuntimeException | AssertionError secondary) { if (primary != secondary) primary.addSuppressed(secondary); }
+        catch (RuntimeException | AssertionError secondary) {
+            if (primary != secondary) {
+                primary.addSuppressed(secondary);
+            }
+        }
     }
 }
