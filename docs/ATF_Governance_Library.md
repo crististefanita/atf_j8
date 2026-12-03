@@ -12,7 +12,7 @@ The Governance Kit is consumed as a pinned JAR/POM with an explicit local profil
 | Inventory and native XML | Source owners, browser engine and report identity | [Evidence admission](../atf-governance/src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java) |
 | Publication identity | Loaded Governance Kit and Extent JAR/POM pairs | [Kit adoption](../atf-governance/src/test/java/com/atf/governance/SharedGovernanceAdoptionTest.java) · [Extent pair](../atf-governance/src/test/java/com/atf/governance/ProjectGovernanceTest.java) |
 
-The active publication is `atf.api:atf-governance-kit:1.0.0-g6` with neutral `atf.api:atf-core:1.0.0-c6`. Recorded historical evidence keeps its original versions and hashes.
+The active publication is `atf.api:atf-governance-kit:1.0.0-g7` with neutral `atf.api:atf-core:1.0.0-c6`. Recorded historical evidence keeps its original versions and hashes.
 
 ## Verification flow
 
@@ -50,6 +50,8 @@ flowchart LR
 
 The [consumer policy](../atf-governance/src/main/java/com/atf/governance/ConsumerGovernancePolicy.java) owns the module graph and diagnostic budgets. The [Shop contract](../atf-governance/contracts/shop/README.md) owns the selected scenario identities and their cross-engine proof. Native tests exercise the published mechanisms against these local decisions.
 
+The producer tests Java annotation resolution and XML parser behavior. The Shop wrapper checks the six selected methods and the engine stamp. Evidence admission requires exactly one `ui.engine` occurrence in the document, directly owned by the original suite.
+
 Native tests invoke the shared rules directly for feedback, naming and copied-source ownership. Source and artifact fingerprints use the same published inventory mechanism. The local decisions specify approved files, Extent cohort membership and the evidence required for each Shop scenario.
 
 | Feedback scope | Owner | Closure evidence |
@@ -71,7 +73,7 @@ For parallel consumer runs, use distinct owned Maven local repositories through 
 
 ## Verification and limits
 
-The producer qualified g6 with 137 native tests. The consumer discovery guard records three transferred cases and verifies the sealed source and producer report name.
+The published pair includes the g6 native reader and the g7 method projection. The producer qualification is recorded with its exact binary and source seal. The consumer discovery guard records three transferred cases and verifies the sealed source and producer report name.
 
 - The producer covers declaration forms, comments and annotation formatting. [Producer spacing tests](https://github.com/crististefanita/atf_j0/blob/351f868a1e9012f9b95937858230c6f24c259209/atf-governance-kit/src/test/java/atf/governance/jvm/JavaDeclarationSpacingTest.java)
 - The consumer checks the selected blank-line policy, file and line diagnostics, and a repaired input. [Consumer spacing tests](../atf-governance/src/test/java/com/atf/governance/JavaSeparationRulesTest.java)

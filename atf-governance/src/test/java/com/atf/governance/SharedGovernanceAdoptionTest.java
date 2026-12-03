@@ -13,12 +13,14 @@ import atf.governance.jvm.JavaDeclarationSpacing;
 import atf.governance.jvm.JavaSourceContext;
 import atf.governance.jvm.JavaTestDeclarations;
 import atf.governance.jvm.layers.JavaLayerRules;
+import atf.governance.jvm.tests.ReviewedTestMethods;
 import atf.governance.markdown.MarkdownCodeSpans;
 import atf.governance.markdown.MarkdownSource;
 import atf.governance.maven.MavenProject;
 import atf.governance.ownership.LegacyImplementationRules;
 import atf.governance.publication.PublishedLibrary;
 import atf.governance.reports.NativeAnalyzerReports;
+import atf.governance.reports.NativeTestDocument;
 import atf.governance.reports.NativeTestReports;
 import atf.governance.reports.NativeXmlReports;
 import atf.governance.sources.SourceInventory;
@@ -64,8 +66,9 @@ public final class SharedGovernanceAdoptionTest {
         for (Class<?> mechanism : List.of(DocumentationLocalLinks.class, FeedbackTableRules.class,
                 TechnologyOverviewRules.class, TextIdentityRules.class, MarkdownCodeSpans.class,
                 CanonicalFiles.class, CohortRules.class, SourceRoot.class, SourceInventory.class, JavaDeclarationSpacing.class,
-                JavaSourceContext.class, JavaTestDeclarations.class, JavaLayerRules.class, MavenProject.class,
-                LegacyImplementationRules.class, NativeAnalyzerReports.class, NativeTestReports.class, atf.governance.reports.NativeTestDocument.class, NativeXmlReports.class))
+                JavaSourceContext.class, JavaTestDeclarations.class, JavaLayerRules.class, ReviewedTestMethods.class,
+                MavenProject.class,
+                LegacyImplementationRules.class, NativeAnalyzerReports.class, NativeTestReports.class, NativeTestDocument.class, NativeXmlReports.class))
             Assertions.assertEquals(loaded, LibraryIdentity.loaded(mechanism),
                     "GOV-PUBLICATION: Repair hint: load " + mechanism.getName() + " from the declared Governance Kit JAR.");
         var accepted = PublishedLibrary.verify(root, descriptor(role), loaded);

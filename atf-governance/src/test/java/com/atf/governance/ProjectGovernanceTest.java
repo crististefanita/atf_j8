@@ -162,11 +162,10 @@ public final class ProjectGovernanceTest {
         java.util.function.Function<String, List<BoundaryRules.Finding>> inspect = text -> ShopScenarioSources.inspect(
                 atf.governance.jvm.layers.JavaLayerRules.from(java.util.Map.of(path, text), java.util.Map.of()), expected);
         Assertions.assertTrue(inspect.apply(source).isEmpty(), "An actual named test admits illustrative text in its body.");
-        for (String invalid : List.of(source.replace("@Test", "// @Test"),
-                source.replace("org.junit.jupiter.api.Test;", "fixture.Test;"),
-                source.replace("@Test", "@Test\n    @org.junit.jupiter.api.Disabled"),
-                source.replace("\"Inspect catalog\"", "\" \""),
-                source.replace("void scenario()", "void helper()"))) {
+        String nestedOwner = source.replace("class ProbeUiIT {", "class ProbeUiIT {\n    static class Hidden {") + "}\n";
+        for (String invalid : List.of(source.replace("@Test", "@Test\n    @org.junit.jupiter.api.Disabled"),
+                source.replace("\"Inspect catalog\"", "\" \""), source.replace("void scenario()", "void helper()"),
+                source.replace("void scenario()", "void scenario(String title)"), nestedOwner)) {
             var findings = inspect.apply(invalid);
             Assertions.assertTrue(findings.stream().anyMatch(row -> row.rule().equals("SCENARIO-IDENTITY")
                     && row.hint().contains("Owner:") && row.hint().contains("Recheck:")), findings::toString);

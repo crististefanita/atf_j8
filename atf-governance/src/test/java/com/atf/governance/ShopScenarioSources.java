@@ -1,20 +1,19 @@
 package com.atf.governance;
 
 import atf.governance.jvm.JavaSourceFacts;
-import atf.governance.jvm.JavaTestDeclarations;
 import atf.governance.jvm.NamespaceOwnershipRules;
 import atf.governance.jvm.layers.JavaLayerRules;
-import com.sun.source.tree.AnnotationTree;
+import atf.governance.jvm.tests.ReviewedTestMethods;
+import atf.governance.jvm.tests.ReviewedTestMethods.AnnotationUse;
+import atf.governance.jvm.tests.ReviewedTestMethods.MethodDeclaration;
+import atf.governance.jvm.tests.ReviewedTestMethods.Projection;
 import com.sun.source.tree.AssignmentTree;
-import com.sun.source.tree.ClassTree;
 import com.sun.source.tree.ExpressionTree;
 import com.sun.source.tree.LiteralTree;
-import com.sun.source.tree.MethodTree;
 import com.sun.source.tree.Tree;
 import com.sun.source.util.TreeScanner;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.TreeSet;
@@ -30,12 +29,14 @@ final class ShopScenarioSources {
             "BROWSER-PROVENANCE", List.of("com.atf.api.ApiClient", "java.net.http", "io.restassured"),
             Set.of("main", "test"), List.of()));
     private static final String JUPITER = "org.junit.jupiter.api.";
-    private static final Set<String> SELECTABLE = Set.of(JUPITER + "Test", JUPITER + "TestFactory",
-            JUPITER + "TestTemplate", JUPITER + "RepeatedTest", "org.junit.jupiter.params.ParameterizedTest");
-    private static final JavaLayerRules.ExecutionProfile EXECUTION = new JavaLayerRules.ExecutionProfile(
-            Set.of(), Set.of("Test", "TestFactory", "TestTemplate", "RepeatedTest", "ParameterizedTest"), "Nested");
+    private static final String TEST = JUPITER + "Test";
+    private static final String DISABLED = JUPITER + "Disabled";
+    private static final String DISPLAY_NAME = JUPITER + "DisplayName";
+    private static final Set<String> SELECTABLE = Set.of(TEST, JUPITER + "TestFactory", JUPITER + "TestTemplate",
+            JUPITER + "RepeatedTest", "org.junit.jupiter.params.ParameterizedTest");
     private static final Set<Tree.Kind> FORKS = Set.of(Tree.Kind.IF, Tree.Kind.SWITCH, Tree.Kind.SWITCH_EXPRESSION);
     private static final Set<String> UNSUPPORTED = Set.of(JUPITER + "Tag", JUPITER + "Tags", JUPITER + "Nested");
+    private static final Set<String> KNOWN_ANNOTATIONS = knownAnnotations();
 
     private ShopScenarioSources() { }
 
@@ -47,19 +48,14 @@ final class ShopScenarioSources {
             boolean main = path.startsWith(MAIN_ROOT + '/');
             inspectBrowserProvenance(path, entry.getValue(), main ? "main" : "test", findings);
             if (main) continue;
-            var unit = model.unit(path);
-            if (!model.concreteExecutable(path, EXECUTION))
-                findings.add(identity(path, "No concrete executable declaration"));
-            for (var declaration : entry.getValue().tree().getTypeDecls())
-                if (declaration instanceof ClassTree type) collect(path, unit, type, observed, findings);
-            inspectNeutrality(path, unit, entry.getValue(), findings);
+            var projection = ReviewedTestMethods.project(entry.getValue(), KNOWN_ANNOTATIONS);
+            collect(path, projection, observed, findings);
+            inspectNeutrality(path, projection, entry.getValue(), findings);
         }
         if (expected.isEmpty() || !observed.equals(expected)) {
-            var missing = new TreeSet<>(expected);
-            missing.removeAll(observed);
-            var extra = new TreeSet<>(observed);
-            extra.removeAll(expected);
-            findings.add(identity(TEST_ROOT, "Expected nonempty exact selection. Missing: " + missing + ". Extra: " + extra));
+            var difference = ReviewedTestMethods.compare(expected, observed);
+            findings.add(identity(TEST_ROOT, "Expected nonempty exact selection. Missing: " + difference.removed()
+                    + ". Extra: " + difference.unregistered()));
         }
         return List.copyOf(findings);
     }
@@ -74,33 +70,33 @@ final class ShopScenarioSources {
         }
     }
 
-    private static void collect(String path, JavaTestDeclarations.Unit unit, ClassTree type, Set<String> observed,
+    private static void collect(String path, Projection projection, Set<String> observed,
                                 List<BoundaryRules.Finding> findings) {
-        String owner = unit.packageName() + '.' + type.getSimpleName();
-        for (Tree member : type.getMembers()) {
-            if (!(member instanceof MethodTree method)) continue;
-            var selectors = method.getModifiers().getAnnotations().stream().map(annotation -> qualify(unit, annotation))
+        boolean concreteExecutable = false;
+        for (var method : projection.methods()) {
+            var owner = method.owner();
+            if (!owner.topLevel()) continue;
+            var selectors = method.annotations().stream().flatMap(annotation -> annotation.qualifiedName().stream())
                     .filter(SELECTABLE::contains).toList();
             if (selectors.isEmpty()) continue;
-            String test = owner + '#' + method.getName();
-            boolean correctOwner = path.equals(TEST_ROOT + '/' + owner.replace('.', '/') + ".java")
-                    && unit.types().stream().anyMatch(declared -> declared.name().contentEquals(type.getSimpleName()) && declared.concrete())
-                    && !disabled(unit, type.getModifiers().getAnnotations());
-            if (!correctOwner || !selectors.equals(List.of(JUPITER + "Test")) || !validMethod(unit, method))
-                findings.add(identity(path, "Unqualified scenario " + test));
-            else if (!observed.add(test)) findings.add(identity(path, "Repeated scenario " + test));
+            concreteExecutable |= owner.concrete();
+            String test = owner.qualifiedName() + '#' + method.name();
+            boolean correctOwner = owner.concrete() && !disabled(owner.annotations())
+                    && path.equals(TEST_ROOT + '/' + owner.qualifiedName().replace('.', '/') + ".java");
+            if (!correctOwner || !selectors.equals(List.of(TEST)) || !validMethod(method)) {
+                findings.add(identity(path, "Unqualified scenario " + test + " at line " + method.line()));
+            } else if (!observed.add(test)) {
+                findings.add(identity(path, "Repeated scenario " + test + " at line " + method.line()));
+            }
         }
+        if (!concreteExecutable) findings.add(identity(path, "No concrete executable declaration"));
     }
 
-    private static boolean validMethod(JavaTestDeclarations.Unit unit, MethodTree method) {
-        var modifiers = method.getModifiers().getFlags();
-        return method.getBody() != null && method.getParameters().isEmpty()
-                && method.getReturnType() != null && method.getReturnType().toString().equals("void")
-                && !modifiers.contains(Modifier.PRIVATE) && !modifiers.contains(Modifier.STATIC)
-                && !disabled(unit, method.getModifiers().getAnnotations())
-                && method.getModifiers().getAnnotations().stream().anyMatch(annotation ->
-                qualify(unit, annotation).equals(JUPITER + "DisplayName") && annotation.getArguments().size() == 1
-                        && nonemptyTitle(annotation.getArguments().getFirst()));
+    private static boolean validMethod(MethodDeclaration method) {
+        return method.hasBody() && method.parameterTypes().isEmpty() && method.returnType().equals("void")
+                && !method.modifiers().contains(Modifier.PRIVATE) && !method.modifiers().contains(Modifier.STATIC)
+                && !disabled(method.annotations()) && method.annotations().stream().anyMatch(annotation ->
+                annotation.matches(DISPLAY_NAME) && annotation.arguments().size() == 1 && nonemptyTitle(annotation.arguments().getFirst()));
     }
 
     private static boolean nonemptyTitle(ExpressionTree argument) {
@@ -109,31 +105,33 @@ final class ShopScenarioSources {
         return value instanceof LiteralTree literal && literal.getValue() instanceof String title && !title.isBlank();
     }
 
-    private static boolean disabled(JavaTestDeclarations.Unit unit, List<? extends AnnotationTree> annotations) {
-        return annotations.stream().anyMatch(annotation -> qualify(unit, annotation).equals(JUPITER + "Disabled"));
+    private static boolean disabled(List<AnnotationUse> annotations) {
+        return annotations.stream().anyMatch(annotation -> annotation.matches(DISABLED));
     }
 
-    private static String qualify(JavaTestDeclarations.Unit unit, AnnotationTree annotation) {
-        return unit.qualified(annotation.getAnnotationType().toString(), Map.of());
+    private static Set<String> knownAnnotations() {
+        var names = new TreeSet<>(SELECTABLE);
+        names.addAll(UNSUPPORTED);
+        names.add(DISABLED);
+        names.add(DISPLAY_NAME);
+        return Set.copyOf(names);
     }
 
-    private static void inspectNeutrality(String path, JavaTestDeclarations.Unit unit, JavaSourceFacts facts,
+    private static void inspectNeutrality(String path, Projection projection, JavaSourceFacts facts,
                                           List<BoundaryRules.Finding> findings) {
         NamespaceOwnershipRules.inspect(facts, OWNER, "test", GovernanceProfiles.namespaces()).stream()
                 .filter(finding -> finding.rule().startsWith("SDK-OWNER:"))
                 .forEach(finding -> findings.add(neutrality(path, finding.reference() + " at line " + finding.line())));
+        for (var annotation : projection.annotations()) {
+            String name = annotation.qualifiedName().orElse("");
+            if (UNSUPPORTED.contains(name))
+                findings.add(neutrality(path, "Scenario source declares " + name + " at line " + annotation.line()));
+        }
         new TreeScanner<Void, Void>() {
             @Override public Void scan(Tree tree, Void ignored) {
                 if (tree != null && FORKS.contains(tree.getKind()))
                     findings.add(neutrality(path, "Scenario source branches with " + tree.getKind() + location(facts, tree)));
                 return super.scan(tree, ignored);
-            }
-
-            @Override public Void visitAnnotation(AnnotationTree annotation, Void ignored) {
-                String name = qualify(unit, annotation);
-                if (UNSUPPORTED.contains(name))
-                    findings.add(neutrality(path, "Scenario source declares " + name + location(facts, annotation)));
-                return super.visitAnnotation(annotation, ignored);
             }
         }.scan(facts.tree(), null);
     }
