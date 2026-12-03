@@ -79,11 +79,11 @@ Pentru consumatori rulați în paralel, folosiți repository-uri Maven locale di
 
 Pentru versiunea `1.0.0-g2`, fiecare ediție a trecut 110 teste de guvernanță și 20 de teste ale celorlalte module ale reactorului Maven. Cele 27 de rapoarte JUnit din fiecare ediție consemnează zero eșecuri, erori sau teste sărite. [Măsurătorile GOV-006](https://github.com/crististefanita/atf_j0/blob/main/docs/governance/evidence/GOV-006/README.md) descriu costul analizării surselor într-un singur lot.
 
-| Ediție curentă | Producător | Dovezi native ale consumatorului per ediție |
+| Versiunea bibliotecii | Producător | Dovezi ale consumatorului la adoptarea g3, per ediție |
 |---|---|---|
-| `1.0.0-g3` | 128 de teste; fără eșecuri, erori sau omise | 110 teste de guvernanță + 20 din modulele dependente; 27 de rapoarte originale |
+| `1.0.0-g3` | 128 de teste; fără eșecuri, erori sau teste omise | 110 teste de guvernanță + 20 în celelalte module ale reactorului; 27 de rapoarte originale |
 
-Toate cele 130 de identități native corespund selecției g2 acceptate. Calificarea documentației și a bibliotecii rămâne separată de dovezile execuției aplicației.
+Cele 130 de identități de test din rularea de adoptare au corespuns selecției g2 acceptate. Calificarea documentației și a bibliotecii rămâne separată de dovezile execuției aplicației.
 
 - Proiecția `JavaSourceFacts.references` conține identificatori și selecții de membri; numele referințelor de metodă cer AST-ul expus sau `codeOnly`.
 - Wrapper-ul păstrează regula locală și fixture-ul negativ pentru sintaxa pe care o guvernează.

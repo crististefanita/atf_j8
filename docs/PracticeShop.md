@@ -28,6 +28,9 @@ Demo-ul creează conturi și comenzi sintetice. Nu sunt incluse scenarii de admi
 
 Comanda explicită creează un cont sintetic în demo când lipsește fișierul local ignorat. Nu afișează credentialele și nu repetă automat înregistrarea. Păstrează fișierul local pentru rulările următoare; ordinea testelor nu trebuie să creeze dependențe între ele.
 
+- Înaintea unei selecții complete, verifică stocul produsului configurat în demo-ul public.
+- Folosește același produs pe ambele motoare și păstrează dovezile dacă fixture-ul este indisponibil.
+
 ```powershell
 mvn -B -ntp -DskipTests install
 mvn -B -ntp -f atf-shop/pom.xml org.codehaus.mojo:exec-maven-plugin:3.5.0:java '-Dexec.mainClass=com.atf.shop.service.ShopFixtureBootstrap'
