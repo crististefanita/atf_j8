@@ -12,7 +12,7 @@ Integrarea Governance Kit folosește o pereche JAR/POM fixată și un profil loc
 | Inventar și XML nativ | Responsabilii surselor, motorul browserului și identitatea raportului | [Admiterea dovezilor](../atf-governance/src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java) |
 | Identitatea publicației | Perechile JAR/POM încărcate pentru Governance Kit și Extent | [Adoptarea kitului](../atf-governance/src/test/java/com/atf/governance/SharedGovernanceAdoptionTest.java) · [Perechea Extent](../atf-governance/src/test/java/com/atf/governance/ProjectGovernanceTest.java) |
 
-Publicația activă este `atf.api:atf-governance-kit:1.0.0-g3`, cu dependența neutră `atf.api:atf-core:1.0.0-c6`. Dovezile istorice păstrează versiunile și hash-urile originale.
+Publicația activă este `atf.api:atf-governance-kit:1.0.0-g6`, cu dependența neutră `atf.api:atf-core:1.0.0-c6`. Dovezile istorice păstrează versiunile și hash-urile originale.
 
 ## Fluxul de verificare
 
@@ -59,6 +59,8 @@ Folosește [registrul de feedback al producătorului](https://github.com/cristis
 
 Acceptă o publicație după calificarea producătorului, verificarea binarului încărcat și testele consumatorului. Reverifică politicile locale pe sursa curentă, inclusiv cazul negativ și remedierea lui.
 
+Revizia dovezilor citește fiecare suită nativă o singură dată. Cititorul comun returnează contoarele originale, rezultatele testelor și proprietățile repetate. Adaptorul local cere o singură etichetă a motorului și verifică scenariul nominal față de contractul său de execuție.
+
 ## Distribuire și portabilitate
 
 Perechile JAR/POM din `lib/` păstrează dependențele tranzitive. Maven le pregătește folosind căi relative la proiect. Testele verifică originea și hash-ul claselor încărcate efectiv.
@@ -67,7 +69,7 @@ Pentru consumatori rulați în paralel, folosiți repository-uri Maven locale di
 
 ## Verificare și limite
 
-Producătorul a calificat g3 cu 128 de teste native. Garda de descoperire a consumatorului consemnează trei cazuri transferate și verifică sursa fixată și numele raportului producătorului.
+Producătorul a calificat g6 cu 137 de teste native. Garda de descoperire a consumatorului consemnează trei cazuri transferate și verifică sursa fixată și numele raportului producătorului.
 
 - Producătorul acoperă formele declarațiilor, comentariile și formatarea adnotărilor. [Testele producătorului](https://github.com/crististefanita/atf_j0/blob/efb945f81e8703c3b957bdcb1720464aa6b5f106/atf-governance-kit/src/test/java/atf/governance/jvm/JavaDeclarationSpacingTest.java)
 - Consumatorul verifică politica de separare prin linii goale, diagnosticul cu fișier și linie și o intrare remediată. [Testele consumatorului](../atf-governance/src/test/java/com/atf/governance/JavaSeparationRulesTest.java)

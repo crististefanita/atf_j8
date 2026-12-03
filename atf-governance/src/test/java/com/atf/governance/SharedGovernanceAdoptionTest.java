@@ -59,7 +59,7 @@ public final class SharedGovernanceAdoptionTest {
         for (Class<?> mechanism : List.of(DocumentationLocalLinks.class, TechnologyOverviewRules.class,
                 CanonicalFiles.class, SourceRoot.class, SourceInventory.class, JavaDeclarationSpacing.class,
                 JavaSourceContext.class, JavaTestDeclarations.class, JavaLayerRules.class, MavenProject.class,
-                LegacyImplementationRules.class, NativeTestReports.class, NativeXmlReports.class))
+                LegacyImplementationRules.class, NativeTestReports.class, atf.governance.reports.NativeTestDocument.class, NativeXmlReports.class))
             Assertions.assertEquals(loaded, LibraryIdentity.loaded(mechanism),
                     "GOV-PUBLICATION: Repair hint: load " + mechanism.getName() + " from the declared Governance Kit JAR.");
         var accepted = PublishedLibrary.verify(root, descriptor(role), loaded);
