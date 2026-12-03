@@ -13,7 +13,7 @@ Governance Kit provides one implementation of portable documentation and source 
 
 ## Integration
 
-- Coordinate: `atf.api:atf-governance-kit:1.0.0-g2`; Java 21, with no JUnit runtime dependency.
+- Coordinate: `atf.api:atf-governance-kit:1.0.0-g3`; Java 21, with no JUnit runtime dependency.
 - Neutral dependency `atf.api:atf-core:1.0.0-c6` supplies the existing lexical analysis. It is separate from any consumer-defined Core module.
 - Declare the library in `test` scope. Use `compile` only for `src/main` adapters in a test-support module; do not ship it with the application.
 - Keep the JAR/POM pair in `lib/`. Maven `validate` installs the actual POM with its dependencies; do not generate an empty POM.
@@ -22,17 +22,17 @@ Governance Kit provides one implementation of portable documentation and source 
 
 | Scope | Current evidence |
 |---|---|
-| Selected pair | [JAR g2](atf-governance-kit-1.0.0-g2.jar) · [POM g2](atf-governance-kit-1.0.0-g2.pom) |
-| Producer native qualification | 127 tests; 0 failures/errors/skipped |
+| Selected pair | [JAR g3](atf-governance-kit-1.0.0-g3.jar) · [POM g3](atf-governance-kit-1.0.0-g3.pom) |
+| Producer native qualification | 128 tests; 0 failures/errors/skipped |
 | Consumer acceptance | Original wrappers, profile and oracles execute separately |
 
 <details>
 <summary>Identity — publication hashes and source seal</summary>
 
 ```text
-JAR SHA-256: 46aac3806af4afc3f545a5951753aef1e9d363744456caabba82086d8209c882
-POM SHA-256: 4a634a4b74bbc2949ad4aac21fc3a9687ec713321b4e4f90cf4e0459101615ba
-Source seal: 38d7005538cf4c00a1a025cb8e1f6d5695830d4176395544983ba1a350c5f9f2
+JAR SHA-256: b52ac8134cea9632827074d89143a5401fd4a371a17b555d5c579841a3b0aaa5
+POM SHA-256: c15985358cf4e60b6d2db710341f708d65689893cc459ff572d0ceb4d9bad2f4
+Source seal: 3def7666262fd8f75d290af213be032e8f4f9a8eeeeafb82f8e0305982cfd156
 ```
 
 </details>
