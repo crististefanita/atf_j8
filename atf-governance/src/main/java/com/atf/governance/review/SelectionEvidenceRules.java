@@ -27,8 +27,7 @@ public final class SelectionEvidenceRules {
         var measuredOrder = new ArrayList<String>();
         if (!timings.path("engine").equals(audit.path("engine")) || !timings.path("clock").asText().equals("System.nanoTime"))
             findings.add("Lifecycle engine or monotonic clock is missing");
-        var schemaVersion = timings.path("schemaVersion");
-        int schema = schemaVersion.isMissingNode() ? 1 : schemaVersion.isIntegralNumber() ? schemaVersion.intValue() : 0;
+        int schema = schemaVersion(timings);
         if (schema != 1 && schema != 2) findings.add("Unsupported lifecycle schema");
         for (var invocation : timings.path("invocations")) {
             String identity = invocation.path("identity").asText();
@@ -49,6 +48,12 @@ public final class SelectionEvidenceRules {
         bounded(timings, "reportCloseMillis", 60_000, findings);
         return findings.stream().map(finding -> "RAG-SELECTION-LIFECYCLE: Repair hint: " + finding
                 + "; preserve the exact engine report, every invocation and original measured phase. Investigate host/SDK costs before changing a budget. Owner: atf-junit. Recheck: mvn -pl atf-governance -am verify.").toList();
+    }
+
+    static int schemaVersion(JsonNode timings) {
+        var version = timings.path("schemaVersion");
+        if (version.isMissingNode()) return 1;
+        return version.isIntegralNumber() && version.canConvertToInt() ? version.intValue() : 0;
     }
 
     private static String localIdentity(String identity) {
