@@ -7,6 +7,13 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 public final class ShopValidationTest {
+    @Test public void successfulHttpStatusCannotQualifyAnUnavailableRegistrationBody() {
+        var validation = ShopApiRules.registration(exchange("POST", "/users/register", 201, "{}",
+                "{\"capture\":\"unavailable\",\"reason\":\"original-response-not-readable\"}"));
+        Assertions.assertFalse(validation.passed());
+        Assertions.assertTrue(validation.comparisons().stream().anyMatch(row -> row.name().equals("API response capture") && !row.passed()));
+    }
+
     @Test public void aRejectedOrTokenlessLoginCannotProveAnAuthenticatedSession() {
         var accepted = exchange("POST", "/users/login", 200, "{}", "{\"access_token\":\"[redacted]\"}");
         Assertions.assertTrue(ShopApiRules.login(accepted).passed());

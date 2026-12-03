@@ -16,6 +16,7 @@ public record UiAuditEvent(Kind kind, String title, String target, List<Comparis
         if (elapsedNanos < 0) throw new IllegalArgumentException("Elapsed time cannot be negative");
         if (kind == Kind.ACTION && (!comparisons.isEmpty() || !exchanges.isEmpty())) throw new IllegalArgumentException("Actions cannot claim business comparisons");
         if (kind == Kind.VALIDATION && comparisons.isEmpty()) throw new IllegalArgumentException("Validation requires a comparison");
+        if (kind == Kind.FAILURE && failure == null) throw new IllegalArgumentException("Failure evidence requires its original cause");
     }
 
     public UiAuditEvent(Kind kind, String title, String target, List<Comparison> comparisons,

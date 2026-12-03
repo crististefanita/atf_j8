@@ -27,7 +27,7 @@ final class CheckoutStage {
     void complete() { cart(); identity(); billing(); payment(); }
 
     private void cart() {
-        var added = new ShopBrowserApi(ui).singleMutation(product.additionFence(), row -> row.method().equals("POST") && row.url().getPath().matches("/carts/[^/]+"), "add configured cart item");
+        var added = new ShopBrowserApi(ui, scenario.api()).singleMutation(product.additionFence(), row -> row.method().equals("POST") && row.url().getPath().matches("/carts/[^/]+"), "add configured cart item");
         cartId = added.url().getPath().substring("/carts/".length());
         ui.click("Open application cart", ShopControl.CART_LINK.selector());
         var line = evidence.ready(ShopControl.CART_PRODUCT);
@@ -40,7 +40,7 @@ final class CheckoutStage {
         rows.add(money("Cart total", ShopControl.CART_TOTAL, product.expected().total()));
         List<NetworkValidation> network = List.of();
         if (scenario.api()) {
-            var state = new ShopBrowserApi(ui).await(product.additionFence(), row -> ShopBrowserApi.route(row, "GET", "/carts/" + cartId), "cart state");
+            var state = new ShopBrowserApi(ui, scenario.api()).await(product.additionFence(), row -> ShopBrowserApi.route(row, "GET", "/carts/" + cartId), "cart state");
             network = List.of(ShopApiRules.cartAddition(added, product.id(), settings.quantity()), ShopApiRules.cartState(state, product.id(), settings.quantity()));
         }
         evidence.checkpoint("Cart contains the configured product and quantity", rows, network);
@@ -70,7 +70,7 @@ final class CheckoutStage {
         evidence.ready(ShopControl.COUNTRY); long fence = ui.trafficMarker();
         ui.select("Select billing country", ShopControl.COUNTRY.selector(), settings.billing().country());
         fill(ShopControl.POSTAL_CODE, settings.billing().postalCode()); fill(ShopControl.HOUSE_NUMBER, settings.billing().houseNumber());
-        new ShopBrowserApi(ui).await(fence, row -> row.url().getPath().equals("/postcode-lookup") && row.status() == 200, "billing address settlement");
+        new ShopBrowserApi(ui, scenario.api()).await(fence, row -> row.url().getPath().equals("/postcode-lookup") && row.status() == 200, "billing address settlement");
         ui.await("Billing address lookup populates fields", "billing address", () -> List.of(ShopControl.STREET, ShopControl.CITY, ShopControl.STATE)
                 .stream().allMatch(control -> !ui.observe(control.selector()).value().isBlank()), Boolean.TRUE::equals);
         fill(ShopControl.STREET, settings.billing().street()); fill(ShopControl.CITY, settings.billing().city()); fill(ShopControl.STATE, settings.billing().state());
@@ -94,19 +94,21 @@ final class CheckoutStage {
         rows.add(Comparison.text("Payment method", settings.paymentMethod(), ui.observe(ShopControl.PAYMENT_METHOD.selector()).selectedText()));
         evidence.checkpoint("Configured payment method is selected", rows, List.of());
         long paymentFence = ui.trafficMarker(); ui.click("Check configured demo payment once", ShopControl.PAYMENT_CHECK.selector());
-        String confirmation = ui.await("Payment acceptance is displayed", ShopControl.PAYMENT_SUCCESS.selector(), () -> ui.observe(ShopControl.PAYMENT_SUCCESS.selector()),
+        String confirmation = ui.await("Payment acceptance is displayed", ShopControl.PAYMENT_SUCCESS.selector(),
+                "Visible text contains Payment was successful", () -> ui.observe(ShopControl.PAYMENT_SUCCESS.selector()),
                 state -> state.visible() && state.text().contains("Payment was successful")).text();
         rows = evidence.rendered(ShopControl.PAYMENT_SUCCESS);
         rows.add(new Comparison("Payment check", "Payment was successful", confirmation, confirmation.contains("Payment was successful")));
-        var payment = scenario.api() ? new ShopBrowserApi(ui).singleMutation(paymentFence, row -> ShopBrowserApi.route(row, "POST", "/payment/check"), "payment check") : null;
+        var payment = scenario.api() ? new ShopBrowserApi(ui, scenario.api()).singleMutation(paymentFence, row -> ShopBrowserApi.route(row, "POST", "/payment/check"), "payment check") : null;
         evidence.checkpoint("Demo payment is accepted", rows, payment == null ? List.of() : List.of(ShopApiRules.payment(payment, settings.paymentMethod())));
         long orderFence = ui.trafficMarker(); ui.click("Confirm the demo order once", ShopControl.CONFIRM.selector());
-        String orderText = ui.await("Order and invoice are displayed", ShopControl.CONFIRMATION.selector(), () -> ui.observe(ShopControl.CONFIRMATION.selector()),
+        String orderText = ui.await("Order and invoice are displayed", ShopControl.CONFIRMATION.selector(),
+                "Visible order confirmation with a complete invoice number", () -> ui.observe(ShopControl.CONFIRMATION.selector()),
                 state -> state.visible() && state.text().contains("Thanks for your order!") && !OrderExpectation.invoice(state.text()).isBlank()).text();
         rows = evidence.rendered(ShopControl.CONFIRMATION);
         rows.add(new Comparison("Order confirmation", "Thanks for your order! and one complete invoice number", orderText,
                 orderText.contains("Thanks for your order!") && !OrderExpectation.invoice(orderText).isBlank()));
-        var order = scenario.api() ? new ShopBrowserApi(ui).singleMutation(orderFence, row -> row.method().equals("POST")
+        var order = scenario.api() ? new ShopBrowserApi(ui, scenario.api()).singleMutation(orderFence, row -> row.method().equals("POST")
                 && List.of("/invoices", "/invoices/guest").contains(row.url().getPath()), "order creation") : null;
         evidence.checkpoint("Order confirmation and invoice", rows, order == null ? List.of() : List.of(ShopApiRules.order(order, orderText, product.expected(), cartId)));
     }

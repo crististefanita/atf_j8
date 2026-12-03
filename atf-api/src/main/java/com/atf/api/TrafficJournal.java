@@ -2,30 +2,33 @@ package com.atf.api;
 
 import com.atf.core.NetworkExchange;
 import java.net.URI;
-import java.util.ArrayDeque;
 import java.util.List;
 import java.util.Objects;
+import java.util.TreeMap;
 
 /** Bounded passive traffic journal; it never sends or retries a request. */
 public final class TrafficJournal {
     private final URI origin;
     private final int limit;
-    private final ArrayDeque<NetworkExchange> completed = new ArrayDeque<>();
+    private final TreeMap<Long,NetworkExchange> completed = new TreeMap<>();
+    private final TreeMap<Long,Failure> failures = new TreeMap<>();
     private long sequence;
     private long discarded;
+    private long discardedDiagnostics;
 
     public TrafficJournal(URI origin, int limit) {
         this.origin = Objects.requireNonNull(origin);
         if (origin.getHost() == null || origin.getUserInfo() != null || origin.getRawQuery() != null
-                || !List.of("http", "https").contains(origin.getScheme()) || limit < 1 || limit > 1024)
+                || origin.getFragment() != null || origin.getScheme() == null
+                || !List.of("http", "https").contains(origin.getScheme().toLowerCase(java.util.Locale.ROOT)) || limit < 1 || limit > 1024)
             throw new IllegalArgumentException("Capture requires a bounded HTTP(S) origin");
         this.limit = limit;
     }
 
     public synchronized Pending request(String method, String url, String body) {
         URI target;
-        try { target = URI.create(url); } catch (IllegalArgumentException invalid) { return null; }
-        if (!sameOrigin(target) || method.equalsIgnoreCase("OPTIONS")) return null;
+        try { target = URI.create(url); } catch (IllegalArgumentException | NullPointerException invalid) { return null; }
+        if (method == null || !method.matches("[A-Za-z]{1,32}") || !sameOrigin(target) || target.getFragment() != null || method.equalsIgnoreCase("OPTIONS")) return null;
         String query = target.getRawQuery() == null ? "" : java.util.Arrays.stream(target.getRawQuery().split("&"))
                 .map(part -> {
                     String[] pair = part.split("=", 2);
@@ -43,16 +46,39 @@ public final class TrafficJournal {
 
     public synchronized void complete(Pending pending, int status, String body, String contentType, long elapsedNanos) {
         if (pending == null) return;
-        if (completed.size() == limit) discarded = Math.max(discarded, completed.removeFirst().sequence());
-        completed.add(new NetworkExchange(pending.sequence(), pending.method(), pending.url(), status,
+        if (completed.containsKey(pending.sequence()) || failures.containsKey(pending.sequence()))
+            throw new IllegalStateException("A terminal traffic observation cannot be replaced");
+        completed.put(pending.sequence(), new NetworkExchange(pending.sequence(), pending.method(), pending.url(), status,
                 pending.requestJson(), JsonEvidence.sanitized(body), contentType, elapsedNanos));
+        trim();
+    }
+
+    public synchronized void failed(Pending pending, String reason) {
+        if (pending == null) return;
+        if (!reason.matches("[a-z][a-z0-9-]{0,80}")) throw new IllegalArgumentException("Use a stable capture diagnostic code");
+        if (completed.containsKey(pending.sequence()) || failures.containsKey(pending.sequence()))
+            throw new IllegalStateException("A terminal traffic observation cannot be replaced");
+        failures.put(pending.sequence(), new Failure(pending, reason));
+        while (failures.size() > limit) discardedDiagnostics = Math.max(discardedDiagnostics, failures.pollFirstEntry().getKey());
     }
 
     public synchronized long marker() { return sequence; }
 
     public synchronized List<NetworkExchange> since(long marker) {
-        if (marker < 0 || marker < discarded) throw new IllegalStateException("Traffic window was invalidated by capture overflow");
-        return completed.stream().filter(exchange -> exchange.sequence() > marker).toList();
+        if (marker < 0 || marker > sequence || marker < discarded) throw new IllegalStateException("Traffic window was invalidated by capture overflow or an invalid marker");
+        return List.copyOf(completed.tailMap(marker, false).values());
+    }
+
+    public synchronized List<Diagnostic> diagnosticsSince(long marker) {
+        if (marker < 0 || marker > sequence) throw new IllegalStateException("Invalid traffic diagnostic marker");
+        var result = new java.util.ArrayList<Diagnostic>();
+        if (marker < discardedDiagnostics) result.add(new Diagnostic(discardedDiagnostics, "CAPTURE", "diagnostic-history-truncated"));
+        failures.tailMap(marker, false).values().forEach(row -> result.add(new Diagnostic(row.pending().sequence(), row.pending().method(), row.reason())));
+        return List.copyOf(result);
+    }
+
+    private void trim() {
+        while (completed.size() > limit) discarded = Math.max(discarded, completed.pollFirstEntry().getKey());
     }
 
     private boolean sameOrigin(URI target) {
@@ -63,4 +89,13 @@ public final class TrafficJournal {
     private static int port(URI uri) { return uri.getPort() < 0 ? ("https".equalsIgnoreCase(uri.getScheme()) ? 443 : 80) : uri.getPort(); }
 
     public record Pending(long sequence, String method, URI url, String requestJson, long started) { }
+
+    public record Diagnostic(long sequence, String method, String reason) {
+        public Diagnostic {
+            if (sequence < 1 || method == null || !method.matches("[A-Z]{1,32}") || reason == null || !reason.matches("[a-z][a-z0-9-]{0,80}"))
+                throw new IllegalArgumentException("Capture diagnostics require bounded non-sensitive codes");
+        }
+    }
+
+    private record Failure(Pending pending, String reason) { }
 }

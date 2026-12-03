@@ -35,6 +35,7 @@ public final class ReportCase implements UiAuditSink, AutoCloseable {
     private Outcome finalOutcome;
     private boolean api;
     private boolean missingApiBody;
+    private Throwable reportedFailure;
 
     ReportCase(UiExtentReportSession.UiScenario scenario, String testClass, String title, String method) {
         this.scenario = scenario; this.testClass = testClass; this.title = title; this.method = method; startPhase("SETUP");
@@ -68,7 +69,8 @@ public final class ReportCase implements UiAuditSink, AutoCloseable {
         String png = event.screenshot().length == 0 ? "" : Base64.getEncoder().encodeToString(event.screenshot());
         var assertions = event.comparisons().stream()
                 .map(row -> new AtfAssertion(row.name(), row.expected(), row.actual(), row.passed())).toList();
-        comparisons += assertions.size() + event.exchanges().stream().mapToInt(row -> row.comparisons().size()).sum();
+        if (event.kind() == UiAuditEvent.Kind.VALIDATION)
+            comparisons += assertions.size() + event.exchanges().stream().mapToInt(row -> row.comparisons().size()).sum();
         boolean failed = event.failure() != null || event.comparisons().stream().anyMatch(row -> !row.passed())
                 || event.exchanges().stream().anyMatch(row -> !row.passed());
         rejected |= failed;
@@ -88,8 +90,21 @@ public final class ReportCase implements UiAuditSink, AutoCloseable {
                     event.comparisons().stream().anyMatch(row -> !row.passed()) ? AtfReportStatus.FAIL : AtfReportStatus.PASS);
             pendingActions.clear();
         } else if (event.kind() == UiAuditEvent.Kind.FAILURE) {
-            recordFailure(event.title());
-            phase.failureEvidence(event.title(), event.target(), List.copyOf(pendingActions), event.failure(), png);
+            if (assertions.isEmpty()) {
+                recordFailure(event.title());
+                phase.failureEvidence(event.title(), event.target(), List.copyOf(pendingActions), event.failure(), png);
+            } else {
+                var diagnostics = new ArrayList<>(assertions);
+                diagnostics.add(new AtfAssertion("Failure cause", "no failure", event.failure().getClass().getName(), false));
+                var rows = new ArrayList<ReportArtifactProfile.Comparison>();
+                event.comparisons().forEach(row -> rows.add(new ReportArtifactProfile.Comparison(row.name(), row.passed())));
+                rows.add(new ReportArtifactProfile.Comparison("Failure cause", false));
+                recordStep("THEN " + event.title(), List.of(new ReportArtifactProfile.Assertions("UI validation", rows,
+                        AtfReportStatus.FAIL)), AtfReportStatus.FAIL);
+                phase.uiValidation(event.title(), event.target(), png, diagnostics, List.copyOf(pendingActions),
+                        atf.reporting.evidence.ReportScreenshotPolicy.CapturePoint.CHECKPOINT, AtfReportStatus.FAIL);
+            }
+            reportedFailure = event.failure();
             pendingActions.clear();
         } else {
             recordStep("WHEN " + event.title(), List.of(), AtfReportStatus.INFO);
@@ -100,8 +115,14 @@ public final class ReportCase implements UiAuditSink, AutoCloseable {
         }
     }
 
+    public boolean hasReportedFailure(Throwable cause) { return cause != null && cause == reportedFailure; }
+
     public void failure(String title, Throwable cause, byte[] screenshot) {
-        var observed = AuditProjection.event(new UiAuditEvent(UiAuditEvent.Kind.FAILURE, title, "test lifecycle", List.of(), screenshot, 0, cause));
+        failure(title, cause, screenshot, 0);
+    }
+
+    public void failure(String title, Throwable cause, byte[] screenshot, long elapsedNanos) {
+        var observed = AuditProjection.event(new UiAuditEvent(UiAuditEvent.Kind.FAILURE, title, "test lifecycle", List.of(), screenshot, elapsedNanos, cause));
         observed.put("phase", phaseName); audit.add(observed);
         rejected = true;
         phaseRejected = true;

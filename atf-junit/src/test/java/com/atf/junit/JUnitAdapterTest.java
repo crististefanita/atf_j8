@@ -187,6 +187,14 @@ public final class JUnitAdapterTest {
                             && probe != LifecycleFixtures.AbortedSetupProbe.class;
                     Assertions.assertEquals(completedRelease, document.select("#test-view").text().contains("AND Release configured browser"),
                             "REPORT-CLEANUP: Repair hint: publish successful resource release only after the actual close returns.");
+                    var timings = new com.fasterxml.jackson.databind.ObjectMapper()
+                            .readTree(reports.getFirst().resolveSibling("lifecycle.json").toFile());
+                    Assertions.assertEquals(2, timings.path("schemaVersion").asInt());
+                    String release = completedRelease ? "RELEASED" : RecordingPort.rejectCleanup ? "FAILED" : "NOT_ACQUIRED";
+                    for (var invocation : timings.path("invocations")) {
+                        Assertions.assertEquals(release, invocation.path("releaseStatus").asText());
+                        Assertions.assertTrue(invocation.path("releaseMillis").asDouble(-1) >= 0);
+                    }
                 }
             }
             return summary;

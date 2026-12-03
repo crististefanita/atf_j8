@@ -14,6 +14,8 @@ import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.remote.http.ClientConfig;
 
 public final class SeleniumProvider implements UiEngineProvider {
+    private static final Duration QUIT_RESPONSE_BUDGET = Duration.ofSeconds(30);
+
     @Override public Engine engine() { return Engine.SELENIUM; }
 
     @Override public UiEngine open(RunConfiguration configuration) {
@@ -35,7 +37,9 @@ public final class SeleniumProvider implements UiEngineProvider {
             Dimension outer = driver.manage().window().getSize();
             driver.manage().window().setSize(new Dimension(outer.getWidth() + configuration.width() - innerWidth,
                     outer.getHeight() + configuration.height() - innerHeight));
-            return new SeleniumEngine(driver, configuration.timeout());
+            var owned = driver;
+            return new SeleniumEngine(owned, configuration.timeout(),
+                    () -> Closeables.closeAll(owned::quit, () -> stopOwnedService(service)));
         } catch (RuntimeException | Error failure) {
             if (driver != null) { var owned = driver; Closeables.suppress(failure, owned::quit); }
             Closeables.suppress(failure, service::stop);
@@ -43,14 +47,19 @@ public final class SeleniumProvider implements UiEngineProvider {
         }
     }
 
+    private static void stopOwnedService(ChromeDriverService service) {
+        if (service.isRunning()) service.stop();
+        if (service.isRunning()) throw new IllegalStateException("The owned ChromeDriver service is still running after cleanup");
+    }
+
     static ChromeDriverService driverService(RunConfiguration configuration) {
-        var builder = new ChromeDriverService.Builder().usingAnyFreePort().withTimeout(configuration.timeout());
+        var builder = new LocalChromeService.Builder().usingAnyFreePort().withTimeout(configuration.timeout());
         if (configuration.driverBinary() != null) builder.usingDriverExecutable(configuration.driverBinary().toFile());
         return builder.build();
     }
 
     static ClientConfig clientConfiguration(RunConfiguration configuration) {
-        // Keep the SDK read budget: session creation and quit also use this transport.
-        return ClientConfig.defaultConfig().connectionTimeout(configuration.timeout());
+        var client = ClientConfig.defaultConfig().connectionTimeout(configuration.timeout());
+        return client.withFilter(client.filter().andThen(new SessionQuitFilter(QUIT_RESPONSE_BUDGET)));
     }
 }

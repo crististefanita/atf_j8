@@ -45,11 +45,15 @@ flowchart LR
 |---|---|
 | Alege scenariul | Intenția de business și metoda nativă nominală |
 | Citește GIVEN și WHEN | Contextul pregătirii și acțiunile efectuate de această invocare |
+| Citește un `await` eșuat | Cerința numită, ultima observație păstrată în siguranță, durata și cauza originală |
 | Inspectează THEN | Așteptările independente, valorile observate și verdictele comparațiilor |
-| Deschide dovezile | Țintele complete, capturile și comparațiile API corelate, unde sunt aplicabile |
-| Verifică RESULT și eliberarea | Rezultatul terminal și eliberarea reușită fără ascunderea unei cauze |
+| Deschide dovezile | Țintele complete, capturile, comparațiile API corelate și lipsurile explicite de captură, unde sunt aplicabile |
+| Verifică RESULT și eliberarea | Rezultatul terminal, eliberarea resurselor proprii și durata separată; curățarea nu șterge eșecul corpului |
 
 Un raport Extent original grupează scenariile existente pentru fiecare motor configurat. Gruparea privește doar publicarea: fiecare invocare păstrează propriul browser, datele, comparațiile și rezultatul terminal. Ambele motoare trebuie să susțină aceleași propoziții de business.
+
+
+Acceptarea curentă cere schema de ciclu de viață `2` și `releaseStatus: RELEASED` pentru fiecare invocare. Chitanțele cu scheme anterioare păstrează doar valoare istorică. Selenium limitează separat transportul de închidere la `30` de secunde, apoi oprește serviciul propriu al driverului; limitarea nu folosește opriri globale după numele procesului. Aceste costuri rămân în plafonul neschimbat al eliberării.
 
 ## Menține afirmațiile actuale
 

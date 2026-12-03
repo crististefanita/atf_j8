@@ -11,6 +11,7 @@ public interface UiEngine extends AutoCloseable {
 
     void click(String css);
 
+    /** Fill the first selector match once it is visible, enabled and not read-only. */
     void fill(String css, String value);
 
     String text(String css);
@@ -21,8 +22,10 @@ public interface UiEngine extends AutoCloseable {
 
     String description();
 
+    /** Select by visible label in the first selector match. */
     default void select(String css, String label) { throw new UnsupportedOperationException("Select is unavailable"); }
 
+    /** Return the first match state and total matching count; do not substitute a later visible match. */
     default ElementState observe(String css) { throw new UnsupportedOperationException("DOM observation is unavailable"); }
 
     default void captureTraffic(URI origin) { throw new UnsupportedOperationException("Passive traffic capture is unavailable"); }
@@ -30,6 +33,8 @@ public interface UiEngine extends AutoCloseable {
     default long trafficMarker() { throw new UnsupportedOperationException("Passive traffic capture is unavailable"); }
 
     default List<NetworkExchange> trafficSince(long marker) { throw new UnsupportedOperationException("Passive traffic capture is unavailable"); }
+
+    default List<com.atf.api.TrafficJournal.Diagnostic> trafficDiagnosticsSince(long marker) { return List.of(); }
 
     @Override void close();
 }

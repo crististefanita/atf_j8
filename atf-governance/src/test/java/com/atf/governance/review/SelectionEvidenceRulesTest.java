@@ -1,6 +1,7 @@
 package com.atf.governance.review;
 
 import com.atf.api.JsonEvidence;
+import java.util.List;
 import java.util.Set;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
@@ -53,6 +54,17 @@ public final class SelectionEvidenceRulesTest {
         Assertions.assertTrue(SelectionEvidenceRules.inspect(audit, timings, EXPECTED).isEmpty());
         Assertions.assertTrue(SelectionEvidenceRules.inspect(JsonEvidence.read(AUDIT.replace("\"One\"", "\"p.One\"").replace("\"Two\"", "\"p.Two\"")), timings, EXPECTED).isEmpty(),
                 "Order reconciliation normalizes qualified lifecycle identities to the audit's local class and method.");
+    }
+
+    @Test public void currentLifecycleReceiptsRequireSuccessForEachOwnedRelease() {
+        var audit = JsonEvidence.read(AUDIT);
+        var current = "{\"schemaVersion\":2," + TIMES.substring(1)
+                .replace("\"releaseMillis\":5", "\"releaseMillis\":5,\"releaseStatus\":\"RELEASED\"");
+        Assertions.assertTrue(SelectionEvidenceRules.inspect(audit, JsonEvidence.read(current), EXPECTED).isEmpty());
+        for (String invalid : List.of(current.replace("RELEASED", "FAILED"), current.replace("RELEASED", "NOT_ACQUIRED"),
+                current.replace(",\"releaseStatus\":\"RELEASED\"", "")))
+            Assertions.assertTrue(SelectionEvidenceRules.inspect(audit, JsonEvidence.read(invalid), EXPECTED).stream()
+                    .anyMatch(finding -> finding.contains("releaseStatus")));
     }
 
     @Test public void perMethodProjectionKeepsOnlyTheExactCaseInsideTheSharedOriginal() {

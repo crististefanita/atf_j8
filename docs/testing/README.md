@@ -56,6 +56,36 @@ flowchart LR
 exacte. UI-only nu implică un verdict API. Operațiile de cont din setup sunt
 distincte de checkpoint-urile cumpărării; furnizorii nu repetă mutații pentru a repara dovezile.
 
+## Leagă operațiile UI de dovezi
+
+Matricea atribuie responsabilitatea dovezilor necesare. Componentele cu browsere reale califică mecanica motoarelor prin pagini locale și trafic controlat. Metodele Shop existente verifică integrarea completă a furnizorului și ciclului de viață cu aplicația publicată. [Feedback-ul activ](../feedback/README.md) păstrează verificările rămase.
+
+| Operație și sursă | Dovadă de componentă | Observație E2E existentă | Responsabil |
+|---|---|---|---|
+| `navigate`, `click`, `text`, `currentUrl`, `screenshot` — [port neutru](../../atf-ui/src/main/java/com/atf/ui/UiEngine.java) | Controalele cu browser local [Selenium](../../atf-selenium/src/test/java/com/atf/selenium/SeleniumBrowserComponentIT.java) și [Playwright](../../atf-playwright/src/test/java/com/atf/playwright/PlaywrightBrowserComponentIT.java): URL local, clic/text și semnătură PNG | [Selecția de catalog](../../atf-shop/src/test/java/com/atf/shop/ui/CatalogUiIT.java) exercită [parcursul](../../atf-shop/src/main/java/com/atf/shop/flow/ShopJourney.java); [acțiunile comune](../../atf-ui/src/main/java/com/atf/ui/UiActions.java) păstrează capturile punctelor de control | Contract UI; mecanica furnizorilor |
+| `fill`, `select`, `observe` — [port neutru](../../atf-ui/src/main/java/com/atf/ui/UiEngine.java) | Controale locale [Selenium](../../atf-selenium/src/test/java/com/atf/selenium/SeleniumBrowserComponentIT.java) și [Playwright](../../atf-playwright/src/test/java/com/atf/playwright/PlaywrightBrowserComponentIT.java): text/dată editabile, refuz și remediere pentru câmpuri dezactivate/doar în citire, prima potrivire și numărul total | [Înregistrarea](../../atf-shop/src/test/java/com/atf/shop/ui/ShopNewAccountUiIT.java) și [finalizarea comenzii](../../atf-shop/src/test/java/com/atf/shop/ui/ShopPurchaseUiIT.java) folosesc controalele comune | Contract UI; mecanica furnizorilor |
+| `captureTraffic`, `trafficMarker`, `trafficSince`, `trafficDiagnosticsSince` — [jurnal](../../atf-api/src/main/java/com/atf/api/TrafficJournal.java) | Controale de [jurnal](../../atf-api/src/test/java/com/atf/api/PassiveTrafficTest.java), [Selenium](../../atf-selenium/src/test/java/com/atf/selenium/SeleniumTrafficTest.java) și [Playwright](../../atf-playwright/src/test/java/com/atf/playwright/DurableTrafficTest.java): origine, limită la pornirea cererii, corp întârziat/indisponibil și cerere eșuată | [Achiziția UI+API](../../atf-shop/src/test/java/com/atf/shop/ui/ShopPurchaseUiIT.java) corelează dovezile comenzii cu așteptări independente și explică lipsurile capturii | Jurnal API; captura furnizorilor |
+| `await` — [observație numită](../../atf-ui/src/main/java/com/atf/ui/UiActions.java) | [Controale UI](../../atf-ui/src/test/java/com/atf/ui/UiContractTest.java) și [controale de raport](../../atf-reporting/src/test/java/com/atf/reporting/ReportAdapterTest.java): expirare, excepție de observare și întrerupere | [Autentificarea](../../atf-shop/src/test/java/com/atf/shop/ui/ShopAuthenticatedUiIT.java) și pregătirea achiziției așteaptă stările declarate ale aplicației | Semantica eșecurilor UI; prezentarea Reporting |
+| `description`, `close` — [port neutru](../../atf-ui/src/main/java/com/atf/ui/UiEngine.java) | Controalele cu browser local verifică descrierea și închiderea repetată; [controalele furnizorului](../../atf-selenium/src/test/java/com/atf/selenium/ProviderTest.java) și [controalele Jupiter](../../atf-junit/src/test/java/com/atf/junit/JUnitAdapterTest.java) verifică limita transportului de închidere și cauza originală | [Catalogul](../../atf-shop/src/test/java/com/atf/shop/ui/CatalogUiIT.java) și [fiecare invocare selectată](../../atf-governance/contracts/shop/evidence-contract.json) înregistrează motorul și eliberează browserul; durata eliberării rămâne separată de acceptarea de business | Resursele furnizorilor; ciclul de viață Jupiter |
+
+<details>
+<summary>Rețetă de execuție — componente locale cu browser, selectate explicit</summary>
+
+Pregătește cache-ul de browser potrivit SDK-ului Playwright și indică-l prin `PLAYWRIGHT_BROWSERS_PATH`. Setează `ATF_CHROME_BINARY` și `ATF_CHROMEDRIVER_BINARY` la executabilele Selenium pregătite și compatibile; comanda transmite aceste variabile ale rețetei prin proprietățile publice ale binarelor.
+
+Rulează motoarele separat din rădăcina reactorului pentru ca proprietatea binarului Selenium să nu înlocuiască alegerea cache-ului Playwright. Aceste pagini locale nu navighează la aplicație și nu califică pornirea completă a furnizorului.
+
+```powershell
+mvn -B -ntp '-DskipTests' install
+mvn -B -ntp -pl atf-selenium `
+  '-Dtest=*BrowserComponentIT' `
+  "-Dui.browser.binary=$env:ATF_CHROME_BINARY" `
+  "-Dui.driver.binary=$env:ATF_CHROMEDRIVER_BINARY" test
+mvn -B -ntp -pl atf-playwright '-Dtest=*BrowserComponentIT' test
+```
+
+</details>
+
 ## Potrivește schimbarea cu dovada sa
 
 | Responsabil schimbat | Verificare necesară | Păstrează neschimbat |
@@ -66,8 +96,9 @@ distincte de checkpoint-urile cumpărării; furnizorii nu repetă mutații pentr
 | Publicația comună de guvernanță | Dovezi ale producătorului, JAR încărcat, domeniu admis și descoperire nativă păstrată | Politici locale și dovezi istorice; schimbarea POM-ului nu reacceptă o execuție veche |
 | Publicația Reporting | Dovezile producătorului, controalele consumatorului și revizia randării originale | Perechea publicată exactă și valorile auditului scrise în sursă |
 
-Verificarea implicită execută componentele și guvernanța. Profilul ui adaugă cele
-șase metode ale aplicației; nu creează surse de teste separate pentru Selenium și Playwright.
+Verificarea implicită execută componentele și guvernanța fără a porni browsere.
+Selectează explicit componentele cu browser local. Profilul ui adaugă cele șase metode
+ale aplicației; nu creează surse de teste separate pentru Selenium și Playwright.
 Rezultatele curente ale framework-ului și execuțiile istorice au locuri distincte în
 [catalogul artefactelor](../../artifacts/README.md).
 

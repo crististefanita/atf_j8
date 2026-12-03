@@ -1,11 +1,17 @@
 package com.atf.governance.documentation;
 
+import atf.governance.markdown.MarkdownSource;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.regex.Pattern;
 
 /** Testing has one strategy owner and a separate interpretation guide, rather than a run-count ledger. */
 public final class TestingDocumentationRules {
+    private static final Pattern CODE_NAME = Pattern.compile("`([A-Za-z][A-Za-z0-9]*)`");
+
     private TestingDocumentationRules() { }
 
     public static List<String> inspect(Map<String,String> documents) {
@@ -29,5 +35,21 @@ public final class TestingDocumentationRules {
             findings.add("Keep changing run counts in qualified evidence, not in " + entry.getKey());
         return findings.stream().map(finding -> "DOC-TESTING-OWNER: Repair hint: " + finding
                 + ". Keep strategy, evidence limits and result interpretation under docs/testing; commands remain collapsed. Owner: docs/testing/README.md. Recheck: mvn -pl atf-governance -am verify.").toList();
+    }
+
+    public static List<String> uiOperationProof(String strategy, Set<String> required) {
+        var findings = new ArrayList<String>();
+        var covered = new HashSet<String>();
+        for (var table : MarkdownSource.parse(strategy).tables()) for (var row : table.rows()) {
+            if (row.size() != 4) continue;
+            var operations = CODE_NAME.matcher(row.getFirst()).results().map(match -> match.group(1)).filter(required::contains).toList();
+            for (String operation : operations) if (!covered.add(operation)) findings.add("Remove the duplicate proof row for " + operation);
+            if (!operations.isEmpty() && (!row.get(1).contains("/src/test/") || !row.get(2).contains("/atf-shop/src/test/")
+                    || row.getLast().isBlank())) findings.add("Link the component and existing E2E source and name the owner for " + operations);
+        }
+        required.stream().filter(operation -> !covered.contains(operation)).sorted()
+                .forEach(operation -> findings.add("Document " + operation + " in the UI proof matrix"));
+        return findings.stream().map(finding -> "DOC-UI-PROOF: Repair hint: " + finding
+                + ". Owner: docs/testing/README.md. Recheck: mvn -pl atf-governance -am verify.").toList();
     }
 }

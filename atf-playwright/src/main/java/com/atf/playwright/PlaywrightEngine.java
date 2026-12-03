@@ -61,9 +61,15 @@ final class PlaywrightEngine implements UiEngine {
 
     @Override public java.util.List<NetworkExchange> trafficSince(long marker) { pumpTraffic(); return traffic.since(marker); }
 
+    @Override public java.util.List<TrafficJournal.Diagnostic> trafficDiagnosticsSince(long marker) {
+        if (traffic == null) throw new IllegalStateException("Traffic capture is not active");
+        return traffic.diagnosticsSince(marker);
+    }
+
     private void pumpTraffic() {
         if (traffic == null) throw new IllegalStateException("Traffic capture is not active");
         pumpEvents();
+        network.flush();
     }
 
     private void pumpEvents() {

@@ -68,7 +68,7 @@ public final class UiTestExtension implements BeforeAllCallback, BeforeEachCallb
                 try { current.report.skipped(nativeCause.getMessage()); }
                 catch (RuntimeException | Error failure) { primary = preserve(primary, failure); }
             }
-            if (primary != null && current.setupFailure == null) {
+            if (primary != null && current.setupFailure == null && !current.report.hasReportedFailure(primary)) {
                 byte[] screenshot = null;
                 if (current.engine != null) try { screenshot = current.engine.screenshot(); }
                 catch (RuntimeException | Error capture) { preserve(primary, capture); }
@@ -77,16 +77,15 @@ public final class UiTestExtension implements BeforeAllCallback, BeforeEachCallb
             }
             try { current.report.beginCleanup(primary != null ? Outcome.FAIL : aborted ? Outcome.SKIP : Outcome.PASS); }
             catch (RuntimeException | Error failure) { primary = preserve(primary, failure); }
-            boolean released = false;
-            long release = System.nanoTime();
-            if (current.engine != null) try { current.engine.close(); released = true; }
-            catch (RuntimeException | Error failure) {
-                primary = preserve(primary, failure);
-                try { current.report.failure("Browser cleanup failed", failure, null); }
+            Throwable releaseFailure = current.releaseBrowser();
+            if (releaseFailure != null) {
+                primary = preserve(primary, releaseFailure);
+                try { current.report.failure("Browser cleanup failed", releaseFailure, null, current.releaseNanos); }
                 catch (RuntimeException | Error diagnostic) { preserve(primary, diagnostic); }
             }
-            current.releaseNanos = System.nanoTime() - release;
-            if (released) try { current.report.released(current.configuration.engine().id()); }
+            if (current.releaseStatus == ReleaseStatus.RELEASED) try {
+                current.report.released(current.configuration.engine().id() + " · " + current.releaseNanos / 1_000_000 + " ms");
+            }
             catch (RuntimeException | Error diagnostic) { primary = preserve(primary, diagnostic); }
             try {
                 Outcome requested = primary != null ? Outcome.FAIL : aborted ? Outcome.SKIP : Outcome.PASS;
@@ -99,7 +98,7 @@ public final class UiTestExtension implements BeforeAllCallback, BeforeEachCallb
             finally {
                 current.holder.timings.add(java.util.Map.of("identity", current.identity,
                         "acquireMillis", current.acquireNanos / 1e6, "prepareMillis", current.prepareNanos / 1e6,
-                        "releaseMillis", current.releaseNanos / 1e6));
+                        "releaseMillis", current.releaseNanos / 1e6, "releaseStatus", current.releaseStatus.name()));
                 test.invocation = null;
             }
         }
@@ -145,7 +144,7 @@ public final class UiTestExtension implements BeforeAllCallback, BeforeEachCallb
             try { run.close(); }
             catch (RuntimeException | Error failure) { primary = failure; }
             finally {
-                var receipt = java.util.Map.of("schemaVersion", 1, "engine", run.configuration().engine().id(),
+                var receipt = java.util.Map.of("schemaVersion", 2, "engine", run.configuration().engine().id(),
                         "clock", "System.nanoTime", "reportOpenMillis", openNanos / 1e6,
                         "reportCloseMillis", (System.nanoTime() - start) / 1e6, "invocations", timings);
                 try { java.nio.file.Files.writeString(run.path().resolveSibling("lifecycle.json"),
@@ -156,6 +155,8 @@ public final class UiTestExtension implements BeforeAllCallback, BeforeEachCallb
         }
     }
 
+    enum ReleaseStatus { NOT_ACQUIRED, RELEASED, FAILED }
+
     static final class Invocation {
         final RunConfiguration configuration;
         final ReportCase report;
@@ -165,6 +166,20 @@ public final class UiTestExtension implements BeforeAllCallback, BeforeEachCallb
         SelectionRun holder;
         String identity;
         long acquireNanos, prepareNanos, releaseNanos;
+        ReleaseStatus releaseStatus = ReleaseStatus.NOT_ACQUIRED;
         Invocation(RunConfiguration configuration, ReportCase report) { this.configuration = configuration; this.report = report; }
+
+        Throwable releaseBrowser() {
+            if (engine == null) return null;
+            long started = System.nanoTime();
+            try {
+                engine.close();
+                releaseStatus = ReleaseStatus.RELEASED;
+                return null;
+            } catch (RuntimeException | Error failure) {
+                releaseStatus = ReleaseStatus.FAILED;
+                return failure;
+            } finally { releaseNanos = System.nanoTime() - started; }
+        }
     }
 }

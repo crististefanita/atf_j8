@@ -6,6 +6,29 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 public final class ApiEvidenceTest {
+    @Test public void completeObservationKeepsItsPublishedFieldsAndAuthoredComparisons() {
+        var journal = new TrafficJournal(URI.create("https://api.example.test"), 4);
+        journal.complete(journal.request("POST", "https://api.example.test/users/register", "{}"), 201, "{}", "application/json", 1);
+        var observed = journal.since(0).getFirst();
+        var fields = new java.util.HashSet<String>(); JsonEvidence.read(JsonEvidence.write(observed)).fieldNames().forEachRemaining(fields::add);
+        Assertions.assertEquals(java.util.Set.of("sequence", "method", "url", "status", "requestJson", "responseJson", "contentType", "elapsedNanos"), fields);
+        var rows = java.util.List.of(com.atf.core.Comparison.text("HTTP status", "201", "201"));
+        var validation = new com.atf.core.NetworkValidation(observed, rows);
+        Assertions.assertEquals(rows, validation.comparisons()); Assertions.assertTrue(validation.passed());
+    }
+
+    @Test public void diagnosticOverflowDoesNotDiscardCompleteTrafficAndIsExplicitlyBounded() {
+        var journal = new TrafficJournal(URI.create("https://api.example.test"), 1);
+        journal.complete(journal.request("GET", "https://api.example.test/products/one", null), 200, "{}");
+        journal.failed(journal.request("GET", "https://api.example.test/background/one", null), "network-loading-failed");
+        journal.failed(journal.request("GET", "https://api.example.test/background/two", null), "network-loading-failed");
+        Assertions.assertEquals(1, journal.since(0).size());
+        Assertions.assertEquals(2, journal.diagnosticsSince(0).size());
+        Assertions.assertEquals("diagnostic-history-truncated", journal.diagnosticsSince(0).getFirst().reason());
+        Assertions.assertTrue(journal.diagnosticsSince(journal.marker()).isEmpty());
+        Assertions.assertThrows(IllegalStateException.class, () -> journal.since(journal.marker() + 1));
+    }
+
     @Test public void duplicateTrailingAndOversizedJsonCannotBecomeTrustedEvidence() {
         for (String invalid : new String[]{"{\"status\":200,\"status\":500}", "{} {}", "[".repeat(70) + "]".repeat(70), "x".repeat(262_145)})
             Assertions.assertThrows(IllegalArgumentException.class, () -> JsonEvidence.read(invalid));
