@@ -10,7 +10,6 @@ import com.atf.shop.validation.ShopApiRules;
 import com.atf.shop.validation.ShopEvidence;
 import com.atf.ui.UiActions;
 import java.net.URI;
-import java.util.ArrayList;
 import java.util.List;
 
 /** Preserves the reference home, filters, grid, product and cart preconditions. */
