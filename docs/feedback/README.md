@@ -7,4 +7,3 @@ stabilesc când se elimină rândul. Contractele stabile aparțin
 | ID | Prioritate | Responsabil | ToDo și criteriu de închidere |
 |---|---|---|---|
 | F-069 | P3 | [Adaptor de raportare](../../atf-reporting/README.md) | Corelează rapoartele Extent originale cu dovezile de execuție salvate. Verifică dacă raportul Selenium se închide în cel mult 60 de secunde. Trimite producătorului defectele de randare |
-| F-070 | P3 | [Guvernanță](../../atf-governance/README.md) | Adoptă o proiecție publicată care leagă fiecare metodă de test Java de proprietar, adnotări și linia din sursă. Verifică contractul Shop cu probele existente de încălcare și remediere |
