@@ -14,7 +14,7 @@ import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.remote.http.ClientConfig;
 
 public final class SeleniumProvider implements UiEngineProvider {
-    private static final Duration QUIT_RESPONSE_BUDGET = Duration.ofSeconds(30);
+    private static final Duration QUIT_RESPONSE_BUDGET = Duration.ofSeconds(60);
 
     @Override public Engine engine() { return Engine.SELENIUM; }
 

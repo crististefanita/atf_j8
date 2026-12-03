@@ -61,6 +61,10 @@ public final class SelectionEvidenceRulesTest {
         var current = "{\"schemaVersion\":2," + TIMES.substring(1)
                 .replace("\"releaseMillis\":5", "\"releaseMillis\":5,\"releaseStatus\":\"RELEASED\"");
         Assertions.assertTrue(SelectionEvidenceRules.inspect(audit, JsonEvidence.read(current), EXPECTED).isEmpty());
+        var overflowing = JsonEvidence.read(current.replace("\"schemaVersion\":2", "\"schemaVersion\":4294967298"));
+        Assertions.assertEquals(0, SelectionEvidenceRules.schemaVersion(overflowing));
+        Assertions.assertTrue(SelectionEvidenceRules.inspect(audit, overflowing, EXPECTED).stream()
+                .anyMatch(row -> row.contains("Unsupported lifecycle schema")));
         for (String invalid : List.of(current.replace("RELEASED", "FAILED"), current.replace("RELEASED", "NOT_ACQUIRED"),
                 current.replace(",\"releaseStatus\":\"RELEASED\"", "")))
             Assertions.assertTrue(SelectionEvidenceRules.inspect(audit, JsonEvidence.read(invalid), EXPECTED).stream()

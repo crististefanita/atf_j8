@@ -53,7 +53,7 @@ flowchart LR
 One original Extent report groups the existing scenarios for each configured engine. This groups publication only: every invocation keeps its own browser, data, comparisons and terminal outcome. Both engines must support the same business propositions.
 
 
-Current acceptance requires lifecycle schema `2` and `releaseStatus: RELEASED` for every invocation. Older-schema receipts retain historical value only. Selenium gives quit transport an independent `30` second bound, then stops the owned driver service; containment never uses global process-name kills. These costs remain inside the unchanged release ceiling.
+Current acceptance requires lifecycle schema `2` and `releaseStatus: RELEASED` for every invocation. Older-schema receipts retain historical value only. Selenium gives the terminal quit response an independent 60-second bound and stops its owned driver service. The lifecycle receipt measures the complete release separately against the 90-second qualification ceiling.
 
 ## Keep claims current
 
