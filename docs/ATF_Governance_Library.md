@@ -7,9 +7,10 @@ The Governance Kit is consumed as a pinned JAR/POM with an explicit local profil
 | Shared mechanism | Local decision | Consumer proof |
 |---|---|---|
 | Markdown and routes | Language, legend limits and required testing links | [Documentation tests](../atf-governance/src/test/java/com/atf/governance/DocumentationRulesTest.java) |
-| Java and Maven facts | Module direction, SDK ownership and source budgets | [Code checks](../atf-governance/src/test/java/com/atf/governance/GovernanceRulesTest.java) |
+| Java source inventory and Maven facts | Required source sets, module direction and SDK ownership | [Project checks](../atf-governance/src/test/java/com/atf/governance/ProjectGovernanceTest.java) |
+| Java test declarations | Shop scenario identities and one test source for both engines | [Scenario alignment](../atf-governance/src/test/java/com/atf/governance/ApplicationAlignmentTest.java) |
 | Inventory and native XML | Source owners, browser engine and report identity | [Evidence admission](../atf-governance/src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java) |
-| Publication identity | Required rule IDs and native JUnit discovery | [Adoption tests](../atf-governance/src/test/java/com/atf/governance/SharedGovernanceAdoptionTest.java) |
+| Publication identity | Loaded Governance Kit and Extent JAR/POM pairs | [Kit adoption](../atf-governance/src/test/java/com/atf/governance/SharedGovernanceAdoptionTest.java) · [Extent pair](../atf-governance/src/test/java/com/atf/governance/ProjectGovernanceTest.java) |
 
 The active publication is `atf.api:atf-governance-kit:1.0.0-g3` with neutral `atf.api:atf-core:1.0.0-c6`. Recorded historical evidence keeps its original versions and hashes.
 
@@ -47,7 +48,16 @@ flowchart LR
 
 ## Boundaries and customization
 
-The [consumer policy](../atf-governance/src/main/java/com/atf/governance/ConsumerGovernancePolicy.java) owns the module graph, document inventory and diagnostic budgets. The local adapter keeps the published rule IDs and adds the affected file and the recheck command. The adoption test exercises the same adapter used by the project scan.
+The [consumer policy](../atf-governance/src/main/java/com/atf/governance/ConsumerGovernancePolicy.java) owns the module graph and diagnostic budgets. The [Shop contract](../atf-governance/contracts/shop/README.md) owns the selected scenario identities and their cross-engine proof. Native tests exercise the published mechanisms against these local decisions.
+
+| Feedback scope | Owner | Closure evidence |
+|---|---|---|
+| Reusable rule or tool report defect | Governance Kit producer | Minimal violation and repair, preserved rule ID, qualified JAR/POM |
+| Project policy or adoption | This project | Source-bound local test, negative case, repair and both documentation editions |
+
+Use the [producer feedback register](https://github.com/crististefanita/atf_j0/blob/fee1df876f1fd00c52ee97267933141fa9429e1f/docs/feedback/ATF_Governance_Library_Feedback.md) for shared mechanisms. Include the native rule ID, affected file or report, and the expected finding. In this project, keep the actionable adoption work in [active feedback](feedback/README.md).
+
+Accept a new publication after producer qualification, loaded-binary verification and consumer tests. Recheck local policies on the current source, including the negative case and its repair.
 
 ## Distribution and portability
 
@@ -63,6 +73,8 @@ The producer qualified g3 with 128 native tests. The consumer discovery guard re
 - The consumer checks the selected blank-line policy, file and line diagnostics, and a repaired input. [Consumer spacing tests](../atf-governance/src/test/java/com/atf/governance/JavaSeparationRulesTest.java)
 
 Run the local wrappers for current consumer qualification. Historical receipts retain their original scope, inputs and artifact hashes.
+
+For static analyzer reviews, retain the original XML, pinned tool version and selected source files. The [shared analyzer reader](https://github.com/crististefanita/atf_j0/blob/efb945f81e8703c3b957bdcb1720464aa6b5f106/atf-governance-kit/src/main/java/atf/governance/reports/NativeAnalyzerReports.java) admits native reports against the declared scope. The consumer reviews the actionable findings and records repairs in feedback.
 
 <details>
 <summary><strong>Commands — Maven preparation</strong></summary>

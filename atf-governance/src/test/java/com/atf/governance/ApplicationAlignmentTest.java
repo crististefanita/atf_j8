@@ -1,5 +1,8 @@
 package com.atf.governance;
 
+import atf.governance.jvm.JavaSourceContext;
+import atf.governance.jvm.layers.JavaLayerRules;
+import atf.governance.sources.SourceInventory;
 import com.atf.core.RunConfiguration;
 import com.atf.governance.review.ReviewContract;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -13,20 +16,17 @@ public final class ApplicationAlignmentTest {
     @Test public void allSixEntryPointsKeepTheSameNeutralSourceForBothEngines() throws Exception {
         Path root = RunConfiguration.findRoot();
         var contract = ReviewContract.load(root);
-        var qualified = new HashSet<>(contract.scenarios().keySet());
-        Assertions.assertEquals(6, qualified.size());
-        Assertions.assertEquals(qualified, contract.scenarios().keySet(), "SCENARIO-CONTRACT: preserve the qualified cohort without adding or removing application methods.");
+        var qualified = contract.scenarios().keySet();
+        Assertions.assertEquals(6, qualified.size(), "SCENARIO-CONTRACT: preserve the qualified cohort.");
         Assertions.assertEquals(ReviewContract.Mode.UI_ONLY, contract.scenarios().get("com.atf.shop.ui.CatalogUiIT#selectedProductKeepsItsIdentityOnTheDetailPage"));
-        for (String identity : contract.scenarios().keySet()) {
-            String[] parts = identity.split("#");
-            Path file = root.resolve("atf-shop/src/test/java/" + parts[0].replace('.', '/') + ".java");
-            String source = Files.readString(file);
-            Assertions.assertTrue((source.contains("@Test") || source.contains("@org.junit.jupiter.api.Test")) && source.contains(parts[1] + "()")
-                    && (source.contains("@DisplayName") || source.contains("@org.junit.jupiter.api.DisplayName")),
-                    "SCENARIO-IDENTITY: Repair hint: keep a named Jupiter entry point and English business display name: " + identity);
-            Assertions.assertFalse(source.contains("@Tag") || source.contains("org.openqa.selenium") || source.contains("com.microsoft.playwright")
-                    || source.matches("(?s).*\\b(?:if|switch)\\s*\\(.*"),
-                    "SCENARIO-NEUTRAL: Repair hint: select the engine behind the UI provider; evaluate quality in RAG, without test tags or engine forks.");
+        var selected = SourceInventory.files(root.resolve(ShopScenarioSources.TEST_ROOT)).stream()
+                .filter(file -> file.getFileName().toString().endsWith("UiIT.java")).toList();
+        Assertions.assertFalse(selected.isEmpty(),
+                "SCENARIO-INVENTORY: Repair hint: restore the Shop UI integration test sources under " + ShopScenarioSources.TEST_ROOT);
+        try (var context = JavaSourceContext.analyze(root, selected)) {
+            var findings = ShopScenarioSources.inspect(JavaLayerRules.from(context), qualified);
+            Assertions.assertTrue(findings.isEmpty(), findings::toString);
+            Assertions.assertEquals(1, context.taskCount(), "Admit the whole selected cohort in one shared syntax task.");
         }
         try (var files = Files.walk(root.resolve("atf-shop/src/main/java"))) {
             for (Path file : files.filter(path -> path.toString().endsWith(".java")).toList()) {

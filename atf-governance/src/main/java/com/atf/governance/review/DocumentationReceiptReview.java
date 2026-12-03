@@ -1,5 +1,7 @@
 package com.atf.governance.review;
 
+import atf.governance.evidence.CanonicalFiles;
+import com.atf.governance.DocumentationRules;
 import com.fasterxml.jackson.databind.JsonNode;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -15,9 +17,9 @@ public final class DocumentationReceiptReview {
         if (!receipt.path("tool").asText().equals("TranslationRules") || !receipt.path("exitCode").isInt()
                 || receipt.path("exitCode").intValue() != 0 || !receipt.path("output").asText().startsWith("PASSED:"))
             add(findings, ReviewInputs.DOCUMENTATION, "Retain the actual successful TranslationRules invocation; a label alone cannot establish paired documentation.");
-        for (var entry : atf.governance.evidence.CanonicalFiles.inventory(root, com.atf.governance.GovernanceProfiles.DOCUMENT_EXCLUSIONS)) {
+        for (var entry : DocumentationRules.maintainedInventory(root)) {
             if (entry.escaped()) { add(findings, entry.relative(), "Restore canonical document ownership before binding its receipt."); continue; }
-            if (!entry.directory() && entry.relative().endsWith(".md")) observed.add(entry.relative());
+            observed.add(entry.relative());
         }
         var declared = new java.util.TreeMap<String,List<String>>();
         receipt.path("documents").fields().forEachRemaining(entry -> declared.put(entry.getKey(),
@@ -25,7 +27,7 @@ public final class DocumentationReceiptReview {
         if (!receipt.path("documents").isObject()) add(findings, ReviewInputs.DOCUMENTATION, "Declare the complete paired document inventory.");
         // An explicitly empty historical receipt checks its shape; current generators require owned sources.
         if (!observed.isEmpty() || !declared.isEmpty())
-            for (var entry : atf.governance.evidence.CanonicalFiles.inspectAlternatives(root, observed, declared))
+            for (var entry : CanonicalFiles.inspectAlternatives(root, observed, declared))
                 add(findings, entry.path(), "Rerun the paired audit against the exact maintained inventory; preserve valid EN and RO digests and reject missing, stale or borrowed documents.");
         return List.copyOf(findings);
     }

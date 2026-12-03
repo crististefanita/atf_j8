@@ -148,9 +148,9 @@ Ratings belong in cited review evidence; comparative research stays outside the 
 belong in this guide. Only accepted Extent HTML belongs in artifacts. Keep execution and governance receipts in an explicit external evidence directory, outside feedback.
 
 Pure source policies: [input inventory](../atf-governance/src/main/java/com/atf/governance/evidence/EvidenceInputRules.java)
-and [edition parity](../atf-governance/src/main/java/com/atf/governance/documentation/EditionParityRules.java).
+and [edition parity](../atf-governance/src/main/java/com/atf/governance/TranslationRules.java).
 
-[Local anchors](../atf-governance/src/main/java/com/atf/governance/documentation/MarkdownAnchors.java)
+[Local anchors](../atf-governance/src/main/java/com/atf/governance/DocumentationRules.java)
 and [feedback rules](../atf-governance/src/main/java/com/atf/governance/documentation/FeedbackRules.java)
 complete the document guards without adding browser scenarios.
 
@@ -192,7 +192,7 @@ paths and prints actionable findings; it does not regenerate translations.
 
 Historical evidence is checked against pinned Git blobs without being relabeled as current acceptance. The [RAG process](RAG.md) separately requires semantic and visual review. Visual review expands every long selector disclosure and rejects horizontal clipping after expansion.
 
-[Diagram support rules](../atf-governance/src/main/java/com/atf/governance/documentation/DiagramSupportRules.java) and [refusal/repair probes](../atf-governance/src/test/java/com/atf/governance/documentation/DiagramSupportRulesTest.java) reject borrowed legends, paragraph padding, hidden examples and oversized items. Findings identify the document, rule, repair and recheck command.
+[Diagram support checks](../atf-governance/src/main/java/com/atf/governance/DocumentationRules.java) and [violation and repair probes](../atf-governance/src/test/java/com/atf/governance/documentation/DiagramSupportRulesTest.java) reject borrowed legends, paragraph padding, hidden examples and oversized items. Findings identify the document, rule, repair and recheck command.
 
 REPORT-HISTORICAL-BASELINE checks declared inputs against pinned Git objects, including after live paths move. It neither rewrites captured evidence nor turns historical execution into current acceptance.
 

@@ -1,17 +1,24 @@
 package com.atf.governance;
 
+import atf.governance.LibraryIdentity;
 import atf.governance.ProjectScope;
+import atf.governance.evidence.CanonicalFiles;
 import atf.governance.jvm.JavaSourceContext;
 import atf.governance.maven.MavenProject;
+import atf.governance.publication.PublishedLibrary;
+import atf.governance.sources.SourceInventory;
+import atf.governance.sources.SourceRoot;
 import com.atf.core.RunConfiguration;
 import com.atf.governance.documentation.FeedbackRules;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.security.MessageDigest;
+import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 public final class ProjectGovernanceTest {
     @Test public void selectedRunnerPolicyActuallyBoundsTheNativeFork() throws Exception {
@@ -31,21 +38,9 @@ public final class ProjectGovernanceTest {
     }
 
     @Test public void ownedJavaSourcesRespectPackageAndSdkBoundaries() throws Exception {
-        Path root = RunConfiguration.findRoot(); var findings = new java.util.ArrayList<BoundaryRules.Finding>();
-        Assertions.assertEquals(MODULES, MavenProject.read(root.resolve("pom.xml")).modules(),
-                "GOV-MODULE-INVENTORY: Repair hint: align the explicit source-owner profile with the declared reactor before scanning; an omitted module cannot qualify an incomplete source inventory.");
-        var selected = new java.util.ArrayList<Path>();
-        for (String module : MODULES) for (String sourceSet : List.of("main", "test")) {
-            Path java = root.resolve(module + "/src/" + sourceSet + "/java");
-            Assertions.assertTrue(Files.isDirectory(java), "GOV-INVENTORY: Repair hint: restore required source root " + java);
-            List<String> required;
-            try (var files = Files.walk(java)) {
-                required = files.filter(Files::isRegularFile).filter(file -> file.toString().endsWith(".java"))
-                        .map(file -> root.relativize(file).toString().replace('\\', '/')).toList();
-            }
-            selected.addAll(ProjectScope.required(root, required).files());
-        }
-        try (var context = JavaSourceContext.analyze(root, selected)) {
+        Path root = RunConfiguration.findRoot();
+        var findings = new ArrayList<BoundaryRules.Finding>();
+        try (var context = JavaSourceContext.analyze(root, ownedJavaInputs(root, MODULES))) {
             Assertions.assertEquals(1, context.taskCount(), "GOV-SOURCE-BATCH: Repair hint: share one admitted syntax task across the complete source inventory.");
             for (var source : context.sources()) {
                 String relative = source.relativePath().toString().replace('\\', '/');
@@ -55,6 +50,55 @@ public final class ProjectGovernanceTest {
             }
         }
         Assertions.assertTrue(findings.isEmpty(), findings.toString());
+    }
+
+    @Test public void requiredSourceSetsRejectMissingEmptyAndRedirectedInputs(@TempDir Path root) throws Exception {
+        Files.writeString(root.resolve("pom.xml"), "<project><modules><module>atf-ui</module></modules></project>");
+        Path module = Files.createDirectory(root.resolve("atf-ui"));
+        Path pom = module.resolve("pom.xml");
+        Files.writeString(pom, "<project/>");
+        var modules = List.of("atf-ui");
+        Path main = Files.createDirectories(module.resolve("src/main/java")).resolve("Ui.java");
+        Files.writeString(main, "class Ui {}");
+        var missing = Assertions.assertThrows(IOException.class, () -> ownedJavaInputs(root, modules));
+        Assertions.assertTrue(missing.getMessage().contains("atf-ui/src/test/java"), missing::getMessage);
+        Path tests = Files.createDirectories(module.resolve("src/test/java"));
+        var empty = Assertions.assertThrows(IOException.class, () -> ownedJavaInputs(root, modules));
+        Assertions.assertTrue(empty.getCause().getMessage().contains("GOV-SOURCE-INVENTORY-EMPTY"), empty::getMessage);
+        Path test = tests.resolve("UiTest.java");
+        Files.writeString(test, "class UiTest {}");
+
+        Files.writeString(pom, "<project><build><testSourceDirectory>elsewhere</testSourceDirectory></build></project>");
+        var redirect = Assertions.assertThrows(AssertionError.class, () -> ownedJavaInputs(root, modules));
+        Assertions.assertTrue(redirect.getMessage().contains("GOV-SOURCE-OWNER"), redirect::getMessage);
+        Files.writeString(pom, "<project><build><testSourceDirectory>src/test/java</testSourceDirectory></build></project>");
+        Assertions.assertEquals(List.of(main, test), ownedJavaInputs(root, modules));
+    }
+
+    private static List<Path> ownedJavaInputs(Path root, List<String> modules) throws Exception {
+        Assertions.assertEquals(modules, MavenProject.read(root.resolve("pom.xml")).modules(),
+                "GOV-MODULE-INVENTORY: Repair hint: align the explicit source-owner profile with the declared reactor before scanning.");
+        var selected = new ArrayList<Path>();
+        for (String module : modules) {
+            Path owner = root.resolve(module);
+            var model = MavenProject.read(owner.resolve("pom.xml"));
+            for (String sourceSet : List.of("main", "test")) {
+                boolean test = sourceSet.equals("test");
+                String directory = "src/" + sourceSet + "/java";
+                if (model.declaresSourceDirectory(test))
+                    Assertions.assertEquals(directory, test ? model.testSourceDirectory() : model.sourceDirectory(),
+                            "GOV-SOURCE-OWNER: Repair hint: keep Maven inputs at " + module + "/" + directory
+                                    + " or update the source-owner policy and package checks together.");
+                try {
+                    var source = SourceRoot.admit(root, owner, directory, test);
+                    selected.addAll(SourceInventory.requireFiles(root, List.of(source)));
+                } catch (IOException invalid) {
+                    throw new IOException("GOV-INVENTORY: Repair hint: restore a canonical Java source set with authored files at "
+                            + module + "/" + directory, invalid);
+                }
+            }
+        }
+        return List.copyOf(selected);
     }
 
     @Test public void negativeBoundariesHaveOwnedHintsAndARealRepair() throws Exception {
@@ -82,60 +126,87 @@ public final class ProjectGovernanceTest {
         var libraries = new ObjectMapper().readTree(root.resolve("lib/library-provenance.json").toFile()).path("libraries");
         Assertions.assertEquals(1, libraries.size(), "Repair hint: ATF consumes only the standalone Reporting pair.");
         var library = libraries.get(0);
-        for (String kind : List.of("jar", "pom")) {
-            byte[] bytes = Files.readAllBytes(root.resolve(library.path(kind).asText()));
-            String actual = java.util.HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes));
-            Assertions.assertEquals(library.path(kind + "Sha256").asText(), actual, "Repair hint: restore the published pair; do not repin an unexplained binary.");
-        }
-        try (var jar = new java.util.jar.JarFile(root.resolve(library.path("jar").asText()).toFile())) {
+        var descriptor = new PublishedLibrary.Pair(library.path("coordinate").asText(),
+                library.path("jar").asText(), library.path("pom").asText(),
+                library.path("jarSha256").asText(), library.path("pomSha256").asText());
+        var loaded = LibraryIdentity.loaded(atf.reporting.ui.UiExtentReportSession.class);
+        var reporting = PublishedLibrary.verifyPair(root, descriptor, loaded);
+        try (var jar = new java.util.jar.JarFile(reporting.jar().toFile())) {
             Assertions.assertNotNull(jar.getEntry("atf/reporting/ui/UiExtentReportSession.class"));
             Assertions.assertTrue(jar.stream().noneMatch(entry -> entry.getName().startsWith("com/atf/")));
         }
         Assertions.assertTrue(Files.readString(root.resolve("config/atf.yaml")).contains("assertionMaxDisplayCharacters: 240"), "Repair hint: preserve the library's 240-character default preview; full values belong in the audit.");
-        Path loaded = Path.of(atf.reporting.ui.UiExtentReportSession.class.getProtectionDomain().getCodeSource().getLocation().toURI());
-        Assertions.assertTrue(Files.isRegularFile(loaded), "LIBRARY-ORIGIN: Repair hint: load the published JAR, not a copied classes directory.");
-        Assertions.assertEquals(library.path("jarSha256").asText(), java.util.HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(loaded))), "LIBRARY-ORIGIN: Repair hint: the runtime JAR must match the recorded local pair.");
         Assertions.assertThrows(ClassNotFoundException.class, () -> Class.forName("org.testng.TestNG"));
     }
 
-    @Test public void applicationTestsUseOneNeutralScenarioForBothEngines() throws Exception {
-        String source = Files.readString(RunConfiguration.findRoot().resolve("atf-shop/src/test/java/com/atf/shop/ui/CatalogUiIT.java"));
-        Assertions.assertFalse(source.contains("org.openqa.selenium")); Assertions.assertFalse(source.contains("com.microsoft.playwright"));
-        Assertions.assertFalse(source.matches("(?s).*\\b(?:if|switch)\\s*\\(.*"), "Repair hint: put engine variation behind UiEngineProvider, not in the business test.");
-        Assertions.assertTrue(source.contains("@DisplayName") || source.contains("@org.junit.jupiter.api.DisplayName"),
-                "E2E-STORY: Repair hint: keep a concise business display name on the single shared scenario.");
+    @Test public void applicationTestsUseOneNeutralScenarioForBothEngines() {
+        String path = ShopScenarioSources.TEST_ROOT + "/com/atf/shop/ui/ProbeUiIT.java";
+        var expected = java.util.Set.of("com.atf.shop.ui.ProbeUiIT#scenario");
+        String source = """
+                package com.atf.shop.ui;
+                import org.junit.jupiter.api.DisplayName;
+                import org.junit.jupiter.api.Test;
+
+                class ProbeUiIT {
+                    @Test
+                    @DisplayName(value = "Inspect catalog")
+                    void scenario() {
+                        String example = "if (example) @Tag org.openqa.selenium.WebDriver";
+                    }
+                }
+                """;
+        java.util.function.Function<String, List<BoundaryRules.Finding>> inspect = text -> ShopScenarioSources.inspect(
+                atf.governance.jvm.layers.JavaLayerRules.from(java.util.Map.of(path, text), java.util.Map.of()), expected);
+        Assertions.assertTrue(inspect.apply(source).isEmpty(), "An actual named test admits illustrative text in its body.");
+        for (String invalid : List.of(source.replace("@Test", "// @Test"),
+                source.replace("org.junit.jupiter.api.Test;", "fixture.Test;"),
+                source.replace("@Test", "@Test\n    @org.junit.jupiter.api.Disabled"),
+                source.replace("\"Inspect catalog\"", "\" \""),
+                source.replace("void scenario()", "void helper()"))) {
+            var findings = inspect.apply(invalid);
+            Assertions.assertTrue(findings.stream().anyMatch(row -> row.rule().equals("SCENARIO-IDENTITY")
+                    && row.hint().contains("Owner:") && row.hint().contains("Recheck:")), findings::toString);
+        }
+        for (String invalid : List.of(source.replace("String example", "if (true) { }\n        String example"),
+                source.replace("@Test", "@Test\n    @org.junit.jupiter.api.Tag(\"engine\")"),
+                source.replace("class ProbeUiIT {", "class ProbeUiIT {\n"
+                        + "    @org.junit.jupiter.api.Nested class Hidden { @Test void extra() {} }"),
+                source.replace("String example", "org.openqa.selenium.WebDriver driver = null;\n        String example"))) {
+            var findings = inspect.apply(invalid);
+            Assertions.assertTrue(findings.stream().anyMatch(row -> row.rule().equals("SCENARIO-NEUTRAL")
+                    && row.path().equals(path) && row.observed().contains(" at line ")
+                    && row.hint().contains("Owner:") && row.hint().contains("Recheck:")), findings::toString);
+        }
+        Assertions.assertTrue(inspect.apply(source).isEmpty(), "Restoring the neutral executable source repairs the same gate.");
     }
 
     @Test public void productionDependencyScopesAndReusableIdentitiesHaveOwnedHints() throws Exception {
-        Path root = RunConfiguration.findRoot(); var findings = new java.util.ArrayList<BoundaryRules.Finding>();
+        Path root = RunConfiguration.findRoot();
+        var findings = new ArrayList<BoundaryRules.Finding>();
         Assertions.assertEquals(MODULES, MavenProject.read(root.resolve("pom.xml")).modules(),
                 "GOV-MODULES: Repair hint: explicitly admit every selected module in the consumer policy.");
         ProjectScope.required(root, MODULES.stream().map(module -> module + "/pom.xml").toList());
         for (String module : MODULES) findings.addAll(MavenRules.inspect(module, Files.readString(root.resolve(module + "/pom.xml"))));
-        try (var files = Files.walk(root)) {
-            for (Path file : files.filter(Files::isRegularFile).filter(path -> {
-                Path relative = root.relativize(path);
-                return java.util.stream.StreamSupport.stream(relative.spliterator(), false).noneMatch(part ->
-                        List.of("target", ".git", "current", "runs").contains(part.toString()))
-                        && !relative.toString().startsWith("lib")
-                        && !(relative.toString().replace('\\', '/').startsWith("artifacts/")
-                                && !relative.getFileName().toString().endsWith(".md"))
-                        && !relative.toString().endsWith(".html");
-            }).toList()) findings.addAll(GenericNamingRules.inspect(root.relativize(file).toString().replace('\\', '/'), Files.readString(file)));
+        for (var entry : CanonicalFiles.inventory(root, GovernanceProfiles.DOCUMENT_EXCLUSIONS)) {
+            String relative = entry.relative();
+            if (entry.directory() || relative.equals(".git") || relative.startsWith("lib/") || relative.endsWith(".html")
+                    || (relative.startsWith("artifacts/") && !relative.endsWith(".md"))) continue;
+            Assertions.assertFalse(entry.escaped(),
+                    "GENERIC-IDENTITY-SCOPE: Repair hint: keep reviewed source and documentation inside the checkout: " + relative);
+            findings.addAll(GenericNamingRules.inspect(relative, Files.readString(entry.path())));
         }
         Assertions.assertTrue(findings.isEmpty(), findings.toString());
     }
 
     @Test public void documentationKeepsOwnerRoutesLegendsAndCollapsedCommands() throws Exception {
         Path root = RunConfiguration.findRoot();
-        for (String module : MODULES) Assertions.assertTrue(Files.isRegularFile(root.resolve(module + "/README.md")), "Repair hint: document the owner " + module);
-        try (var walk = Files.walk(root)) {
-            for (Path file : walk.filter(path -> path.toString().endsWith(".md")
-                    && java.util.stream.StreamSupport.stream(root.relativize(path).spliterator(), false)
-                    .noneMatch(part -> part.toString().equals("target") || part.toString().equals(".git"))).toList()) {
-                var findings = DocumentationRules.inspect(root, root.relativize(file).toString(), Files.readString(file));
-                Assertions.assertTrue(findings.isEmpty(), findings.toString());
-            }
+        ProjectScope.required(root, MODULES.stream().map(module -> module + "/README.md").toList());
+        var documents = DocumentationRules.maintainedInventory(root);
+        Assertions.assertFalse(documents.isEmpty(), "DOC-INVENTORY-EMPTY: Repair hint: restore the maintained Markdown owners.");
+        for (var document : documents) {
+            Assertions.assertFalse(document.escaped(), "DOC-SCOPE: Repair hint: restore " + document.relative() + " inside the project.");
+            var findings = DocumentationRules.inspect(root, document.relative(), Files.readString(document.path()));
+            Assertions.assertTrue(findings.isEmpty(), findings.toString());
         }
         Assertions.assertFalse(Files.exists(root.resolve("atf-atlas"))); Assertions.assertFalse(Files.exists(root.resolve("AGENTS.md")));
         String readme = Files.readString(root.resolve("README.md"));

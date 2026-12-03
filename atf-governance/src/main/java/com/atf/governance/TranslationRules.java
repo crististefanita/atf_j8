@@ -1,7 +1,6 @@
 package com.atf.governance;
 
 import atf.governance.documentation.profiled.EditionLanguageRules;
-import atf.governance.evidence.CanonicalFiles;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -27,9 +26,9 @@ public final class TranslationRules {
 
     private static Map<String,String> documents(Path root) throws Exception {
         var documents = new java.util.TreeMap<String,String>();
-        for (var entry : CanonicalFiles.inventory(root, GovernanceProfiles.DOCUMENT_EXCLUSIONS)) {
+        for (var entry : DocumentationRules.maintainedInventory(root)) {
             if (entry.escaped()) throw new IllegalArgumentException("DOC-SCOPE: maintained documents cannot escape their project owner");
-            if (!entry.directory() && entry.relative().endsWith(".md")) documents.put(entry.relative(), Files.readString(entry.path()));
+            documents.put(entry.relative(), Files.readString(entry.path()));
         }
         if (documents.isEmpty()) throw new IllegalArgumentException("DOC-INVENTORY-EMPTY: declare maintained edition documents");
         return Map.copyOf(documents);
