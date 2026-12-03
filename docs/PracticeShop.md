@@ -28,6 +28,9 @@ The demo creates synthetic accounts and orders. No admin or invoice editing scen
 
 The explicit setup command creates one synthetic demo account when the ignored local fixture is missing. It never logs credential values or retries registration automatically. Preserve this local file for subsequent runs; execution order must not create dependencies between tests.
 
+- Before a full selection, verify the exact configured product is in stock in the public demo.
+- Keep the same product for both engines and preserve evidence if the fixture is unavailable.
+
 ```powershell
 mvn -B -ntp -DskipTests install
 mvn -B -ntp -f atf-shop/pom.xml org.codehaus.mojo:exec-maven-plugin:3.5.0:java '-Dexec.mainClass=com.atf.shop.service.ShopFixtureBootstrap'

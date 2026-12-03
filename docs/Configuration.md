@@ -73,7 +73,7 @@ mvn -B -ntp -Pui '-Dui.engine=playwright' '-Dui.browser.binary=<browser-file>' v
 | Family | Values | Contract |
 |---|---|---|
 | shop.api.url | HTTPS API origin | No credentials, query, fragment or service path |
-| shop.product.name / shop.quantity | Pliers / 2 | Explicit product and quantity 1..99 |
+| shop.product.name / shop.quantity | Combination Pliers / 2 | Explicit product and quantity 1..99 |
 | shop.payment.method | Cash on Delivery | Only the selected demo method |
 | shop.guest.* | Synthetic email and names | Configured test data, no real identities |
 | shop.billing.* | Country, postal code, number, street, city and state | Fill after asynchronous lookup settles |

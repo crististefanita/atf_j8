@@ -79,11 +79,11 @@ For parallel consumer runs, use distinct owned Maven local repositories through 
 
 For release `1.0.0-g2`, each edition passed 110 governance tests and 20 tests from the other reactor modules. The 27 JUnit reports per edition record zero failures, errors or skips. The [GOV-006 measurements](https://github.com/crististefanita/atf_j0/blob/main/docs/governance/evidence/GOV-006/README.md) describe the cost of analyzing the sources in one batch.
 
-| Current release | Producer | Native consumer evidence per edition |
+| Library release | Producer | Consumer evidence at g3 adoption, per edition |
 |---|---|---|
-| `1.0.0-g3` | 128 tests; no failures, errors or skips | 110 governance + 20 upstream tests; 27 original reports |
+| `1.0.0-g3` | 128 tests; no failures, errors or skips | 110 governance tests + 20 tests in the other reactor modules; 27 original reports |
 
-All 130 native case identities match the accepted g2 selection. Documentation and library qualification remain separate from application execution evidence.
+The 130 adoption-run case identities matched the accepted g2 selection. Documentation and library qualification remain separate from application execution evidence.
 
 - The `JavaSourceFacts.references` projection contains identifiers and member selections; method-reference names require the exposed AST or `codeOnly`.
 - The wrapper retains its local rule and negative fixture for the syntax it governs.
