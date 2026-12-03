@@ -10,11 +10,15 @@ public record OrderExpectation(BigDecimal unitPrice, int quantity) {
 
     public OrderExpectation {
         unitPrice = unitPrice.setScale(2, RoundingMode.UNNECESSARY);
-        if (unitPrice.signum() <= 0 || quantity <= 0) throw new IllegalArgumentException("Order price and quantity must be positive");
+        if (unitPrice.signum() <= 0 || quantity <= 0) {
+            throw new IllegalArgumentException("Order price and quantity must be positive");
+        }
     }
 
     public static OrderExpectation fromUi(String price, int quantity) {
-        if (price == null || !price.strip().matches("[0-9]+(?:\\.[0-9]{1,2})?")) throw new IllegalArgumentException("Shop price is not an ungrouped decimal");
+        if (price == null || !price.strip().matches("[0-9]+(?:\\.[0-9]{1,2})?")) {
+            throw new IllegalArgumentException("Shop price is not an ungrouped decimal");
+        }
         return new OrderExpectation(new BigDecimal(price.strip()), quantity);
     }
 
@@ -26,9 +30,13 @@ public record OrderExpectation(BigDecimal unitPrice, int quantity) {
     }
 
     public static String invoice(String confirmation) {
-        if (confirmation == null) return "";
+        if (confirmation == null) {
+            return "";
+        }
         var tokens = INVOICE.matcher(confirmation);
-        if (!tokens.find()) return "";
+        if (!tokens.find()) {
+            return "";
+        }
         String invoice = tokens.group().replaceFirst("[.,;:!?]+$", "");
         return !invoice.matches("INV-[\\p{L}\\p{N}_-]+") || tokens.find() ? "" : invoice;
     }

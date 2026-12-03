@@ -9,8 +9,9 @@ import java.util.UUID;
 public record ShopCredentials(String email, String password, String firstName, String lastName) {
     public ShopCredentials {
         if (email == null || !email.contains("@") || password == null || password.length() < 8
-                || firstName == null || firstName.isBlank() || lastName == null || lastName.isBlank())
+                || firstName == null || firstName.isBlank() || lastName == null || lastName.isBlank()) {
             throw new IllegalArgumentException("Shop credentials are incomplete; values are redacted");
+        }
     }
 
     public static ShopCredentials synthetic() {

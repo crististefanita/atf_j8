@@ -9,7 +9,11 @@ public enum ShopScenario {
     private final boolean api;
     private final boolean unified;
 
-    ShopScenario(boolean authenticated, boolean api, boolean unified) { this.authenticated = authenticated; this.api = api; this.unified = unified; }
+    ShopScenario(boolean authenticated, boolean api, boolean unified) {
+        this.authenticated = authenticated;
+        this.api = api;
+        this.unified = unified;
+    }
 
     public boolean authenticated() { return authenticated; }
 
