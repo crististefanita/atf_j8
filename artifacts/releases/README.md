@@ -4,7 +4,7 @@ Este publicat exact un lot acceptat. Acesta conține aceleași șase metode exis
 
 | Release | Calificare |
 |---|---|
-| [20261203-064625](20261203-064625/README.md) | Selecția existentă completă, acceptată separat pentru fiecare motor |
+| [20261203-082131](20261203-082131/README.md) | Selecția existentă completă, acceptată separat pentru fiecare motor |
 
 Numele directorului este YYYYMMDD-HHMMSS, fără sufix. Rapoartele vechi, XML-ul nativ, auditurile, capturile de viewport și recipisele de guvernanță rămân într-un director extern explicit de dovezi. Un candidat înlocuiește acest lot doar după acceptarea sursei, dovezilor native, semanticii și randării.
 
