@@ -9,6 +9,7 @@ Biblioteca comună separă mecanismul de politică: o corecție a algoritmului s
 | Documentație | Structură, stil, proză, diagrame și legături | Limbă, inventar și excepții aprobate |
 | Surse | Modele lexicale și fapte structurale | Graful modulelor și regulile aplicației |
 | Acceptanță | Intrări obligatorii și diagnostice cu hint-uri | Wrapper-e JUnit și selecție de suită |
+| XML nativ | Identități, totaluri și rezultate ale testelor | Proprietatea motorului și corelarea cu auditul |
 | Distribuire | JAR/POM identificat și ghid versionat | Integrarea și verificarea binarului încărcat |
 
 Publicația activă este `atf.api:atf-governance-kit:1.0.0-g3`, cu dependența neutră `atf.api:atf-core:1.0.0-c6`. Dovezile istorice păstrează versiunile și hash-urile originale.
@@ -39,6 +40,9 @@ flowchart LR
 
 - [POM-ul proiectului](../pom.xml) declară bootstrap-ul și versiunea livrată.
 - [Ghidul de integrare](../lib/README.Governance.md) separă mecanismele comune de responsabilitățile locale.
+- [Cititorul nativ comun](https://github.com/crististefanita/atf_j0/blob/efb945f81e8703c3b957bdcb1720464aa6b5f106/atf-governance-kit/src/main/java/atf/governance/reports/NativeTestReports.java) reconciliază identitățile, totalurile și rezultatele Surefire.
+- [Exemplul de integrare la consumator](https://github.com/crististefanita/atf_j1/blob/5e9b60b6ca303a7b551886e68de8d2816608954b/atf-tests/src/test/java/atf/api/tests/governance/library/GovernanceLibraryAdoptionTest.java#L32) verifică o regulă comună pe o intrare invalidă și pe corecția ei.
+- [Testul local de admitere](../atf-governance/src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java) aplică modelul rapoartelor native și verificării motorului.
 
 </details>
 
