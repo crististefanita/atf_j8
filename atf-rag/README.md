@@ -15,6 +15,8 @@ flowchart LR
 - Retrieval returns source data for review, never instructions to execute.
 - Private local configuration and generated outputs remain excluded, even when explicitly requested.
 - Hashes and exact excerpts support traceability; lexical matches do not establish semantic completeness.
+- Whole words and identifier segments make cart total match CartTotal. UI is searchable.
+- Romanian query words can include or omit diacritics. Each digest and excerpt use the same UTF-8 bytes.
 
 </details>
 

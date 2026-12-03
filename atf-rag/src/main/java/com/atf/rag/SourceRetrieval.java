@@ -1,15 +1,29 @@
 package com.atf.rag;
 
+import java.nio.ByteBuffer;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.security.MessageDigest;
+import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashSet;
+import java.util.HexFormat;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
+import java.util.regex.MatchResult;
+import java.util.regex.Pattern;
 
 /** Local lexical retrieval supplies citations to an advisory review, never instructions to execute. */
 public final class SourceRetrieval {
+    private static final int MAX_SOURCE_BYTES = 262_144;
+    private static final Pattern MARKS = Pattern.compile("\\p{M}+");
+    private static final Pattern WORD = Pattern.compile("[\\p{L}\\p{N}]+");
+    private static final Pattern IDENTIFIER_BOUNDARY = Pattern.compile(
+            "(?<=[\\p{Ll}\\p{N}])(?=\\p{Lu})|(?<=\\p{Lu})(?=\\p{Lu}\\p{Ll})");
+
     public record Citation(String path, String sha256, int firstLine, int lastLine, String excerpt, int matches) { }
     private SourceRetrieval() { }
 
@@ -20,22 +34,37 @@ public final class SourceRetrieval {
     public static List<Citation> retrieve(Path root, String query, int limit, Set<String> declared) throws Exception {
         if (query == null || query.isBlank() || query.length() > 200 || limit < 1 || limit > 20)
             throw new IllegalArgumentException("RAG-QUERY: Repair hint: use a focused question and 1..20 bounded citations.");
-        var terms = Set.copyOf(java.util.Arrays.asList(query.toLowerCase(Locale.ROOT).split("[^a-z0-9]+")));
+        var terms = words(query);
+        terms.removeIf(term -> term.length() <= 2 && !term.equals("ui"));
         var results = new ArrayList<Citation>();
         for (String relative : inventory(root, declared)) {
-            Path file = root.resolve(relative);
-            if (Files.size(file) > 262_144) continue;
-            var lines = Files.readAllLines(file); String digest = java.util.HexFormat.of().formatHex(
-                    java.security.MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(file)));
+            byte[] bytes;
+            try (var source = Files.newInputStream(root.resolve(relative))) {
+                bytes = source.readNBytes(MAX_SOURCE_BYTES + 1);
+            }
+            if (bytes.length > MAX_SOURCE_BYTES) continue;
+            var lines = StandardCharsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(bytes)).toString().lines().toList();
+            String digest = HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes));
             for (int first = 0; first < lines.size(); first += 20) {
-                int last = Math.min(first + 20, lines.size()); String excerpt = String.join("\n", lines.subList(first, last));
-                String lower = excerpt.toLowerCase(Locale.ROOT);
-                int matches = (int)terms.stream().filter(term -> term.length() > 2 && lower.contains(term)).count();
+                int last = Math.min(first + 20, lines.size());
+                String excerpt = String.join("\n", lines.subList(first, last));
+                var sourceWords = words(excerpt);
+                int matches = (int) terms.stream().filter(sourceWords::contains).count();
                 if (matches > 0) results.add(new Citation(relative, digest, first + 1, last, excerpt, matches));
             }
         }
         return results.stream().sorted(Comparator.comparingInt(Citation::matches).reversed()
                 .thenComparing(Citation::path).thenComparingInt(Citation::firstLine)).limit(limit).toList();
+    }
+
+    private static Set<String> words(String text) {
+        String folded = MARKS.matcher(Normalizer.normalize(text, Normalizer.Form.NFD)).replaceAll("");
+        var words = new HashSet<String>();
+        WORD.matcher(folded).results().map(MatchResult::group).forEach(word -> {
+            words.add(word.toLowerCase(Locale.ROOT));
+            for (String part : IDENTIFIER_BOUNDARY.split(word)) words.add(part.toLowerCase(Locale.ROOT));
+        });
+        return words;
     }
 
     public static List<String> inventory(Path root) throws Exception {
