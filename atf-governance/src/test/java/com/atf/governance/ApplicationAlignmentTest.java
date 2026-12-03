@@ -3,12 +3,17 @@ package com.atf.governance;
 import atf.governance.jvm.JavaSourceContext;
 import atf.governance.jvm.layers.JavaLayerRules;
 import atf.governance.sources.SourceInventory;
+import atf.governance.sources.SourceRoot;
 import com.atf.core.RunConfiguration;
 import com.atf.governance.review.ReviewContract;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
@@ -23,19 +28,54 @@ public final class ApplicationAlignmentTest {
                 .filter(file -> file.getFileName().toString().endsWith("UiIT.java")).toList();
         Assertions.assertFalse(selected.isEmpty(),
                 "SCENARIO-INVENTORY: Repair hint: restore the Shop UI integration test sources under " + ShopScenarioSources.TEST_ROOT);
-        try (var context = JavaSourceContext.analyze(root, selected)) {
+        var sourceRoot = SourceRoot.admit(root, root.resolve(ShopScenarioSources.OWNER), "src/main/java", false);
+        var shopSources = new ArrayList<>(SourceInventory.requireFiles(root, List.of(sourceRoot)));
+        shopSources.addAll(selected);
+        try (var context = JavaSourceContext.analyze(root, shopSources)) {
             var findings = ShopScenarioSources.inspect(JavaLayerRules.from(context), qualified);
             Assertions.assertTrue(findings.isEmpty(), findings::toString);
             Assertions.assertEquals(1, context.taskCount(), "Admit the whole selected cohort in one shared syntax task.");
         }
-        try (var files = Files.walk(root.resolve("atf-shop/src/main/java"))) {
-            for (Path file : files.filter(path -> path.toString().endsWith(".java")).toList()) {
-                if (file.getFileName().toString().equals("ShopFixtureBootstrap.java")) continue;
-                String source = Files.readString(file);
-                Assertions.assertFalse(source.contains("ApiClient") || source.contains("java.net.http") || source.contains("RestAssured"),
-                        "BROWSER-PROVENANCE: Repair hint: purchase assertions use passive traffic from the same browser; explicit fixture preparation is separate.");
-            }
+        verifyPassiveBrowserPolicy();
+    }
+
+    private static void verifyPassiveBrowserPolicy() throws Exception {
+        String scenarioPath = ShopScenarioSources.TEST_ROOT + "/com/atf/shop/ui/ProbeUiIT.java";
+        String mainPath = ShopScenarioSources.MAIN_ROOT + "/com/atf/shop/service/";
+        var expected = Set.of("com.atf.shop.ui.ProbeUiIT#scenario");
+        String scenario = """
+                package com.atf.shop.ui;
+                import org.junit.jupiter.api.DisplayName;
+                import org.junit.jupiter.api.Test;
+
+                class ProbeUiIT {
+                    @Test
+                    @DisplayName("Capture browser evidence")
+                    void scenario() {
+                        String example = "com.atf.api.ApiClient and io.restassured.RestAssured";
+                    }
+                }
+                """;
+        String fixture = "package com.atf.shop.service;\nclass ShopFixtureBootstrap { com.atf.api.ApiClient client; }";
+        Assertions.assertTrue(ShopScenarioSources.inspect(JavaLayerRules.from(
+                Map.of(scenarioPath, scenario, mainPath + "ShopFixtureBootstrap.java", fixture), Map.of()), expected).isEmpty());
+
+        String moved = mainPath + "other/ShopFixtureBootstrap.java";
+        var misplaced = ShopScenarioSources.inspect(JavaLayerRules.from(
+                Map.of(scenarioPath, scenario, moved, fixture.replace(".service;", ".service.other;")), Map.of()), expected);
+        assertProvenanceFinding(misplaced, moved, "com.atf.api.ApiClient");
+
+        for (String transport : List.of("com.atf.api.ApiClient", "java.net.http.HttpClient", "io.restassured.RestAssured")) {
+            var active = scenario.replace("String example", transport + " active;\n        String example");
+            var findings = ShopScenarioSources.inspect(JavaLayerRules.from(Map.of(scenarioPath, active), Map.of()), expected);
+            assertProvenanceFinding(findings, scenarioPath, transport);
         }
+    }
+
+    private static void assertProvenanceFinding(List<BoundaryRules.Finding> findings, String path, String transport) {
+        Assertions.assertTrue(findings.stream().anyMatch(finding -> finding.rule().equals("BROWSER-PROVENANCE")
+                && finding.path().equals(path) && finding.observed().contains(transport + " at line ")
+                && finding.hint().contains("Owner:") && finding.hint().contains("Recheck:")), findings::toString);
     }
 
     @Test public void transferredScenariosHavePinnedReferenceIdentityAndDistinctEvidencePolicies() throws Exception {

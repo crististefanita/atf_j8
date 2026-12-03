@@ -20,10 +20,15 @@ import java.util.TreeMap;
 import java.util.TreeSet;
 import javax.lang.model.element.Modifier;
 
-/** Qualifies the exact Shop scenario identities and their shared, engine-neutral source. */
+/** Qualifies Shop scenario identities, engine-neutral source and passive browser evidence. */
 final class ShopScenarioSources {
     static final String OWNER = "atf-shop";
+    static final String MAIN_ROOT = OWNER + "/src/main/java";
     static final String TEST_ROOT = OWNER + "/src/test/java";
+    private static final String FIXTURE_BOOTSTRAP = MAIN_ROOT + "/com/atf/shop/service/ShopFixtureBootstrap.java";
+    private static final List<NamespaceOwnershipRules.Rule> ACTIVE_HTTP = List.of(new NamespaceOwnershipRules.Rule(
+            "BROWSER-PROVENANCE", List.of("com.atf.api.ApiClient", "java.net.http", "io.restassured"),
+            Set.of("main", "test"), List.of()));
     private static final String JUPITER = "org.junit.jupiter.api.";
     private static final Set<String> SELECTABLE = Set.of(JUPITER + "Test", JUPITER + "TestFactory",
             JUPITER + "TestTemplate", JUPITER + "RepeatedTest", "org.junit.jupiter.params.ParameterizedTest");
@@ -39,6 +44,9 @@ final class ShopScenarioSources {
         var observed = new TreeSet<String>();
         for (var entry : new TreeMap<>(model.facts()).entrySet()) {
             String path = entry.getKey();
+            boolean main = path.startsWith(MAIN_ROOT + '/');
+            inspectBrowserProvenance(path, entry.getValue(), main ? "main" : "test", findings);
+            if (main) continue;
             var unit = model.unit(path);
             if (!model.concreteExecutable(path, EXECUTION))
                 findings.add(identity(path, "No concrete executable declaration"));
@@ -54,6 +62,16 @@ final class ShopScenarioSources {
             findings.add(identity(TEST_ROOT, "Expected nonempty exact selection. Missing: " + missing + ". Extra: " + extra));
         }
         return List.copyOf(findings);
+    }
+
+    private static void inspectBrowserProvenance(String path, JavaSourceFacts facts, String sourceSet,
+                                                 List<BoundaryRules.Finding> findings) {
+        if (path.equals(FIXTURE_BOOTSTRAP) && facts.packageName().equals("com.atf.shop.service")) return;
+        for (var finding : NamespaceOwnershipRules.inspect(facts, OWNER, sourceSet, ACTIVE_HTTP)) {
+            findings.add(new BoundaryRules.Finding(finding.rule(), path, finding.reference() + " at line " + finding.line(),
+                    "Use the same browser session's passive traffic for Shop scenario evidence. Keep direct fixture preparation in "
+                            + FIXTURE_BOOTSTRAP + ". Owner: " + OWNER + ". Recheck: " + ConsumerGovernancePolicy.RECHECK + "."));
+        }
     }
 
     private static void collect(String path, JavaTestDeclarations.Unit unit, ClassTree type, Set<String> observed,

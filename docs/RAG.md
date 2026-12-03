@@ -63,6 +63,10 @@ Historical captures keep their original source commit and hashes. A current revi
 
 Record PASS, PARTIAL, BLOCKED or NOT_RUN with citations and limits. Optional 1–100 judgments belong in external review evidence; pending work belongs in [feedback](feedback/README.md).
 
+Use JSON integers for scores and citation line numbers. Give each axis a nonempty citation array, a rationale and a limit. Each citation binds a file hash to an inclusive source line range.
+
+The original Surefire suite owns its test result. Admission requires its single named `testcase` as a direct child and the selected browser engine in the suite properties.
+
 Parity normalizes only generated identities named by the policy. Totals, quantities and business expectations remain exact. The UI-only exception never waives unrelated missing comparisons or permits API proof in a UI-only case.
 
 Rendering admission requires actual numeric geometry, all six columns, zero clipped cells and complete action coverage. A screenshot or CSS string alone cannot supply this proof. Findings retain their rule, owner, repair hint and recheck command.
