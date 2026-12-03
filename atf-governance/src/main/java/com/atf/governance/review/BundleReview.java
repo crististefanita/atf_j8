@@ -225,8 +225,9 @@ public final class BundleReview {
                 add(findings, "RAG-NATIVE-ENGINE", relative,
                         "Match ui.engine exactly once in the original suite properties for " + engine + ".");
 
-            if (!suite.getAttribute("tests").equals("1")) {
-                add(findings, "RAG-NATIVE", relative, "Retain exactly one named native method per invocation bundle.");
+            if (!suite.getAttribute("tests").equals("1") || NativeXmlReports.children(suite, "testcase").size() != 1) {
+                add(findings, "RAG-NATIVE", relative,
+                        "Retain exactly one direct testcase in the original suite per invocation bundle.");
                 return false;
             }
             boolean zeroCounters = List.of("failures", "errors", "skipped").stream()
