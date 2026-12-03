@@ -24,7 +24,9 @@ flowchart LR
 <details>
 <summary>References — rules and process</summary>
 
-[Boundaries](src/main/java/com/atf/governance/BoundaryRules.java); [ownership probes](src/test/java/com/atf/governance/OwnershipRulesTest.java); [review process](../docs/RAG.md).
+- [Module boundaries](src/main/java/com/atf/governance/BoundaryRules.java)
+- [Ownership tests](src/test/java/com/atf/governance/OwnershipRulesTest.java)
+- [Review process](../docs/RAG.md)
 
 </details>
 
@@ -40,23 +42,16 @@ Runtime report self-checks remain in atf-reporting because ReportRun invokes the
 
 ## Shared library and local policy
 
-Jupiter wrappers retain native discovery. The pinned publication executes common mechanics; [consumer policy](src/main/java/com/atf/governance/ConsumerGovernancePolicy.java) declares scope, ownership and budgets.
+The [library guide](../docs/ATF_Governance_Library.md) explains the pinned publication and the tests that prove its integration. The module defines these project-specific decisions.
 
-| Owner | Contract |
+| Policy | Local declaration |
 |---|---|
-| Shared library | Batched Java facts, Maven declarations and profiled Markdown checks |
-| Shared evidence mechanisms | Canonical inventories, bounded Git pins and read-only cohort selection |
-| Local adapters | Package identities, module graph, legend budgets, languages and stable hints |
-| Native tests | Existing identities, negative/repaired controls and loaded-JAR qualification |
-| Application runtime | Domain pages, stages and independent business expectations |
+| Code | Module dependencies, SDK owners and source budgets in [consumer policy](src/main/java/com/atf/governance/ConsumerGovernancePolicy.java) |
+| Documentation | Edition languages, diagram legends and feedback format in [profiles](src/main/java/com/atf/governance/GovernanceProfiles.java) |
+| Testing | Visible strategy links and cross-engine audit coverage in [testing rules](src/main/java/com/atf/governance/documentation/TestingDocumentationRules.java) |
+| Evidence | Required Java and SPI roots in the [source-owner profile](src/main/java/com/atf/governance/evidence/SourceOwnerProfile.java) |
 
-Empty required scope, missing files and omitted rules are refused. The [library guide](../docs/ATF_Governance_Library.md) explains the publication boundary; [adoption controls](src/test/java/com/atf/governance/SharedGovernanceAdoptionTest.java) verify the actual loaded pair.
-
-One admitted JavaSourceContext supplies every source check in the native inventory gate. Compatibility facades delegate to the common engine; a copied scanner under another namespace is refused. Module graphs, source owners, runner budgets, language rules and diagram labels remain explicit local data.
-
-Current and historical evidence use separate Git policies. Changing a document, POM or owner never refreshes an earlier receipt into current acceptance. Original native identities, negative controls and repaired inputs stay in this module.
-
-The [source-owner profile](src/main/java/com/atf/governance/evidence/SourceOwnerProfile.java) declares required Java and SPI roots. Current capture refuses missing or empty owners before creating a new receipt. The verify-captured operation preserves its historical scope and does not apply the current owner population.
+One shared Java source context serves the inventory gate. The adoption tests reject missing inputs, missing rule IDs and undiscovered consumer tests. Current capture validates the required source owners, and historical verification uses the inputs recorded at capture.
 
 ## Acceptance boundary
 

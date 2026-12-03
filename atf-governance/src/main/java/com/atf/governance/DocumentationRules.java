@@ -29,8 +29,7 @@ public final class DocumentationRules {
         append(findings, relative, MarkdownChecks.collapsedCommands(document, MAVEN,
                 Set.of("mermaid", "java", "javascript", "json", "xml")));
         var links = new ArrayList<DocumentationGovernanceSupport.Violation>();
-        var linkLines = document.visibleLines().stream().map(line -> line.replace("![", "[")).toList();
-        DocumentationLocalLinks.validate(root.resolve(relative), root, linkLines, links);
+        DocumentationLocalLinks.validate(root.resolve(relative), root, document.visibleLines(), GovernanceProfiles.DOCUMENT_LINKS, links);
         for (var link : links) findings.add(new BoundaryRules.Finding(
                 link.code().equals("DOC-README-ANCHOR") ? "DOC-ANCHOR" : "DOC-LINK", relative,
                 "line " + link.line() + ": " + link.finding(), link.fix()));

@@ -36,6 +36,4 @@ public final class MavenRules {
         }
         return List.copyOf(findings);
     }
-
-    static org.w3c.dom.Document model(String xml) throws Exception { return MavenProject.parseDocument(xml); }
 }

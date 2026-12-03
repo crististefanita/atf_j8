@@ -96,7 +96,7 @@ including module READMEs. Mermaid comments and quoted labels cannot supply
 relationships; repeated edges or isolated nodes cannot inflate the flow.
 Maven wrappers and shell prompts obey the same collapsed-recipe contract.
 
-[Separation controls](../atf-governance/src/test/java/com/atf/governance/JavaSeparationRulesTest.java) exercise AST boundaries for constructors, interface methods, records and anonymous types. Literals and method bodies cannot invent declarations; comments cannot replace the physical separator.
+Local separation tests verify physical blank lines, source coordinates and the repair reported by the project. The sealed producer suite covers comments, annotations and Java declaration forms. See the [consumer controls](../atf-governance/src/test/java/com/atf/governance/JavaSeparationRulesTest.java) and the [library qualification](ATF_Governance_Library.md).
 
 The declared size budgets keep code responsibilities small. Java 21 and Jupiter
 remain the selected baseline.

@@ -25,6 +25,16 @@ public final class TestingDocumentationRulesTest {
                 "docs/testing/README.md", "Playwright Selenium UI_ONLY UI_API [Outcomes](Results.md)",
                 "docs/testing/Results.md", "PASS FAIL SKIP Extent GIVEN WHEN THEN RESULT"));
         Assertions.assertTrue(TestingDocumentationRules.inspect(valid).isEmpty());
+        for (String hidden : java.util.List.of("<!-- [Strategy](docs/testing/README.md) -->",
+                "```markdown\n[Strategy](docs/testing/README.md)\n```",
+                "`[Strategy](docs/testing/README.md)`",
+                "<details>\n<summary>Example</summary>\n\n[Strategy](docs/testing/README.md)\n\n</details>")) {
+            valid.put("README.md", hidden);
+            Assertions.assertTrue(TestingDocumentationRules.inspect(valid).stream()
+                    .anyMatch(row -> row.contains("Route README.md to docs/testing/README.md")), hidden);
+            valid.put("README.md", "[Strategy](docs/testing/README.md)");
+            Assertions.assertTrue(TestingDocumentationRules.inspect(valid).isEmpty());
+        }
         valid.put("docs/Testing.md", "Competing owner");
         Assertions.assertTrue(TestingDocumentationRules.inspect(valid).stream().anyMatch(row -> row.contains("competing")));
         valid.remove("docs/Testing.md"); valid.put("docs/testing/Results.md", valid.get("docs/testing/Results.md") + " 161 tests");

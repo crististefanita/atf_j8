@@ -13,30 +13,9 @@ public final class JavaSeparationRulesTest {
             for (String gap : List.of(" ", "\n", "\r\n")) refused(type(pair[0] + gap + pair[1]));
             accepted(type(pair[0] + "\n\n" + pair[1]));
         }
-    }
-
-    @Test public void commentOnlyLinesAndBlankLinesInsideCommentsCannotSupplySeparation() throws Exception {
-        for (String gap : List.of("\n// Next operation\n", "\n/*\n\n*/\n", "\n/**\n * Next operation.\n *\n */\n")) {
-            refused(type("void first() {}" + gap + "void second() {}"));
-            accepted(type("void first() {}\n" + gap + "void second() {}"));
-        }
-        accepted(type("void first() {} // Previous operation\n\n/** Next operation. */\nvoid second() {}"));
-    }
-
-    @Test public void annotationsBelongToTheirMethodAndCannotDonateInternalBlankLines() throws Exception {
-        String next = "@SuppressWarnings({\n\"unused\",\n\n\"unchecked\"})\nvoid second() {}";
-        refused(type("void first() {}\n" + next));
-        accepted(type("void first() {}\n\n" + next));
-    }
-
-    @Test public void bodylessInterfaceMethodsRecordsAndAnonymousTypesKeepTheirOwnBoundaries() throws Exception {
-        for (String source : List.of("interface Probe { void first();\nvoid second(); }",
-                "record Probe(int value) { Probe { }\nint doubled() { return value * 2; } }",
-                "class Probe { Object worker = new Object() { void first() {}\nvoid second() {} }; }")) {
-            refused("package com.atf.ui; " + source);
-            accepted("package com.atf.ui; " + source.replace("\n", "\n\n"));
-        }
-        accepted(type("void first() {}\nint value;\nvoid second() {}"));
+        String owned = "/** Adapter action. */\n@SuppressWarnings({\n\"unused\",\n\n\"unchecked\"})\nvoid next() {}";
+        refused(type("void first() {}\n" + owned));
+        accepted(type("void first() {}\n\n" + owned));
     }
 
     @Test public void stringsTextBlocksAndNestedBodiesNeverBecomeAdjacentMemberDeclarations() throws Exception {

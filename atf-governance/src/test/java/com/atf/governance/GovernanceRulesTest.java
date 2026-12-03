@@ -34,6 +34,11 @@ public final class GovernanceRulesTest {
         var wildcard = BoundaryRules.inspect("atf-junit", "Probe.java",
                 "package com.atf.junit; import static org.junit.jupiter.api.Assertions.*; class Probe {}");
         Assertions.assertTrue(wildcard.stream().anyMatch(row -> row.rule().equals("IMPORT-EXPLICIT")));
+        String repeated = "package com.atf.ui; import java.util.List; import java.util.List; class Probe {}";
+        Assertions.assertTrue(BoundaryRules.inspect("atf-ui", "Probe.java", repeated).stream()
+                .anyMatch(row -> row.rule().equals("IMPORT-DUPLICATE") && row.path().equals("Probe.java") && !row.hint().isBlank()));
+        Assertions.assertTrue(BoundaryRules.inspect("atf-ui", "Probe.java",
+                repeated.replace("import java.util.List; import java.util.List;", "import java.util.List;")).isEmpty());
         Assertions.assertTrue(BoundaryRules.inspect("atf-ui", "Probe.java",
                 "package com.atf.ui; /* import org.testng.annotations.Test; */ class Probe { String sample = \"org.testng.TestNG\"; }").isEmpty());
         Assertions.assertTrue(BoundaryRules.inspect("atf-junit", "Probe.java",
