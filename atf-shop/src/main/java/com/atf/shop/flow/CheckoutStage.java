@@ -21,10 +21,19 @@ final class CheckoutStage {
     private String cartId;
 
     CheckoutStage(UiActions ui, ShopSettings settings, ShopEvidence evidence, ShopScenario scenario, CatalogStage.PreparedProduct product) {
-        this.ui = ui; this.settings = settings; this.evidence = evidence; this.scenario = scenario; this.product = product;
+        this.ui = ui;
+        this.settings = settings;
+        this.evidence = evidence;
+        this.scenario = scenario;
+        this.product = product;
     }
 
-    void complete() { cart(); identity(); billing(); payment(); }
+    void complete() {
+        cart();
+        identity();
+        billing();
+        payment();
+    }
 
     private void cart() {
         var added = new ShopBrowserApi(ui, scenario.api()).singleMutation(product.additionFence(), row -> row.method().equals("POST") && row.url().getPath().matches("/carts/[^/]+"), "add configured cart item");
@@ -52,30 +61,40 @@ final class CheckoutStage {
             var rows = evidence.rendered(ShopControl.AUTHENTICATED_PROCEED);
             rows.addAll(evidence.interactive(ShopControl.AUTHENTICATED_PROCEED));
             evidence.checkpoint("Authenticated checkout is ready", rows, List.of());
-            ui.click("Proceed as the authenticated customer", ShopControl.AUTHENTICATED_PROCEED.selector()); return;
+            ui.click("Proceed as the authenticated customer", ShopControl.AUTHENTICATED_PROCEED.selector());
+            return;
         }
-        evidence.ready(ShopControl.GUEST_TAB); ui.click("Choose guest checkout", ShopControl.GUEST_TAB.selector());
-        fill(ShopControl.GUEST_EMAIL, settings.guest().email()); fill(ShopControl.GUEST_FIRST, settings.guest().firstName()); fill(ShopControl.GUEST_LAST, settings.guest().lastName());
+        evidence.ready(ShopControl.GUEST_TAB);
+        ui.click("Choose guest checkout", ShopControl.GUEST_TAB.selector());
+        fill(ShopControl.GUEST_EMAIL, settings.guest().email());
+        fill(ShopControl.GUEST_FIRST, settings.guest().firstName());
+        fill(ShopControl.GUEST_LAST, settings.guest().lastName());
         var rows = evidence.rendered(ShopControl.GUEST_TAB, ShopControl.GUEST_EMAIL, ShopControl.GUEST_FIRST, ShopControl.GUEST_LAST, ShopControl.GUEST_SUBMIT);
         rows.addAll(evidence.interactive(ShopControl.GUEST_EMAIL, ShopControl.GUEST_FIRST, ShopControl.GUEST_LAST, ShopControl.GUEST_SUBMIT));
         rows.add(Comparison.text("Guest email", settings.guest().email(), ui.observe(ShopControl.GUEST_EMAIL.selector()).value()));
         rows.add(Comparison.text("Guest first name", settings.guest().firstName(), ui.observe(ShopControl.GUEST_FIRST.selector()).value()));
         rows.add(Comparison.text("Guest last name", settings.guest().lastName(), ui.observe(ShopControl.GUEST_LAST.selector()).value()));
         evidence.checkpoint("Guest identity is complete", rows, List.of());
-        ui.click("Submit guest identity once", ShopControl.GUEST_SUBMIT.selector()); evidence.ready(ShopControl.GUEST_PROCEED);
+        ui.click("Submit guest identity once", ShopControl.GUEST_SUBMIT.selector());
+        evidence.ready(ShopControl.GUEST_PROCEED);
         ui.click("Proceed as the configured guest", ShopControl.GUEST_PROCEED.selector());
     }
 
     private void billing() {
-        evidence.ready(ShopControl.COUNTRY); long fence = ui.trafficMarker();
+        evidence.ready(ShopControl.COUNTRY);
+        long fence = ui.trafficMarker();
         ui.select("Select billing country", ShopControl.COUNTRY.selector(), settings.billing().country());
-        fill(ShopControl.POSTAL_CODE, settings.billing().postalCode()); fill(ShopControl.HOUSE_NUMBER, settings.billing().houseNumber());
+        fill(ShopControl.POSTAL_CODE, settings.billing().postalCode());
+        fill(ShopControl.HOUSE_NUMBER, settings.billing().houseNumber());
         new ShopBrowserApi(ui, scenario.api()).await(fence, row -> row.url().getPath().equals("/postcode-lookup") && row.status() == 200, "billing address settlement");
         ui.await("Billing address lookup populates fields", "billing address", () -> List.of(ShopControl.STREET, ShopControl.CITY, ShopControl.STATE)
                 .stream().allMatch(control -> !ui.observe(control.selector()).value().isBlank()), Boolean.TRUE::equals);
-        fill(ShopControl.STREET, settings.billing().street()); fill(ShopControl.CITY, settings.billing().city()); fill(ShopControl.STATE, settings.billing().state());
+        fill(ShopControl.STREET, settings.billing().street());
+        fill(ShopControl.CITY, settings.billing().city());
+        fill(ShopControl.STATE, settings.billing().state());
         var controls = new ShopControl[]{ShopControl.COUNTRY, ShopControl.POSTAL_CODE, ShopControl.HOUSE_NUMBER, ShopControl.STREET, ShopControl.CITY, ShopControl.STATE, ShopControl.BILLING_PROCEED};
-        var rows = evidence.rendered(controls); rows.addAll(evidence.interactive(controls));
+        var rows = evidence.rendered(controls);
+        rows.addAll(evidence.interactive(controls));
         rows.add(Comparison.text("Billing country", settings.billing().country(), ui.observe(ShopControl.COUNTRY.selector()).selectedText()));
         rows.add(Comparison.text("Billing postal code", settings.billing().postalCode(), ui.observe(ShopControl.POSTAL_CODE.selector()).value()));
         rows.add(Comparison.text("Billing house number", settings.billing().houseNumber(), ui.observe(ShopControl.HOUSE_NUMBER.selector()).value()));
@@ -93,7 +112,8 @@ final class CheckoutStage {
         rows.addAll(evidence.interactive(ShopControl.PAYMENT_METHOD, ShopControl.PAYMENT_CHECK));
         rows.add(Comparison.text("Payment method", settings.paymentMethod(), ui.observe(ShopControl.PAYMENT_METHOD.selector()).selectedText()));
         evidence.checkpoint("Configured payment method is selected", rows, List.of());
-        long paymentFence = ui.trafficMarker(); ui.click("Check configured demo payment once", ShopControl.PAYMENT_CHECK.selector());
+        long paymentFence = ui.trafficMarker();
+        ui.click("Check configured demo payment once", ShopControl.PAYMENT_CHECK.selector());
         String confirmation = ui.await("Payment acceptance is displayed", ShopControl.PAYMENT_SUCCESS.selector(),
                 "Visible text contains Payment was successful", () -> ui.observe(ShopControl.PAYMENT_SUCCESS.selector()),
                 state -> state.visible() && state.text().contains("Payment was successful")).text();
@@ -101,7 +121,8 @@ final class CheckoutStage {
         rows.add(new Comparison("Payment check", "Payment was successful", confirmation, confirmation.contains("Payment was successful")));
         var payment = scenario.api() ? new ShopBrowserApi(ui, scenario.api()).singleMutation(paymentFence, row -> ShopBrowserApi.route(row, "POST", "/payment/check"), "payment check") : null;
         evidence.checkpoint("Demo payment is accepted", rows, payment == null ? List.of() : List.of(ShopApiRules.payment(payment, settings.paymentMethod())));
-        long orderFence = ui.trafficMarker(); ui.click("Confirm the demo order once", ShopControl.CONFIRM.selector());
+        long orderFence = ui.trafficMarker();
+        ui.click("Confirm the demo order once", ShopControl.CONFIRM.selector());
         String orderText = ui.await("Order and invoice are displayed", ShopControl.CONFIRMATION.selector(),
                 "Visible order confirmation with a complete invoice number", () -> ui.observe(ShopControl.CONFIRMATION.selector()),
                 state -> state.visible() && state.text().contains("Thanks for your order!") && !OrderExpectation.invoice(state.text()).isBlank()).text();

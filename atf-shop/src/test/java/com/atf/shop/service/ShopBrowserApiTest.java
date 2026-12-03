@@ -43,7 +43,8 @@ public final class ShopBrowserApiTest {
     }
 
     @Test public void diagnosticLookupFailureCannotMaskTheWaitOrExposeProtocolDetails() {
-        var fixture = new Fixture(); fixture.diagnosticFailure = true;
+        var fixture = new Fixture();
+        fixture.diagnosticFailure = true;
         var failure = Assertions.assertThrows(AssertionError.class, () -> new ShopBrowserApi(fixture.actions(Duration.ofMillis(1)), true)
                 .await(0, row -> false, "invoice"));
         Assertions.assertSame(failure, fixture.events.getFirst().failure());
@@ -60,13 +61,19 @@ public final class ShopBrowserApiTest {
 
         private UiActions actions(Duration budget) {
             var engine = (UiEngine)Proxy.newProxyInstance(UiEngine.class.getClassLoader(), new Class<?>[]{UiEngine.class}, (proxy, method, args) -> {
-                if (method.getName().equals("trafficSince")) return rows;
+                if (method.getName().equals("trafficSince")) {
+                    return rows;
+                }
                 if (method.getName().equals("trafficDiagnosticsSince")) {
                     diagnosticQueries++;
-                    if (diagnosticFailure) throw new IllegalStateException("private token and https://private.invalid");
+                    if (diagnosticFailure) {
+                        throw new IllegalStateException("private token and https://private.invalid");
+                    }
                     return List.of(new TrafficJournal.Diagnostic(1, "POST", "network-loading-failed"));
                 }
-                if (method.getName().equals("screenshot")) return new byte[]{1};
+                if (method.getName().equals("screenshot")) {
+                    return new byte[]{1};
+                }
                 throw new AssertionError("No UI action or request replay is allowed during a traffic observation: " + method.getName());
             });
             return new UiActions(engine, events::add, budget);

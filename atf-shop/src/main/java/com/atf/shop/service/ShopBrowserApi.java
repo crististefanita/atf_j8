@@ -12,7 +12,10 @@ public final class ShopBrowserApi {
 
     public ShopBrowserApi(UiActions ui) { this(ui, false); }
 
-    public ShopBrowserApi(UiActions ui, boolean includeCaptureDiagnostics) { this.ui = ui; this.includeCaptureDiagnostics = includeCaptureDiagnostics; }
+    public ShopBrowserApi(UiActions ui, boolean includeCaptureDiagnostics) {
+        this.ui = ui;
+        this.includeCaptureDiagnostics = includeCaptureDiagnostics;
+    }
 
     public NetworkExchange await(long after, Predicate<NetworkExchange> matching, String description) {
         try {
@@ -20,7 +23,9 @@ public final class ShopBrowserApi {
                     rows -> rows.stream().anyMatch(matching));
             return values.stream().filter(matching).reduce((first, last) -> last).orElseThrow();
         } catch (AssertionError failedWait) {
-            if (includeCaptureDiagnostics) captureDiagnostics(after, failedWait);
+            if (includeCaptureDiagnostics) {
+                captureDiagnostics(after, failedWait);
+            }
             throw failedWait;
         }
     }
@@ -28,9 +33,11 @@ public final class ShopBrowserApi {
     private void captureDiagnostics(long after, AssertionError failedWait) {
         try {
             var diagnostics = ui.trafficDiagnosticsSince(after);
-            if (!diagnostics.isEmpty()) failedWait.addSuppressed(new IllegalStateException("Passive capture source diagnostics: "
-                    + diagnostics.stream().map(row -> row.method() + "/" + row.reason()).distinct().limit(8)
-                    .collect(java.util.stream.Collectors.joining(", "))));
+            if (!diagnostics.isEmpty()) {
+                failedWait.addSuppressed(new IllegalStateException("Passive capture source diagnostics: "
+                        + diagnostics.stream().map(row -> row.method() + "/" + row.reason()).distinct().limit(8)
+                        .collect(java.util.stream.Collectors.joining(", "))));
+            }
         } catch (RuntimeException | AssertionError unavailable) {
             failedWait.addSuppressed(new IllegalStateException("Passive capture source diagnostics unavailable"));
         }
@@ -39,7 +46,9 @@ public final class ShopBrowserApi {
     public NetworkExchange singleMutation(long after, Predicate<NetworkExchange> matching, String description) {
         NetworkExchange value = await(after, matching, description);
         long count = ui.trafficSince(after).stream().filter(matching).count();
-        if (count != 1) throw new AssertionError(description + ": expected one observed mutation, found " + count + "; the action is not replayed");
+        if (count != 1) {
+            throw new AssertionError(description + ": expected one observed mutation, found " + count + "; the action is not replayed");
+        }
         return value;
     }
 
