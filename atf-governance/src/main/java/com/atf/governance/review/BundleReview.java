@@ -3,13 +3,15 @@ package com.atf.governance.review;
 import com.atf.api.JsonEvidence;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.atf.reporting.ReportEvidenceReview;
-import atf.governance.xml.XmlDocuments;
+import atf.governance.reports.NativeTestReports;
+import atf.governance.reports.NativeXmlReports;
 import atf.governance.evidence.CanonicalFiles;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 /** Fail-closed evidence admission. Semantic quality remains an explicitly cited advisory judgment. */
 public final class BundleReview {
@@ -193,28 +195,45 @@ public final class BundleReview {
             add(findings, "RAG-HTML", item.path("html").asText(), finding);
         if (!audit.path("engine").asText().equals(engine) || audit.path("cases").size() != 1)
             add(findings, "RAG-AUDIT", engine, "Match the recorded engine and single original invocation.");
-        var suite = XmlDocuments.parse(EvidenceFiles.resolve(bundle, item.path("nativeXml").asText()),
-                XmlDocuments.DtdPolicy.REJECT).getDocumentElement();
-        var properties = suite.getElementsByTagName("property"); var nativeEngines = new ArrayList<String>();
-        for (int i = 0; i < properties.getLength(); i++) {
-            var property = (org.w3c.dom.Element)properties.item(i);
-            if (property.getAttribute("name").equals("ui.engine")) nativeEngines.add(property.getAttribute("value"));
-        }
-        if (!nativeEngines.equals(List.of(engine))) add(findings, "RAG-NATIVE-ENGINE", engine,
-                "Match the native ui.engine property exactly once; a rewritten audit label cannot prove the other engine.");
-        for (String outcome : List.of("failures", "errors", "skipped")) if (!suite.getAttribute(outcome).equals("0"))
-            add(findings, "RAG-NATIVE", engine, "Preserve the unsuccessful run; qualify a new complete run before admission.");
-        var cases = suite.getElementsByTagName("testcase");
-        if (cases.getLength() != 1 || !suite.getAttribute("tests").equals("1")) {
-            add(findings, "RAG-NATIVE", engine, "Retain exactly one named native method per invocation bundle."); return;
-        }
-        var test = (org.w3c.dom.Element)cases.item(0); String method = test.getAttribute("classname") + '#' + test.getAttribute("name");
+        String relative = item.path("nativeXml").asText();
+        String method = item.path("testClass").asText() + '#' + item.path("method").asText();
+        if (!inspectNativeReport(EvidenceFiles.resolve(bundle, relative), relative, engine, method, findings)) return;
         var observed = audit.path("cases").path(0);
-        if (!methods.add(method) || !method.equals(item.path("testClass").asText() + '#' + item.path("method").asText())
-                || !method.endsWith('.' + observed.path("testClass").asText() + '#' + observed.path("method").asText())
+        if (!methods.add(method) || !method.endsWith('.' + observed.path("testClass").asText() + '#' + observed.path("method").asText())
                 || !observed.path("outcome").asText().equals("PASS"))
             add(findings, "RAG-IDENTITY", method, "Match native class/method, engine and terminal audit outcome without duplicate selections.");
         if (observed.path("events").isEmpty()) add(findings, "RAG-EMPTY", method, "Retain source-authored business comparisons, not only a green runner result.");
+    }
+
+    private static boolean inspectNativeReport(Path file, String relative, String engine, String identity,
+                                               List<Finding> findings) throws Exception {
+        try {
+            var result = NativeTestReports.read(file, Set.of(identity));
+            var suite = NativeXmlReports.root(file, "testsuite");
+            var nativeEngines = new ArrayList<String>();
+            for (var properties : NativeXmlReports.children(suite, "properties")) {
+                for (var property : NativeXmlReports.children(properties, "property")) {
+                    if (property.getAttribute("name").equals("ui.engine")) nativeEngines.add(property.getAttribute("value"));
+                }
+            }
+            if (!nativeEngines.equals(List.of(engine)))
+                add(findings, "RAG-NATIVE-ENGINE", relative,
+                        "Match ui.engine exactly once in the original suite properties for " + engine + ".");
+
+            if (!suite.getAttribute("tests").equals("1")) {
+                add(findings, "RAG-NATIVE", relative, "Retain exactly one named native method per invocation bundle.");
+                return false;
+            }
+            boolean zeroCounters = List.of("failures", "errors", "skipped").stream()
+                    .allMatch(attribute -> suite.getAttribute(attribute).equals("0"));
+            if (!result.get("status").equals("PASSED") || !zeroCounters)
+                add(findings, "RAG-NATIVE", relative, "Preserve the unsuccessful run; qualify a new complete run before admission.");
+            return true;
+        } catch (NativeXmlReports.InvalidReport invalid) {
+            String rule = invalid.code().equals("REPORT-XML") ? "RAG-EVIDENCE-INVALID" : "RAG-NATIVE";
+            add(findings, rule, relative, "Restore the original native XML for " + identity + ". " + invalid.getMessage());
+            return false;
+        }
     }
 
     static JsonNode invocationAudit(JsonNode audit, JsonNode invocation) {

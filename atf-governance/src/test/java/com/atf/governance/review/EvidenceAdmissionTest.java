@@ -118,6 +118,33 @@ public final class EvidenceAdmissionTest {
         Assertions.assertEquals("PASS", admitted.status(), admitted.findings().toString());
         String path = engines.get(0).path("invocations").path(0).path("nativeXml").asText();
         String original = Files.readString(root.resolve("bundle/" + path));
+        for (String outcome : List.of("failure", "error", "skipped")) {
+            String contradictory = original.replace("/></testsuite>", "><" + outcome + "/></testcase></testsuite>");
+            hashes.put(path, EvidenceFiles.digest(write("bundle/" + path, contradictory)));
+            write("bundle/release.json", manifest.toString());
+            var rejected = BundleReview.review(root, root.resolve("bundle"), false);
+            Assertions.assertEquals("BLOCKED", rejected.status(),
+                    "RAG-NATIVE: Repair hint: reconcile testcase outcome markers even when suite counters report zero.");
+            Assertions.assertTrue(rejected.findings().stream().anyMatch(row -> row.rule().equals("RAG-NATIVE")
+                            && row.path().equals(path) && row.hint().contains("REPORT-NATIVE-TESTS")),
+                    () -> "Repair hint: identify the native file and keep the shared reader's diagnostic: " + rejected.findings());
+        }
+        String failed = original.replace("failures='0'", "failures='1'")
+                .replace("/></testsuite>", "><failure/></testcase></testsuite>");
+        hashes.put(path, EvidenceFiles.digest(write("bundle/" + path, failed)));
+        write("bundle/release.json", manifest.toString());
+        var unsuccessful = BundleReview.review(root, root.resolve("bundle"), false);
+        Assertions.assertEquals("BLOCKED", unsuccessful.status(), "Repair hint: a consistent native failure still blocks admission.");
+        Assertions.assertTrue(unsuccessful.findings().stream()
+                .anyMatch(row -> row.rule().equals("RAG-NATIVE") && row.path().equals(path)));
+        String misplaced = original.replace("<properties>", "<system-out><properties>")
+                .replace("</properties>", "</properties></system-out>");
+        hashes.put(path, EvidenceFiles.digest(write("bundle/" + path, misplaced)));
+        write("bundle/release.json", manifest.toString());
+        var wrongOwner = BundleReview.review(root, root.resolve("bundle"), false);
+        Assertions.assertEquals("BLOCKED", wrongOwner.status(), "Repair hint: read ui.engine only from suite properties.");
+        Assertions.assertTrue(wrongOwner.findings().stream()
+                .anyMatch(row -> row.rule().equals("RAG-NATIVE-ENGINE") && row.path().equals(path)));
         hashes.put(path, EvidenceFiles.digest(write("bundle/" + path, original.replace("value='playwright'", "value='selenium'")))); write("bundle/release.json", manifest.toString());
         Assertions.assertTrue(BundleReview.review(root, root.resolve("bundle"), false).findings().stream().anyMatch(row -> row.rule().equals("RAG-NATIVE-ENGINE")));
         hashes.put(path, EvidenceFiles.digest(write("bundle/" + path, original)));

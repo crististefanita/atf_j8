@@ -6,6 +6,8 @@ import atf.governance.ProjectScope;
 import atf.governance.publication.PublishedLibrary;
 import atf.governance.markdown.MarkdownChecks;
 import atf.governance.markdown.MarkdownSource;
+import atf.governance.reports.NativeTestReports;
+import atf.governance.reports.NativeXmlReports;
 import com.atf.core.RunConfiguration;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -30,7 +32,11 @@ public final class SharedGovernanceAdoptionTest {
         Assertions.assertEquals(ConsumerGovernancePolicy.PUBLICATION_SCHEMA, role.path("policySchema").asInt());
         Assertions.assertFalse(role.path("sourceIncluded").asBoolean(true));
         Assertions.assertFalse(role.path("provisional").asBoolean(), "GOV-PUBLICATION: Repair hint: seal the source-bound qualification before declaring final consumer acceptance.");
-        var accepted = PublishedLibrary.verify(root, descriptor(role), LibraryIdentity.loaded(MarkdownSource.class));
+        var loaded = LibraryIdentity.loaded(MarkdownSource.class);
+        for (Class<?> reader : List.of(NativeTestReports.class, NativeXmlReports.class))
+            Assertions.assertEquals(loaded, LibraryIdentity.loaded(reader),
+                    "GOV-PUBLICATION: Repair hint: load the native XML readers from the same declared Governance Kit JAR.");
+        var accepted = PublishedLibrary.verify(root, descriptor(role), loaded);
         Assertions.assertEquals(role.path("coordinate").asText(), accepted.coordinate());
         Assertions.assertEquals(1, role.path("dependencies").size());
         var lexical = role.path("dependencies").get(0);

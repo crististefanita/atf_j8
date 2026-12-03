@@ -9,6 +9,7 @@ The shared library separates mechanism from policy: maintain an algorithm fix on
 | Documentation | Structure, style, prose, diagrams and links | Language, inventory and approved exceptions |
 | Sources | Lexical models and structural facts | Module graph and application rules |
 | Acceptance | Required inputs and actionable diagnostics | JUnit wrappers and suite selection |
+| Native XML | Test identities, counters and outcome markers | Engine property and correlation with the audit |
 | Distribution | Identified JAR/POM and versioned guide | Integration and loaded-binary verification |
 
 The active publication is `atf.api:atf-governance-kit:1.0.0-g3` with neutral `atf.api:atf-core:1.0.0-c6`. Recorded historical evidence keeps its original versions and hashes.
@@ -39,6 +40,9 @@ flowchart LR
 
 - The [project POM](../pom.xml) declares bootstrap and delivered versions.
 - The [integration guide](../lib/README.Governance.md) separates shared mechanisms from local ownership.
+- The [shared native reader](https://github.com/crististefanita/atf_j0/blob/efb945f81e8703c3b957bdcb1720464aa6b5f106/atf-governance-kit/src/main/java/atf/governance/reports/NativeTestReports.java) reconciles Surefire identities, counters and outcomes.
+- The [consumer adoption example](https://github.com/crististefanita/atf_j1/blob/5e9b60b6ca303a7b551886e68de8d2816608954b/atf-tests/src/test/java/atf/api/tests/governance/library/GovernanceLibraryAdoptionTest.java#L32) exercises a shared rule with an invalid input and its repair.
+- The [local admission test](../atf-governance/src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java) applies that pattern to native reports and engine ownership.
 
 </details>
 
