@@ -20,11 +20,17 @@ final class CatalogStage {
     private final boolean api;
 
     CatalogStage(UiActions ui, ShopEvidence evidence, ShopSettings settings, boolean api) {
-        this.ui = ui; this.evidence = evidence; this.settings = settings; this.api = api;
+        this.ui = ui;
+        this.evidence = evidence;
+        this.settings = settings;
+        this.api = api;
     }
 
     PreparedProduct prepare(URI baseUrl) {
-        ui.open(baseUrl); home(); filters(); grid();
+        ui.open(baseUrl);
+        home();
+        filters();
+        grid();
         long searchFence = ui.trafficMarker();
         ui.fill("Search configured product", ShopControl.SEARCH.selector(), settings.product());
         ui.click("Submit product search", ShopControl.SEARCH_SUBMIT.selector());
@@ -33,7 +39,8 @@ final class CatalogStage {
                 && row.url().getPath().equals("/products/search"), "catalog search");
         String selector = selectedProduct(settings.product());
         var selected = ui.await("Configured product appears", selector, () -> ui.observe(selector), state -> state.visible());
-        String path = selected.href(); String id = path.substring(path.lastIndexOf('/') + 1);
+        String path = selected.href();
+        String id = path.substring(path.lastIndexOf('/') + 1);
         long detailFence = ui.trafficMarker();
         ui.click("Open configured product", selector);
         var product = ui.await("Product identity settles", ShopControl.PRODUCT_NAME.selector(), () -> ui.observe(ShopControl.PRODUCT_NAME.selector()), state -> state.visible() && state.text().equals(settings.product()));
