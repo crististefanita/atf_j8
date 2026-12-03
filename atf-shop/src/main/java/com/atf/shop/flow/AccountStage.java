@@ -18,12 +18,14 @@ final class AccountStage {
     private final ShopSettings settings;
     private final ShopEvidence evidence;
     private final URI base;
+    private boolean includeCaptureDiagnostics;
 
     AccountStage(UiActions ui, ShopSettings settings, ShopEvidence evidence, URI base) {
         this.ui = ui; this.settings = settings; this.evidence = evidence; this.base = base;
     }
 
     void prepare(ShopScenario scenario) {
+        includeCaptureDiagnostics = scenario.api();
         ShopCredentials account = scenario == ShopScenario.NEW_ACCOUNT ? ShopCredentials.synthetic() : ShopCredentials.load(settings.accountFile());
         if (scenario == ShopScenario.NEW_ACCOUNT) register(account);
         ui.open(base.resolve("/auth/login"));
@@ -33,7 +35,7 @@ final class AccountStage {
         ui.fill("Enter account password securely", ShopControl.LOGIN_PASSWORD.selector(), account.password());
         long fence = ui.trafficMarker();
         ui.click("Submit credentials once", ShopControl.LOGIN_SUBMIT.selector());
-        var login = new ShopBrowserApi(ui).singleMutation(fence, row -> ShopBrowserApi.route(row, "POST", "/users/login"), "account login");
+        var login = new ShopBrowserApi(ui, includeCaptureDiagnostics).singleMutation(fence, row -> ShopBrowserApi.route(row, "POST", "/users/login"), "account login");
         if (login.status() != 200) evidence.checkpoint("Customer sign-in is rejected", List.of(
                 Comparison.text("Account heading", "My account", ui.observe(ShopControl.ACCOUNT.selector()).text())), List.of(ShopApiRules.login(login)));
         transition(() -> ui.await("Account page is displayed", ShopControl.ACCOUNT.selector(), () -> ui.observe(ShopControl.ACCOUNT.selector()),
@@ -56,7 +58,7 @@ final class AccountStage {
         fill(ShopControl.REGISTER_STATE, settings.billing().state()); fill(ShopControl.REGISTER_PHONE, "2025550108");
         fill(ShopControl.REGISTER_EMAIL, account.email()); fill(ShopControl.REGISTER_PASSWORD, account.password());
         long fence = ui.trafficMarker(); ui.click("Submit registration once", ShopControl.REGISTER_SUBMIT.selector());
-        var registration = new ShopBrowserApi(ui).singleMutation(fence, row -> ShopBrowserApi.route(row, "POST", "/users/register"), "new account registration");
+        var registration = new ShopBrowserApi(ui, includeCaptureDiagnostics).singleMutation(fence, row -> ShopBrowserApi.route(row, "POST", "/users/register"), "new account registration");
         transition(() -> ui.expectPathPrefix("Registration returns to sign in", "/auth/login"), "Registration did not reach sign in", () -> {
             var state = ui.observe(ShopControl.LOGIN_SUBMIT.selector());
             return List.of(new Comparison("Sign-in form", "visible and enabled", "visible=" + state.visible() + "; enabled=" + state.enabled(), state.visible() && state.enabled()));

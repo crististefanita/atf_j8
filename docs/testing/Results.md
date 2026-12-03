@@ -45,11 +45,15 @@ flowchart LR
 |---|---|
 | Choose the scenario | Business intent and the named native method |
 | Read GIVEN and WHEN | Setup context and actions performed by this invocation |
+| Read a failed `await` | Named expectation, safely retained last observation, elapsed time and original cause |
 | Inspect THEN | Independent expectations, observed values and comparison verdicts |
-| Open evidence | Complete targets, captures and correlated API comparisons where applicable |
-| Check RESULT and cleanup | Terminal outcome and successful release without a suppressed cause |
+| Open evidence | Complete targets, captures, correlated API comparisons and explicit capture gaps where applicable |
+| Check RESULT and cleanup | Terminal outcome, owned release result and separate timing; cleanup cannot erase a body failure |
 
 One original Extent report groups the existing scenarios for each configured engine. This groups publication only: every invocation keeps its own browser, data, comparisons and terminal outcome. Both engines must support the same business propositions.
+
+
+Current acceptance requires lifecycle schema `2` and `releaseStatus: RELEASED` for every invocation. Older-schema receipts retain historical value only. Selenium gives quit transport an independent `30` second bound, then stops the owned driver service; containment never uses global process-name kills. These costs remain inside the unchanged release ceiling.
 
 ## Keep claims current
 

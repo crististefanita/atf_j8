@@ -11,6 +11,7 @@ import java.time.Duration;
 import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.TimeUnit;
+import java.util.function.Predicate;
 import java.util.function.Supplier;
 
 /** Observes once per comparison; reporting failure cannot turn a failed assertion into PASS. */
@@ -43,18 +44,53 @@ public final class UiActions {
 
     public List<NetworkExchange> trafficSince(long marker) { return engine.trafficSince(marker); }
 
-    public <T> T await(String title, String target, Supplier<T> observation, java.util.function.Predicate<T> ready) {
-        long started = System.nanoTime(); T actual;
-        do {
-            actual = observation.get();
-            if (ready.test(actual)) return actual;
-            long remaining = timeout.toNanos() - (System.nanoTime() - started);
-            if (remaining <= 0) break;
-            try { TimeUnit.NANOSECONDS.sleep(Math.min(remaining, TimeUnit.MILLISECONDS.toNanos(50))); }
-            catch (InterruptedException interrupted) { Thread.currentThread().interrupt(); throw new IllegalStateException("Observation interrupted", interrupted); }
-        } while (true);
-        var rejected = new AssertionError(title + ": required observation did not settle within the configured budget");
-        failure(title, target, started, rejected); throw rejected;
+    public List<com.atf.api.TrafficJournal.Diagnostic> trafficDiagnosticsSince(long marker) { return engine.trafficDiagnosticsSince(marker); }
+
+    public <T> T await(String title, String target, Supplier<T> observation, Predicate<T> ready) {
+        return await(title, target, "readiness condition is satisfied", observation, ready);
+    }
+
+    public <T> T await(String title, String target, String expected, Supplier<T> observation, Predicate<T> ready) {
+        Objects.requireNonNull(expected, "Readiness expectation");
+        long started = System.nanoTime();
+        long budget = timeout.toNanos();
+        String actual = "no observation returned";
+        try {
+            long remaining;
+            do {
+                T observed = observation.get();
+                actual = observationSummary(observed);
+                boolean satisfied = ready.test(observed);
+                remaining = budget - (System.nanoTime() - started);
+                if (satisfied && remaining >= 0) return observed;
+                if (remaining <= 0) break;
+                TimeUnit.NANOSECONDS.sleep(Math.min(remaining, TimeUnit.MILLISECONDS.toNanos(50)));
+            } while (System.nanoTime() - started < budget);
+            throw new AssertionError(title + ": required observation did not settle within the configured budget");
+        } catch (InterruptedException interrupted) {
+            Thread.currentThread().interrupt();
+            var failure = new IllegalStateException("Observation interrupted", interrupted);
+            observationFailed(title, target, expected, actual, started, failure);
+            throw failure;
+        } catch (RuntimeException | Error failure) {
+            observationFailed(title, target, expected, actual, started, failure);
+            throw failure;
+        }
+    }
+
+    private static String observationSummary(Object observed) {
+        if (observed instanceof ElementState state) return "matches=" + state.count() + ", visible=" + state.visible()
+                + ", enabled=" + state.enabled() + ", text present=" + (state.text() != null && !state.text().isBlank());
+        if (observed instanceof Boolean state) return "condition=" + state;
+        if (observed instanceof List<?> rows) return "observed entries=" + rows.size();
+        return observed == null ? "observation returned no value" : "observation returned a value";
+    }
+
+    private void observationFailed(String title, String target, String expected, String actual, long started, Throwable primary) {
+        long elapsed = System.nanoTime() - started;
+        var diagnosis = List.of(new Comparison("Readiness condition", expected,
+                actual + " · " + elapsed / 1_000_000 + " ms elapsed / " + timeout.toMillis() + " ms budget", false));
+        emit(new UiAuditEvent(UiAuditEvent.Kind.FAILURE, title, target, diagnosis, screenshot(primary), elapsed, primary), primary);
     }
 
     public void checkpoint(String title, String target, List<Comparison> comparisons, List<NetworkValidation> exchanges) {
@@ -79,17 +115,10 @@ public final class UiActions {
     }
 
     public void expectPathPrefix(String title, String prefix) {
-        long started = System.nanoTime(), budget = timeout.toNanos();
-        String actual;
-        do {
-            actual = engine.currentUrl().getPath();
-            if (actual.startsWith(prefix)) break;
-            long remaining = budget - (System.nanoTime() - started);
-            if (remaining <= 0) break;
-            try { TimeUnit.NANOSECONDS.sleep(Math.min(remaining, TimeUnit.MILLISECONDS.toNanos(50))); }
-            catch (InterruptedException failure) { Thread.currentThread().interrupt(); throw new IllegalStateException("Interrupted while observing page navigation", failure); }
-        } while (true);
-        validate(new Comparison(title, "path starts with " + prefix, actual, actual.startsWith(prefix)), "page URL", started);
+        long started = System.nanoTime();
+        String expected = "path starts with " + prefix;
+        String actual = await(title, "page URL", expected, () -> engine.currentUrl().getPath(), path -> path.startsWith(prefix));
+        validate(new Comparison(title, expected, actual, actual.startsWith(prefix)), "page URL", started);
     }
 
     private <T> T action(String title, String target, Supplier<T> operation) {

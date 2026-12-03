@@ -87,6 +87,37 @@ public final class ReportAdapterTest {
                 "UI-CLEANUP: Repair hint: publish completed resource release separately from business comparisons.");
     }
 
+    @Test public void observationFailureKeepsItsSafeActualAndCauseInOneNamedCheckpoint() throws Exception {
+        var run = new ReportRun(configuration(), "Observation component");
+        var report = run.openCase("ObservationProbe", "com.atf.component", "Observe purchase confirmation");
+        report.ready("Recording component port");
+        var cause = new IllegalStateException("private SDK message");
+        report.accept(new UiAuditEvent(UiAuditEvent.Kind.FAILURE, "Order and invoice are displayed", "#order", List.of(
+                new Comparison("Readiness condition", "Visible confirmation and invoice", "matches=0 · 20 ms elapsed / 20 ms budget", false)),
+                null, 20_000_000, cause));
+        Assertions.assertTrue(report.hasReportedFailure(cause));
+        Assertions.assertFalse(report.hasReportedFailure(new IllegalStateException("private SDK message")));
+        report.beginCleanup(Outcome.FAIL);
+        Assertions.assertEquals(Outcome.FAIL, report.finish(Outcome.FAIL));
+        run.close();
+
+        var document = org.jsoup.Jsoup.parse(Files.readString(run.path()));
+        var rows = document.select("#test-view table.helm-validation-table tbody > tr");
+        Assertions.assertEquals(2, rows.size());
+        Assertions.assertEquals(List.of("Readiness condition", "Visible confirmation and invoice", "matches=0 · 20 ms elapsed / 20 ms budget", "❌"),
+                rows.getFirst().select("td").eachText());
+        Assertions.assertEquals(IllegalStateException.class.getName(), rows.getLast().select("td").get(2).text());
+        Assertions.assertFalse(document.text().contains("private SDK message"));
+
+        var mapper = new com.fasterxml.jackson.databind.ObjectMapper();
+        var original = mapper.readTree(run.path().resolveSibling("audit.json").toFile());
+        rows.getFirst().select("td").get(2).text("changed observation");
+        var altered = run.path().resolveSibling("altered-diagnostic.html");
+        Files.writeString(altered, document.outerHtml());
+        Assertions.assertTrue(ReportEvidenceReview.inspect(altered, original).stream().anyMatch(finding -> finding.contains("REPORT-VALUES")),
+                "REPORT-VALUES: Repair hint: match the failed observation to its original audit cell.");
+    }
+
     @Test public void theLibraryPreviewRemainsBoundedAndAnEmptyUiTestCannotPass() throws Exception {
         Path root = RunConfiguration.findRoot();
         Path yaml = root.resolve("config/atf.yaml");

@@ -159,6 +159,8 @@ public final class BundleReview {
         if (!hashes.has(lifecycle)) { add(findings, "RAG-LIFECYCLE", lifecycle, "Bind the original monotonic lifecycle receipt."); return; }
         var audit = JsonEvidence.read(Files.readString(EvidenceFiles.resolve(bundle, audits.iterator().next())));
         var timings = JsonEvidence.read(Files.readString(EvidenceFiles.resolve(bundle, lifecycle)));
+        if (!timings.path("schemaVersion").isIntegralNumber() || timings.path("schemaVersion").asInt() != 2)
+            add(findings, "RAG-LIFECYCLE", lifecycle, "Restore the current schema 2 receipt with a RELEASED outcome for each original invocation.");
         for (String finding : SelectionEvidenceRules.inspect(audit, timings, contract.scenarios().keySet()))
             add(findings, "RAG-ENGINE-REPORT", lifecycle, finding);
     }

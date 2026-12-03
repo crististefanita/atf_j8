@@ -27,6 +27,9 @@ public final class SelectionEvidenceRules {
         var measuredOrder = new ArrayList<String>();
         if (!timings.path("engine").equals(audit.path("engine")) || !timings.path("clock").asText().equals("System.nanoTime"))
             findings.add("Lifecycle engine or monotonic clock is missing");
+        var schemaVersion = timings.path("schemaVersion");
+        int schema = schemaVersion.isMissingNode() ? 1 : schemaVersion.isIntegralNumber() ? schemaVersion.intValue() : 0;
+        if (schema != 1 && schema != 2) findings.add("Unsupported lifecycle schema");
         for (var invocation : timings.path("invocations")) {
             String identity = invocation.path("identity").asText();
             if (!measured.add(identity)) findings.add("Duplicate lifecycle identity");
@@ -37,6 +40,8 @@ public final class SelectionEvidenceRules {
             // Preparation can contain multiple application operations; it is measured separately from startup.
             bounded(invocation, "prepareMillis", Double.MAX_VALUE, findings);
             bounded(invocation, "releaseMillis", 90_000, findings);
+            if ((schema == 2 || invocation.has("releaseStatus")) && !invocation.path("releaseStatus").asText().equals("RELEASED"))
+                findings.add("releaseStatus must establish owned browser release for " + identity);
         }
         if (!measured.equals(identities)) findings.add("Lifecycle selection differs from native contract");
         if (!measuredOrder.equals(originalOrder)) findings.add("Lifecycle order differs from original audit case order");

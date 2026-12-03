@@ -83,8 +83,16 @@ public final class ReportEvidenceReview {
             String image = event.path("screenshotSha256").asText(); if (!image.isBlank()) expectedImages.add(image);
             if (event.path("kind").asText().equals("FAILURE")) {
                 if (index >= groups.size()) { findings.add("REPORT-FAILURE: Repair hint: preserve the original diagnostic group."); continue; }
-                var group = groups.get(index++); var cells = group.select("table.helm-validation-table > tbody > tr > td");
-                String type = event.path("failureType").asText(); type = type.substring(type.lastIndexOf('.') + 1);
+                var group = groups.get(index++);
+                String type = event.path("failureType").asText();
+                if (event.path("comparisons") instanceof com.fasterxml.jackson.databind.node.ArrayNode rows && !rows.isEmpty()) {
+                    var diagnostics = rows.deepCopy();
+                    diagnostics.addObject().put("name", "Failure cause").put("expected", "no failure").put("actual", type).put("passed", false);
+                    compare(group, diagnostics, "ui", event.path("title").asText(), findings);
+                    continue;
+                }
+                var cells = group.select("table.helm-validation-table > tbody > tr > td");
+                type = type.substring(type.lastIndexOf('.') + 1);
                 if (!checkpointOwns(group, "THEN " + event.path("title").asText()) || cells.size() != 4
                         || !cells.get(0).text().equals("Failure cause") || !cells.get(1).text().equals("no failure")
                         || !cells.get(2).text().contains(type) || !cells.get(3).text().equals("❌"))

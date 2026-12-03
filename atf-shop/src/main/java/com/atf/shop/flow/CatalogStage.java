@@ -29,7 +29,7 @@ final class CatalogStage {
         long searchFence = ui.trafficMarker();
         ui.fill("Search configured product", ShopControl.SEARCH.selector(), settings.product());
         ui.click("Submit product search", ShopControl.SEARCH_SUBMIT.selector());
-        var browserApi = new ShopBrowserApi(ui);
+        var browserApi = new ShopBrowserApi(ui, api);
         var search = browserApi.await(searchFence, row -> List.of("GET", "QUERY").contains(row.method())
                 && row.url().getPath().equals("/products/search"), "catalog search");
         String selector = selectedProduct(settings.product());

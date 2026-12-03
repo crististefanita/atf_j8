@@ -15,4 +15,8 @@ public record NetworkExchange(long sequence, String method, URI url, int status,
         if (url.getHost() == null || url.getUserInfo() != null || url.getFragment() != null)
             throw new IllegalArgumentException("Evidence URL must have a host without credentials or fragment");
     }
+
+    public boolean responseCaptured() { return !responseJson.contains("\"capture\":\"unavailable\""); }
+
+    public boolean requestCaptured() { return !requestJson.contains("\"capture\":\"unavailable\""); }
 }
