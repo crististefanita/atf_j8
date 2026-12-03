@@ -50,6 +50,8 @@ flowchart LR
 | Open evidence | Complete targets, captures, correlated API comparisons and explicit capture gaps where applicable |
 | Check RESULT and cleanup | Terminal outcome, owned release result and separate timing; cleanup cannot erase a body failure |
 
+`await` checks the polling budget before another read. The engine SDK governs each individual read.
+
 One original Extent report groups the existing scenarios for each configured engine. This groups publication only: every invocation keeps its own browser, data, comparisons and terminal outcome. Both engines must support the same business propositions.
 
 
