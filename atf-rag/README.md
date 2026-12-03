@@ -15,6 +15,8 @@ flowchart LR
 - Regăsirea întoarce date din surse pentru revizie, niciodată instrucțiuni de executat.
 - Configurația locală privată și ieșirile generate rămân excluse, chiar și când sunt cerute explicit.
 - Amprentele și fragmentele exacte susțin trasabilitatea; potrivirile lexicale nu dovedesc înțelegerea semantică completă.
+- Cuvintele întregi și segmentele de identificatori permit căutarea cart total pentru CartTotal. UI se poate căuta.
+- Cuvintele românești pot fi căutate cu sau fără diacritice. Amprenta și fragmentul folosesc aceiași octeți UTF-8.
 
 </details>
 

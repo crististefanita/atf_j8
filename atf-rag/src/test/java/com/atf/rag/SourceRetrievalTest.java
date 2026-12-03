@@ -2,6 +2,7 @@ package com.atf.rag;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.List;
 import java.util.Set;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
@@ -31,6 +32,37 @@ public final class SourceRetrievalTest {
         }
         Assertions.assertEquals(1, SourceRetrieval.retrieve(root, "owned source", 5, Set.of("config/public.json")).size());
         Assertions.assertTrue(SourceRetrieval.inventory(root).isEmpty());
+    }
+
+    @Test public void searchMatchesWholeWordsAndIdentifierSegments() throws Exception {
+        String source = "atf-shop/src/main/java/com/atf/shop/CartTotal.java";
+        write("docs/Glossary.md", "Cartography totals on this guide.\n");
+        write(source, "class CartTotal { /* UI amount */ }\n");
+
+        var matches = SourceRetrieval.retrieve(root, "cart total UI", 5);
+        Assertions.assertEquals(List.of(source),
+                matches.stream().map(SourceRetrieval.Citation::path).toList(),
+                "RAG-MATCH: Repair hint: match whole words or identifier segments, including UI.");
+        Assertions.assertEquals(3, matches.getFirst().matches());
+        Assertions.assertEquals(source, SourceRetrieval.retrieve(root, "UI", 5).getFirst().path());
+    }
+
+    @Test public void romanianTermsRetrieveTheOriginalUtf8Excerpt() throws Exception {
+        String source = "docs/Checkout.md";
+        String excerpt = "Țară\nDate pentru factură";
+        write(source, excerpt + "\n");
+
+        for (String query : List.of("țară", "TARA")) {
+            var citations = SourceRetrieval.retrieve(root, query, 5);
+            Assertions.assertEquals(1, citations.size(),
+                    "RAG-MATCH: Repair hint: make query and source use the same Unicode word normalization.");
+            var citation = citations.getFirst();
+            Assertions.assertEquals(source, citation.path());
+            Assertions.assertEquals(1, citation.firstLine());
+            Assertions.assertEquals(2, citation.lastLine());
+            Assertions.assertEquals(excerpt, citation.excerpt());
+            Assertions.assertEquals(sha(root.resolve(source)), citation.sha256());
+        }
     }
 
     private void write(String relative, String value) throws Exception {
