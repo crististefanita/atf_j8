@@ -12,7 +12,7 @@ The Governance Kit is consumed as a pinned JAR/POM with an explicit local profil
 | Inventory and native XML | Source owners, browser engine and report identity | [Evidence admission](../atf-governance/src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java) |
 | Publication identity | Loaded Governance Kit and Extent JAR/POM pairs | [Kit adoption](../atf-governance/src/test/java/com/atf/governance/SharedGovernanceAdoptionTest.java) · [Extent pair](../atf-governance/src/test/java/com/atf/governance/ProjectGovernanceTest.java) |
 
-The active publication is `atf.api:atf-governance-kit:1.0.0-g3` with neutral `atf.api:atf-core:1.0.0-c6`. Recorded historical evidence keeps its original versions and hashes.
+The active publication is `atf.api:atf-governance-kit:1.0.0-g6` with neutral `atf.api:atf-core:1.0.0-c6`. Recorded historical evidence keeps its original versions and hashes.
 
 ## Verification flow
 
@@ -59,6 +59,8 @@ Use the [producer feedback register](https://github.com/crististefanita/atf_j0/b
 
 Accept a new publication after producer qualification, loaded-binary verification and consumer tests. Recheck local policies on the current source, including the negative case and its repair.
 
+The evidence review reads each native suite once. The shared reader returns original counters, test outcomes and repeated properties. The local wrapper requires one engine label and checks the named scenario against its execution contract.
+
 ## Distribution and portability
 
 The JAR/POM pairs in `lib/` retain transitive dependencies. Maven bootstraps them from project-relative paths. Tests verify the origin and hash of the classes actually loaded.
@@ -67,7 +69,7 @@ For parallel consumer runs, use distinct owned Maven local repositories through 
 
 ## Verification and limits
 
-The producer qualified g3 with 128 native tests. The consumer discovery guard records three transferred cases and verifies the sealed source and producer report name.
+The producer qualified g6 with 137 native tests. The consumer discovery guard records three transferred cases and verifies the sealed source and producer report name.
 
 - The producer covers declaration forms, comments and annotation formatting. [Producer spacing tests](https://github.com/crististefanita/atf_j0/blob/efb945f81e8703c3b957bdcb1720464aa6b5f106/atf-governance-kit/src/test/java/atf/governance/jvm/JavaDeclarationSpacingTest.java)
 - The consumer checks the selected blank-line policy, file and line diagnostics, and a repaired input. [Consumer spacing tests](../atf-governance/src/test/java/com/atf/governance/JavaSeparationRulesTest.java)

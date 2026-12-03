@@ -8,7 +8,7 @@ import java.util.Set;
 public final class ConsumerGovernancePolicy {
     public static final List<String> MODULES = List.of("atf-core", "atf-api", "atf-ui", "atf-playwright", "atf-selenium",
             "atf-reporting", "atf-junit", "atf-shop", "atf-rag", "atf-governance");
-    public static final String GOVERNANCE_COORDINATE = "atf.api:atf-governance-kit:1.0.0-g3";
+    public static final String GOVERNANCE_COORDINATE = "atf.api:atf-governance-kit:1.0.0-g6";
     public static final String LEXICAL_COORDINATE = "atf.api:atf-core:1.0.0-c6";
     public static final int PUBLICATION_SCHEMA = 1;
     public static final Set<String> REQUIRED_DOCUMENT_RULES = Set.of("DOC-FENCE-LANGUAGE", "DOC-DISCLOSURE",
