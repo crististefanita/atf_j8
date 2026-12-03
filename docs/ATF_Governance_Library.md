@@ -80,6 +80,7 @@ Pentru analiza statică, păstrează XML-ul original, versiunea fixată a instru
 
 - Consideră verificarea eșuată dacă lipsesc fișiere, chiar când analizorul raportează zero constatări.
 - Rulează din nou testele de componentă ale modulului afectat. Păstrează rezultatele lor separat de dovada analizei statice.
+- Analizează constatările din profilul comun Checkstyle pe reguli și module înainte ca o regulă să devină obligatorie. [Profilul de calitate publicat](https://github.com/crististefanita/atf_j0/blob/c3a0986fdf98ea27303ec6061aa634d65503bd33/atf-governance-kit/toolkit/README.md#profiles-and-native-checks)
 
 Cititorul Node publicat opțional verifică independent identitățile Surefire și rezultatele numerice. Admiterea Java verifică apartenența directă la suită, forma exactă a contoarelor și dovada motorului. Consemnează versiunea instrumentului, domeniul și rezultatul verificării. [Contractul instrumentelor](https://github.com/crististefanita/atf_j0/blob/db44704c/atf-governance-kit/toolkit/README.md)
 
