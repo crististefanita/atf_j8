@@ -215,24 +215,28 @@ public final class BundleReview {
                                                List<Finding> findings) throws Exception {
         try {
             var suite = NativeTestReports.selected(file, Set.of(identity));
-            var nativeEngines = suite.properties().stream().filter(property -> property.name().equals("ui.engine"))
-                    .map(NativeTestDocument.Property::value).toList();
-            if (!nativeEngines.equals(List.of(engine)))
+            var stamp = new NativeTestDocument.Property("ui.engine", engine);
+            long stampCount = suite.allProperties().stream().filter(property -> property.name().equals(stamp.name())).count();
+            if (!suite.properties().contains(stamp) || stampCount != 1) {
                 add(findings, "RAG-NATIVE-ENGINE", relative,
                         "Match ui.engine exactly once in the original suite properties for " + engine + ".");
+            }
 
-            if (!suite.counterText().get("tests").equals("1")) {
-                add(findings, "RAG-NATIVE", relative, "Retain exactly one direct testcase and its original count per invocation bundle.");
+            var counters = suite.counterText();
+            if (!"1".equals(counters.get("tests"))) {
+                add(findings, "RAG-NATIVE", relative,
+                        "Retain exactly one original Surefire testcase and its tests='1' counter.");
                 return false;
             }
             boolean zeroCounters = List.of("failures", "errors", "skipped").stream()
-                    .allMatch(attribute -> suite.counterText().get(attribute).equals("0"));
-            if (!suite.passed() || !zeroCounters)
-                add(findings, "RAG-NATIVE", relative, "Preserve the unsuccessful run; qualify a new complete run before admission.");
+                    .allMatch(attribute -> "0".equals(counters.get(attribute)));
+            if (!suite.passed() || !zeroCounters) {
+                add(findings, "RAG-NATIVE", relative, "Preserve the unsuccessful run or noncanonical counters. Qualify an original complete run before admission.");
+            }
             return true;
         } catch (NativeXmlReports.InvalidReport invalid) {
             String rule = invalid.code().equals("REPORT-XML") ? "RAG-EVIDENCE-INVALID" : "RAG-NATIVE";
-            add(findings, rule, relative, "Restore the original native XML with one direct testcase for " + identity + ". " + invalid.getMessage());
+            add(findings, rule, relative, "Restore the original native XML for " + identity + ". " + invalid.getMessage());
             return false;
         }
     }
