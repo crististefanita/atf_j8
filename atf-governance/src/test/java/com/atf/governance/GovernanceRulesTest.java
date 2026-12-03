@@ -9,40 +9,17 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 public final class GovernanceRulesTest {
-    @Test public void runnerMemoryRefusalsRejectMissingOversizedAndOverriddenLimits() throws Exception {
-        String template = "<project><properties><atf.test.heap.max>512m</atf.test.heap.max></properties><build><pluginManagement><plugins>"
-                + "<plugin><artifactId>maven-surefire-plugin</artifactId><configuration><argLine>%s</argLine>"
-                + "<forkCount>%s</forkCount></configuration></plugin></plugins></pluginManagement></build></project>";
-        Assertions.assertTrue(MavenRules.runnerMemory(template.formatted("-Xmx${atf.test.heap.max}", "1")).isEmpty());
-        for (String[] row : new String[][]{{"", "1"}, {"-Xmx2048m", "1"}, {"-Xmx512m -Xmx4096m", "1"},
-                {"-Xmx512m", "2"}, {"-Xmx0m", "1"}}) {
-            var findings = MavenRules.runnerMemory(template.formatted(row[0], row[1]));
-            Assertions.assertTrue(findings.stream().anyMatch(f -> f.rule().equals("JUNIT-MEMORY")
-                    && f.path().equals("pom.xml") && !f.hint().isBlank()));
-        }
-    }
-
     @Test public void runnerAndImportBoundariesRejectRealDeclarationsAndAcceptTheirRepair() throws Exception {
         var oldRunner = BoundaryRules.inspect("atf-ui", "atf-ui/src/test/java/com/atf/ui/Probe.java",
                 "package com.atf.ui; import org.testng.annotations.Test; class Probe {}");
         Assertions.assertTrue(oldRunner.stream().anyMatch(row -> row.rule().equals("RUNNER-JUPITER")
                 && row.path().endsWith("Probe.java") && row.hint().contains("assertion order")));
-        var delayed = BoundaryRules.inspect("atf-ui", "Probe.java",
-                "package com.atf.ui;\n\nimport org.testng.annotations.Test;\nclass Probe {}");
-        Assertions.assertTrue(delayed.stream().anyMatch(row -> row.rule().equals("RUNNER-JUPITER") && row.observed().contains("line 3")));
         var misplaced = BoundaryRules.inspect("atf-ui", "atf-ui/src/main/java/com/atf/ui/Probe.java",
                 "package com.atf.ui; import org.junit.jupiter.api.Test; class Probe {}");
         Assertions.assertTrue(misplaced.stream().anyMatch(row -> row.rule().equals("RUNNER-OWNER")));
         var wildcard = BoundaryRules.inspect("atf-junit", "Probe.java",
                 "package com.atf.junit; import static org.junit.jupiter.api.Assertions.*; class Probe {}");
         Assertions.assertTrue(wildcard.stream().anyMatch(row -> row.rule().equals("IMPORT-EXPLICIT")));
-        String repeated = "package com.atf.ui; import java.util.List; import java.util.List; class Probe {}";
-        Assertions.assertTrue(BoundaryRules.inspect("atf-ui", "Probe.java", repeated).stream()
-                .anyMatch(row -> row.rule().equals("IMPORT-DUPLICATE") && row.path().equals("Probe.java") && !row.hint().isBlank()));
-        Assertions.assertTrue(BoundaryRules.inspect("atf-ui", "Probe.java",
-                repeated.replace("import java.util.List; import java.util.List;", "import java.util.List;")).isEmpty());
-        Assertions.assertTrue(BoundaryRules.inspect("atf-ui", "Probe.java",
-                "package com.atf.ui; /* import org.testng.annotations.Test; */ class Probe { String sample = \"org.testng.TestNG\"; }").isEmpty());
         Assertions.assertTrue(BoundaryRules.inspect("atf-junit", "Probe.java",
                 "package com.atf.junit; import org.junit.jupiter.api.extension.ExtendWith; class Probe {}").isEmpty());
     }

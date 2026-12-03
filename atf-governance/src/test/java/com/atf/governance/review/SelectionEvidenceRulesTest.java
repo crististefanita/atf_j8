@@ -1,6 +1,7 @@
 package com.atf.governance.review;
 
 import com.atf.api.JsonEvidence;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import java.util.List;
 import java.util.Set;
 import org.junit.jupiter.api.Assertions;
@@ -13,19 +14,24 @@ public final class SelectionEvidenceRulesTest {
 
     @Test public void aSharedReportCannotBorrowAnotherMethodsIdentityOrTiming() {
         Assertions.assertTrue(SelectionEvidenceRules.inspect(JsonEvidence.read(AUDIT), JsonEvidence.read(TIMES), EXPECTED).isEmpty());
-        for (String invalid : new String[]{TIMES.replace("p.Two", "p.One"), TIMES.replace("\"acquireMillis\":3", "\"acquireMillis\":60001"),
+        for (String invalid : new String[]{TIMES.replace("\"acquireMillis\":3", "\"acquireMillis\":60001"),
                 TIMES.replace("\"releaseMillis\":5", "\"releaseMillis\":-1"), TIMES.replace("\"prepareMillis\":4", "\"prepareMillis\":\"4\""),
                 TIMES.replace("playwright", "selenium"), TIMES.replace("System.nanoTime", "wall clock")})
             Assertions.assertFalse(SelectionEvidenceRules.inspect(JsonEvidence.read(AUDIT), JsonEvidence.read(invalid), EXPECTED).isEmpty());
-        Assertions.assertFalse(SelectionEvidenceRules.inspect(JsonEvidence.read(AUDIT.replace("Two", "One")), JsonEvidence.read(TIMES), EXPECTED).isEmpty());
+        var reordered = (ObjectNode) JsonEvidence.read(TIMES);
+        var invocations = reordered.withArray("invocations");
+        invocations.insert(0, invocations.remove(1));
+        Assertions.assertTrue(SelectionEvidenceRules.inspect(JsonEvidence.read(AUDIT), reordered, EXPECTED).stream()
+                .anyMatch(finding -> finding.startsWith("RAG-SELECTION-LIFECYCLE: Repair hint: Lifecycle order")
+                        && finding.contains("Owner: atf-junit.")));
         Assertions.assertTrue(SelectionEvidenceRules.inspect(JsonEvidence.read(AUDIT), JsonEvidence.read(TIMES), EXPECTED).isEmpty());
     }
 
     @Test public void onlyTheOriginalFirstInvocationReceivesTheMeasuredColdAcquisitionCeiling() {
         var audit = JsonEvidence.read(AUDIT);
         var timings = JsonEvidence.read(TIMES);
-        var first = (com.fasterxml.jackson.databind.node.ObjectNode) timings.path("invocations").get(0);
-        var second = (com.fasterxml.jackson.databind.node.ObjectNode) timings.path("invocations").get(1);
+        var first = (ObjectNode) timings.path("invocations").get(0);
+        var second = (ObjectNode) timings.path("invocations").get(1);
         first.put("acquireMillis", 80_000);
         Assertions.assertTrue(SelectionEvidenceRules.inspect(audit, timings, EXPECTED).isEmpty(), "Measured process-cold acquisition has a separate scoped ceiling.");
         second.put("acquireMillis", 80_000);
@@ -40,20 +46,6 @@ public final class SelectionEvidenceRulesTest {
         Assertions.assertFalse(SelectionEvidenceRules.inspect(audit, timings, EXPECTED).isEmpty());
         first.put("acquireMillis", 90_000);
         Assertions.assertTrue(SelectionEvidenceRules.inspect(audit, timings, EXPECTED).isEmpty());
-    }
-
-    @Test public void reorderedLifecycleRecordsCannotBorrowTheProcessColdPosition() {
-        var audit = JsonEvidence.read(AUDIT);
-        var timings = JsonEvidence.read(TIMES);
-        var invocations = (com.fasterxml.jackson.databind.node.ArrayNode) timings.path("invocations");
-        var first = invocations.get(0).deepCopy(); var second = invocations.get(1).deepCopy();
-        invocations.set(0, second); invocations.set(1, first);
-        Assertions.assertTrue(SelectionEvidenceRules.inspect(audit, timings, EXPECTED).stream().anyMatch(finding -> finding.contains("original audit case order")),
-                "Exact set coverage cannot establish which invocation was process-cold.");
-        invocations.set(0, first); invocations.set(1, second);
-        Assertions.assertTrue(SelectionEvidenceRules.inspect(audit, timings, EXPECTED).isEmpty());
-        Assertions.assertTrue(SelectionEvidenceRules.inspect(JsonEvidence.read(AUDIT.replace("\"One\"", "\"p.One\"").replace("\"Two\"", "\"p.Two\"")), timings, EXPECTED).isEmpty(),
-                "Order reconciliation normalizes qualified lifecycle identities to the audit's local class and method.");
     }
 
     @Test public void currentLifecycleReceiptsRequireSuccessForEachOwnedRelease() {

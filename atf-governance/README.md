@@ -51,6 +51,8 @@ Autoverificarea raportului rămâne în atf-reporting deoarece ReportRun o apele
 | Testare | Legături vizibile către strategie și acoperirea auditului pe ambele motoare în [regulile de testare](src/main/java/com/atf/governance/documentation/TestingDocumentationRules.java) |
 | Dovezi | Rădăcinile Java și SPI obligatorii în [profilul responsabililor surselor](src/main/java/com/atf/governance/evidence/SourceOwnerProfile.java) |
 
+Pentru fiecare politică, păstrează proba locală minimă care verifică regula publicată și indică o remediere concretă. Producătorul califică situațiile generice de parsare și validare. [Inventarul de transfer](src/test/resources/governance/producer-owned-tests.tsv) arată unde rulează aceste cazuri.
+
 Biblioteca admite fiecare set obligatoriu de surse Java și analizează inventarul într-un singur lot. Testele proiectului resping seturile de surse lipsă, goale sau redirecționate. Testul de aliniere Shop citește declarațiile executabile și verifică punctele de intrare contractate, titlurile de business și sursa comună celor două motoare.
 
 Verificarea documentației, auditul edițiilor pereche și validarea dovezii folosesc același inventar Markdown. Dovezile curente validează responsabilii obligatorii ai surselor, iar verificarea istorică folosește intrările consemnate la captură.

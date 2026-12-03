@@ -24,8 +24,12 @@ import org.junit.jupiter.api.io.TempDir;
 
 public final class ProjectGovernanceTest {
     @Test public void selectedRunnerPolicyActuallyBoundsTheNativeFork() throws Exception {
-        var findings = MavenRules.runnerMemory(Files.readString(RunConfiguration.findRoot().resolve("pom.xml")));
+        String pom = Files.readString(RunConfiguration.findRoot().resolve("pom.xml"));
+        var findings = MavenRules.runnerMemory(pom);
         Assertions.assertTrue(findings.isEmpty(), findings.toString());
+        var competingFork = MavenRules.runnerMemory(pom.replace("<forkCount>1</forkCount>", "<forkCount>2</forkCount>"));
+        Assertions.assertTrue(competingFork.stream().anyMatch(finding -> finding.rule().equals("JUNIT-MEMORY")
+                && finding.path().equals("pom.xml") && finding.hint().contains("forkCount 1")), competingFork::toString);
         Assertions.assertTrue(Runtime.getRuntime().maxMemory() <= 512L * 1024 * 1024,
                 "JUNIT-MEMORY: Repair hint: run this gate in the configured bounded Surefire fork, not an unbounded JVM.");
     }

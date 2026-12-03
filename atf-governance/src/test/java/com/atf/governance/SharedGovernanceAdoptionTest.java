@@ -9,8 +9,11 @@ import atf.governance.documentation.profiled.TechnologyOverviewRules;
 import atf.governance.documentation.profiled.TextIdentityRules;
 import atf.governance.evidence.CanonicalFiles;
 import atf.governance.evidence.CohortRules;
+import atf.governance.evidence.OrderedExecutionEvidence;
+import atf.governance.evidence.SourceCitations;
 import atf.governance.jvm.JavaDeclarationSpacing;
 import atf.governance.jvm.JavaSourceContext;
+import atf.governance.jvm.JavaSourceRules;
 import atf.governance.jvm.JavaTestDeclarations;
 import atf.governance.jvm.layers.JavaLayerRules;
 import atf.governance.jvm.tests.ReviewedTestMethods;
@@ -28,13 +31,15 @@ import atf.governance.sources.SourceRoot;
 import com.atf.core.RunConfiguration;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.jar.JarFile;
-import java.util.stream.StreamSupport;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -45,15 +50,7 @@ import org.junit.platform.launcher.core.LauncherFactory;
 
 /** Consumer qualification executes the physical publication and preserves native wrapper discovery. */
 public final class SharedGovernanceAdoptionTest {
-    private static final String CONSUMER_SPACING_CASE = "com.atf.governance.JavaSeparationRulesTest#";
-    private static final String PRODUCER_SPACING_TEST = "atf.governance.jvm.JavaDeclarationSpacingTest";
-    private static final Map<String, String> PRODUCER_OWNED_SPACING_CASES = Map.of(
-            CONSUMER_SPACING_CASE + "commentOnlyLinesAndBlankLinesInsideCommentsCannotSupplySeparation",
-            PRODUCER_SPACING_TEST + "#commentInternalBlanksAndAnnotationFormattingCannotSatisfyEitherPolicy",
-            CONSUMER_SPACING_CASE + "annotationsBelongToTheirMethodAndCannotDonateInternalBlankLines",
-            PRODUCER_SPACING_TEST + "#commentInternalBlanksAndAnnotationFormattingCannotSatisfyEitherPolicy",
-            CONSUMER_SPACING_CASE + "bodylessInterfaceMethodsRecordsAndAnonymousTypesKeepTheirOwnBoundaries",
-            PRODUCER_SPACING_TEST + "#actualMethodsConstructorsAndNestedTypesKeepTheirOwnAdjacency");
+    private static final String TRANSFERRED_TESTS = "/governance/producer-owned-tests.tsv";
 
     @Test public void actualLoadedGovernancePairMatchesItsRecordedRoleAndHash() throws Exception {
         Path root = RunConfiguration.findRoot();
@@ -65,15 +62,16 @@ public final class SharedGovernanceAdoptionTest {
         var loaded = LibraryIdentity.loaded(MarkdownSource.class);
         for (Class<?> mechanism : List.of(DocumentationLocalLinks.class, FeedbackTableRules.class,
                 TechnologyOverviewRules.class, TextIdentityRules.class, MarkdownCodeSpans.class,
-                CanonicalFiles.class, CohortRules.class, SourceRoot.class, SourceInventory.class, JavaDeclarationSpacing.class,
-                JavaSourceContext.class, JavaTestDeclarations.class, JavaLayerRules.class, ReviewedTestMethods.class,
+                CanonicalFiles.class, CohortRules.class, OrderedExecutionEvidence.class, SourceCitations.class,
+                SourceRoot.class, SourceInventory.class, JavaDeclarationSpacing.class, JavaSourceContext.class,
+                JavaSourceRules.class, JavaTestDeclarations.class, JavaLayerRules.class, ReviewedTestMethods.class,
                 MavenProject.class,
                 LegacyImplementationRules.class, NativeAnalyzerReports.class, NativeTestReports.class, NativeTestDocument.class, NativeXmlReports.class))
             Assertions.assertEquals(loaded, LibraryIdentity.loaded(mechanism),
                     "GOV-PUBLICATION: Repair hint: load " + mechanism.getName() + " from the declared Governance Kit JAR.");
         var accepted = PublishedLibrary.verify(root, descriptor(role), loaded);
         Assertions.assertEquals(role.path("coordinate").asText(), accepted.coordinate());
-        requireProducerSpacingQualification(role);
+        requireProducerQualification(role, transferredTests());
         Assertions.assertEquals(1, role.path("dependencies").size());
         var lexical = role.path("dependencies").get(0);
         Assertions.assertEquals(ConsumerGovernancePolicy.LEXICAL_COORDINATE, lexical.path("coordinate").asText());
@@ -152,7 +150,7 @@ public final class SharedGovernanceAdoptionTest {
         Set<String> expected;
         try (var source = getClass().getResourceAsStream("/governance/native-identities.txt")) {
             Assertions.assertNotNull(source);
-            expected = Set.copyOf(new String(source.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8).lines().toList());
+            expected = Set.copyOf(new String(source.readAllBytes(), StandardCharsets.UTF_8).lines().toList());
         }
         Assertions.assertEquals(78, expected.size(), "GOV-NATIVE-BASELINE: Repair hint: retain the original independent identities.");
         // Preserve the published baseline and make the reviewed catalog-boundary renames explicit.
@@ -170,39 +168,67 @@ public final class SharedGovernanceAdoptionTest {
         for (var root : plan.getRoots()) for (var test : plan.getDescendants(root)) if (test.isTest())
             test.getSource().filter(MethodSource.class::isInstance).map(MethodSource.class::cast)
                     .ifPresent(method -> discovered.add(method.getClassName() + '#' + method.getMethodName()));
-        requireConsumerDiscovery(expected, discovered);
+        var transferred = transferredTests().keySet();
+        var copied = new HashSet<>(transferred);
+        copied.retainAll(discovered);
+        Assertions.assertTrue(copied.isEmpty(),
+                () -> "GOV-NATIVE-MIGRATION: remove duplicated producer-owned cases " + copied);
+        requireConsumerDiscovery(expected, discovered, transferred);
         try (var source = getClass().getResourceAsStream("/governance/native-identities-3011fbc.txt")) {
             Assertions.assertNotNull(source, "GOV-NATIVE-BASELINE: retain the actual independent pre-migration discovery inventory.");
-            var actualBaseline = new String(source.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8).lines().toList();
+            var actualBaseline = new String(source.readAllBytes(), StandardCharsets.UTF_8).lines().toList();
             Assertions.assertEquals(109, actualBaseline.size());
-            requireConsumerDiscovery(Set.copyOf(actualBaseline), discovered);
+            requireConsumerDiscovery(Set.copyOf(actualBaseline), discovered, transferred);
         }
     }
 
-    private static void requireConsumerDiscovery(Set<String> baseline, Set<String> discovered) {
-        Assertions.assertTrue(baseline.containsAll(PRODUCER_OWNED_SPACING_CASES.keySet()),
-                "GOV-NATIVE-MIGRATION: retain the original inventory of the transferred spacing cases.");
-        var copied = new HashSet<>(PRODUCER_OWNED_SPACING_CASES.keySet());
-        copied.retainAll(discovered);
-        Assertions.assertTrue(copied.isEmpty(),
-                () -> "GOV-NATIVE-MIGRATION: remove duplicated producer spacing cases " + copied);
+    private static void requireConsumerDiscovery(Set<String> baseline, Set<String> discovered, Set<String> transferred) {
         var missing = new HashSet<>(baseline);
-        missing.removeAll(PRODUCER_OWNED_SPACING_CASES.keySet());
+        missing.removeAll(transferred);
         missing.removeAll(discovered);
         Assertions.assertTrue(missing.isEmpty(),
                 () -> "GOV-NATIVE-DISCOVERY: Repair hint: restore actual Jupiter discovery for " + missing);
     }
 
-    private static void requireProducerSpacingQualification(JsonNode role) {
-        String path = "src/test/java/" + PRODUCER_SPACING_TEST.replace('.', '/') + ".java";
-        String sha256 = "40daf9f0f27aa1e8b562c92a88dcf80f0ed4627ea8536f453610dddcbcd92b78";
-        boolean sealedTest = StreamSupport.stream(role.path("producerInputFiles").spliterator(), false).anyMatch(input ->
-                input.path("path").asText().equals(path) && input.path("sha256").asText().equals(sha256));
-        var reports = role.path("nativeQualification").path("reportFiles");
-        boolean qualifiedReport = StreamSupport.stream(reports.spliterator(), false)
-                .anyMatch(report -> report.asText().equals("TEST-" + PRODUCER_SPACING_TEST + ".xml"));
-        Assertions.assertTrue(sealedTest && qualifiedReport, () ->
-                "GOV-NATIVE-MIGRATION: recheck the sealed producer test and its qualified native report for "
-                        + PRODUCER_OWNED_SPACING_CASES);
+    private static Map<String, String> transferredTests() throws IOException {
+        var ownership = new LinkedHashMap<String, String>();
+        try (var source = SharedGovernanceAdoptionTest.class.getResourceAsStream(TRANSFERRED_TESTS)) {
+            Assertions.assertNotNull(source, "GOV-NATIVE-MIGRATION: restore the transferred test inventory.");
+            for (String line : new String(source.readAllBytes(), StandardCharsets.UTF_8).lines().toList()) {
+                var columns = line.split("\t", -1);
+                Assertions.assertTrue(columns.length == 2 && columns[0].matches("com\\.atf\\.[\\w.]+#\\w+")
+                                && columns[1].matches("atf\\.governance\\.[\\w.]+#\\w+"),
+                        () -> "GOV-NATIVE-MIGRATION: declare one consumer and one producer test identity: " + line);
+                Assertions.assertNull(ownership.putIfAbsent(columns[0], columns[1]),
+                        () -> "GOV-NATIVE-MIGRATION: duplicate transfer for " + columns[0]);
+            }
+        }
+        Assertions.assertFalse(ownership.isEmpty(), "GOV-NATIVE-MIGRATION: restore the reviewed transfers.");
+        return ownership;
+    }
+
+    private static void requireProducerQualification(JsonNode role, Map<String, String> ownership) {
+        Set<String> sealedPaths = new HashSet<>();
+        for (var input : role.path("producerInputFiles")) sealedPaths.add(input.path("path").asText());
+        var nativeQualification = role.path("nativeQualification");
+        Set<String> qualified = new HashSet<>();
+        for (String identity : textEntries(nativeQualification.path("caseIdentities"))) {
+            int parameters = identity.indexOf('(', identity.indexOf('#') + 1);
+            qualified.add(parameters < 0 ? identity : identity.substring(0, parameters));
+        }
+        Set<String> reports = textEntries(nativeQualification.path("reportFiles"));
+        ownership.forEach((consumer, producer) -> {
+            String ownerClass = producer.substring(0, producer.indexOf('#'));
+            String path = "src/test/java/" + ownerClass.replace('.', '/') + ".java";
+            Assertions.assertTrue(sealedPaths.contains(path) && reports.contains("TEST-" + ownerClass + ".xml")
+                            && qualified.contains(producer),
+                    () -> "GOV-NATIVE-MIGRATION: qualify the sealed producer test " + producer + " for " + consumer);
+        });
+    }
+
+    private static Set<String> textEntries(JsonNode array) {
+        var entries = new HashSet<String>();
+        for (var entry : array) entries.add(entry.asText());
+        return entries;
     }
 }

@@ -12,7 +12,7 @@ Integrarea Governance Kit folosește o pereche JAR/POM fixată și un profil loc
 | Inventar și XML nativ | Responsabilii surselor, motorul browserului și identitatea raportului | [Admiterea dovezilor](../atf-governance/src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java) |
 | Identitatea publicației | Perechile JAR/POM încărcate pentru Governance Kit și Extent | [Adoptarea kitului](../atf-governance/src/test/java/com/atf/governance/SharedGovernanceAdoptionTest.java) · [Perechea Extent](../atf-governance/src/test/java/com/atf/governance/ProjectGovernanceTest.java) |
 
-Publicația activă este `atf.api:atf-governance-kit:1.0.0-g7`, cu dependența neutră `atf.api:atf-core:1.0.0-c6`. Dovezile istorice păstrează versiunile și hash-urile originale.
+Publicația activă este `atf.api:atf-governance-kit:1.0.0-g8`, cu dependența neutră `atf.api:atf-core:1.0.0-c6`. Dovezile istorice păstrează versiunile și hash-urile originale.
 
 ## Fluxul de verificare
 
@@ -59,7 +59,7 @@ Testele native apelează direct regulile comune pentru feedback, denumiri și de
 | Defect în regula comună sau în interpretarea raportului unui instrument | Producătorul Governance Kit | Încălcare minimă și remediere, ID de regulă păstrat, JAR/POM calificat |
 | Politică sau adoptare locală | Acest proiect | Test local legat de sursă, caz negativ, remediere și ambele ediții ale documentației |
 
-Folosește [registrul de feedback al producătorului](https://github.com/crististefanita/atf_j0/blob/fee1df876f1fd00c52ee97267933141fa9429e1f/docs/feedback/ATF_Governance_Library_Feedback.md) pentru mecanisme comune. Include ID-ul regulii, fișierul sau raportul afectat și constatarea așteptată. În acest proiect, păstrează acțiunile de adoptare în [feedbackul activ](feedback/README.md).
+Folosește [registrul de feedback al producătorului](https://github.com/crististefanita/atf_j0/blob/main/docs/feedback/ATF_Governance_Library_Feedback.md) pentru mecanisme comune. Include ID-ul regulii, fișierul sau raportul afectat și constatarea așteptată. În acest proiect, păstrează acțiunile de adoptare în [feedbackul activ](feedback/README.md).
 
 Acceptă o publicație după calificarea producătorului, verificarea binarului încărcat și testele consumatorului. Reverifică politicile locale pe sursa curentă, inclusiv cazul negativ și remedierea lui.
 
@@ -73,7 +73,10 @@ Pentru consumatori rulați în paralel, folosiți repository-uri Maven locale di
 
 ## Verificare și limite
 
-Perechea publicată include cititorul nativ din g6 și proiecția metodelor din g7. Calificarea producătorului este consemnată împreună cu binarul exact și sigiliul surselor. Garda de descoperire a consumatorului consemnează trei cazuri transferate și verifică sursa fixată și numele raportului producătorului.
+Perechea publicată include reguli comune pentru documentație, Java și dovezi. Recipisa consemnează binarul exact, intrările sigilate și identitățile cazurilor din rapoartele Surefire originale.
+
+- [Inventarul de transfer](../atf-governance/src/test/resources/governance/producer-owned-tests.tsv) leagă fiecare test retras din proiectul consumator de cazul calificat al producătorului.
+- [Testul de adoptare](../atf-governance/src/test/java/com/atf/governance/SharedGovernanceAdoptionTest.java) verifică sigiliul surselor, cazurile producătorului, JAR-ul încărcat și descoperirea testelor locale.
 
 - Producătorul acoperă formele declarațiilor, comentariile și formatarea adnotărilor. [Testele producătorului](https://github.com/crististefanita/atf_j0/blob/351f868a1e9012f9b95937858230c6f24c259209/atf-governance-kit/src/test/java/atf/governance/jvm/JavaDeclarationSpacingTest.java)
 - Consumatorul verifică politica de separare prin linii goale, diagnosticul cu fișier și linie și o intrare remediată. [Testele consumatorului](../atf-governance/src/test/java/com/atf/governance/JavaSeparationRulesTest.java)

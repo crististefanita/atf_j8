@@ -4,6 +4,7 @@ import atf.governance.jvm.JavaDeclarationSpacing;
 import atf.governance.jvm.JavaSourceFacts;
 import atf.governance.jvm.JavaSourceRules;
 import atf.governance.jvm.NamespaceOwnershipRules;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -33,12 +34,9 @@ public final class BoundaryRules {
         String family = ConsumerGovernancePolicy.PACKAGE_PREFIX + module.substring("atf-".length());
         String portable = path.replace('\\', '/');
         int marker = portable.indexOf("/java/");
-        String suffix = marker < 0 ? "" : portable.substring(marker + 6);
-        String expected = marker < 0 ? namespace : suffix.lastIndexOf('/') < 0 ? "" : suffix.substring(0, suffix.lastIndexOf('/')).replace('/', '.');
-        var observed = JavaSourceRules.observe(source, expected, List.of());
-        for (String duplicate : observed.duplicateImports()) findings.add(new Finding("IMPORT-DUPLICATE", path, duplicate,
+        for (String duplicate : JavaSourceRules.duplicateImports(source)) findings.add(new Finding("IMPORT-DUPLICATE", path, duplicate,
                 "Retain one explicit declaration per import; static and ordinary imports keep their distinct identities."));
-        if (!observed.packageMatches())
+        if (namespace.isEmpty() || marker >= 0 && !JavaSourceRules.matchesPackageDirectory(source, Path.of(portable.substring(marker + 6))))
             findings.add(new Finding("PACKAGE-PATH", path, namespace,
                     "Align the Java package and source directory together; update imports, service descriptors and relative documentation links in the same change."));
         if (!(namespace.equals(family) || namespace.startsWith(family + '.')))

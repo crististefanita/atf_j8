@@ -13,16 +13,6 @@ import org.junit.jupiter.api.io.TempDir;
 public final class HistoricalEvidenceRulesTest {
     @TempDir Path root;
 
-    @Test public void aMovedLivePathDoesNotInvalidateItsOriginalCommittedBytes() throws Exception {
-        Path old = root.resolve("old-owner/Test.java"); Files.createDirectories(old.getParent()); Files.writeString(old, "owned original\n");
-        String hash = CanonicalFiles.digest(old), commit = commit();
-        Path next = root.resolve("application/Test.java"); Files.createDirectories(next.getParent()); Files.move(old, next);
-        Assertions.assertTrue(HistoricalEvidenceRules.inspect(root, commit, Map.of("old-owner/Test.java", hash)).isEmpty());
-        Files.writeString(next, "changed current source\n");
-        Assertions.assertTrue(HistoricalEvidenceRules.inspect(root, commit, Map.of("old-owner/Test.java", hash)).isEmpty(),
-                "Historical byte proof must not be relabeled as current application acceptance.");
-    }
-
     @Test public void rehashedReplacementsAndMissingPinnedFilesRetainAnOwnedRefusal() throws Exception {
         Path source = root.resolve("Source.java"); Files.writeString(source, "original\n");
         String original = CanonicalFiles.digest(source), commit = commit();
@@ -30,12 +20,6 @@ public final class HistoricalEvidenceRulesTest {
         assertRefusal(commit, Map.of("Source.java", CanonicalFiles.digest(source)), "Source.java");
         assertRefusal(commit, Map.of("Missing.java", original), "Missing.java");
         Assertions.assertTrue(HistoricalEvidenceRules.inspect(root, commit, Map.of("Source.java", original)).isEmpty());
-    }
-
-    @Test public void malformedBaselinesAndEscapingPathsFailBeforeHistoricalReading() throws Exception {
-        assertRefusal("not-a-commit", Map.of("Source.java", "a".repeat(64)), "release.json");
-        for (String name : List.of("../Source.java", "/Source.java", "dir//Source.java", "dir\\Source.java", "Source.java\nextra"))
-            assertRefusal("a".repeat(40), Map.of(name, "a".repeat(64)), name);
     }
 
     private void assertRefusal(String commit, Map<String,String> inputs, String path) throws Exception {

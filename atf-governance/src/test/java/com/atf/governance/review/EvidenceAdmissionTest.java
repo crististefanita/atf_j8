@@ -14,36 +14,10 @@ import org.junit.jupiter.api.io.TempDir;
 public final class EvidenceAdmissionTest {
     @TempDir Path root;
 
-    @Test public void semanticallyEquivalentLineEndingsCannotBorrowACommittedByteIdentity() throws Exception {
-        Path project = Files.createDirectories(root.resolve("pinned"));
-        Files.writeString(project.resolve(".gitattributes"), "* text=auto eol=lf\n");
-        Path metadata = project.resolve("provenance.json"); String original = "{\n  \"library\": \"owned\"\n}\n";
-        Files.writeString(metadata, original);
-        git(project, "init"); git(project, "add", ".");
-        git(project, "-c", "user.name=ATF Component", "-c", "user.email=component@example.test", "commit", "--no-gpg-sign", "-m", "Pin fixture bytes");
-        String commit = git(project, "rev-parse", "HEAD");
-        var inputs = JsonEvidence.object().put("provenance.json", CanonicalFiles.digest(metadata));
-        Assertions.assertTrue(PinnedSource.differences(project, commit, inputs).isEmpty());
-        Files.writeString(metadata, original.replace("\n", "\r\n"));
-        inputs.put("provenance.json", CanonicalFiles.digest(metadata));
-        Assertions.assertEquals(JsonEvidence.read(original), JsonEvidence.read(Files.readString(metadata)));
-        Assertions.assertFalse(PinnedSource.differences(project, commit, inputs).isEmpty(),
-                "RAG-BASELINE: Repair hint: matching JSON meaning cannot replace the exact committed execution bytes");
-        Files.writeString(metadata, original); inputs.put("provenance.json", CanonicalFiles.digest(metadata));
-        Assertions.assertTrue(PinnedSource.differences(project, commit, inputs).isEmpty());
-    }
-
-    private static String git(Path project, String... arguments) throws Exception {
-        var command = new java.util.ArrayList<String>(); command.add("git"); command.addAll(List.of(arguments));
-        var process = new ProcessBuilder(command).directory(project.toFile()).redirectErrorStream(true).start();
-        String output = new String(process.getInputStream().readAllBytes(), java.nio.charset.StandardCharsets.UTF_8).strip();
-        Assertions.assertEquals(0, process.waitFor(), "Repair hint: the isolated Git fixture must execute: " + output); return output;
-    }
-
     @Test public void canonicalPathsAndRetentionRejectUnsafeOrUnqualifiedCandidates() throws Exception {
         Path owned = write("owned.txt", "bytes");
-        for (String path : List.of("../owned.txt", "/owned.txt", "C:/owned.txt", "./owned.txt", "missing.txt", "a\\b", "a//b"))
-            Assertions.assertThrows(IllegalArgumentException.class, () -> EvidenceFiles.resolve(root, path));
+        var invalid = Assertions.assertThrows(IllegalArgumentException.class, () -> EvidenceFiles.resolve(root, "../owned.txt"));
+        Assertions.assertTrue(invalid.getMessage().startsWith("RAG-PATH: Repair hint:"));
         Assertions.assertEquals(owned.toRealPath(), EvidenceFiles.resolve(root, "owned.txt").toRealPath());
 
         write("artifacts/README.md", "Artifacts");
@@ -111,7 +85,7 @@ public final class EvidenceAdmissionTest {
                     .anyMatch(row -> row.startsWith("RAG-QUALITY") && row.contains("integer score")), score);
         }
         axis.put("score", 100);
-        for (String line : List.of("true", "\"1\"", "1.5", "4294967297", "2")) {
+        for (String line : List.of("true", "\"1\"", "1.5", "4294967297")) {
             citation.set("lastLine", JsonEvidence.read(line));
             Assertions.assertTrue(QualityReview.inspect(root, review).stream().anyMatch(row -> row.startsWith("RAG-CITATION")), line);
         }
@@ -120,6 +94,10 @@ public final class EvidenceAdmissionTest {
         Assertions.assertTrue(QualityReview.inspect(root, review).stream()
                 .anyMatch(row -> row.startsWith("RAG-QUALITY") && row.contains("citation array")));
         axis.set("citations", citations);
+        citation.put("path", "../source.java");
+        var outside = Assertions.assertThrows(IllegalArgumentException.class, () -> QualityReview.inspect(root, review));
+        Assertions.assertTrue(outside.getMessage().startsWith("RAG-PATH: Repair hint:"));
+        citation.put("path", "source.java");
         write("source.java", "class Revised {}\n");
         Assertions.assertTrue(QualityReview.inspect(root, review).stream().anyMatch(row -> row.startsWith("RAG-CITATION")));
         write("source.java", "class Source {}\n");

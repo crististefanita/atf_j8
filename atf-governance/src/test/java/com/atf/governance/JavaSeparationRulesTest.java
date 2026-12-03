@@ -1,54 +1,18 @@
 package com.atf.governance;
 
-import java.util.List;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 public final class JavaSeparationRulesTest {
     private static final String PATH = "atf-ui/src/main/java/com/atf/ui/Probe.java";
 
-    @Test public void adjacentMethodsAndConstructorsRequireAnActualBlankLineAndAcceptTheirRepair() throws Exception {
-        for (String[] pair : List.of(new String[]{"void first() {}", "void second() {}"},
-                new String[]{"Probe() {}", "Probe(int value) {}"}, new String[]{"Probe() {}", "void second() {}"})) {
-            for (String gap : List.of(" ", "\n", "\r\n")) refused(type(pair[0] + gap + pair[1]));
-            accepted(type(pair[0] + "\n\n" + pair[1]));
-        }
-        String owned = "/** Adapter action. */\n@SuppressWarnings({\n\"unused\",\n\n\"unchecked\"})\nvoid next() {}";
-        refused(type("void first() {}\n" + owned));
-        accepted(type("void first() {}\n\n" + owned));
-    }
-
-    @Test public void stringsTextBlocksAndNestedBodiesNeverBecomeAdjacentMemberDeclarations() throws Exception {
-        String literal = "String example = \"void first() {} void second() {}\";\n";
-        String block = "String script = \"\"\"\nvoid first() {}\n\nvoid second() {}\n\"\"\";\n";
-        accepted(type(literal + block + "void only() { Runnable value = () -> { }; }"));
-        accepted(type("void outer() { class Nested { void only() {} } }\n\nvoid next() {}"));
-    }
-
     @Test public void whitespaceOnlyPhysicalLinesAreAcceptedAndFindingsNameTheActualNextLine() throws Exception {
-        for (String gap : List.of("\n\n", "\r\n\r\n", "\n \t\n"))
-            accepted(type("void first() {}" + gap + "void second() {}"));
-        var findings = inspect("package com.atf.ui;\nclass Probe {\nvoid first() {}\nvoid second() {}\n}");
+        String source = "package com.atf.ui;\nclass Probe {\nvoid first() {}\nvoid second() {}\n}";
+        var findings = BoundaryRules.inspect("atf-ui", PATH, source);
         Assertions.assertTrue(findings.stream().anyMatch(row -> row.rule().equals("CODE-METHOD-SEPARATION")
-                && row.observed().contains("line 4")), findings.toString());
-    }
-
-    private static String type(String members) {
-        return "package com.atf.ui; class Probe { " + members + " }";
-    }
-
-    private static List<BoundaryRules.Finding> inspect(String source) throws Exception {
-        return BoundaryRules.inspect("atf-ui", PATH, source);
-    }
-
-    private static void accepted(String source) throws Exception {
-        var findings = inspect(source);
-        Assertions.assertTrue(findings.isEmpty(), findings.toString());
-    }
-
-    private static void refused(String source) throws Exception {
-        var findings = inspect(source);
-        Assertions.assertTrue(findings.stream().anyMatch(row -> row.rule().equals("CODE-METHOD-SEPARATION")
-                && row.path().equals(PATH) && row.hint().contains("Owner:") && row.hint().contains("Recheck:")), findings.toString());
+                && row.path().equals(PATH) && row.observed().contains("line 4")
+                && row.hint().contains("Owner:") && row.hint().contains("Recheck:")), findings::toString);
+        var repaired = BoundaryRules.inspect("atf-ui", PATH, source.replace("\nvoid second()", "\n \t\nvoid second()"));
+        Assertions.assertTrue(repaired.isEmpty(), repaired::toString);
     }
 }
