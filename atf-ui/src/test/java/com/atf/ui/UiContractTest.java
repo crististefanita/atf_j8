@@ -74,7 +74,8 @@ public final class UiContractTest {
         Assertions.assertTrue(events.getFirst().comparisons().getFirst().actual().startsWith("no observation returned"));
         Assertions.assertTrue(events.getLast().comparisons().getFirst().actual().startsWith("observed entries=1"));
         Assertions.assertTrue(events.stream().allMatch(event -> event.kind() == UiAuditEvent.Kind.FAILURE && event.failure() == cause));
-        Assertions.assertEquals("ready", ui.await("Observe", "#target", () -> "ready", "ready"::equals));
+        var singleRead = new UiActions(new RecordingEngine(), events::add, Duration.ofNanos(1));
+        Assertions.assertEquals("ready", singleRead.await("Observe", "#target", () -> "ready", "ready"::equals));
         Assertions.assertEquals(2, events.size());
     }
 

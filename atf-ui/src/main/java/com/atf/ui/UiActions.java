@@ -54,15 +54,15 @@ public final class UiActions {
         Objects.requireNonNull(expected, "Readiness expectation");
         long started = System.nanoTime();
         long budget = timeout.toNanos();
-        String actual = "no observation returned";
+        T latest = null;
+        boolean observed = false;
         try {
             long remaining;
             do {
-                T observed = observation.get();
-                actual = observationSummary(observed);
-                boolean satisfied = ready.test(observed);
+                latest = observation.get();
+                observed = true;
+                if (ready.test(latest)) return latest;
                 remaining = budget - (System.nanoTime() - started);
-                if (satisfied && remaining >= 0) return observed;
                 if (remaining <= 0) break;
                 TimeUnit.NANOSECONDS.sleep(Math.min(remaining, TimeUnit.MILLISECONDS.toNanos(50)));
             } while (System.nanoTime() - started < budget);
@@ -70,10 +70,10 @@ public final class UiActions {
         } catch (InterruptedException interrupted) {
             Thread.currentThread().interrupt();
             var failure = new IllegalStateException("Observation interrupted", interrupted);
-            observationFailed(title, target, expected, actual, started, failure);
+            observationFailed(title, target, expected, observed ? observationSummary(latest) : "no observation returned", started, failure);
             throw failure;
         } catch (RuntimeException | Error failure) {
-            observationFailed(title, target, expected, actual, started, failure);
+            observationFailed(title, target, expected, observed ? observationSummary(latest) : "no observation returned", started, failure);
             throw failure;
         }
     }
