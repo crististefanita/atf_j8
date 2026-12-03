@@ -114,6 +114,14 @@ mvn -B -ntp -Pui '-Dui.engine=playwright' verify
 mvn -B -ntp -Pui '-Dui.engine=selenium' verify
 ```
 
+For a run limited to Shop, install its dependencies first. Apply the class filter only to the Shop module so each dependency keeps its own test selection.
+
+```powershell
+mvn -B -ntp -pl atf-shop -am '-DskipTests' install
+mvn -B -ntp -pl atf-shop -Pui '-Dtest=*UiIT' '-Dui.engine=playwright' verify
+mvn -B -ntp -pl atf-shop -Pui '-Dtest=*UiIT' '-Dui.engine=selenium' verify
+```
+
 After moving resource ownership, use a clean owner build so deleted resources
 cannot remain in an incremental classpath. Preserve unsuccessful diagnostics
 outside qualified release folders; a new digest alone is not a new execution.
