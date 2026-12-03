@@ -211,9 +211,22 @@ public final class ProjectGovernanceTest {
         Path root = RunConfiguration.findRoot();
         String current = com.atf.governance.evidence.ReportCatalogRules.current(root);
         for (String engine : List.of("playwright", "selenium")) {
-            Path html = root.resolve("artifacts/releases/" + current + '/' + engine + "/CatalogUiIT/extent-report.html");
+            Path html = root.resolve("artifacts/releases/" + current + '/' + engine + "/extent-report.html");
+            Assertions.assertTrue(Files.isRegularFile(html), "REPORT-CATALOG: Repair hint: restore the retained original engine report. Owner: artifacts. Missing: " + root.relativize(html));
             var report = org.jsoup.Jsoup.parse(Files.readString(html));
-            var rows = report.select("#test-view table.helm-validation-table tbody > tr");
+            var classes = report.select("#test-view .test-list > .test-list-wrapper > .test-list-item > .test-item").stream()
+                    .filter(item -> item.select("> .test-detail > .name").text().equals("CatalogUiIT")).toList();
+            Assertions.assertEquals(1, classes.size(), "REPORT-IDENTITY: Repair hint: retain exactly one original CatalogUiIT class in the shared engine report.");
+            var contents = classes.getFirst().select("> .test-contents");
+            Assertions.assertEquals(1, contents.size(), "REPORT-IDENTITY: Repair hint: retain the original catalog class contents.");
+            Assertions.assertEquals("CatalogUiIT", contents.getFirst().select("> .detail-head .info > h5").text(),
+                    "REPORT-IDENTITY: Repair hint: preserve the catalog class heading belonging to these comparisons.");
+            var scenarios = contents.getFirst().select("> .mt-4 > .accordion > .card");
+            Assertions.assertEquals(1, scenarios.size(), "REPORT-IDENTITY: Repair hint: retain exactly one original catalog scenario under its class.");
+            Assertions.assertEquals("Catalog navigation preserves the selected product",
+                    scenarios.getFirst().select("> .card-header .card-title > a.node > span").text(),
+                    "REPORT-IDENTITY: Repair hint: preserve the original catalog scenario title belonging to these comparisons.");
+            var rows = scenarios.getFirst().select("table.helm-validation-table tbody > tr");
             Assertions.assertEquals(4, rows.size(), "REPORT-COMPARISONS: Repair hint: preserve the four original catalog comparisons while rotating releases.");
             Assertions.assertEquals(List.of("Catalog product has a name", "Product detail route",
                     "Selected product name is preserved", "Product detail offers its purchase action"),
