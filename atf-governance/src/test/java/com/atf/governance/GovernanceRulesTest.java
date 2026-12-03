@@ -1,7 +1,9 @@
 package com.atf.governance;
 
+import atf.governance.documentation.profiled.TextIdentityRules;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
@@ -59,14 +61,16 @@ public final class GovernanceRulesTest {
 
     @Test public void aNumberedIdentityIsRejectedWhilePublishedVersionsRemainValid() {
         String numbered = "atf." + 'j' + 7;
-        var findings = GenericNamingRules.inspect("src/main/java/com/atf/ui/Ui.java", "package " + numbered + ".ui;");
-        Assertions.assertTrue(findings.stream().anyMatch(row -> row.rule().equals("GENERIC-IDENTITY")));
-        Assertions.assertTrue(findings.stream().allMatch(row -> !row.hint().isBlank()));
-        Assertions.assertTrue(GenericNamingRules.inspect("pom.xml", "com.atf:atf-reporting:1.0.0-j26").isEmpty());
-        Assertions.assertTrue(GenericNamingRules.inspect("src/main/java/com/atf/ui/Ui.java", "package com.atf.ui;").isEmpty());
-        Assertions.assertTrue(GenericNamingRules.inspect("README.md", "[Reference](https://github.com/example/atf_" + 'j' + 1 + "/docs/Contract.md)").isEmpty(),
+        String sourcePath = "src/main/java/com/atf/ui/Ui.java";
+        var forbidden = GovernanceProfiles.NUMBERED_IDENTITY;
+        Assertions.assertEquals(List.of(numbered), TextIdentityRules.inspect(
+                sourcePath, "package " + numbered + ".ui;", forbidden, false));
+        Assertions.assertTrue(TextIdentityRules.inspect("pom.xml", "com.atf:atf-reporting:1.0.0-j26", forbidden, false).isEmpty());
+        Assertions.assertTrue(TextIdentityRules.inspect(sourcePath, "package com.atf.ui;", forbidden, false).isEmpty());
+        Assertions.assertTrue(TextIdentityRules.inspect("README.md",
+                "[Reference](https://github.com/example/atf_" + 'j' + 1 + "/docs/Contract.md)", forbidden, true).isEmpty(),
                 "An external reference is not this consumer's package or document identity.");
-        Assertions.assertFalse(GenericNamingRules.inspect("README.md", "# " + numbered).isEmpty());
+        Assertions.assertEquals(List.of(numbered), TextIdentityRules.inspect("README.md", "# " + numbered, forbidden, true));
     }
 
     @Test public void MavenScopeLeaksAreRejectedAtTheirDeclaration() throws Exception {

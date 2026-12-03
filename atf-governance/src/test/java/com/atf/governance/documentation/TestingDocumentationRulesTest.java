@@ -4,15 +4,20 @@ import atf.governance.jvm.JavaSourceFacts;
 import com.sun.source.tree.ClassTree;
 import com.sun.source.tree.MethodTree;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import javax.lang.model.element.Modifier;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 public final class TestingDocumentationRulesTest {
+    @TempDir Path project;
+
     @Test public void actualTestingGuidesKeepOneOwnerAndExplainResultsRatherThanRunCounts() throws Exception {
         var root = com.atf.core.RunConfiguration.findRoot(); var documents = new HashMap<String,String>();
         for (String path : new String[]{"README.md", "docs/README.md", "docs/testing/README.md", "docs/testing/Results.md", "docs/Testing.md"})
@@ -53,20 +58,32 @@ public final class TestingDocumentationRulesTest {
         for (var member : port.getMembers()) if (member instanceof MethodTree method
                 && !method.getModifiers().getFlags().contains(Modifier.STATIC)
                 && !method.getModifiers().getFlags().contains(Modifier.PRIVATE)) operations.add(method.getName().toString());
-        var findings = TestingDocumentationRules.uiOperationProof(Files.readString(root.resolve("docs/testing/README.md")), operations);
+        var findings = TestingDocumentationRules.uiOperationProof(root, Files.readString(root.resolve("docs/testing/README.md")), operations);
         Assertions.assertTrue(findings.isEmpty(), findings.toString());
     }
 
     @Test public void anExampleTableOrUnownedRowCannotBorrowCoverage() {
         String header = "| Operation | Component | E2E | Owner |\n| --- | --- | --- | --- |\n";
-        String proof = "| `fill` | [Control](../ui/src/test/BrowserTest.java) | [Scenario](../atf-shop/src/test/ShopUiIT.java) | UI |\n";
+        String component = "[Control](../../atf-ui/src/test/java/BrowserTest.java)";
+        String endToEnd = "[Scenario](../../atf-shop/src/test/java/ShopUiIT.java)";
+        String proof = "| `fill` | " + component + " | " + endToEnd + " | UI |\n";
         var required = Set.of("fill");
-        Assertions.assertTrue(TestingDocumentationRules.uiOperationProof(header + proof, required).isEmpty());
-        Assertions.assertTrue(TestingDocumentationRules.uiOperationProof("```markdown\n" + header + proof + "```\n", required)
+        Assertions.assertTrue(TestingDocumentationRules.uiOperationProof(project, header + proof, required).isEmpty());
+        Assertions.assertTrue(TestingDocumentationRules.uiOperationProof(project, "```markdown\n" + header + proof + "```\n", required)
                 .stream().anyMatch(row -> row.contains("Document fill")));
-        Assertions.assertTrue(TestingDocumentationRules.uiOperationProof(header + proof.replace(" | UI |", " | |"), required)
+        Assertions.assertTrue(TestingDocumentationRules.uiOperationProof(project, header + proof.replace(" | UI |", " | |"), required)
                 .stream().anyMatch(row -> row.contains("name the owner")));
-        Assertions.assertTrue(TestingDocumentationRules.uiOperationProof(header + proof + proof, required)
+        Assertions.assertTrue(TestingDocumentationRules.uiOperationProof(project, header + proof + proof, required)
                 .stream().anyMatch(row -> row.contains("duplicate proof row")));
+        for (String decoy : List.of("../../atf-ui/src/test/java/BrowserTest.java", "`" + component + "`",
+                "!" + component, component.replace("../..", "https://mirror.invalid"),
+                component.replace("atf-ui", "unowned"))) {
+            var findings = TestingDocumentationRules.uiOperationProof(project, header + proof.replace(component, decoy), required);
+            Assertions.assertTrue(findings.stream().anyMatch(row -> row.contains("Link the component")), decoy);
+        }
+        var borrowed = TestingDocumentationRules.uiOperationProof(project, header + proof.replace(endToEnd, component), required);
+        Assertions.assertTrue(borrowed.stream().anyMatch(row -> row.contains("existing E2E source")));
+        var illustrative = TestingDocumentationRules.uiOperationProof(project, header + proof.replace("`fill`", "\\`fill`"), required);
+        Assertions.assertTrue(illustrative.stream().anyMatch(row -> row.contains("Document fill")));
     }
 }

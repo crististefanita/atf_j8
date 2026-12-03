@@ -1,10 +1,11 @@
 package com.atf.governance;
 
+import atf.governance.jvm.JavaSourceContext;
+import atf.governance.ownership.LegacyImplementationRules;
 import com.atf.governance.evidence.ReportCatalogRules;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
-import java.util.Set;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -40,42 +41,49 @@ public final class OwnershipRulesTest {
                     "package com.atf.shop; class " + type + " {}"), "GOVERNANCE-OWNER");
         Assertions.assertTrue(BoundaryRules.inspect("atf-shop", path.replace("ReviewContract", "ShopValidationTest"),
                 "package com.atf.shop; class ShopValidationTest {}").isEmpty());
-        String oldType = GovernanceProfiles.legacy().catalog().typeNames().stream().sorted().findFirst().orElseThrow();
-        String copied = "package relocated; class " + oldType + " {}";
-        String copiedPath = "atf-governance/src/main/java/relocated/" + oldType + ".java";
-        assertRule(GovernanceOwnershipRules.inspectLegacy(copiedPath, copied, atf.governance.jvm.JavaSourceFacts.parse(copied)), "GOV-LEGACY-TYPE");
-        String repaired = "package com.atf.governance; class ProjectSpecificCheck {}";
-        Assertions.assertTrue(GovernanceOwnershipRules.inspectLegacy(copiedPath, repaired,
-                atf.governance.jvm.JavaSourceFacts.parse(repaired)).isEmpty(), "Delete the copied engine; retain only a targeted local extension or an admitted delegating facade.");
-
+        var profile = GovernanceProfiles.legacy();
+        String oldType = profile.catalog().typeNames().stream().sorted().findFirst().orElseThrow();
+        Path copied = write("atf-governance/src/main/java/relocated/" + oldType + ".java");
+        Files.writeString(copied, "package relocated;\nclass " + oldType + " {}");
+        try (var context = JavaSourceContext.analyze(root, List.of(copied))) {
+            var findings = LegacyImplementationRules.inspect(context, profile);
+            Assertions.assertTrue(findings.stream().anyMatch(finding -> finding.code().equals("GOV-LEGACY-TYPE")
+                    && finding.file().equals(root.relativize(copied)) && finding.line() == 2 && !finding.hint().isBlank()),
+                    findings::toString);
+        }
+        Files.writeString(copied, "package relocated;\nclass ProjectSpecificCheck {}");
+        try (var context = JavaSourceContext.analyze(root, List.of(copied))) {
+            var findings = LegacyImplementationRules.inspect(context, profile);
+            Assertions.assertTrue(findings.isEmpty(), findings::toString);
+        }
     }
 
     @Test public void reportCatalogRejectsAuxiliaryFilesAndEmptyFoldersAndAcceptsTheirRemoval() throws Exception {
         write("artifacts/README.md"); write("artifacts/releases/README.md");
         String release = "artifacts/releases/20261202-120000/"; write(release + "README.md");
         for (String engine : List.of("selenium", "playwright")) write(release + engine + "/extent-report.html");
-        Assertions.assertTrue(ReportCatalogRules.inspect(root, Set.of("CaseIT")).isEmpty());
+        Assertions.assertTrue(ReportCatalogRules.inspect(root).isEmpty());
         Path json = write(release + "release.json"); Path folder = Files.createDirectories(root.resolve("artifacts/reports/verification"));
-        var rejected = ReportCatalogRules.inspect(root, Set.of("CaseIT"));
+        var rejected = ReportCatalogRules.inspect(root);
         assertRule(rejected, "REPORT-CONTENT"); assertRule(rejected, "REPORT-FOLDER");
         Files.delete(json); Files.delete(folder); Files.delete(folder.getParent());
-        Assertions.assertTrue(ReportCatalogRules.inspect(root, Set.of("CaseIT")).isEmpty());
+        Assertions.assertTrue(ReportCatalogRules.inspect(root).isEmpty());
         Files.delete(root.resolve(release + "selenium/extent-report.html"));
-        assertRule(ReportCatalogRules.inspect(root, Set.of("CaseIT")), "REPORT-MISSING");
+        assertRule(ReportCatalogRules.inspect(root), "REPORT-MISSING");
     }
 
     @Test public void sameDayCohortsRequireARealUtcTimestampInsteadOfTopicAlphabeticalOrder() throws Exception {
         write("artifacts/README.md"); write("artifacts/releases/README.md");
         String release = "artifacts/releases/20261202-143825/"; write(release + "README.md");
         for (String engine : List.of("selenium", "playwright")) write(release + engine + "/extent-report.html");
-        Assertions.assertTrue(ReportCatalogRules.inspect(root, Set.of("CaseIT")).isEmpty());
+        Assertions.assertTrue(ReportCatalogRules.inspect(root).isEmpty());
         Path old = root.resolve(release), missingTime = old.resolveSibling("20261202-owned");
-        Files.move(old, missingTime); assertRule(ReportCatalogRules.inspect(root, Set.of("CaseIT")), "REPORT-RELEASE-NAME");
+        Files.move(old, missingTime); assertRule(ReportCatalogRules.inspect(root), "REPORT-RELEASE-NAME");
         Path invalid = old.resolveSibling("20261302-240000");
-        Files.move(missingTime, invalid); assertRule(ReportCatalogRules.inspect(root, Set.of("CaseIT")), "REPORT-RELEASE-NAME");
+        Files.move(missingTime, invalid); assertRule(ReportCatalogRules.inspect(root), "REPORT-RELEASE-NAME");
         Path suffixed = old.resolveSibling("20261202-143825-final");
-        Files.move(invalid, suffixed); assertRule(ReportCatalogRules.inspect(root, Set.of("CaseIT")), "REPORT-RELEASE-NAME");
-        Files.move(suffixed, old); Assertions.assertTrue(ReportCatalogRules.inspect(root, Set.of("CaseIT")).isEmpty());
+        Files.move(invalid, suffixed); assertRule(ReportCatalogRules.inspect(root), "REPORT-RELEASE-NAME");
+        Files.move(suffixed, old); Assertions.assertTrue(ReportCatalogRules.inspect(root).isEmpty());
     }
 
     @Test public void aSecondPublishedCohortMustBeArchivedBeforeTheFinalCatalogCanPass() throws Exception {
@@ -86,9 +94,9 @@ public final class OwnershipRulesTest {
             write(release + "README.md");
             for (String engine : List.of("playwright", "selenium")) write(release + engine + "/extent-report.html");
         }
-        assertRule(ReportCatalogRules.inspect(root, Set.of("CaseIT")), "REPORT-RETENTION");
+        assertRule(ReportCatalogRules.inspect(root), "REPORT-RETENTION");
         java.nio.file.Files.move(root.resolve(first), root.resolve("external-history"));
-        Assertions.assertTrue(ReportCatalogRules.inspect(root, Set.of("CaseIT")).isEmpty());
+        Assertions.assertTrue(ReportCatalogRules.inspect(root).isEmpty());
     }
 
     @Test public void dependencyModelsRejectGovernanceInEveryOtherProductionOwner() throws Exception {

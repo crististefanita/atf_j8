@@ -1,18 +1,20 @@
 package com.atf.governance.documentation;
 
-import atf.governance.markdown.MarkdownSource;
+import atf.governance.documentation.links.DocumentationLinkTargets;
+import atf.governance.documentation.links.DocumentationLocalLinks;
 import atf.governance.documentation.profiled.TechnologyOverviewRules;
+import atf.governance.markdown.MarkdownCodeSpans;
+import atf.governance.markdown.MarkdownSource;
+import com.atf.governance.ConsumerGovernancePolicy;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.regex.Pattern;
 
 /** Testing has one strategy owner and a separate interpretation guide, rather than a run-count ledger. */
 public final class TestingDocumentationRules {
-    private static final Pattern CODE_NAME = Pattern.compile("`([A-Za-z][A-Za-z0-9]*)`");
-
     private TestingDocumentationRules() { }
 
     public static List<String> inspect(Map<String,String> documents) {
@@ -45,19 +47,40 @@ public final class TestingDocumentationRules {
                 .forEach(check -> findings.add(check.observed()));
     }
 
-    public static List<String> uiOperationProof(String strategy, Set<String> required) {
+    public static List<String> uiOperationProof(Path project, String strategy, Set<String> required) {
+        Path root = project.toAbsolutePath().normalize();
+        Path guide = root.resolve("docs/testing/README.md");
         var findings = new ArrayList<String>();
         var covered = new HashSet<String>();
         for (var table : MarkdownSource.parse(strategy).tables()) for (var row : table.rows()) {
             if (row.size() != 4) continue;
-            var operations = CODE_NAME.matcher(row.getFirst()).results().map(match -> match.group(1)).filter(required::contains).toList();
+            String subject = row.getFirst();
+            var operations = MarkdownCodeSpans.ranges(subject).stream()
+                    .map(span -> subject.substring(span.contentStart(), span.contentEnd())).filter(required::contains).toList();
             for (String operation : operations) if (!covered.add(operation)) findings.add("Remove the duplicate proof row for " + operation);
-            if (!operations.isEmpty() && (!row.get(1).contains("/src/test/") || !row.get(2).contains("/atf-shop/src/test/")
-                    || row.getLast().isBlank())) findings.add("Link the component and existing E2E source and name the owner for " + operations);
+            if (!operations.isEmpty() && (!sourceLink(row.get(1), root, guide, ConsumerGovernancePolicy.MODULES)
+                    || !sourceLink(row.get(2), root, guide, List.of("atf-shop")) || row.getLast().isBlank()))
+                findings.add("Link the component and existing E2E source and name the owner for " + operations);
         }
         required.stream().filter(operation -> !covered.contains(operation)).sorted()
                 .forEach(operation -> findings.add("Document " + operation + " in the UI proof matrix"));
         return findings.stream().map(finding -> "DOC-UI-PROOF: Repair hint: " + finding
                 + ". Owner: docs/testing/README.md. Recheck: mvn -pl atf-governance -am verify.").toList();
+    }
+
+    private static boolean sourceLink(String cell, Path root, Path guide, List<String> owners) {
+        for (var link : DocumentationLocalLinks.destinations(List.of(cell), true)) {
+            try {
+                var target = DocumentationLinkTargets.resolve(root, guide, link.destination());
+                if (target.isEmpty()) continue;
+                Path relative = root.relativize(target.get().file());
+                if (relative.getNameCount() > 4 && owners.contains(relative.getName(0).toString())
+                        && relative.subpath(1, 4).equals(Path.of("src", "test", "java"))
+                        && relative.getFileName().toString().endsWith(".java")) return true;
+            } catch (IllegalArgumentException invalid) {
+                // The shared document scan reports malformed destinations separately.
+            }
+        }
+        return false;
     }
 }

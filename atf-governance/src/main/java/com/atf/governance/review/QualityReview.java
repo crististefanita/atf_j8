@@ -1,5 +1,6 @@
 package com.atf.governance.review;
 
+import atf.governance.evidence.CanonicalFiles;
 import com.fasterxml.jackson.databind.JsonNode;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -26,7 +27,7 @@ public final class QualityReview {
                 Path file = EvidenceFiles.resolve(root, citation.path("path").asText());
                 long lines;
                 try (var source = java.nio.file.Files.lines(file)) { lines = source.count(); }
-                if (!EvidenceFiles.digest(file).equals(citation.path("sha256").asText()) || citation.path("firstLine").asInt() < 1
+                if (!CanonicalFiles.digest(file).equals(citation.path("sha256").asText()) || citation.path("firstLine").asInt() < 1
                         || citation.path("lastLine").asInt() < citation.path("firstLine").asInt() || citation.path("lastLine").asInt() > lines)
                     findings.add("RAG-CITATION: Repair hint: cite exact current source bytes and a real line range for " + id);
             }
