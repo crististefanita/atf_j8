@@ -114,6 +114,14 @@ mvn -B -ntp -Pui '-Dui.engine=playwright' verify
 mvn -B -ntp -Pui '-Dui.engine=selenium' verify
 ```
 
+Pentru o rulare limitată la Shop, instalează mai întâi dependențele modulului. Aplică filtrul de clase doar modulului Shop, astfel încât fiecare dependență să își păstreze propria selecție de teste.
+
+```powershell
+mvn -B -ntp -pl atf-shop -am '-DskipTests' install
+mvn -B -ntp -pl atf-shop -Pui '-Dtest=*UiIT' '-Dui.engine=playwright' verify
+mvn -B -ntp -pl atf-shop -Pui '-Dtest=*UiIT' '-Dui.engine=selenium' verify
+```
+
 După mutarea responsabilității resurselor, folosește o construcție curată a modulului
 pentru ca resursele șterse să nu rămână în classpath-ul incremental. Păstrează
 diagnosticele nereușite în afara release-urilor calificate; un hash nou nu reprezintă o execuție nouă.
