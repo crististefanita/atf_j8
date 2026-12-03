@@ -76,7 +76,10 @@ The producer qualified g3 with 128 native tests. The consumer discovery guard re
 
 Run the local wrappers for current consumer qualification. Historical receipts retain their original scope, inputs and artifact hashes.
 
-For static analyzer reviews, retain the original XML, pinned tool version and selected source files. The [shared analyzer reader](https://github.com/crististefanita/atf_j0/blob/efb945f81e8703c3b957bdcb1720464aa6b5f106/atf-governance-kit/src/main/java/atf/governance/reports/NativeAnalyzerReports.java) admits native reports against the declared scope. The consumer reviews the actionable findings and records repairs in feedback.
+For static analysis, preserve the original XML, pinned tool version and selected source files. The shared reader validates report coverage against that inventory. [Published analyzer reader](https://github.com/crististefanita/atf_j0/blob/efb945f81e8703c3b957bdcb1720464aa6b5f106/atf-governance-kit/src/main/java/atf/governance/reports/NativeAnalyzerReports.java)
+
+- Treat missing files as a failed review, even when the analyzer reports zero findings.
+- Rerun the affected module’s component tests. Keep their results and the analyzer receipt as separate evidence.
 
 The optional published Node reader cross-checks Surefire identities and numerical results. The Java admission gate verifies direct suite ownership, exact counter text and browser engine evidence. Record the tool version, report scope and result when using the independent check. [Producer tool contract](https://github.com/crististefanita/atf_j0/blob/db44704c/atf-governance-kit/toolkit/README.md)
 
