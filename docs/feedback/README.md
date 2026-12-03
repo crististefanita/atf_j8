@@ -6,7 +6,5 @@ stabilesc când se elimină rândul. Contractele stabile aparțin
 
 | ID | Prioritate | Responsabil | ToDo și criteriu de închidere |
 |---|---|---|---|
-| F-065 | P1 | [UI](../../atf-ui/README.md) | Verifică semantica textului/datei editabile, select și observe cu ambele motoare reale pe pagini locale de componentă; păstrează valori independente, refuz și reparare pentru disabled/read-only și controale pentru prima potrivire/numărul rezultatelor |
-| F-066 | P1 | [API](../../atf-api/README.md) | Califică ambele adaptoare native de trafic pentru origine și marcaje de început al cererii, corpuri întârziate/indisponibile și cereri eșuate; controalele independente trebuie să respingă dovezile corelate greșit fără repetarea mutațiilor |
-| F-067 | P2 | [UI](../../atf-ui/README.md) | Așteptările numite eșuate trebuie să păstreze cerința, ultima observație sigură, durata și cauza originală; verifică diagnosticele de timeout, excepție în observație și întrerupere în componente și rapoartele originale |
-| F-068 | P2 | [Selenium](../../atf-selenium/README.md) | Verifică închiderea exclusiv a resurselor proprii driver/browser, păstrarea erorilor de curățare și a cauzei business originale și cronometrarea separată a eliberării în bugetele neschimbate ale ciclului de viață |
+| F-068 | P2 | [Selenium](../../atf-selenium/README.md) | Verifică închiderea sesiunii prin SDK și oprirea serviciului de driver în selecția nativă completă. Fiecare invocare trebuie să raporteze `RELEASED` și să se încadreze în plafonul de eliberare de 90 de secunde |
+| F-069 | P2 | [Reporting](../../atf-reporting/README.md) | Califică selecția Shop existentă pe ambele motoare când produsul configurat este în stoc. Verifică toate scenariile din rapoartele Extent originale în TAB MCP la 1100 px înainte de admiterea lor în catalogul sursei curente |
