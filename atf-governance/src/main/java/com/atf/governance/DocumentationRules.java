@@ -2,9 +2,11 @@ package com.atf.governance;
 
 import atf.governance.documentation.DocumentationGovernanceSupport;
 import atf.governance.documentation.links.DocumentationLocalLinks;
+import atf.governance.documentation.profiled.DiagramSupportRules;
+import atf.governance.evidence.CanonicalFiles;
 import atf.governance.markdown.MarkdownChecks;
 import atf.governance.markdown.MarkdownSource;
-import atf.governance.documentation.profiled.DiagramSupportRules;
+import java.io.IOException;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
@@ -17,6 +19,12 @@ public final class DocumentationRules {
     private static final Pattern MAVEN = Pattern.compile(
             "^\\s*(?:(?:PS[^>]*>|\\$|>)\\s*)?(?:&\\s*)?(?:\\.?(?:/|\\\\))?mvnw?(?:\\.cmd|\\.bat)?(?:\\s|$)", Pattern.CASE_INSENSITIVE);
     private DocumentationRules() { }
+
+    public static List<CanonicalFiles.Entry> maintainedInventory(Path root) throws IOException {
+        return CanonicalFiles.inventory(root, GovernanceProfiles.DOCUMENT_EXCLUSIONS).stream()
+                .filter(entry -> entry.escaped() || !entry.directory() && entry.relative().endsWith(".md"))
+                .toList();
+    }
 
     public static List<BoundaryRules.Finding> inspect(Path root, String relative, String text) {
         var findings = new ArrayList<BoundaryRules.Finding>();
