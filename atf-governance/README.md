@@ -51,6 +51,8 @@ The [library guide](../docs/ATF_Governance_Library.md) explains the pinned publi
 | Testing | Visible strategy links and cross-engine audit coverage in [testing rules](src/main/java/com/atf/governance/documentation/TestingDocumentationRules.java) |
 | Evidence | Required Java and SPI roots in the [source-owner profile](src/main/java/com/atf/governance/evidence/SourceOwnerProfile.java) |
 
+Keep the smallest local test that proves each policy uses the published rule and reports an actionable finding. The producer qualifies generic parser and validation cases. The [transfer inventory](src/test/resources/governance/producer-owned-tests.tsv) records where those cases now run.
+
 The library admits each required Java source set and parses the inventory in one batch. The project tests reject missing, empty or redirected source sets. The Shop alignment test reads executable declarations and verifies the contracted entry points, business titles and engine-neutral source.
 
 The documentation check, paired-edition audit and receipt validation share one Markdown inventory. Current evidence validates the required source owners, and historical verification uses the inputs recorded at capture.

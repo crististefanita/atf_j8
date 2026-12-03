@@ -58,25 +58,6 @@ public final class TechnologyRulesTest {
         }
     }
 
-    @Test public void commentsExamplesAndOtherSectionsCannotSupplyTheTechnologyContract() throws Exception {
-        var selected = TechnologyRules.selected(RunConfiguration.findRoot());
-        String valid = catalog(selected);
-        String java = valid.lines().filter(line -> line.startsWith("| Java |")).findFirst().orElseThrow();
-        for (String changed : new String[]{"<!--\n" + valid + "\n-->", "~~~markdown\n" + valid + "\n~~~",
-                "<details>\n<summary>Support</summary>\n" + valid + "\n</details>",
-                valid.replace("<details>", "<details open>"), valid.replace("</details>", ""),
-                valid.replace(java, "<!-- " + java + " -->"), valid.replace(java, "~~~text\n" + java + "\n~~~"),
-                valid.replace(java, "") + "\n## Another owner\n\n" + java,
-                valid.replace("runtime, reporting and verification", "Additional details"),
-                valid.replace("| Java |", "| Other |"), valid + "\n<a id=\"technology-stack\"></a>"}) {
-            var findings = TechnologyRules.inspect(changed, selected);
-            Assertions.assertFalse(findings.isEmpty(), changed);
-            Assertions.assertTrue(findings.stream().allMatch(row -> row.rule().equals("DOC-TECHNOLOGY")
-                    && row.path().equals("README.md") && !row.hint().isBlank()), findings.toString());
-        }
-        Assertions.assertTrue(TechnologyRules.inspect("<!-- Not a section -->\n" + valid + "\n## Other\n\nLiteral supporting prose.", selected).isEmpty());
-    }
-
     @Test public void orientationAndActiveFeedbackRoutesMustRemainVisibleBeforeDetail() {
         String valid = "# Framework\n\n## At a glance\n\nJUnit selects Playwright or Selenium and publishes Extent evidence.\n\n"
                 + "## Details\n\n[Active feedback](docs/feedback/README.md)\n\n[Practices](docs/BestPractices.md)\n";

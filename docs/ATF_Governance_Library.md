@@ -12,7 +12,7 @@ The Governance Kit is consumed as a pinned JAR/POM with an explicit local profil
 | Inventory and native XML | Source owners, browser engine and report identity | [Evidence admission](../atf-governance/src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java) |
 | Publication identity | Loaded Governance Kit and Extent JAR/POM pairs | [Kit adoption](../atf-governance/src/test/java/com/atf/governance/SharedGovernanceAdoptionTest.java) · [Extent pair](../atf-governance/src/test/java/com/atf/governance/ProjectGovernanceTest.java) |
 
-The active publication is `atf.api:atf-governance-kit:1.0.0-g7` with neutral `atf.api:atf-core:1.0.0-c6`. Recorded historical evidence keeps its original versions and hashes.
+The active publication is `atf.api:atf-governance-kit:1.0.0-g8` with neutral `atf.api:atf-core:1.0.0-c6`. Recorded historical evidence keeps its original versions and hashes.
 
 ## Verification flow
 
@@ -59,7 +59,7 @@ Native tests invoke the shared rules directly for feedback, naming and copied-so
 | Reusable rule or tool report defect | Governance Kit producer | Minimal violation and repair, preserved rule ID, qualified JAR/POM |
 | Project policy or adoption | This project | Source-bound local test, negative case, repair and both documentation editions |
 
-Use the [producer feedback register](https://github.com/crististefanita/atf_j0/blob/fee1df876f1fd00c52ee97267933141fa9429e1f/docs/feedback/ATF_Governance_Library_Feedback.md) for shared mechanisms. Include the native rule ID, affected file or report, and the expected finding. In this project, keep the actionable adoption work in [active feedback](feedback/README.md).
+Use the [producer feedback register](https://github.com/crististefanita/atf_j0/blob/main/docs/feedback/ATF_Governance_Library_Feedback.md) for shared mechanisms. Include the native rule ID, affected file or report, and the expected finding. In this project, keep the actionable adoption work in [active feedback](feedback/README.md).
 
 Accept a new publication after producer qualification, loaded-binary verification and consumer tests. Recheck local policies on the current source, including the negative case and its repair.
 
@@ -73,7 +73,10 @@ For parallel consumer runs, use distinct owned Maven local repositories through 
 
 ## Verification and limits
 
-The published pair includes the g6 native reader and the g7 method projection. The producer qualification is recorded with its exact binary and source seal. The consumer discovery guard records three transferred cases and verifies the sealed source and producer report name.
+The published pair includes shared documentation, Java and evidence rules. Its receipt records the exact binary, sealed inputs and case identities from the original Surefire reports.
+
+- The [transfer inventory](../atf-governance/src/test/resources/governance/producer-owned-tests.tsv) links each retired consumer test to its qualified producer case.
+- The [adoption test](../atf-governance/src/test/java/com/atf/governance/SharedGovernanceAdoptionTest.java) checks the source seal, the producer cases, the loaded JAR and local discovery.
 
 - The producer covers declaration forms, comments and annotation formatting. [Producer spacing tests](https://github.com/crististefanita/atf_j0/blob/351f868a1e9012f9b95937858230c6f24c259209/atf-governance-kit/src/test/java/atf/governance/jvm/JavaDeclarationSpacingTest.java)
 - The consumer checks the selected blank-line policy, file and line diagnostics, and a repaired input. [Consumer spacing tests](../atf-governance/src/test/java/com/atf/governance/JavaSeparationRulesTest.java)

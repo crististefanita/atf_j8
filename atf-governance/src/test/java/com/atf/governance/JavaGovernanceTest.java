@@ -37,17 +37,14 @@ public final class JavaGovernanceTest {
     }
 
     @Test public void methodBudgetUsesAstSpansAndAcceptsTheExactBoundary() throws Exception {
-        String template = "package com.atf.ui; class Probe { int value;\nvoid work() {\n%s}\n}";
-        Assertions.assertTrue(BoundaryRules.inspect("atf-ui", MAIN, template.formatted("value++;\n".repeat(98))).isEmpty());
-        var findings = BoundaryRules.inspect("atf-ui", MAIN, template.formatted("value++;\n".repeat(99)));
+        String header = "package com.atf.ui; class Probe { int value;\n";
+        String work = "void work() {\n" + "value++;\n".repeat(98) + "}\n";
+        String boundary = header + work + "// owned explanation\n".repeat(218) + "}";
+        Assertions.assertTrue(BoundaryRules.inspect("atf-ui", MAIN, boundary).isEmpty());
+        var findings = BoundaryRules.inspect("atf-ui", MAIN, boundary.replace("}\n", "value++;\n}\n"));
         assertFinding(findings, "CODE-METHOD-SIZE", MAIN);
+        assertFinding(findings, "CODE-CLASS-SIZE", MAIN);
         Assertions.assertTrue(findings.stream().anyMatch(row -> row.observed().contains("101 lines")));
-    }
-
-    @Test public void classBudgetIncludesNestedDeclarationsAndAcceptsRepairedSmallTypes() throws Exception {
-        String source = "package com.atf.ui; class Probe {\n" + "// owned explanation\n".repeat(319) + "}";
-        assertFinding(BoundaryRules.inspect("atf-ui", MAIN, source), "CODE-CLASS-SIZE", MAIN);
-        Assertions.assertTrue(BoundaryRules.inspect("atf-ui", MAIN, source.replace("// owned explanation\n".repeat(319), "int value;\n")).isEmpty());
     }
 
     private static void assertFinding(List<BoundaryRules.Finding> findings, String rule, String path) {

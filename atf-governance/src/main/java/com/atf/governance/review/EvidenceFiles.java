@@ -13,8 +13,12 @@ public final class EvidenceFiles {
     public static Path resolve(Path root, String relative) throws Exception {
         try { return CanonicalFiles.resolve(root, relative); }
         catch (java.io.IOException | java.nio.file.InvalidPathException invalid) {
-            throw new IllegalArgumentException("RAG-PATH: Repair hint: restore a canonical owned regular evidence file: " + relative, invalid);
+            throw new IllegalArgumentException(unownedPathHint(relative), invalid);
         }
+    }
+
+    static String unownedPathHint(String relative) {
+        return "RAG-PATH: Repair hint: restore a canonical owned regular evidence file: " + relative;
     }
 
     static List<String> staleDeclared(Path root, Map<String, String> declared) throws Exception {

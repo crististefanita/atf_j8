@@ -10,16 +10,6 @@ public final class FeedbackRulesTest {
     private static final String PATH = "docs/feedback/README.md";
     private static final String ACTIVE = "| F-001 | P2 | [Owner](owner.md) | Repair the local contract and verify its original observable result |\n";
 
-    @Test public void activeItemsRequireUniqueIdsLocalOwnersAndCategoricalPriority() {
-        Assertions.assertTrue(inspect(ACTIVE, FEEDBACK).isEmpty());
-        assertRule(ACTIVE + ACTIVE, "FEEDBACK-ID");
-        assertRule(ACTIVE.replace("[Owner](owner.md)", "someone"), "FEEDBACK-OWNER");
-        assertRule(ACTIVE.replace("owner.md", "C:/workspace/owner.md"), "FEEDBACK-OWNER");
-        assertRule(ACTIVE.replace("owner.md", "HTTPS://example.invalid/owner.md"), "FEEDBACK-LOCAL");
-        assertRule(ACTIVE.replace("P2", "97"), "FEEDBACK-PRIORITY");
-        assertRule(ACTIVE + ACTIVE.replace("F-001", "F-002").replace("P2", "P1"), "FEEDBACK-PRIORITY");
-    }
-
     @Test public void completedWorkAndDisguisedRegistersAreRejected() {
         assertRule(ACTIVE.replace("Repair the local contract and verify its original observable result", "CLOSED"), "FEEDBACK-ACTIVE");
         assertRule(ACTIVE.replace("Repair the local contract", "Implemented the local contract"), "FEEDBACK-ACCEPTANCE");

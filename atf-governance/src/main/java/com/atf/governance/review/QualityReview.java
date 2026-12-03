@@ -1,6 +1,6 @@
 package com.atf.governance.review;
 
-import atf.governance.evidence.CanonicalFiles;
+import atf.governance.evidence.SourceCitations;
 import com.fasterxml.jackson.databind.JsonNode;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -36,15 +36,16 @@ public final class QualityReview {
                 var first = citation.path("firstLine");
                 var last = citation.path("lastLine");
                 String hint = "RAG-CITATION: Repair hint: cite exact current source bytes and a real integer line range for " + id;
-                if (!positiveInteger(first) || !positiveInteger(last) || last.intValue() < first.intValue()) {
+                if (!positiveInteger(first) || !positiveInteger(last)) {
                     findings.add(hint);
                     continue;
                 }
-                Path file = EvidenceFiles.resolve(root, citation.path("path").asText());
-                long lines;
-                try (var source = java.nio.file.Files.lines(file)) { lines = source.count(); }
-                if (!CanonicalFiles.digest(file).equals(citation.path("sha256").asText()) || last.intValue() > lines)
-                    findings.add(hint);
+                String path = citation.path("path").asText();
+                var result = SourceCitations.inspect(root, new SourceCitations.Citation(
+                        path, citation.path("sha256").asText(), first.intValue(), last.intValue()));
+                if (result == SourceCitations.Result.OUTSIDE_SCOPE)
+                    throw new IllegalArgumentException(EvidenceFiles.unownedPathHint(path));
+                if (result != SourceCitations.Result.MATCHED) findings.add(hint);
             }
         }
         if (!observed.equals(AXES) || axes.size() != AXES.size())
