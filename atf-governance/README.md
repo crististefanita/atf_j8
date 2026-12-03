@@ -24,7 +24,9 @@ flowchart LR
 <details>
 <summary>Referințe — reguli și proces</summary>
 
-[Granițe](src/main/java/com/atf/governance/BoundaryRules.java); [probe de proprietate](src/test/java/com/atf/governance/OwnershipRulesTest.java); [proces de revizie](../docs/RAG.md).
+- [Granițele modulelor](src/main/java/com/atf/governance/BoundaryRules.java)
+- [Testele de responsabilitate](src/test/java/com/atf/governance/OwnershipRulesTest.java)
+- [Procesul de revizie](../docs/RAG.md)
 
 </details>
 
@@ -40,23 +42,16 @@ Autoverificarea raportului rămâne în atf-reporting deoarece ReportRun o apele
 
 ## Biblioteca comună și politica locală
 
-Wrapper-ele Jupiter păstrează descoperirea nativă. Publicația fixată execută mecanicile comune; [politica consumatorului](src/main/java/com/atf/governance/ConsumerGovernancePolicy.java) declară domeniul, responsabilitatea și bugetele.
+[Ghidul bibliotecii](../docs/ATF_Governance_Library.md) explică publicația fixată și testele care dovedesc integrarea. Modulul definește următoarele decizii specifice proiectului.
 
-| Responsabil | Contract |
+| Politică | Declarație locală |
 |---|---|
-| Biblioteca comună | Analiză Java în lot, declarații Maven și verificări Markdown profilate |
-| Mecanisme comune pentru dovezi | Inventare canonice, surse Git cu limite și selecție de cohorte fără scriere |
-| Adaptoarele locale | Numele pachetelor, graful modulelor, limitele legendelor, limbile și indicii stabili |
-| Testele native | Identități existente, controale negative/reparări și calificarea JAR-ului încărcat |
-| Execuția aplicației | Pagini de domeniu, etape și valori independente de business |
+| Cod | Dependențe între module, responsabili SDK și limite ale surselor în [politica de consum](src/main/java/com/atf/governance/ConsumerGovernancePolicy.java) |
+| Documentație | Limbile edițiilor, legendele diagramelor și formatul feedbackului în [profiluri](src/main/java/com/atf/governance/GovernanceProfiles.java) |
+| Testare | Legături vizibile către strategie și acoperirea auditului pe ambele motoare în [regulile de testare](src/main/java/com/atf/governance/documentation/TestingDocumentationRules.java) |
+| Dovezi | Rădăcinile Java și SPI obligatorii în [profilul responsabililor surselor](src/main/java/com/atf/governance/evidence/SourceOwnerProfile.java) |
 
-Domeniul obligatoriu gol, fișierele lipsă și regulile omise sunt refuzate. [Ghidul bibliotecii](../docs/ATF_Governance_Library.md) descrie granița publicației; [adoptarea](src/test/java/com/atf/governance/SharedGovernanceAdoptionTest.java) verifică perechea efectiv încărcată.
-
-Un singur JavaSourceContext admis furnizează toate verificările din controlul nativ al inventarului. Fațadele de compatibilitate deleagă motorului comun; un scanner copiat sub alt namespace este refuzat. Graful modulelor, responsabilii surselor, bugetele runner-ului, limbile și etichetele diagramelor rămân date locale explicite.
-
-Dovezile curente și istorice folosesc politici Git separate. Schimbarea unui document, POM sau responsabil nu transformă o dovadă veche în acceptanță curentă. Identitățile native originale, controalele negative și intrările reparate rămân în acest modul.
-
-[Profilul responsabililor sursei](src/main/java/com/atf/governance/evidence/SourceOwnerProfile.java) declară rădăcinile Java și SPI obligatorii. Captura curentă refuză responsabili lipsă sau goi înaintea unei dovezi noi. Operația verify-captured păstrează domeniul istoric și nu aplică populația curentă a responsabililor.
+Un singur context comun al surselor Java deservește verificarea inventarului. Testele de adoptare resping intrările lipsă, ID-urile de reguli omise și testele consumatorului care nu sunt descoperite. Captura curentă validează responsabilii obligatorii ai surselor, iar verificarea istorică folosește intrările consemnate la captură.
 
 ## Limita acceptanței
 

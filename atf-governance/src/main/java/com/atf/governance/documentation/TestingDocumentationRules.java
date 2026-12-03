@@ -1,6 +1,7 @@
 package com.atf.governance.documentation;
 
 import atf.governance.markdown.MarkdownSource;
+import atf.governance.documentation.profiled.TechnologyOverviewRules;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -21,10 +22,10 @@ public final class TestingDocumentationRules {
         if (documents.containsKey("docs/Testing.md")) findings.add("Remove the competing top-level strategy owner");
         for (String route : List.of("README.md", "docs/README.md")) {
             String target = route.equals("README.md") ? "docs/testing/README.md" : "testing/README.md";
-            if (!documents.getOrDefault(route, "").contains("](" + target + ")")) findings.add("Route " + route + " to " + target);
+            route(findings, documents, route, target);
         }
         String strategy = documents.getOrDefault("docs/testing/README.md", "");
-        if (!strategy.contains("](Results.md)")) findings.add("Route strategy to result interpretation");
+        route(findings, documents, "docs/testing/README.md", "Results.md");
         for (String required : List.of("Playwright", "Selenium", "UI_ONLY", "UI_API"))
             if (!strategy.contains(required)) findings.add("Explain the proof boundary of " + required);
         String results = documents.getOrDefault("docs/testing/Results.md", "");
@@ -35,6 +36,13 @@ public final class TestingDocumentationRules {
             findings.add("Keep changing run counts in qualified evidence, not in " + entry.getKey());
         return findings.stream().map(finding -> "DOC-TESTING-OWNER: Repair hint: " + finding
                 + ". Keep strategy, evidence limits and result interpretation under docs/testing; commands remain collapsed. Owner: docs/testing/README.md. Recheck: mvn -pl atf-governance -am verify.").toList();
+    }
+
+    private static void route(List<String> findings, Map<String,String> documents, String owner, String target) {
+        var policy = new TechnologyOverviewRules.Route(target, null, "DOC-TESTING-OWNER", "Route " + owner + " to " + target,
+                "Restore a visible local route outside examples, comments and disclosures.");
+        TechnologyOverviewRules.routes(MarkdownSource.parse(documents.getOrDefault(owner, "")), List.of(policy))
+                .forEach(check -> findings.add(check.observed()));
     }
 
     public static List<String> uiOperationProof(String strategy, Set<String> required) {

@@ -14,6 +14,7 @@ public final class DocumentationRulesTest {
         assertFinding(root, "![Owned diagram](missing.svg)", "DOC-LINK");
         Files.writeString(root.resolve("owned.svg"), "<svg/>");
         Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", "![Owned diagram](owned.svg)").isEmpty());
+        sharedReferencesAndFragmentsRejectMissingOwnersThenAcceptTheirRepair(root);
         for (String markup : List.of("<font size='2'>Contract</font>", "<span style='width:10px'>Contract</span>",
                 "<details style='color:red'><summary>Detail</summary></details>", "<style>body{width:200px}</style>"))
             assertFinding(root, markup, "DOC-STYLE");
@@ -88,6 +89,18 @@ public final class DocumentationRulesTest {
                 .stream().anyMatch(row -> row.rule().equals("DOC-DIRECTION")));
         Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", valid.replace("flowchart LR", "flowchart LR\ndirection TD") + context)
                 .stream().anyMatch(row -> row.rule().equals("DOC-DIRECTION")));
+    }
+
+    private static void sharedReferencesAndFragmentsRejectMissingOwnersThenAcceptTheirRepair(Path root) throws Exception {
+        assertFinding(root, "[Owner][missing]", "DOC-LINK");
+        String reference = "![Owned diagram][diagram]\n\n[diagram]: owned.svg\n";
+        assertFinding(root, reference.replace("owned.svg", "missing.svg"), "DOC-LINK");
+        Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", reference).isEmpty());
+        Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", "`[Example](missing.md)`").isEmpty(),
+                "Inline examples cannot become physical link obligations");
+        Files.writeString(root.resolve("owned.html"), "<section id='owned'>Owned</section>");
+        assertFinding(root, "[Evidence](owned.html#missing)", "DOC-ANCHOR");
+        Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", "[Evidence](owned.html#owned)").isEmpty());
     }
 
     private static Path fixture() throws Exception { return Files.createTempDirectory(Path.of("target"), "document-probe-").toAbsolutePath(); }

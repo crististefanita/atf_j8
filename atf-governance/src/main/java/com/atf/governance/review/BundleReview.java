@@ -122,15 +122,27 @@ public final class BundleReview {
     }
 
     private static void verifyInputs(Path root, JsonNode inputs, List<Finding> findings) throws Exception {
-        var expected = ExecutionInputs.required(root);
-        var names = new HashSet<String>(); inputs.fieldNames().forEachRemaining(names::add);
-        if (!names.equals(expected)) add(findings, "RAG-SOURCE-MISSING", "release.json", "Bind the complete runtime, test and configuration owner closure without unrelated inputs.");
-        var entries = inputs.fields();
-        while (entries.hasNext()) {
-            var entry = entries.next();
-            if (!EvidenceFiles.digest(EvidenceFiles.resolve(root, entry.getKey())).equals(entry.getValue().asText()))
-                add(findings, "RAG-STALE", entry.getKey(), "Requalify changed execution inputs; a historical run is not fresh acceptance.");
+        findings.addAll(inspectInputs(root, ExecutionInputs.required(root), inputs));
+    }
+
+    static List<Finding> inspectInputs(Path root, Set<String> expected, JsonNode inputs) throws Exception {
+        var findings = new ArrayList<Finding>();
+        var observed = new java.util.TreeMap<String,String>();
+        inputs.fields().forEachRemaining(entry -> observed.put(entry.getKey(), entry.getValue().asText()));
+        if (expected.isEmpty() || !observed.keySet().equals(expected))
+            add(findings, "RAG-SOURCE-MISSING", "release.json", "Bind the complete runtime, test and configuration owner closure without unrelated inputs.");
+        if (observed.isEmpty()) return List.copyOf(findings);
+        // The consumer owns the exact inventory above. Shared mechanics check every declared file,
+        // including rejected extras, preserving stale/path diagnostics independently of scope.
+        for (var entry : CanonicalFiles.inspect(root, observed.keySet(), observed)) {
+            if (entry.kind() == CanonicalFiles.Kind.STALE)
+                add(findings, "RAG-STALE", entry.path(), "Requalify changed execution inputs; a historical run is not fresh acceptance.");
+            else if (entry.kind() == CanonicalFiles.Kind.OUTSIDE_SCOPE) {
+                EvidenceFiles.resolve(root, entry.path());
+                throw new IllegalArgumentException("RAG-PATH: declared execution input changed canonical ownership during inspection");
+            } else throw new IllegalStateException("Declared input verification returned an inconsistent inventory");
         }
+        return List.copyOf(findings);
     }
 
     private static void inspectExecution(Path root, Path bundle, JsonNode hashes, String engine, JsonNode selection,

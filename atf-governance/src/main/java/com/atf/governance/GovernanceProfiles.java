@@ -12,6 +12,8 @@ import java.util.regex.Pattern;
 
 /** Project identities and budgets configure the shared mechanisms; no scanner is implemented here. */
 public final class GovernanceProfiles {
+    public static final atf.governance.documentation.links.DocumentationLocalLinks.Profile DOCUMENT_LINKS =
+            atf.governance.documentation.links.DocumentationLocalLinks.Profile.references();
     public static final DocumentationParityRules.Profile EDITIONS = new DocumentationParityRules.Profile(true, true, true, true);
     public static final DiagramSupportRules.FlowProfile FLOW = new DiagramSupportRules.FlowProfile(
             Set.of("flowchart", "graph"), Set.of("LR"), 3, 2, 3, false);
@@ -44,13 +46,15 @@ public final class GovernanceProfiles {
 
     public static atf.governance.ownership.LegacyImplementationRules.Profile legacy() {
         return atf.governance.ownership.LegacyImplementationRules.Profile.consumer(List.of(
-                facade("BoundaryRules", "atf.governance.jvm.JavaSourceRules", "atf.governance.jvm.NamespaceOwnershipRules"),
-                facade("JavaStructureRules", "atf.governance.jvm.JavaSourceRules", "atf.governance.jvm.JavaDeclarationSpacing"),
+                facade("BoundaryRules", "atf.governance.jvm.JavaSourceRules", "atf.governance.jvm.NamespaceOwnershipRules",
+                        "atf.governance.jvm.JavaDeclarationSpacing"),
                 facade("MavenRules", "atf.governance.maven.MavenPolicyRules"),
                 facade("TechnologyRules", "atf.governance.documentation.profiled.TechnologyOverviewRules", "atf.governance.maven.MavenDependencyRules"),
                 facade("GenericNamingRules", "atf.governance.documentation.profiled.TextIdentityRules"),
                 facade("TranslationRules", "atf.governance.documentation.profiled.EditionLanguageRules", "atf.governance.evidence.CanonicalFiles"),
-                facade("DocumentationRules", "atf.governance.markdown.MarkdownChecks", "atf.governance.documentation.profiled.DiagramSupportRules"),
+                facade("DocumentationRules", "atf.governance.markdown.MarkdownChecks", "atf.governance.documentation.profiled.DiagramSupportRules",
+                        "atf.governance.documentation.links.DocumentationLocalLinks"),
+                facade("documentation.TestingDocumentationRules", "atf.governance.documentation.profiled.TechnologyOverviewRules"),
                 facade("GovernanceOwnershipRules", "atf.governance.evidence.CanonicalFiles"),
                 facade("documentation.MarkdownAnchors", "atf.governance.documentation.links.MarkdownAnchorIndex"),
                 facade("documentation.EditionParityRules", "atf.governance.documentation.profiled.DocumentationParityRules"),

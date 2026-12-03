@@ -2,15 +2,14 @@
 
 ## Pe scurt
 
-Biblioteca comună separă mecanismul de politică: o corecție a algoritmului se întreține o singură dată, iar fiecare proiect își verifică propriile cerințe. [Ghidul binar](../lib/README.Governance.md) descrie coordonata și integrarea.
+Integrarea Governance Kit folosește o pereche JAR/POM fixată și un profil local explicit. Testele native verifică o încălcare și remedierea ei prin API-ul publicat. Consultă [ghidul binarului](../lib/README.Governance.md).
 
-| Nivel | Comun | Local |
+| Mecanism comun | Decizie locală | Dovadă la consumator |
 |---|---|---|
-| Documentație | Structură, stil, proză, diagrame și legături | Limbă, inventar și excepții aprobate |
-| Surse | Modele lexicale și fapte structurale | Graful modulelor și regulile aplicației |
-| Acceptanță | Intrări obligatorii și diagnostice cu hint-uri | Wrapper-e JUnit și selecție de suită |
-| XML nativ | Identități, totaluri și rezultate ale testelor | Proprietatea motorului și corelarea cu auditul |
-| Distribuire | JAR/POM identificat și ghid versionat | Integrarea și verificarea binarului încărcat |
+| Markdown și legături | Limbă, limite pentru legende și legături obligatorii pentru testare | [Testele documentației](../atf-governance/src/test/java/com/atf/governance/DocumentationRulesTest.java) |
+| Fapte Java și Maven | Sensul dependențelor, responsabilul SDK și limitele de sursă | [Verificările codului](../atf-governance/src/test/java/com/atf/governance/GovernanceRulesTest.java) |
+| Inventar și XML nativ | Responsabilii surselor, motorul browserului și identitatea raportului | [Admiterea dovezilor](../atf-governance/src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java) |
+| Identitatea publicației | ID-uri de reguli obligatorii și descoperirea nativă JUnit | [Testele de adoptare](../atf-governance/src/test/java/com/atf/governance/SharedGovernanceAdoptionTest.java) |
 
 Publicația activă este `atf.api:atf-governance-kit:1.0.0-g3`, cu dependența neutră `atf.api:atf-core:1.0.0-c6`. Dovezile istorice păstrează versiunile și hash-urile originale.
 
@@ -29,9 +28,9 @@ flowchart LR
 <details>
 <summary><strong>Legendă — responsabilități și rezultat</strong></summary>
 
-- Săgețile urmăresc datele: inventarul și profilul intră în algoritm, iar constatările ajung la testul local.
-- Biblioteca descrie încălcarea și remedierea; wrapper-ul decide verdictul folosind și cerințele locale.
-- Schema descrie procesul de guvernanță, nu execuția scenariilor aplicației.
+- Inventarul furnizează fișierele verificate.
+- Profilul proiectului stabilește domeniul și limitele.
+- Testele native verifică abaterea și remedierea ei.
 
 </details>
 
@@ -48,54 +47,22 @@ flowchart LR
 
 ## Granițe și personalizare
 
-Acest proiect consumă binarul și păstrează wrapper-ele JUnit native. Sursele bibliotecii și testele producătorului nu se copiază în proiect.
-
-- Profilul declară explicit limba și cerințele de orientare; un root absent nu selectează automat un set mai mic de reguli.
-- Modulele, release-urile, pragurile și excepțiile aprobate aparțin proiectului. Regulile aplicației și autoritatea dovezilor rămân la consumator.
-- Un wrapper poate adăuga verificări documentate. Nu poate elimina reguli obligatorii, ascunde încălcări sau transforma un inventar gol în succes.
+[Politica de consum](../atf-governance/src/main/java/com/atf/governance/ConsumerGovernancePolicy.java) definește graful modulelor, inventarul documentelor și limitele verificate. Adaptorul local păstrează ID-urile publicate ale regulilor și adaugă fișierul afectat și comanda de reverificare. Testul de adoptare folosește același adaptor ca analiza proiectului.
 
 ## Distribuire și portabilitate
 
-Mecanismele reutilizabile și autoritatea au responsabili separați:
-
-| Mecanism | Execuție comună | Autoritate locală |
-|---|---|---|
-| Admiterea surselor | Un lot Java admis, spațiere și namespace-uri | Graful modulelor, responsabili SDK și limite pentru surse |
-| Documentație | Proiecție Markdown, suport pentru diagrame și schemă de feedback | Etichete, priorități, limbi și limitele legendelor |
-| Identitatea dovezilor | Inventare canonice exacte și citiri Git cu limite | Responsabili obligatorii și mod curent sau istoric |
-| Descoperire nativă | Identități obligatorii și verificarea publicației încărcate | Teste existente, intrări negative și reparări reale |
-
-Numele de compatibilitate rămân fațade subțiri. Redenumirea unei implementări copiate nu o transformă în politică locală; controlul comun al responsabilității verifică aceste surse prin același wrapper folosit de proba negativă.
-
-Perechile fizice din `lib/` și POM-urile publicate păstrează dependențele tranzitive. Bootstrap-ul rulează din rădăcina proiectului și folosește căi relative; nu cere checkout-uri vecine sau directoare personale.
+Perechile JAR/POM din `lib/` păstrează dependențele tranzitive. Maven le pregătește folosind căi relative la proiect. Testele verifică originea și hash-ul claselor încărcate efectiv.
 
 Pentru consumatori rulați în paralel, folosiți repository-uri Maven locale distincte prin `-Dmaven.repo.local`. Într-un cache comun, terminați bootstrap-ul înaintea JVM-urilor native și serializați reinstalările; Windows poate bloca JAR-urile încărcate.
 
-| Control | Dovadă cerută | Eșec care trebuie detectat |
-|---|---|---|
-| Identitate | Coordonată și SHA-256 pentru JAR/POM | Pereche modificată sau versiune greșită |
-| Încărcare | Originea clasei și hash-ul binarului încărcat | Clasă din surse sau alt cache |
-| Intrări | Inventar explicit, real și nevid | Root greșit, fișier absent, duplicat sau ieșire din proiect |
-| Acoperire | ID-uri obligatorii și teste JUnit descoperite | Regulă omisă sau selecție fără teste |
-| Compatibilitate | Fixture-uri invalide și reparate în wrapper-ele native | Schimbare de verdict sau pierdere de diagnostic |
-
 ## Verificare și limite
 
-Pentru versiunea `1.0.0-g2`, fiecare ediție a trecut 110 teste de guvernanță și 20 de teste ale celorlalte module ale reactorului Maven. Cele 27 de rapoarte JUnit din fiecare ediție consemnează zero eșecuri, erori sau teste sărite. [Măsurătorile GOV-006](https://github.com/crististefanita/atf_j0/blob/main/docs/governance/evidence/GOV-006/README.md) descriu costul analizării surselor într-un singur lot.
+Producătorul a calificat g3 cu 128 de teste native. Garda de descoperire a consumatorului consemnează trei cazuri transferate și verifică sursa fixată și numele raportului producătorului.
 
-| Versiunea bibliotecii | Producător | Dovezi ale consumatorului la adoptarea g3, per ediție |
-|---|---|---|
-| `1.0.0-g3` | 128 de teste; fără eșecuri, erori sau teste omise | 110 teste de guvernanță + 20 în celelalte module ale reactorului; 27 de rapoarte originale |
+- Producătorul acoperă formele declarațiilor, comentariile și formatarea adnotărilor. [Testele producătorului](https://github.com/crististefanita/atf_j0/blob/efb945f81e8703c3b957bdcb1720464aa6b5f106/atf-governance-kit/src/test/java/atf/governance/jvm/JavaDeclarationSpacingTest.java)
+- Consumatorul verifică politica de separare prin linii goale, diagnosticul cu fișier și linie și o intrare remediată. [Testele consumatorului](../atf-governance/src/test/java/com/atf/governance/JavaSeparationRulesTest.java)
 
-Cele 130 de identități de test din rularea de adoptare au corespuns selecției g2 acceptate. Calificarea documentației și a bibliotecii rămâne separată de dovezile execuției aplicației.
-
-- Proiecția `JavaSourceFacts.references` conține identificatori și selecții de membri; numele referințelor de metodă cer AST-ul expus sau `codeOnly`.
-- Wrapper-ul păstrează regula locală și fixture-ul negativ pentru sintaxa pe care o guvernează.
-- Ediția `1.0.0-g3` repară identitățile logice ale fragmentelor de adnotări fără pachet. Wrapper-ele locale decid în continuare acceptanța consumatorului; cele 128 de teste trecute ale producătorului califică separat ediția comună.
-
-Rulați wrapper-ele locale după instalarea perechii distribuite. Un raport al producătorului nu reprezintă execuția testelor acestui proiect.
-
-Dovezile istorice își păstrează intrările și limitele. O modificare de POM sau documentație cere o verificare nouă pentru acel domeniu; recalcularea hash-urilor nu este reexecutare.
+Rulează adaptoarele JUnit locale pentru calificarea versiunii curente. Dovezile istorice își păstrează domeniul, intrările și hash-urile originale.
 
 <details>
 <summary><strong>Comenzi — pregătire Maven</strong></summary>

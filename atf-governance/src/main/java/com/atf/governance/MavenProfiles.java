@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import static atf.governance.maven.MavenPolicyRules.ANY;
 
 /** Dependency authority, required declarations and JVM limits are project data. */
 public final class MavenProfiles {
@@ -29,15 +30,15 @@ public final class MavenProfiles {
         rules.add(rule("RETIRED", "com.atf", "atf-tests", Set.of(), List.of()));
         var edges = new ArrayList<MavenPolicyRules.Allowance>();
         ConsumerGovernancePolicy.PRODUCTION_EDGES.forEach((module, targets) -> targets.forEach(target -> edges.add(allow(module, "com.atf", target))));
-        rules.add(rule("GRAPH", "com.atf", "*", PRODUCTION, edges));
+        rules.add(rule("GRAPH", "com.atf", ANY, PRODUCTION, edges));
         rules.add(rule("GOVERNANCE", "com.atf", "atf-governance", Set.of(), List.of(allow("atf-governance", "com.atf", "atf-governance"))));
-        for (String group : List.of("org.testng", "junit", "org.junit.vintage")) rules.add(rule("RUNNER", group, "*", Set.of(), List.of()));
-        for (String group : List.of("org.junit.jupiter", "org.junit.platform")) rules.add(rule("JUPITER", group, "*", PRODUCTION,
+        for (String group : List.of("org.testng", "junit", "org.junit.vintage")) rules.add(rule("RUNNER", group, ANY, Set.of(), List.of()));
+        for (String group : List.of("org.junit.jupiter", "org.junit.platform")) rules.add(rule("JUPITER", group, ANY, PRODUCTION,
                 List.of(allow("atf-junit", "org.junit.jupiter", "junit-jupiter-api"))));
-        rules.add(rule("SDK", "com.microsoft.playwright", "*", Set.of(), List.of(allow("atf-playwright", "*", "*"))));
-        rules.add(rule("SDK", "org.seleniumhq.selenium", "*", Set.of(), List.of(allow("atf-selenium", "*", "*"))));
-        rules.add(rule("REPORTING", "atf.api", "atf-reporting", PRODUCTION, List.of(allow("atf-reporting", "*", "*"))));
-        rules.add(rule("KIT", "atf.api", "atf-governance-kit", Set.of(), List.of(allow("atf-governance", "*", "*"))));
+        rules.add(rule("SDK", "com.microsoft.playwright", ANY, Set.of(), List.of(allow("atf-playwright", ANY, ANY))));
+        rules.add(rule("SDK", "org.seleniumhq.selenium", ANY, Set.of(), List.of(allow("atf-selenium", ANY, ANY))));
+        rules.add(rule("REPORTING", "atf.api", "atf-reporting", PRODUCTION, List.of(allow("atf-reporting", ANY, ANY))));
+        rules.add(rule("KIT", "atf.api", "atf-governance-kit", Set.of(), List.of(allow("atf-governance", ANY, ANY))));
         return List.copyOf(rules);
     }
 
