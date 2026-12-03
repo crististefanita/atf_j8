@@ -6,5 +6,4 @@ determine when the row is removed. Stable contracts belong in
 
 | ID | Priority | Owner | ToDo and closure criterion |
 |---|---|---|---|
-| F-068 | P2 | [Selenium](../../atf-selenium/README.md) | Verify the SDK-owned quit and service release across the complete native selection. Each invocation must report `RELEASED` and meet the 90-second release ceiling |
-| F-069 | P2 | [Reporting](../../atf-reporting/README.md) | Qualify the existing Shop selection on both engines when the configured product is in stock. Reconcile all original Extent scenario views in TAB MCP at 1100 px before current-source catalog admission |
+| F-069 | P2 | [Reporting](../../atf-reporting/README.md) | Reconcile every scenario in both current Extent originals in TAB MCP at 1100 px and admit the cohort against its recorded execution baseline |
