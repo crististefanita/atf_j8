@@ -1,4 +1,4 @@
-# Final release — 20261203-064625
+# Final release — 20261203-082131
 
 The same six existing methods passed on both real engines through one native selection per engine. Each HTML is the engine's complete original report, with scenario navigation and independent outcomes.
 
