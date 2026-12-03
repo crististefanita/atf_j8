@@ -11,7 +11,7 @@ Biblioteca comună separă mecanismul de politică: o corecție a algoritmului s
 | Acceptanță | Intrări obligatorii și diagnostice cu hint-uri | Wrapper-e JUnit și selecție de suită |
 | Distribuire | JAR/POM identificat și ghid versionat | Integrarea și verificarea binarului încărcat |
 
-Publicația activă este `atf.api:atf-governance-kit:1.0.0-g2`, cu dependența neutră `atf.api:atf-core:1.0.0-c6`. Dovezile istorice păstrează versiunile și hash-urile originale.
+Publicația activă este `atf.api:atf-governance-kit:1.0.0-g3`, cu dependența neutră `atf.api:atf-core:1.0.0-c6`. Dovezile istorice păstrează versiunile și hash-urile originale.
 
 ## Fluxul de verificare
 
@@ -79,8 +79,15 @@ Pentru consumatori rulați în paralel, folosiți repository-uri Maven locale di
 
 Pentru versiunea `1.0.0-g2`, fiecare ediție a trecut 110 teste de guvernanță și 20 de teste ale celorlalte module ale reactorului Maven. Cele 27 de rapoarte JUnit din fiecare ediție consemnează zero eșecuri, erori sau teste sărite. [Măsurătorile GOV-006](https://github.com/crististefanita/atf_j0/blob/main/docs/governance/evidence/GOV-006/README.md) descriu costul analizării surselor într-un singur lot.
 
+| Ediție curentă | Producător | Dovezi native ale consumatorului per ediție |
+|---|---|---|
+| `1.0.0-g3` | 128 de teste; fără eșecuri, erori sau omise | 110 teste de guvernanță + 20 din modulele dependente; 27 de rapoarte originale |
+
+Toate cele 130 de identități native corespund selecției g2 acceptate. Calificarea documentației și a bibliotecii rămâne separată de dovezile execuției aplicației.
+
 - Proiecția `JavaSourceFacts.references` conține identificatori și selecții de membri; numele referințelor de metodă cer AST-ul expus sau `codeOnly`.
 - Wrapper-ul păstrează regula locală și fixture-ul negativ pentru sintaxa pe care o guvernează.
+- Ediția `1.0.0-g3` repară identitățile logice ale fragmentelor de adnotări fără pachet. Wrapper-ele locale decid în continuare acceptanța consumatorului; cele 128 de teste trecute ale producătorului califică separat ediția comună.
 
 Rulați wrapper-ele locale după instalarea perechii distribuite. Un raport al producătorului nu reprezintă execuția testelor acestui proiect.
 
