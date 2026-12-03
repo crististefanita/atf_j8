@@ -3,12 +3,13 @@ package com.atf.governance.review;
 import com.atf.api.JsonEvidence;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.atf.reporting.ReportEvidenceReview;
+import atf.governance.xml.XmlDocuments;
+import atf.governance.evidence.CanonicalFiles;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
-import javax.xml.parsers.DocumentBuilderFactory;
 
 /** Fail-closed evidence admission. Semantic quality remains an explicitly cited advisory judgment. */
 public final class BundleReview {
@@ -31,6 +32,7 @@ public final class BundleReview {
     }
 
     private static Result reviewOwned(Path root, Path bundle, boolean currentSource, Path review) throws Exception {
+        if (currentSource) ExecutionInputs.requireCurrentOwners(root);
         JsonNode manifest = JsonEvidence.read(Files.readString(bundle.resolve("release.json")));
         var findings = new ArrayList<Finding>();
         var contract = ReviewContract.load(root);
@@ -39,9 +41,9 @@ public final class BundleReview {
         var hashes = manifest.path("files");
         if (!hashes.isObject() || hashes.isEmpty()) add(findings, "RAG-INVENTORY", "release.json", "Inventory every original artifact before admission.");
         var actualFiles = new HashSet<String>();
-        try (var files = Files.walk(bundle)) {
-            files.filter(Files::isRegularFile).map(bundle::relativize).map(Path::toString).map(path -> path.replace('\\', '/'))
-                    .filter(path -> !path.endsWith(".md") && !path.equals("release.json")).forEach(actualFiles::add);
+        for (var entry : CanonicalFiles.inventory(bundle, java.util.Set.of())) {
+            if (entry.escaped()) add(findings, "RAG-PATH", entry.relative(), "Keep evidence inside its canonical bundle owner.");
+            if (!entry.directory() && !entry.relative().endsWith(".md") && !entry.relative().equals("release.json")) actualFiles.add(entry.relative());
         }
         var declaredFiles = new HashSet<String>(); hashes.fieldNames().forEachRemaining(declaredFiles::add);
         if (!actualFiles.equals(declaredFiles)) add(findings, "RAG-INVENTORY", "release.json", "Inventory the exact original file set; remove unrelated outputs only after preserving diagnostics.");
@@ -191,11 +193,8 @@ public final class BundleReview {
             add(findings, "RAG-HTML", item.path("html").asText(), finding);
         if (!audit.path("engine").asText().equals(engine) || audit.path("cases").size() != 1)
             add(findings, "RAG-AUDIT", engine, "Match the recorded engine and single original invocation.");
-        var factory = DocumentBuilderFactory.newInstance();
-        factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
-        factory.setFeature("http://xml.org/sax/features/external-general-entities", false);
-        factory.setFeature("http://xml.org/sax/features/external-parameter-entities", false);
-        var suite = factory.newDocumentBuilder().parse(EvidenceFiles.resolve(bundle, item.path("nativeXml").asText()).toFile()).getDocumentElement();
+        var suite = XmlDocuments.parse(EvidenceFiles.resolve(bundle, item.path("nativeXml").asText()),
+                XmlDocuments.DtdPolicy.REJECT).getDocumentElement();
         var properties = suite.getElementsByTagName("property"); var nativeEngines = new ArrayList<String>();
         for (int i = 0; i < properties.getLength(); i++) {
             var property = (org.w3c.dom.Element)properties.item(i);

@@ -16,6 +16,10 @@ public final class EvidenceInputRulesTest {
         write(root, "atf-playwright/src/main/resources/META-INF/services/com.atf.ui.UiEngineProvider", "provider");
         write(root, "atf-selenium/src/main/java/com/atf/selenium/SeleniumEngine.java", "other provider");
         write(root, "atf-shop/src/test/java/com/atf/shop/ui/CatalogSupport.java", "owned test support");
+        Assertions.assertThrows(IllegalArgumentException.class, () -> EvidenceInputRules.required(root, "playwright", "1.0"));
+        for (String scope : java.util.List.of("playwright", "reporting-component"))
+            for (var owner : SourceOwnerProfile.selectedEvidence(scope)) write(root, owner.path()
+                    + (owner.suffixes().contains(".java") ? "/OwnedFixture.java" : "/fixture.provider"), "owned fixture");
         var selected = EvidenceInputRules.required(root, "playwright", "1.0");
         Assertions.assertTrue(selected.contains("atf-core/src/main/java/com/atf/core/Comparison.java"));
         Assertions.assertTrue(selected.contains("atf-api/src/main/java/com/atf/api/JsonEvidence.java"));
@@ -31,6 +35,11 @@ public final class EvidenceInputRulesTest {
         Assertions.assertFalse(component.stream().anyMatch(path -> path.startsWith("atf-junit/")));
         Assertions.assertFalse(component.stream().anyMatch(path -> path.startsWith("atf-ui/") || path.startsWith("atf-shop/") || path.startsWith("atf-api/")));
         Assertions.assertFalse(selected.stream().anyMatch(path -> path.startsWith("atf-tests/")));
+        Path only = root.resolve("atf-ui/src/main/java/OwnedFixture.java");
+        Files.delete(only);
+        Assertions.assertThrows(IllegalArgumentException.class, () -> EvidenceInputRules.required(root, "playwright", "1.0"));
+        Files.writeString(only, "owned fixture");
+        Assertions.assertEquals(selected, EvidenceInputRules.required(root, "playwright", "1.0"));
     }
 
     @Test public void omittedInputsCannotPassEvenWhenAllRemainingDigestsAreCorrect(@TempDir Path root) throws Exception {

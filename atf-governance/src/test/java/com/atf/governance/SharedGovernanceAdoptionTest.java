@@ -109,12 +109,20 @@ public final class SharedGovernanceAdoptionTest {
         Assertions.assertTrue(expected.containsAll(renames.keySet()), "GOV-NATIVE-MIGRATION: retain an explicit original identity for each reviewed rename.");
         expected = expected.stream().map(identity -> renames.getOrDefault(identity, identity)).collect(java.util.stream.Collectors.toUnmodifiableSet());
         Path classes = Path.of(getClass().getProtectionDomain().getCodeSource().getLocation().toURI());
-        var request = LauncherDiscoveryRequestBuilder.request().selectors(DiscoverySelectors.selectClasspathRoots(Set.of(classes))).build();
+        var request = LauncherDiscoveryRequestBuilder.request().selectors(DiscoverySelectors.selectClasspathRoots(Set.of(classes)))
+                .filters(org.junit.platform.launcher.EngineFilter.includeEngines("junit-jupiter")).build();
         var plan = LauncherFactory.create().discover(request); var discovered = new HashSet<String>();
-        for (var root : plan.getRoots()) for (var test : plan.getDescendants(root))
+        for (var root : plan.getRoots()) for (var test : plan.getDescendants(root)) if (test.isTest())
             test.getSource().filter(MethodSource.class::isInstance).map(MethodSource.class::cast)
                     .ifPresent(method -> discovered.add(method.getClassName() + '#' + method.getMethodName()));
         var missing = new HashSet<>(expected); missing.removeAll(discovered);
         Assertions.assertTrue(missing.isEmpty(), "GOV-NATIVE-DISCOVERY: Repair hint: restore actual Jupiter discovery for " + missing);
+        try (var source = getClass().getResourceAsStream("/governance/native-identities-3011fbc.txt")) {
+            Assertions.assertNotNull(source, "GOV-NATIVE-BASELINE: retain the actual independent pre-migration discovery inventory.");
+            var actualBaseline = new String(source.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8).lines().toList();
+            Assertions.assertEquals(109, actualBaseline.size());
+            var missingCurrent = new HashSet<>(actualBaseline); missingCurrent.removeAll(discovered);
+            Assertions.assertTrue(missingCurrent.isEmpty(), "GOV-NATIVE-DISCOVERY: Restore actual pre-migration Jupiter methods " + missingCurrent);
+        }
     }
 }

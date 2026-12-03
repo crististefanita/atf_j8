@@ -11,6 +11,8 @@ The shared library separates mechanism from policy: maintain an algorithm fix on
 | Acceptance | Required inputs and actionable diagnostics | JUnit wrappers and suite selection |
 | Distribution | Identified JAR/POM and versioned guide | Integration and loaded-binary verification |
 
+The active publication is `atf.api:atf-governance-kit:1.0.0-g2` with neutral `atf.api:atf-core:1.0.0-c6`. Recorded historical evidence keeps its original versions and hashes.
+
 ## Verification flow
 
 ```mermaid
@@ -50,6 +52,17 @@ This project consumes the binary and retains native JUnit wrappers. Do not copy 
 
 ## Distribution and portability
 
+Reusable mechanisms and authority have separate owners:
+
+| Mechanism | Common execution | Local authority |
+|---|---|---|
+| Source admission | One admitted Java batch, spacing and namespace facts | Module graph, SDK owners and source budgets |
+| Documentation | Shared Markdown projection, diagram support and feedback schema | Labels, priorities, languages and legend limits |
+| Evidence identity | Canonical exact inventories and bounded Git reads | Required owners and current versus historical mode |
+| Native discovery | Required IDs and loaded publication checks | Existing tests, negative inputs and real repairs |
+
+Compatibility names remain thin facades. Renaming a copied implementation does not make it project policy; the shared ownership guard checks those sources through the same wrapper used by its negative control.
+
 Physical pairs in `lib/` and published POMs retain transitive dependencies. Bootstrap runs from the project root using relative paths; it requires no neighboring checkout or personal directory.
 
 For parallel consumer runs, use distinct owned Maven local repositories through `-Dmaven.repo.local`. With a shared cache, finish bootstrap before native JVMs start and serialize reinstalls; Windows can lock loaded JARs.
@@ -63,6 +76,8 @@ For parallel consumer runs, use distinct owned Maven local repositories through 
 | Compatibility | Bad and repaired fixtures in native wrappers | Changed verdict or lost diagnostic |
 
 ## Verification and limits
+
+For release `1.0.0-g2`, each edition passed 110 governance tests and 20 tests from the other reactor modules. The 27 JUnit reports per edition record zero failures, errors or skips. The [GOV-006 measurements](https://github.com/crististefanita/atf_j0/blob/main/docs/governance/evidence/GOV-006/README.md) describe the cost of analyzing the sources in one batch.
 
 - The `JavaSourceFacts.references` projection contains identifiers and member selections; method-reference names require the exposed AST or `codeOnly`.
 - The wrapper retains its local rule and negative fixture for the syntax it governs.
