@@ -1,4 +1,4 @@
-# Release final — 20261202-230546
+# Release final — 20261203-064625
 
 Aceleași șase metode existente au trecut pe ambele motoare reale, printr-o singură selecție nativă pe motor. Fiecare HTML este raportul original complet al motorului, cu navigare între scenarii și rezultate independente.
 
