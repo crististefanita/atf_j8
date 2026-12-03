@@ -5,6 +5,7 @@ import com.atf.core.Engine;
 import com.atf.core.RunConfiguration;
 import com.atf.ui.UiEngine;
 import com.atf.ui.UiEngineProvider;
+import java.time.Duration;
 import org.openqa.selenium.Dimension;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.chrome.ChromeDriver;
