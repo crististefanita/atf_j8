@@ -40,7 +40,7 @@ flowchart LR
 
 - [POM-ul proiectului](../pom.xml) declară bootstrap-ul și versiunea livrată.
 - [Ghidul de integrare](../lib/README.Governance.md) separă mecanismele comune de responsabilitățile locale.
-- [Cititorul nativ comun](https://github.com/crististefanita/atf_j0/blob/efb945f81e8703c3b957bdcb1720464aa6b5f106/atf-governance-kit/src/main/java/atf/governance/reports/NativeTestReports.java) reconciliază identitățile, totalurile și rezultatele Surefire.
+- [Cititorul nativ comun](https://github.com/crististefanita/atf_j0/blob/351f868a1e9012f9b95937858230c6f24c259209/atf-governance-kit/src/main/java/atf/governance/reports/NativeTestReports.java) reconciliază identitățile, totalurile și rezultatele Surefire.
 - [Exemplul de integrare la consumator](https://github.com/crististefanita/atf_j1/blob/5e9b60b6ca303a7b551886e68de8d2816608954b/atf-tests/src/test/java/atf/api/tests/governance/library/GovernanceLibraryAdoptionTest.java#L32) verifică o regulă comună pe o intrare invalidă și pe corecția ei.
 - [Testul local de admitere](../atf-governance/src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java) aplică modelul rapoartelor native și verificării motorului.
 
@@ -73,12 +73,12 @@ Pentru consumatori rulați în paralel, folosiți repository-uri Maven locale di
 
 Producătorul a calificat g6 cu 137 de teste native. Garda de descoperire a consumatorului consemnează trei cazuri transferate și verifică sursa fixată și numele raportului producătorului.
 
-- Producătorul acoperă formele declarațiilor, comentariile și formatarea adnotărilor. [Testele producătorului](https://github.com/crististefanita/atf_j0/blob/efb945f81e8703c3b957bdcb1720464aa6b5f106/atf-governance-kit/src/test/java/atf/governance/jvm/JavaDeclarationSpacingTest.java)
+- Producătorul acoperă formele declarațiilor, comentariile și formatarea adnotărilor. [Testele producătorului](https://github.com/crististefanita/atf_j0/blob/351f868a1e9012f9b95937858230c6f24c259209/atf-governance-kit/src/test/java/atf/governance/jvm/JavaDeclarationSpacingTest.java)
 - Consumatorul verifică politica de separare prin linii goale, diagnosticul cu fișier și linie și o intrare remediată. [Testele consumatorului](../atf-governance/src/test/java/com/atf/governance/JavaSeparationRulesTest.java)
 
 Rulează adaptoarele JUnit locale pentru calificarea versiunii curente. Dovezile istorice își păstrează domeniul, intrările și hash-urile originale.
 
-Pentru reviziile de analiză statică, păstrează XML-ul original, versiunea fixată a instrumentului și fișierele sursă selectate. [Cititorul comun al rapoartelor](https://github.com/crististefanita/atf_j0/blob/efb945f81e8703c3b957bdcb1720464aa6b5f106/atf-governance-kit/src/main/java/atf/governance/reports/NativeAnalyzerReports.java) admite rapoartele native față de domeniul declarat. Consumatorul analizează constatările aplicabile și consemnează remedierile în feedback.
+Pentru reviziile de analiză statică, păstrează XML-ul original, versiunea fixată a instrumentului și fișierele sursă selectate. [Cititorul comun al rapoartelor](https://github.com/crististefanita/atf_j0/blob/351f868a1e9012f9b95937858230c6f24c259209/atf-governance-kit/src/main/java/atf/governance/reports/NativeAnalyzerReports.java) admite rapoartele native față de domeniul declarat. Consumatorul analizează constatările aplicabile și consemnează remedierile în feedback.
 
 <details>
 <summary><strong>Comenzi — pregătire Maven</strong></summary>
