@@ -125,6 +125,12 @@ public final class EvidenceAdmissionTest {
         hashes.put(path, EvidenceFiles.digest(write("bundle/" + path, altered))); write("bundle/release.json", manifest.toString());
         Assertions.assertTrue(BundleReview.review(root, root.resolve("bundle"), false).findings().stream().anyMatch(row -> row.rule().equals("RAG-IDENTITY") || row.rule().equals("RAG-SELECTION")),
                 "Repair hint: a correctly hashed native file still needs the actual named method and matching audit.");
+        String external = "<!DOCTYPE testsuite SYSTEM 'file:///unowned-native-evidence'>" + original;
+        hashes.put(path, EvidenceFiles.digest(write("bundle/" + path, external))); write("bundle/release.json", manifest.toString());
+        Assertions.assertTrue(BundleReview.review(root, root.resolve("bundle"), false).findings().stream()
+                .anyMatch(row -> row.rule().equals("RAG-EVIDENCE-INVALID")), "Repair hint: native XML cannot resolve DTD resources.");
+        hashes.put(path, EvidenceFiles.digest(write("bundle/" + path, original))); write("bundle/release.json", manifest.toString());
+        Assertions.assertEquals("PASS", BundleReview.review(root, root.resolve("bundle"), false).status());
     }
 
     @Test public void engineParityIgnoresDeclaredIdentifiersButRejectsChangedOraclesAndPolicies() {

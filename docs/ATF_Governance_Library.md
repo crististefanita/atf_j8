@@ -11,6 +11,8 @@ Biblioteca comună separă mecanismul de politică: o corecție a algoritmului s
 | Acceptanță | Intrări obligatorii și diagnostice cu hint-uri | Wrapper-e JUnit și selecție de suită |
 | Distribuire | JAR/POM identificat și ghid versionat | Integrarea și verificarea binarului încărcat |
 
+Publicația activă este `atf.api:atf-governance-kit:1.0.0-g2`, cu dependența neutră `atf.api:atf-core:1.0.0-c6`. Dovezile istorice păstrează versiunile și hash-urile originale.
+
 ## Fluxul de verificare
 
 ```mermaid
@@ -50,6 +52,17 @@ Acest proiect consumă binarul și păstrează wrapper-ele JUnit native. Sursele
 
 ## Distribuire și portabilitate
 
+Mecanismele reutilizabile și autoritatea au responsabili separați:
+
+| Mecanism | Execuție comună | Autoritate locală |
+|---|---|---|
+| Admiterea surselor | Un lot Java admis, spațiere și namespace-uri | Graful modulelor, responsabili SDK și limite pentru surse |
+| Documentație | Proiecție Markdown, suport pentru diagrame și schemă de feedback | Etichete, priorități, limbi și limitele legendelor |
+| Identitatea dovezilor | Inventare canonice exacte și citiri Git cu limite | Responsabili obligatorii și mod curent sau istoric |
+| Descoperire nativă | Identități obligatorii și verificarea publicației încărcate | Teste existente, intrări negative și reparări reale |
+
+Numele de compatibilitate rămân fațade subțiri. Redenumirea unei implementări copiate nu o transformă în politică locală; controlul comun al responsabilității verifică aceste surse prin același wrapper folosit de proba negativă.
+
 Perechile fizice din `lib/` și POM-urile publicate păstrează dependențele tranzitive. Bootstrap-ul rulează din rădăcina proiectului și folosește căi relative; nu cere checkout-uri vecine sau directoare personale.
 
 Pentru consumatori rulați în paralel, folosiți repository-uri Maven locale distincte prin `-Dmaven.repo.local`. Într-un cache comun, terminați bootstrap-ul înaintea JVM-urilor native și serializați reinstalările; Windows poate bloca JAR-urile încărcate.
@@ -63,6 +76,8 @@ Pentru consumatori rulați în paralel, folosiți repository-uri Maven locale di
 | Compatibilitate | Fixture-uri invalide și reparate în wrapper-ele native | Schimbare de verdict sau pierdere de diagnostic |
 
 ## Verificare și limite
+
+Pentru versiunea `1.0.0-g2`, fiecare ediție a trecut 110 teste de guvernanță și 20 de teste ale celorlalte module ale reactorului Maven. Cele 27 de rapoarte JUnit din fiecare ediție consemnează zero eșecuri, erori sau teste sărite. [Măsurătorile GOV-006](https://github.com/crististefanita/atf_j0/blob/main_RO/docs/governance/evidence/GOV-006/README.md) descriu costul analizării surselor într-un singur lot.
 
 - Proiecția `JavaSourceFacts.references` conține identificatori și selecții de membri; numele referințelor de metodă cer AST-ul expus sau `codeOnly`.
 - Wrapper-ul păstrează regula locală și fixture-ul negativ pentru sintaxa pe care o guvernează.

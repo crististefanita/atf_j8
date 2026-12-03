@@ -80,9 +80,22 @@ public final class ReviewContractTest {
     }
 
     @Test public void aRehashedReplacementPolicyCannotBorrowTheCommittedReview() throws Exception {
-        Path root = project(); git(root, "init", "-q"); git(root, "add", ".");
+        Path root = project(); Path bundle = root.resolve("bundle");
+        write(root, "bundle/release.json", "{\"schemaVersion\":1}");
+        var missing = Assertions.assertThrows(ReviewContract.Invalid.class, () -> ReviewInputs.capture(root, bundle));
+        Assertions.assertEquals("RAG-OWNER-ROOT", missing.finding().rule());
+        Assertions.assertTrue(BundleReview.review(root, bundle, true).findings().stream()
+                .anyMatch(finding -> finding.rule().equals("RAG-OWNER-ROOT")));
+        for (var owner : com.atf.governance.evidence.SourceOwnerProfile.currentApplication())
+            Files.createDirectories(root.resolve(owner.path()));
+        var empty = Assertions.assertThrows(ReviewContract.Invalid.class, () -> ReviewInputs.capture(root, bundle));
+        Assertions.assertEquals("RAG-OWNER-ROOT", empty.finding().rule());
+        for (var owner : com.atf.governance.evidence.SourceOwnerProfile.currentApplication())
+            write(root, owner.path() + (owner.suffixes().contains(".java") ? "/OwnedFixture.java" : "/fixture.provider"), "owned fixture");
+        for (String module : com.atf.governance.evidence.SourceOwnerProfile.APPLICATION_MODULES)
+            write(root, module + "/pom.xml", "<project/>");
+        git(root, "init", "-q"); git(root, "add", ".");
         git(root, "-c", "user.name=Review Fixture", "-c", "user.email=review@example.invalid", "commit", "-qm", "Pin contract");
-        Path bundle = root.resolve("bundle"); write(root, "bundle/release.json", "{\"schemaVersion\":1}");
         var receipt = JsonEvidence.object(); receipt.setAll((ObjectNode) JsonEvidence.read(JsonEvidence.write(ReviewInputs.capture(root, bundle))));
         write(root, ReviewInputs.RECEIPT, receipt.toString());
         Assertions.assertTrue(ReviewInputs.inspect(root, bundle, ReviewContract.load(root)).isEmpty());

@@ -2,6 +2,9 @@ package com.atf.governance.review;
 
 import com.atf.rag.SourceRetrieval;
 import com.atf.api.JsonEvidence;
+import atf.governance.evidence.CanonicalFiles;
+import atf.governance.ProjectScope;
+import com.atf.governance.evidence.SourceOwnerProfile;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Set;
@@ -13,6 +16,7 @@ public final class ExecutionInputs {
     private ExecutionInputs() { }
 
     public static Set<String> required(Path root) throws Exception {
+        requireCurrentOwners(root);
         var inputs = new TreeSet<String>();
         var review = ReviewContract.load(root).inputs().keySet();
         for (String path : SourceRetrieval.inventory(root, ReviewContract.retrievalInputs(root))) if (!path.endsWith(".md")
@@ -22,8 +26,9 @@ public final class ExecutionInputs {
                 .map(path -> path.substring(0, path.lastIndexOf('/'))).toList();
         for (String module : modules) {
             Path resources = root.resolve(module + "/src/main/resources");
-            if (Files.isDirectory(resources)) try (var files = Files.walk(resources)) {
-                files.filter(Files::isRegularFile).forEach(file -> inputs.add(root.relativize(file).toString().replace('\\', '/')));
+            if (Files.isDirectory(resources)) for (var entry : CanonicalFiles.inventory(resources, Set.of())) {
+                if (entry.escaped()) throw new IllegalArgumentException("RAG-PATH: execution resources cannot escape their module owner");
+                if (!entry.directory()) inputs.add(root.relativize(entry.path()).toString().replace('\\', '/'));
             }
         }
         inputs.add("lib/library-provenance.json");
@@ -32,6 +37,16 @@ public final class ExecutionInputs {
             String path = library.path(kind).asText(); EvidenceFiles.resolve(root, path); inputs.add(path);
         }
         return Set.copyOf(inputs);
+    }
+
+    public static void requireCurrentOwners(Path root) throws Exception {
+        try {
+            CanonicalFiles.requireDirectories(root, SourceOwnerProfile.currentApplication());
+            ProjectScope.required(root, SourceOwnerProfile.APPLICATION_MODULES.stream().map(module -> module + "/pom.xml").toList());
+        } catch (java.io.IOException invalid) {
+            throw ReviewContract.invalid("RAG-OWNER-ROOT", "atf-governance/src/main/java/com/atf/governance/evidence/SourceOwnerProfile.java", invalid.getMessage()
+                    + "; restore every declared source and SPI owner before capturing current inputs; a missing or empty owner cannot reduce the required scope.");
+        }
     }
 
     /** Both SPI factories can be discovered; only the selected implementation executes a journey. */

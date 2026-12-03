@@ -40,6 +40,14 @@ public final class OwnershipRulesTest {
                     "package com.atf.shop; class " + type + " {}"), "GOVERNANCE-OWNER");
         Assertions.assertTrue(BoundaryRules.inspect("atf-shop", path.replace("ReviewContract", "ShopValidationTest"),
                 "package com.atf.shop; class ShopValidationTest {}").isEmpty());
+        String oldType = GovernanceProfiles.legacy().catalog().typeNames().stream().sorted().findFirst().orElseThrow();
+        String copied = "package relocated; class " + oldType + " {}";
+        String copiedPath = "atf-governance/src/main/java/relocated/" + oldType + ".java";
+        assertRule(GovernanceOwnershipRules.inspectLegacy(copiedPath, copied, atf.governance.jvm.JavaSourceFacts.parse(copied)), "GOV-LEGACY-TYPE");
+        String repaired = "package com.atf.governance; class ProjectSpecificCheck {}";
+        Assertions.assertTrue(GovernanceOwnershipRules.inspectLegacy(copiedPath, repaired,
+                atf.governance.jvm.JavaSourceFacts.parse(repaired)).isEmpty(), "Delete the copied engine; retain only a targeted local extension or an admitted delegating facade.");
+
     }
 
     @Test public void reportCatalogRejectsAuxiliaryFilesAndEmptyFoldersAndAcceptsTheirRemoval() throws Exception {
@@ -63,9 +71,11 @@ public final class OwnershipRulesTest {
         Assertions.assertTrue(ReportCatalogRules.inspect(root, Set.of("CaseIT")).isEmpty());
         Path old = root.resolve(release), missingTime = old.resolveSibling("20261202-owned");
         Files.move(old, missingTime); assertRule(ReportCatalogRules.inspect(root, Set.of("CaseIT")), "REPORT-RELEASE-NAME");
-        Path invalid = old.resolveSibling("20261302-240000-owned");
+        Path invalid = old.resolveSibling("20261302-240000");
         Files.move(missingTime, invalid); assertRule(ReportCatalogRules.inspect(root, Set.of("CaseIT")), "REPORT-RELEASE-NAME");
-        Files.move(invalid, old); Assertions.assertTrue(ReportCatalogRules.inspect(root, Set.of("CaseIT")).isEmpty());
+        Path suffixed = old.resolveSibling("20261202-143825-final");
+        Files.move(invalid, suffixed); assertRule(ReportCatalogRules.inspect(root, Set.of("CaseIT")), "REPORT-RELEASE-NAME");
+        Files.move(suffixed, old); Assertions.assertTrue(ReportCatalogRules.inspect(root, Set.of("CaseIT")).isEmpty());
     }
 
     @Test public void aSecondPublishedCohortMustBeArchivedBeforeTheFinalCatalogCanPass() throws Exception {
