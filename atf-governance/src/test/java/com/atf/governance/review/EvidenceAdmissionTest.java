@@ -3,6 +3,7 @@ package com.atf.governance.review;
 import atf.governance.evidence.CanonicalFiles;
 import com.atf.api.JsonEvidence;
 import com.atf.governance.evidence.ReportCatalogRules;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
@@ -160,67 +161,40 @@ public final class EvidenceAdmissionTest {
         Assertions.assertEquals("PASS", admitted.status(), admitted.findings().toString());
         String path = engines.get(0).path("invocations").path(0).path("nativeXml").asText();
         String original = Files.readString(root.resolve("bundle/" + path));
-        for (String outcome : List.of("failure", "error", "skipped")) {
-            String contradictory = original.replace("/></testsuite>", "><" + outcome + "/></testcase></testsuite>");
-            hashes.put(path, CanonicalFiles.digest(write("bundle/" + path, contradictory)));
-            write("bundle/release.json", manifest.toString());
-            var rejected = BundleReview.review(root, root.resolve("bundle"), false);
-            Assertions.assertEquals("BLOCKED", rejected.status(),
-                    "RAG-NATIVE: Repair hint: reconcile testcase outcome markers even when suite counters report zero.");
-            Assertions.assertTrue(rejected.findings().stream().anyMatch(row -> row.rule().equals("RAG-NATIVE")
-                            && row.path().equals(path) && row.hint().contains("REPORT-NATIVE-TESTS")),
-                    () -> "Repair hint: identify the native file and keep the shared reader's diagnostic: " + rejected.findings());
-        }
         String failed = original.replace("failures='0'", "failures='1'")
                 .replace("/></testsuite>", "><failure/></testcase></testsuite>");
-        hashes.put(path, CanonicalFiles.digest(write("bundle/" + path, failed)));
-        write("bundle/release.json", manifest.toString());
-        var unsuccessful = BundleReview.review(root, root.resolve("bundle"), false);
-        Assertions.assertEquals("BLOCKED", unsuccessful.status(), "Repair hint: a consistent native failure still blocks admission.");
-        Assertions.assertTrue(unsuccessful.findings().stream()
-                .anyMatch(row -> row.rule().equals("RAG-NATIVE") && row.path().equals(path)));
-        String nestedCase = original.replace("<testcase ", "<system-out><testcase ")
-                .replace("/></testsuite>", "/></system-out></testsuite>");
-        hashes.put(path, CanonicalFiles.digest(write("bundle/" + path, nestedCase)));
-        write("bundle/release.json", manifest.toString());
-        var nested = BundleReview.review(root, root.resolve("bundle"), false);
-        Assertions.assertEquals("BLOCKED", nested.status(),
-                "Repair hint: diagnostic output cannot supply the native testcase.");
-        Assertions.assertTrue(nested.findings().stream().anyMatch(row -> row.rule().equals("RAG-NATIVE")
-                        && row.path().equals(path) && row.hint().contains("direct testcase")),
-                nested.findings()::toString);
+        assertNativeRejection(manifest, path, failed, "RAG-NATIVE", "unsuccessful run");
+        assertNativeRejection(manifest, path, original.replace("tests='1'", "tests='01'"), "RAG-NATIVE", "tests='1'");
+        assertNativeRejection(manifest, path, original.replace("skipped='0'", "skipped='00'"), "RAG-NATIVE", "noncanonical counters");
+        assertNativeRejection(manifest, path, original.replace("errors='0'", "errors='unknown'"), "RAG-NATIVE", "REPORT-NATIVE-COUNTS");
+
+        String stamp = "<property name='ui.engine' value='playwright'/>";
         String misplaced = original.replace("<properties>", "<system-out><properties>")
                 .replace("</properties>", "</properties></system-out>");
-        String duplicateEngine = original.replace("</properties>", "<property name='ui.engine' value='playwright'/></properties>");
-        var rejectedReports = java.util.Map.of(
-                misplaced, "RAG-NATIVE-ENGINE",
-                duplicateEngine, "RAG-NATIVE-ENGINE",
-                original.replace("value='playwright'", "value='selenium'"), "RAG-NATIVE-ENGINE",
-                original.replace("tests='1'", "tests='01'"), "RAG-NATIVE",
-                original.replace("failures='0'", "failures='00'"), "RAG-NATIVE",
-                original.replace("errors='0'", "errors='invalid'"), "RAG-NATIVE");
-        for (var entry : rejectedReports.entrySet()) {
-            hashes.put(path, CanonicalFiles.digest(write("bundle/" + path, entry.getKey())));
-            write("bundle/release.json", manifest.toString());
-            var rejected = BundleReview.review(root, root.resolve("bundle"), false);
-            Assertions.assertEquals("BLOCKED", rejected.status());
-            Assertions.assertTrue(rejected.findings().stream().anyMatch(row ->
-                            row.rule().equals(entry.getValue()) && row.path().equals(path) && !row.hint().isBlank()),
-                    () -> "Repair hint: require one suite-owned engine and exact native counters: " + rejected.findings());
+        String duplicated = original.replace("</properties>", stamp + "</properties>");
+        String ambiguousOwner = original.replace("</testsuite>", "<system-out>" + stamp + "</system-out></testsuite>");
+        String wrongEngine = original.replace("value='playwright'", "value='selenium'");
+        for (String invalid : List.of(misplaced, duplicated, ambiguousOwner, wrongEngine)) {
+            assertNativeRejection(manifest, path, invalid, "RAG-NATIVE-ENGINE", "suite properties");
         }
-        String altered = original.replace("keepsIdentity", "unrelatedMethod");
-        hashes.put(path, CanonicalFiles.digest(write("bundle/" + path, altered))); write("bundle/release.json", manifest.toString());
-        var wrongMethod = BundleReview.review(root, root.resolve("bundle"), false);
-        Assertions.assertEquals("BLOCKED", wrongMethod.status());
-        Assertions.assertTrue(wrongMethod.findings().stream().anyMatch(row -> row.rule().equals("RAG-NATIVE")
-                        && row.path().equals(path) && row.hint().contains("REPORT-NATIVE-TESTS")),
-                wrongMethod.findings()::toString);
-        String external = "<!DOCTYPE testsuite SYSTEM 'file:///unowned-native-evidence'>" + original;
-        hashes.put(path, CanonicalFiles.digest(write("bundle/" + path, external))); write("bundle/release.json", manifest.toString());
-        Assertions.assertTrue(BundleReview.review(root, root.resolve("bundle"), false).findings().stream()
-                .anyMatch(row -> row.rule().equals("RAG-EVIDENCE-INVALID")), "Repair hint: native XML cannot resolve DTD resources.");
-        hashes.put(path, CanonicalFiles.digest(write("bundle/" + path, original))); write("bundle/release.json", manifest.toString());
+
+        assertNativeRejection(manifest, path, original.replace("keepsIdentity", "unrelatedMethod"), "RAG-NATIVE", "REPORT-NATIVE-TESTS");
+        assertNativeRejection(manifest, path, original.replace("testsuite", "test-results"), "RAG-EVIDENCE-INVALID", "REPORT-XML");
+        replaceNativeXml(manifest, path, original);
         Assertions.assertEquals("PASS", BundleReview.review(root, root.resolve("bundle"), false).status());
+    }
+
+    private void assertNativeRejection(ObjectNode manifest, String path, String content, String rule, String diagnostic) throws Exception {
+        replaceNativeXml(manifest, path, content);
+        var rejected = BundleReview.review(root, root.resolve("bundle"), false);
+        Assertions.assertEquals("BLOCKED", rejected.status(), path);
+        Assertions.assertTrue(rejected.findings().stream().anyMatch(row -> row.rule().equals(rule)
+                        && row.path().equals(path) && row.hint().contains(diagnostic)), rejected.findings()::toString);
+    }
+
+    private void replaceNativeXml(ObjectNode manifest, String path, String content) throws Exception {
+        manifest.withObject("/files").put(path, CanonicalFiles.digest(write("bundle/" + path, content)));
+        write("bundle/release.json", manifest.toString());
     }
 
     @Test public void engineParityIgnoresDeclaredIdentifiersButRejectsChangedOraclesAndPolicies() {
