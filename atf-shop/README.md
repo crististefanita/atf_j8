@@ -35,7 +35,7 @@ flowchart LR
 |---|---|---|
 | src/main — pages și flow | Controalele catalogului, etapele comune și compoziția parcursului | Tipuri UI neutre; fără importuri de runner sau SDK de furnizor |
 | src/main — validation | Atașează comparațiile la punctele de control UI | [Contractele Shop](../atf-shop-contracts/README.md) definesc valorile așteptate |
-| src/main — service și config | Selecția schimburilor pasive și pregătirea explicită a datelor sintetice | Pregătirea este separată de dovezile observate în browser |
+| src/main — service și config | Pregătesc datele sintetice și încarcă setările Shop | [Adaptorul UI](../atf-ui/README.md) selectează schimburile observate |
 | src/test — responsabili de componentă | Reguli și controale de eșec/reparare în pachetul testat | Fără concluzii despre aplicația publicată |
 | src/test — ui | Aceleași șase metode adnotate ale aplicației pentru oricare motor | Activare explicită; fără surse de teste duplicate pe motor |
 | [Politica de guvernanță](../atf-governance/contracts/shop/README.md) | Deținută separat de atf-governance | Fără politici sau teste de guvernanță în execuția Shop |

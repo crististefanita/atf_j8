@@ -4,11 +4,11 @@ import com.atf.core.Comparison;
 import com.atf.core.NetworkValidation;
 import com.atf.shop.config.ShopSettings;
 import com.atf.shop.pages.ShopControl;
-import com.atf.shop.service.ShopBrowserApi;
 import com.atf.shop.contracts.OrderExpectation;
 import com.atf.shop.contracts.ShopApiRules;
 import com.atf.shop.validation.ShopEvidence;
 import com.atf.ui.UiActions;
+import com.atf.ui.api.BrowserApi;
 import java.net.URI;
 import java.util.List;
 
@@ -34,7 +34,7 @@ final class CatalogStage {
         long searchFence = ui.trafficMarker();
         ui.fill("Search configured product", ShopControl.SEARCH.selector(), settings.product());
         ui.click("Submit product search", ShopControl.SEARCH_SUBMIT.selector());
-        var browserApi = new ShopBrowserApi(ui, api);
+        var browserApi = new BrowserApi(ui, api);
         var search = browserApi.await(searchFence, row -> List.of("GET", "QUERY").contains(row.method())
                 && row.url().getPath().equals("/products/search"), "catalog search");
         String selector = selectedProduct(settings.product());
@@ -50,7 +50,7 @@ final class CatalogStage {
         rows.add(new Comparison("Selected product route", "/product/{id}", path, path.startsWith("/product/") && !id.isBlank()));
         List<NetworkValidation> network = List.of();
         if (api) {
-            var detail = browserApi.await(detailFence, row -> ShopBrowserApi.route(row, "GET", "/products/" + id), "selected product detail");
+            var detail = browserApi.await(detailFence, row -> BrowserApi.route(row, "GET", "/products/" + id), "selected product detail");
             network = List.of(ShopApiRules.search(search, settings.product(), id), ShopApiRules.product(detail, settings.product(), id));
         }
         evidence.checkpoint("Configured product is ready to buy", rows, network);
