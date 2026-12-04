@@ -7,22 +7,16 @@ consumer adapters, so a page never imports WebDriver or Playwright.
 ## Module ownership
 
 ```mermaid
+%%{init: {"theme":"neutral","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6}}}%%
 flowchart LR
-    Shop["atf-shop"] --> UI["atf-ui"]
-    Shop -. test .-> JUnit["atf-junit"]
-    Shop -. test .-> PW["atf-playwright"]
-    Shop -. test .-> SE["atf-selenium"]
-    PW --> UI
-    SE --> UI
-    JUnit --> UI
-    JUnit --> Reporting["atf-reporting"]
-    Reporting --> Core["atf-core"]
-    UI --> Core
-    UI --> API["atf-api"]
-    API --> Core
-    Shop --> Contracts["atf-shop-contracts"]
-    Contracts --> API
-    Contracts --> Core
+    Shop["Shop"] -->|uses| UI["UI contract"]
+    Shop -->|checks| Contracts["Shop contracts"]
+    Shop -.->|test scope| JUnit["JUnit adapter"]
+    Shop -.->|test scope| Providers["Browser providers"]
+    Providers -->|implement| UI
+    JUnit -->|publishes| Reporting["Reporting"]
+    UI -->|records| API["HTTP evidence"]
+    UI -->|uses| Core["Core"]
 ```
 
 <details>
@@ -50,15 +44,16 @@ flowchart LR
 ## Selection and invocation lifecycle
 
 ```mermaid
+%%{init: {"theme":"neutral","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6}}}%%
 flowchart LR
-    Config["Capture selection settings"] --> Session["Open one report"]
-    Session --> Browser["Acquire invocation browser"]
-    Browser --> Test["Run test"]
-    Test --> Evidence["Publish comparisons"]
-    Evidence --> Cleanup["Release invocation browser"]
-    Cleanup --> More{"More invocations?"}
+    Config["Selection settings"] -->|opens| Session["One report"]
+    Session -->|acquires| Browser["Owned browser"]
+    Browser -->|drives| Test["Case execution"]
+    Test -->|publishes| Evidence["Comparisons"]
+    Evidence -->|triggers| Cleanup["Browser release"]
+    Cleanup -->|decides| More{"More cases?"}
     More -->|yes| Browser
-    More -->|no| Close["Close selection report"]
+    More -->|no| Close["Close report"]
 ```
 
 <details>

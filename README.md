@@ -28,15 +28,16 @@ The [documentation map](docs/README.md) routes each question to one owner.
 ## The evidence flow
 
 ```mermaid
+%%{init: {"theme":"neutral","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6}}}%%
 flowchart LR
-    Test["Same JUnit test"] --> UI["Neutral UI contract"]
-    UI --> Select{"ui.engine"}
-    Select --> PW["Playwright"]
-    Select --> SE["Selenium"]
-    PW --> Browser["Desktop browser"]
-    SE --> Browser
-    UI --> Audit["Expected / actual evidence"]
-    Audit --> Report["Published Reporting → Extent"]
+    Test["JUnit case"] -->|uses| UI["UI contract"]
+    UI -->|selects| Choice{"Engine"}
+    Choice -->|runs| PW["Playwright"]
+    Choice -->|runs| SE["Selenium"]
+    PW -->|observes| Proof["UI + API proof"]
+    SE -->|observes| Proof
+    UI -->|compares| Proof
+    Proof -->|publishes| Report["Extent HTML"]
 ```
 
 <details>

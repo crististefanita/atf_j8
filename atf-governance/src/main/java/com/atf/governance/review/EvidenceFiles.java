@@ -1,6 +1,11 @@
 package com.atf.governance.review;
 
 import atf.governance.evidence.CanonicalFiles;
+import com.atf.api.JsonEvidence;
+import com.fasterxml.jackson.databind.JsonNode;
+import java.nio.ByteBuffer;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.HashSet;
 import java.util.List;
@@ -14,6 +19,15 @@ public final class EvidenceFiles {
         try { return CanonicalFiles.resolve(root, relative); }
         catch (java.io.IOException | java.nio.file.InvalidPathException invalid) {
             throw new IllegalArgumentException(unownedPathHint(relative), invalid);
+        }
+    }
+
+    static JsonNode readJson(Path root, String relative) throws Exception {
+        int maximumBytes = 1_048_576;
+        try (var source = Files.newInputStream(resolve(root, relative))) {
+            var bytes = source.readNBytes(maximumBytes + 1);
+            if (bytes.length > maximumBytes) throw new IllegalArgumentException("Evidence JSON exceeds its file budget");
+            return JsonEvidence.read(StandardCharsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(bytes)).toString());
         }
     }
 

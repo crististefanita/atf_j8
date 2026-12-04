@@ -5,15 +5,16 @@ and governance protect the framework; the existing six shared scenarios observe
 the deployed application through Playwright or Selenium.
 
 ```mermaid
+%%{init: {"theme":"neutral","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6}}}%%
 flowchart LR
-    Case["Shared business test"] --> Choice{"ui.engine"}
-    Choice --> PW["Playwright"]
-    Choice --> SE["Selenium"]
-    PW --> Site["Practice Shop"]
-    SE --> Site
-    Site --> Facts["Observed UI and passive API"]
-    Facts --> Verdict["Independent comparisons"]
-    Verdict --> Report["Extent evidence"]
+    Case["Shop case"] -->|selects| Choice{"Engine"}
+    Choice -->|runs| PW["Playwright"]
+    Choice -->|runs| SE["Selenium"]
+    PW -->|drives| Shop["Practice Shop"]
+    SE -->|drives| Shop
+    Shop -->|provides| Facts["UI + API facts"]
+    Facts -->|compares| Verdict["Observed verdict"]
+    Verdict -->|publishes| Report["Extent HTML"]
 ```
 
 <details>
