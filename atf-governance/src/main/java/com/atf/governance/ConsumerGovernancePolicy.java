@@ -7,7 +7,7 @@ import java.util.Set;
 /** Consumer-owned admission and architectural choices; shared engines do not discover or invent policy. */
 public final class ConsumerGovernancePolicy {
     public static final List<String> MODULES = List.of("atf-core", "atf-api", "atf-ui", "atf-playwright", "atf-selenium",
-            "atf-reporting", "atf-junit", "atf-shop", "atf-rag", "atf-governance");
+            "atf-reporting", "atf-junit", "atf-shop-contracts", "atf-shop", "atf-rag", "atf-governance");
     public static final String GOVERNANCE_COORDINATE = "atf.api:atf-governance-kit:1.0.0-g10";
     public static final String LEXICAL_COORDINATE = "atf.api:atf-core:1.0.0-c6";
     public static final int PUBLICATION_SCHEMA = 1;
@@ -32,7 +32,8 @@ public final class ConsumerGovernancePolicy {
             Map.entry("atf-core", List.of()), Map.entry("atf-api", List.of("atf-core")),
             Map.entry("atf-ui", List.of("atf-core", "atf-api")), Map.entry("atf-playwright", List.of("atf-ui")),
             Map.entry("atf-selenium", List.of("atf-ui")), Map.entry("atf-reporting", List.of("atf-core")),
-            Map.entry("atf-junit", List.of("atf-ui", "atf-reporting")), Map.entry("atf-shop", List.of("atf-ui")),
+            Map.entry("atf-junit", List.of("atf-ui", "atf-reporting")), Map.entry("atf-shop", List.of("atf-ui", "atf-shop-contracts")),
+            Map.entry("atf-shop-contracts", List.of("atf-core", "atf-api")),
             Map.entry("atf-rag", List.of()),
             Map.entry("atf-governance", List.of("atf-core", "atf-api", "atf-reporting", "atf-rag")));
     private ConsumerGovernancePolicy() { }

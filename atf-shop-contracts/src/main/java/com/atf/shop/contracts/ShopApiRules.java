@@ -1,4 +1,4 @@
-package com.atf.shop.validation;
+package com.atf.shop.contracts;
 
 import com.atf.api.JsonEvidence;
 import com.atf.core.Comparison;

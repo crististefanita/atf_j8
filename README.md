@@ -99,7 +99,8 @@ prin perechea Reporting publicată. Setările UI folosesc
 | atf-selenium | Ciclul browser-ului WebDriver și mecanica | [Selenium](atf-selenium/README.md) |
 | atf-reporting | Adaptorul consumator către renderer-ul publicat | [Raportare](atf-reporting/README.md) |
 | atf-junit | Invocări JUnit, rezultate și curățare | [JUnit](atf-junit/README.md) |
-| atf-shop | Scenarii Practice Shop, pagini, validare de domeniu și pregătirea datelor | [Shop](atf-shop/README.md) |
+| atf-shop-contracts | Reguli API și așteptări independente pentru comenzi | [Contracte](atf-shop-contracts/README.md) |
+| atf-shop | Scenarii Practice Shop, pagini și pregătirea datelor | [Shop](atf-shop/README.md) |
 | atf-rag | Regăsirea surselor cu citări limitate | [RAG](atf-rag/README.md) |
 | atf-governance | Controale pentru surse, artefacte și documentație | [Guvernanță](atf-governance/README.md) |
 

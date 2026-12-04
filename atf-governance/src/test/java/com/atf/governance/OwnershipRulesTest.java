@@ -39,8 +39,9 @@ public final class OwnershipRulesTest {
         for (String type : List.of("ReviewContract", "GenericNamingRules", "MarkdownAnchors"))
             assertRule(BoundaryRules.inspect("atf-shop", path.replace("ReviewContract", type),
                     "package com.atf.shop; class " + type + " {}"), "GOVERNANCE-OWNER");
-        Assertions.assertTrue(BoundaryRules.inspect("atf-shop", path.replace("ReviewContract", "ShopValidationTest"),
-                "package com.atf.shop; class ShopValidationTest {}").isEmpty());
+        Assertions.assertTrue(BoundaryRules.inspect("atf-shop-contracts",
+                "atf-shop-contracts/src/test/java/com/atf/shop/contracts/ShopApiRulesTest.java",
+                "package com.atf.shop.contracts; class ShopApiRulesTest {}").isEmpty());
         var profile = GovernanceProfiles.legacy();
         String oldType = profile.catalog().typeNames().stream().sorted().findFirst().orElseThrow();
         Path copied = write("atf-governance/src/main/java/relocated/" + oldType + ".java");
