@@ -10,7 +10,7 @@ Trimite verificările reutilizabile prin [contractul bibliotecii](../governance/
 |---|---|---|---|
 | F-079 | P1 | [Guvernanță](../governance/Governance.md) | Adoptă mecanismul comun de control al schimbărilor de teste, cu registru local. Verifică baza Git exactă, calea protejată și dovada nativă printr-o respingere reală și remedierea ei |
 | F-078 | P2 | [Guvernanță](../governance/Governance.md) | Folosește [verificatorul raportului](../../atf-reporting/src/main/java/com/atf/reporting/ReportEvidenceReview.java) pentru fiecare caz Shop selectat. Respinge comparațiile lipsă chiar dacă titlul și rezultatul cazului trec |
-| F-080 | P2 | [Guvernanță](../governance/Governance.md) | Revizuiește testele rămase după responsabilitate. Transferă un caz generic după ce un test calificat al producătorului demonstrează comportamentul și inventarul consemnează înlocuirea |
+| F-080 | P2 | [Guvernanță](../governance/Governance.md) | Revizuiește verificările rămase pentru istoricul dovezilor și admiterea rulărilor. Mapează o probă generică numai la un caz calificat al producătorului |
 | F-069 | P3 | [Adaptor de raportare](../../atf-reporting/README.md) | Corelează rapoartele Extent originale cu dovezile de execuție salvate. Verifică dacă raportul Selenium se închide în cel mult 60 de secunde. Trimite producătorului defectele de randare |
 | F-077 | P3 | [RAG](../../atf-rag/README.md) | Indică fișierul cu UTF-8 invalid. Un test cu surse mixte trebuie să păstreze citările valide și să respingă sursele invalide selectate explicit |
 
