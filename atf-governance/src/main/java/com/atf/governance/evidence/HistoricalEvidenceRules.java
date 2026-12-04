@@ -15,7 +15,7 @@ public final class HistoricalEvidenceRules {
         return GitPinnedFiles.verify(root, commit, observed,
                 new GitPinnedFiles.Policy(GitPinnedFiles.Mode.HISTORICAL, 512, 32 * 1024 * 1024, Duration.ofSeconds(30))).stream()
                 .map(finding -> new BoundaryRules.Finding("REPORT-HISTORICAL-BASELINE", finding.path(), finding.kind().name(),
-                        "Restore the original qualified manifest and its pinned Git objects. Moved live paths do not alter captured evidence; this check proves declared bytes, not fresh execution or complete supply-chain coverage. Owner: artifacts/releases. Recheck: mvn -pl atf-governance -am verify."))
+                        "Restore the original qualified manifest and its pinned Git objects. Moved live paths do not alter captured evidence; this check proves declared bytes, not fresh execution or complete supply-chain coverage. Owner: atf-governance. Recheck: mvn -pl atf-governance -am verify."))
                 .toList();
     }
 }

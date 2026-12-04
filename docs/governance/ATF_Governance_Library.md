@@ -51,7 +51,7 @@ flowchart LR
 
 ## Granițe și personalizare
 
-[Politica de consum](../../atf-governance/src/main/java/com/atf/governance/ConsumerGovernancePolicy.java) definește graful modulelor și limitele verificate. [Contractul Shop](../../atf-governance/contracts/shop/README.md) stabilește identitățile scenariilor selectate și dovezile pentru ambele motoare. Testele native aplică mecanismele publicate acestor decizii locale.
+[Politica de consum](../../atf-governance/src/main/java/com/atf/governance/ConsumerGovernancePolicy.java) definește graful modulelor și limitele verificate. [Politica dovezilor Shop](../../atf-governance/contracts/shop/evidence-contract.json) stabilește identitățile scenariilor selectate și dovezile pentru ambele motoare. Testele native aplică mecanismele publicate acestor decizii locale.
 
 Producătorul testează rezolvarea adnotărilor Java și comportamentul parserului XML. Adaptorul Shop verifică cele șase metode selectate și marcajul motorului. Admiterea dovezilor cere o singură apariție a `ui.engine` în document, declarată direct în suita originală.
 

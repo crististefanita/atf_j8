@@ -25,7 +25,7 @@ flowchart LR
 <details>
 <summary><strong>Referințe — responsabili executabili și selecție calificată</strong></summary>
 
-[Intrarea catalogului](src/test/java/com/atf/shop/ui/CatalogUiIT.java); [Parcursul cumpărării](src/main/java/com/atf/shop/flow/ShopJourney.java); [Contractul de revizie](../atf-governance/contracts/shop/README.md).
+[Intrarea catalogului](src/test/java/com/atf/shop/ui/CatalogUiIT.java); [Parcursul cumpărării](src/main/java/com/atf/shop/flow/ShopJourney.java); [Politica dovezilor](../atf-governance/contracts/shop/evidence-contract.json).
 
 </details>
 
@@ -38,7 +38,7 @@ flowchart LR
 | src/main — service și config | Pregătesc datele sintetice și încarcă setările Shop | [Adaptorul UI](../atf-ui/README.md) selectează schimburile observate |
 | src/test — flow | [Cont](src/test/java/com/atf/shop/flow/AccountStageTest.java), [checkout](src/test/java/com/atf/shop/flow/CheckoutStageTest.java) și [ciclul scenariului](src/test/java/com/atf/shop/flow/ShopJourneyTest.java) | Verifică fluxul prin portul UI local |
 | src/test — ui | Aceleași șase metode adnotate ale aplicației pentru oricare motor | Activare explicită; fără surse de teste duplicate pe motor |
-| [Politica de guvernanță](../atf-governance/contracts/shop/README.md) | Deținută separat de atf-governance | Fără politici sau teste de guvernanță în execuția Shop |
+| [Politica de guvernanță](../atf-governance/contracts/shop/evidence-contract.json) | Deținută separat de atf-governance | Fără politici sau teste de guvernanță în execuția Shop |
 
 Dependențele de compoziție JUnit, Playwright și Selenium folosesc scope test.
 Modulul publicat conține cod reutilizabil al aplicației; scenariile adnotate rămân

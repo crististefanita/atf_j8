@@ -2,7 +2,7 @@
 
 ## Pe scurt
 
-Schimbările testelor pentru reactorul GAT, Practice Shop, Selenium, Playwright și dovezile native rămân la ownerul acestui proiect. Producătorul întreține [bibliotecile comune](https://github.com/crististefanita/atf_j0/blob/main_RO/docs/governance/ATF_Governance_Library.md) și [registrul lor de teste](https://github.com/crististefanita/atf_j0/blob/main_RO/docs/governance/ATF_Test_Changes_Baseline.md).
+Schimbările testelor pentru reactorul GAT, Practice Shop, Selenium, Playwright și dovezile native rămân la ownerul acestui proiect. Producătorul întreține [bibliotecile comune](https://github.com/crististefanita/atf_j0/blob/main/docs/governance/ATF_Governance_Library.md) și [registrul lor de teste](https://github.com/crististefanita/atf_j0/blob/main/docs/governance/ATF_Test_Changes_Baseline.md).
 
 [Politica nativă GAT](Governance.md) guvernează proprietarii scenariilor, separarea motoarelor și probele de acceptanță. Registrul Git al schimbării păstrează căile exacte și rezultatul local.
 

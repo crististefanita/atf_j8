@@ -1,13 +1,13 @@
 # Catalog de rapoarte Extent
 
-Aici sunt publicate doar rapoartele Extent HTML originale acceptate și ghidurile de citire. [Release-urile](releases/README.md) păstrează un singur lot acceptat, cu un raport original pe motor pentru întreaga selecție existentă de șase metode.
+Aici sunt publicate doar rapoartele Extent HTML originale acceptate și ghidurile de citire. [Rapoartele acceptate](reports/README.md) păstrează un singur lot acceptat, cu un raport original pe motor pentru întreaga selecție existentă de șase metode.
 
 ```mermaid
 flowchart LR
     Native["Execuție nativă"] --> Review["Revizie a auditului și randării"]
     Review --> HTML["Un original HTML pe motor"]
     Review --> Proof["Dovezi auxiliare în afara proiectului"]
-    HTML --> Catalog["Lot datat · motor"]
+    HTML --> Catalog["Raport acceptat · motor"]
 ```
 
 <details>
@@ -21,11 +21,11 @@ flowchart LR
 
 | Locație | Conținut | Ciclu de viață |
 |---|---|---|
-| releases/YYYYMMDD-HHMMSS/engine/extent-report.html | Un raport original pentru selecția completă a motorului | Un singur lot final acceptat |
+| reports/engine/extent-report.html | Un raport original pentru selecția completă a motorului | Un singur lot final acceptat |
 | target/atf-reports | Rapoarte și audituri locale brute | Ieșire de build ignorată; fără acceptare automată |
 | Director extern de dovezi | Audit original, XML nativ, măsurători, manifeste și recipise de revizie | Păstrare înainte de curățare; în afara catalogului |
 
-Directorul public conține exact două rapoarte HTML și trei fișiere README de navigare. Numele lotului folosește doar YYYYMMDD-HHMMSS, fără sufix. Rapoartele vechi și toate dovezile auxiliare rămân externe.
+Catalogul public păstrează câte un HTML original pentru fiecare motor. Data și revizia rulării figurează în [catalogul rezultatelor](reports/README.md).
 
 Directorul este portabil: citirea HTML-ului păstrat nu cere o cale locală. Căile dovezilor externe sunt furnizate explicit către [CLI-ul de guvernanță](../docs/RAG.md).
 

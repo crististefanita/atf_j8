@@ -115,4 +115,4 @@ Ajutoarele de pagină ale aplicației depind doar de modulul UI neutru. Compozi�
 
 Etapele Shop compun operațiile aplicației cu [valorile așteptate și regulile API](../../atf-shop-contracts/README.md). Furnizorii observă traficul browserului prin jurnalul neutru. RAG și guvernanța verifică dovezile separat de execuție.
 
-Scenariile de aplicație și probele de compunere aparțin modulului Shop. Probele pentru regulile API și așteptările de comandă sunt lângă implementare, în biblioteca de contracte. Contractul de revizie aparține [guvernanței](../../atf-governance/contracts/shop/README.md).
+Scenariile de aplicație și probele de compunere aparțin modulului Shop. Probele pentru regulile API și așteptările de comandă sunt lângă implementare, în biblioteca de contracte. Politica executabilă a dovezilor aparține [guvernanței](../../atf-governance/contracts/shop/evidence-contract.json).

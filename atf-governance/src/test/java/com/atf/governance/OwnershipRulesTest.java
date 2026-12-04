@@ -60,43 +60,31 @@ public final class OwnershipRulesTest {
     }
 
     @Test public void reportCatalogRejectsAuxiliaryFilesAndEmptyFoldersAndAcceptsTheirRemoval() throws Exception {
-        write("artifacts/README.md"); write("artifacts/releases/README.md");
-        String release = "artifacts/releases/20261202-120000/"; write(release + "README.md");
+        write("artifacts/README.md");
+        String release = "artifacts/reports/"; write(release + "README.md");
         for (String engine : List.of("selenium", "playwright")) write(release + engine + "/extent-report.html");
         Assertions.assertTrue(ReportCatalogRules.inspect(root).isEmpty());
         Path json = write(release + "release.json"); Path folder = Files.createDirectories(root.resolve("artifacts/reports/verification"));
         var rejected = ReportCatalogRules.inspect(root);
         assertRule(rejected, "REPORT-CONTENT"); assertRule(rejected, "REPORT-FOLDER");
-        Files.delete(json); Files.delete(folder); Files.delete(folder.getParent());
+        Files.delete(json); Files.delete(folder);
         Assertions.assertTrue(ReportCatalogRules.inspect(root).isEmpty());
         Files.delete(root.resolve(release + "selenium/extent-report.html"));
         assertRule(ReportCatalogRules.inspect(root), "REPORT-MISSING");
     }
 
-    @Test public void sameDayCohortsRequireARealUtcTimestampInsteadOfTopicAlphabeticalOrder() throws Exception {
-        write("artifacts/README.md"); write("artifacts/releases/README.md");
-        String release = "artifacts/releases/20261202-143825/"; write(release + "README.md");
-        for (String engine : List.of("selenium", "playwright")) write(release + engine + "/extent-report.html");
-        Assertions.assertTrue(ReportCatalogRules.inspect(root).isEmpty());
-        Path old = root.resolve(release), missingTime = old.resolveSibling("20261202-owned");
-        Files.move(old, missingTime); assertRule(ReportCatalogRules.inspect(root), "REPORT-RELEASE-NAME");
-        Path invalid = old.resolveSibling("20261302-240000");
-        Files.move(missingTime, invalid); assertRule(ReportCatalogRules.inspect(root), "REPORT-RELEASE-NAME");
-        Path suffixed = old.resolveSibling("20261202-143825-final");
-        Files.move(invalid, suffixed); assertRule(ReportCatalogRules.inspect(root), "REPORT-RELEASE-NAME");
-        Files.move(suffixed, old); Assertions.assertTrue(ReportCatalogRules.inspect(root).isEmpty());
-    }
-
-    @Test public void aSecondPublishedCohortMustBeArchivedBeforeTheFinalCatalogCanPass() throws Exception {
-        write("artifacts/README.md"); write("artifacts/releases/README.md");
-        String first = "artifacts/releases/20261202-120000/";
-        String second = "artifacts/releases/20261202-130000/";
-        for (String release : List.of(first, second)) {
-            write(release + "README.md");
-            for (String engine : List.of("playwright", "selenium")) write(release + engine + "/extent-report.html");
-        }
-        assertRule(ReportCatalogRules.inspect(root), "REPORT-RETENTION");
-        java.nio.file.Files.move(root.resolve(first), root.resolve("external-history"));
+    @Test public void datedCopiesOfAnAcceptedReportAreRefusedByTheStableCatalog() throws Exception {
+        write("artifacts/README.md");
+        write("artifacts/reports/README.md");
+        write("artifacts/reports/playwright/extent-report.html");
+        write("artifacts/reports/selenium/extent-report.html");
+        Path dated = write("artifacts/releases/20261202-120000/playwright/extent-report.html");
+        assertRule(ReportCatalogRules.inspect(root), "REPORT-FOLDER");
+        assertRule(ReportCatalogRules.inspect(root), "REPORT-CONTENT");
+        Files.move(dated, root.resolve("external-history.html"));
+        Files.delete(dated.getParent());
+        Files.delete(dated.getParent().getParent());
+        Files.delete(dated.getParent().getParent().getParent());
         Assertions.assertTrue(ReportCatalogRules.inspect(root).isEmpty());
     }
 

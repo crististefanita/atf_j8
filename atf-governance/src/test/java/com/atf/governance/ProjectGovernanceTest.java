@@ -11,6 +11,7 @@ import atf.governance.ownership.LegacyImplementationRules;
 import atf.governance.publication.PublishedLibrary;
 import atf.governance.sources.MavenSourceOwnership;
 import com.atf.core.RunConfiguration;
+import com.atf.governance.evidence.ReportCatalogRules;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -187,8 +188,7 @@ public final class ProjectGovernanceTest {
                 check.code(), feedbackPath, "line " + check.line() + ": " + check.observed(), check.hint())).toList().toString());
         var ownership = GovernanceOwnershipRules.inspect(root);
         Assertions.assertTrue(ownership.isEmpty(), ownership.toString());
-        String current = com.atf.governance.evidence.ReportCatalogRules.current(root);
-        var route = TechnologyRules.currentEvidenceRoute(Files.readString(root.resolve("artifacts/releases/README.md")), current);
+        var route = TechnologyRules.retainedEvidenceRoutes(Files.readString(root.resolve("artifacts/reports/README.md")));
         Assertions.assertTrue(route.isEmpty(), route.toString());
     }
 
@@ -262,9 +262,8 @@ public final class ProjectGovernanceTest {
 
     @Test public void retainedExtentArtifactIsCheckedAsEvidenceNotAsSourceText() throws Exception {
         Path root = RunConfiguration.findRoot();
-        String current = com.atf.governance.evidence.ReportCatalogRules.current(root);
-        for (String engine : List.of("playwright", "selenium")) {
-            Path html = root.resolve("artifacts/releases/" + current + '/' + engine + "/extent-report.html");
+        for (String engine : ReportCatalogRules.ENGINES) {
+            Path html = root.resolve(ReportCatalogRules.DIRECTORY).resolve(ReportCatalogRules.reportLink(engine));
             Assertions.assertTrue(Files.isRegularFile(html), "REPORT-CATALOG: Repair hint: restore the retained original engine report. Owner: artifacts. Missing: " + root.relativize(html));
             var report = org.jsoup.Jsoup.parse(Files.readString(html));
             var classes = report.select("#test-view .test-list > .test-list-wrapper > .test-list-item > .test-item").stream()

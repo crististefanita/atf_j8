@@ -1,6 +1,7 @@
 package com.atf.governance;
 
 import atf.governance.markdown.MarkdownSource;
+import com.atf.governance.evidence.ReportCatalogRules;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -68,13 +69,13 @@ public final class TechnologyRules {
         return List.copyOf(findings);
     }
 
-    public static List<BoundaryRules.Finding> currentEvidenceRoute(String markdown, String current) {
-        if (current == null || !current.matches("[A-Za-z0-9][A-Za-z0-9_.-]{0,95}"))
-            return List.of(new BoundaryRules.Finding("DOC-CURRENT-EVIDENCE", "artifacts/releases/README.md", "Invalid selected qualification",
-                    "Select the newest retained dated release before checking its visible route."));
-        return adapt("artifacts/releases/README.md", atf.governance.documentation.profiled.TechnologyOverviewRules.routes(MarkdownSource.parse(markdown),
-                List.of(route(current + "/README.md", "DOC-CURRENT-EVIDENCE", "Missing visible route to the selected qualification",
-                        "Route the catalog to the newest retained dated release; preserve historical capture guides."))));
+    public static List<BoundaryRules.Finding> retainedEvidenceRoutes(String markdown) {
+        var routes = ReportCatalogRules.ENGINES.stream().map(engine ->
+                route(ReportCatalogRules.reportLink(engine) + "#test-view", "DOC-CURRENT-EVIDENCE",
+                        "Missing visible route to the retained " + engine + " report",
+                        "Link each original report directly from the catalog.")).toList();
+        return adapt("artifacts/reports/README.md", atf.governance.documentation.profiled.TechnologyOverviewRules.routes(
+                MarkdownSource.parse(markdown), routes));
     }
 
     private static atf.governance.documentation.profiled.TechnologyOverviewRules.Route route(String target, String code, String observed, String hint) {

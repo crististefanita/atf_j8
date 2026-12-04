@@ -36,7 +36,7 @@ flowchart LR
 | src/main/java/com/atf/governance/review | Admiterea dovezilor, surse fixate, paritate, retenție, randare și CLI-ul de revizie |
 | src/main/java/com/atf/governance/evidence | Catalogul de artefacte și proprietatea intrărilor originale |
 | src/test/java/com/atf/governance | Teste de guvernanță adnotate, date sintetice și probe negative/de remediere |
-| [contracts/shop](contracts/shop/README.md) | Selecția Shop și politicile sale; fără dependență de execuție |
+| [contracts/shop](contracts/shop/evidence-contract.json) | Selecția Shop și politicile sale; fără dependență de execuție |
 
 Autoverificarea raportului rămâne în atf-reporting deoarece ReportRun o apelează la finalizarea raportului. Testele pentru validarea sumelor, conturilor și comenzilor Shop rămân în atf-shop deoarece verifică componente ale aplicației.
 

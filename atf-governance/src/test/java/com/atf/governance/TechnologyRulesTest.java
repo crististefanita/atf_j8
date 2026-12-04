@@ -9,16 +9,17 @@ import org.junit.jupiter.api.Test;
 
 public final class TechnologyRulesTest {
     @Test public void currentEvidenceNavigationCannotBeBorrowedFromHistoryOrHiddenExamples() {
-        String current = "20261202-owner-qualified";
-        String valid = "| Application | [Current](" + current + "/README.md) | Native selection |";
-        Assertions.assertTrue(TechnologyRules.currentEvidenceRoute(valid, current).isEmpty());
-        for (String invalid : java.util.List.of(valid.replace(current, "20261201-previous"), "<!-- " + valid + " -->",
-                "```markdown\n" + valid + "\n```", "`" + valid + "`",
+        String valid = "| Playwright | [Extent](playwright/extent-report.html#test-view) |\n"
+                + "| Selenium | [Extent](selenium/extent-report.html#test-view) |";
+        Assertions.assertTrue(TechnologyRules.retainedEvidenceRoutes(valid).isEmpty());
+        String inlineExample = valid.lines().map(row -> "`" + row + "`").collect(java.util.stream.Collectors.joining("\n"));
+        for (String invalid : java.util.List.of(valid.replace("selenium/extent-report.html", "history/selenium/extent-report.html"), "<!-- " + valid + " -->",
+                "```markdown\n" + valid + "\n```", inlineExample,
                 "<details>\n<summary>Example</summary>\n" + valid + "\n</details>")) {
-            var findings = TechnologyRules.currentEvidenceRoute(invalid, current);
+            var findings = TechnologyRules.retainedEvidenceRoutes(invalid);
             Assertions.assertTrue(findings.stream().anyMatch(row -> row.rule().equals("DOC-CURRENT-EVIDENCE")
-                    && row.hint().contains("Owner:") && row.hint().contains("Recheck:")), findings.toString());
-            Assertions.assertTrue(TechnologyRules.currentEvidenceRoute(valid, current).isEmpty());
+                    && row.hint().contains("Owner:") && row.hint().contains("Recheck:")), () -> invalid + "\n" + findings);
+            Assertions.assertTrue(TechnologyRules.retainedEvidenceRoutes(valid).isEmpty());
         }
     }
 

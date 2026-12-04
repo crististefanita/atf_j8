@@ -21,11 +21,10 @@ public final class EvidenceAdmissionTest {
         Assertions.assertEquals(owned.toRealPath(), EvidenceFiles.resolve(root, "owned.txt").toRealPath());
 
         write("artifacts/README.md", "Artifacts");
-        write("artifacts/releases/README.md", "Releases");
+        String cohort = "artifacts/reports/";
         var empty = ReportCatalogRules.inspect(root);
-        Assertions.assertTrue(empty.stream().anyMatch(row -> row.rule().equals("REPORT-RETENTION")), empty.toString());
+        Assertions.assertTrue(empty.stream().anyMatch(row -> row.rule().equals("REPORT-MISSING")), empty.toString());
 
-        String cohort = "artifacts/releases/20261203-090000/";
         write(cohort + "README.md", "Release");
         write(cohort + "playwright/extent-report.html", "Original Playwright report");
         var incomplete = ReportCatalogRules.inspect(root);

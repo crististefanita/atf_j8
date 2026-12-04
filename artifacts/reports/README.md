@@ -1,4 +1,6 @@
-# Release final — 20261203-082131
+# Rapoarte Extent acceptate
+
+Lotul păstrat **20261203-082131** aparține reviziei `2395ba2`. Pentru o calificare actuală, urmează [strategia de testare](../../docs/testing/README.md) și [ghidul rezultatelor](../../docs/testing/Results.md).
 
 Aceleași șase metode existente au trecut pe ambele motoare reale, printr-o singură selecție nativă pe motor. Fiecare HTML este raportul original complet al motorului, cu navigare între scenarii și rezultate independente.
 
@@ -20,4 +22,4 @@ Publicarea cere rezultate native complete ale framework-ului pentru ambele ediț
 
 Execuția a folosit cache-uri pregătite de browser și un buget explicit de observație UI de 60 de secunde. Costurile achiziției, pregătirii, eliberării și sesiunii de raportare sunt măsurate separat. Disponibilitatea demo-ului public și încărcarea gazdei rămân limite; această selecție nu stabilește performanța universală sau alte viewport-uri.
 
-Sunt publicate doar cele două HTML-uri originale și ghidurile README. XML-ul nativ, auditurile JSON, ciclurile de viață, sursele fixate, capturile de viewport și recipisele de revizie rămân externe. [Rezultate și limite](../../../docs/testing/Results.md); [proprietatea catalogului](../../README.md).
+Fișierele publicate sunt cele două rapoarte originale. XML-ul nativ, jurnalul auditului, măsurătorile, capturile de randare și recipisele se păstrează în dosarul extern al rulării. [Responsabilitate și retenție](../README.md).

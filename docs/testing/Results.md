@@ -59,6 +59,6 @@ Acceptarea curentă cere schema de ciclu de viață `2` și `releaseStatus: RELE
 
 ## Menține afirmațiile actuale
 
-[Catalogul de release](../../artifacts/releases/README.md) deține rapoartele acceptate. Identitățile surselor, XML-ul nativ, măsurătorile ciclului de viață și recipisele reviziei randării rămân externe. Numerele și duratele sunt fapte ale rulării, nu o strategie permanentă: consultă dovezile calificate când investighezi un rezultat.
+[Catalogul de release](../../artifacts/reports/README.md) deține rapoartele acceptate. Identitățile surselor, XML-ul nativ, măsurătorile ciclului de viață și recipisele reviziei randării rămân externe. Numerele și duratele sunt fapte ale rulării, nu o strategie permanentă: consultă dovezile calificate când investighezi un rezultat.
 
 Compară selecțiile motoarelor prin metode nominale și contractele declarate. Un nou digest al sursei, un document curat sau un raport atrăgător nu înlocuiesc o execuție nouă când se schimbă sursele executabile.

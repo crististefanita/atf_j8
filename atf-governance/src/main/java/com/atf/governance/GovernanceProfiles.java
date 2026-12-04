@@ -58,7 +58,7 @@ public final class GovernanceProfiles {
                 facade("GovernanceOwnershipRules", "atf.governance.evidence.CanonicalFiles"),
                 facade("evidence.EvidenceInputRules", "atf.governance.evidence.CanonicalFiles"),
                 facade("evidence.HistoricalEvidenceRules", "atf.governance.evidence.GitPinnedFiles"),
-                facade("evidence.ReportCatalogRules", "atf.governance.evidence.CanonicalFiles", "atf.governance.evidence.CohortRules"),
+                facade("evidence.ReportCatalogRules", "atf.governance.evidence.CanonicalFiles"),
                 facade("review.EvidenceFiles", "atf.governance.evidence.CanonicalFiles"),
                 facade("review.PinnedSource", "atf.governance.evidence.GitPinnedFiles"),
                 facade("review.DocumentationReceiptReview", "atf.governance.evidence.CanonicalFiles")));

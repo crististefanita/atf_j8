@@ -24,7 +24,9 @@ flowchart LR
 <details>
 <summary><strong>Referințe — implementare și politică</strong></summary>
 
-[Regăsire](../atf-rag/README.md); [guvernanță](../atf-governance/README.md); [politica Shop](../atf-governance/contracts/shop/README.md); [catalogul rapoartelor](../artifacts/README.md).
+[Regăsire](../atf-rag/README.md); [guvernanță](../atf-governance/README.md); [politica Shop](../atf-governance/contracts/shop/evidence-contract.json); [catalogul rapoartelor](../artifacts/README.md).
+
+Politica declară selecția și modurile de dovadă. [Maparea de referință](../atf-governance/contracts/shop/reference-alignment.json) consemnează intențiile scenariilor, iar [configurația reviziei](../config/review-policy.json) selectează politica.
 
 </details>
 
@@ -43,7 +45,7 @@ flowchart LR
 
 | Locație | Responsabilitate |
 |---|---|
-| artifacts/releases | Doar fișiere originale extent-report.html și navigare README |
+| artifacts/reports | Doar fișiere originale extent-report.html și navigare README |
 | target/atf-reports | Ieșire brută de execuție ignorată înainte de acceptare |
 | Director extern de versiuni | release.json original, HTML, audit, XML nativ și capturi de randare |
 | Director extern de rapoarte | review-inputs.json, documentation-parity.json, quality-review.json actuale și rezultate native ale framework-ului |
