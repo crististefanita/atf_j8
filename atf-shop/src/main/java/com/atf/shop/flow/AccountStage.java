@@ -1,6 +1,7 @@
 package com.atf.shop.flow;
 
 import com.atf.core.Comparison;
+import com.atf.core.ElementState;
 import com.atf.core.NetworkValidation;
 import com.atf.shop.config.ShopCredentials;
 import com.atf.shop.config.ShopSettings;
@@ -11,9 +12,12 @@ import com.atf.ui.UiActions;
 import com.atf.ui.api.BrowserApi;
 import java.net.URI;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicReference;
+import java.util.function.Supplier;
 
 /** Each account journey owns explicit registration or local-fixture reuse before sign-in. */
 final class AccountStage {
+    private static final String ACCOUNT_HEADING = "My account";
     private final UiActions ui;
     private final ShopSettings settings;
     private final ShopEvidence evidence;
@@ -42,16 +46,29 @@ final class AccountStage {
         long fence = ui.trafficMarker();
         ui.click("Submit credentials once", ShopControl.LOGIN_SUBMIT.selector());
         var login = new BrowserApi(ui, includeCaptureDiagnostics).singleMutation(fence, row -> BrowserApi.route(row, "POST", "/users/login"), "account login");
+        var original = ShopApiRules.login(login);
         if (login.status() != 200) {
-            evidence.checkpoint("Customer sign-in is rejected", List.of(
-                    Comparison.text("Account heading", "My account", ui.observe(ShopControl.ACCOUNT.selector()).text())), List.of(ShopApiRules.login(login)));
+            var rejection = new AssertionError("Original login request returned HTTP " + login.status() + ".");
+            retainFailure("Customer sign-in is rejected",
+                    () -> List.of(heading(ui.observe(ShopControl.ACCOUNT.selector()))), original, rejection);
+            throw rejection;
         }
-        transition(() -> ui.await("Account page is displayed", ShopControl.ACCOUNT.selector(), () -> ui.observe(ShopControl.ACCOUNT.selector()),
-                        state -> state.visible() && state.text().equals("My account")),
-                "Customer session did not become ready", () -> List.of(Comparison.text("Account heading", "My account", ui.observe(ShopControl.ACCOUNT.selector()).text())),
-                ShopApiRules.login(login));
-        evidence.checkpoint("Customer session is confirmed", List.of(Comparison.text("Account heading", "My account", ui.observe(ShopControl.ACCOUNT.selector()).text())),
-                List.of(ShopApiRules.login(login)));
+        var heading = requireAccountPage(original);
+        evidence.checkpoint("Customer session is confirmed", List.of(heading(heading)), List.of(original));
+    }
+
+    private ElementState requireAccountPage(NetworkValidation original) {
+        var observed = new AtomicReference<>(ElementState.absent());
+        try {
+            return ui.await("Account page is displayed", ShopControl.ACCOUNT.selector(), "Visible account heading My account",
+                    () -> ui.observe(ShopControl.ACCOUNT.selector()), state -> {
+                        observed.set(state);
+                        return isAccountReady(state);
+                    });
+        } catch (RuntimeException | Error primary) {
+            retainFailure("Customer session did not become ready", () -> List.of(heading(observed.get())), original, primary);
+            throw primary;
+        }
     }
 
     private void register(ShopCredentials account) {
@@ -82,17 +99,27 @@ final class AccountStage {
                 List.of(ShopApiRules.registration(registration)));
     }
 
-    private void transition(Runnable expectedUi, String title, java.util.function.Supplier<List<Comparison>> observations, NetworkValidation original) {
+    private void transition(Runnable expectedUi, String title, Supplier<List<Comparison>> observations, NetworkValidation original) {
         try { expectedUi.run(); }
-        catch (RuntimeException | Error failure) {
-            try { evidence.checkpoint(title, observations.get(), List.of(original)); }
-            catch (RuntimeException | Error diagnostic) {
-                if (diagnostic != failure) {
-                    failure.addSuppressed(diagnostic);
-                }
-            }
-            throw failure;
+        catch (RuntimeException | Error primary) {
+            retainFailure(title, observations, original, primary);
+            throw primary;
         }
+    }
+
+    private void retainFailure(String title, Supplier<List<Comparison>> observations, NetworkValidation original, Throwable primary) {
+        try { evidence.checkpoint(title, observations.get(), List.of(original)); }
+        catch (RuntimeException | Error secondary) {
+            if (secondary != primary) primary.addSuppressed(secondary);
+        }
+    }
+
+    private static boolean isAccountReady(ElementState state) {
+        return state.visible() && ACCOUNT_HEADING.equals(state.text());
+    }
+
+    private static Comparison heading(ElementState state) {
+        return new Comparison("Account heading", ACCOUNT_HEADING, String.valueOf(state.text()), isAccountReady(state));
     }
 
     private void fill(ShopControl control, String value) { ui.fill("Enter " + control.label() + " securely", control.selector(), value); }

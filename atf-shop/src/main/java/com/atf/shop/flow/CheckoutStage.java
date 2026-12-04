@@ -1,6 +1,8 @@
 package com.atf.shop.flow;
 
 import com.atf.core.Comparison;
+import com.atf.core.ElementState;
+import com.atf.core.NetworkExchange;
 import com.atf.core.NetworkValidation;
 import com.atf.shop.config.ShopSettings;
 import com.atf.shop.pages.ShopControl;
@@ -10,9 +12,12 @@ import com.atf.shop.validation.ShopEvidence;
 import com.atf.ui.UiActions;
 import com.atf.ui.api.BrowserApi;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicReference;
 
 /** Cart totals, checkout identity, billing, payment and invoice remain distinct business boundaries. */
 final class CheckoutStage {
+    private static final String ORDER_MESSAGE = "Thanks for your order!";
+    private static final String ORDER_EXPECTED = ORDER_MESSAGE + " and one complete invoice number";
     private final UiActions ui;
     private final ShopSettings settings;
     private final ShopEvidence evidence;
@@ -33,6 +38,7 @@ final class CheckoutStage {
         identity();
         billing();
         payment();
+        order(cartId);
     }
 
     private void cart() {
@@ -121,18 +127,77 @@ final class CheckoutStage {
         rows.add(new Comparison("Payment check", "Payment was successful", confirmation, confirmation.contains("Payment was successful")));
         var payment = scenario.api() ? new BrowserApi(ui, scenario.api()).singleMutation(paymentFence, row -> BrowserApi.route(row, "POST", "/payment/check"), "payment check") : null;
         evidence.checkpoint("Demo payment is accepted", rows, payment == null ? List.of() : List.of(ShopApiRules.payment(payment, settings.paymentMethod())));
-        long orderFence = ui.trafficMarker();
-        ui.click("Confirm the demo order once", ShopControl.CONFIRM.selector());
-        String orderText = ui.await("Order and invoice are displayed", ShopControl.CONFIRMATION.selector(),
-                "Visible order confirmation with a complete invoice number", () -> ui.observe(ShopControl.CONFIRMATION.selector()),
-                state -> state.visible() && state.text().contains("Thanks for your order!") && !OrderExpectation.invoice(state.text()).isBlank()).text();
-        rows = evidence.rendered(ShopControl.CONFIRMATION);
-        rows.add(new Comparison("Order confirmation", "Thanks for your order! and one complete invoice number", orderText,
-                orderText.contains("Thanks for your order!") && !OrderExpectation.invoice(orderText).isBlank()));
-        var order = scenario.api() ? new BrowserApi(ui, scenario.api()).singleMutation(orderFence, row -> row.method().equals("POST")
-                && List.of("/invoices", "/invoices/guest").contains(row.url().getPath()), "order creation") : null;
-        evidence.checkpoint("Order confirmation and invoice", rows, order == null ? List.of() : List.of(ShopApiRules.order(order, orderText, product.expected(), cartId)));
     }
+
+    void order(String cartId) {
+        long fence = ui.trafficMarker();
+        ui.click("Confirm the demo order once", ShopControl.CONFIRM.selector());
+        var confirmation = awaitOrder(fence, cartId);
+        var rows = evidence.rendered(ShopControl.CONFIRMATION);
+        rows.add(new Comparison("Order confirmation", ORDER_EXPECTED, confirmation.text(), isOrderConfirmed(confirmation)));
+        List<NetworkValidation> network = List.of();
+        if (scenario.api()) {
+            var order = new BrowserApi(ui, true).singleMutation(fence, CheckoutStage::isOrderExchange, "order creation");
+            network = List.of(ShopApiRules.order(order, confirmation.text(), product.expected(), cartId));
+        }
+        evidence.checkpoint("Order confirmation and invoice", rows, network);
+    }
+
+    private ElementState awaitOrder(long fence, String cartId) {
+        if (!scenario.api()) {
+            return ui.await("Order and invoice are displayed", ShopControl.CONFIRMATION.selector(),
+                    "Visible order confirmation with a complete invoice number", () -> ui.observe(ShopControl.CONFIRMATION.selector()),
+                    CheckoutStage::isOrderConfirmed);
+        }
+        var observed = new AtomicReference<>(new OrderObservation(ElementState.absent(), List.of()));
+        try {
+            return ui.await("Order and invoice are displayed", ShopControl.CONFIRMATION.selector(), ORDER_EXPECTED, () ->
+                    new OrderObservation(ui.observe(ShopControl.CONFIRMATION.selector()), orderExchanges(fence)), current -> {
+                observed.set(current);
+                requireAcceptedOrder(current.exchanges());
+                return isOrderConfirmed(current.confirmation());
+            }).confirmation();
+        } catch (AssertionError primary) {
+            retainIncompleteOrder(fence, cartId, observed.get(), primary);
+            throw primary;
+        }
+    }
+
+    private void retainIncompleteOrder(long fence, String cartId, OrderObservation observation, AssertionError primary) {
+        try {
+            var exchanges = observation.exchanges().isEmpty() ? orderExchanges(fence) : observation.exchanges();
+            var state = observation.confirmation();
+            String actual = state.visible() ? String.valueOf(state.text()) : "confirmation region unavailable";
+            var comparisons = List.of(new Comparison("Order confirmation", ORDER_EXPECTED, actual, false),
+                    new Comparison("Observed order mutations", "1", Integer.toString(exchanges.size()), exchanges.size() == 1));
+            var network = exchanges.stream().limit(2).map(row -> ShopApiRules.order(row, state.text(), product.expected(), cartId)).toList();
+            evidence.checkpoint("Order attempt did not settle", comparisons, network);
+        } catch (RuntimeException | AssertionError secondary) {
+            if (secondary != primary) primary.addSuppressed(secondary);
+        }
+    }
+
+    private List<NetworkExchange> orderExchanges(long fence) {
+        return ui.trafficSince(fence).stream().filter(CheckoutStage::isOrderExchange).toList();
+    }
+
+    private static boolean isOrderExchange(NetworkExchange row) {
+        return BrowserApi.route(row, "POST", "/invoices") || BrowserApi.route(row, "POST", "/invoices/guest");
+    }
+
+    private static boolean isOrderConfirmed(ElementState state) {
+        return state.visible() && state.text().contains(ORDER_MESSAGE) && !OrderExpectation.invoice(state.text()).isBlank();
+    }
+
+    private static void requireAcceptedOrder(List<NetworkExchange> exchanges) {
+        if (exchanges.size() > 1) throw new AssertionError("Expected one order mutation, observed " + exchanges.size() + ".");
+        if (exchanges.size() == 1) {
+            int status = exchanges.getFirst().status();
+            if (status < 200 || status >= 300) throw new AssertionError("Original order request returned HTTP " + status + ".");
+        }
+    }
+
+    private record OrderObservation(ElementState confirmation, List<NetworkExchange> exchanges) { }
 
     private Comparison money(String title, ShopControl control, java.math.BigDecimal expected) {
         String actual = ui.observe(control.selector()).text();
