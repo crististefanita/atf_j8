@@ -60,6 +60,8 @@ distincte de checkpoint-urile cumpărării; furnizorii nu repetă mutații pentr
 
 Matricea atribuie responsabilitatea dovezilor necesare. Componentele cu browsere reale califică mecanica motoarelor prin pagini locale și trafic controlat. Metodele Shop existente verifică integrarea completă a furnizorului și ciclului de viață cu aplicația publicată. [Feedback-ul activ](../feedback/README.md) păstrează verificările rămase.
 
+Fiecare operație expusă prin `UiEngine` are un singur rând de dovezi. Aceeași regulă se aplică lui `await`. Governance Kit semnalează operațiile lipsă sau repetate și linkurile din afara directoarelor de test permise. Verificarea documentației confirmă existența fișierelor indicate.
+
 | Operație și sursă | Dovadă de componentă | Observație E2E existentă | Responsabil |
 |---|---|---|---|
 | `navigate`, `click`, `text`, `currentUrl`, `screenshot` — [port neutru](../../atf-ui/src/main/java/com/atf/ui/UiEngine.java) | Controalele cu browser local [Selenium](../../atf-selenium/src/test/java/com/atf/selenium/SeleniumBrowserComponentIT.java) și [Playwright](../../atf-playwright/src/test/java/com/atf/playwright/PlaywrightBrowserComponentIT.java): URL local, clic/text și semnătură PNG | [Selecția de catalog](../../atf-shop/src/test/java/com/atf/shop/ui/CatalogUiIT.java) exercită [parcursul](../../atf-shop/src/main/java/com/atf/shop/flow/ShopJourney.java); [acțiunile comune](../../atf-ui/src/main/java/com/atf/ui/UiActions.java) păstrează capturile punctelor de control | Contract UI; mecanica furnizorilor |

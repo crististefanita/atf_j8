@@ -4,6 +4,7 @@ import atf.governance.Admission;
 import atf.governance.LibraryIdentity;
 import atf.governance.ProjectScope;
 import atf.governance.documentation.links.DocumentationLocalLinks;
+import atf.governance.documentation.tables.EvidenceTableRules;
 import atf.governance.documentation.profiled.FeedbackTableRules;
 import atf.governance.documentation.profiled.TechnologyOverviewRules;
 import atf.governance.documentation.profiled.TextIdentityRules;
@@ -61,7 +62,7 @@ public final class SharedGovernanceAdoptionTest {
         Assertions.assertFalse(role.path("sourceIncluded").asBoolean(true));
         Assertions.assertFalse(role.path("provisional").asBoolean(), "GOV-PUBLICATION: Repair hint: seal the source-bound qualification before declaring final consumer acceptance.");
         var loaded = LibraryIdentity.loaded(MarkdownSource.class);
-        for (Class<?> mechanism : List.of(DocumentationLocalLinks.class, FeedbackTableRules.class,
+        for (Class<?> mechanism : List.of(DocumentationLocalLinks.class, EvidenceTableRules.class, FeedbackTableRules.class,
                 TechnologyOverviewRules.class, TextIdentityRules.class, MarkdownCodeSpans.class,
                 CanonicalFiles.class, CohortRules.class, OrderedExecutionEvidence.class, SourceCitations.class,
                 MavenSourceOwnership.class, SourceRoot.class, SourceInventory.class,
