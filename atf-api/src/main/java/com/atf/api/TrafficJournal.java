@@ -115,9 +115,13 @@ public final class TrafficJournal {
         }
 
         public long sequence() { return sequence; }
+
         public String method() { return method; }
+
         public URI url() { return url; }
+
         public String requestJson() { return requestJson; }
+
         public long started() { return started; }
     }
 

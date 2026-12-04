@@ -1,5 +1,6 @@
 package com.atf.junit;
 
+import com.atf.junit.LifecycleFixtures.BlockedReadProbe;
 import com.atf.junit.LifecycleFixtures.EmptyProbe;
 import com.atf.junit.LifecycleFixtures.FailureProbe;
 import com.atf.junit.LifecycleFixtures.RecordingPort;
@@ -8,6 +9,9 @@ import com.atf.junit.LifecycleFixtures.SkipProbe;
 import com.atf.junit.LifecycleFixtures.SuccessProbe;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.FutureTask;
+import java.util.concurrent.TimeUnit;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.parallel.ExecutionMode;
@@ -159,12 +163,34 @@ public final class JUnitAdapterTest {
         Assertions.assertEquals(1, RecordingPort.closed);
     }
 
+    @Test public void blockedReadPublishesOneNativeFailureAndDefersActualBrowserRelease() throws Exception {
+        RecordingPort.rejectCleanup = false;
+        BlockedReadProbe.entered = new CountDownLatch(1);
+        BlockedReadProbe.drain = new CountDownLatch(1);
+        BlockedReadProbe.released = new CountDownLatch(1);
+        BlockedReadProbe.screenshots.set(0);
+        var nativeRun = new FutureTask<>(() -> execute(BlockedReadProbe.class, false));
+        Thread.startVirtualThread(nativeRun);
+        try {
+            Assertions.assertTrue(BlockedReadProbe.entered.await(60, TimeUnit.SECONDS));
+            var observed = nativeRun.get(120, TimeUnit.SECONDS);
+            Assertions.assertEquals(1, observed.getTestsFailedCount());
+            Assertions.assertTrue(observed.getFailures().getFirst().getException().getMessage().contains("configured budget"));
+            Assertions.assertEquals(1, BlockedReadProbe.released.getCount());
+            Assertions.assertEquals(0, BlockedReadProbe.screenshots.get());
+        } finally { BlockedReadProbe.drain.countDown(); }
+        Assertions.assertTrue(BlockedReadProbe.released.await(5, TimeUnit.SECONDS));
+    }
+
     private static TestExecutionSummary execute(Class<?> probe, boolean parallel) throws Exception {
         String previousOutput = System.getProperty("reports.directory"), previousUrl = System.getProperty("app.base.url");
+        String previousTimeout = System.getProperty("ui.timeout.seconds");
+        boolean deferredRead = probe == BlockedReadProbe.class;
         Path output = Files.createTempDirectory(Path.of("target"), "junit-component-").toAbsolutePath();
         try {
             System.setProperty("reports.directory", output.toString());
             System.setProperty("app.base.url", "https://component.example.invalid");
+            if (deferredRead) System.setProperty("ui.timeout.seconds", "1");
             var request = LauncherDiscoveryRequestBuilder.request().selectors(DiscoverySelectors.selectClass(probe))
                     .configurationParameter("junit.jupiter.execution.parallel.enabled", Boolean.toString(parallel)).build();
             var listener = new SummaryGeneratingListener();
@@ -183,23 +209,34 @@ public final class JUnitAdapterTest {
                     var document = org.jsoup.Jsoup.parse(Files.readString(reports.getFirst()));
                     Assertions.assertTrue(document.select("#test-view .badge").stream().anyMatch(node -> node.text().equals("junit")),
                             "REPORT-RUNNER: Repair hint: publish the normalized junit badge in the original Tests view.");
-                    boolean completedRelease = !RecordingPort.rejectCleanup && probe != SetupProbe.class
+                    boolean completedRelease = !deferredRead && !RecordingPort.rejectCleanup && probe != SetupProbe.class
                             && probe != LifecycleFixtures.AbortedSetupProbe.class;
                     Assertions.assertEquals(completedRelease, document.select("#test-view").text().contains("AND Release configured browser"),
                             "REPORT-CLEANUP: Repair hint: publish successful resource release only after the actual close returns.");
-                    var timings = new com.fasterxml.jackson.databind.ObjectMapper()
-                            .readTree(reports.getFirst().resolveSibling("lifecycle.json").toFile());
+                    var mapper = new com.fasterxml.jackson.databind.ObjectMapper();
+                    var timings = mapper.readTree(reports.getFirst().resolveSibling("lifecycle.json").toFile());
                     Assertions.assertEquals(2, timings.path("schemaVersion").asInt());
-                    String release = completedRelease ? "RELEASED" : RecordingPort.rejectCleanup ? "FAILED" : "NOT_ACQUIRED";
+                    String release = completedRelease ? "RELEASED" : deferredRead ? "DEFERRED"
+                            : RecordingPort.rejectCleanup ? "FAILED" : "NOT_ACQUIRED";
                     for (var invocation : timings.path("invocations")) {
                         Assertions.assertEquals(release, invocation.path("releaseStatus").asText());
                         Assertions.assertTrue(invocation.path("releaseMillis").asDouble(-1) >= 0);
+                    }
+                    if (deferredRead) {
+                        var audit = mapper.readTree(reports.getFirst().resolveSibling("audit.json").toFile());
+                        var events = audit.path("cases").get(0).path("events");
+                        Assertions.assertEquals(1, events.size(), "Publish one readiness failure without a lifecycle duplicate");
+                        var event = events.get(0);
+                        Assertions.assertEquals("FAILURE", event.path("kind").asText());
+                        Assertions.assertEquals("Observe blocked browser read", event.path("title").asText());
+                        Assertions.assertTrue(event.path("screenshotSha256").asText().isEmpty());
                     }
                 }
             }
             return summary;
         } finally {
             restore("reports.directory", previousOutput); restore("app.base.url", previousUrl);
+            if (deferredRead) restore("ui.timeout.seconds", previousTimeout);
         }
     }
 
