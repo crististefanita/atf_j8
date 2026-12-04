@@ -28,15 +28,16 @@ complete devin dovezi Extent prin biblioteca Reporting publicată.
 ## Fluxul dovezilor
 
 ```mermaid
+%%{init: {"theme":"neutral","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6}}}%%
 flowchart LR
-    Test["Același test JUnit"] --> UI["Contract UI neutru"]
-    UI --> Select{"ui.engine"}
-    Select --> PW["Playwright"]
-    Select --> SE["Selenium"]
-    PW --> Browser["Browser desktop"]
-    SE --> Browser
-    UI --> Audit["Dovezi așteptat / observat"]
-    Audit --> Report["Reporting publicat → Extent"]
+    Test["JUnit case"] -->|uses| UI["UI contract"]
+    UI -->|selects| Choice{"Engine"}
+    Choice -->|runs| PW["Playwright"]
+    Choice -->|runs| SE["Selenium"]
+    PW -->|observes| Proof["UI + API proof"]
+    SE -->|observes| Proof
+    UI -->|compares| Proof
+    Proof -->|publishes| Report["Extent HTML"]
 ```
 
 <details>

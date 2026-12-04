@@ -7,22 +7,16 @@ adaptoare consumatoare, astfel încât o pagină nu importă WebDriver sau Playw
 ## Responsabilitatea modulelor
 
 ```mermaid
+%%{init: {"theme":"neutral","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6}}}%%
 flowchart LR
-    Shop["atf-shop"] --> UI["atf-ui"]
-    Shop -. test .-> JUnit["atf-junit"]
-    Shop -. test .-> PW["atf-playwright"]
-    Shop -. test .-> SE["atf-selenium"]
-    PW --> UI
-    SE --> UI
-    JUnit --> UI
-    JUnit --> Reporting["atf-reporting"]
-    Reporting --> Core["atf-core"]
-    UI --> Core
-    UI --> API["atf-api"]
-    API --> Core
-    Shop --> Contracts["atf-shop-contracts"]
-    Contracts --> API
-    Contracts --> Core
+    Shop["Shop"] -->|uses| UI["UI contract"]
+    Shop -->|checks| Contracts["Shop contracts"]
+    Shop -.->|test scope| JUnit["JUnit adapter"]
+    Shop -.->|test scope| Providers["Browser providers"]
+    Providers -->|implement| UI
+    JUnit -->|publishes| Reporting["Reporting"]
+    UI -->|records| API["HTTP evidence"]
+    UI -->|uses| Core["Core"]
 ```
 
 <details>
@@ -50,15 +44,16 @@ flowchart LR
 ## Ciclul de viață al selecției și invocării
 
 ```mermaid
+%%{init: {"theme":"neutral","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6}}}%%
 flowchart LR
-    Config["Capturare setări ale selecției"] --> Session["Deschidere raport unic"]
-    Session --> Browser["Achiziție browser al invocării"]
-    Browser --> Test["Execuție test"]
-    Test --> Evidence["Publicare comparații"]
-    Evidence --> Cleanup["Eliberare browser al invocării"]
-    Cleanup --> More{"Mai sunt invocări?"}
-    More -->|da| Browser
-    More -->|nu| Close["Închidere raport al selecției"]
+    Config["Selection settings"] -->|opens| Session["One report"]
+    Session -->|acquires| Browser["Owned browser"]
+    Browser -->|drives| Test["Case execution"]
+    Test -->|publishes| Evidence["Comparisons"]
+    Evidence -->|triggers| Cleanup["Browser release"]
+    Cleanup -->|decides| More{"More cases?"}
+    More -->|yes| Browser
+    More -->|no| Close["Close report"]
 ```
 
 <details>

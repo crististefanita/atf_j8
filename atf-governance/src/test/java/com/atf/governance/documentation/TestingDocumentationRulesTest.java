@@ -1,6 +1,8 @@
 package com.atf.governance.documentation;
 
 import atf.governance.jvm.JavaSourceFacts;
+import atf.governance.markdown.MarkdownSource;
+import com.atf.governance.ConsumerGovernancePolicy;
 import com.sun.source.tree.ClassTree;
 import com.sun.source.tree.MethodTree;
 import java.nio.file.Files;
@@ -20,6 +22,12 @@ public final class TestingDocumentationRulesTest {
         for (String path : new String[]{"README.md", "docs/README.md", "docs/testing/README.md", "docs/testing/Results.md", "docs/testing/ATF_TestingGuide.md", "docs/Testing.md"})
             if (java.nio.file.Files.isRegularFile(root.resolve(path))) documents.put(path, java.nio.file.Files.readString(root.resolve(path)));
         Assertions.assertTrue(TestingDocumentationRules.inspect(documents).isEmpty(), TestingDocumentationRules.inspect(documents).toString());
+        var guide = MarkdownSource.parse(documents.get("docs/testing/ATF_TestingGuide.md"));
+        var matrix = guide.tables().stream().filter(table -> table.rows().getFirst().size() == 6).findFirst().orElseThrow();
+        var modules = matrix.rows().stream().skip(1).map(row -> row.getFirst())
+                .map(cell -> cell.replaceFirst("^\\[([^]]+)]\\(.*$", "$1")).sorted().toList();
+        Assertions.assertEquals(ConsumerGovernancePolicy.MODULES.stream().sorted().toList(), modules,
+                "DOC-TEST-MATRIX: list each Maven module exactly once with its declared verification levels.");
         Assertions.assertFalse(Files.exists(root.resolve("docs/testing/ATF_TestingGuide.html")),
                 "DOC-TESTING-OWNER: Repair hint: keep the guide in Markdown and use HTML for Extent evidence.");
     }

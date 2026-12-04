@@ -137,6 +137,14 @@ public final class EvidenceAdmissionTest {
         var admitted = BundleReview.review(root, root.resolve("bundle"), false);
         Assertions.assertEquals("PASS", admitted.status(), admitted.findings().toString());
         String path = engines.get(0).path("invocations").path(0).path("nativeXml").asText();
+        var pinned = hashes.remove(path);
+        write("bundle/release.json", manifest.toString());
+        var unbound = BundleReview.review(root, root.resolve("bundle"), false);
+        Assertions.assertEquals("BLOCKED", unbound.status());
+        Assertions.assertTrue(unbound.findings().stream().anyMatch(row -> row.rule().equals("RAG-UNBOUND") && row.path().equals(path)));
+        hashes.set(path, pinned);
+        write("bundle/release.json", manifest.toString());
+        Assertions.assertEquals("PASS", BundleReview.review(root, root.resolve("bundle"), false).status());
         String original = Files.readString(root.resolve("bundle/" + path));
         String failed = original.replace("failures='0'", "failures='1'")
                 .replace("/></testsuite>", "><failure/></testcase></testsuite>");

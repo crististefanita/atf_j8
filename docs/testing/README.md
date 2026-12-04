@@ -5,15 +5,16 @@ Verifică un contract la cel mai mic nivel care îi poate observa eșecul. Compo
 aplicația publicată prin Playwright sau Selenium.
 
 ```mermaid
+%%{init: {"theme":"neutral","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6}}}%%
 flowchart LR
-    Case["Test business comun"] --> Choice{"ui.engine"}
-    Choice --> PW["Playwright"]
-    Choice --> SE["Selenium"]
-    PW --> Site["Practice Shop"]
-    SE --> Site
-    Site --> Facts["UI observat și API pasiv"]
-    Facts --> Verdict["Comparații independente"]
-    Verdict --> Report["Dovezi Extent"]
+    Case["Shop case"] -->|selects| Choice{"Engine"}
+    Choice -->|runs| PW["Playwright"]
+    Choice -->|runs| SE["Selenium"]
+    PW -->|drives| Shop["Practice Shop"]
+    SE -->|drives| Shop
+    Shop -->|provides| Facts["UI + API facts"]
+    Facts -->|compares| Verdict["Observed verdict"]
+    Verdict -->|publishes| Report["Extent HTML"]
 ```
 
 <details>
