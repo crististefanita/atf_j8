@@ -45,7 +45,7 @@ public final class AccountStageTest {
             case "description" -> "Component port";
             default -> throw new AssertionError("Unexpected port operation: " + method.getName());
         });
-        var ui = new UiActions(engine, events::add, Duration.ofMillis(20));
+        var ui = new UiActions(engine, events::add, Duration.ofSeconds(1));
         var stage = new AccountStage(ui, settings, new ShopEvidence(ui, false), URI.create("https://ui.example.invalid"));
         var original = Assertions.assertThrows(AssertionError.class, () -> stage.prepare(ShopScenario.EXISTING_ACCOUNT));
         Assertions.assertTrue(original.getMessage().contains("Account page is displayed"));

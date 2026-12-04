@@ -25,6 +25,33 @@ flowchart LR
 
 </details>
 
+
+## Termenul așteptării
+
+```mermaid
+flowchart LR
+    Wait["Readiness wait"] -->|shares| Deadline["One deadline"]
+    Deadline -->|admits| Ready["Timely result"]
+    Deadline -->|rejects| Failure["Failure evidence"]
+    Failure -->|active read| Release["Deferred release"]
+```
+
+<details>
+<summary>Legendă — termen și eliberare</summary>
+
+- Același termen, calculat cu un ceas monoton, acoperă verificările, citirile și decizia de acceptare.
+- Expirarea înregistrează un singur eșec. O observație întârziată nu poate valida așteptarea.
+- Citirea activă păstrează sesiunea până la încheiere. Invocarea respinge operațiile noi în browser.
+
+</details>
+
+<details>
+<summary>Referințe — implementare și verificarea componentei</summary>
+
+[Implementarea așteptării](src/main/java/com/atf/ui/UiActions.java) · [Verificări de componentă](src/test/java/com/atf/ui/UiContractTest.java)
+
+</details>
+
 ## Responsabilitate
 
 | Sursă | Rol |
