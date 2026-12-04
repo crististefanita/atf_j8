@@ -64,6 +64,7 @@ flowchart LR
 - Săgețile deschid un raport al selecției, repetă lucrul invocărilor și închid raportul după ultima invocare.
 - Configurația invalidă eșuează înaintea alocării browser-ului; fiecare invocare deține achiziția și eliberarea.
 - Curățarea păstrează eroarea primară. O eroare exclusiv de curățare respinge totuși invocarea.
+- Dacă o citire expirată rămâne activă, ciclul de viață consemnează eliberarea amânată și închide browserul după citire.
 
 </details>
 

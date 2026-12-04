@@ -48,7 +48,9 @@ public final class UiTestExtension implements BeforeAllCallback, BeforeEachCallb
             Throwable primary = failure instanceof TestAbortedException
                     ? new IllegalStateException("UI-SETUP: Browser initialization was aborted before a valid session existed", failure) : failure;
             current.setupFailure = primary;
-            try { report.failure("Browser setup failed; test body was not executed", primary, null); }
+            try {
+                if (!report.hasReportedFailure(primary)) report.failure("Browser setup failed; test body was not executed", primary, null);
+            }
             catch (RuntimeException | Error diagnostic) { preserve(primary, diagnostic); }
             if (primary instanceof Error error) throw error;
             throw (RuntimeException) primary;
@@ -70,7 +72,8 @@ public final class UiTestExtension implements BeforeAllCallback, BeforeEachCallb
             }
             if (primary != null && current.setupFailure == null && !current.report.hasReportedFailure(primary)) {
                 byte[] screenshot = null;
-                if (current.engine != null) try { screenshot = current.engine.screenshot(); }
+                if (current.engine != null && (current.actions == null || current.actions.browserAvailable()))
+                    try { screenshot = current.engine.screenshot(); }
                 catch (RuntimeException | Error capture) { preserve(primary, capture); }
                 try { current.report.failure("Test failure diagnostic", primary, screenshot); }
                 catch (RuntimeException | Error diagnostic) { preserve(primary, diagnostic); }
@@ -155,7 +158,7 @@ public final class UiTestExtension implements BeforeAllCallback, BeforeEachCallb
         }
     }
 
-    enum ReleaseStatus { NOT_ACQUIRED, RELEASED, FAILED }
+    enum ReleaseStatus { NOT_ACQUIRED, RELEASED, DEFERRED, FAILED }
 
     static final class Invocation {
         final RunConfiguration configuration;
@@ -173,8 +176,12 @@ public final class UiTestExtension implements BeforeAllCallback, BeforeEachCallb
             if (engine == null) return null;
             long started = System.nanoTime();
             try {
-                engine.close();
-                releaseStatus = ReleaseStatus.RELEASED;
+                if (actions == null) {
+                    engine.close();
+                    releaseStatus = ReleaseStatus.RELEASED;
+                } else {
+                    releaseStatus = actions.releaseBrowser() ? ReleaseStatus.RELEASED : ReleaseStatus.DEFERRED;
+                }
                 return null;
             } catch (RuntimeException | Error failure) {
                 releaseStatus = ReleaseStatus.FAILED;
