@@ -36,7 +36,7 @@ flowchart LR
 | src/main — pages and flow | Catalog controls, shared stages and journey composition | Neutral UI types; no runner or provider SDK imports |
 | src/main — validation | Attaches comparisons to UI checkpoints | [Shop contracts](../atf-shop-contracts/README.md) define expected values |
 | src/main — service and config | Prepare synthetic fixtures and load Shop settings | The [UI adapter](../atf-ui/README.md) selects observed exchanges |
-| src/test — component owners | Rules and failure/repair controls at their tested package | No application deployment claim |
+| src/test — flow | [Account](src/test/java/com/atf/shop/flow/AccountStageTest.java), [checkout](src/test/java/com/atf/shop/flow/CheckoutStageTest.java) and [journey lifecycle](src/test/java/com/atf/shop/flow/ShopJourneyTest.java) | Verify composition through the local UI port |
 | src/test — ui | The same six annotated application methods for either engine | Explicit opt-in; no duplicate engine-specific test sources |
 | [Governance policy](../atf-governance/contracts/shop/README.md) | Owned separately by atf-governance | No policy data or governance tests in the Shop runtime |
 
@@ -44,6 +44,17 @@ JUnit, Playwright and Selenium composition dependencies use test scope. The
 published module contains reusable application code; annotated scenarios remain
 local test sources. The [scenario contract](../docs/PracticeShop.md) owns exact
 business scope, account preparation and application settings.
+
+### Account and checkout component evidence
+
+| Case | Verified evidence |
+|---|---|
+| Accepted login and ready account | Confirmed heading from the settled read, linked to the accepted login |
+| Accepted login and unresolved account | Original UI readiness failure and the accepted exchange in a separate checkpoint |
+| Rejected login, HTTP 401 | Expected 200, observed 401, and one credential submission |
+| Rejected order, HTTP 409 | Expected HTTP 2xx, observed 409, missing confirmation and one captured mutation |
+
+Checks inspect typed audit events through the local UI port. Failure cases preserve the primary cause and attach the checkpoint failure as a secondary diagnostic.
 
 ## Verification and report reading
 
