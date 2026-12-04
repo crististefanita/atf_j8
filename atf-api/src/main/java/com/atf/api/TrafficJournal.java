@@ -10,6 +10,7 @@ import java.util.TreeMap;
 public final class TrafficJournal {
     private final URI origin;
     private final int limit;
+    private final Object captureOwner = new Object();
     private final TreeMap<Long,NetworkExchange> completed = new TreeMap<>();
     private final TreeMap<Long,Failure> failures = new TreeMap<>();
     private long sequence;
@@ -36,7 +37,7 @@ public final class TrafficJournal {
                     return JsonEvidence.privateName(name) ? pair[0] + "=%5Bredacted%5D" : part;
                 }).collect(java.util.stream.Collectors.joining("&"));
         URI publicRoute = URI.create(target.getScheme() + "://" + target.getRawAuthority() + target.getRawPath() + (query.isEmpty() ? "" : "?" + query));
-        return new Pending(++sequence, method.toUpperCase(java.util.Locale.ROOT), publicRoute,
+        return new Pending(captureOwner, ++sequence, method.toUpperCase(java.util.Locale.ROOT), publicRoute,
                 JsonEvidence.sanitized(body), System.nanoTime());
     }
 
@@ -46,19 +47,20 @@ public final class TrafficJournal {
 
     public synchronized void complete(Pending pending, int status, String body, String contentType, long elapsedNanos) {
         if (pending == null) return;
-        if (completed.containsKey(pending.sequence()) || failures.containsKey(pending.sequence()))
-            throw new IllegalStateException("A terminal traffic observation cannot be replaced");
+        requireOpen(pending);
         completed.put(pending.sequence(), new NetworkExchange(pending.sequence(), pending.method(), pending.url(), status,
                 pending.requestJson(), JsonEvidence.sanitized(body), contentType, elapsedNanos));
+        pending.settled = true;
         trim();
     }
 
     public synchronized void failed(Pending pending, String reason) {
         if (pending == null) return;
-        if (!reason.matches("[a-z][a-z0-9-]{0,80}")) throw new IllegalArgumentException("Use a stable capture diagnostic code");
-        if (completed.containsKey(pending.sequence()) || failures.containsKey(pending.sequence()))
-            throw new IllegalStateException("A terminal traffic observation cannot be replaced");
+        if (reason == null || !reason.matches("[a-z][a-z0-9-]{0,80}"))
+            throw new IllegalArgumentException("Use a stable capture diagnostic code");
+        requireOpen(pending);
         failures.put(pending.sequence(), new Failure(pending, reason));
+        pending.settled = true;
         while (failures.size() > limit) discardedDiagnostics = Math.max(discardedDiagnostics, failures.pollFirstEntry().getKey());
     }
 
@@ -81,6 +83,11 @@ public final class TrafficJournal {
         while (completed.size() > limit) discarded = Math.max(discarded, completed.pollFirstEntry().getKey());
     }
 
+    private void requireOpen(Pending pending) {
+        if (pending.owner != captureOwner) throw new IllegalArgumentException("Traffic observation belongs to another journal");
+        if (pending.settled) throw new IllegalStateException("A terminal traffic observation cannot be replaced");
+    }
+
     private boolean sameOrigin(URI target) {
         return target.getUserInfo() == null && origin.getScheme().equalsIgnoreCase(target.getScheme())
                 && origin.getHost().equalsIgnoreCase(target.getHost()) && port(origin) == port(target);
@@ -88,7 +95,36 @@ public final class TrafficJournal {
 
     private static int port(URI uri) { return uri.getPort() < 0 ? ("https".equalsIgnoreCase(uri.getScheme()) ? 443 : 80) : uri.getPort(); }
 
-    public record Pending(long sequence, String method, URI url, String requestJson, long started) { }
+    /** A request observation issued and settled by a single journal. */
+    public static final class Pending {
+        private final Object owner;
+        private final long sequence;
+        private final String method;
+        private final URI url;
+        private final String requestJson;
+        private final long started;
+        private boolean settled;
+
+        private Pending(Object owner, long sequence, String method, URI url, String requestJson, long started) {
+            this.owner = owner;
+            this.sequence = sequence;
+            this.method = method;
+            this.url = url;
+            this.requestJson = requestJson;
+            this.started = started;
+        }
+
+        public long sequence() { return sequence; }
+
+        public String method() { return method; }
+
+        public URI url() { return url; }
+
+        public String requestJson() { return requestJson; }
+
+        public long started() { return started; }
+    }
+
 
     public record Diagnostic(long sequence, String method, String reason) {
         public Diagnostic {

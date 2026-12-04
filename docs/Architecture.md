@@ -64,6 +64,7 @@ flowchart LR
 - Arrows open one selection report, repeat invocation work and close the report after the last invocation.
 - Invalid configuration fails before browser allocation; each invocation owns acquisition and release.
 - Cleanup preserves the primary failure. A cleanup-only failure still rejects the invocation.
+- If a timed-out browser read remains active, the lifecycle records deferred release and closes the browser when the read exits.
 
 </details>
 
