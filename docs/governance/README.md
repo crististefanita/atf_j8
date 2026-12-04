@@ -1,0 +1,18 @@
+# Governance
+
+## At a glance
+
+Choose the guide that owns the policy or verification you need.
+
+Test changes for GAT reactor, Practice Shop, Selenium, Playwright and native evidence stay with this project. The library producer maintains the [shared libraries](https://github.com/crististefanita/atf_j0/blob/main/docs/governance/ATF_Governance_Library.md) and [their test controls](https://github.com/crististefanita/atf_j0/blob/main/docs/governance/ATF_Test_Changes_Baseline.md).
+
+- [Governance library — distribution and acceptance](ATF_Governance_Library.md)
+- [Test change register](ATF_Test_Changes_Baseline.md)
+- [Constructive governance](Governance.md)
+
+[Parent index](../README.md).
+
+## Project-specific checks
+
+- [ApplicationAlignmentTest](../../atf-governance/src/test/java/com/atf/governance/ApplicationAlignmentTest.java) — Practice Shop scenario alignment for Selenium and Playwright.
+- [EvidenceAdmissionTest](../../atf-governance/src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java) — native invocation evidence and browser identity.

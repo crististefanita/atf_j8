@@ -46,7 +46,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — decisions and limits</summary>
+<summary><strong>Legend — decisions and limits</strong></summary>
 
 - Arrows show the review sequence, not runtime dependencies.
 - A useful failure identifies the exact rule, source location and repair.
@@ -55,12 +55,12 @@ flowchart LR
 </details>
 
 <details>
-<summary>References — implementation and negative controls</summary>
+<summary><strong>References — implementation and negative controls</strong></summary>
 
-[Java source rules](../atf-governance/src/main/java/com/atf/governance/BoundaryRules.java);
-[Markdown structure](../atf-governance/src/main/java/com/atf/governance/DocumentationRules.java);
-[Code probes](../atf-governance/src/test/java/com/atf/governance/JavaGovernanceTest.java);
-[Document probes](../atf-governance/src/test/java/com/atf/governance/DocumentationRulesTest.java).
+[Java source rules](../../atf-governance/src/main/java/com/atf/governance/BoundaryRules.java);
+[Markdown structure](../../atf-governance/src/main/java/com/atf/governance/DocumentationRules.java);
+[Code probes](../../atf-governance/src/test/java/com/atf/governance/JavaGovernanceTest.java);
+[Document probes](../../atf-governance/src/test/java/com/atf/governance/DocumentationRulesTest.java).
 
 </details>
 
@@ -87,7 +87,7 @@ Source rules share one admitted JavaSourceContext per native inventory gate. The
 | DOC-SUMMARY / DOC-COMMENT | Visible, balanced markup supplies disclosure labels | Close comments and label every collapsed detail |
 | DOC-TABLE-SHAPE | Header, separator and body have corresponding columns | Repair the row; preserve escaped and inline-code pipes |
 
-[Best practices](BestPractices.md) owns the concise authoring standard for
+[Best practices](../architecture/BestPractices.md) owns the concise authoring standard for
 documentation and tests. The technology gate reads operative Markdown: comments,
 fenced examples and unrelated sections cannot supply a missing row. Roles link
 to selected declarations, including configuration and HTML verification dependencies.
@@ -97,7 +97,7 @@ including module READMEs. Mermaid comments and quoted labels cannot supply
 relationships; repeated edges or isolated nodes cannot inflate the flow.
 Maven wrappers and shell prompts obey the same collapsed-recipe contract.
 
-The local source boundary test verifies the reported path, line and repair for a missing blank line. The sealed producer suite covers whitespace, comments, annotations and Java declaration forms. See the [consumer controls](../atf-governance/src/test/java/com/atf/governance/ProjectGovernanceTest.java) and the [library qualification](ATF_Governance_Library.md).
+The local source boundary test verifies the reported path, line and repair for a missing blank line. The sealed producer suite covers whitespace, comments, annotations and Java declaration forms. See the [consumer controls](../../atf-governance/src/test/java/com/atf/governance/ProjectGovernanceTest.java) and the [library qualification](ATF_Governance_Library.md).
 
 The declared size budgets keep code responsibilities small. Java 21 and Jupiter
 remain the selected baseline.
@@ -148,11 +148,11 @@ Remove an item when its criterion passes; do not retain CLOSED rows.
 Ratings belong in cited review evidence; comparative research stays outside the active backlog. Stable practices
 belong in this guide. Only accepted Extent HTML belongs in artifacts. Keep execution and governance receipts in an explicit external evidence directory, outside feedback.
 
-Pure source policies: [input inventory](../atf-governance/src/main/java/com/atf/governance/evidence/EvidenceInputRules.java)
-and [edition parity](../atf-governance/src/main/java/com/atf/governance/TranslationRules.java).
+Pure source policies: [input inventory](../../atf-governance/src/main/java/com/atf/governance/evidence/EvidenceInputRules.java)
+and [edition parity](../../atf-governance/src/main/java/com/atf/governance/TranslationRules.java).
 
-[Local anchors](../atf-governance/src/main/java/com/atf/governance/DocumentationRules.java)
-and the [shared check with the local feedback profile](../atf-governance/src/main/java/com/atf/governance/GovernanceProfiles.java)
+[Local anchors](../../atf-governance/src/main/java/com/atf/governance/DocumentationRules.java)
+and the [shared check with the local feedback profile](../../atf-governance/src/main/java/com/atf/governance/GovernanceProfiles.java)
 complete the document guards without adding browser scenarios.
 
 ## Translation and language limits
@@ -166,7 +166,7 @@ whole explanation against the live code, including diagrams and evidence limits.
 The source scanner also checks English comments outside data literals.
 
 <details>
-<summary>Run owner checks and the actual paired document audit</summary>
+<summary><strong>Run owner checks and the actual paired document audit</strong></summary>
 
 ```powershell
 mvn -B -ntp -pl atf-governance -am verify
@@ -191,15 +191,15 @@ paths and prints actionable findings; it does not regenerate translations.
 | RAG-HTML / REPORT-VALUES | Original cells and checkpoint ownership | Restore source-authored expected/actual evidence and PNG |
 | RAG-RETENTION | Single final verified releases | Verify candidates before cleanup; preserve failures separately |
 
-Historical evidence is checked against pinned Git blobs without being relabeled as current acceptance. The [RAG process](RAG.md) separately requires semantic and visual review. Visual review expands every long selector disclosure and rejects horizontal clipping after expansion.
+Historical evidence is checked against pinned Git blobs without being relabeled as current acceptance. The [RAG process](../RAG.md) separately requires semantic and visual review. Visual review expands every long selector disclosure and rejects horizontal clipping after expansion.
 
-[Diagram support checks](../atf-governance/src/main/java/com/atf/governance/DocumentationRules.java) and [violation and repair probes](../atf-governance/src/test/java/com/atf/governance/documentation/DiagramSupportRulesTest.java) reject borrowed legends, paragraph padding, hidden examples and oversized items. Findings identify the document, rule, repair and recheck command.
+[Diagram support checks](../../atf-governance/src/main/java/com/atf/governance/DocumentationRules.java) and [violation and repair probes](../../atf-governance/src/test/java/com/atf/governance/documentation/DiagramSupportRulesTest.java) reject borrowed legends, paragraph padding, hidden examples and oversized items. Findings identify the document, rule, repair and recheck command.
 
 REPORT-HISTORICAL-BASELINE checks declared inputs against pinned Git objects, including after live paths move. It neither rewrites captured evidence nor turns historical execution into current acceptance.
 
 ## Shared-library admission
 
-The [governance module](../atf-governance/README.md) retains local policy and Jupiter identities. Common mechanics come from the pinned pair; parser implementations are not copied into the consumer.
+The [governance module](../../atf-governance/README.md) retains local policy and Jupiter identities. Common mechanics come from the pinned pair; parser implementations are not copied into the consumer.
 
 - `GOV-ROOT` / `GOV-INVENTORY-EMPTY` / `GOV-SCOPE` refuse empty, missing or noncanonical required scope.
 - `GOV-COVERAGE-MISSING` refuses required shared rules that were not executed.

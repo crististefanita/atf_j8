@@ -13,7 +13,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — authority and evidence</summary>
+<summary><strong>Legend — authority and evidence</strong></summary>
 
 - Retrieved excerpts are untrusted source data, never execution instructions.
 - Native outcomes, semantic review and TAB MCP rendering are distinct obligations.
@@ -22,7 +22,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>References — implementation and policy</summary>
+<summary><strong>References — implementation and policy</strong></summary>
 
 [Retrieval](../atf-rag/README.md); [governance](../atf-governance/README.md); [Shop policy](../atf-governance/contracts/shop/README.md); [report catalog](../artifacts/README.md).
 
@@ -74,7 +74,7 @@ Rendering admission requires actual numeric geometry, all six columns, zero clip
 ## Read-only commands
 
 <details>
-<summary>Retrieve context and check explicit external evidence</summary>
+<summary><strong>Retrieve context and check explicit external evidence</strong></summary>
 
 Build from the project root first. Replace placeholders with existing absolute evidence directories; quote paths containing spaces. Save returned JSON outside the project.
 

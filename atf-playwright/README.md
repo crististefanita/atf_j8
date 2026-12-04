@@ -10,7 +10,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — ownership and proof</summary>
+<summary><strong>Legend — ownership and proof</strong></summary>
 
 - Arrows trace provider acquisition through the SDK to prepared desktop Chromium.
 - The provider owns runtime, browser, context and page release.
@@ -19,7 +19,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>References — source and proof boundary</summary>
+<summary><strong>References — source and proof boundary</strong></summary>
 
 [Implementation](src/main/java/com/atf/playwright/PlaywrightProvider.java); [Verification](src/test/java/com/atf/playwright/ProviderTest.java).
 
@@ -31,12 +31,12 @@ flowchart LR
 |---|---|
 | [Entry point](src/main/java/com/atf/playwright/PlaywrightProvider.java) | Owns Playwright runtime, browser, context and page cleanup |
 | src/test | Private component checks and negative controls |
-| [Architecture](../docs/Architecture.md) | Cross-module composition and lifecycle |
+| [Architecture](../docs/architecture/Architecture.md) | Cross-module composition and lifecycle |
 
 ## Verification
 
 <details>
-<summary>Run the owner with its required reactor dependencies</summary>
+<summary><strong>Run the owner with its required reactor dependencies</strong></summary>
 
 ```powershell
 mvn -B -ntp -pl atf-playwright -am test
@@ -62,10 +62,10 @@ A DOM read invalidated by navigation returns an absent observation once. The exi
 
 The SDK and installed Chromium must belong to the same selected release. Keep
 the SDK-selected Node runtime; use an explicit executable only according to
-[configuration](../docs/Configuration.md).
+[configuration](../docs/architecture/Configuration.md).
 
 <details>
-<summary>One-time preparation — local artifacts and Chromium</summary>
+<summary><strong>One-time preparation — local artifacts and Chromium</strong></summary>
 
 The first command prepares dependencies without executing tests; it is not a
 qualification. The second installs the SDK-owned browser. Run from the reactor root.

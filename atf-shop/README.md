@@ -14,7 +14,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — application and evidence ownership</summary>
+<summary><strong>Legend — application and evidence ownership</strong></summary>
 
 - Scenarios compose application helpers; providers supply mechanics through the neutral UI contract.
 - Domain comparisons own expected values, including identity, quantity and independent money totals.
@@ -23,7 +23,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>References — executable owners and qualified selection</summary>
+<summary><strong>References — executable owners and qualified selection</strong></summary>
 
 [Catalog entry point](src/test/java/com/atf/shop/ui/CatalogUiIT.java); [Purchase journey](src/main/java/com/atf/shop/flow/ShopJourney.java); [Review contract](../atf-governance/contracts/shop/README.md).
 
@@ -62,10 +62,10 @@ Default verification runs the module's component controls. The ui profile adds
 the existing six real application scenarios. New-account registration and
 existing-account sign-in happen in SETUP, before purchase checkpoints.
 
-For style changes, apply the published Checkstyle profile to both Shop Java source sets. Preserve the original XML and confirm that the shared reader covered the complete inventory. Rerun the Shop component suite. [Quality profile and evidence](../docs/ATF_Governance_Library.md)
+For style changes, apply the published Checkstyle profile to both Shop Java source sets. Preserve the original XML and confirm that the shared reader covered the complete inventory. Rerun the Shop component suite. [Quality profile and evidence](../docs/governance/ATF_Governance_Library.md)
 
 <details>
-<summary>Owner checks and existing engine selections</summary>
+<summary><strong>Owner checks and existing engine selections</strong></summary>
 
 Run from the reactor root after satisfying the [scenario prerequisites](../docs/PracticeShop.md).
 

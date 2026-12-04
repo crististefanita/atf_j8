@@ -31,7 +31,7 @@ paths stay relative to the project root; relocation preserves original bytes.
 
 ## Shared governance
 
-[Governance Kit](README.Governance.md) supplies portable algorithms; the [contract](../docs/ATF_Governance_Library.md) describes distribution and local acceptance.
+[Governance Kit](README.Governance.md) supplies portable algorithms; the [contract](../docs/governance/ATF_Governance_Library.md) describes distribution and local acceptance.
 
 ## Derived publication source
 

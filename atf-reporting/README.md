@@ -14,7 +14,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — ownership and proof</summary>
+<summary><strong>Legend — ownership and proof</strong></summary>
 
 - Arrows turn neutral observations into an original Extent artifact.
 - The adapter owns event mapping; the selected library owns HTML, assets and interaction.
@@ -23,7 +23,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>References — source and proof boundary</summary>
+<summary><strong>References — source and proof boundary</strong></summary>
 
 [Implementation](src/main/java/com/atf/reporting/ReportRun.java); [Verification](src/test/java/com/atf/reporting/ReportAdapterTest.java).
 
@@ -36,12 +36,12 @@ flowchart LR
 |---|---|
 | [Entry point](src/main/java/com/atf/reporting/ReportRun.java) | Maps comparisons and checkpoint actions into the published renderer |
 | src/test | Private component checks and negative controls |
-| [Architecture](../docs/Architecture.md) | Cross-module composition and lifecycle |
+| [Architecture](../docs/architecture/Architecture.md) | Cross-module composition and lifecycle |
 
 ## Verification
 
 <details>
-<summary>Run the owner with its required reactor dependencies</summary>
+<summary><strong>Run the owner with its required reactor dependencies</strong></summary>
 
 ```powershell
 mvn -B -ntp -pl atf-reporting -am test

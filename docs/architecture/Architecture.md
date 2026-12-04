@@ -26,7 +26,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — ownership and dependency direction</summary>
+<summary><strong>Legend — ownership and dependency direction</strong></summary>
 
 - Solid arrows point from a consumer module to a compile dependency; dashed arrows are test-scoped composition.
 - Providers depend on the neutral UI contract. Core never depends on UI or a provider.
@@ -35,17 +35,17 @@ flowchart LR
 </details>
 
 <details>
-<summary>References — source and review scope</summary>
+<summary><strong>References — source and review scope</strong></summary>
 
-[Module rules](../atf-governance/src/main/java/com/atf/governance/MavenRules.java); [Jupiter lifecycle](../atf-junit/src/main/java/com/atf/junit/UiTestExtension.java).
+[Module rules](../../atf-governance/src/main/java/com/atf/governance/MavenRules.java); [Jupiter lifecycle](../../atf-junit/src/main/java/com/atf/junit/UiTestExtension.java).
 
 </details>
 
 ## Java source layout
 
-- The [root POM](../pom.xml) declares the modules at repository root.
+- The [root POM](../../pom.xml) declares the modules at repository root.
 - Each module owns production Java in `src/main/java` and tests in `src/test/java`.
-- The ownership gate checks authored Java across the project. Maven's `target` directories contain generated output. [Ownership controls](../atf-governance/src/test/java/com/atf/governance/ProjectGovernanceTest.java)
+- The ownership gate checks authored Java across the project. Maven's `target` directories contain generated output. [Ownership controls](../../atf-governance/src/test/java/com/atf/governance/ProjectGovernanceTest.java)
 
 ## Selection and invocation lifecycle
 
@@ -62,7 +62,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — ownership and proof</summary>
+<summary><strong>Legend — ownership and proof</strong></summary>
 
 - Arrows open one selection report, repeat invocation work and close the report after the last invocation.
 - Invalid configuration fails before browser allocation; each invocation owns acquisition and release.
@@ -72,9 +72,9 @@ flowchart LR
 </details>
 
 <details>
-<summary>References — source and review scope</summary>
+<summary><strong>References — source and review scope</strong></summary>
 
-[Module rules](../atf-governance/src/main/java/com/atf/governance/MavenRules.java); [Jupiter lifecycle](../atf-junit/src/main/java/com/atf/junit/UiTestExtension.java).
+[Module rules](../../atf-governance/src/main/java/com/atf/governance/MavenRules.java); [Jupiter lifecycle](../../atf-junit/src/main/java/com/atf/junit/UiTestExtension.java).
 
 </details>
 
@@ -113,6 +113,6 @@ never require invented HTTP evidence.
 
 Application page helpers depend only on the neutral UI module. JUnit composition and both browser providers are test-scoped dependencies of the application module; each provider and the reporting adapter keep their own component checks.
 
-Shop stages compose application operations with [expected values and API rules](../atf-shop-contracts/README.md). Providers observe browser traffic through the neutral journal. RAG and governance review evidence separately from execution.
+Shop stages compose application operations with [expected values and API rules](../../atf-shop-contracts/README.md). Providers observe browser traffic through the neutral journal. RAG and governance review evidence separately from execution.
 
-Application scenarios and composition checks belong to Shop. API rule and order expectation checks live beside their implementation in the contract library. [Governance](../atf-governance/contracts/shop/README.md) owns the review contract.
+Application scenarios and composition checks belong to Shop. API rule and order expectation checks live beside their implementation in the contract library. [Governance](../../atf-governance/contracts/shop/README.md) owns the review contract.

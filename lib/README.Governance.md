@@ -27,7 +27,7 @@ Governance Kit provides one implementation of portable documentation and source 
 | Consumer acceptance | Original wrappers, profile and oracles execute separately |
 
 <details>
-<summary>Identity — publication hashes and source seal</summary>
+<summary><strong>Identity — publication hashes and source seal</strong></summary>
 
 ```text
 JAR SHA-256: c650e98e718e6f1cc2990a2935695007ab93d2c7f565a6b44e4a8fb1257231b4
@@ -45,4 +45,4 @@ Producer tests cover reusable algorithms. Local tests invoke shared rules and re
 
 ## Maintenance
 
-See the [distribution and acceptance contract](../docs/ATF_Governance_Library.md) for ownership, loaded-binary verification and evidence limits. Maintain algorithm changes and their regressions at the producer; product policies remain local.
+See the [distribution and acceptance contract](../docs/governance/ATF_Governance_Library.md) for ownership, loaded-binary verification and evidence limits. Maintain algorithm changes and their regressions at the producer; product policies remain local.

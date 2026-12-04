@@ -24,7 +24,7 @@ Only traffic from the configured API origin is captured. Sequence fences refer t
 The demo creates synthetic accounts and orders. No admin or invoice editing scenario is included. Recording ports and pure component inputs are framework controls; no application emulator replaces the public deployment.
 
 <details>
-<summary>Prepare the existing-account fixture once</summary>
+<summary><strong>Prepare the existing-account fixture once</strong></summary>
 
 The explicit setup command creates one synthetic demo account when the ignored local fixture is missing. It never logs credential values or retries registration automatically. Preserve this local file for subsequent runs; execution order must not create dependencies between tests.
 

@@ -11,7 +11,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — reading and proof</summary>
+<summary><strong>Legend — reading and proof</strong></summary>
 
 - Published HTML keeps the original steps, comparisons and embedded screenshots.
 - JSON, XML, viewport captures and EN/RO or governance receipts stay in an explicit external evidence directory.
@@ -30,7 +30,7 @@ The public directory contains exactly two HTML reports and three navigation READ
 The directory is portable: no machine path is required to browse retained HTML. External evidence paths are supplied explicitly to the [governance CLI](../docs/RAG.md).
 
 <details>
-<summary>References — retention and verification</summary>
+<summary><strong>References — retention and verification</strong></summary>
 
 [Catalog rules](../atf-governance/src/main/java/com/atf/governance/evidence/ReportCatalogRules.java); [verification strategy](../docs/testing/README.md); [review process](../docs/RAG.md).
 

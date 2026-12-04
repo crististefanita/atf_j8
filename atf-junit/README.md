@@ -12,7 +12,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — lifecycle and proof</summary>
+<summary><strong>Legend — lifecycle and proof</strong></summary>
 
 - Arrows show per-invocation setup, business comparisons, cleanup and selection report closure.
 - Jupiter owns the native outcome; Reporting checks the original artifact against its source inventory.
@@ -21,7 +21,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>References — source and proof boundary</summary>
+<summary><strong>References — source and proof boundary</strong></summary>
 
 [Implementation](src/main/java/com/atf/junit/UiTestExtension.java); [Verification](src/test/java/com/atf/junit/JUnitAdapterTest.java).
 
@@ -42,7 +42,7 @@ aborted browser initialization remains FAIL with its original cause. A cleanup
 failure still rejects an aborted invocation. A disabled test allocates no resources.
 
 <details>
-<summary>Run the owner checks</summary>
+<summary><strong>Run the owner checks</strong></summary>
 
 ```powershell
 mvn -B -ntp -pl atf-junit -am verify

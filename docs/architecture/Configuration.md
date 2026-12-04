@@ -1,6 +1,6 @@
 # Configuration contract
 
-[config/atf.properties](../config/atf.properties) supplies the immutable configuration
+[config/atf.properties](../../config/atf.properties) supplies the immutable configuration
 captured when the first invocation opens the engine-selection report. The adapter
 reloads the settings before each invocation and rejects changes within that selection.
 JVM properties override its supported keys. Invalid values fail before acquiring
@@ -36,7 +36,7 @@ selects that root explicitly when launching outside its hierarchy.
 | Entire setup callback or OS process termination | No whole-callback deadline is claimed |
 
 Each validation captures a complete viewport PNG.
-The [Reporting configuration](../config/atf.yaml) preserves the 240-character preview;
+The [Reporting configuration](../../config/atf.yaml) preserves the 240-character preview;
 full comparisons reach the library before presentation.
 
 ## One admission boundary
@@ -48,7 +48,7 @@ project root; direct callers receive the same admission checks before allocation
 CDP capture and URL refresh calls use the same positive ui.timeout.seconds. The Playwright SDK and CLI-installed browser must belong to the same release; the [CDP contract](https://playwright.dev/java/docs/api/class-cdpsession#cdp-session-send) documents the explicit limit.
 
 <details>
-<summary>Override the engine and existing executables</summary>
+<summary><strong>Override the engine and existing executables</strong></summary>
 
 ```powershell
 mvn -B -ntp -Pui '-Dui.engine=selenium' '-Dui.browser.binary=<browser-file>' '-Dui.driver.binary=<driver-file>' verify
@@ -59,7 +59,7 @@ Keep machine-specific paths in local overrides, never in maintained defaults.
 Playwright tests require prepared browser binaries. The provider disables
 automatic browser installation only for its owned driver process; it does not
 change the shell environment. Prepare Chromium with the command in
-[provider preparation](../atf-playwright/README.md#browser-preparation), or supply an existing binary explicitly.
+[provider preparation](../../atf-playwright/README.md#browser-preparation), or supply an existing binary explicitly.
 
 ```powershell
 mvn -B -ntp -Pui '-Dui.engine=playwright' '-Dui.browser.binary=<browser-file>' verify
@@ -69,7 +69,7 @@ mvn -B -ntp -Pui '-Dui.engine=playwright' '-Dui.browser.binary=<browser-file>' v
 
 ## Application fixtures
 
-[practice-shop.properties](../config/practice-shop.properties) separates application fixtures from browser settings. Missing or unknown keys reject preparation before navigation.
+[practice-shop.properties](../../config/practice-shop.properties) separates application fixtures from browser settings. Missing or unknown keys reject preparation before navigation.
 
 | Family | Values | Contract |
 |---|---|---|
@@ -80,6 +80,6 @@ mvn -B -ntp -Pui '-Dui.engine=playwright' '-Dui.browser.binary=<browser-file>' v
 | shop.billing.* | Country, postal code, number, street, city and state | Fill after asynchronous lookup settles |
 | shop.account.file | config/practice-shop-account.local.properties | Project-relative and Git-ignored; independent of test ordering |
 
-[Explicit preparation](PracticeShop.md) creates the existing account once. New-account registration remains a UI action in its scenario. No workspace path belongs in maintained defaults.
+[Explicit preparation](../PracticeShop.md) creates the existing account once. New-account registration remains a UI action in its scenario. No workspace path belongs in maintained defaults.
 
 The public demo may reset its data and invalidate the local account. Run explicit preparation immediately before each qualification; verify sign-in, preserve a stale file in diagnostics outside the project and prepare a replacement explicitly. Tests never silently recreate the account or replay mutations.

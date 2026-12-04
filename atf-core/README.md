@@ -10,7 +10,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — ownership and proof</summary>
+<summary><strong>Legend — ownership and proof</strong></summary>
 
 - Arrows show settings becoming validated, immutable values for consumers.
 - Invalid configuration fails before browser acquisition.
@@ -19,7 +19,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>References — source and proof boundary</summary>
+<summary><strong>References — source and proof boundary</strong></summary>
 
 [Implementation](src/main/java/com/atf/core/RunConfiguration.java); [Verification](src/test/java/com/atf/core/ConfigurationTest.java).
 
@@ -31,12 +31,12 @@ flowchart LR
 |---|---|
 | [Entry point](src/main/java/com/atf/core/RunConfiguration.java) | Captures validated, immutable settings before resources are acquired |
 | src/test | Private component checks and negative controls |
-| [Architecture](../docs/Architecture.md) | Cross-module composition and lifecycle |
+| [Architecture](../docs/architecture/Architecture.md) | Cross-module composition and lifecycle |
 
 ## Verification
 
 <details>
-<summary>Run the owner with its required reactor dependencies</summary>
+<summary><strong>Run the owner with its required reactor dependencies</strong></summary>
 
 ```powershell
 mvn -B -ntp -pl atf-core -am test

@@ -13,7 +13,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — responsibility and limits</summary>
+<summary><strong>Legend — responsibility and limits</strong></summary>
 
 - All policy decisions and their negative controls share one governance owner.
 - Retrieval supplies cited data; runtime modules do not import governance.
@@ -22,7 +22,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>References — rules and process</summary>
+<summary><strong>References — rules and process</strong></summary>
 
 - [Module boundaries](src/main/java/com/atf/governance/BoundaryRules.java)
 - [Ownership tests](src/test/java/com/atf/governance/OwnershipRulesTest.java)
@@ -42,7 +42,7 @@ Runtime report self-checks remain in atf-reporting because ReportRun invokes the
 
 ## Shared library and local policy
 
-The [library guide](../docs/ATF_Governance_Library.md) explains the pinned publication and the tests that prove its integration. The module defines these project-specific decisions.
+The [library guide](../docs/governance/ATF_Governance_Library.md) explains the pinned publication and the tests that prove its integration. The module defines these project-specific decisions.
 
 | Policy | Local declaration |
 |---|---|
@@ -68,12 +68,12 @@ Current-source acceptance requires fresh execution of the existing selection, so
 ## Verification
 
 <details>
-<summary>Run the owner and its required reactor dependencies</summary>
+<summary><strong>Run the owner and its required reactor dependencies</strong></summary>
 
 ```powershell
 mvn -B -ntp -pl atf-governance -am verify
 ```
 
-Use [Testing](../docs/testing/README.md) for the existing application selection and [Best practices](../docs/BestPractices.md) for authoring.
+Use [Testing](../docs/testing/README.md) for the existing application selection and [Best practices](../docs/architecture/BestPractices.md) for authoring.
 
 </details>

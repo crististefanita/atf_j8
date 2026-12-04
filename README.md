@@ -20,10 +20,10 @@ The [documentation map](docs/README.md) routes each question to one owner.
 
 | Your next question | Reading route |
 |---|---|
-| How is ATF composed? | [Module ownership](#module-ownership) and [architecture](docs/Architecture.md) |
-| Which checks should run? | [Testing strategy](docs/testing/README.md) and [configuration](docs/Configuration.md) |
+| How is ATF composed? | [Module ownership](#module-ownership) and [architecture](docs/architecture/Architecture.md) |
+| Which checks should run? | [Testing strategy](docs/testing/README.md) and [configuration](docs/architecture/Configuration.md) |
 | Why trust an outcome? | [Reporting contract](docs/Reporting.md) and [original artifacts](artifacts/README.md) |
-| How should a change be reviewed? | [Best practices](docs/BestPractices.md) and [governance](docs/Governance.md) |
+| How should a change be reviewed? | [Best practices](docs/architecture/BestPractices.md) and [governance](docs/governance/Governance.md) |
 
 ## The evidence flow
 
@@ -40,7 +40,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — ownership and proof</summary>
+<summary><strong>Legend — ownership and proof</strong></summary>
 
 - Arrows trace the shared scenario through provider selection and evidence publication.
 - Providers own browser mechanics; consumer comparisons decide business acceptance.
@@ -49,7 +49,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>References — source and review scope</summary>
+<summary><strong>References — source and review scope</strong></summary>
 
 [Application scenario](atf-shop/src/test/java/com/atf/shop/ui/ShopPurchaseUiIT.java); [Jupiter lifecycle](atf-junit/src/main/java/com/atf/junit/UiTestExtension.java).
 
@@ -63,7 +63,7 @@ The stack separates browser mechanics, native test outcomes and published
 evidence. Versions below follow the selected project and publication POMs.
 
 <details>
-<summary>Technology stack — runtime, reporting and verification</summary>
+<summary><strong>Technology stack — runtime, reporting and verification</strong></summary>
 
 | Technology | Selection | Role | Declaration |
 |---|---|---|---|
@@ -77,7 +77,7 @@ evidence. Versions below follow the selected project and publication POMs.
 | Jackson | 2.17.2 | Reporting YAML and evidence JSON | [Published POM](lib/atf-reporting-1.0.0-j31.pom) |
 | FreeMarker | 2.3.32 | Templates inside the published renderer | [Published POM](lib/atf-reporting-1.0.0-j31.pom) |
 | Jsoup | 1.23.2 | Original HTML inspection and component contracts | [Published POM](lib/atf-reporting-1.0.0-j31.pom) |
-| Mermaid | Markdown | Architecture and evidence-flow diagrams | [Practices](docs/BestPractices.md) |
+| Mermaid | Markdown | Architecture and evidence-flow diagrams | [Practices](docs/architecture/BestPractices.md) |
 
 Maven's installed runtime is environment-specific. Java 21 is the project's
 compilation target. Jackson is also declared by atf-api; FreeMarker and Jsoup are consumed
@@ -114,7 +114,7 @@ and existing account. The same source runs on both engines.
 preparation; [RAG review](docs/RAG.md) evaluates RAG and ATF quality from evidence.
 
 <details>
-<summary>Default checks and explicit browser runs</summary>
+<summary><strong>Default checks and explicit browser runs</strong></summary>
 
 Run from an isolated copy of the reactor root:
 
@@ -129,12 +129,12 @@ browser scenarios. [Testing](docs/testing/README.md) explains prerequisites and 
 
 </details>
 
-See [configuration](docs/Configuration.md) for browser binaries and portable output,
-[architecture](docs/Architecture.md) for lifecycle boundaries, and
+See [configuration](docs/architecture/Configuration.md) for browser binaries and portable output,
+[architecture](docs/architecture/Architecture.md) for lifecycle boundaries, and
 [active feedback](docs/feedback/README.md) for remaining work.
 
 Read the [reporting contract](docs/Reporting.md) for checkpoint evidence and
-auditable outcomes, and [best practices](docs/BestPractices.md) for writing and
+auditable outcomes, and [best practices](docs/architecture/BestPractices.md) for writing and
 reviewing tests and documentation.
 
 ## Shared library
@@ -144,4 +144,4 @@ ATF adds its own adapters; it consumes the renderer without a source fork.
 
 ## Reusable governance
 
-The [library contract](docs/ATF_Governance_Library.md) and [integration guide](lib/README.Governance.md) separate shared rules from local policies. Project JUnit wrappers retain selection, negative fixtures and additional requirements.
+The [library contract](docs/governance/ATF_Governance_Library.md) and [integration guide](lib/README.Governance.md) separate shared rules from local policies. Project JUnit wrappers retain selection, negative fixtures and additional requirements.

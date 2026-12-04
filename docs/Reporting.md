@@ -16,7 +16,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — independent evidence owners</summary>
+<summary><strong>Legend — independent evidence owners</strong></summary>
 
 - Arrows connect source-authored events to their checkpoint evidence and explicit verdict.
 - GIVEN establishes context; WHEN records mechanics; THEN owns expected/actual comparisons.
@@ -25,7 +25,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>References — source and review scope</summary>
+<summary><strong>References — source and review scope</strong></summary>
 
 [Event mapping](../atf-reporting/src/main/java/com/atf/reporting/ReportCase.java); [Component proof](../atf-reporting/src/test/java/com/atf/reporting/ReportAdapterTest.java).
 
@@ -93,11 +93,11 @@ Component controls inspect the original DOM, reject altered verdicts and verify
 action cardinality and collapsed state. Browser audits additionally check
 disclosure interaction, layout and external-resource independence.
 
-See [testing strategy](testing/README.md), [architecture](Architecture.md) and the
+See [testing strategy](testing/README.md), [architecture](architecture/Architecture.md) and the
 [report catalog](../artifacts/README.md) for selection and retained proof.
 
 <details>
-<summary>Rendered review and upstream display scope</summary>
+<summary><strong>Rendered review and upstream display scope</strong></summary>
 
 Use the separately selected `atf-debug-ui` inspector over read-only loopback
 and open its printed HTTP URL in TAB MCP. A Windows browser is not part of this

@@ -44,7 +44,7 @@ public final class TechnologyRules {
             owners.put(module, "atf-" + module.toLowerCase(java.util.Locale.ROOT) + "/pom.xml");
         for (String technology : List.of("ExtentReports", "Jackson", "FreeMarker", "Jsoup"))
             owners.put(technology, "lib/atf-reporting-" + selected.get("Reporting") + ".pom");
-        owners.put("Mermaid", "docs/BestPractices.md");
+        owners.put("Mermaid", "docs/architecture/BestPractices.md");
         return Map.copyOf(owners);
     }
 
@@ -54,7 +54,7 @@ public final class TechnologyRules {
         checks.addAll(atf.governance.documentation.profiled.TechnologyOverviewRules.routes(source, List.of(
                 new atf.governance.documentation.profiled.TechnologyOverviewRules.Route("docs/feedback/README.md", "active feedback|feedback-ul activ",
                         "DOC-FEEDBACK-ROUTE", "Missing active-work navigation", "Label the local feedback link as active work; completed deliveries and ratings do not belong in that register."),
-                route("docs/BestPractices.md", "DOC-PRACTICES-ROUTE", "Missing authoring standard", "Link the local documentation and testing practices."))));
+                route("docs/architecture/BestPractices.md", "DOC-PRACTICES-ROUTE", "Missing authoring standard", "Link the local documentation and testing practices."))));
         return adapt("README.md", checks);
     }
 

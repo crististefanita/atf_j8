@@ -17,7 +17,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — selection and proof</summary>
+<summary><strong>Legend — selection and proof</strong></summary>
 
 - Provider selection changes browser mechanics while preserving the same method and expected values.
 - UI-only scenarios own UI proof; UI+API scenarios correlate passive exchanges from that browser.
@@ -26,7 +26,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>References — selection and lifecycle</summary>
+<summary><strong>References — selection and lifecycle</strong></summary>
 
 [Application selection](../../atf-governance/contracts/shop/evidence-contract.json); [Native lifecycle controls](../../atf-junit/src/test/java/com/atf/junit/JUnitAdapterTest.java); [Scenario contract](../PracticeShop.md).
 
@@ -71,7 +71,7 @@ Each exposed `UiEngine` operation has one evidence row. The same rule applies to
 | `description`, `close` — [neutral port](../../atf-ui/src/main/java/com/atf/ui/UiEngine.java) | Local-browser controls check description and repeated close. [Provider controls](../../atf-selenium/src/test/java/com/atf/selenium/ProviderTest.java) check transport policy. [Jupiter controls](../../atf-junit/src/test/java/com/atf/junit/JUnitAdapterTest.java) check cause preservation | [Catalog](../../atf-shop/src/test/java/com/atf/shop/ui/CatalogUiIT.java) and [each selected invocation](../../atf-governance/contracts/shop/evidence-contract.json) record engine identity and release timing | Provider resources and Jupiter lifecycle |
 
 <details>
-<summary>Execution recipe — opt-in local browser components</summary>
+<summary><strong>Execution recipe — opt-in local browser components</strong></summary>
 
 Prepare the browser cache matching the Playwright SDK and set `PLAYWRIGHT_BROWSERS_PATH` to it. Set `ATF_CHROME_BINARY` and `ATF_CHROMEDRIVER_BINARY` to the matching prepared Selenium executables; the command passes these recipe variables as the public binary properties.
 
@@ -105,9 +105,9 @@ Current framework results and historical executions have separate homes in the
 [artifact catalog](../../artifacts/README.md).
 
 <details>
-<summary>Execution recipes — default and existing browser selections</summary>
+<summary><strong>Execution recipes — default and existing browser selections</strong></summary>
 
-Run from the reactor root after satisfying [configuration](../Configuration.md) and
+Run from the reactor root after satisfying [configuration](../architecture/Configuration.md) and
 [account prerequisites](../PracticeShop.md).
 
 ```powershell
@@ -144,7 +144,7 @@ not just test counts. Native JVM memory is separate from the browser; setup,
 comparisons and release have distinct evidence and costs.
 
 [Provider preparation](../../atf-playwright/README.md#browser-preparation) owns
-Chromium installation; [best practices](../BestPractices.md) owns test authoring.
+Chromium installation; [best practices](../architecture/BestPractices.md) owns test authoring.
 
 [Interpreting results](Results.md) explains how to read outcomes and original evidence.
 

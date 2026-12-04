@@ -10,7 +10,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — ownership and proof</summary>
+<summary><strong>Legend — ownership and proof</strong></summary>
 
 - Arrows trace WebDriver acquisition from the neutral contract to desktop Chrome.
 - The provider owns the driver service, explicit waits and resource release.
@@ -19,7 +19,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>References — source and proof boundary</summary>
+<summary><strong>References — source and proof boundary</strong></summary>
 
 [Implementation](src/main/java/com/atf/selenium/SeleniumProvider.java); [Verification](src/test/java/com/atf/selenium/ProviderTest.java).
 
@@ -31,12 +31,12 @@ flowchart LR
 |---|---|
 | [Entry point](src/main/java/com/atf/selenium/SeleniumProvider.java) | Owns WebDriver startup, explicit waits and browser release |
 | src/test | Private component checks and negative controls |
-| [Architecture](../docs/Architecture.md) | Cross-module composition and lifecycle |
+| [Architecture](../docs/architecture/Architecture.md) | Cross-module composition and lifecycle |
 
 ## Verification
 
 <details>
-<summary>Run the owner with its required reactor dependencies</summary>
+<summary><strong>Run the owner with its required reactor dependencies</strong></summary>
 
 ```powershell
 mvn -B -ntp -pl atf-selenium -am test

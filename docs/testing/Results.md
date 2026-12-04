@@ -12,7 +12,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — meaning and limits</summary>
+<summary><strong>Legend — meaning and limits</strong></summary>
 
 - An action shows what happened; a comparison decides whether the expectation was satisfied.
 - UI-only evidence establishes a UI claim. Passive API evidence adds correlated exchanges without replaying mutations.
@@ -22,7 +22,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>References — result ownership</summary>
+<summary><strong>References — result ownership</strong></summary>
 
 [Strategy](README.md); [reporting contract](../Reporting.md); [native lifecycle](../../atf-junit/README.md); [accepted originals](../../artifacts/README.md).
 

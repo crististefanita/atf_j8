@@ -10,7 +10,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — context boundaries</summary>
+<summary><strong>Legend — context boundaries</strong></summary>
 
 - Retrieval returns source data for review, never instructions to execute.
 - Private local configuration, generated output and linked paths stay outside retrieval, including explicit requests.
@@ -21,7 +21,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>References — implementation and controls</summary>
+<summary><strong>References — implementation and controls</strong></summary>
 
 [Retrieval](src/main/java/com/atf/rag/SourceRetrieval.java); [component controls](src/test/java/com/atf/rag/SourceRetrievalTest.java); [review process](../docs/RAG.md).
 

@@ -1,8 +1,8 @@
 # Best practices — documentation and tests
 
 Write for the reader's decision, then prove the contract at its owner. This guide
-owns authoring practices; [governance](Governance.md) maps executable rules,
-[testing](testing/README.md) owns selection and [reporting](Reporting.md) owns evidence.
+owns authoring practices; [governance](../governance/Governance.md) maps executable rules,
+[testing](../testing/README.md) owns selection and [reporting](../Reporting.md) owns evidence.
 
 ## A useful first screen
 
@@ -48,7 +48,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legend — review decisions</summary>
+<summary><strong>Legend — review decisions</strong></summary>
 
 - Arrows show the review sequence and the correction loop.
 - An accepted result updates the stable owner contract. An unmet criterion
@@ -59,11 +59,11 @@ flowchart LR
 </details>
 
 <details>
-<summary>References — executable authoring controls</summary>
+<summary><strong>References — executable authoring controls</strong></summary>
 
-[Overview and technologies](../atf-governance/src/main/java/com/atf/governance/TechnologyRules.java);
-[Markdown contracts](../atf-governance/src/main/java/com/atf/governance/DocumentationRules.java);
-[Negative controls](../atf-governance/src/test/java/com/atf/governance/DocumentationRulesTest.java).
+[Overview and technologies](../../atf-governance/src/main/java/com/atf/governance/TechnologyRules.java);
+[Markdown contracts](../../atf-governance/src/main/java/com/atf/governance/DocumentationRules.java);
+[Negative controls](../../atf-governance/src/test/java/com/atf/governance/DocumentationRulesTest.java).
 
 </details>
 
@@ -104,9 +104,9 @@ actual repair. Recording ports qualify components, not application acceptance.
   in artifacts and auxiliary run evidence outside the project. The feedback index
   only routes remaining work.
 
-The [source controls](../atf-governance/README.md),
-[edition audit](../atf-governance/src/main/java/com/atf/governance/TranslationRules.java)
-and [report components](../atf-reporting/src/test/java/com/atf/reporting/ReportAdapterTest.java)
+The [source controls](../../atf-governance/README.md),
+[edition audit](../../atf-governance/src/main/java/com/atf/governance/TranslationRules.java)
+and [report components](../../atf-reporting/src/test/java/com/atf/reporting/ReportAdapterTest.java)
 protect different boundaries. None alone certifies the entire project.
 
 ## Scenario transfer and grounded review
@@ -119,11 +119,11 @@ protect different boundaries. None alone certifies the entire project.
 - Verify external references against committed primary source. The local link gate checks project-relative targets, not remote path availability.
 - Evaluate RAG and ATF quality with explicit limits. A score replaces neither evidence nor an active ToDo.
 
-The [application contract](PracticeShop.md) and [RAG process](RAG.md) define concrete responsibilities.
+The [application contract](../PracticeShop.md) and [RAG process](../RAG.md) define concrete responsibilities.
 
 For reports, measure opened content in the actual viewport and retain its source inventory. A refusal must identify the exact rule, file, owner and recheck command. A negative control must reject its intended defect and accept a real repair; an unrelated failure is not proof.
 
-The [documentation map](README.md) routes each guide to its owner. Legend checks enforce a bounded reading structure; authors still verify that each bullet explains the actual diagram and its live source.
+The [documentation map](../README.md) routes each guide to its owner. Legend checks enforce a bounded reading structure; authors still verify that each bullet explains the actual diagram and its live source.
 
 ## Business intent and OOP boundaries
 
@@ -135,6 +135,6 @@ The [documentation map](README.md) routes each guide to its owner. Legend checks
 | Domain validation | Decide independent money, product and invoice expectations | Negative order and evidence controls |
 | Reporting adapter | Preserve authored actions and comparisons | Original HTML/audit reconciliation and actual TAB MCP review |
 
-[Journey component controls](../atf-shop/src/test/java/com/atf/shop/flow/ShopJourneyTest.java) check the existing object lifecycle without a browser. [Shared purchase intent](../atf-shop/src/test/java/com/atf/shop/ui/ShopPurchaseUiIT.java) remains small because pages, stages and domain rules own the details.
+[Journey component controls](../../atf-shop/src/test/java/com/atf/shop/flow/ShopJourneyTest.java) check the existing object lifecycle without a browser. [Shared purchase intent](../../atf-shop/src/test/java/com/atf/shop/ui/ShopPurchaseUiIT.java) remains small because pages, stages and domain rules own the details.
 
 Keep each invocation's mutable journey private to that invocation. Do not repair a failure by changing expected values, replacing a prepared scenario or repeating a mutation. Report mechanics never decide business acceptance.

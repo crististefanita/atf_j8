@@ -49,6 +49,7 @@ public final class TechnologyRulesTest {
         String valid = catalog(selected);
         Assertions.assertTrue(TechnologyRules.inspect(valid, selected).isEmpty());
         for (String changed : new String[]{"# Framework", valid.replace(selected.get("Playwright"), "0.0.0"),
+                valid.replace("<strong>", "").replace("</strong>", ""),
                 valid + "\n| Java | 21 | Compilation | [Build](pom.xml) |", valid.replace("[Owner](pom.xml)", "Unlinked owner"),
                 valid.replace("[Owner](atf-playwright/pom.xml)", "[Owner](atf-selenium/pom.xml)"),
                 valid + "\n| Allure | none | Report | [Build](pom.xml) |", valid + "\nDefault reporting uses Allure."}) {
@@ -60,11 +61,11 @@ public final class TechnologyRulesTest {
 
     @Test public void orientationAndActiveFeedbackRoutesMustRemainVisibleBeforeDetail() {
         String valid = "# Framework\n\n## At a glance\n\nJUnit selects Playwright or Selenium and publishes Extent evidence.\n\n"
-                + "## Details\n\n[Active feedback](docs/feedback/README.md)\n\n[Practices](docs/BestPractices.md)\n";
+                + "## Details\n\n[Active feedback](docs/feedback/README.md)\n\n[Practices](docs/architecture/BestPractices.md)\n";
         Assertions.assertTrue(TechnologyRules.orientation(valid).isEmpty());
         for (String changed : new String[]{"<!--\n" + valid + "\n-->", "```markdown\n" + valid + "\n```",
                 valid.replace("## At a glance", "## Execution"), valid.replace("Selenium", "another provider"),
-                valid.replace("[Active feedback]", "[Accepted work]"), valid.replace("docs/BestPractices.md", "docs/Testing.md")}) {
+                valid.replace("[Active feedback]", "[Accepted work]"), valid.replace("docs/architecture/BestPractices.md", "docs/Testing.md")}) {
             var findings = TechnologyRules.orientation(changed);
             Assertions.assertFalse(findings.isEmpty(), changed);
             Assertions.assertTrue(findings.stream().allMatch(row -> row.path().equals("README.md") && !row.hint().isBlank()), findings.toString());
@@ -73,7 +74,7 @@ public final class TechnologyRulesTest {
 
     private static String catalog(Map<String,String> selected) {
         var text = new StringBuilder("<a id=\"technology-stack\"></a>\n\n## Technology stack\n\n<details>\n"
-                + "<summary>Technology stack — runtime, reporting and verification</summary>\n\n"
+                + "<summary><strong>Technology stack — runtime, reporting and verification</strong></summary>\n\n"
                 + "| Technology | Selection | Role | Owner |\n|---|---|---|---|\n");
         selected.forEach((name, version) -> text.append("| ").append(name).append(" | ").append(version).append(" | Selected contract | [Owner](")
                 .append(TechnologyRules.owners(selected).get(name)).append(") |\n"));

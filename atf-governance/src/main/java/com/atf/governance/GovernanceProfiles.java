@@ -33,8 +33,8 @@ public final class GovernanceProfiles {
             List.of("No active findings.", "Nu există constatări active."), true, true);
     public static final TechnologyOverviewRules.Profile TECHNOLOGY = new TechnologyOverviewRules.Profile(
             "<a id=\"technology-stack\"></a>", List.of("## Technology stack", "## Tehnologii folosite"),
-            List.of("<summary>Technology stack — runtime, reporting and verification</summary>",
-                    "<summary>Tehnologii folosite — execuție, raportare și verificare</summary>"),
+            List.of("<summary><strong>Technology stack — runtime, reporting and verification</strong></summary>",
+                    "<summary><strong>Tehnologii folosite — execuție, raportare și verificare</strong></summary>"),
             Set.of("Technology", "Tehnologie"), Set.of("allure"), 4, 0, 1, 2, 3);
     public static final TechnologyOverviewRules.Orientation ORIENTATION = new TechnologyOverviewRules.Orientation(
             List.of("## At a glance", "## Privire de ansamblu"), List.of("JUnit", "Playwright", "Selenium", "Extent"));
