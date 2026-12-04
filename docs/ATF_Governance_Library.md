@@ -81,7 +81,7 @@ The published pair includes shared documentation, Java and evidence rules. Its r
 - `MavenSourceOwnership` checks conventional Java source roots in the modules declared directly in the Maven reactor. The local test keeps module order, package paths and SDK boundaries. [Source ownership check](../atf-governance/src/test/java/com/atf/governance/ProjectGovernanceTest.java)
 
 - The producer covers declaration forms, comments and annotation formatting. [Producer spacing tests](https://github.com/crististefanita/atf_j0/blob/351f868a1e9012f9b95937858230c6f24c259209/atf-governance-kit/src/test/java/atf/governance/jvm/JavaDeclarationSpacingTest.java)
-- The consumer checks the selected blank-line policy, file and line diagnostics, and a repaired input. [Consumer spacing tests](../atf-governance/src/test/java/com/atf/governance/JavaSeparationRulesTest.java)
+- The consumer checks the selected blank-line policy, file and line diagnostics, and a repaired input in its source boundary test. [Consumer boundary checks](../atf-governance/src/test/java/com/atf/governance/ProjectGovernanceTest.java)
 
 Run the local wrappers for current consumer qualification. Historical receipts retain their original scope, inputs and artifact hashes.
 

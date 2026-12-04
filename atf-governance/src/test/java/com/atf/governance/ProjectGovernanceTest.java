@@ -74,6 +74,16 @@ public final class ProjectGovernanceTest {
         Assertions.assertTrue(BoundaryRules.inspect("atf-ui", "atf-ui/src/main/java/com/other/Ui.java", "package com.atf.ui; class Ui {}")
                 .stream().anyMatch(row -> row.rule().equals("PACKAGE-PATH")));
         Assertions.assertTrue(BoundaryRules.inspect("atf-ui", "atf-ui/src/main/java/com/atf/ui/Ui.java", "package com.atf.ui; class Ui {}").isEmpty());
+
+        String spacingPath = "atf-ui/src/main/java/com/atf/ui/Probe.java";
+        String spacingSource = "package com.atf.ui;\nclass Probe {\nvoid first() {}\nvoid second() {}\n}";
+        var spacingFindings = BoundaryRules.inspect("atf-ui", spacingPath, spacingSource);
+        Assertions.assertTrue(spacingFindings.stream().anyMatch(row -> row.rule().equals("CODE-METHOD-SEPARATION")
+                && row.path().equals(spacingPath) && row.observed().equals("second at line 4")
+                && row.hint().contains("Owner: atf-governance/") && row.hint().contains("Recheck:")), spacingFindings::toString);
+        var repairedSpacing = BoundaryRules.inspect("atf-ui", spacingPath,
+                spacingSource.replace("\nvoid second()", "\n \t\nvoid second()"));
+        Assertions.assertTrue(repairedSpacing.isEmpty(), repairedSpacing::toString);
     }
 
     @Test public void thePhysicalReportingPairMatchesItsRecordedProvenance() throws Exception {

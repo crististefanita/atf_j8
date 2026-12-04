@@ -116,7 +116,7 @@ public final class SharedGovernanceAdoptionTest {
                 new DocumentationProbe("DOC-FENCE-LANGUAGE", "```\nexample\n```", "```text\nexample\n```"),
                 new DocumentationProbe("DOC-DISCLOSURE", "<details>\n<summary>Execution recipe</summary>",
                         "<details>\n<summary>Execution recipe</summary>\n\nRead the result.\n\n</details>"),
-                new DocumentationProbe("DOC-TABLE-SHAPE", "| Step | Proof |\n| --- | --- |\n| Verify |",
+                new DocumentationProbe("DOC-TABLE-SHAPE", "| Step | |\n| --- | --- |\n| Verify | Original outcome |",
                         "| Step | Proof |\n| --- | --- |\n| Verify | Original outcome |"),
                 new DocumentationProbe("DOC-READING", "word ".repeat(120), "- Verify the original outcome."),
                 new DocumentationProbe("DOC-STYLE", "<style>body{width:1px}</style>", "Read the result."),
@@ -127,7 +127,8 @@ public final class SharedGovernanceAdoptionTest {
             for (var finding : matched) {
                 Assertions.assertEquals(path, finding.path());
                 Assertions.assertTrue(finding.observed().startsWith("line "));
-                Assertions.assertTrue(finding.hint().contains("Recheck:"));
+                Assertions.assertTrue(finding.hint().contains("Owner: " + path + ".")
+                        && finding.hint().contains("Recheck:"));
                 executed.add(finding.rule());
             }
             var repaired = DocumentationRules.inspect(fixture, path, probe.repaired());

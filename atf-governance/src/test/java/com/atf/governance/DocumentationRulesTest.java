@@ -55,25 +55,6 @@ public final class DocumentationRulesTest {
         Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", disclosure("Concise supporting detail.")).isEmpty());
     }
 
-    @Test public void tableShapeRejectsRaggedRowsButPreservesLiteralPipeData() throws Exception {
-        Path root = fixture();
-        String header = "| Input | Meaning |\n|---|---|\n";
-        assertFinding(root, header + "| Only one cell |", "DOC-TABLE-SHAPE");
-        assertFinding(root, "| Input | |\n|---|---|\n| A | B |", "DOC-TABLE-SHAPE");
-        Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", header + "| `a|b` | Choice |\n| a\\|b | Literal |\n").isEmpty());
-    }
-
-    @Test public void everyModuleDiagramNeedsItsOwnVisibleLegendAndSourceReferences() throws Exception {
-        Path root = fixture(); Files.createDirectories(root.resolve("module"));
-        Files.writeString(root.resolve("module/owner.java"), "source reference");
-        String graph = "```mermaid\nflowchart LR\nA --> B --> C\n```\n\n";
-        var hidden = DocumentationRules.inspect(root, "module/README.md", graph + "<!-- Legend: decorative -->");
-        Assertions.assertTrue(hidden.stream().anyMatch(row -> row.rule().equals("DOC-LEGEND")), hidden.toString());
-        String valid = graph + legend()
-                + "<details>\n<summary>References</summary>\n\n[Owner](owner.java)\n\n</details>";
-        Assertions.assertTrue(DocumentationRules.inspect(root, "module/README.md", valid).isEmpty());
-    }
-
     @Test public void diagramRelationshipsComeFromEdgesRatherThanLabelsOrComments() throws Exception {
         Path root = fixture(); Files.writeString(root.resolve("owner.java"), "owned source");
         String context = "\n```\n\n" + legend()
