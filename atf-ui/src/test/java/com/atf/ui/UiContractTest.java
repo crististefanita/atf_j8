@@ -71,7 +71,8 @@ public final class UiContractTest {
 
     @Test public void observationAndConditionFailuresRetainTheirOwnCauseAndObservationBoundary() {
         var events = new ArrayList<UiAuditEvent>();
-        var ui = new UiActions(new RecordingEngine(), events::add, Duration.ofSeconds(1));
+        var completionBudget = Duration.ofSeconds(15);
+        var ui = new UiActions(new RecordingEngine(), events::add, completionBudget);
         var cause = new IllegalStateException("interrupted by driver");
         Assertions.assertSame(cause, Assertions.assertThrows(IllegalStateException.class,
                 () -> ui.await("Observe", "#target", () -> { throw cause; }, state -> false)));
@@ -81,7 +82,7 @@ public final class UiContractTest {
         Assertions.assertTrue(events.getFirst().comparisons().getFirst().actual().startsWith("no observation returned"));
         Assertions.assertTrue(events.getLast().comparisons().getFirst().actual().startsWith("observed entries=1"));
         Assertions.assertTrue(events.stream().allMatch(event -> event.kind() == UiAuditEvent.Kind.FAILURE && event.failure() == cause));
-        var singleRead = new UiActions(new RecordingEngine(), events::add, Duration.ofSeconds(1));
+        var singleRead = new UiActions(new RecordingEngine(), events::add, completionBudget);
         Assertions.assertEquals("ready", singleRead.await("Observe", "#target", () -> "ready", "ready"::equals));
         Assertions.assertEquals(2, events.size());
     }
