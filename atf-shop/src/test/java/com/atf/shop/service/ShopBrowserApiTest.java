@@ -14,6 +14,8 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 public final class ShopBrowserApiTest {
+    private static final Duration WAIT_BUDGET = Duration.ofSeconds(1);
+
     @Test public void successfulApiWaitDoesNotQueryOrPublishUnrelatedDiagnostics() {
         var fixture = new Fixture();
         fixture.rows = List.of(new NetworkExchange(2, "POST", URI.create("https://api.example.test/invoices"), 201, "{}", "{}", "application/json", 1));
@@ -25,7 +27,7 @@ public final class ShopBrowserApiTest {
 
     @Test public void uiOnlyFailedWaitNeverQueriesCaptureDiagnostics() {
         var fixture = new Fixture();
-        Assertions.assertThrows(AssertionError.class, () -> new ShopBrowserApi(fixture.actions(Duration.ofMillis(1)))
+        Assertions.assertThrows(AssertionError.class, () -> new ShopBrowserApi(fixture.actions(WAIT_BUDGET))
                 .await(0, row -> false, "UI-only settlement"));
         Assertions.assertEquals(0, fixture.diagnosticQueries);
         Assertions.assertEquals(1, fixture.events.size());
@@ -34,7 +36,7 @@ public final class ShopBrowserApiTest {
 
     @Test public void failedApiWaitKeepsItsPrimaryFailureAndAddsOnlySafeSourceCodes() {
         var fixture = new Fixture();
-        var failure = Assertions.assertThrows(AssertionError.class, () -> new ShopBrowserApi(fixture.actions(Duration.ofMillis(1)), true)
+        var failure = Assertions.assertThrows(AssertionError.class, () -> new ShopBrowserApi(fixture.actions(WAIT_BUDGET), true)
                 .await(0, row -> false, "invoice"));
         Assertions.assertSame(failure, fixture.events.getFirst().failure());
         Assertions.assertEquals(1, fixture.diagnosticQueries);
@@ -45,7 +47,7 @@ public final class ShopBrowserApiTest {
     @Test public void diagnosticLookupFailureCannotMaskTheWaitOrExposeProtocolDetails() {
         var fixture = new Fixture();
         fixture.diagnosticFailure = true;
-        var failure = Assertions.assertThrows(AssertionError.class, () -> new ShopBrowserApi(fixture.actions(Duration.ofMillis(1)), true)
+        var failure = Assertions.assertThrows(AssertionError.class, () -> new ShopBrowserApi(fixture.actions(WAIT_BUDGET), true)
                 .await(0, row -> false, "invoice"));
         Assertions.assertSame(failure, fixture.events.getFirst().failure());
         Assertions.assertEquals("Passive capture source diagnostics unavailable", failure.getSuppressed()[0].getMessage());

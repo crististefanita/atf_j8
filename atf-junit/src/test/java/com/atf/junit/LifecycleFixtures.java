@@ -1,10 +1,13 @@
 package com.atf.junit;
 
+import com.atf.core.ElementState;
 import com.atf.core.RunConfiguration;
 import com.atf.ui.UiEngine;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayOutputStream;
 import java.net.URI;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.atomic.AtomicInteger;
 import javax.imageio.ImageIO;
 import org.opentest4j.TestAbortedException;
 import org.junit.jupiter.api.Test;
@@ -98,7 +101,34 @@ final class LifecycleFixtures {
         @Test public void mustNotExecute() { bodyExecuted = true; }
     }
 
-    static final class RecordingPort implements UiEngine {
+    public static final class BlockedReadProbe extends BaseUiTest {
+        static CountDownLatch entered, drain, released;
+        static final AtomicInteger screenshots = new AtomicInteger();
+
+        @Override protected UiEngine openEngine(RunConfiguration configuration) {
+            return new RecordingPort() {
+                @Override public ElementState observe(String css) {
+                    entered.countDown();
+                    try { drain.await(); }
+                    catch (InterruptedException interrupted) {
+                        Thread.currentThread().interrupt();
+                        throw new AssertionError("The live read must not be interrupted", interrupted);
+                    }
+                    return ElementState.absent();
+                }
+
+                @Override public byte[] screenshot() { screenshots.incrementAndGet(); return super.screenshot(); }
+
+                @Override public void close() { released.countDown(); }
+            };
+        }
+
+        @Test public void blockedReadOutlivesTheReadinessDeadline() {
+            ui().await("Observe blocked browser read", "#state", () -> ui().observe("#state"), ElementState::visible);
+        }
+    }
+
+    static class RecordingPort implements UiEngine {
         static int closed;
         static boolean rejectCleanup;
         @Override public void navigate(URI url) { }

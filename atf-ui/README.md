@@ -25,6 +25,33 @@ flowchart LR
 
 </details>
 
+
+## Readiness deadline
+
+```mermaid
+flowchart LR
+    Wait["Readiness wait"] -->|shares| Deadline["One deadline"]
+    Deadline -->|admits| Ready["Timely result"]
+    Deadline -->|rejects| Failure["Failure evidence"]
+    Failure -->|active read| Release["Deferred release"]
+```
+
+<details>
+<summary>Legend — deadline and release</summary>
+
+- One monotonic deadline covers polling, each read and the readiness decision.
+- Expiry records one failure. A late observation cannot satisfy the wait.
+- An active read keeps browser ownership until it exits. The invocation rejects further browser work.
+
+</details>
+
+<details>
+<summary>References — implementation and component proof</summary>
+
+[Wait implementation](src/main/java/com/atf/ui/UiActions.java) · [Component checks](src/test/java/com/atf/ui/UiContractTest.java)
+
+</details>
+
 ## Ownership
 
 | Source | Responsibility |
