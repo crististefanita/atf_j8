@@ -61,6 +61,10 @@ Testul de aliniere Shop citește declarațiile executabile și verifică punctel
 
 Verificarea documentației, auditul edițiilor pereche și validarea dovezii folosesc același inventar Markdown. Dovezile curente validează responsabilii obligatorii ai surselor, iar verificarea istorică folosește intrările consemnate la captură.
 
+Revizia JUnit separată aplică biblioteca intrărilor protejate Shop, de testare
+și compilare. Folosește registrul proiectului și dovezile Surefire originale.
+[Registrul schimbărilor și verificarea selectată](../docs/governance/ATF_Test_Changes_Baseline.md)
+
 ## Limita acceptanței
 
 Acceptarea sursei actuale cere execuția nouă a selecției existente, dovezi native legate de surse și revizie reală a randării. Lotul final este admis separat de verificările bibliotecii și documentației. Rapoartele istorice rămân externe și nu înlocuiesc calificarea actuală.

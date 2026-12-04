@@ -2,14 +2,126 @@
 
 ## Pe scurt
 
-Schimbările testelor pentru reactorul GAT, Practice Shop, Selenium, Playwright și dovezile native rămân la ownerul acestui proiect. Producătorul întreține [bibliotecile comune](https://github.com/crististefanita/atf_j0/blob/main/docs/governance/ATF_Governance_Library.md) și [registrul lor de teste](https://github.com/crististefanita/atf_j0/blob/main/docs/governance/ATF_Test_Changes_Baseline.md).
+Schimbările protejate ale testelor cer o bază Git exactă, un responsabil și
+dovezi native originale. [Biblioteca de guvernanță](ATF_Governance_Library.md)
+furnizează clasificarea Git și verifică registrul și dovezile. Proiectul deține
+[căile protejate](../../atf-governance/contracts/test-change-paths.txt) și
+[punctul de intrare JUnit](../../atf-governance/src/test/java/com/atf/governance/ProtectedTestChangesIT.java).
 
-[Politica nativă GAT](Governance.md) guvernează proprietarii scenariilor, separarea motoarelor și probele de acceptanță. Registrul Git al schimbării păstrează căile exacte și rezultatul local.
+[Indexul de guvernanță](README.md) leagă aceste controale de reactorul GAT și
+Practice Shop. Consultă [politica locală](Governance.md) și
+[controalele comune ale producătorului](https://github.com/crististefanita/atf_j0/blob/main/docs/governance/ATF_Test_Changes_Baseline.md).
 
-## Revizuirea unei schimbări
+## Ce trebuie revizuit
 
-- Identifică ownerul, regula și calea fiecărui test schimbat.
-- Leagă diff-ul de o bază Git imuabilă și de testul local executat în TMP.
-- Păstrează oracolul și proba negativă la ownerul regulii.
+| Domeniu protejat | Obiectul reviziei |
+|---|---|
+| Sursele de test din reactor și fișierele POM | Selecția, aserțiunile, acoperirea și datele de test |
+| Sursele Shop și contractele | Așteptările de business, gestionarea datelor și sensul punctelor de verificare |
+| JUnit, guvernanța și contractele lor | Execuția, politica și trasabilitatea |
+| Configurațiile browserului, Shop, Extent, reviziei și compilării | Intrările execuției, dovezile și vizibilitatea |
 
-[Guvernanță](README.md) · [Verificări locale](../../atf-governance/README.md).
+Responsabilul Shop sau al modulului explică schimbarea și aprobă căile exacte.
+Responsabilul guvernanței validează dovada nativă înainte de promovare.
+Folosește SHA-ul complet al unui commit strămoș. Git include schimbările comise,
+pregătite, nepregătite și fișierele neurmărite. O mutare cere aprobarea ambelor
+căi și permisiunea de a șterge fișierul original.
+
+## De la cerere la control verificat
+
+1. Pune controlul `ACTIVE` într-un document dedicat de
+   [feedback al responsabilului](../feedback/README.md) și leagă-l de sarcina
+   deschisă. Declară un ID unic, baza fixă, expirarea, motivul, selecția nativă și
+   căile exacte. Declară ștergerea când este necesară.
+2. Rulează testele native selectate într-o copie de lucru izolată. Păstrează
+   XML-urile Surefire originale și dovada domeniului în afara copiei. Folosește
+   aceleași surse pentru respingere și rularea reușită.
+3. Mută controlul în registru ca `VERIFIED`, cu amprenta dovezii. Verifică
+   folosind dovada arhivată. Corelează baza, căile schimbate și sursele testate.
+   Păstrează înregistrările anterioare cu baza și dovezile originale.
+
+Un control lipsă, expirat sau cu altă bază nu poate autoriza o schimbare
+protejată. O ștergere nedeclarată cere aprobare sau restaurare. La o constatare
+privind dovezile, repetă verificarea nativă și păstrează rapoartele originale.
+
+## Rularea reviziei
+
+Controlul JUnit se selectează explicit. Rulările obișnuite de componentă și
+guvernanță emit propriile verdicte. Pentru modificări ale testelor, furnizează
+SHA-ul Git complet sau setează `ATF_TEST_CHANGE_BASE_REF` în CI. O copie fără
+istoricul Git necesar bazei nu poate trece revizia selectată.
+
+<details>
+<summary><strong>Rulează controlul JUnit selectat și verificările de guvernanță</strong></summary>
+
+```powershell
+$base = '<full ancestor Git SHA>'
+$archive = '<absolute path to the external evidence directory>'
+$stamp = '<scope stamp printed by the Governance Kit>'
+mvn -B -ntp -pl atf-governance -am -DskipTests install
+
+$gate = 'com.atf.governance.ProtectedTestChangesIT'
+$tests = @(
+    $gate
+    'com.atf.governance.DocumentationRulesTest'
+    'com.atf.governance.GovernanceRulesTest'
+    'com.atf.governance.documentation.TestingDocumentationRulesTest'
+)
+mvn -B -ntp -pl atf-governance "-Dtest=$($tests -join ',')" "-Datf.governance.testChanges.baseRef=$base" "-Datf.governance.testChanges.evidenceDirectory=$archive" "-Datf.governance.testChanges.runStamp=$stamp" test
+```
+
+[Contractul de comenzi al producătorului](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md)
+definește pregătirea domeniului și înregistrarea dovezii.
+
+Prima comandă pregătește dependențele locale ale reactorului. Pentru
+respingere, omite temporar intrarea `ACTIVE` în copia izolată și setează
+`$tests = @($gate)` înainte să rulezi a doua comandă. XML-ul original al
+controlului trebuie să indice `TEST-CHANGE-REQUIRED`, calea protejată reală și baza.
+
+Restaurează intrarea și păstrează XML-ul original al fiecărei clase selectate
+în rularea reușită. Selecția acoperă regulile modificate ale documentației de
+testare și verificările native de guvernanță aferente.
+
+</details>
+
+## Controale verificate
+
+Ambele ediții folosesc acest registru. Fiecare control indică baza exactă și
+dovada externă a ediției proprii.
+
+<details>
+<summary><strong>Dovezile native calificate ale adoptării inițiale</strong></summary>
+
+```yaml
+testChanges:
+  - id: F-079-EN-G12-CURRENT
+    status: VERIFIED
+    base: d68e129e4759efce371f88c4402034fc89f6f20c
+    expires: 2027-01-03
+    reason: Wire the shared protected test-change gate and preserve localized governance paired with engine-neutral Shop component proof.
+    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.governance.DocumentationRulesTest,com.atf.governance.GovernanceRulesTest,com.atf.governance.documentation.TestingDocumentationRulesTest test'
+    evidenceSha256: 4f83bf8d7ab4fdba2a2cd59911f3562e3753c6a5fc262c2d6a4b2b7d39768424
+    paths:
+      - atf-governance/contracts/test-change-paths.txt
+      - atf-governance/src/main/java/com/atf/governance/ConsumerGovernancePolicy.java
+      - atf-governance/src/test/java/com/atf/governance/ProtectedTestChangesIT.java
+      - atf-governance/src/test/java/com/atf/governance/SharedGovernanceAdoptionTest.java
+      - lib/library-provenance.json
+      - pom.xml
+  - id: F-079-RO-G12-CURRENT
+    status: VERIFIED
+    base: bcda856ffafdc02d6000cf14bf8596dd1881e45e
+    expires: 2027-01-03
+    reason: Wire the shared protected test-change gate and preserve localized governance paired with engine-neutral Shop component proof.
+    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.governance.DocumentationRulesTest,com.atf.governance.GovernanceRulesTest,com.atf.governance.documentation.TestingDocumentationRulesTest test'
+    evidenceSha256: ba037d464ea4ec395cfcfe715d00a527601d847bc630a75de668dab7bc2a0df6
+    paths:
+      - atf-governance/contracts/test-change-paths.txt
+      - atf-governance/src/main/java/com/atf/governance/ConsumerGovernancePolicy.java
+      - atf-governance/src/test/java/com/atf/governance/ProtectedTestChangesIT.java
+      - atf-governance/src/test/java/com/atf/governance/SharedGovernanceAdoptionTest.java
+      - lib/library-provenance.json
+      - pom.xml
+```
+
+</details>

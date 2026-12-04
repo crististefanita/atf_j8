@@ -11,9 +11,10 @@ Integrarea Governance Kit folosește o pereche JAR/POM fixată și un profil loc
 | Surse Java, Maven și detectarea copiilor | Surse obligatorii, sensul dependențelor și responsabilul SDK | [Testele de responsabilitate](../../atf-governance/src/test/java/com/atf/governance/OwnershipRulesTest.java) |
 | Declarații de teste Java | Identitățile scenariilor Shop și o singură sursă de test pentru ambele motoare | [Alinierea scenariilor](../../atf-governance/src/test/java/com/atf/governance/ApplicationAlignmentTest.java) |
 | Inventar și XML nativ | Responsabilii surselor, motorul browserului și identitatea raportului | [Admiterea dovezilor](../../atf-governance/src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java) |
+| Controlul schimbărilor de teste | Căile protejate, verificările de guvernanță și registrul responsabilului | [Control JUnit](../../atf-governance/src/test/java/com/atf/governance/ProtectedTestChangesIT.java) · [Registrul schimbărilor de teste](ATF_Test_Changes_Baseline.md) |
 | Identitatea publicației | Perechile JAR/POM încărcate pentru Governance Kit și Extent | [Adoptarea kitului](../../atf-governance/src/test/java/com/atf/governance/SharedGovernanceAdoptionTest.java) · [Perechea Extent](../../atf-governance/src/test/java/com/atf/governance/ProjectGovernanceTest.java) |
 
-Publicația activă este `atf.api:atf-governance-kit:1.0.0-g10`, cu dependența neutră `atf.api:atf-core:1.0.0-c6`. Dovezile istorice păstrează versiunile și hash-urile originale.
+Publicația activă este `atf.api:atf-governance-kit:1.0.0-g12`, cu dependența neutră `atf.api:atf-core:1.0.0-c6`. Dovezile istorice păstrează versiunile și hash-urile originale.
 
 ## Fluxul de verificare
 
@@ -43,7 +44,7 @@ flowchart LR
 - [Ghidul de integrare](../../lib/README.Governance.md) separă mecanismele comune de responsabilitățile locale.
 - [Cititorul nativ comun](https://github.com/crististefanita/atf_j0/blob/351f868a1e9012f9b95937858230c6f24c259209/atf-governance-kit/src/main/java/atf/governance/reports/NativeTestReports.java) reconciliază identitățile, totalurile și rezultatele Surefire.
 - [Exemplul de integrare la consumator](https://github.com/crististefanita/atf_j1/blob/5e9b60b6ca303a7b551886e68de8d2816608954b/atf-tests/src/test/java/atf/api/tests/governance/library/GovernanceLibraryAdoptionTest.java#L32) verifică o regulă comună pe o intrare invalidă și pe corecția ei.
-- [Registrul de referință al schimbărilor de teste](https://github.com/crististefanita/atf_j1/blob/main/docs/governance/ATF_Test_Changes_Baseline.md) leagă feedbackul, căile Git exacte și dovada nativă. `GOV-010` la producător și acțiunea locală de adoptare urmăresc lucrările necesare pentru reutilizarea acestui model. [Feedbackul producătorului](https://github.com/crististefanita/atf_j0/blob/main/docs/feedback/ATF_Governance_Library_Feedback.md) · [Feedbackul local](../feedback/README.md)
+- [Registrul local al schimbărilor de teste](ATF_Test_Changes_Baseline.md) aplică politica proiectului pentru căile protejate și dovada nativă a documentației de testare. [Registrul de referință](https://github.com/crististefanita/atf_j1/blob/main/docs/governance/ATF_Test_Changes_Baseline.md) leagă feedbackul responsabilului, căile Git exacte și dovada nativă. [Feedbackul producătorului](https://github.com/crististefanita/atf_j0/blob/main/docs/feedback/ATF_Governance_Library_Feedback.md) · [Feedbackul local](../feedback/README.md)
 - [Cazurile de dovezi ale producătorului](https://github.com/crististefanita/atf_j0/blob/1b69c44033ad642e1c1a554c6c121e2d8135be9f/atf-governance-kit/src/test/java/atf/governance/evidence/EvidenceChecksTest.java) acoperă fișierele fixate în Git și inventarele exacte ale catalogului.
 - [Testul local de admitere](../../atf-governance/src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java) aplică modelul rapoartelor native și verificării motorului.
 

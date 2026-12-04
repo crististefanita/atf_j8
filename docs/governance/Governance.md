@@ -199,6 +199,10 @@ REPORT-HISTORICAL-BASELINE verifică intrările declarate față de obiectele Gi
 
 ## Admiterea bibliotecii comune
 
+[Registrul schimbărilor de teste](ATF_Test_Changes_Baseline.md) consemnează baza
+exactă, domeniul, responsabilul și dovada. Controlul nativ selectat indică unde
+trebuie reparat un control sau dovada sa.
+
 [Modulul de guvernanță](../../atf-governance/README.md) păstrează politicile locale și identitățile Jupiter. Mecanica comună vine din perechea fixată; implementările parsării nu sunt copiate în consumator.
 
 - `GOV-ROOT` / `GOV-INVENTORY-EMPTY` / `GOV-SCOPE` refuză domeniul obligatoriu gol, lipsă sau necanonic.
