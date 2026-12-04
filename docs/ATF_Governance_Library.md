@@ -7,12 +7,13 @@ The Governance Kit is consumed as a pinned JAR/POM with an explicit local profil
 | Shared mechanism | Local decision | Consumer proof |
 |---|---|---|
 | Markdown, feedback and identity rules | Language, legend limits, pending feedback format and published names | [Project checks](../atf-governance/src/test/java/com/atf/governance/ProjectGovernanceTest.java) |
+| Markdown evidence tables | Visible headers, tracked operations and permitted test roots | [Testing guide checks](../atf-governance/src/test/java/com/atf/governance/documentation/TestingDocumentationRulesTest.java) |
 | Java source, Maven and copy detection | Required source sets, module direction and SDK ownership | [Ownership tests](../atf-governance/src/test/java/com/atf/governance/OwnershipRulesTest.java) |
 | Java test declarations | Shop scenario identities and one test source for both engines | [Scenario alignment](../atf-governance/src/test/java/com/atf/governance/ApplicationAlignmentTest.java) |
 | Inventory and native XML | Source owners, browser engine and report identity | [Evidence admission](../atf-governance/src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java) |
 | Publication identity | Loaded Governance Kit and Extent JAR/POM pairs | [Kit adoption](../atf-governance/src/test/java/com/atf/governance/SharedGovernanceAdoptionTest.java) · [Extent pair](../atf-governance/src/test/java/com/atf/governance/ProjectGovernanceTest.java) |
 
-The active publication is `atf.api:atf-governance-kit:1.0.0-g9` with neutral `atf.api:atf-core:1.0.0-c6`. Recorded historical evidence keeps its original versions and hashes.
+The active publication is `atf.api:atf-governance-kit:1.0.0-g10` with neutral `atf.api:atf-core:1.0.0-c6`. Recorded historical evidence keeps its original versions and hashes.
 
 ## Verification flow
 

@@ -60,6 +60,8 @@ distinct from purchase checkpoints; the providers never replay a mutation to rep
 
 The matrix assigns required proof owners. Real-browser components qualify engine mechanics with controlled local pages and traffic. The existing Shop methods check full provider/lifecycle composition and deployed application wiring. [Active feedback](../feedback/README.md) records the remaining verification.
 
+Each exposed `UiEngine` operation has one evidence row. The same rule applies to `await`. Governance Kit reports missing or repeated operations and links outside the allowed test roots. The documentation scan checks that the linked files exist.
+
 | Operation and source | Component proof | Existing E2E observation | Owner |
 |---|---|---|---|
 | `navigate`, `click`, `text`, `currentUrl`, `screenshot` — [neutral port](../../atf-ui/src/main/java/com/atf/ui/UiEngine.java) | [Selenium](../../atf-selenium/src/test/java/com/atf/selenium/SeleniumBrowserComponentIT.java) and [Playwright](../../atf-playwright/src/test/java/com/atf/playwright/PlaywrightBrowserComponentIT.java) local-browser controls: local URL, click/text and PNG signature | [Catalog selection](../../atf-shop/src/test/java/com/atf/shop/ui/CatalogUiIT.java) exercises the [journey](../../atf-shop/src/main/java/com/atf/shop/flow/ShopJourney.java); [shared actions](../../atf-ui/src/main/java/com/atf/ui/UiActions.java) retain checkpoint screenshots | UI contract; provider mechanics |
