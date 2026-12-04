@@ -8,7 +8,6 @@ Raportează defectele comune de admitere a surselor Java prin [contractul biblio
 
 | ID | Prioritate | Responsabil | ToDo și criteriu de închidere |
 |---|---|---|---|
-| F-074 | P2 | [API](../../atf-api/README.md) | Respinge finalizările duplicate sau provenite din alt jurnal, inclusiv după evacuare. Verifică printr-un test de componentă că istoricul schimburilor și al diagnosticelor rămâne limitat și ordonat |
 | F-075 | P2 | [API](../../atf-api/README.md) | Aplică termenul cererii și la citirea corpului răspunsului. Verifică expirarea la blocare, respectarea limitei de octeți și emiterea unei singure cereri |
 | F-076 | P2 | [UI](../../atf-ui/README.md) | Aplică același termen verificărilor de stare și fiecărei citiri. O citire blocată și un succes întârziat trebuie să emită câte un eșec. Acțiunile UI se execută cel mult o dată |
 | F-078 | P2 | [Guvernanță](../Governance.md) | Verifică în Extent comparațiile obligatorii pentru fiecare scenariu. Raportul trebuie respins dacă un caz își pierde comparațiile, chiar dacă titlurile și rezultatele trec |
