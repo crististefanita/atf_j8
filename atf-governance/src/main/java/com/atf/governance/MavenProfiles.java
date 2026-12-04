@@ -15,7 +15,7 @@ public final class MavenProfiles {
             "atf.test.heap.max", ConsumerGovernancePolicy.HEAP_MINIMUM_MIB, ConsumerGovernancePolicy.HEAP_MAXIMUM_MIB, ConsumerGovernancePolicy.FORKS);
     public static final Map<String,String> HINTS = Map.ofEntries(
             Map.entry("RETIRED", "Keep application tests and helpers with atf-shop; do not reintroduce a forwarding test module."),
-            Map.entry("GRAPH", "Keep production dependencies within the documented owner graph; application helpers depend only on atf-ui."),
+            Map.entry("GRAPH", "Keep production dependencies within the documented owner graph; application helpers use atf-ui and the Shop contract library."),
             Map.entry("GOVERNANCE", "Keep governance as a downstream verification owner in every scope; move governance tests and helpers there instead of importing it from another module."),
             Map.entry("RUNNER", "Use JUnit Jupiter only; remove the retired runner or Vintage engine from every scope."),
             Map.entry("JUPITER", "Only atf-junit exports the Jupiter API. Keep engines, launchers and all other JUnit dependencies in test scope."),

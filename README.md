@@ -99,7 +99,8 @@ through the published Reporting pair. UI settings use
 | atf-selenium | WebDriver browser lifecycle and mechanics | [Selenium](atf-selenium/README.md) |
 | atf-reporting | Consumer adapter to the published renderer | [Reporting](atf-reporting/README.md) |
 | atf-junit | JUnit invocation, outcome and cleanup ownership | [JUnit](atf-junit/README.md) |
-| atf-shop | Practice Shop scenarios, pages, domain validation and fixture preparation | [Shop](atf-shop/README.md) |
+| atf-shop-contracts | Shop API rules and independent order expectations | [Contracts](atf-shop-contracts/README.md) |
+| atf-shop | Practice Shop scenarios, pages and fixture preparation | [Shop](atf-shop/README.md) |
 | atf-rag | Bounded cited source retrieval | [RAG](atf-rag/README.md) |
 | atf-governance | Source, artifact and documentation controls | [Governance](atf-governance/README.md) |
 

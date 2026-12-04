@@ -26,6 +26,8 @@ public final class EvidenceInputRulesTest {
         Assertions.assertTrue(selected.contains("atf-api/src/main/java/com/atf/api/JsonEvidence.java"));
         Assertions.assertTrue(selected.contains("atf-playwright/src/main/resources/META-INF/services/com.atf.ui.UiEngineProvider"));
         Assertions.assertTrue(selected.contains("atf-junit/pom.xml"));
+        Assertions.assertTrue(selected.contains("atf-shop-contracts/pom.xml"));
+        Assertions.assertTrue(selected.contains("atf-shop-contracts/src/main/java/OwnedFixture.java"));
         Assertions.assertTrue(selected.contains("atf-shop/src/test/java/com/atf/shop/ui/CatalogSupport.java"));
         Assertions.assertTrue(selected.contains("lib/atf-reporting-1.0.jar"));
         Assertions.assertTrue(selected.contains("config/atf.yaml"));
@@ -34,7 +36,7 @@ public final class EvidenceInputRulesTest {
         Assertions.assertFalse(selected.stream().anyMatch(path -> path.startsWith("atf-selenium/")));
         var component = EvidenceInputRules.required(root, "reporting-component", "1.0");
         Assertions.assertFalse(component.stream().anyMatch(path -> path.startsWith("atf-junit/")));
-        Assertions.assertFalse(component.stream().anyMatch(path -> path.startsWith("atf-ui/") || path.startsWith("atf-shop/") || path.startsWith("atf-api/")));
+        Assertions.assertFalse(component.stream().anyMatch(path -> path.startsWith("atf-ui/") || path.startsWith("atf-shop/") || path.startsWith("atf-shop-contracts/") || path.startsWith("atf-api/")));
         Assertions.assertFalse(selected.stream().anyMatch(path -> path.startsWith("atf-tests/")));
         Path only = root.resolve("atf-ui/src/main/java/OwnedFixture.java");
         Files.delete(only);

@@ -20,6 +20,9 @@ flowchart LR
     UI --> Core
     UI --> API["atf-api"]
     API --> Core
+    Shop --> Contracts["atf-shop-contracts"]
+    Contracts --> API
+    Contracts --> Core
 ```
 
 <details>
@@ -110,6 +113,6 @@ never require invented HTTP evidence.
 
 Application page helpers depend only on the neutral UI module. JUnit composition and both browser providers are test-scoped dependencies of the application module; each provider and the reporting adapter keep their own component checks.
 
-Shop stages own application routes and independent expectations. Providers observe the same browser traffic through a neutral journal; they never replay mutations. RAG retrieves cited source context; governance checks execution evidence. Neither is a runtime dependency of application tests.
+Shop stages compose application operations with [expected values and API rules](../atf-shop-contracts/README.md). Providers observe browser traffic through the neutral journal. RAG and governance review evidence separately from execution.
 
-Shop owns reusable pages and validation in src/main, component controls and the six scenarios in src/test, while the review contract and all governance controls belong to atf-governance/contracts/shop. JUnit and providers are test-scoped dependencies; the reusable package does not export executable scenarios.
+Application scenarios and composition checks belong to Shop. API rule and order expectation checks live beside their implementation in the contract library. [Governance](../atf-governance/contracts/shop/README.md) owns the review contract.
