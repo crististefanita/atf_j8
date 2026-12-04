@@ -13,7 +13,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — responsabilitate și limite</summary>
+<summary><strong>Legendă — responsabilitate și limite</strong></summary>
 
 - Toate deciziile de politică și controalele lor negative au același proprietar de guvernanță.
 - Regăsirea furnizează date citate; modulele de execuție nu importă guvernanța.
@@ -22,7 +22,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Referințe — reguli și proces</summary>
+<summary><strong>Referințe — reguli și proces</strong></summary>
 
 - [Granițele modulelor](src/main/java/com/atf/governance/BoundaryRules.java)
 - [Testele de responsabilitate](src/test/java/com/atf/governance/OwnershipRulesTest.java)
@@ -42,7 +42,7 @@ Autoverificarea raportului rămâne în atf-reporting deoarece ReportRun o apele
 
 ## Biblioteca comună și politica locală
 
-[Ghidul bibliotecii](../docs/ATF_Governance_Library.md) explică publicația fixată și testele care dovedesc integrarea. Modulul definește următoarele decizii specifice proiectului.
+[Ghidul bibliotecii](../docs/governance/ATF_Governance_Library.md) explică publicația fixată și testele care dovedesc integrarea. Modulul definește următoarele decizii specifice proiectului.
 
 | Politică | Declarație locală |
 |---|---|
@@ -68,12 +68,12 @@ Acceptarea sursei actuale cere execuția nouă a selecției existente, dovezi na
 ## Verificare
 
 <details>
-<summary>Rulează proprietarul și dependențele necesare din reactor</summary>
+<summary><strong>Rulează proprietarul și dependențele necesare din reactor</strong></summary>
 
 ```powershell
 mvn -B -ntp -pl atf-governance -am verify
 ```
 
-Folosește [Testare](../docs/testing/README.md) pentru selecția existentă a aplicației și [Bune practici](../docs/BestPractices.md) pentru redactare.
+Folosește [Testare](../docs/testing/README.md) pentru selecția existentă a aplicației și [Bune practici](../docs/architecture/BestPractices.md) pentru redactare.
 
 </details>

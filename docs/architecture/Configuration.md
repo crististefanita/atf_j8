@@ -1,6 +1,6 @@
 # Contractul configurării
 
-[config/atf.properties](../config/atf.properties) furnizează configurația imuabilă
+[config/atf.properties](../../config/atf.properties) furnizează configurația imuabilă
 capturată când prima invocare deschide raportul selecției de motor. Adaptorul
 recitește setările înaintea fiecărei invocări și respinge schimbările din aceeași selecție.
 Proprietățile JVM suprascriu cheile susținute. Valorile greșite eșuează înaintea
@@ -36,7 +36,7 @@ selectează explicit rădăcina când lansarea are loc din afara ierarhiei sale.
 | Întregul callback de inițializare sau oprirea proceselor OS | Nu se pretinde un termen pentru întregul callback |
 
 Fiecare validare capturează PNG-ul întregului viewport.
-[Configurarea Reporting](../config/atf.yaml) păstrează previzualizarea de 240 de caractere;
+[Configurarea Reporting](../../config/atf.yaml) păstrează previzualizarea de 240 de caractere;
 comparațiile complete ajung la bibliotecă înainte de prezentare.
 
 ## O singură limită de validare
@@ -48,7 +48,7 @@ apelantul direct primește aceleași verificări înaintea achiziției resurselo
 Apelurile CDP de capturare și actualizare a URL-ului folosesc același ui.timeout.seconds pozitiv. SDK-ul Playwright și browser-ul instalat prin CLI trebuie să aparțină aceleiași versiuni; [contractul CDP](https://playwright.dev/java/docs/api/class-cdpsession#cdp-session-send) documentează limita explicită.
 
 <details>
-<summary>Suprascrierea motorului și executabilelor existente</summary>
+<summary><strong>Suprascrierea motorului și executabilelor existente</strong></summary>
 
 ```powershell
 mvn -B -ntp -Pui '-Dui.engine=selenium' '-Dui.browser.binary=<browser-file>' '-Dui.driver.binary=<driver-file>' verify
@@ -58,7 +58,7 @@ Păstrează căile specifice mașinii în suprascrieri locale, nu în valorile m
 
 Testele Playwright cer executabile de browser pregătite. Furnizorul oprește
 instalarea automată doar în procesul driver pe care îl deține; nu schimbă
-mediul shell-ului. Pregătește Chromium prin comanda din [pregătirea furnizorului](../atf-playwright/README.md#browser-preparation)
+mediul shell-ului. Pregătește Chromium prin comanda din [pregătirea furnizorului](../../atf-playwright/README.md#browser-preparation)
 sau transmite explicit un executabil existent.
 
 ```powershell
@@ -69,7 +69,7 @@ mvn -B -ntp -Pui '-Dui.engine=playwright' '-Dui.browser.binary=<browser-file>' v
 
 ## Date ale aplicației
 
-[practice-shop.properties](../config/practice-shop.properties) separă datele aplicației de configurarea browser-ului. Lipsa sau necunoașterea unei chei respinge pregătirea înaintea navigării.
+[practice-shop.properties](../../config/practice-shop.properties) separă datele aplicației de configurarea browser-ului. Lipsa sau necunoașterea unei chei respinge pregătirea înaintea navigării.
 
 | Familie | Valori | Contract |
 |---|---|---|
@@ -80,6 +80,6 @@ mvn -B -ntp -Pui '-Dui.engine=playwright' '-Dui.browser.binary=<browser-file>' v
 | shop.billing.* | Țară, cod poștal, număr, stradă, oraș și stat | Completare după stabilizarea căutării asincrone |
 | shop.account.file | config/practice-shop-account.local.properties | Relativ la proiect, ignorat de Git; fără dependență de ordinea testelor |
 
-[Pregătirea explicită](PracticeShop.md) creează contul existent o singură dată. Înregistrarea contului nou rămâne acțiune UI a scenariului său. Nicio cale de workspace nu aparține setărilor păstrate.
+[Pregătirea explicită](../PracticeShop.md) creează contul existent o singură dată. Înregistrarea contului nou rămâne acțiune UI a scenariului său. Nicio cale de workspace nu aparține setărilor păstrate.
 
 Demo-ul public își poate reseta datele și invalida contul local. Rulează pregătirea explicită imediat înaintea fiecărei calificări; verifică autentificarea, păstrează un fișier expirat în diagnosticul din afara proiectului și pregătește unul nou doar explicit. Testele nu recreează contul în tăcere și nu repetă mutațiile.

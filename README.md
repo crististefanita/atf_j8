@@ -20,10 +20,10 @@ complete devin dovezi Extent prin biblioteca Reporting publicată.
 
 | Următoarea întrebare | Traseu de lectură |
 |---|---|
-| Cum este compus ATF? | [Responsabilitatea modulelor](#module-ownership) și [arhitectura](docs/Architecture.md) |
-| Ce verificări trebuie executate? | [Strategia de testare](docs/testing/README.md) și [configurația](docs/Configuration.md) |
+| Cum este compus ATF? | [Responsabilitatea modulelor](#module-ownership) și [arhitectura](docs/architecture/Architecture.md) |
+| Ce verificări trebuie executate? | [Strategia de testare](docs/testing/README.md) și [configurația](docs/architecture/Configuration.md) |
 | De ce putem avea încredere în rezultat? | [Contractul de raportare](docs/Reporting.md) și [artefactele originale](artifacts/README.md) |
-| Cum se revizuiește o schimbare? | [Bune practici](docs/BestPractices.md) și [guvernanță](docs/Governance.md) |
+| Cum se revizuiește o schimbare? | [Bune practici](docs/architecture/BestPractices.md) și [guvernanță](docs/governance/Governance.md) |
 
 ## Fluxul dovezilor
 
@@ -40,7 +40,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — responsabilitate și dovezi</summary>
+<summary><strong>Legendă — responsabilitate și dovezi</strong></summary>
 
 - Săgețile urmăresc scenariul comun prin selecția furnizorului și publicarea dovezilor.
 - Furnizorii dețin mecanica browser-ului; comparațiile consumatorului decid acceptanța business.
@@ -49,7 +49,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Referințe — sursă și limita reviziei</summary>
+<summary><strong>Referințe — sursă și limita reviziei</strong></summary>
 
 [Scenariul aplicației](atf-shop/src/test/java/com/atf/shop/ui/ShopPurchaseUiIT.java); [Ciclul Jupiter](atf-junit/src/main/java/com/atf/junit/UiTestExtension.java).
 
@@ -63,7 +63,7 @@ Stack-ul separă mecanica browser-ului, rezultatele native ale testelor și dove
 publicate. Versiunile urmează POM-urile selectate ale proiectului și publicației.
 
 <details>
-<summary>Tehnologii folosite — execuție, raportare și verificare</summary>
+<summary><strong>Tehnologii folosite — execuție, raportare și verificare</strong></summary>
 
 | Tehnologie | Selecție | Rol | Declarație |
 |---|---|---|---|
@@ -77,7 +77,7 @@ publicate. Versiunile urmează POM-urile selectate ale proiectului și publicaț
 | Jackson | 2.17.2 | YAML de raportare și JSON pentru dovezi | [POM publicat](lib/atf-reporting-1.0.0-j31.pom) |
 | FreeMarker | 2.3.32 | Șabloane în renderer-ul publicat | [POM publicat](lib/atf-reporting-1.0.0-j31.pom) |
 | Jsoup | 1.23.2 | Inspecția HTML-ului original și contracte de componentă | [POM publicat](lib/atf-reporting-1.0.0-j31.pom) |
-| Mermaid | Markdown | Diagrame de arhitectură și flux al dovezilor | [Practici](docs/BestPractices.md) |
+| Mermaid | Markdown | Diagrame de arhitectură și flux al dovezilor | [Practici](docs/architecture/BestPractices.md) |
 
 Runtime-ul Maven instalat depinde de mediu. Java 21 este ținta de compilare a
 proiectului. Jackson este declarat și de atf-api; FreeMarker și Jsoup sunt consumate
@@ -114,7 +114,7 @@ cont nou și cont existent. Același cod rulează pe ambele motoare.
 contului; [revizia RAG](docs/RAG.md) evaluează calitatea RAG și ATF pe dovezi.
 
 <details>
-<summary>Verificări implicite și execuții explicite în browser</summary>
+<summary><strong>Verificări implicite și execuții explicite în browser</strong></summary>
 
 Rulează din rădăcina unei copii izolate a reactorului:
 
@@ -129,12 +129,12 @@ cele șase scenarii în browser real. [Testarea](docs/testing/README.md) explic�
 
 </details>
 
-Vezi [configurarea](docs/Configuration.md) pentru executabile și rezultat portabil,
-[arhitectura](docs/Architecture.md) pentru limitele ciclului de viață și
+Vezi [configurarea](docs/architecture/Configuration.md) pentru executabile și rezultat portabil,
+[arhitectura](docs/architecture/Architecture.md) pentru limitele ciclului de viață și
 [feedback-ul activ](docs/feedback/README.md) pentru lucrările rămase.
 
 Citește [contractul de raportare](docs/Reporting.md) pentru dovezi și rezultate
-auditabile, precum și [bunele practici](docs/BestPractices.md) pentru redactarea și
+auditabile, precum și [bunele practici](docs/architecture/BestPractices.md) pentru redactarea și
 revizuirea testelor și documentației.
 
 ## Biblioteca partajată
@@ -144,4 +144,4 @@ ATF adaugă adaptoare proprii și consumă renderer-ul fără o copie a implemen
 
 ## Guvernanță reutilizabilă
 
-[Contractul bibliotecii](docs/ATF_Governance_Library.md) și [ghidul de integrare](lib/README.Governance.md) separă regulile comune de politicile locale. Wrapper-ele JUnit ale proiectului păstrează selecția, fixture-urile negative și cerințele suplimentare.
+[Contractul bibliotecii](docs/governance/ATF_Governance_Library.md) și [ghidul de integrare](lib/README.Governance.md) separă regulile comune de politicile locale. Wrapper-ele JUnit ale proiectului păstrează selecția, fixture-urile negative și cerințele suplimentare.

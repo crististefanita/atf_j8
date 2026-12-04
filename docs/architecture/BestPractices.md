@@ -1,8 +1,8 @@
 # Bune practici — documentație și teste
 
 Scrie pentru decizia cititorului, apoi dovedește contractul la responsabilul său.
-Acest ghid deține practicile de redactare; [guvernanța](Governance.md) mapează regulile
-executabile, [testarea](testing/README.md) deține selecția și [raportarea](Reporting.md) deține dovezile.
+Acest ghid deține practicile de redactare; [guvernanța](../governance/Governance.md) mapează regulile
+executabile, [testarea](../testing/README.md) deține selecția și [raportarea](../Reporting.md) deține dovezile.
 
 ## Un prim ecran util
 
@@ -48,7 +48,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — decizii de revizie</summary>
+<summary><strong>Legendă — decizii de revizie</strong></summary>
 
 - Săgețile arată succesiunea reviziei și bucla de corectare.
 - Un rezultat acceptat actualizează contractul stabil al responsabilului. Un criteriu
@@ -59,11 +59,11 @@ flowchart LR
 </details>
 
 <details>
-<summary>Referințe — controale executabile de redactare</summary>
+<summary><strong>Referințe — controale executabile de redactare</strong></summary>
 
-[Prezentare și tehnologii](../atf-governance/src/main/java/com/atf/governance/TechnologyRules.java);
-[Contracte Markdown](../atf-governance/src/main/java/com/atf/governance/DocumentationRules.java);
-[Controale negative](../atf-governance/src/test/java/com/atf/governance/DocumentationRulesTest.java).
+[Prezentare și tehnologii](../../atf-governance/src/main/java/com/atf/governance/TechnologyRules.java);
+[Contracte Markdown](../../atf-governance/src/main/java/com/atf/governance/DocumentationRules.java);
+[Controale negative](../../atf-governance/src/test/java/com/atf/governance/DocumentationRulesTest.java).
 
 </details>
 
@@ -104,9 +104,9 @@ reparația reală. Porturile de înregistrare califică componentele, nu accepta
   acceptat în artefacte și dovezile auxiliare de rulare în afara proiectului. Indexul
   de feedback îndrumă doar spre lucrările rămase.
 
-[Controalele de sursă](../atf-governance/README.md),
-[auditul edițiilor](../atf-governance/src/main/java/com/atf/governance/TranslationRules.java)
-și [componentele de raportare](../atf-reporting/src/test/java/com/atf/reporting/ReportAdapterTest.java)
+[Controalele de sursă](../../atf-governance/README.md),
+[auditul edițiilor](../../atf-governance/src/main/java/com/atf/governance/TranslationRules.java)
+și [componentele de raportare](../../atf-reporting/src/test/java/com/atf/reporting/ReportAdapterTest.java)
 protejează limite diferite. Niciunul singur nu certifică întregul proiect.
 
 ## Transferul testelor și revizia fundamentată
@@ -119,11 +119,11 @@ protejează limite diferite. Niciunul singur nu certifică întregul proiect.
 - Verifică referințele externe în sursa primară comisă. Controlul local al linkurilor verifică țintele relative la proiect, nu disponibilitatea căilor externe.
 - Evaluează calitatea RAG și ATF cu limite explicite. O notă nu înlocuiește dovada sau un ToDo activ.
 
-[Contractul aplicației](PracticeShop.md) și [procesul RAG](RAG.md) definesc responsabilitățile concrete.
+[Contractul aplicației](../PracticeShop.md) și [procesul RAG](../RAG.md) definesc responsabilitățile concrete.
 
 Pentru rapoarte, măsoară conținutul deschis în fereastra reală și păstrează inventarul sursă. Refuzul trebuie să indice regula exactă, fișierul, responsabilul și comanda de reverificare. Un control negativ trebuie să respingă defectul vizat și să accepte corecția reală; un eșec fără legătură nu este dovadă.
 
-[Harta documentației](README.md) trimite fiecare ghid la responsabilul său. Controalele legendelor impun o structură de lectură delimitată; autorii verifică în continuare că fiecare bullet explică diagrama reală și sursa live.
+[Harta documentației](../README.md) trimite fiecare ghid la responsabilul său. Controalele legendelor impun o structură de lectură delimitată; autorii verifică în continuare că fiecare bullet explică diagrama reală și sursa live.
 
 ## Intenția de business și granițele OOP
 
@@ -135,6 +135,6 @@ Pentru rapoarte, măsoară conținutul deschis în fereastra reală și păstrea
 | Validarea domeniului | Decide valorile independente pentru sume, produse și facturi | Controale negative pentru comenzi și dovezi |
 | Adaptorul de raportare | Păstrează acțiunile și comparațiile scrise în sursă | Reconcilierea HTML/audit originală și revizia reală în TAB MCP |
 
-[Controalele de componentă ale fluxului](../atf-shop/src/test/java/com/atf/shop/flow/ShopJourneyTest.java) verifică ciclul existent al obiectului fără browser. [Intenția comună de cumpărare](../atf-shop/src/test/java/com/atf/shop/ui/ShopPurchaseUiIT.java) rămâne scurtă deoarece paginile, etapele și regulile domeniului dețin detaliile.
+[Controalele de componentă ale fluxului](../../atf-shop/src/test/java/com/atf/shop/flow/ShopJourneyTest.java) verifică ciclul existent al obiectului fără browser. [Intenția comună de cumpărare](../../atf-shop/src/test/java/com/atf/shop/ui/ShopPurchaseUiIT.java) rămâne scurtă deoarece paginile, etapele și regulile domeniului dețin detaliile.
 
 Păstrează fluxul mutabil al fiecărei invocări privat acelei invocări. Nu repara un eșec schimbând valorile așteptate, înlocuind scenariul pregătit sau repetând o mutație. Mecanica raportului nu decide acceptarea de business.

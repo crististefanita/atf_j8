@@ -27,7 +27,7 @@ Governance Kit oferă o singură implementare pentru verificările portabile de 
 | Acceptanța consumatorului | Wrapper-e, profil și oracole originale rulate separat |
 
 <details>
-<summary>Identitate — hash-uri și sigiliul surselor</summary>
+<summary><strong>Identitate — hash-uri și sigiliul surselor</strong></summary>
 
 ```text
 JAR SHA-256: c650e98e718e6f1cc2990a2935695007ab93d2c7f565a6b44e4a8fb1257231b4
@@ -45,4 +45,4 @@ Testele producătorului acoperă algoritmii reutilizabili. Testele locale folose
 
 ## Mentenanță
 
-Consultați [contractul de distribuire și acceptanță](../docs/ATF_Governance_Library.md) pentru responsabilități, verificarea binarului încărcat și limitele dovezilor. Modificările algoritmilor și regresiile lor se întrețin la producător; politicile de produs rămân locale.
+Consultați [contractul de distribuire și acceptanță](../docs/governance/ATF_Governance_Library.md) pentru responsabilități, verificarea binarului încărcat și limitele dovezilor. Modificările algoritmilor și regresiile lor se întrețin la producător; politicile de produs rămân locale.

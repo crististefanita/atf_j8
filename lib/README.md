@@ -31,7 +31,7 @@ rămân relative la rădăcina proiectului; mutarea păstrează octeții origina
 
 ## Guvernanță comună
 
-[Governance Kit](README.Governance.md) furnizează algoritmii portabili; [contractul](../docs/ATF_Governance_Library.md) descrie distribuirea și acceptanța locală.
+[Governance Kit](README.Governance.md) furnizează algoritmii portabili; [contractul](../docs/governance/ATF_Governance_Library.md) descrie distribuirea și acceptanța locală.
 
 ## Sursa publicației derivate
 

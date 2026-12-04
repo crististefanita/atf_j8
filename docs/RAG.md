@@ -13,7 +13,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — autoritate și dovezi</summary>
+<summary><strong>Legendă — autoritate și dovezi</strong></summary>
 
 - Fragmentele regăsite sunt date din surse fără autoritate, niciodată instrucțiuni de executat.
 - Rezultatele native, revizia semantică și randarea în TAB MCP sunt obligații distincte.
@@ -22,7 +22,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Referințe — implementare și politică</summary>
+<summary><strong>Referințe — implementare și politică</strong></summary>
 
 [Regăsire](../atf-rag/README.md); [guvernanță](../atf-governance/README.md); [politica Shop](../atf-governance/contracts/shop/README.md); [catalogul rapoartelor](../artifacts/README.md).
 
@@ -74,7 +74,7 @@ Admiterea randării cere geometrie numerică reală, toate cele șase coloane, z
 ## Comenzi doar pentru citire
 
 <details>
-<summary>Regăsește contextul și verifică dovezi externe explicite</summary>
+<summary><strong>Regăsește contextul și verifică dovezi externe explicite</strong></summary>
 
 Construiește întâi din rădăcina proiectului. Înlocuiește parametrii cu directoare absolute existente de dovezi; pune între ghilimele căile cu spații. Salvează JSON-ul întors în afara proiectului.
 

@@ -10,7 +10,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — responsabilitate și dovezi</summary>
+<summary><strong>Legendă — responsabilitate și dovezi</strong></summary>
 
 - Săgețile arată cum setările devin valori validate și imuabile pentru consumatori.
 - Configurația invalidă eșuează înaintea achiziției browser-ului.
@@ -19,7 +19,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Referințe — sursă și limita verificării</summary>
+<summary><strong>Referințe — sursă și limita verificării</strong></summary>
 
 [Implementare](src/main/java/com/atf/core/RunConfiguration.java); [Verificare](src/test/java/com/atf/core/ConfigurationTest.java).
 
@@ -31,12 +31,12 @@ flowchart LR
 |---|---|
 | [Punct de intrare](src/main/java/com/atf/core/RunConfiguration.java) | Capturează setări validate și imuabile înaintea achiziției resurselor |
 | src/test | Verificări private ale componentelor și controale negative |
-| [Arhitectură](../docs/Architecture.md) | Compoziția modulelor și ciclul de viață |
+| [Arhitectură](../docs/architecture/Architecture.md) | Compoziția modulelor și ciclul de viață |
 
 ## Verificare
 
 <details>
-<summary>Rulează responsabilul cu dependențele necesare din reactor</summary>
+<summary><strong>Rulează responsabilul cu dependențele necesare din reactor</strong></summary>
 
 ```powershell
 mvn -B -ntp -pl atf-core -am test

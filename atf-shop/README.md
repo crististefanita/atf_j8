@@ -14,7 +14,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — responsabilitatea aplicației și a dovezilor</summary>
+<summary><strong>Legendă — responsabilitatea aplicației și a dovezilor</strong></summary>
 
 - Scenariile compun helper-ele aplicației; furnizorii oferă mecanica prin contractul UI neutru.
 - Comparațiile de domeniu dețin valorile așteptate, inclusiv identitatea, cantitatea și totalurile monetare independente.
@@ -23,7 +23,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Referințe — responsabili executabili și selecție calificată</summary>
+<summary><strong>Referințe — responsabili executabili și selecție calificată</strong></summary>
 
 [Intrarea catalogului](src/test/java/com/atf/shop/ui/CatalogUiIT.java); [Parcursul cumpărării](src/main/java/com/atf/shop/flow/ShopJourney.java); [Contractul de revizie](../atf-governance/contracts/shop/README.md).
 
@@ -62,10 +62,10 @@ Verificarea implicită execută controalele de componentă ale modulului. Profil
 adaugă cele șase scenarii reale existente ale aplicației. Înregistrarea contului nou
 și autentificarea contului existent au loc în SETUP, înaintea checkpoint-urilor cumpărării.
 
-Pentru modificări de stil, aplică profilul Checkstyle publicat ambelor seturi de surse Java din Shop. Păstrează XML-ul original și confirmă că cititorul comun a verificat inventarul complet. Rulează din nou testele de componentă Shop. [Profilul de calitate și dovezile](../docs/ATF_Governance_Library.md)
+Pentru modificări de stil, aplică profilul Checkstyle publicat ambelor seturi de surse Java din Shop. Păstrează XML-ul original și confirmă că cititorul comun a verificat inventarul complet. Rulează din nou testele de componentă Shop. [Profilul de calitate și dovezile](../docs/governance/ATF_Governance_Library.md)
 
 <details>
-<summary>Controalele responsabilului și selecțiile existente de motoare</summary>
+<summary><strong>Controalele responsabilului și selecțiile existente de motoare</strong></summary>
 
 Execută din rădăcina reactorului după respectarea [cerințelor scenariilor](../docs/PracticeShop.md).
 

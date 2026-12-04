@@ -26,7 +26,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — responsabilitate și direcția dependențelor</summary>
+<summary><strong>Legendă — responsabilitate și direcția dependențelor</strong></summary>
 
 - Săgețile continue merg de la consumator la dependența de compilare; cele punctate arată compoziția în scope test.
 - Furnizorii depind de contractul UI neutru. Core nu depinde de UI sau de un furnizor.
@@ -35,17 +35,17 @@ flowchart LR
 </details>
 
 <details>
-<summary>Referințe — sursă și limita reviziei</summary>
+<summary><strong>Referințe — sursă și limita reviziei</strong></summary>
 
-[Regulile modulelor](../atf-governance/src/main/java/com/atf/governance/MavenRules.java); [Ciclul Jupiter](../atf-junit/src/main/java/com/atf/junit/UiTestExtension.java).
+[Regulile modulelor](../../atf-governance/src/main/java/com/atf/governance/MavenRules.java); [Ciclul Jupiter](../../atf-junit/src/main/java/com/atf/junit/UiTestExtension.java).
 
 </details>
 
 ## Structura surselor Java
 
-- [POM-ul rădăcină](../pom.xml) declară modulele de la rădăcina proiectului.
+- [POM-ul rădăcină](../../pom.xml) declară modulele de la rădăcina proiectului.
 - Fiecare modul își păstrează sursele Java în `src/main/java` și testele în `src/test/java`.
-- Controlul de responsabilitate verifică sursele Java din proiect. Directoarele Maven `target` conțin ieșiri generate. [Controale de responsabilitate](../atf-governance/src/test/java/com/atf/governance/ProjectGovernanceTest.java)
+- Controlul de responsabilitate verifică sursele Java din proiect. Directoarele Maven `target` conțin ieșiri generate. [Controale de responsabilitate](../../atf-governance/src/test/java/com/atf/governance/ProjectGovernanceTest.java)
 
 ## Ciclul de viață al selecției și invocării
 
@@ -62,7 +62,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — responsabilitate și dovezi</summary>
+<summary><strong>Legendă — responsabilitate și dovezi</strong></summary>
 
 - Săgețile deschid un raport al selecției, repetă lucrul invocărilor și închid raportul după ultima invocare.
 - Configurația invalidă eșuează înaintea alocării browser-ului; fiecare invocare deține achiziția și eliberarea.
@@ -72,9 +72,9 @@ flowchart LR
 </details>
 
 <details>
-<summary>Referințe — sursă și limita reviziei</summary>
+<summary><strong>Referințe — sursă și limita reviziei</strong></summary>
 
-[Regulile modulelor](../atf-governance/src/main/java/com/atf/governance/MavenRules.java); [Ciclul Jupiter](../atf-junit/src/main/java/com/atf/junit/UiTestExtension.java).
+[Regulile modulelor](../../atf-governance/src/main/java/com/atf/governance/MavenRules.java); [Ciclul Jupiter](../../atf-junit/src/main/java/com/atf/junit/UiTestExtension.java).
 
 </details>
 
@@ -113,6 +113,6 @@ Cardurile UI nu cer dovezi HTTP inventate.
 
 Ajutoarele de pagină ale aplicației depind doar de modulul UI neutru. Compoziția JUnit și ambii furnizori de browser sunt dependențe de test ale modulului aplicației; fiecare furnizor și adaptorul de raportare își păstrează propriile verificări de componentă.
 
-Etapele Shop compun operațiile aplicației cu [valorile așteptate și regulile API](../atf-shop-contracts/README.md). Furnizorii observă traficul browserului prin jurnalul neutru. RAG și guvernanța verifică dovezile separat de execuție.
+Etapele Shop compun operațiile aplicației cu [valorile așteptate și regulile API](../../atf-shop-contracts/README.md). Furnizorii observă traficul browserului prin jurnalul neutru. RAG și guvernanța verifică dovezile separat de execuție.
 
-Scenariile de aplicație și probele de compunere aparțin modulului Shop. Probele pentru regulile API și așteptările de comandă sunt lângă implementare, în biblioteca de contracte. Contractul de revizie aparține [guvernanței](../atf-governance/contracts/shop/README.md).
+Scenariile de aplicație și probele de compunere aparțin modulului Shop. Probele pentru regulile API și așteptările de comandă sunt lângă implementare, în biblioteca de contracte. Contractul de revizie aparține [guvernanței](../../atf-governance/contracts/shop/README.md).

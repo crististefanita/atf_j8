@@ -24,7 +24,7 @@ Se capturează doar traficul originii API configurate. Delimitările urmăresc �
 Demo-ul creează conturi și comenzi sintetice. Nu sunt incluse scenarii de administrare sau editare a facturilor. Porturile de înregistrare și intrările pure sunt controale de componentă; niciun emulator al aplicației nu înlocuiește implementarea publică.
 
 <details>
-<summary>Pregătirea unică a contului existent</summary>
+<summary><strong>Pregătirea unică a contului existent</strong></summary>
 
 Comanda explicită creează un cont sintetic în demo când lipsește fișierul local ignorat. Nu afișează credentialele și nu repetă automat înregistrarea. Păstrează fișierul local pentru rulările următoare; ordinea testelor nu trebuie să creeze dependențe între ele.
 

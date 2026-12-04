@@ -46,7 +46,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — decizii și limite</summary>
+<summary><strong>Legendă — decizii și limite</strong></summary>
 
 - Săgețile arată ordinea reviziei, nu dependențe runtime.
 - Un eșec util identifică regula exactă, poziția sursei și reparația.
@@ -55,12 +55,12 @@ flowchart LR
 </details>
 
 <details>
-<summary>Referințe — implementare și controale negative</summary>
+<summary><strong>Referințe — implementare și controale negative</strong></summary>
 
-[Reguli Java](../atf-governance/src/main/java/com/atf/governance/BoundaryRules.java);
-[Structură Markdown](../atf-governance/src/main/java/com/atf/governance/DocumentationRules.java);
-[Probe de cod](../atf-governance/src/test/java/com/atf/governance/JavaGovernanceTest.java);
-[Probe de documentație](../atf-governance/src/test/java/com/atf/governance/DocumentationRulesTest.java).
+[Reguli Java](../../atf-governance/src/main/java/com/atf/governance/BoundaryRules.java);
+[Structură Markdown](../../atf-governance/src/main/java/com/atf/governance/DocumentationRules.java);
+[Probe de cod](../../atf-governance/src/test/java/com/atf/governance/JavaGovernanceTest.java);
+[Probe de documentație](../../atf-governance/src/test/java/com/atf/governance/DocumentationRulesTest.java).
 
 </details>
 
@@ -87,7 +87,7 @@ Regulile pentru surse împart un singur JavaSourceContext admis în controlul na
 | DOC-SUMMARY / DOC-COMMENT | Marcajele vizibile și echilibrate furnizează etichetele secțiunilor | Închide comentariile și etichetează fiecare detaliu colapsat |
 | DOC-TABLE-SHAPE | Antetul, separatorul și corpul au coloane corespondente | Repară rândul; păstrează barele escape și din cod inline |
 
-[Bunele practici](BestPractices.md) dețin standardul concis de redactare pentru
+[Bunele practici](../architecture/BestPractices.md) dețin standardul concis de redactare pentru
 documentație și teste. Controlul tehnologiilor citește Markdown operativ: comentariile,
 exemplele în blocuri de cod și secțiunile fără legătură nu pot furniza un rând lipsă.
 Rolurile trimit spre declarații selectate, inclusiv dependențele pentru configurare și verificarea HTML.
@@ -97,7 +97,7 @@ inclusiv în README-urile modulelor. Comentariile Mermaid și etichetele între
 ghilimele nu furnizează relații; muchiile repetate sau nodurile izolate nu umflă fluxul.
 Wrapper-ele Maven și prompturile shell respectă aceeași cerință a rețetelor colapsate.
 
-Testul local al granițelor sursei verifică fișierul, linia și remedierea raportate pentru lipsa unei linii goale. Suita fixată a producătorului acoperă spațiile, comentariile, adnotările și formele declarațiilor Java. Consultă [controalele locale](../atf-governance/src/test/java/com/atf/governance/ProjectGovernanceTest.java) și [calificarea bibliotecii](ATF_Governance_Library.md).
+Testul local al granițelor sursei verifică fișierul, linia și remedierea raportate pentru lipsa unei linii goale. Suita fixată a producătorului acoperă spațiile, comentariile, adnotările și formele declarațiilor Java. Consultă [controalele locale](../../atf-governance/src/test/java/com/atf/governance/ProjectGovernanceTest.java) și [calificarea bibliotecii](ATF_Governance_Library.md).
 
 Bugetele declarate de dimensiune păstrează responsabilitățile mici. Java 21 și
 Jupiter rămân baza selectată.
@@ -148,11 +148,11 @@ Elimină rândul după acceptanță; nu păstra rânduri CLOSED.
 Notele aparțin dovezilor de revizie citate; cercetarea comparativă rămâne în afara listei active. Practicile
 stabile aparțin acestui ghid. Doar HTML-ul Extent acceptat aparține artefactelor. Păstrează recipisele de execuție și guvernanță într-un director extern explicit de dovezi, în afara feedback-ului.
 
-Politici pure pentru surse: [inventarul de intrări](../atf-governance/src/main/java/com/atf/governance/evidence/EvidenceInputRules.java)
-și [paritatea edițiilor](../atf-governance/src/main/java/com/atf/governance/TranslationRules.java).
+Politici pure pentru surse: [inventarul de intrări](../../atf-governance/src/main/java/com/atf/governance/evidence/EvidenceInputRules.java)
+și [paritatea edițiilor](../../atf-governance/src/main/java/com/atf/governance/TranslationRules.java).
 
-[Ancorele locale](../atf-governance/src/main/java/com/atf/governance/DocumentationRules.java)
-și [verificarea comună cu profilul local de feedback](../atf-governance/src/main/java/com/atf/governance/GovernanceProfiles.java)
+[Ancorele locale](../../atf-governance/src/main/java/com/atf/governance/DocumentationRules.java)
+și [verificarea comună cu profilul local de feedback](../../atf-governance/src/main/java/com/atf/governance/GovernanceProfiles.java)
 completează verificările documentelor, fără a adăuga scenarii în browser.
 
 ## Limitele traducerii și ale verificării limbii
@@ -166,7 +166,7 @@ Revizuiește explicația completă față de codul live, inclusiv diagramele și
 dovezilor. Scannerul sursei verifică și comentariile în engleză în afara literalelor de date.
 
 <details>
-<summary>Verificări ale responsabilului și auditul efectiv al documentelor pereche</summary>
+<summary><strong>Verificări ale responsabilului și auditul efectiv al documentelor pereche</strong></summary>
 
 ```powershell
 mvn -B -ntp -pl atf-governance -am verify
@@ -191,15 +191,15 @@ Folosește rădăcinile existente ale celor două ediții. Auditul respinge căi
 | RAG-HTML / REPORT-VALUES | Celule originale și responsabilitatea checkpoint-ului | Restaurează dovezile așteptat/observat și PNG-ul sursă |
 | RAG-RETENTION | Un singur lot final release-uri verificate | Verifică noii candidați înaintea curățării; păstrează eșecurile separat |
 
-Dovezile istorice se verifică față de blob-urile Git fixate, fără să fie declarate acceptanță curentă. [Procesul RAG](RAG.md) cere separat revizie semantică și vizuală. Revizia vizuală deschide detaliile tuturor selectorilor lungi și respinge tăierea orizontală după deschidere.
+Dovezile istorice se verifică față de blob-urile Git fixate, fără să fie declarate acceptanță curentă. [Procesul RAG](../RAG.md) cere separat revizie semantică și vizuală. Revizia vizuală deschide detaliile tuturor selectorilor lungi și respinge tăierea orizontală după deschidere.
 
-[Verificările explicațiilor diagramelor](../atf-governance/src/main/java/com/atf/governance/DocumentationRules.java) și [probele de încălcare și remediere](../atf-governance/src/test/java/com/atf/governance/documentation/DiagramSupportRulesTest.java) resping legendele împrumutate, paragrafele decorative, exemplele ascunse și elementele prea lungi. Constatările indică documentul, regula, remedierea și comanda de reverificare.
+[Verificările explicațiilor diagramelor](../../atf-governance/src/main/java/com/atf/governance/DocumentationRules.java) și [probele de încălcare și remediere](../../atf-governance/src/test/java/com/atf/governance/documentation/DiagramSupportRulesTest.java) resping legendele împrumutate, paragrafele decorative, exemplele ascunse și elementele prea lungi. Constatările indică documentul, regula, remedierea și comanda de reverificare.
 
 REPORT-HISTORICAL-BASELINE verifică intrările declarate față de obiectele Git fixate, inclusiv după mutarea căilor live. Nu rescrie dovezile capturate și nu transformă o execuție istorică în acceptanță curentă.
 
 ## Admiterea bibliotecii comune
 
-[Modulul de guvernanță](../atf-governance/README.md) păstrează politicile locale și identitățile Jupiter. Mecanica comună vine din perechea fixată; implementările parsării nu sunt copiate în consumator.
+[Modulul de guvernanță](../../atf-governance/README.md) păstrează politicile locale și identitățile Jupiter. Mecanica comună vine din perechea fixată; implementările parsării nu sunt copiate în consumator.
 
 - `GOV-ROOT` / `GOV-INVENTORY-EMPTY` / `GOV-SCOPE` refuză domeniul obligatoriu gol, lipsă sau necanonic.
 - `GOV-COVERAGE-MISSING` refuză regulile comune obligatorii care nu au fost executate.

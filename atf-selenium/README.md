@@ -10,7 +10,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — responsabilitate și dovezi</summary>
+<summary><strong>Legendă — responsabilitate și dovezi</strong></summary>
 
 - Săgețile urmăresc achiziția WebDriver de la contractul neutru până la Chrome desktop.
 - Furnizorul deține serviciul driver, așteptările explicite și eliberarea resurselor.
@@ -19,7 +19,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Referințe — sursă și limita verificării</summary>
+<summary><strong>Referințe — sursă și limita verificării</strong></summary>
 
 [Implementare](src/main/java/com/atf/selenium/SeleniumProvider.java); [Verificare](src/test/java/com/atf/selenium/ProviderTest.java).
 
@@ -31,12 +31,12 @@ flowchart LR
 |---|---|
 | [Punct de intrare](src/main/java/com/atf/selenium/SeleniumProvider.java) | Deține pornirea WebDriver, așteptările explicite și eliberarea browser-ului |
 | src/test | Verificări private ale componentelor și controale negative |
-| [Arhitectură](../docs/Architecture.md) | Compoziția modulelor și ciclul de viață |
+| [Arhitectură](../docs/architecture/Architecture.md) | Compoziția modulelor și ciclul de viață |
 
 ## Verificare
 
 <details>
-<summary>Rulează responsabilul cu dependențele necesare din reactor</summary>
+<summary><strong>Rulează responsabilul cu dependențele necesare din reactor</strong></summary>
 
 ```powershell
 mvn -B -ntp -pl atf-selenium -am test

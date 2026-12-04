@@ -10,7 +10,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — responsabilitate și dovezi</summary>
+<summary><strong>Legendă — responsabilitate și dovezi</strong></summary>
 
 - O ramură deleagă operațiile către UiEngine; cealaltă publică evenimente neutre de audit.
 - Așteptările consumatorului rămân separate de acțiunile încheiate.
@@ -19,7 +19,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Referințe — sursă și limita verificării</summary>
+<summary><strong>Referințe — sursă și limita verificării</strong></summary>
 
 [Implementare](src/main/java/com/atf/ui/UiActions.java); [Verificare](src/test/java/com/atf/ui/UiContractTest.java).
 
@@ -37,7 +37,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — termen și eliberare</summary>
+<summary><strong>Legendă — termen și eliberare</strong></summary>
 
 - Același termen, calculat cu un ceas monoton, acoperă verificările, citirile și decizia de acceptare.
 - Expirarea înregistrează un singur eșec. O observație întârziată nu poate valida așteptarea.
@@ -46,7 +46,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Referințe — implementare și verificarea componentei</summary>
+<summary><strong>Referințe — implementare și verificarea componentei</strong></summary>
 
 [Implementarea așteptării](src/main/java/com/atf/ui/UiActions.java) · [Verificări de componentă](src/test/java/com/atf/ui/UiContractTest.java)
 
@@ -59,12 +59,12 @@ flowchart LR
 | [Punct de intrare](src/main/java/com/atf/ui/UiActions.java) | Observă starea prin contractul comun al motorului și publică dovezi neutre |
 | [Observare API din browser](src/main/java/com/atf/ui/api/BrowserApi.java) | Selectează schimburile capturate și păstrează cauza eșecului. [Probe de componentă](src/test/java/com/atf/ui/api/BrowserApiTest.java) |
 | src/test | Verificări private ale componentelor și controale negative |
-| [Arhitectură](../docs/Architecture.md) | Compoziția modulelor și ciclul de viață |
+| [Arhitectură](../docs/architecture/Architecture.md) | Compoziția modulelor și ciclul de viață |
 
 ## Verificare
 
 <details>
-<summary>Rulează responsabilul cu dependențele necesare din reactor</summary>
+<summary><strong>Rulează responsabilul cu dependențele necesare din reactor</strong></summary>
 
 ```powershell
 mvn -B -ntp -pl atf-ui -am test

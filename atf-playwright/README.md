@@ -10,7 +10,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — responsabilitate și dovezi</summary>
+<summary><strong>Legendă — responsabilitate și dovezi</strong></summary>
 
 - Săgețile urmăresc achiziția prin furnizor și SDK până la Chromium desktop pregătit.
 - Furnizorul deține runtime-ul, browser-ul, contextul, pagina și eliberarea lor.
@@ -19,7 +19,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Referințe — sursă și limita verificării</summary>
+<summary><strong>Referințe — sursă și limita verificării</strong></summary>
 
 [Implementare](src/main/java/com/atf/playwright/PlaywrightProvider.java); [Verificare](src/test/java/com/atf/playwright/ProviderTest.java).
 
@@ -31,12 +31,12 @@ flowchart LR
 |---|---|
 | [Punct de intrare](src/main/java/com/atf/playwright/PlaywrightProvider.java) | Deține runtime-ul Playwright, browser-ul, contextul, pagina și curățarea lor |
 | src/test | Verificări private ale componentelor și controale negative |
-| [Arhitectură](../docs/Architecture.md) | Compoziția modulelor și ciclul de viață |
+| [Arhitectură](../docs/architecture/Architecture.md) | Compoziția modulelor și ciclul de viață |
 
 ## Verificare
 
 <details>
-<summary>Rulează responsabilul cu dependențele necesare din reactor</summary>
+<summary><strong>Rulează responsabilul cu dependențele necesare din reactor</strong></summary>
 
 ```powershell
 mvn -B -ntp -pl atf-playwright -am test
@@ -63,10 +63,10 @@ O citire DOM invalidată de navigare întoarce o observație absentă o singură
 
 SDK-ul și Chromium instalat trebuie să aparțină aceleiași versiuni selectate.
 Păstrează runtime-ul Node ales de SDK; folosește un executabil explicit doar
-conform [configurației](../docs/Configuration.md).
+conform [configurației](../docs/architecture/Configuration.md).
 
 <details>
-<summary>Pregătire o singură dată — artefacte locale și Chromium</summary>
+<summary><strong>Pregătire o singură dată — artefacte locale și Chromium</strong></summary>
 
 Prima comandă pregătește dependențele fără să execute teste; nu este o calificare.
 A doua instalează browser-ul deținut de SDK. Execută din rădăcina reactorului.

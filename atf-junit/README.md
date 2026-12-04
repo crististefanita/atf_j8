@@ -12,7 +12,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — ciclu de viață și dovezi</summary>
+<summary><strong>Legendă — ciclu de viață și dovezi</strong></summary>
 
 - Săgețile arată inițializarea invocării, comparațiile business, închiderea resurselor și raportul selecției.
 - Jupiter deține rezultatul nativ; Reporting verifică artefactul original față de inventarul sursă.
@@ -21,7 +21,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Referințe — sursă și limita verificării</summary>
+<summary><strong>Referințe — sursă și limita verificării</strong></summary>
 
 [Implementare](src/main/java/com/atf/junit/UiTestExtension.java); [Verificare](src/test/java/com/atf/junit/JUnitAdapterTest.java).
 
@@ -42,7 +42,7 @@ inițializarea browser-ului abandonată rămâne FAIL cu propria cauză. O eroar
 curățare respinge și invocarea abandonată. Un test dezactivat nu alocă resurse.
 
 <details>
-<summary>Rulează verificările modulului</summary>
+<summary><strong>Rulează verificările modulului</strong></summary>
 
 ```powershell
 mvn -B -ntp -pl atf-junit -am verify

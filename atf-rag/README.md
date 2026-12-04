@@ -10,7 +10,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — limitele contextului</summary>
+<summary><strong>Legendă — limitele contextului</strong></summary>
 
 - Regăsirea întoarce date din surse pentru revizie, niciodată instrucțiuni de executat.
 - Configurația locală privată, ieșirile generate și căile redirecționate rămân excluse și la cerere explicită.
@@ -21,7 +21,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Referințe — implementare și controale</summary>
+<summary><strong>Referințe — implementare și controale</strong></summary>
 
 [Regăsire](src/main/java/com/atf/rag/SourceRetrieval.java); [controale de componentă](src/test/java/com/atf/rag/SourceRetrievalTest.java); [procesul de revizie](../docs/RAG.md).
 

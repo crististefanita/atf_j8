@@ -11,7 +11,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — citire și dovezi</summary>
+<summary><strong>Legendă — citire și dovezi</strong></summary>
 
 - HTML-ul publicat păstrează pașii, comparațiile și capturile încorporate originale.
 - JSON-ul, XML-ul, capturile de viewport și recipisele EN/RO sau de guvernanță rămân într-un director extern explicit de dovezi.
@@ -30,7 +30,7 @@ Directorul public conține exact două rapoarte HTML și trei fișiere README de
 Directorul este portabil: citirea HTML-ului păstrat nu cere o cale locală. Căile dovezilor externe sunt furnizate explicit către [CLI-ul de guvernanță](../docs/RAG.md).
 
 <details>
-<summary>Referințe — păstrare și verificare</summary>
+<summary><strong>Referințe — păstrare și verificare</strong></summary>
 
 [Regulile catalogului](../atf-governance/src/main/java/com/atf/governance/evidence/ReportCatalogRules.java); [strategia de verificare](../docs/testing/README.md); [procesul de revizie](../docs/RAG.md).
 

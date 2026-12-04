@@ -17,7 +17,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — selecție și dovezi</summary>
+<summary><strong>Legendă — selecție și dovezi</strong></summary>
 
 - Selecția furnizorului schimbă mecanica browser-ului, păstrând aceeași metodă și aceleași valori așteptate.
 - Scenariile UI-only dețin dovezi UI; scenariile UI+API corelează schimburile pasive din acel browser.
@@ -26,7 +26,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Referințe — selecție și ciclu de viață</summary>
+<summary><strong>Referințe — selecție și ciclu de viață</strong></summary>
 
 [Selecția aplicației](../../atf-governance/contracts/shop/evidence-contract.json); [Controale native ale ciclului de viață](../../atf-junit/src/test/java/com/atf/junit/JUnitAdapterTest.java); [Contractul scenariilor](../PracticeShop.md).
 
@@ -71,7 +71,7 @@ Fiecare operație expusă prin `UiEngine` are un singur rând de dovezi. Aceeaș
 | `description`, `close` — [port neutru](../../atf-ui/src/main/java/com/atf/ui/UiEngine.java) | Controalele cu browser local verifică descrierea și închiderea repetată. [Controalele furnizorului](../../atf-selenium/src/test/java/com/atf/selenium/ProviderTest.java) verifică politica de transport. [Controalele Jupiter](../../atf-junit/src/test/java/com/atf/junit/JUnitAdapterTest.java) verifică păstrarea cauzei | [Catalogul](../../atf-shop/src/test/java/com/atf/shop/ui/CatalogUiIT.java) și [fiecare invocare selectată](../../atf-governance/contracts/shop/evidence-contract.json) înregistrează motorul și durata eliberării | Resursele furnizorilor și ciclul de viață Jupiter |
 
 <details>
-<summary>Rețetă de execuție — componente locale cu browser, selectate explicit</summary>
+<summary><strong>Rețetă de execuție — componente locale cu browser, selectate explicit</strong></summary>
 
 Pregătește cache-ul de browser potrivit SDK-ului Playwright și indică-l prin `PLAYWRIGHT_BROWSERS_PATH`. Setează `ATF_CHROME_BINARY` și `ATF_CHROMEDRIVER_BINARY` la executabilele Selenium pregătite și compatibile; comanda transmite aceste variabile ale rețetei prin proprietățile publice ale binarelor.
 
@@ -105,9 +105,9 @@ Rezultatele curente ale framework-ului și execuțiile istorice au locuri distin
 [catalogul artefactelor](../../artifacts/README.md).
 
 <details>
-<summary>Rețete de execuție — selecția implicită și motoarele existente</summary>
+<summary><strong>Rețete de execuție — selecția implicită și motoarele existente</strong></summary>
 
-Execută din rădăcina reactorului după respectarea [configurației](../Configuration.md)
+Execută din rădăcina reactorului după respectarea [configurației](../architecture/Configuration.md)
 și a [cerințelor contului](../PracticeShop.md).
 
 ```powershell
@@ -144,7 +144,7 @@ nu doar numărul de teste. Memoria procesului JVM nativ este separată de browse
 inițializarea, comparațiile și eliberarea au dovezi și costuri distincte.
 
 [Pregătirea furnizorului](../../atf-playwright/README.md#browser-preparation) deține
-instalarea Chromium; [bunele practici](../BestPractices.md) dețin redactarea testelor.
+instalarea Chromium; [bunele practici](../architecture/BestPractices.md) dețin redactarea testelor.
 
 [Interpretarea rezultatelor](Results.md) explică citirea rezultatelor și dovezilor originale.
 

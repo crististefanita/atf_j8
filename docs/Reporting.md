@@ -16,7 +16,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — responsabilități independente ale dovezilor</summary>
+<summary><strong>Legendă — responsabilități independente ale dovezilor</strong></summary>
 
 - Săgețile leagă evenimentele scrise în sursă de dovezile checkpoint-ului și de verdictul explicit.
 - GIVEN stabilește contextul; WHEN înregistrează mecanica; THEN deține comparațiile așteptat/observat.
@@ -25,7 +25,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Referințe — sursă și limita reviziei</summary>
+<summary><strong>Referințe — sursă și limita reviziei</strong></summary>
 
 [Maparea evenimentelor](../atf-reporting/src/main/java/com/atf/reporting/ReportCase.java); [Dovada componentei](../atf-reporting/src/test/java/com/atf/reporting/ReportAdapterTest.java).
 
@@ -93,11 +93,11 @@ Controalele de componentă inspectează DOM-ul original, resping verdictele alte
 și verifică numărul acțiunilor și starea colapsată. Auditul în browser verifică și
 interacțiunea, așezarea și independența față de resurse externe.
 
-Vezi [strategia de testare](testing/README.md), [arhitectura](Architecture.md) și
+Vezi [strategia de testare](testing/README.md), [arhitectura](architecture/Architecture.md) și
 [catalogul rapoartelor](../artifacts/README.md) pentru selecție și dovezi.
 
 <details>
-<summary>Revizia randării și limita renderer-ului partajat</summary>
+<summary><strong>Revizia randării și limita renderer-ului partajat</strong></summary>
 
 Folosește inspectorul separat `atf-debug-ui` prin loopback doar în citire și
 deschide URL-ul HTTP afișat în TAB MCP. Browser-ul Windows nu face parte din

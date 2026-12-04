@@ -12,7 +12,7 @@ flowchart LR
 ```
 
 <details>
-<summary>Legendă — sens și limite</summary>
+<summary><strong>Legendă — sens și limite</strong></summary>
 
 - O acțiune arată ce s-a întâmplat; o comparație decide dacă așteptarea a fost satisfăcută.
 - Dovezile exclusiv UI susțin o afirmație despre UI. Dovezile API pasive adaugă schimburi corelate fără repetarea mutațiilor.
@@ -22,7 +22,7 @@ flowchart LR
 </details>
 
 <details>
-<summary>Referințe — responsabilitatea rezultatului</summary>
+<summary><strong>Referințe — responsabilitatea rezultatului</strong></summary>
 
 [Strategie](README.md); [contractul raportării](../Reporting.md); [ciclul de viață nativ](../../atf-junit/README.md); [originale acceptate](../../artifacts/README.md).
 
