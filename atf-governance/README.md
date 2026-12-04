@@ -53,7 +53,9 @@ The [library guide](../docs/ATF_Governance_Library.md) explains the pinned publi
 
 Keep the smallest local test that proves each policy uses the published rule and reports an actionable finding. The producer qualifies generic parser and validation cases. The [transfer inventory](src/test/resources/governance/producer-owned-tests.tsv) records where those cases now run.
 
-The library admits each required Java source set and parses the inventory in one batch. The project tests reject missing, empty or redirected source sets. The Shop alignment test reads executable declarations and verifies the contracted entry points, business titles and engine-neutral source.
+`MavenSourceOwnership` admits required Java source sets and rejects files outside them. The project sets module order and excluded directories. The local check parses the admitted inventory in one batch.
+
+The Shop alignment test reads executable declarations and verifies the contracted entry points, business titles and engine-neutral source.
 
 The documentation check, paired-edition audit and receipt validation share one Markdown inventory. Current evidence validates the required source owners, and historical verification uses the inputs recorded at capture.
 

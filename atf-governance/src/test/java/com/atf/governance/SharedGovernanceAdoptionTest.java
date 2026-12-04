@@ -26,6 +26,7 @@ import atf.governance.reports.NativeAnalyzerReports;
 import atf.governance.reports.NativeTestDocument;
 import atf.governance.reports.NativeTestReports;
 import atf.governance.reports.NativeXmlReports;
+import atf.governance.sources.MavenSourceOwnership;
 import atf.governance.sources.SourceInventory;
 import atf.governance.sources.SourceRoot;
 import com.atf.core.RunConfiguration;
@@ -63,7 +64,8 @@ public final class SharedGovernanceAdoptionTest {
         for (Class<?> mechanism : List.of(DocumentationLocalLinks.class, FeedbackTableRules.class,
                 TechnologyOverviewRules.class, TextIdentityRules.class, MarkdownCodeSpans.class,
                 CanonicalFiles.class, CohortRules.class, OrderedExecutionEvidence.class, SourceCitations.class,
-                SourceRoot.class, SourceInventory.class, JavaDeclarationSpacing.class, JavaSourceContext.class,
+                MavenSourceOwnership.class, SourceRoot.class, SourceInventory.class,
+                JavaDeclarationSpacing.class, JavaSourceContext.class,
                 JavaSourceRules.class, JavaTestDeclarations.class, JavaLayerRules.class, ReviewedTestMethods.class,
                 MavenProject.class,
                 LegacyImplementationRules.class, NativeAnalyzerReports.class, NativeTestReports.class, NativeTestDocument.class, NativeXmlReports.class))

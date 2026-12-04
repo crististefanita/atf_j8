@@ -12,7 +12,7 @@ The Governance Kit is consumed as a pinned JAR/POM with an explicit local profil
 | Inventory and native XML | Source owners, browser engine and report identity | [Evidence admission](../atf-governance/src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java) |
 | Publication identity | Loaded Governance Kit and Extent JAR/POM pairs | [Kit adoption](../atf-governance/src/test/java/com/atf/governance/SharedGovernanceAdoptionTest.java) · [Extent pair](../atf-governance/src/test/java/com/atf/governance/ProjectGovernanceTest.java) |
 
-The active publication is `atf.api:atf-governance-kit:1.0.0-g8` with neutral `atf.api:atf-core:1.0.0-c6`. Recorded historical evidence keeps its original versions and hashes.
+The active publication is `atf.api:atf-governance-kit:1.0.0-g9` with neutral `atf.api:atf-core:1.0.0-c6`. Recorded historical evidence keeps its original versions and hashes.
 
 ## Verification flow
 
@@ -77,6 +77,8 @@ The published pair includes shared documentation, Java and evidence rules. Its r
 
 - The [transfer inventory](../atf-governance/src/test/resources/governance/producer-owned-tests.tsv) links each retired consumer test to its qualified producer case.
 - The [adoption test](../atf-governance/src/test/java/com/atf/governance/SharedGovernanceAdoptionTest.java) checks the source seal, the producer cases, the loaded JAR and local discovery.
+
+- `MavenSourceOwnership` checks conventional Java source roots in the modules declared directly in the Maven reactor. The local test keeps module order, package paths and SDK boundaries. [Source ownership check](../atf-governance/src/test/java/com/atf/governance/ProjectGovernanceTest.java)
 
 - The producer covers declaration forms, comments and annotation formatting. [Producer spacing tests](https://github.com/crististefanita/atf_j0/blob/351f868a1e9012f9b95937858230c6f24c259209/atf-governance-kit/src/test/java/atf/governance/jvm/JavaDeclarationSpacingTest.java)
 - The consumer checks the selected blank-line policy, file and line diagnostics, and a repaired input. [Consumer spacing tests](../atf-governance/src/test/java/com/atf/governance/JavaSeparationRulesTest.java)
