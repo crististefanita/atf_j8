@@ -43,6 +43,8 @@ flowchart LR
 - [Ghidul de integrare](../lib/README.Governance.md) separă mecanismele comune de responsabilitățile locale.
 - [Cititorul nativ comun](https://github.com/crististefanita/atf_j0/blob/351f868a1e9012f9b95937858230c6f24c259209/atf-governance-kit/src/main/java/atf/governance/reports/NativeTestReports.java) reconciliază identitățile, totalurile și rezultatele Surefire.
 - [Exemplul de integrare la consumator](https://github.com/crististefanita/atf_j1/blob/5e9b60b6ca303a7b551886e68de8d2816608954b/atf-tests/src/test/java/atf/api/tests/governance/library/GovernanceLibraryAdoptionTest.java#L32) verifică o regulă comună pe o intrare invalidă și pe corecția ei.
+- [Registrul de referință al schimbărilor de teste](https://github.com/crististefanita/atf_j1/blob/main/docs/governance/ATF_Test_Changes_Baseline.md) leagă feedbackul, căile Git exacte și dovada nativă. `GOV-010` la producător și acțiunea locală de adoptare urmăresc lucrările necesare pentru reutilizarea acestui model. [Feedbackul producătorului](https://github.com/crististefanita/atf_j0/blob/main/docs/feedback/ATF_Governance_Library_Feedback.md) · [Feedbackul local](feedback/README.md)
+- [Cazurile de dovezi ale producătorului](https://github.com/crististefanita/atf_j0/blob/1b69c44033ad642e1c1a554c6c121e2d8135be9f/atf-governance-kit/src/test/java/atf/governance/evidence/EvidenceChecksTest.java) acoperă fișierele fixate în Git și inventarele exacte ale catalogului.
 - [Testul local de admitere](../atf-governance/src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java) aplică modelul rapoartelor native și verificării motorului.
 
 </details>
