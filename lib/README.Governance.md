@@ -23,16 +23,16 @@ Governance Kit oferă o singură implementare pentru verificările portabile de 
 | Domeniu | Dovadă actuală |
 |---|---|
 | Pereche selectată | [JAR g12](atf-governance-kit-1.0.0-g12.jar) · [POM g12](atf-governance-kit-1.0.0-g12.pom) |
-| Calificare nativă a producătorului | 169 teste; 0 eșecuri/erori/omise |
+| Calificare nativă a producătorului | 178 teste; 0 eșecuri/erori/omise |
 | Acceptanța consumatorului | Wrapper-e, profil și oracole originale rulate separat |
 
 <details>
 <summary><strong>Identitate — hash-uri și sigiliul surselor</strong></summary>
 
 ```text
-JAR SHA-256: c650e98e718e6f1cc2990a2935695007ab93d2c7f565a6b44e4a8fb1257231b4
-POM SHA-256: d87e631ec42247dd2dd0f6c36a2a1ae71ec7303692eb8fcda44998ad25bff171
-Source seal: 49d631d909f93dabfd7e97ad02695d2399295562ab9bfda631dc5181dde289fe
+JAR SHA-256: aa42f1a3506499cd3993b8e153033f3c786fec8b86419b22ccd150bb4688052b
+POM SHA-256: a1c625a189e129f4b260965aeab5bdaf4b5aa4f9008636875c49ad52f63465e4
+Source seal: 14ff9800322a60dce9584bda6e98e3091ae5ccde25be79379cba255e21e71741
 ```
 
 </details>
