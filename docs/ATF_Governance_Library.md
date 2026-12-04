@@ -81,7 +81,7 @@ Perechea publicată include reguli comune pentru documentație, Java și dovezi.
 - `MavenSourceOwnership` verifică rădăcinile Java convenționale din modulele declarate direct în reactorul Maven. Testul local păstrează ordinea modulelor, directorul fiecărui pachet și limitele SDK. [Controlul surselor](../atf-governance/src/test/java/com/atf/governance/ProjectGovernanceTest.java)
 
 - Producătorul acoperă formele declarațiilor, comentariile și formatarea adnotărilor. [Testele producătorului](https://github.com/crististefanita/atf_j0/blob/351f868a1e9012f9b95937858230c6f24c259209/atf-governance-kit/src/test/java/atf/governance/jvm/JavaDeclarationSpacingTest.java)
-- Consumatorul verifică politica de separare prin linii goale, diagnosticul cu fișier și linie și o intrare remediată. [Testele consumatorului](../atf-governance/src/test/java/com/atf/governance/JavaSeparationRulesTest.java)
+- Consumatorul verifică separarea prin linii goale, diagnosticul cu fișier și linie și o intrare remediată în testul granițelor de sursă. [Controalele consumatorului](../atf-governance/src/test/java/com/atf/governance/ProjectGovernanceTest.java)
 
 Rulează adaptoarele JUnit locale pentru calificarea versiunii curente. Dovezile istorice își păstrează domeniul, intrările și hash-urile originale.
 

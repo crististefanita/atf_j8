@@ -53,6 +53,8 @@ Autoverificarea raportului rămâne în atf-reporting deoarece ReportRun o apele
 
 Pentru fiecare politică, păstrează proba locală minimă care verifică regula publicată și indică o remediere concretă. Producătorul califică situațiile generice de parsare și validare. [Inventarul de transfer](src/test/resources/governance/producer-owned-tests.tsv) arată unde rulează aceste cazuri.
 
+Testul de adoptare verifică diagnosticul local pentru un antet de tabel gol. Testul granițelor de sursă verifică fișierul, linia și remedierea pentru lipsa unei linii goale. Producătorul acoperă sintaxa tabelelor, legendele decorative și spațierea declarațiilor.
+
 `MavenSourceOwnership` admite seturile obligatorii de surse Java și respinge fișierele din afara lor. Proiectul stabilește ordinea modulelor și directoarele excluse. Controlul local analizează inventarul admis într-un singur lot.
 
 Testul de aliniere Shop citește declarațiile executabile și verifică punctele de intrare contractate, titlurile de business și sursa comună celor două motoare.

@@ -97,7 +97,7 @@ inclusiv în README-urile modulelor. Comentariile Mermaid și etichetele între
 ghilimele nu furnizează relații; muchiile repetate sau nodurile izolate nu umflă fluxul.
 Wrapper-ele Maven și prompturile shell respectă aceeași cerință a rețetelor colapsate.
 
-Testele locale de separare verifică liniile fizice goale, poziția în sursă și remedierea indicată de proiect. Suita fixată a producătorului acoperă comentariile, adnotările și formele declarațiilor Java. Consultă [controalele locale](../atf-governance/src/test/java/com/atf/governance/JavaSeparationRulesTest.java) și [calificarea bibliotecii](ATF_Governance_Library.md).
+Testul local al granițelor sursei verifică fișierul, linia și remedierea raportate pentru lipsa unei linii goale. Suita fixată a producătorului acoperă spațiile, comentariile, adnotările și formele declarațiilor Java. Consultă [controalele locale](../atf-governance/src/test/java/com/atf/governance/ProjectGovernanceTest.java) și [calificarea bibliotecii](ATF_Governance_Library.md).
 
 Bugetele declarate de dimensiune păstrează responsabilitățile mici. Java 21 și
 Jupiter rămân baza selectată.
