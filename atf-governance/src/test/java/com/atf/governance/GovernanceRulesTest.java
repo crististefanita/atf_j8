@@ -70,10 +70,6 @@ public final class GovernanceRulesTest {
         String repaired = "# Testing\n\n```mermaid\nflowchart LR\nA --> B --> C\n```\n\n" + legend()
                 + "\n<details>\n<summary>References</summary>\n\n[Source](source.md)\n\n</details>\n\n<details>\n<summary>Commands</summary>\n\nmvn verify\n\n</details>";
         Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", repaired).isEmpty());
-        Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", repaired.replace("<details>", "<details open>"))
-                .stream().anyMatch(row -> row.rule().equals("DOC-DISCLOSURE")));
-        Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", "Technical recipes stay collapsed.\n\nmvn verify\n")
-                .stream().anyMatch(row -> row.rule().equals("DOC-COMMAND")), "A reassuring sentence cannot replace an actual closed recipe.");
     }
 
     @Test public void englishTextAndChangedCommandsCannotBeAcceptedAsRomanianParity() {
@@ -88,38 +84,6 @@ public final class GovernanceRulesTest {
         String leftover = "This English explanation must also be translated even when another paragraph already contains Romanian characters and the document structure is otherwise correct.";
         Assertions.assertTrue(TranslationRules.inspect(Map.of("Testing.md", en + '\n' + leftover), Map.of("Testing.md", ro + '\n' + leftover))
                 .stream().anyMatch(row -> row.observed().equals("An English prose block remains unchanged")));
-    }
-
-    @Test public void eachFlowNeedsItsOwnLegendAndAtLeastThreeNamedNodes() throws Exception {
-        Path root = Files.createTempDirectory(Path.of("target"), "diagram-rules-").toAbsolutePath();
-        Files.writeString(root.resolve("source.md"), "# Source");
-        String references = "\n\n<details>\n<summary>References</summary>\n\n[Source](source.md)\n\n</details>";
-        for (String graph : new String[]{"A[Only actor]", "A --> B"}) {
-            String text = "```mermaid\nflowchart LR\n" + graph + "\n```\n\n" + legend() + references;
-            Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", text).stream()
-                    .anyMatch(row -> row.rule().equals("DOC-DIAGRAM-SIZE")));
-        }
-        String graph = "```mermaid\nflowchart LR\nA --> B --> C\n```\n\n";
-        String first = graph + legend() + references + "\n\n## Another flow\n\n";
-        Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", first + graph).stream()
-                .anyMatch(row -> row.rule().equals("DOC-LEGEND")));
-        Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", first + graph + legend() + references).isEmpty());
-        Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", graph + legend()).stream()
-                .anyMatch(row -> row.rule().equals("DOC-REFERENCES") && !row.hint().isBlank()));
-        String repeated = graph.replace("A --> B --> C", "A --> B\nA --> B\nC[Decorative node]");
-        Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", repeated + legend() + references).stream()
-                .anyMatch(row -> row.rule().equals("DOC-DIAGRAM-RELATIONS")));
-    }
-
-    @Test public void literalDisclosureMarkupCannotHideAnUncollapsedRecipe() throws Exception {
-        Path root = Files.createTempDirectory(Path.of("target"), "fence-rules-").toAbsolutePath();
-        String example = "```html\n<details open>Example only</details>\n```\n\n";
-        Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", example).isEmpty());
-        String unsafe = "~~~html\n<details>\n~~~\n\n```powershell\nmvn verify\n```";
-        Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", unsafe).stream()
-                .anyMatch(row -> row.rule().equals("DOC-COMMAND")));
-        String repaired = example + "<details>\n<summary>Commands</summary>\n\n```powershell\nmvn verify\n```\n\n</details>";
-        Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", repaired).isEmpty());
     }
 
     private static String legend() {

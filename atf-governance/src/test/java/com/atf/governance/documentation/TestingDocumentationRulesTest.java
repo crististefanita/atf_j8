@@ -17,14 +17,17 @@ import org.junit.jupiter.api.Test;
 public final class TestingDocumentationRulesTest {
     @Test public void actualTestingGuidesKeepOneOwnerAndExplainResultsRatherThanRunCounts() throws Exception {
         var root = com.atf.core.RunConfiguration.findRoot(); var documents = new HashMap<String,String>();
-        for (String path : new String[]{"README.md", "docs/README.md", "docs/testing/README.md", "docs/testing/Results.md", "docs/Testing.md"})
+        for (String path : new String[]{"README.md", "docs/README.md", "docs/testing/README.md", "docs/testing/Results.md", "docs/testing/ATF_TestingGuide.md", "docs/Testing.md"})
             if (java.nio.file.Files.isRegularFile(root.resolve(path))) documents.put(path, java.nio.file.Files.readString(root.resolve(path)));
         Assertions.assertTrue(TestingDocumentationRules.inspect(documents).isEmpty(), TestingDocumentationRules.inspect(documents).toString());
+        Assertions.assertFalse(Files.exists(root.resolve("docs/testing/ATF_TestingGuide.html")),
+                "DOC-TESTING-OWNER: Repair hint: keep the guide in Markdown and use HTML for Extent evidence.");
     }
 
     @Test public void missingProofRoutesAndAnUnstableCountAreRejectedThenRepaired() {
         var valid = new HashMap<>(Map.of("README.md", "[Strategy](docs/testing/README.md)", "docs/README.md", "[Strategy](testing/README.md)",
-                "docs/testing/README.md", "Playwright Selenium UI_ONLY UI_API [Outcomes](Results.md)",
+                "docs/testing/README.md", "Playwright Selenium UI_ONLY UI_API [Guide](ATF_TestingGuide.md) [Outcomes](Results.md)",
+                "docs/testing/ATF_TestingGuide.md", "# Testing guide",
                 "docs/testing/Results.md", "PASS FAIL SKIP Extent GIVEN WHEN THEN RESULT"));
         Assertions.assertTrue(TestingDocumentationRules.inspect(valid).isEmpty());
         for (String hidden : java.util.List.of("<!-- [Strategy](docs/testing/README.md) -->",

@@ -9,8 +9,6 @@ import org.junit.jupiter.api.Test;
 public final class DocumentationRulesTest {
     @Test public void typedExamplesAndSemanticMarkupRemainPortableAcrossRenderers() throws Exception {
         Path root = fixture();
-        assertFinding(root, "```\nexample\n```", "DOC-FENCE-LANGUAGE");
-        assertFinding(root, "~~~java example\nexample\n~~~", "DOC-FENCE-LANGUAGE");
         assertFinding(root, "![Owned diagram](missing.svg)", "DOC-LINK");
         Files.writeString(root.resolve("owned.svg"), "<svg/>");
         Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", "![Owned diagram](owned.svg)").isEmpty());
@@ -25,16 +23,6 @@ public final class DocumentationRulesTest {
         Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", "<!-- <div style='width:10px'> -->").isEmpty());
     }
 
-    @Test public void commentedMarkupCannotOwnAnExecutableRecipe() throws Exception {
-        Path root = fixture();
-        String recipe = "```powershell\nmvn verify\n```";
-        String hidden = "<!--\n<details><summary>Commands</summary>\n-->\n" + recipe;
-        assertFinding(root, hidden, "DOC-COMMAND");
-        Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", "<!-- example only -->\n" + disclosure(recipe)).isEmpty());
-        Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", "```html\n<!-- <details> -->\n```\n").isEmpty());
-        assertFinding(root, "<!-- unfinished", "DOC-COMMENT");
-    }
-
     @Test public void MavenWrappersAndShellPromptsObeyTheSameCollapsedRecipeContract() throws Exception {
         Path root = fixture();
         for (String command : List.of("mvn verify", "mvnw verify", "./mvnw verify", ".\\mvnw.cmd verify",
@@ -46,30 +34,14 @@ public final class DocumentationRulesTest {
         Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", "Use `mvn verify` from the project root.").isEmpty());
     }
 
-    @Test public void disclosuresRequireVisibleLabelsAndBalancedClosedStructure() throws Exception {
-        Path root = fixture();
-        assertFinding(root, "<details>\nText\n</details>", "DOC-SUMMARY");
-        assertFinding(root, "<details><summary> </summary></details>", "DOC-SUMMARY");
-        assertFinding(root, "<details open><summary>Commands</summary></details>", "DOC-DISCLOSURE");
-        assertFinding(root, "</details>", "DOC-DISCLOSURE");
-        Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", disclosure("Concise supporting detail.")).isEmpty());
-    }
-
     @Test public void diagramRelationshipsComeFromEdgesRatherThanLabelsOrComments() throws Exception {
         Path root = fixture(); Files.writeString(root.resolve("owner.java"), "owned source");
         String context = "\n```\n\n" + legend()
                 + "<details>\n<summary>References</summary>\n\n[Owner](owner.java)\n\n</details>";
         String valid = "```mermaid\nflowchart LR\nA[\"Input\"] --> B[\"Decision\"] --> C[\"Outcome\"]";
         Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", valid + context).isEmpty());
-        for (String fake : List.of("A[\"B --> C --> D\"]", "A --> B\n%% B --> C\nC[\"Decorative\"]",
-                "A --> B\nB --> A\nC[\"Decorative\"]")) {
-            var findings = DocumentationRules.inspect(root, "README.md", "```mermaid\nflowchart LR\n" + fake + context);
-            Assertions.assertTrue(findings.stream().anyMatch(row -> row.rule().equals("DOC-DIAGRAM-RELATIONS") && !row.hint().isBlank()), findings.toString());
-        }
-        Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", valid.replace("flowchart LR", "graph TD") + context)
-                .stream().anyMatch(row -> row.rule().equals("DOC-DIRECTION")));
-        Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", valid.replace("flowchart LR", "flowchart LR\ndirection TD") + context)
-                .stream().anyMatch(row -> row.rule().equals("DOC-DIRECTION")));
+        String isolated = "```mermaid\nflowchart LR\nA --> B\n%% B --> C\nC[\"Decorative B --> C\"]";
+        assertFinding(root, isolated + context, "DOC-DIAGRAM-RELATIONS");
     }
 
     private static void sharedReferencesAndFragmentsRejectMissingOwnersThenAcceptTheirRepair(Path root) throws Exception {

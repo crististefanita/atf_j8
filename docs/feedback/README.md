@@ -10,7 +10,7 @@ Route reusable checks through the [library contract](../governance/ATF_Governanc
 |---|---|---|---|
 | F-079 | P1 | [Governance](../governance/Governance.md) | Adopt the shared test-change gate with a local register. Verify an exact Git base, protected path and native proof on a real refusal and repair |
 | F-078 | P2 | [Governance](../governance/Governance.md) | Use the [report reconciler](../../atf-reporting/src/main/java/com/atf/reporting/ReportEvidenceReview.java) for each selected Shop case. Reject missing comparisons even when its header and outcome pass |
-| F-080 | P2 | [Governance](../governance/Governance.md) | Review the remaining tests by responsibility. Transfer a generic fixture when a qualified producer case proves its behavior and the transfer inventory records the replacement |
+| F-080 | P2 | [Governance](../governance/Governance.md) | Review the remaining evidence history and run admission tests. Transfer a generic fixture only when a qualified producer case covers it |
 | F-069 | P3 | [Reporting](../../atf-reporting/README.md) | Match the original Extent reports to their saved execution evidence. Verify that Selenium report closure stays within 60 seconds. Route renderer defects to the library owner |
 | F-077 | P3 | [RAG](../../atf-rag/README.md) | Add a path-specific diagnostic for malformed UTF-8. A mixed-corpus check must preserve valid citations and reject malformed sources selected explicitly |
 
