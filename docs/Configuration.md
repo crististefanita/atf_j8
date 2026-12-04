@@ -32,6 +32,7 @@ selects that root explicitly when launching outside its hierarchy.
 | Selenium service startup and connection establishment | Captured UI timeout |
 | Normal UI observations | Captured UI timeout |
 | Selenium transport read, including session creation and quit | SDK read budget; independent of the action timeout |
+| Shop account preparation over HTTPS | 30 seconds per POST through response body reading |
 | Entire setup callback or OS process termination | No whole-callback deadline is claimed |
 
 Each validation captures a complete viewport PNG.
