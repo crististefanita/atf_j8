@@ -20,6 +20,9 @@ flowchart LR
     UI --> Core
     UI --> API["atf-api"]
     API --> Core
+    Shop --> Contracts["atf-shop-contracts"]
+    Contracts --> API
+    Contracts --> Core
 ```
 
 <details>
@@ -110,6 +113,6 @@ Cardurile UI nu cer dovezi HTTP inventate.
 
 Ajutoarele de pagină ale aplicației depind doar de modulul UI neutru. Compoziția JUnit și ambii furnizori de browser sunt dependențe de test ale modulului aplicației; fiecare furnizor și adaptorul de raportare își păstrează propriile verificări de componentă.
 
-Etapele Shop dețin rutele aplicației și valorile independente. Furnizorii observă traficul aceluiași browser printr-un jurnal neutru; nu repetă mutațiile. RAG regăsește contextul citat din surse; guvernanța verifică dovezile de execuție. Niciunul nu este o dependență de execuție a testelor aplicației.
+Etapele Shop compun operațiile aplicației cu [valorile așteptate și regulile API](../atf-shop-contracts/README.md). Furnizorii observă traficul browserului prin jurnalul neutru. RAG și guvernanța verifică dovezile separat de execuție.
 
-Shop deține în același modul paginile reutilizabile și validarea din src/main, controalele de componentă și cele șase scenarii din src/test, iar contractul de revizie și toate controalele de guvernanță aparțin atf-governance/contracts/shop. JUnit și furnizorii sunt dependențe în scope test; pachetul reutilizabil nu exportă scenarii executabile.
+Scenariile de aplicație și probele de compunere aparțin modulului Shop. Probele pentru regulile API și așteptările de comandă sunt lângă implementare, în biblioteca de contracte. Contractul de revizie aparține [guvernanței](../atf-governance/contracts/shop/README.md).

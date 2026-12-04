@@ -1,4 +1,4 @@
-package com.atf.shop.validation;
+package com.atf.shop.contracts;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;

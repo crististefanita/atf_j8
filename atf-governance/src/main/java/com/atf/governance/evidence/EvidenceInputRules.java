@@ -2,7 +2,6 @@ package com.atf.governance.evidence;
 
 import com.atf.governance.BoundaryRules;
 import java.nio.file.Path;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -23,9 +22,7 @@ public final class EvidenceInputRules {
         }
         var paths = new TreeSet<>(List.of("pom.xml", "config/atf.yaml", "config/atf.properties", "lib/library-provenance.json",
                 "lib/atf-reporting-" + version + ".jar", "lib/atf-reporting-" + version + ".pom"));
-        var modules = new ArrayList<>(List.of("atf-core", "atf-reporting"));
-        if (!scope.equals("reporting-component")) modules.addAll(List.of("atf-api", "atf-ui", "atf-junit", "atf-shop", "atf-" + scope));
-        for (String module : modules) {
+        for (String module : SourceOwnerProfile.selectedModules(scope)) {
             paths.add(module + "/pom.xml");
             collect(root, root.resolve(module + "/src/main"), paths);
         }

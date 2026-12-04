@@ -1,8 +1,8 @@
 # Practice Shop — scenarii și servicii ale aplicației
 
 Acest modul deține intenția aplicației de la selecția din catalog la confirmarea
-facturii. Paginile, etapele și așteptările independente reutilizabile stau împreună;
-cele șase metode JUnit existente aleg Playwright sau Selenium prin configurație.
+facturii. Paginile și etapele folosesc [contractele Shop](../atf-shop-contracts/README.md).
+Cele șase metode JUnit aleg Playwright sau Selenium prin configurație.
 
 ```mermaid
 flowchart LR
@@ -34,7 +34,7 @@ flowchart LR
 | Zonă | Deține | Limită |
 |---|---|---|
 | src/main — pages și flow | Controalele catalogului, etapele comune și compoziția parcursului | Tipuri UI neutre; fără importuri de runner sau SDK de furnizor |
-| src/main — validation | Identitatea produsului/coșului, corelarea facturii și totaluri independente | Observațiile nu își pot defini singure rezultatul așteptat |
+| src/main — validation | Atașează comparațiile la punctele de control UI | [Contractele Shop](../atf-shop-contracts/README.md) definesc valorile așteptate |
 | src/main — service și config | Selecția schimburilor pasive și pregătirea explicită a datelor sintetice | Pregătirea este separată de dovezile observate în browser |
 | src/test — responsabili de componentă | Reguli și controale de eșec/reparare în pachetul testat | Fără concluzii despre aplicația publicată |
 | src/test — ui | Aceleași șase metode adnotate ale aplicației pentru oricare motor | Activare explicită; fără surse de teste duplicate pe motor |
