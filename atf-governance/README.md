@@ -75,7 +75,10 @@ Current-source acceptance requires fresh execution of the existing selection, so
 <summary><strong>Run the owner and its required reactor dependencies</strong></summary>
 
 ```powershell
-mvn -B -ntp -pl atf-governance -am verify
+$workspace = Split-Path -Parent (Get-Location).Path
+$runId = [DateTime]::UtcNow.ToString('yyyyMMdd-HHmmssfff') + '-' + [Guid]::NewGuid().ToString('N').Substring(0, 8)
+$native = Join-Path $workspace ('artifacts/test-results/governance/' + $runId)
+mvn -B -ntp -pl atf-governance -am "-Datf.governance.reportsDirectory=$native" verify
 ```
 
 Use [Testing](../docs/testing/README.md) for the existing application selection and [Best practices](../docs/architecture/BestPractices.md) for authoring.

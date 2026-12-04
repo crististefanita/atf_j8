@@ -7,6 +7,9 @@
     <version>1.0.0-SNAPSHOT</version>
   </parent>
   <artifactId>atf-governance</artifactId>
+  <properties>
+    <atf.governance.reportsDirectory>${project.build.directory}/surefire-reports</atf.governance.reportsDirectory>
+  </properties>
   <dependencies>
     <dependency><groupId>atf.api</groupId><artifactId>atf-governance-kit</artifactId></dependency>
     <dependency><groupId>org.junit.platform</groupId><artifactId>junit-platform-launcher</artifactId><scope>test</scope></dependency>
@@ -28,4 +31,15 @@
       <scope>test</scope>
     </dependency>
   </dependencies>
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <configuration>
+          <reportsDirectory>${atf.governance.reportsDirectory}</reportsDirectory>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
 </project>

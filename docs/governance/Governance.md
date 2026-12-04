@@ -193,9 +193,9 @@ paths and prints actionable findings; it does not regenerate translations.
 
 Historical evidence is checked against pinned Git blobs without being relabeled as current acceptance. The [RAG process](../RAG.md) separately requires semantic and visual review. Visual review expands every long selector disclosure and rejects horizontal clipping after expansion.
 
-[Diagram support checks](../../atf-governance/src/main/java/com/atf/governance/DocumentationRules.java) and [violation and repair probes](../../atf-governance/src/test/java/com/atf/governance/documentation/DiagramSupportRulesTest.java) reject borrowed legends, paragraph padding, hidden examples and oversized items. Findings identify the document, rule, repair and recheck command.
+[Diagram support checks](../../atf-governance/src/main/java/com/atf/governance/DocumentationRules.java) and [violation and repair probes](../../atf-governance/src/test/java/com/atf/governance/DocumentationRulesTest.java) reject borrowed legends, paragraph padding, hidden examples and oversized items. Findings identify the document, rule, repair and recheck command.
 
-REPORT-HISTORICAL-BASELINE checks declared inputs against pinned Git objects, including after live paths move. It neither rewrites captured evidence nor turns historical execution into current acceptance.
+The shared library verifies declared inputs against pinned Git objects. The [library contract](ATF_Governance_Library.md) identifies the producer cases and the limits of historical evidence.
 
 ## Shared-library admission
 

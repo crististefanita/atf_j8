@@ -23,6 +23,7 @@ flowchart LR
 |---|---|---|
 | reports/engine/extent-report.html | One original report for the complete engine selection | One accepted final cohort |
 | target/atf-reports | Local raw reports and audit files | Ignored build output; never automatic acceptance |
+| `artifacts/test-results/governance/<run-id>` in the external workspace | Original Surefire XML and text results | One directory per run; preserve the tested revision and selection |
 | External evidence directory | Original audit, native XML, measurements, manifests and review receipts | Preserve before cleanup; outside this catalog |
 
 The public catalog retains one original HTML per engine. The date and revision are recorded with the [results](reports/README.md).

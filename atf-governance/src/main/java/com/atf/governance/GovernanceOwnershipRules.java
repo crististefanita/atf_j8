@@ -13,7 +13,7 @@ public final class GovernanceOwnershipRules {
                 "BundleReview", "EvidencePolicy", "EngineParity", "ParityPolicy", "QualityReview", "ReleasePolicy", "RenderingReview",
                 "EvidenceFiles", "DocumentationReceiptReview", "GenericNamingRules", "MarkdownAnchors", "BoundaryRules", "MavenRules", "TechnologyRules", "JavaStructureRules", "DocumentationRules",
                 "MarkdownStructureRules", "TranslationRules", "FeedbackRules", "EditionParityRules", "DiagramSupportRules",
-                "EvidenceInputRules", "HistoricalEvidenceRules", "ReportCatalogRules");
+                "EvidenceInputRules", "ReportCatalogRules");
 
     private GovernanceOwnershipRules() { }
 
