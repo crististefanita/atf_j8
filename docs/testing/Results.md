@@ -59,6 +59,6 @@ Current acceptance requires lifecycle schema `2` and `releaseStatus: RELEASED` f
 
 ## Keep claims current
 
-The [release catalog](../../artifacts/releases/README.md) owns the accepted reports. Source identities, native XML, lifecycle measurements and rendered-review receipts remain external. Counts and timings are run facts, not a permanent strategy: retrieve them from the qualified evidence when investigating a result.
+The [release catalog](../../artifacts/reports/README.md) owns the accepted reports. Source identities, native XML, lifecycle measurements and rendered-review receipts remain external. Counts and timings are run facts, not a permanent strategy: retrieve them from the qualified evidence when investigating a result.
 
 Compare engine selections by named methods and authored contracts. A new source digest, a clean document or an attractive report cannot replace a fresh execution when executable owners change.

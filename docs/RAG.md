@@ -24,7 +24,9 @@ flowchart LR
 <details>
 <summary><strong>References — implementation and policy</strong></summary>
 
-[Retrieval](../atf-rag/README.md); [governance](../atf-governance/README.md); [Shop policy](../atf-governance/contracts/shop/README.md); [report catalog](../artifacts/README.md).
+[Retrieval](../atf-rag/README.md); [governance](../atf-governance/README.md); [Shop policy](../atf-governance/contracts/shop/evidence-contract.json); [report catalog](../artifacts/README.md).
+
+The policy declares the selection and evidence modes. The [reference mapping](../atf-governance/contracts/shop/reference-alignment.json) records scenario intent, and the [review configuration](../config/review-policy.json) selects the policy.
 
 </details>
 
@@ -43,7 +45,7 @@ flowchart LR
 
 | Location | Responsibility |
 |---|---|
-| artifacts/releases | Original extent-report.html files and README navigation only |
+| artifacts/reports | Original extent-report.html files and README navigation only |
 | target/atf-reports | Ignored raw runtime output before acceptance |
 | External releases directory | Original release.json, HTML, audit, native XML and rendering captures |
 | External reports directory | Current review-inputs.json, documentation-parity.json, quality-review.json and native framework results |

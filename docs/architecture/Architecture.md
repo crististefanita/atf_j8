@@ -115,4 +115,4 @@ Application page helpers depend only on the neutral UI module. JUnit composition
 
 Shop stages compose application operations with [expected values and API rules](../../atf-shop-contracts/README.md). Providers observe browser traffic through the neutral journal. RAG and governance review evidence separately from execution.
 
-Application scenarios and composition checks belong to Shop. API rule and order expectation checks live beside their implementation in the contract library. [Governance](../../atf-governance/contracts/shop/README.md) owns the review contract.
+Application scenarios and composition checks belong to Shop. API rule and order expectation checks live beside their implementation in the contract library. [Governance](../../atf-governance/contracts/shop/evidence-contract.json) owns the executable evidence policy.

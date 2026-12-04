@@ -182,7 +182,13 @@ public final class SharedGovernanceAdoptionTest {
             Assertions.assertNotNull(source, "GOV-NATIVE-BASELINE: retain the actual independent pre-migration discovery inventory.");
             var actualBaseline = new String(source.readAllBytes(), StandardCharsets.UTF_8).lines().toList();
             Assertions.assertEquals(109, actualBaseline.size());
-            requireConsumerDiscovery(Set.copyOf(actualBaseline), discovered, transferred);
+            var catalogRename = Map.of(
+                    "com.atf.governance.OwnershipRulesTest#sameDayCohortsRequireARealUtcTimestampInsteadOfTopicAlphabeticalOrder",
+                    "com.atf.governance.OwnershipRulesTest#datedCopiesOfAnAcceptedReportAreRefusedByTheStableCatalog");
+            Assertions.assertTrue(actualBaseline.containsAll(catalogRename.keySet()), "GOV-NATIVE-MIGRATION: retain the original dated-catalog identity.");
+            var currentBaseline = actualBaseline.stream().map(identity -> catalogRename.getOrDefault(identity, identity))
+                    .collect(java.util.stream.Collectors.toUnmodifiableSet());
+            requireConsumerDiscovery(currentBaseline, discovered, transferred);
         }
     }
 

@@ -36,7 +36,7 @@ flowchart LR
 | src/main/java/com/atf/governance/review | Evidence admission, source pins, parity, retention, rendering and review CLI |
 | src/main/java/com/atf/governance/evidence | Artifact catalog and original input ownership |
 | src/test/java/com/atf/governance | Annotated governance tests, synthetic fixtures and negative/repair probes |
-| [contracts/shop](contracts/shop/README.md) | Shop selection and policy data; no runtime dependency |
+| [contracts/shop](contracts/shop/evidence-contract.json) | Shop selection and policy data; no runtime dependency |
 
 Runtime report self-checks remain in atf-reporting because ReportRun invokes them while finalizing a report. Shop money, account and order validation tests remain in atf-shop because they verify application components.
 

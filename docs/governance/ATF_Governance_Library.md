@@ -51,7 +51,7 @@ flowchart LR
 
 ## Boundaries and customization
 
-The [consumer policy](../../atf-governance/src/main/java/com/atf/governance/ConsumerGovernancePolicy.java) owns the module graph and diagnostic budgets. The [Shop contract](../../atf-governance/contracts/shop/README.md) owns the selected scenario identities and their cross-engine proof. Native tests exercise the published mechanisms against these local decisions.
+The [consumer policy](../../atf-governance/src/main/java/com/atf/governance/ConsumerGovernancePolicy.java) owns the module graph and diagnostic budgets. The [Shop evidence policy](../../atf-governance/contracts/shop/evidence-contract.json) owns the selected scenario identities and their cross-engine proof. Native tests exercise the published mechanisms against these local decisions.
 
 The producer tests Java annotation resolution and XML parser behavior. The Shop wrapper checks the six selected methods and the engine stamp. Evidence admission requires exactly one `ui.engine` occurrence in the document, directly owned by the original suite.
 

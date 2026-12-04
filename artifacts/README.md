@@ -1,13 +1,13 @@
 # Extent report catalog
 
-Only accepted original Extent HTML and reading guides are published here. [Releases](releases/README.md) retains one accepted cohort, with one original report per engine for the entire existing six-method selection.
+Only accepted original Extent HTML and reading guides are published here. [Accepted reports](reports/README.md) retains one accepted cohort, with one original report per engine for the entire existing six-method selection.
 
 ```mermaid
 flowchart LR
     Native["Native execution"] --> Review["Audit and render review"]
     Review --> HTML["One original HTML per engine"]
     Review --> Proof["Auxiliary proof outside project"]
-    HTML --> Catalog["Dated cohort · engine"]
+    HTML --> Catalog["Accepted report · engine"]
 ```
 
 <details>
@@ -21,11 +21,11 @@ flowchart LR
 
 | Location | Content | Lifecycle |
 |---|---|---|
-| releases/YYYYMMDD-HHMMSS/engine/extent-report.html | One original report for the complete engine selection | One accepted final cohort |
+| reports/engine/extent-report.html | One original report for the complete engine selection | One accepted final cohort |
 | target/atf-reports | Local raw reports and audit files | Ignored build output; never automatic acceptance |
 | External evidence directory | Original audit, native XML, measurements, manifests and review receipts | Preserve before cleanup; outside this catalog |
 
-The public directory contains exactly two HTML reports and three navigation README files. The cohort name uses YYYYMMDD-HHMMSS only, without a suffix. Older reports and all auxiliary proof remain external.
+The public catalog retains one original HTML per engine. The date and revision are recorded with the [results](reports/README.md).
 
 The directory is portable: no machine path is required to browse retained HTML. External evidence paths are supplied explicitly to the [governance CLI](../docs/RAG.md).
 

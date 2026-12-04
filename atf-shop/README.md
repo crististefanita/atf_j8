@@ -25,7 +25,7 @@ flowchart LR
 <details>
 <summary><strong>References — executable owners and qualified selection</strong></summary>
 
-[Catalog entry point](src/test/java/com/atf/shop/ui/CatalogUiIT.java); [Purchase journey](src/main/java/com/atf/shop/flow/ShopJourney.java); [Review contract](../atf-governance/contracts/shop/README.md).
+[Catalog entry point](src/test/java/com/atf/shop/ui/CatalogUiIT.java); [Purchase journey](src/main/java/com/atf/shop/flow/ShopJourney.java); [Evidence policy](../atf-governance/contracts/shop/evidence-contract.json).
 
 </details>
 
@@ -38,7 +38,7 @@ flowchart LR
 | src/main — service and config | Prepare synthetic fixtures and load Shop settings | The [UI adapter](../atf-ui/README.md) selects observed exchanges |
 | src/test — flow | [Account](src/test/java/com/atf/shop/flow/AccountStageTest.java), [checkout](src/test/java/com/atf/shop/flow/CheckoutStageTest.java) and [journey lifecycle](src/test/java/com/atf/shop/flow/ShopJourneyTest.java) | Verify composition through the local UI port |
 | src/test — ui | The same six annotated application methods for either engine | Explicit opt-in; no duplicate engine-specific test sources |
-| [Governance policy](../atf-governance/contracts/shop/README.md) | Owned separately by atf-governance | No policy data or governance tests in the Shop runtime |
+| [Governance policy](../atf-governance/contracts/shop/evidence-contract.json) | Owned separately by atf-governance | No policy data or governance tests in the Shop runtime |
 
 JUnit, Playwright and Selenium composition dependencies use test scope. The
 published module contains reusable application code; annotated scenarios remain
