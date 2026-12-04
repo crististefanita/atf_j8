@@ -35,7 +35,7 @@ flowchart LR
 |---|---|---|
 | src/main — pages and flow | Catalog controls, shared stages and journey composition | Neutral UI types; no runner or provider SDK imports |
 | src/main — validation | Attaches comparisons to UI checkpoints | [Shop contracts](../atf-shop-contracts/README.md) define expected values |
-| src/main — service and config | Passive exchange selection and explicit synthetic fixture preparation | Preparation is separate from evidence observed in the browser |
+| src/main — service and config | Prepare synthetic fixtures and load Shop settings | The [UI adapter](../atf-ui/README.md) selects observed exchanges |
 | src/test — component owners | Rules and failure/repair controls at their tested package | No application deployment claim |
 | src/test — ui | The same six annotated application methods for either engine | Explicit opt-in; no duplicate engine-specific test sources |
 | [Governance policy](../atf-governance/contracts/shop/README.md) | Owned separately by atf-governance | No policy data or governance tests in the Shop runtime |

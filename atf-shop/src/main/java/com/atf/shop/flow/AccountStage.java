@@ -5,10 +5,10 @@ import com.atf.core.NetworkValidation;
 import com.atf.shop.config.ShopCredentials;
 import com.atf.shop.config.ShopSettings;
 import com.atf.shop.pages.ShopControl;
-import com.atf.shop.service.ShopBrowserApi;
 import com.atf.shop.contracts.ShopApiRules;
 import com.atf.shop.validation.ShopEvidence;
 import com.atf.ui.UiActions;
+import com.atf.ui.api.BrowserApi;
 import java.net.URI;
 import java.util.List;
 
@@ -41,7 +41,7 @@ final class AccountStage {
         ui.fill("Enter account password securely", ShopControl.LOGIN_PASSWORD.selector(), account.password());
         long fence = ui.trafficMarker();
         ui.click("Submit credentials once", ShopControl.LOGIN_SUBMIT.selector());
-        var login = new ShopBrowserApi(ui, includeCaptureDiagnostics).singleMutation(fence, row -> ShopBrowserApi.route(row, "POST", "/users/login"), "account login");
+        var login = new BrowserApi(ui, includeCaptureDiagnostics).singleMutation(fence, row -> BrowserApi.route(row, "POST", "/users/login"), "account login");
         if (login.status() != 200) {
             evidence.checkpoint("Customer sign-in is rejected", List.of(
                     Comparison.text("Account heading", "My account", ui.observe(ShopControl.ACCOUNT.selector()).text())), List.of(ShopApiRules.login(login)));
@@ -73,7 +73,7 @@ final class AccountStage {
         fill(ShopControl.REGISTER_PASSWORD, account.password());
         long fence = ui.trafficMarker();
         ui.click("Submit registration once", ShopControl.REGISTER_SUBMIT.selector());
-        var registration = new ShopBrowserApi(ui, includeCaptureDiagnostics).singleMutation(fence, row -> ShopBrowserApi.route(row, "POST", "/users/register"), "new account registration");
+        var registration = new BrowserApi(ui, includeCaptureDiagnostics).singleMutation(fence, row -> BrowserApi.route(row, "POST", "/users/register"), "new account registration");
         transition(() -> ui.expectPathPrefix("Registration returns to sign in", "/auth/login"), "Registration did not reach sign in", () -> {
             var state = ui.observe(ShopControl.LOGIN_SUBMIT.selector());
             return List.of(new Comparison("Sign-in form", "visible and enabled", "visible=" + state.visible() + "; enabled=" + state.enabled(), state.visible() && state.enabled()));

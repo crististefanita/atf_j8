@@ -57,6 +57,7 @@ flowchart LR
 | Source | Responsibility |
 |---|---|
 | [Entry point](src/main/java/com/atf/ui/UiActions.java) | Observes state through the shared engine contract and publishes neutral evidence |
+| [Browser API observation](src/main/java/com/atf/ui/api/BrowserApi.java) | Selects captured exchanges and preserves the failure cause. [Component checks](src/test/java/com/atf/ui/api/BrowserApiTest.java) |
 | src/test | Private component checks and negative controls |
 | [Architecture](../docs/Architecture.md) | Cross-module composition and lifecycle |
 

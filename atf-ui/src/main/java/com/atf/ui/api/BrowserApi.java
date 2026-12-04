@@ -1,4 +1,4 @@
-package com.atf.shop.service;
+package com.atf.ui.api;
 
 import com.atf.core.NetworkExchange;
 import com.atf.ui.UiActions;
@@ -6,13 +6,13 @@ import java.util.List;
 import java.util.function.Predicate;
 
 /** Route matching is exact at mutation boundaries and fenced by request-start sequence. */
-public final class ShopBrowserApi {
+public final class BrowserApi {
     private final UiActions ui;
     private final boolean includeCaptureDiagnostics;
 
-    public ShopBrowserApi(UiActions ui) { this(ui, false); }
+    public BrowserApi(UiActions ui) { this(ui, false); }
 
-    public ShopBrowserApi(UiActions ui, boolean includeCaptureDiagnostics) {
+    public BrowserApi(UiActions ui, boolean includeCaptureDiagnostics) {
         this.ui = ui;
         this.includeCaptureDiagnostics = includeCaptureDiagnostics;
     }
