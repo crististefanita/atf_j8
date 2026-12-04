@@ -50,7 +50,7 @@ flowchart LR
 | Deschide dovezile | Țintele complete, capturile, comparațiile API corelate și lipsurile explicite de captură, unde sunt aplicabile |
 | Verifică RESULT și eliberarea | Rezultatul terminal, eliberarea resurselor proprii și durata separată; curățarea nu șterge eșecul corpului |
 
-`await` verifică bugetul de așteptare înainte de o nouă citire. SDK-ul motorului gestionează fiecare citire.
+`await` folosește un singur termen monoton pentru verificări, citiri și evaluarea stării. La expirare, auditul înregistrează o observație eșuată. Dacă browserul încă citește, dovada de ciclu de viață consemnează eliberarea amânată.
 
 Un raport Extent original grupează scenariile existente pentru fiecare motor configurat. Gruparea privește doar publicarea: fiecare invocare păstrează propriul browser, datele, comparațiile și rezultatul terminal. Ambele motoare trebuie să susțină aceleași propoziții de business.
 

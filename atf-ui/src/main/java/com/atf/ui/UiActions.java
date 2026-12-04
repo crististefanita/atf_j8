@@ -10,7 +10,11 @@ import java.net.URI;
 import java.time.Duration;
 import java.util.List;
 import java.util.Objects;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
+import java.util.concurrent.locks.ReentrantLock;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
 
@@ -19,6 +23,14 @@ public final class UiActions {
     private final UiEngine engine;
     private final UiAuditSink sink;
     private final Duration timeout;
+    private final ReentrantLock browserCall = new ReentrantLock();
+    private final Object browserState = new Object();
+    private final ThreadLocal<ObservationRead<?>> observationScope = new ThreadLocal<>();
+    private volatile boolean retired;
+    private int browserAccesses;
+    private boolean releaseRequested;
+    private boolean releaseDeferred;
+    private Throwable retirementCause;
 
     public UiActions(UiEngine engine, UiAuditSink sink, Duration timeout) {
         this.engine = Objects.requireNonNull(engine); this.sink = Objects.requireNonNull(sink);
@@ -36,46 +48,87 @@ public final class UiActions {
 
     public void select(String title, String css, String label) { action(title, css, () -> { engine.select(css, label); return null; }); }
 
-    public ElementState observe(String css) { return engine.observe(css); }
+    public ElementState observe(String css) { return browser(() -> engine.observe(css)); }
 
-    public void captureTraffic(URI origin) { engine.captureTraffic(origin); }
+    public void captureTraffic(URI origin) {
+        requireOutsideObservation();
+        browser(() -> { engine.captureTraffic(origin); return null; });
+    }
 
-    public long trafficMarker() { return engine.trafficMarker(); }
+    public long trafficMarker() { return browser(engine::trafficMarker); }
 
-    public List<NetworkExchange> trafficSince(long marker) { return engine.trafficSince(marker); }
+    public List<NetworkExchange> trafficSince(long marker) { return browser(() -> engine.trafficSince(marker)); }
 
-    public List<com.atf.api.TrafficJournal.Diagnostic> trafficDiagnosticsSince(long marker) { return engine.trafficDiagnosticsSince(marker); }
+    public List<com.atf.api.TrafficJournal.Diagnostic> trafficDiagnosticsSince(long marker) {
+        return browser(() -> engine.trafficDiagnosticsSince(marker));
+    }
 
     public <T> T await(String title, String target, Supplier<T> observation, Predicate<T> ready) {
         return await(title, target, "readiness condition is satisfied", observation, ready);
     }
 
+    /** Poll an observation that uses the read methods of this invocation. */
     public <T> T await(String title, String target, String expected, Supplier<T> observation, Predicate<T> ready) {
         Objects.requireNonNull(expected, "Readiness expectation");
+        Objects.requireNonNull(observation, "Observation");
+        Objects.requireNonNull(ready, "Readiness condition");
+        requireOutsideObservation();
+        requireBrowser();
         long started = System.nanoTime();
         long budget = timeout.toNanos();
-        T latest = null;
-        boolean observed = false;
+        String actual = "no observation returned";
+        ObservationRead<T> read = null;
         try {
-            long remaining;
-            do {
-                latest = observation.get();
-                observed = true;
-                if (ready.test(latest)) return latest;
-                remaining = budget - (System.nanoTime() - started);
-                if (remaining <= 0) break;
-                TimeUnit.NANOSECONDS.sleep(Math.min(remaining, TimeUnit.MILLISECONDS.toNanos(50)));
-            } while (System.nanoTime() - started < budget);
-            throw new AssertionError(title + ": required observation did not settle within the configured budget");
+            if (Thread.interrupted()) throw new InterruptedException();
+            while (remaining(started, budget) > 0) {
+                read = new ObservationRead<>(observation, ready, started, budget);
+                boolean accepted = read.completeWithin(remaining(started, budget));
+                if (remaining(started, budget) <= 0) break;
+                actual = observationSummary(read.value);
+                if (accepted) return read.value;
+                read = null;
+                long remaining = remaining(started, budget);
+                if (remaining > 0) TimeUnit.NANOSECONDS.sleep(Math.min(remaining, TimeUnit.MILLISECONDS.toNanos(50)));
+            }
+        } catch (TimeoutException | ObservationDeadline expired) {
+            throw reportDeadline(title, target, expected, actual, started, read);
         } catch (InterruptedException interrupted) {
             Thread.currentThread().interrupt();
             var failure = new IllegalStateException("Observation interrupted", interrupted);
-            observationFailed(title, target, expected, observed ? observationSummary(latest) : "no observation returned", started, failure);
+            boolean activeRead = stopObservation(read, failure);
+            observationFailed(title, target, expected, actual, started, failure, !retired, activeRead);
             throw failure;
         } catch (RuntimeException | Error failure) {
-            observationFailed(title, target, expected, observed ? observationSummary(latest) : "no observation returned", started, failure);
+            if (read != null && read.observed && remaining(started, budget) > 0) actual = observationSummary(read.value);
+            observationFailed(title, target, expected, actual, started, failure, true, false);
             throw failure;
         }
+        throw reportDeadline(title, target, expected, actual, started, read);
+    }
+
+    private static long remaining(long started, long budget) { return budget - (System.nanoTime() - started); }
+
+    private AssertionError reportDeadline(String title, String target, String expected, String actual, long started,
+                                          ObservationRead<?> read) {
+        var failure = new AssertionError(title + ": required observation exceeded the configured budget");
+        boolean activeRead = stopObservation(read, failure);
+        observationFailed(title, target, expected, actual, started, failure, false, activeRead);
+        return failure;
+    }
+
+    private boolean stopObservation(ObservationRead<?> read, Throwable failure) {
+        if (read == null) return false;
+        boolean active;
+        synchronized (browserState) {
+            read.cancelled = true;
+            active = browserAccesses > 0;
+            if (active) {
+                retirementCause = failure;
+                retired = true;
+            }
+        }
+        if (!active && !read.result.isDone()) read.worker.interrupt();
+        return active;
     }
 
     private static String observationSummary(Object observed) {
@@ -86,14 +139,19 @@ public final class UiActions {
         return observed == null ? "observation returned no value" : "observation returned a value";
     }
 
-    private void observationFailed(String title, String target, String expected, String actual, long started, Throwable primary) {
+    private void observationFailed(String title, String target, String expected, String actual, long started, Throwable primary,
+                                   boolean capture, boolean activeRead) {
         long elapsed = System.nanoTime() - started;
         var diagnosis = List.of(new Comparison("Readiness condition", expected,
-                actual + " · " + elapsed / 1_000_000 + " ms elapsed / " + timeout.toMillis() + " ms budget", false));
-        emit(new UiAuditEvent(UiAuditEvent.Kind.FAILURE, title, target, diagnosis, screenshot(primary), elapsed, primary), primary);
+                actual + " · " + elapsed / 1_000_000 + " ms elapsed / " + timeout.toMillis() + " ms budget"
+                        + (activeRead ? " · browser release waits for the active read" : ""), false));
+        emit(new UiAuditEvent(UiAuditEvent.Kind.FAILURE, title, target, diagnosis,
+                capture ? screenshot(primary) : null, elapsed, primary), primary);
     }
 
     public void checkpoint(String title, String target, List<Comparison> comparisons, List<NetworkValidation> exchanges) {
+        requireOutsideObservation();
+        requireBrowser();
         if (comparisons.isEmpty()) throw new IllegalArgumentException("A checkpoint requires explicit comparisons");
         long started = System.nanoTime();
         var all = java.util.stream.Stream.concat(comparisons.stream(), exchanges.stream().flatMap(row -> row.comparisons().stream()));
@@ -107,9 +165,11 @@ public final class UiActions {
     public void expectNonBlank(String title, String actual) { validate(Comparison.nonBlank(title, actual), "observed text", System.nanoTime()); }
 
     public void expectText(String title, String css, String expected) {
+        requireOutsideObservation();
+        requireBrowser();
         long started = System.nanoTime();
         String actual;
-        try { actual = engine.text(css); }
+        try { actual = browser(() -> engine.text(css)); }
         catch (RuntimeException | Error failure) { failure(title, css, started, failure); throw failure; }
         validate(Comparison.text(title, expected, actual), css, started);
     }
@@ -117,19 +177,23 @@ public final class UiActions {
     public void expectPathPrefix(String title, String prefix) {
         long started = System.nanoTime();
         String expected = "path starts with " + prefix;
-        String actual = await(title, "page URL", expected, () -> engine.currentUrl().getPath(), path -> path.startsWith(prefix));
+        String actual = await(title, "page URL", expected, () -> browser(engine::currentUrl).getPath(), path -> path.startsWith(prefix));
         validate(new Comparison(title, expected, actual, actual.startsWith(prefix)), "page URL", started);
     }
 
     private <T> T action(String title, String target, Supplier<T> operation) {
+        requireOutsideObservation();
+        requireBrowser();
         long started = System.nanoTime(); T value;
-        try { value = operation.get(); }
+        try { value = browser(operation); }
         catch (RuntimeException | Error failure) { failure(title, target, started, failure); throw failure; }
         sink.accept(new UiAuditEvent(UiAuditEvent.Kind.ACTION, title, target, List.of(), null, System.nanoTime()-started, null));
         return value;
     }
 
     private void validate(Comparison comparison, String target, long started) {
+        requireOutsideObservation();
+        requireBrowser();
         AssertionError rejected = comparison.passed() ? null : new AssertionError(comparison.name()
                 + ": expected [" + comparison.expected() + "] but observed [" + comparison.actual() + "]");
         byte[] screenshot = screenshot(rejected);
@@ -144,7 +208,7 @@ public final class UiActions {
     }
 
     private byte[] screenshot(Throwable primary) {
-        try { return sink.capture(engine::screenshot); }
+        try { return sink.capture(() -> browser(engine::screenshot)); }
         catch (RuntimeException | Error failure) {
             if (primary == null) throw failure;
             if (failure != primary) primary.addSuppressed(failure);
@@ -157,6 +221,103 @@ public final class UiActions {
         catch (RuntimeException | Error failure) {
             if (primary == null) throw failure;
             if (failure != primary) primary.addSuppressed(failure);
+        }
+    }
+
+    public boolean browserAvailable() { return !retired; }
+
+    /** Return false when the active SDK read owns a deferred close. */
+    public boolean releaseBrowser() {
+        requireOutsideObservation();
+        synchronized (browserState) {
+            if (releaseRequested) throw new IllegalStateException("The UI browser release was already requested");
+            releaseRequested = true;
+            retired = true;
+            if (browserAccesses > 0) {
+                releaseDeferred = true;
+                return false;
+            }
+        }
+        browserCall.lock();
+        try {
+            engine.close();
+            return true;
+        } finally { browserCall.unlock(); }
+    }
+
+    private void requireBrowser() {
+        var read = observationScope.get();
+        if (read != null && !read.available()) throw new ObservationDeadline();
+        if (retired) throw new IllegalStateException("This UI invocation no longer owns an available browser");
+    }
+
+    private void requireOutsideObservation() {
+        if (observationScope.get() != null)
+            throw new IllegalStateException("A readiness observation may only read browser state");
+    }
+
+    private <T> T browser(Supplier<T> operation) {
+        requireBrowser();
+        browserCall.lock();
+        try {
+            synchronized (browserState) {
+                requireBrowser();
+                browserAccesses++;
+            }
+            try { return operation.get(); }
+            finally {
+                boolean close;
+                synchronized (browserState) { close = --browserAccesses == 0 && releaseDeferred; }
+                if (close) closeDeferred();
+            }
+        } finally { browserCall.unlock(); }
+    }
+
+    private void closeDeferred() {
+        try { engine.close(); }
+        catch (RuntimeException | Error failure) {
+            if (retirementCause != null && failure != retirementCause) retirementCause.addSuppressed(failure);
+        }
+    }
+
+    private static final class ObservationDeadline extends IllegalStateException {
+        private ObservationDeadline() { super("The readiness observation no longer has time left"); }
+    }
+
+    private final class ObservationRead<T> {
+        private final CompletableFuture<Boolean> result = new CompletableFuture<>();
+        private final Thread worker;
+        private final long started;
+        private final long budget;
+        private volatile boolean cancelled;
+        private T value;
+        private boolean observed;
+
+        private ObservationRead(Supplier<T> observation, Predicate<T> ready, long started, long budget) {
+            this.started = started;
+            this.budget = budget;
+            worker = Thread.ofVirtual().start(() -> {
+                observationScope.set(this);
+                try {
+                    if (!available()) { result.complete(false); return; }
+                    value = observation.get();
+                    observed = true;
+                    result.complete(available() && ready.test(value));
+                } catch (RuntimeException | Error failure) {
+                    result.completeExceptionally(available() ? failure : new ObservationDeadline());
+                }
+                finally { observationScope.remove(); }
+            });
+        }
+
+        private boolean available() { return !cancelled && remaining(started, budget) > 0; }
+
+        private boolean completeWithin(long nanos) throws InterruptedException, TimeoutException {
+            try { return result.get(Math.max(0, nanos), TimeUnit.NANOSECONDS); }
+            catch (ExecutionException failed) {
+                if (failed.getCause() instanceof RuntimeException failure) throw failure;
+                throw (Error) failed.getCause();
+            }
         }
     }
 }
