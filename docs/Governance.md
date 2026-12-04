@@ -77,6 +77,7 @@ Source rules share one admitted JavaSourceContext per native inventory gate. The
 
 | Check | Executable boundary | Repair |
 |---|---|---|
+| GOV-SOURCE-OWNER | Authored Java belongs to a declared reactor module | Move the reported file to the owner's `src/main/java` or `src/test/java` |
 | JAVA-SYNTAX | A complete Java parse precedes other source checks | Repair syntax; partial trees cannot qualify source |
 | GOV-SOURCE-BATCH / GOV-LEGACY-TYPE | One source task and one owner for common algorithms | Restore shared delegation; retain the copied-engine negative input and its actual repair |
 | RAG-OWNER-ROOT / REPORT-SOURCE-SCOPE | Declared current source and SPI owners exist and contain actual files | Restore the missing owner; preserve historical receipts and never reduce the profile to make a new capture pass |

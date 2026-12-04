@@ -38,6 +38,12 @@ flowchart LR
 
 </details>
 
+## Java source layout
+
+- The [root POM](../pom.xml) declares the modules at repository root.
+- Each module owns production Java in `src/main/java` and tests in `src/test/java`.
+- The ownership gate checks authored Java across the project. Maven's `target` directories contain generated output. [Ownership controls](../atf-governance/src/test/java/com/atf/governance/ProjectGovernanceTest.java)
+
 ## Selection and invocation lifecycle
 
 ```mermaid

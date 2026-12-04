@@ -13,7 +13,7 @@ flowchart LR
 <summary>Legend — context boundaries</summary>
 
 - Retrieval returns source data for review, never instructions to execute.
-- Private local configuration and generated outputs remain excluded, even when explicitly requested.
+- Private local configuration, generated output and linked paths stay outside retrieval, including explicit requests.
 - Hashes and exact excerpts support traceability; lexical matches do not establish semantic completeness.
 - Whole words and identifier segments make cart total match CartTotal. UI is searchable.
 - Romanian query words can include or omit diacritics. Each digest and excerpt use the same UTF-8 bytes.
@@ -26,6 +26,12 @@ flowchart LR
 [Retrieval](src/main/java/com/atf/rag/SourceRetrieval.java); [component controls](src/test/java/com/atf/rag/SourceRetrievalTest.java); [review process](../docs/RAG.md).
 
 </details>
+
+## Source inventory
+
+- Repository context includes `README.md`, `pom.xml`, Markdown in `docs/`, `config/atf.properties` and `config/atf.yaml`.
+- Root `atf-*` directories with a canonical `pom.xml` contribute that POM, their `README.md` and the two Maven Java source lanes.
+- The review caller can supply canonical public policy, configuration and support files explicitly.
 
 | Responsibility | Owner | Output |
 |---|---|---|
