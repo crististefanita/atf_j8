@@ -53,7 +53,9 @@ Autoverificarea raportului rămâne în atf-reporting deoarece ReportRun o apele
 
 Pentru fiecare politică, păstrează proba locală minimă care verifică regula publicată și indică o remediere concretă. Producătorul califică situațiile generice de parsare și validare. [Inventarul de transfer](src/test/resources/governance/producer-owned-tests.tsv) arată unde rulează aceste cazuri.
 
-Biblioteca admite fiecare set obligatoriu de surse Java și analizează inventarul într-un singur lot. Testele proiectului resping seturile de surse lipsă, goale sau redirecționate. Testul de aliniere Shop citește declarațiile executabile și verifică punctele de intrare contractate, titlurile de business și sursa comună celor două motoare.
+`MavenSourceOwnership` admite seturile obligatorii de surse Java și respinge fișierele din afara lor. Proiectul stabilește ordinea modulelor și directoarele excluse. Controlul local analizează inventarul admis într-un singur lot.
+
+Testul de aliniere Shop citește declarațiile executabile și verifică punctele de intrare contractate, titlurile de business și sursa comună celor două motoare.
 
 Verificarea documentației, auditul edițiilor pereche și validarea dovezii folosesc același inventar Markdown. Dovezile curente validează responsabilii obligatorii ai surselor, iar verificarea istorică folosește intrările consemnate la captură.
 

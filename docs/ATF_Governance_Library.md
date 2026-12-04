@@ -12,7 +12,7 @@ Integrarea Governance Kit folosește o pereche JAR/POM fixată și un profil loc
 | Inventar și XML nativ | Responsabilii surselor, motorul browserului și identitatea raportului | [Admiterea dovezilor](../atf-governance/src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java) |
 | Identitatea publicației | Perechile JAR/POM încărcate pentru Governance Kit și Extent | [Adoptarea kitului](../atf-governance/src/test/java/com/atf/governance/SharedGovernanceAdoptionTest.java) · [Perechea Extent](../atf-governance/src/test/java/com/atf/governance/ProjectGovernanceTest.java) |
 
-Publicația activă este `atf.api:atf-governance-kit:1.0.0-g8`, cu dependența neutră `atf.api:atf-core:1.0.0-c6`. Dovezile istorice păstrează versiunile și hash-urile originale.
+Publicația activă este `atf.api:atf-governance-kit:1.0.0-g9`, cu dependența neutră `atf.api:atf-core:1.0.0-c6`. Dovezile istorice păstrează versiunile și hash-urile originale.
 
 ## Fluxul de verificare
 
@@ -77,6 +77,8 @@ Perechea publicată include reguli comune pentru documentație, Java și dovezi.
 
 - [Inventarul de transfer](../atf-governance/src/test/resources/governance/producer-owned-tests.tsv) leagă fiecare test retras din proiectul consumator de cazul calificat al producătorului.
 - [Testul de adoptare](../atf-governance/src/test/java/com/atf/governance/SharedGovernanceAdoptionTest.java) verifică sigiliul surselor, cazurile producătorului, JAR-ul încărcat și descoperirea testelor locale.
+
+- `MavenSourceOwnership` verifică rădăcinile Java convenționale din modulele declarate direct în reactorul Maven. Testul local păstrează ordinea modulelor, directorul fiecărui pachet și limitele SDK. [Controlul surselor](../atf-governance/src/test/java/com/atf/governance/ProjectGovernanceTest.java)
 
 - Producătorul acoperă formele declarațiilor, comentariile și formatarea adnotărilor. [Testele producătorului](https://github.com/crististefanita/atf_j0/blob/351f868a1e9012f9b95937858230c6f24c259209/atf-governance-kit/src/test/java/atf/governance/jvm/JavaDeclarationSpacingTest.java)
 - Consumatorul verifică politica de separare prin linii goale, diagnosticul cu fișier și linie și o intrare remediată. [Testele consumatorului](../atf-governance/src/test/java/com/atf/governance/JavaSeparationRulesTest.java)
