@@ -10,4 +10,6 @@ This reusable module owns bounded JSON, redaction, request-start fences and an H
 
 Both providers feed the same neutral exchange record. A late response from a request started before a fence remains outside that operation. Lost windows fail closed instead of silently omitting evidence.
 
+Only the issuing journal can settle a request token. Settlement happens once, even after its exchange or diagnostic leaves the bounded history.
+
 [Component controls](src/test/java/com/atf/api/ApiEvidenceTest.java) reject malformed JSON, unsafe destinations, stale windows and leaked private fields. [Application ownership](../atf-shop/README.md) keeps business routes separate.

@@ -20,13 +20,43 @@ public final class ApiEvidenceTest {
     @Test public void diagnosticOverflowDoesNotDiscardCompleteTrafficAndIsExplicitlyBounded() {
         var journal = new TrafficJournal(URI.create("https://api.example.test"), 1);
         journal.complete(journal.request("GET", "https://api.example.test/products/one", null), 200, "{}");
-        journal.failed(journal.request("GET", "https://api.example.test/background/one", null), "network-loading-failed");
+        var discarded = journal.request("GET", "https://api.example.test/background/one", null);
+        journal.failed(discarded, "network-loading-failed");
         journal.failed(journal.request("GET", "https://api.example.test/background/two", null), "network-loading-failed");
-        Assertions.assertEquals(1, journal.since(0).size());
-        Assertions.assertEquals(2, journal.diagnosticsSince(0).size());
-        Assertions.assertEquals("diagnostic-history-truncated", journal.diagnosticsSince(0).getFirst().reason());
+        var exchanges = journal.since(0);
+        var diagnostics = journal.diagnosticsSince(0);
+        Assertions.assertEquals(1, exchanges.size());
+        Assertions.assertEquals(2, diagnostics.size());
+        Assertions.assertEquals("diagnostic-history-truncated", diagnostics.getFirst().reason());
+        Assertions.assertThrows(IllegalStateException.class, () -> journal.complete(discarded, 200, "{}"));
+        Assertions.assertThrows(IllegalStateException.class, () -> journal.failed(discarded, "response-metadata-unavailable"));
+        Assertions.assertEquals(exchanges, journal.since(0));
+        Assertions.assertEquals(diagnostics, journal.diagnosticsSince(0));
         Assertions.assertTrue(journal.diagnosticsSince(journal.marker()).isEmpty());
         Assertions.assertThrows(IllegalStateException.class, () -> journal.since(journal.marker() + 1));
+    }
+
+    @Test public void onlyTheIssuingJournalCanSettleARequestAndInvalidAttemptsLeaveItOpen() {
+        var origin = URI.create("https://api.example.test");
+        var journal = new TrafficJournal(origin, 1);
+        var other = new TrafficJournal(origin, 1);
+        var own = journal.request("GET", origin + "/products/one", null);
+        var foreign = other.request("GET", origin + "/products/two", null);
+        Assertions.assertEquals(own.sequence(), foreign.sequence());
+
+        Assertions.assertThrows(IllegalArgumentException.class, () -> journal.complete(foreign, 200, "{}"));
+        Assertions.assertThrows(IllegalArgumentException.class, () -> journal.failed(foreign, "network-loading-failed"));
+        Assertions.assertThrows(IllegalArgumentException.class, () -> journal.complete(own, 0, "{}"));
+        Assertions.assertThrows(IllegalArgumentException.class, () -> journal.failed(own, null));
+        Assertions.assertThrows(IllegalArgumentException.class, () -> other.failed(foreign, "Unstable diagnostic"));
+        Assertions.assertTrue(journal.since(0).isEmpty());
+        Assertions.assertTrue(journal.diagnosticsSince(0).isEmpty());
+        Assertions.assertTrue(other.diagnosticsSince(0).isEmpty());
+
+        journal.complete(own, 200, "{}");
+        other.failed(foreign, "network-loading-failed");
+        Assertions.assertEquals(own.url(), journal.since(0).getFirst().url());
+        Assertions.assertEquals(foreign.sequence(), other.diagnosticsSince(0).getFirst().sequence());
     }
 
     @Test public void duplicateTrailingAndOversizedJsonCannotBecomeTrustedEvidence() {
@@ -69,7 +99,12 @@ public final class ApiEvidenceTest {
         Assertions.assertFalse(captured.url().toString().contains("private-value"));
         journal.complete(journal.request("GET", "https://api.example.test/products/next", null), 200, "{}");
         Assertions.assertThrows(IllegalStateException.class, () -> journal.since(0));
-        Assertions.assertEquals(1, journal.since(first.sequence()).size());
+        var exchanges = journal.since(first.sequence());
+        Assertions.assertEquals(1, exchanges.size());
+        Assertions.assertThrows(IllegalStateException.class, () -> journal.complete(first, 200, "{}"));
+        Assertions.assertThrows(IllegalStateException.class, () -> journal.failed(first, "network-loading-failed"));
+        Assertions.assertEquals(exchanges, journal.since(first.sequence()));
+        Assertions.assertTrue(journal.diagnosticsSince(0).isEmpty());
         Assertions.assertThrows(IllegalArgumentException.class, () -> new TrafficJournal(URI.create("https://api.example.test"), 0));
     }
 
