@@ -36,7 +36,7 @@ flowchart LR
 | src/main — pages și flow | Controalele catalogului, etapele comune și compoziția parcursului | Tipuri UI neutre; fără importuri de runner sau SDK de furnizor |
 | src/main — validation | Atașează comparațiile la punctele de control UI | [Contractele Shop](../atf-shop-contracts/README.md) definesc valorile așteptate |
 | src/main — service și config | Pregătesc datele sintetice și încarcă setările Shop | [Adaptorul UI](../atf-ui/README.md) selectează schimburile observate |
-| src/test — responsabili de componentă | Reguli și controale de eșec/reparare în pachetul testat | Fără concluzii despre aplicația publicată |
+| src/test — flow | [Cont](src/test/java/com/atf/shop/flow/AccountStageTest.java), [checkout](src/test/java/com/atf/shop/flow/CheckoutStageTest.java) și [ciclul scenariului](src/test/java/com/atf/shop/flow/ShopJourneyTest.java) | Verifică fluxul prin portul UI local |
 | src/test — ui | Aceleași șase metode adnotate ale aplicației pentru oricare motor | Activare explicită; fără surse de teste duplicate pe motor |
 | [Politica de guvernanță](../atf-governance/contracts/shop/README.md) | Deținută separat de atf-governance | Fără politici sau teste de guvernanță în execuția Shop |
 
@@ -44,6 +44,17 @@ Dependențele de compoziție JUnit, Playwright și Selenium folosesc scope test.
 Modulul publicat conține cod reutilizabil al aplicației; scenariile adnotate rămân
 surse locale de test. [Contractul scenariilor](../docs/PracticeShop.md) deține
 limita business exactă, pregătirea contului și setările aplicației.
+
+### Dovezi de componentă pentru cont și checkout
+
+| Caz | Dovadă verificată |
+|---|---|
+| Cont autentificat și pregătit | Titlul confirmat din citirea stabilizată, corelat cu autentificarea acceptată |
+| Autentificare acceptată și cont nepregătit | Eșecul inițial al așteptării UI și schimbul acceptat într-un punct de control separat |
+| Autentificare respinsă, HTTP 401 | 200 așteptat, 401 observat și o singură trimitere a datelor de autentificare |
+| Comandă respinsă, HTTP 409 | HTTP 2xx așteptat, 409 observat, confirmare lipsă și o singură mutație capturată |
+
+Probele verifică evenimentele de audit tipizate prin portul UI local. Cazurile de eșec păstrează cauza principală și atașează eroarea punctului de control ca diagnostic secundar.
 
 ## Verificare și citirea rapoartelor
 
