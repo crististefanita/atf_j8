@@ -32,6 +32,7 @@ selectează explicit rădăcina când lansarea are loc din afara ierarhiei sale.
 | Pornire serviciu Selenium și stabilirea conexiunii | Timeout-ul UI capturat |
 | Observări UI normale | Timeout-ul UI capturat |
 | Citire transport Selenium, inclusiv creare sesiune și quit | Bugetul SDK de citire; independent de timeout-ul acțiunilor |
+| Pregătirea contului Shop prin HTTPS | 30 de secunde pentru fiecare POST, inclusiv citirea corpului răspunsului |
 | Întregul callback de inițializare sau oprirea proceselor OS | Nu se pretinde un termen pentru întregul callback |
 
 Fiecare validare capturează PNG-ul întregului viewport.

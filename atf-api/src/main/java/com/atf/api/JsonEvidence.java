@@ -8,7 +8,7 @@ import java.util.Set;
 
 /** Bounded JSON handling keeps private fields out of browser evidence at capture time. */
 public final class JsonEvidence {
-    private static final int MAX_BYTES = 262_144;
+    static final int MAX_BYTES = 262_144;
     private static final ObjectMapper MAPPER = new ObjectMapper(com.fasterxml.jackson.core.JsonFactory.builder()
             .streamReadConstraints(com.fasterxml.jackson.core.StreamReadConstraints.builder().maxNestingDepth(64).maxStringLength(MAX_BYTES).build())
             .enable(com.fasterxml.jackson.core.StreamReadFeature.STRICT_DUPLICATE_DETECTION).build())
