@@ -9,8 +9,6 @@ import atf.governance.jvm.JavaSourceContext;
 import atf.governance.maven.MavenProject;
 import atf.governance.ownership.LegacyImplementationRules;
 import atf.governance.publication.PublishedLibrary;
-import atf.governance.sources.SourceInventory;
-import atf.governance.sources.SourceRoot;
 import com.atf.core.RunConfiguration;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
@@ -46,7 +44,7 @@ public final class ProjectGovernanceTest {
     @Test public void ownedJavaSourcesRespectPackageAndSdkBoundaries() throws Exception {
         Path root = RunConfiguration.findRoot();
         var findings = new ArrayList<BoundaryRules.Finding>();
-        try (var context = JavaSourceContext.analyze(root, ownedJavaInputs(root, MODULES))) {
+        try (var context = JavaSourceContext.analyze(root, OwnedJavaInputs.admit(root, MODULES))) {
             Assertions.assertEquals(1, context.taskCount(), "GOV-SOURCE-BATCH: Repair hint: share one admitted syntax task across the complete source inventory.");
             for (var source : context.sources()) {
                 String relative = source.relativePath().toString().replace('\\', '/');
@@ -68,45 +66,34 @@ public final class ProjectGovernanceTest {
         var modules = List.of("atf-ui");
         Path main = Files.createDirectories(module.resolve("src/main/java")).resolve("Ui.java");
         Files.writeString(main, "class Ui {}");
-        var missing = Assertions.assertThrows(IOException.class, () -> ownedJavaInputs(root, modules));
+        var missing = Assertions.assertThrows(IOException.class, () -> OwnedJavaInputs.admit(root, modules));
         Assertions.assertTrue(missing.getMessage().contains("atf-ui/src/test/java"), missing::getMessage);
         Path tests = Files.createDirectories(module.resolve("src/test/java"));
-        var empty = Assertions.assertThrows(IOException.class, () -> ownedJavaInputs(root, modules));
+        var empty = Assertions.assertThrows(IOException.class, () -> OwnedJavaInputs.admit(root, modules));
         Assertions.assertTrue(empty.getCause().getMessage().contains("GOV-SOURCE-INVENTORY-EMPTY"), empty::getMessage);
         Path test = tests.resolve("UiTest.java");
         Files.writeString(test, "class UiTest {}");
 
         Files.writeString(pom, "<project><build><testSourceDirectory>elsewhere</testSourceDirectory></build></project>");
-        var redirect = Assertions.assertThrows(AssertionError.class, () -> ownedJavaInputs(root, modules));
+        var redirect = Assertions.assertThrows(AssertionError.class, () -> OwnedJavaInputs.admit(root, modules));
         Assertions.assertTrue(redirect.getMessage().contains("GOV-SOURCE-OWNER"), redirect::getMessage);
         Files.writeString(pom, "<project><build><testSourceDirectory>src/test/java</testSourceDirectory></build></project>");
-        Assertions.assertEquals(List.of(main, test), ownedJavaInputs(root, modules));
-    }
+        Path generated = Files.createDirectories(module.resolve("target/generated-sources")).resolve("Generated.java");
+        Files.writeString(generated, "class Generated {}");
+        Assertions.assertEquals(List.of(main, test), OwnedJavaInputs.admit(root, modules));
 
-    private static List<Path> ownedJavaInputs(Path root, List<String> modules) throws Exception {
-        Assertions.assertEquals(modules, MavenProject.read(root.resolve("pom.xml")).modules(),
-                "GOV-MODULE-INVENTORY: Repair hint: align the explicit source-owner profile with the declared reactor before scanning.");
-        var selected = new ArrayList<Path>();
-        for (String module : modules) {
-            Path owner = root.resolve(module);
-            var model = MavenProject.read(owner.resolve("pom.xml"));
-            for (String sourceSet : List.of("main", "test")) {
-                boolean test = sourceSet.equals("test");
-                String directory = "src/" + sourceSet + "/java";
-                if (model.declaresSourceDirectory(test))
-                    Assertions.assertEquals(directory, test ? model.testSourceDirectory() : model.sourceDirectory(),
-                            "GOV-SOURCE-OWNER: Repair hint: keep Maven inputs at " + module + "/" + directory
-                                    + " or update the source-owner policy and package checks together.");
-                try {
-                    var source = SourceRoot.admit(root, owner, directory, test);
-                    selected.addAll(SourceInventory.requireFiles(root, List.of(source)));
-                } catch (IOException invalid) {
-                    throw new IOException("GOV-INVENTORY: Repair hint: restore a canonical Java source set with authored files at "
-                            + module + "/" + directory, invalid);
-                }
-            }
+        for (String orphan : List.of("src/main/java/Orphan.java", "atf-ui/src/test/fixtures/Orphan.java",
+                "atf-extra/src/main/java/Orphan.java")) {
+            Path misplaced = root.resolve(orphan);
+            Files.createDirectories(misplaced.getParent());
+            Files.writeString(misplaced, "class Orphan {}");
+            var failure = Assertions.assertThrows(IOException.class, () -> OwnedJavaInputs.admit(root, modules));
+            Assertions.assertTrue(failure.getMessage().contains("GOV-SOURCE-OWNER")
+                    && failure.getMessage().contains(orphan) && failure.getMessage().contains("Repair hint:"), failure::getMessage);
+            Path repaired = Files.move(misplaced, tests.resolve(misplaced.getFileName()));
+            Assertions.assertEquals(List.of(main, repaired, test), OwnedJavaInputs.admit(root, modules));
+            Files.delete(repaired);
         }
-        return List.copyOf(selected);
     }
 
     @Test public void negativeBoundariesHaveOwnedHintsAndARealRepair() throws Exception {

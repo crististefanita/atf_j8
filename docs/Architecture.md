@@ -38,6 +38,12 @@ flowchart LR
 
 </details>
 
+## Structura surselor Java
+
+- [POM-ul rădăcină](../pom.xml) declară modulele de la rădăcina proiectului.
+- Fiecare modul își păstrează sursele Java în `src/main/java` și testele în `src/test/java`.
+- Controlul de responsabilitate verifică sursele Java din proiect. Directoarele Maven `target` conțin ieșiri generate. [Controale de responsabilitate](../atf-governance/src/test/java/com/atf/governance/ProjectGovernanceTest.java)
+
 ## Ciclul de viață al selecției și invocării
 
 ```mermaid

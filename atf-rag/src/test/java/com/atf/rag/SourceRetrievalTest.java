@@ -12,9 +12,21 @@ public final class SourceRetrievalTest {
     @TempDir Path root;
 
     @Test public void retrievalCitesExactFreshLinesAndExcludesSecretsAndGeneratedOutputs() throws Exception {
-        write("atf-shop/src/main/java/com/atf/shop/Order.java", "package com.atf.shop;\nclass Order { /* independent total */ }\n");
+        String source = "atf-shop/src/main/java/com/atf/shop/Order.java";
+        String component = "atf-shop/src/test/java/com/atf/shop/OrderTest.java";
+        write(source, "package com.atf.shop;\nclass Order { /* independent total */ }\n");
+        write(component, "class OrderTest {}\n");
+        write("atf-shop/README.md", "Shop owns the order flow.\n");
+        write("atf-shop/pom.xml", "<project/>\n");
+        write("atf-shop/notes/README.md", "independent total draft");
+        write("atf-shop/notes/src/main/java/Draft.java", "independent total draft");
+        write("atf-shop/src/legacy/java/Legacy.java", "independent total retired");
+        write("atf-shop/src/main/java/target/Generated.java", "independent total generated");
+        write("atf-unowned/src/main/java/Lookalike.java", "independent total without a module POM");
         write("config/account.local.properties", "independent total secret");
         write("artifacts/runs/report.html", "independent total generated");
+        Assertions.assertEquals(List.of("atf-shop/README.md", "atf-shop/pom.xml", source, component),
+                SourceRetrieval.inventory(root), "RAG-SCOPE: Repair hint: keep discovery within the owner module's Java lanes.");
         var found = SourceRetrieval.retrieve(root, "independent total", 5);
         Assertions.assertEquals(1, found.size()); var citation = found.getFirst();
         Assertions.assertEquals(1, citation.firstLine()); Assertions.assertEquals(2, citation.lastLine());
@@ -26,8 +38,10 @@ public final class SourceRetrievalTest {
 
     @Test public void declaredContextCannotSelectPrivateGeneratedOrEscapedFiles() throws Exception {
         write("config/public.json", "{\"context\":\"owned source\"}");
-        for (String path : Set.of("config/account.local.properties", "CONFIG/ACCOUNT.LOCAL.PROPERTIES", ".git", "artifacts/audit.json", "target/generated.java", "a/../outside.java")) {
-            write(path, "private source");
+        for (String path : Set.of("config/account.local.properties", "CONFIG/ACCOUNT.LOCAL.PROPERTIES", ".git",
+                "config/.env", "config/stage.env", "config/test.local", "artifacts/audit.json", "target/generated.java",
+                "atf-shop/src/main/java/obj/Generated.java", "a/../outside.java")) {
+            write(path, "scope sentinel");
             Assertions.assertThrows(IllegalArgumentException.class, () -> SourceRetrieval.inventory(root, Set.of(path)));
         }
         Assertions.assertEquals(1, SourceRetrieval.retrieve(root, "owned source", 5, Set.of("config/public.json")).size());
@@ -37,6 +51,7 @@ public final class SourceRetrievalTest {
     @Test public void searchMatchesWholeWordsAndIdentifierSegments() throws Exception {
         String source = "atf-shop/src/main/java/com/atf/shop/CartTotal.java";
         write("docs/Glossary.md", "Cartography totals on this guide.\n");
+        write("atf-shop/pom.xml", "<project/>\n");
         write(source, "class CartTotal { /* UI amount */ }\n");
 
         var matches = SourceRetrieval.retrieve(root, "cart total UI", 5);

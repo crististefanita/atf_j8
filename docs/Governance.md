@@ -77,6 +77,7 @@ Regulile pentru surse împart un singur JavaSourceContext admis în controlul na
 
 | Control | Limită executabilă | Reparație |
 |---|---|---|
+| GOV-SOURCE-OWNER | Sursele Java aparțin unui modul declarat în reactor | Mută fișierul indicat în `src/main/java` sau `src/test/java` al modulului |
 | JAVA-SYNTAX | Parsarea Java completă precede celelalte verificări ale sursei | Repară sintaxa; arborii parțiali nu pot califica sursa |
 | GOV-SOURCE-BATCH / GOV-LEGACY-TYPE | Un singur task de surse și un singur responsabil pentru algoritmii comuni | Restaurează delegarea comună; păstrează proba negativă cu motorul copiat și repararea efectivă |
 | RAG-OWNER-ROOT / REPORT-SOURCE-SCOPE | Responsabilii surselor și SPI există și conțin fișiere reale | Restaurează responsabilul lipsă; păstrează dovezile istorice și nu reduce profilul pentru a trece o captură nouă |
