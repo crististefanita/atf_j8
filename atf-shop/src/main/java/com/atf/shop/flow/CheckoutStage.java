@@ -4,11 +4,11 @@ import com.atf.core.Comparison;
 import com.atf.core.NetworkValidation;
 import com.atf.shop.config.ShopSettings;
 import com.atf.shop.pages.ShopControl;
-import com.atf.shop.service.ShopBrowserApi;
 import com.atf.shop.contracts.OrderExpectation;
 import com.atf.shop.contracts.ShopApiRules;
 import com.atf.shop.validation.ShopEvidence;
 import com.atf.ui.UiActions;
+import com.atf.ui.api.BrowserApi;
 import java.util.List;
 
 /** Cart totals, checkout identity, billing, payment and invoice remain distinct business boundaries. */
@@ -36,7 +36,7 @@ final class CheckoutStage {
     }
 
     private void cart() {
-        var added = new ShopBrowserApi(ui, scenario.api()).singleMutation(product.additionFence(), row -> row.method().equals("POST") && row.url().getPath().matches("/carts/[^/]+"), "add configured cart item");
+        var added = new BrowserApi(ui, scenario.api()).singleMutation(product.additionFence(), row -> row.method().equals("POST") && row.url().getPath().matches("/carts/[^/]+"), "add configured cart item");
         cartId = added.url().getPath().substring("/carts/".length());
         ui.click("Open application cart", ShopControl.CART_LINK.selector());
         var line = evidence.ready(ShopControl.CART_PRODUCT);
@@ -49,7 +49,7 @@ final class CheckoutStage {
         rows.add(money("Cart total", ShopControl.CART_TOTAL, product.expected().total()));
         List<NetworkValidation> network = List.of();
         if (scenario.api()) {
-            var state = new ShopBrowserApi(ui, scenario.api()).await(product.additionFence(), row -> ShopBrowserApi.route(row, "GET", "/carts/" + cartId), "cart state");
+            var state = new BrowserApi(ui, scenario.api()).await(product.additionFence(), row -> BrowserApi.route(row, "GET", "/carts/" + cartId), "cart state");
             network = List.of(ShopApiRules.cartAddition(added, product.id(), settings.quantity()), ShopApiRules.cartState(state, product.id(), settings.quantity()));
         }
         evidence.checkpoint("Cart contains the configured product and quantity", rows, network);
@@ -86,7 +86,7 @@ final class CheckoutStage {
         ui.select("Select billing country", ShopControl.COUNTRY.selector(), settings.billing().country());
         fill(ShopControl.POSTAL_CODE, settings.billing().postalCode());
         fill(ShopControl.HOUSE_NUMBER, settings.billing().houseNumber());
-        new ShopBrowserApi(ui, scenario.api()).await(fence, row -> row.url().getPath().equals("/postcode-lookup") && row.status() == 200, "billing address settlement");
+        new BrowserApi(ui, scenario.api()).await(fence, row -> row.url().getPath().equals("/postcode-lookup") && row.status() == 200, "billing address settlement");
         ui.await("Billing address lookup populates fields", "billing address", () -> List.of(ShopControl.STREET, ShopControl.CITY, ShopControl.STATE)
                 .stream().allMatch(control -> !ui.observe(control.selector()).value().isBlank()), Boolean.TRUE::equals);
         fill(ShopControl.STREET, settings.billing().street());
@@ -119,7 +119,7 @@ final class CheckoutStage {
                 state -> state.visible() && state.text().contains("Payment was successful")).text();
         rows = evidence.rendered(ShopControl.PAYMENT_SUCCESS);
         rows.add(new Comparison("Payment check", "Payment was successful", confirmation, confirmation.contains("Payment was successful")));
-        var payment = scenario.api() ? new ShopBrowserApi(ui, scenario.api()).singleMutation(paymentFence, row -> ShopBrowserApi.route(row, "POST", "/payment/check"), "payment check") : null;
+        var payment = scenario.api() ? new BrowserApi(ui, scenario.api()).singleMutation(paymentFence, row -> BrowserApi.route(row, "POST", "/payment/check"), "payment check") : null;
         evidence.checkpoint("Demo payment is accepted", rows, payment == null ? List.of() : List.of(ShopApiRules.payment(payment, settings.paymentMethod())));
         long orderFence = ui.trafficMarker();
         ui.click("Confirm the demo order once", ShopControl.CONFIRM.selector());
@@ -129,7 +129,7 @@ final class CheckoutStage {
         rows = evidence.rendered(ShopControl.CONFIRMATION);
         rows.add(new Comparison("Order confirmation", "Thanks for your order! and one complete invoice number", orderText,
                 orderText.contains("Thanks for your order!") && !OrderExpectation.invoice(orderText).isBlank()));
-        var order = scenario.api() ? new ShopBrowserApi(ui, scenario.api()).singleMutation(orderFence, row -> row.method().equals("POST")
+        var order = scenario.api() ? new BrowserApi(ui, scenario.api()).singleMutation(orderFence, row -> row.method().equals("POST")
                 && List.of("/invoices", "/invoices/guest").contains(row.url().getPath()), "order creation") : null;
         evidence.checkpoint("Order confirmation and invoice", rows, order == null ? List.of() : List.of(ShopApiRules.order(order, orderText, product.expected(), cartId)));
     }

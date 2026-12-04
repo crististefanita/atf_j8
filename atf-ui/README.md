@@ -57,6 +57,7 @@ flowchart LR
 | Sursă | Rol |
 |---|---|
 | [Punct de intrare](src/main/java/com/atf/ui/UiActions.java) | Observă starea prin contractul comun al motorului și publică dovezi neutre |
+| [Observare API din browser](src/main/java/com/atf/ui/api/BrowserApi.java) | Selectează schimburile capturate și păstrează cauza eșecului. [Probe de componentă](src/test/java/com/atf/ui/api/BrowserApiTest.java) |
 | src/test | Verificări private ale componentelor și controale negative |
 | [Arhitectură](../docs/Architecture.md) | Compoziția modulelor și ciclul de viață |
 
