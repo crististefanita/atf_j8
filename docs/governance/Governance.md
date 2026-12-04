@@ -193,9 +193,9 @@ Folosește rădăcinile existente ale celor două ediții. Auditul respinge căi
 
 Dovezile istorice se verifică față de blob-urile Git fixate, fără să fie declarate acceptanță curentă. [Procesul RAG](../RAG.md) cere separat revizie semantică și vizuală. Revizia vizuală deschide detaliile tuturor selectorilor lungi și respinge tăierea orizontală după deschidere.
 
-[Verificările explicațiilor diagramelor](../../atf-governance/src/main/java/com/atf/governance/DocumentationRules.java) și [probele de încălcare și remediere](../../atf-governance/src/test/java/com/atf/governance/documentation/DiagramSupportRulesTest.java) resping legendele împrumutate, paragrafele decorative, exemplele ascunse și elementele prea lungi. Constatările indică documentul, regula, remedierea și comanda de reverificare.
+[Verificările explicațiilor diagramelor](../../atf-governance/src/main/java/com/atf/governance/DocumentationRules.java) și [probele de încălcare și remediere](../../atf-governance/src/test/java/com/atf/governance/DocumentationRulesTest.java) resping legendele împrumutate, paragrafele decorative, exemplele ascunse și elementele prea lungi. Constatările indică documentul, regula, remedierea și comanda de reverificare.
 
-REPORT-HISTORICAL-BASELINE verifică intrările declarate față de obiectele Git fixate, inclusiv după mutarea căilor live. Nu rescrie dovezile capturate și nu transformă o execuție istorică în acceptanță curentă.
+Biblioteca comună verifică intrările declarate față de obiectele Git fixate. [Contractul bibliotecii](ATF_Governance_Library.md) identifică probele producătorului și limitele dovezii istorice.
 
 ## Admiterea bibliotecii comune
 

@@ -75,7 +75,10 @@ Acceptarea sursei actuale cere execuția nouă a selecției existente, dovezi na
 <summary><strong>Rulează proprietarul și dependențele necesare din reactor</strong></summary>
 
 ```powershell
-mvn -B -ntp -pl atf-governance -am verify
+$workspace = Split-Path -Parent (Get-Location).Path
+$runId = [DateTime]::UtcNow.ToString('yyyyMMdd-HHmmssfff') + '-' + [Guid]::NewGuid().ToString('N').Substring(0, 8)
+$native = Join-Path $workspace ('artifacts/test-results/governance/' + $runId)
+mvn -B -ntp -pl atf-governance -am "-Datf.governance.reportsDirectory=$native" verify
 ```
 
 Folosește [Testare](../docs/testing/README.md) pentru selecția existentă a aplicației și [Bune practici](../docs/architecture/BestPractices.md) pentru redactare.

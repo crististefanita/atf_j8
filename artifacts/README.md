@@ -23,6 +23,7 @@ flowchart LR
 |---|---|---|
 | reports/engine/extent-report.html | Un raport original pentru selecția completă a motorului | Un singur lot final acceptat |
 | target/atf-reports | Rapoarte și audituri locale brute | Ieșire de build ignorată; fără acceptare automată |
+| `artifacts/test-results/governance/<run-id>` în spațiul extern | XML Surefire original și rezultate text | Director distinct pentru fiecare rulare; păstrează selecția și revizia testată |
 | Director extern de dovezi | Audit original, XML nativ, măsurători, manifeste și recipise de revizie | Păstrare înainte de curățare; în afara catalogului |
 
 Catalogul public păstrează câte un HTML original pentru fiecare motor. Data și revizia rulării figurează în [catalogul rezultatelor](reports/README.md).
