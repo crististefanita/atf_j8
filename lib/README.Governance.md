@@ -32,7 +32,7 @@ Governance Kit oferă o singură implementare pentru verificările portabile de 
 ```text
 JAR SHA-256: c650e98e718e6f1cc2990a2935695007ab93d2c7f565a6b44e4a8fb1257231b4
 POM SHA-256: d87e631ec42247dd2dd0f6c36a2a1ae71ec7303692eb8fcda44998ad25bff171
-Source seal: 8453cb29199228c538bdade5fe2db091dd1605643dc94f001fbf67289943de3a
+Source seal: 49d631d909f93dabfd7e97ad02695d2399295562ab9bfda631dc5181dde289fe
 ```
 
 </details>

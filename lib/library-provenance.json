@@ -52,7 +52,7 @@
     "jarSha256": "c650e98e718e6f1cc2990a2935695007ab93d2c7f565a6b44e4a8fb1257231b4",
     "pomSha256": "d87e631ec42247dd2dd0f6c36a2a1ae71ec7303692eb8fcda44998ad25bff171",
     "producerModule": "atf-governance-kit",
-    "producerSourceInputsSha256": "8453cb29199228c538bdade5fe2db091dd1605643dc94f001fbf67289943de3a",
+    "producerSourceInputsSha256": "49d631d909f93dabfd7e97ad02695d2399295562ab9bfda631dc5181dde289fe",
     "producerInputFiles": [
       {
         "path": ".gitattributes",
@@ -60,7 +60,7 @@
       },
       {
         "path": "README.md",
-        "sha256": "19acc67afa53cc0bfdc024b6c079cdbfc0fdc1e8b0970679a1d333fd871a7cda"
+        "sha256": "3e090c26c5c33e5f5a4a56267957c90c09bab039f63f88774bc8077054104fe7"
       },
       {
         "path": "pom.xml",
@@ -428,7 +428,7 @@
       },
       {
         "path": "src/test/java/atf/governance/documentation/profiled/EditionParityRulesTest.java",
-        "sha256": "99de3e696a4f5cd498435642098fb798cf9a1f9e5fb29fc57a4b247685ba4a50"
+        "sha256": "bde875ad55532e4069549a627f84493b39398079cd81f3059a1fa8d3b1cc6e76"
       },
       {
         "path": "src/test/java/atf/governance/documentation/profiled/ProfiledDocumentationTest.java",
@@ -708,7 +708,15 @@
       },
       {
         "path": "tools/Source_Analysis_Benchmark.md",
-        "sha256": "8b57fd14285a13c39db72cc6766e06695656198cbf245f1c6f351a4c2d1e190d"
+        "sha256": "d480ba0842e5060702bf2dc87165f78b2cfc7cd231754faab8f2491fdf82fcaa"
+      },
+      {
+        "path": "tools/evidence/.gitattributes",
+        "sha256": "a88688189cbcd732154413c53bdcc1fdd7695aae09376a4e76d57c3824acdbb1"
+      },
+      {
+        "path": "tools/evidence/benchmark.json",
+        "sha256": "222f20f65a39a2a6b1eeeb98169f18d4599b59e8e1ea8e793dfead764b9c10ca"
       },
       {
         "path": "tools/publish.mjs",
@@ -933,7 +941,7 @@
         "atf.governance.xml.XmlDocumentsTest#internalEntitiesAndMalformedXmlCannotBecomeEmptySuccess",
         "atf.governance.xml.XmlDocumentsTest#strictDocumentsRejectDoctypeAndRepairToOrdinaryXml"
       ],
-      "sealedAt": "2026-12-04T10:31:18.894Z"
+      "sealedAt": "2026-12-04T12:21:37.894Z"
     },
     "sourceIncluded": false,
     "policySchema": 1,
