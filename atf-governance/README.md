@@ -61,6 +61,10 @@ The Shop alignment test reads executable declarations and verifies the contracte
 
 The documentation check, paired-edition audit and receipt validation share one Markdown inventory. Current evidence validates the required source owners, and historical verification uses the inputs recorded at capture.
 
+The separate JUnit review applies the library to the protected Shop, test and
+build inputs. It uses the project register and original Surefire evidence.
+[Test-change register and selected verification](../docs/governance/ATF_Test_Changes_Baseline.md)
+
 ## Acceptance boundary
 
 Current-source acceptance requires fresh execution of the existing selection, source-bound native evidence and actual rendered review. The final cohort is admitted separately from library and documentation checks. Historical reports remain external and cannot substitute for current qualification.

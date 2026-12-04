@@ -11,9 +11,10 @@ The Governance Kit is consumed as a pinned JAR/POM with an explicit local profil
 | Java source, Maven and copy detection | Required source sets, module direction and SDK ownership | [Ownership tests](../../atf-governance/src/test/java/com/atf/governance/OwnershipRulesTest.java) |
 | Java test declarations | Shop scenario identities and one test source for both engines | [Scenario alignment](../../atf-governance/src/test/java/com/atf/governance/ApplicationAlignmentTest.java) |
 | Inventory and native XML | Source owners, browser engine and report identity | [Evidence admission](../../atf-governance/src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java) |
+| Test-change control | Protected paths, governed tests and owner register | [JUnit gate](../../atf-governance/src/test/java/com/atf/governance/ProtectedTestChangesIT.java) · [Test-change register](ATF_Test_Changes_Baseline.md) |
 | Publication identity | Loaded Governance Kit and Extent JAR/POM pairs | [Kit adoption](../../atf-governance/src/test/java/com/atf/governance/SharedGovernanceAdoptionTest.java) · [Extent pair](../../atf-governance/src/test/java/com/atf/governance/ProjectGovernanceTest.java) |
 
-The active publication is `atf.api:atf-governance-kit:1.0.0-g10` with neutral `atf.api:atf-core:1.0.0-c6`. Recorded historical evidence keeps its original versions and hashes.
+The active publication is `atf.api:atf-governance-kit:1.0.0-g12` with neutral `atf.api:atf-core:1.0.0-c6`. Recorded historical evidence keeps its original versions and hashes.
 
 ## Verification flow
 
@@ -43,7 +44,7 @@ flowchart LR
 - The [integration guide](../../lib/README.Governance.md) separates shared mechanisms from local ownership.
 - The [shared native reader](https://github.com/crististefanita/atf_j0/blob/351f868a1e9012f9b95937858230c6f24c259209/atf-governance-kit/src/main/java/atf/governance/reports/NativeTestReports.java) reconciles Surefire identities, counters and outcomes.
 - The [consumer adoption example](https://github.com/crististefanita/atf_j1/blob/5e9b60b6ca303a7b551886e68de8d2816608954b/atf-tests/src/test/java/atf/api/tests/governance/library/GovernanceLibraryAdoptionTest.java#L32) exercises a shared rule with an invalid input and its repair.
-- The [reference test-change register](https://github.com/crististefanita/atf_j1/blob/main/docs/governance/ATF_Test_Changes_Baseline.md) connects feedback, exact Git paths and native proof. The producer's `GOV-010` and the local adoption item track the work required to reuse this model here. [Producer feedback](https://github.com/crististefanita/atf_j0/blob/main/docs/feedback/ATF_Governance_Library_Feedback.md) · [Local feedback](../feedback/README.md)
+- The [local test-change register](ATF_Test_Changes_Baseline.md) applies this project's protected paths and native testing-documentation proof. The [reference register](https://github.com/crististefanita/atf_j1/blob/main/docs/governance/ATF_Test_Changes_Baseline.md) connects owner feedback, exact Git paths and native proof. [Producer feedback](https://github.com/crististefanita/atf_j0/blob/main/docs/feedback/ATF_Governance_Library_Feedback.md) · [Local feedback](../feedback/README.md)
 - The [producer evidence cases](https://github.com/crististefanita/atf_j0/blob/1b69c44033ad642e1c1a554c6c121e2d8135be9f/atf-governance-kit/src/test/java/atf/governance/evidence/EvidenceChecksTest.java) cover pinned Git files and exact catalog inventories.
 - The [local admission test](../../atf-governance/src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java) applies that pattern to native reports and engine ownership.
 

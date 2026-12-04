@@ -1,15 +1,126 @@
-# Test change register
+# Test-change register
 
 ## At a glance
 
-Test changes for GAT reactor, Practice Shop, Selenium, Playwright and native evidence stay with this project. The library producer maintains the [shared libraries](https://github.com/crististefanita/atf_j0/blob/main/docs/governance/ATF_Governance_Library.md) and [their test controls](https://github.com/crististefanita/atf_j0/blob/main/docs/governance/ATF_Test_Changes_Baseline.md).
+Protected test changes need an exact Git base, an accountable owner and original
+native evidence. The [governance library](ATF_Governance_Library.md) supplies
+Git classification, register validation and receipt checks. The project owns
+[protected paths](../../atf-governance/contracts/test-change-paths.txt) and the
+[JUnit entry point](../../atf-governance/src/test/java/com/atf/governance/ProtectedTestChangesIT.java).
 
-The [native GAT policy](Governance.md) governs scenario owners, browser engines and acceptance evidence. The change review records exact local test paths, a Git base and the native result.
+The [governance index](README.md) connects these controls to the GAT reactor
+and Practice Shop. Follow the [local ownership policy](Governance.md) and
+[shared producer controls](https://github.com/crististefanita/atf_j0/blob/main/docs/governance/ATF_Test_Changes_Baseline.md).
 
-## Reviewing a change
+## What needs review
 
-- Identify the owner, invariant and exact path of each changed test.
-- Bind the diff to an immutable Git base and to native test evidence from TMP.
-- Keep the oracle and negative proof with the local policy owner.
+| Protected scope | Review focus |
+|---|---|
+| Reactor test sources and POMs | Selection, assertions, coverage and fixtures |
+| Shop and contract sources | Business expectations, fixture ownership and checkpoint meaning |
+| JUnit, governance and their contracts | Execution, policy and the audit trail |
+| Browser, Shop, Extent, review and build settings | Execution inputs, evidence and visibility |
 
-[Governance](README.md) · [Local checks](../../atf-governance/README.md).
+The Shop or module owner explains the change and approves its exact paths.
+The governance owner reviews the native proof before promoting the record.
+Use a full ancestor commit. Git includes committed, staged, unstaged and
+untracked changes. A move requires approval for both paths and permission to
+delete the original.
+
+## From request to verified control
+
+1. Put the `ACTIVE` control in a dedicated [owner feedback](../feedback/README.md)
+   document and link it from pending work. Give it a unique ID, immutable base,
+   expiry, reason, native selector and exact paths. Declare deletion when needed.
+2. Run the selected native tests in an isolated worktree. Keep original
+   Surefire XML and the scope receipt outside the checkout. Use the same
+   tested source for the refusal and the passing run.
+3. Move the control to this register as `VERIFIED` with its evidence digest.
+   Recheck with the archived receipt. Match the reviewed base, changed paths
+   and tested source. Keep earlier records with their original base and evidence.
+
+A missing, expired or wrong-base control cannot authorize a protected change.
+An undeclared deletion requires approval or restoration. For evidence findings,
+repeat actual native qualification and retain the original reports.
+
+## Run the review
+
+The JUnit gate is an explicit selection. Ordinary component and governance
+runs give their own verdicts. For a test-change review, supply the full Git SHA
+or set `ATF_TEST_CHANGE_BASE_REF` in CI. A checkout without the Git history needed
+for that base fails the selected review.
+
+<details>
+<summary><strong>Run the selected JUnit gate and governance checks</strong></summary>
+
+```powershell
+$base = '<full ancestor Git SHA>'
+$archive = '<absolute path to the external evidence directory>'
+$stamp = '<scope stamp printed by the Governance Kit>'
+mvn -B -ntp -pl atf-governance -am -DskipTests install
+
+$gate = 'com.atf.governance.ProtectedTestChangesIT'
+$tests = @(
+    $gate
+    'com.atf.governance.DocumentationRulesTest'
+    'com.atf.governance.GovernanceRulesTest'
+    'com.atf.governance.documentation.TestingDocumentationRulesTest'
+)
+mvn -B -ntp -pl atf-governance "-Dtest=$($tests -join ',')" "-Datf.governance.testChanges.baseRef=$base" "-Datf.governance.testChanges.evidenceDirectory=$archive" "-Datf.governance.testChanges.runStamp=$stamp" test
+```
+
+The [producer command contract](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md)
+defines scope preparation and receipt recording.
+
+The first command prepares the local reactor dependencies. For the refusal,
+withhold the `ACTIVE` entry in the isolated worktree and set `$tests = @($gate)`
+before running the second command. The original gate XML
+must report `TEST-CHANGE-REQUIRED` with the actual protected path and base.
+
+Restore the entry and retain the original XML for every selected class in the
+passing run. The selection covers the changed testing-documentation rules
+and their existing native governance checks.
+
+</details>
+
+## Verified controls
+
+The two editions share this register. Each control identifies the exact base
+and external receipt of its own edition.
+
+<details>
+<summary><strong>Qualified native evidence from initial adoption</strong></summary>
+
+```yaml
+testChanges:
+  - id: F-079-EN-G12-CURRENT
+    status: VERIFIED
+    base: d68e129e4759efce371f88c4402034fc89f6f20c
+    expires: 2027-01-03
+    reason: Wire the shared protected test-change gate and preserve localized governance paired with engine-neutral Shop component proof.
+    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.governance.DocumentationRulesTest,com.atf.governance.GovernanceRulesTest,com.atf.governance.documentation.TestingDocumentationRulesTest test'
+    evidenceSha256: 4f83bf8d7ab4fdba2a2cd59911f3562e3753c6a5fc262c2d6a4b2b7d39768424
+    paths:
+      - atf-governance/contracts/test-change-paths.txt
+      - atf-governance/src/main/java/com/atf/governance/ConsumerGovernancePolicy.java
+      - atf-governance/src/test/java/com/atf/governance/ProtectedTestChangesIT.java
+      - atf-governance/src/test/java/com/atf/governance/SharedGovernanceAdoptionTest.java
+      - lib/library-provenance.json
+      - pom.xml
+  - id: F-079-RO-G12-CURRENT
+    status: VERIFIED
+    base: bcda856ffafdc02d6000cf14bf8596dd1881e45e
+    expires: 2027-01-03
+    reason: Wire the shared protected test-change gate and preserve localized governance paired with engine-neutral Shop component proof.
+    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.governance.DocumentationRulesTest,com.atf.governance.GovernanceRulesTest,com.atf.governance.documentation.TestingDocumentationRulesTest test'
+    evidenceSha256: ba037d464ea4ec395cfcfe715d00a527601d847bc630a75de668dab7bc2a0df6
+    paths:
+      - atf-governance/contracts/test-change-paths.txt
+      - atf-governance/src/main/java/com/atf/governance/ConsumerGovernancePolicy.java
+      - atf-governance/src/test/java/com/atf/governance/ProtectedTestChangesIT.java
+      - atf-governance/src/test/java/com/atf/governance/SharedGovernanceAdoptionTest.java
+      - lib/library-provenance.json
+      - pom.xml
+```
+
+</details>

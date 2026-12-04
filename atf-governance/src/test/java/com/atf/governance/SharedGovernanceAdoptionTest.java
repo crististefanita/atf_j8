@@ -3,6 +3,7 @@ package com.atf.governance;
 import atf.governance.Admission;
 import atf.governance.LibraryIdentity;
 import atf.governance.ProjectScope;
+import atf.governance.changes.TestChangeGate;
 import atf.governance.documentation.links.DocumentationLocalLinks;
 import atf.governance.documentation.tables.EvidenceTableRules;
 import atf.governance.documentation.profiled.FeedbackTableRules;
@@ -64,7 +65,7 @@ public final class SharedGovernanceAdoptionTest {
         var loaded = LibraryIdentity.loaded(MarkdownSource.class);
         for (Class<?> mechanism : List.of(DocumentationLocalLinks.class, EvidenceTableRules.class, FeedbackTableRules.class,
                 TechnologyOverviewRules.class, TextIdentityRules.class, MarkdownCodeSpans.class,
-                CanonicalFiles.class, CohortRules.class, OrderedExecutionEvidence.class, SourceCitations.class,
+                CanonicalFiles.class, CohortRules.class, OrderedExecutionEvidence.class, SourceCitations.class, TestChangeGate.class,
                 MavenSourceOwnership.class, SourceRoot.class, SourceInventory.class,
                 JavaDeclarationSpacing.class, JavaSourceContext.class,
                 JavaSourceRules.class, JavaTestDeclarations.class, JavaLayerRules.class, ReviewedTestMethods.class,

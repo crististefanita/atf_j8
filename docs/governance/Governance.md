@@ -199,6 +199,10 @@ REPORT-HISTORICAL-BASELINE checks declared inputs against pinned Git objects, in
 
 ## Shared-library admission
 
+The [test-change register](ATF_Test_Changes_Baseline.md) records the exact base,
+scope, owner and evidence of protected changes. The selected native gate
+returns a path-specific finding and repair when a control or its proof fails.
+
 The [governance module](../../atf-governance/README.md) retains local policy and Jupiter identities. Common mechanics come from the pinned pair; parser implementations are not copied into the consumer.
 
 - `GOV-ROOT` / `GOV-INVENTORY-EMPTY` / `GOV-SCOPE` refuse empty, missing or noncanonical required scope.
