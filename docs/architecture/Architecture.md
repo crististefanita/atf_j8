@@ -9,14 +9,14 @@ adaptoare consumatoare, astfel încât o pagină nu importă WebDriver sau Playw
 ```mermaid
 %%{init: {"theme":"neutral","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6}}}%%
 flowchart LR
-    Shop["Shop"] -->|uses| UI["UI contract"]
-    Shop -->|checks| Contracts["Shop contracts"]
-    Shop -.->|test scope| JUnit["JUnit adapter"]
-    Shop -.->|test scope| Providers["Browser providers"]
-    Providers -->|implement| UI
-    JUnit -->|publishes| Reporting["Reporting"]
-    UI -->|records| API["HTTP evidence"]
-    UI -->|uses| Core["Core"]
+    Shop["Shop"] -->|folosește| UI["Contract UI"]
+    Shop -->|verifică| Contracts["Contracte Shop"]
+    Shop -.->|la testare| JUnit["Adaptor JUnit"]
+    Shop -.->|la testare| Providers["Furnizori UI"]
+    Providers -->|implementează| UI
+    JUnit -->|publică| Reporting["Raportare"]
+    UI -->|înregistrează| API["Dovezi HTTP"]
+    UI -->|folosește| Core["Core"]
 ```
 
 <details>
@@ -46,14 +46,14 @@ flowchart LR
 ```mermaid
 %%{init: {"theme":"neutral","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6}}}%%
 flowchart LR
-    Config["Selection settings"] -->|opens| Session["One report"]
-    Session -->|acquires| Browser["Owned browser"]
-    Browser -->|drives| Test["Case execution"]
-    Test -->|publishes| Evidence["Comparisons"]
-    Evidence -->|triggers| Cleanup["Browser release"]
-    Cleanup -->|decides| More{"More cases?"}
-    More -->|yes| Browser
-    More -->|no| Close["Close report"]
+    Config["Setări de selecție"] -->|deschide| Session["Raport unic"]
+    Session -->|alocă| Browser["Browser alocat"]
+    Browser -->|rulează| Test["Execuție caz"]
+    Test -->|publică| Evidence["Comparații"]
+    Evidence -->|declanșează| Cleanup["Eliberare browser"]
+    Cleanup -->|decide| More{"Mai sunt cazuri?"}
+    More -->|da| Browser
+    More -->|nu| Close["Închide raportul"]
 ```
 
 <details>

@@ -30,14 +30,14 @@ complete devin dovezi Extent prin biblioteca Reporting publicată.
 ```mermaid
 %%{init: {"theme":"neutral","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6}}}%%
 flowchart LR
-    Test["JUnit case"] -->|uses| UI["UI contract"]
-    UI -->|selects| Choice{"Engine"}
-    Choice -->|runs| PW["Playwright"]
-    Choice -->|runs| SE["Selenium"]
-    PW -->|observes| Proof["UI + API proof"]
-    SE -->|observes| Proof
-    UI -->|compares| Proof
-    Proof -->|publishes| Report["Extent HTML"]
+    Test["Caz JUnit"] -->|folosește| UI["Contract UI"]
+    Test -->|citește| Choice{"Setare motor"}
+    Choice -->|alege| PW["Playwright"]
+    Choice -->|alege| SE["Selenium"]
+    PW -->|observă| Proof["Dovezi UI + API"]
+    SE -->|observă| Proof
+    UI -->|compară| Proof
+    Proof -->|publică| Report["Extent HTML"]
 ```
 
 <details>
