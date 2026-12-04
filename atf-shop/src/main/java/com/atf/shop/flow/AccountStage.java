@@ -6,7 +6,7 @@ import com.atf.shop.config.ShopCredentials;
 import com.atf.shop.config.ShopSettings;
 import com.atf.shop.pages.ShopControl;
 import com.atf.shop.service.ShopBrowserApi;
-import com.atf.shop.validation.ShopApiRules;
+import com.atf.shop.contracts.ShopApiRules;
 import com.atf.shop.validation.ShopEvidence;
 import com.atf.ui.UiActions;
 import java.net.URI;

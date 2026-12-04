@@ -5,6 +5,7 @@
   <artifactId>atf-shop</artifactId>
   <dependencies>
     <dependency><groupId>com.atf</groupId><artifactId>atf-ui</artifactId></dependency>
+    <dependency><groupId>com.atf</groupId><artifactId>atf-shop-contracts</artifactId></dependency>
     <dependency><groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter</artifactId><scope>test</scope></dependency>
     <dependency><groupId>com.atf</groupId><artifactId>atf-junit</artifactId><scope>test</scope></dependency>
     <dependency><groupId>com.atf</groupId><artifactId>atf-playwright</artifactId><scope>test</scope></dependency>

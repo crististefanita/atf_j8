@@ -31,7 +31,7 @@ public final class BoundaryRules {
             findings.add(new Finding("IMPORT-EXPLICIT", path, imported.qualifiedName() + " at line " + imported.line(),
                     "Name each imported type or static member explicitly so dependencies remain reviewable."));
         String namespace = source.packageName();
-        String family = ConsumerGovernancePolicy.PACKAGE_PREFIX + module.substring("atf-".length());
+        String family = ConsumerGovernancePolicy.PACKAGE_PREFIX + module.substring("atf-".length()).replace('-', '.');
         String portable = path.replace('\\', '/');
         int marker = portable.indexOf("/java/");
         for (String duplicate : JavaSourceRules.duplicateImports(source)) findings.add(new Finding("IMPORT-DUPLICATE", path, duplicate,

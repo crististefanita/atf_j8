@@ -1,8 +1,8 @@
 # Practice Shop — scenarios and application services
 
 This module owns the application's intent from catalog selection to invoice
-confirmation. Reusable pages, stages and independent expectations stay together;
-the six existing JUnit methods select Playwright or Selenium through configuration.
+confirmation. Pages and stages use [Shop contracts](../atf-shop-contracts/README.md).
+The six JUnit methods select Playwright or Selenium through configuration.
 
 ```mermaid
 flowchart LR
@@ -34,7 +34,7 @@ flowchart LR
 | Area | Owns | Boundary |
 |---|---|---|
 | src/main — pages and flow | Catalog controls, shared stages and journey composition | Neutral UI types; no runner or provider SDK imports |
-| src/main — validation | Product/cart identity, invoice correlation and independent totals | Observations cannot define their own expected result |
+| src/main — validation | Attaches comparisons to UI checkpoints | [Shop contracts](../atf-shop-contracts/README.md) define expected values |
 | src/main — service and config | Passive exchange selection and explicit synthetic fixture preparation | Preparation is separate from evidence observed in the browser |
 | src/test — component owners | Rules and failure/repair controls at their tested package | No application deployment claim |
 | src/test — ui | The same six annotated application methods for either engine | Explicit opt-in; no duplicate engine-specific test sources |
