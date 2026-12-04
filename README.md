@@ -31,9 +31,9 @@ The [documentation map](docs/README.md) routes each question to one owner.
 %%{init: {"theme":"neutral","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6}}}%%
 flowchart LR
     Test["JUnit case"] -->|uses| UI["UI contract"]
-    UI -->|selects| Choice{"Engine"}
-    Choice -->|runs| PW["Playwright"]
-    Choice -->|runs| SE["Selenium"]
+    Test -->|reads| Choice{"Engine setting"}
+    Choice -->|selects| PW["Playwright"]
+    Choice -->|selects| SE["Selenium"]
     PW -->|observes| Proof["UI + API proof"]
     SE -->|observes| Proof
     UI -->|compares| Proof

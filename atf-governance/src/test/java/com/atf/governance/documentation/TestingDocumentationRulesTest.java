@@ -25,6 +25,7 @@ public final class TestingDocumentationRulesTest {
         var guide = MarkdownSource.parse(documents.get("docs/testing/ATF_TestingGuide.md"));
         var matrix = guide.tables().stream().filter(table -> table.rows().getFirst().size() == 6).findFirst().orElseThrow();
         var modules = matrix.rows().stream().skip(1).map(row -> row.getFirst())
+                .filter(cell -> !cell.matches(":?-+:?"))
                 .map(cell -> cell.replaceFirst("^\\[([^]]+)]\\(.*$", "$1")).sorted().toList();
         Assertions.assertEquals(ConsumerGovernancePolicy.MODULES.stream().sorted().toList(), modules,
                 "DOC-TEST-MATRIX: list each Maven module exactly once with its declared verification levels.");
