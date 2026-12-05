@@ -10,7 +10,6 @@ Trimite verificările reutilizabile prin [contractul bibliotecii](../governance/
 | ID | Prioritate | Responsabil | ToDo și criteriu de închidere |
 |---|---|---|---|
 | F-078 | P2 | [Guvernanță](../governance/Governance.md) | Folosește [verificatorul raportului](../../atf-reporting/src/main/java/com/atf/reporting/ReportEvidenceReview.java) pentru fiecare caz Shop selectat. Respinge comparațiile lipsă chiar dacă titlul și rezultatul cazului trec |
-| F-080 | P2 | [Guvernanță](../governance/Governance.md) | Arhivează refuzul și remedierea Surefire pentru [controalele în așteptare](../governance/ATF_Test_Changes_Baseline.md#pending-native-evidence). |
 | F-069 | P3 | [Adaptor de raportare](../../atf-reporting/README.md) | Corelează rapoartele Extent originale cu dovezile de execuție salvate. Verifică dacă raportul Selenium se închide în cel mult 60 de secunde. Trimite producătorului defectele de randare |
 | F-077 | P3 | [RAG](../../atf-rag/README.md) | Indică fișierul cu UTF-8 invalid. Un test cu surse mixte trebuie să păstreze citările valide și să respingă sursele invalide selectate explicit |
 
