@@ -217,3 +217,30 @@ testChanges:
 ```
 
 </details>
+
+<details>
+<summary><strong>UI catalog governance</strong></summary>
+
+```yaml
+testChanges:
+  - id: UI-DOC-EN
+    status: VERIFIED
+    evidenceSha256: 58aec82ff4bbe007bbe5b1149e59ed90117663de5d9d4d5be3bed61493e90119
+    base: 5d109e7bcc859b9e2a7394d294f6cdbfc782d614
+    expires: 2027-01-03
+    reason: "Check that the UI catalog reflects the public methods on UiActions."
+    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.governance.DocumentationRulesTest test'
+    paths:
+      - atf-governance/src/main/java/com/atf/governance/DocumentationRules.java
+  - id: UI-DOC-RO
+    status: VERIFIED
+    evidenceSha256: cceca57995b56010fd23d3bb2d08aa354a6925d0ddf8ff0ffa4217592d07b80d
+    base: 9822d69f18d3035758482d4debb21f9807a0f58e
+    expires: 2027-01-03
+    reason: "Verifică dacă documentația UI reflectă metodele publice din UiActions."
+    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.governance.DocumentationRulesTest test'
+    paths:
+      - atf-governance/src/main/java/com/atf/governance/DocumentationRules.java
+```
+
+</details>
