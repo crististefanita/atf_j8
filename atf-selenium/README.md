@@ -5,17 +5,17 @@ This provider owns ChromeDriver and its browser session. Selenium Manager resolv
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    UI["UI contract"] -->|binds to| Provider["SeleniumProvider"]
-    Provider -->|calls| Driver["ChromeDriver"]
-    Driver -->|drives| Browser["Desktop Chrome"]
+    Action["Click or fill"] -->|locates| Match["First CSS match"]
+    Match -->|checks| Ready["Explicit wait"]
+    Ready -->|acts in| Browser["Chrome"]
 ```
 
 <details>
 <summary><strong>Legend — ownership and proof</strong></summary>
 
-- Arrows trace WebDriver acquisition from the neutral contract to desktop Chrome.
-- The provider owns the driver service, explicit waits and resource release.
-- The UI action budget remains separate from the SDK transport read budget used by session creation and quit.
+- WebDriver uses the first CSS match. The wait checks visibility and enablement. Filling also requires an editable input.
+- The adapter owns the driver and releases the session. The UI action timeout is separate from the driver transport.
+- After the action, the scenario waits for application state and makes the comparison.
 
 </details>
 
@@ -30,13 +30,15 @@ flowchart LR
 
 ## UI adapter behavior
 
-Scenarios use the [shared interaction catalog](../atf-ui/README.md#ui-interactions). The adapter below executes those operations in the browser.
+Start with the [shared catalog](../atf-ui/README.md#ui-interactions). Use the [product search](../atf-ui/README.md#ui-catalog-example) for click and result checking or the [native selection](../atf-ui/README.md#ui-select-example) for choosing by label.
 
 | Operation | Browser behavior |
 |---|---|
 | Navigation | WebDriver opens the URI. Use a DOM observation to check application readiness. |
 | Click and fill | Explicit waits check visibility and enablement. Filling also requires an editable input. |
 | Read and select | Text waits for visibility and native selection uses the option’s visible label. A DOM snapshot inspects the first match. |
+
+When an element remains hidden or disabled, check the state the scenario is waiting for. If WebDriver finds the element but click fails, inspect what is covering the target.
 
 [Adapter implementation](src/main/java/com/atf/selenium/SeleniumEngine.java).
 

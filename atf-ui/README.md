@@ -7,16 +7,17 @@ The engine contract and audited actions return observations. Business comparison
 flowchart LR
     Page["Page object"] -->|calls| Actions["UiActions"]
     Actions -->|delegates to| Engine["UI contract"]
-    Engine -->|uses| Playwright["Playwright"]
-    Engine -->|uses| Selenium["Selenium"]
+    Engine -->|implemented by| Playwright["Playwright"]
+    Engine -->|implemented by| Selenium["Selenium"]
+    Actions -->|compares| Result["Expected and actual"]
 ```
 
 <details>
 <summary><strong>Legend — ownership and proof</strong></summary>
 
-- The page object expresses intent through shared operations and CSS selectors.
-- Configuration selects one adapter for the run.
-- The adapter performs the action. The comparison decides whether the result meets the expectation.
+- The page object uses shared operations and CSS selectors.
+- Configuration selects one adapter for the run. The two engine arrows show the available implementations.
+- The comparison branch checks the observed value against the scenario expectation.
 
 </details>
 
@@ -53,16 +54,35 @@ Use `UiActions` in page objects. Select the engine at startup and keep the same 
 
 Browser availability, screenshots and resource release belong to the run lifecycle. For traffic, see the [API contract](../atf-api/README.md).
 
-### Catalog search example
+<a id="ui-catalog-example"></a>
 
-The example receives a prepared `ui` and a `productCss` selector for the expected product. The search clicks once. The wait repeats the result observation.
+### Search and check the product name
+
+Start with prepared `ui`, the catalog URI, the product ID and the expected name from scenario data. The selector identifies the product by ID. The comparison reads the displayed name separately.
 
 ```java
+var resultCss = "a[data-test='product-" + productId + "'] [data-test='product-name']";
 ui.open(catalogUri);
-ui.fill("Enter product name", "input#search-query", productName);
+ui.fill("Enter product name", "input#search-query", expectedName);
 ui.click("Submit product search", "button[data-test='search-submit']");
-ui.await("Product result appears", productCss,
-        () -> ui.observe(productCss), ElementState::visible);
+ui.await("Product result is ready", resultCss,
+        () -> ui.observe(resultCss), state -> state.count() == 1 && state.visible());
+ui.expectText("Check product name", resultCss, expectedName);
+```
+
+The wait requires one visible match and repeats only the read. The example checks the visible card name. To verify the filter, wait for the application’s results update and check the resulting list.
+
+<a id="ui-select-example"></a>
+
+### Choose an option in a native control
+
+On the registration form, `countryLabel` is the visible country label. Choose the option once and check the selected text.
+
+```java
+var countryCss = "select#country";
+ui.select("Select registration country", countryCss, countryLabel);
+ui.await("Country option is selected", countryCss,
+        () -> ui.observe(countryCss), state -> countryLabel.equals(state.selectedText()));
 ```
 
 For execution details, see [Playwright](../atf-playwright/README.md#ui-provider-behavior) and [Selenium](../atf-selenium/README.md#ui-provider-behavior).

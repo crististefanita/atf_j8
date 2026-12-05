@@ -5,17 +5,17 @@ This provider owns Playwright, Chromium, context and page resources. SDK types r
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    UI["UI contract"] -->|binds to| Provider["PlaywrightProvider"]
-    Provider -->|calls| SDK["Playwright SDK"]
-    SDK -->|drives| Browser["Desktop Chromium"]
+    Action["Click or fill"] -->|locates| Match["First CSS match"]
+    Match -->|checks| Ready["SDK actionability"]
+    Ready -->|acts in| Browser["Chromium"]
 ```
 
 <details>
 <summary><strong>Legend — ownership and proof</strong></summary>
 
-- Arrows trace provider acquisition through the SDK to prepared desktop Chromium.
-- The provider owns runtime, browser, context and page release.
-- SDK operations do not decide whether a business expectation passed.
+- Playwright uses the first CSS match. The SDK waits for the conditions required by click or fill.
+- The adapter acquires and releases the runtime, browser, context and page.
+- After the action, the scenario waits for application state and makes the comparison.
 
 </details>
 
@@ -30,13 +30,15 @@ flowchart LR
 
 ## UI adapter behavior
 
-Scenarios use the [shared interaction catalog](../atf-ui/README.md#ui-interactions). The adapter below executes those operations in the browser.
+Start with the [shared catalog](../atf-ui/README.md#ui-interactions). Use the [product search](../atf-ui/README.md#ui-catalog-example) for click and result checking or the [native selection](../atf-ui/README.md#ui-select-example) for choosing by label.
 
 | Operation | Browser behavior |
 |---|---|
 | Navigation | Waits for `DOMContentLoaded`. Use a DOM observation to check when the application is ready. |
 | Click and fill | Playwright waits for the actionability required by the operation on the first CSS match. |
 | Read and select | Text waits for visibility. Selection uses the option’s visible label. A DOM snapshot can show an absent first match. |
+
+When an action succeeds while the UI is still updating, wait on a state observation. For an ambiguous target, check the match count and narrow the selector.
 
 [Adapter implementation](src/main/java/com/atf/playwright/PlaywrightEngine.java).
 
