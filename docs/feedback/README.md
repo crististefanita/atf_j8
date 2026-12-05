@@ -20,20 +20,3 @@ Trimite verificările reutilizabile prin [contractul bibliotecii](../governance/
 - **F-078.** Păstrează XML-ul original al fiecărui caz, auditul cu amprenta HTML și raportul Extent. Folosește aceeași probă pentru refuz și remediere.
 
 </details>
-
-<details>
-<summary><strong>Verificarea API-ului din exemplele UI</strong></summary>
-
-```yaml
-testChanges:
-  - id: UI-API-RO
-    status: ACTIVE
-    base: 76e4429bffebaaeb3f51c452a96fcba0a42d6389
-    expires: 2027-01-03
-    reason: "Compilează exemplele documentate cu API-ul UI curent și respinge apelurile invalide."
-    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.governance.UiCatalogExamplesTest test'
-    paths:
-      - atf-governance/src/test/java/com/atf/governance/UiCatalogExamplesTest.java
-```
-
-</details>

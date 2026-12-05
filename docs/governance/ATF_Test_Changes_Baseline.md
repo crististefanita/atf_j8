@@ -294,3 +294,30 @@ testChanges:
 ```
 
 </details>
+
+<details>
+<summary><strong>Compilarea exemplelor UI</strong></summary>
+
+```yaml
+testChanges:
+  - id: UI-API-EN
+    status: VERIFIED
+    evidenceSha256: 54ab9974973285d90d0a5491f2cd81b72ba9dafc3bc0623d915f79c98994c315
+    base: 102aea78482872a07267c8a9cf453085f2f4fbd6
+    expires: 2027-01-03
+    reason: "Compile the documented examples against the current UI API and reject invalid calls."
+    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.governance.UiCatalogExamplesTest test'
+    paths:
+      - atf-governance/src/test/java/com/atf/governance/UiCatalogExamplesTest.java
+  - id: UI-API-RO
+    status: VERIFIED
+    evidenceSha256: b95d1675397af631886b850538b668da92b57b78cdd897010f27f0bdc49fe96d
+    base: 76e4429bffebaaeb3f51c452a96fcba0a42d6389
+    expires: 2027-01-03
+    reason: "Compilează exemplele documentate cu API-ul UI curent și respinge apelurile invalide."
+    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.governance.UiCatalogExamplesTest test'
+    paths:
+      - atf-governance/src/test/java/com/atf/governance/UiCatalogExamplesTest.java
+```
+
+</details>
