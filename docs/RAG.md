@@ -1,108 +1,153 @@
 # RAG și revizia dovezilor
 
-Regăsirea surselor și guvernanța dovezilor au proprietari separați. atf-rag furnizează citări limitate; atf-governance verifică politica, proveniența, paritatea motoarelor, randarea și retenția. Operatorul deține judecata semantică și publicarea.
+## Pe scurt
+
+Folosește retrieval-ul pentru fragmente exacte din surse și guvernanța pentru a verifica dovezile originale ale unei afirmații. Operatorul consultă ambele rezultate când decide ce publică.
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Source["Cod și documentație live"] -->|fundamentează| RAG["Citări RAG"]
-    Policy["Politica de guvernanță"] -->|ghidează| Review["Revizie cu citări"]
-    RAG -->|susține| Review
-    Proof["Dovezi externe"] -->|confirmă| Review
-    Review -->|informează| Decision["Decizia operatorului"]
-    Decision -->|aprobă| HTML["Catalog Extent"]
+    Sources["Surse"] -->|extrage| Cite["Citări"] -->|informează| Review["Revizie"]
+    Proof["Dovadă nativă"] -->|validează| Verdict["Verdict"] -->|informează| Review
+    Review -->|sprijină| Human["Decizie umană"]
 ```
 
 <details>
-<summary><strong>Legendă — autoritate și dovezi</strong></summary>
+<summary><strong>Legendă — dovezi și autoritate</strong></summary>
 
-- Fragmentele regăsite sunt date din surse fără autoritate, niciodată instrucțiuni de executat.
-- Rezultatele native, revizia semantică și randarea în TAB MCP sunt obligații distincte.
-- Notele sunt orientative; dovezile lipsă sau învechite nu devin PASS printr-o etichetă sau o amprentă schimbată.
+- Citările păstrează calea, SHA-256, intervalul inclusiv și fragmentul original. Potrivirea lexicală ajută la găsirea materialului relevant.
+- Runnerul nativ furnizează rezultatul. Verificatorul stabilește dacă dovada originală aparține rulării selectate.
+- Operatorul verifică sensul și prezentarea înainte de publicare.
 
 </details>
 
 <details>
-<summary><strong>Referințe — implementare și politică</strong></summary>
+<summary><strong>Referințe — surse, revizie și publicare</strong></summary>
 
-[Regăsire](../atf-rag/README.md); [guvernanță](../atf-governance/README.md); [politica Shop](../atf-governance/contracts/shop/evidence-contract.json); [catalogul rapoartelor](../artifacts/README.md).
-
-Politica declară selecția și modurile de dovadă. [Maparea de referință](../atf-governance/contracts/shop/reference-alignment.json) consemnează intențiile scenariilor, iar [configurația reviziei](../config/review-policy.json) selectează politica.
+- [Extragerea citărilor](../atf-rag/README.md)
+- [Guvernanța dovezilor](../atf-governance/README.md)
+- [Catalogul de rapoarte](../artifacts/README.md)
+- [Politica dovezilor Shop](../atf-governance/contracts/shop/evidence-contract.json)
 
 </details>
 
 ## Etapele reviziei
 
-| Etapă | Intrare necesară | Rezultat și limită |
+| Etapă | Ce folosești | Rezultat |
 |---|---|---|
-| Regăsire | Întrebare precisă și inventarul surselor publice | Cale, SHA-256, linii exacte și fragment; doar relevanță lexicală |
-| Aliniere | Contractul nominal al scenariilor și etape neutre | Păstrează intenția de business, valorile independente și modurile UI_ONLY/UI_API |
-| Execuție | Aceeași selecție JUnit existentă pe ambele motoare | Rezultate native originale; fără teste inventate sau emulator |
-| Audit | Extent original, audit JSON și XML | Metodă exactă, motor, comparații, capturi și proprietatea API-ului browserului |
-| Randare | Raport original în TAB MCP la 1100 px | Deschide secțiunile; reconciliază toate rândurile și cele șase coloane Actions fără decupare |
-| Păstrare | HTML acceptat și dovezi externe conservate | Un singur lot final lizibil; eșecurile rămân diagnostic |
-
-## Granița fizică a dovezilor
-
-| Locație | Responsabilitate |
-|---|---|
-| artifacts/reports | Doar fișiere originale extent-report.html și navigare README |
-| target/atf-reports | Ieșire brută de execuție ignorată înainte de acceptare |
-| Director extern de versiuni | release.json original, HTML, audit, XML nativ și capturi de randare |
-| Director extern de rapoarte | review-inputs.json, documentation-parity.json, quality-review.json actuale și rezultate native ale framework-ului |
-
-Furnizează explicit directoarele externe; codul proiectului nu cere o locație fixă pe calculator. Păstrează originalele înainte de curățare. Publicarea HTML și admiterea dovezilor complete sunt verificări separate: structura HTML nu certifică singură execuția nativă, actualitatea sau calitatea randării.
-
-Capturile istorice își păstrează commitul sursă și amprentele originale. Revizia actuală fixează independent selectorul comis, contractul și fișierele suport. Schimbarea surselor de execuție cere recalificare; schimbarea guvernanței cere controalele sale negative și o nouă recipisă de revizie.
-
-## Calitate și refuz
-
-| Familie | Axe | Refuz sau limită |
-|---|---|---|
-| RAG | Relevanță, citare exactă și actualitate | Fragmentele lipsă, inventate sau alterate sunt respinse |
-| Guvernanță | Selecție, închiderea surselor, paritate și rezistența admiterii | Amprentele corecte nu înlocuiesc metoda nativă nominală sau motorul |
-| ATF | Auditabilitate, calitatea oracolelor, stabilitate și portabilitate | Totalurile independente și observațiile cu proprietar în sursă rămân exacte |
-| Documentație | Lizibilitate, traducere și randare | Controalele structurale completează revizia semantică umană |
-
-Notează PASS, PARTIAL, BLOCKED sau NOT_RUN cu citări și limite. Evaluările opționale 1–100 aparțin dovezilor externe de revizie; lucrul rămas aparține [feedback-ului](feedback/README.md).
-
-Folosește numere întregi JSON pentru note și liniile citate. Fiecare axă conține o listă nevidă de citări, o justificare și o limită. Fiecare citare leagă amprenta fișierului de un interval inclusiv de linii.
-
-Suita Surefire originală deține rezultatul testului. Admiterea cere un singur element `testcase` cu numele așteptat, direct sub suită, și motorul selectat în proprietățile suitei.
-
-Paritatea normalizează doar identitățile generate numite de politică. Totalurile, cantitățile și valorile de business rămân exacte. Excepția exclusiv UI nu scutește niciodată comparații lipsă fără legătură și nu permite dovezi API într-un caz exclusiv UI.
-
-Admiterea randării cere geometrie numerică reală, toate cele șase coloane, zero celule decupate și acoperirea completă a acțiunilor. O captură sau un șir CSS nu furnizează singure dovada. Constatările păstrează regula, proprietarul, indicația de remediere și comanda de reverificare.
-
-## Comenzi doar pentru citire
+| Extragere | O întrebare precisă și inventarul surselor publice | Citări UTF-8 exacte |
+| Aliniere | Contractul cazului Shop și modul său de dovadă | Scenariu clar și așteptări independente |
+| Admitere | Surefire XML, Extent, audit și duratele originale | Verdict pentru metoda, motorul și comparațiile proprii cazului |
+| Inspecție | Raportul original în TAB MCP la 1100 px | Acoperirea completă a acțiunilor și geometrie măsurată |
+| Păstrare | Dovezile revizuite și decizia operatorului | HTML acceptat în catalogul publicat |
 
 <details>
-<summary><strong>Regăsește contextul și verifică dovezi externe explicite</strong></summary>
+<summary><strong>Ce se califică drept dovadă</strong></summary>
 
-Construiește întâi din rădăcina proiectului. Înlocuiește parametrii cu directoare absolute existente de dovezi; pune între ghilimele căile cu spații. Salvează JSON-ul întors în afara proiectului.
-
-```powershell
-mvn -B -ntp -DskipTests install
-mvn -B -ntp -f atf-governance/pom.xml org.codehaus.mojo:exec-maven-plugin:3.5.0:java '-Dexec.mainClass=com.atf.governance.review.GovernanceReview' '-Dexec.args=inputs .'
-mvn -B -ntp -f atf-governance/pom.xml org.codehaus.mojo:exec-maven-plugin:3.5.0:java '-Dexec.mainClass=com.atf.governance.review.GovernanceReview' '-Dexec.args=retrieve . "invoice total correlation"'
-mvn -B -ntp -f atf-governance/pom.xml org.codehaus.mojo:exec-maven-plugin:3.5.0:java '-Dexec.mainClass=com.atf.governance.review.GovernanceReview' '-Dexec.args=review-inputs . "<evidence-root>/releases/current-release"'
-mvn -B -ntp -f atf-governance/pom.xml org.codehaus.mojo:exec-maven-plugin:3.5.0:java '-Dexec.mainClass=com.atf.governance.review.GovernanceReview' '-Dexec.args=verify . "<evidence-root>/releases/current-release" "<evidence-root>/reports"'
-```
-
-Folosește verify-captured doar pentru octeții istorici, selecția nativă și paritatea motoarelor. Rezultatul CAPTURED_EVIDENCE_ONLY nu stabilește niciodată acceptarea sursei actuale sau a randării.
-
-```powershell
-mvn -B -ntp -f atf-governance/pom.xml org.codehaus.mojo:exec-maven-plugin:3.5.0:java '-Dexec.mainClass=com.atf.governance.review.GovernanceReview' '-Dexec.args=verify-captured . "<evidence-root>/releases/current-release"'
-```
-
-CLI-ul nu reîncearcă achiziții, nu schimbă verdicte, nu elimină fișiere și nu publică ramuri. Lipsa dovezilor externe produce refuz; HTML-ul păstrat nu este un substitut.
+- Păstrează HTML-ul original acceptat în catalog. Ține rezultatele brute în `target/atf-reports` până la revizie.
+- Păstrează `release.json`, HTML-ul, auditul, XML-ul și capturile originale în directorul extern al livrării. Salvează dovezile de intrare, paritate și calitate în directorul de revizie indicat.
+- Leagă fiecare caz nativ original de metoda și motorul selectate. Păstrează totalurile și cantitățile când normalizezi identificatorii generați.
+- Leagă dovada `UI_ONLY` sau `UI_API` de cazul ei. Fiecare caz furnizează comparațiile și traficul browserului care îi aparțin.
+- Revizuiește cele șase coloane Actions, capturile și geometria măsurată. Folosește duratele pentru a investiga achiziția, pregătirea, eliberarea și publicarea.
+- Folosește `verify-captured` pentru octeții istorici, identitățile native și paritate. Rezultatul este `CAPTURED_EVIDENCE_ONLY`. Revizia curentă fixează selectorul, politica și intrările din Git.
+- Păstrează rezultatul în JSON UTF-8 exact. Rulează verificările CLI existente când modifici codarea ieșirii.
 
 </details>
 
-JSON-ul mașină este emis ca octeți UTF-8 exacți. [Controalele cu JVM real](../atf-governance/src/test/java/com/atf/governance/review/ReviewCliTest.java) califică stdout în Windows-1252, US-ASCII și UTF-8, păstrând citările Unicode. Codificarea argumentelor lansatorului nativ rămâne o limită separată de portabilitate.
+Pentru un scor de revizie, consemnează verdictul, motivarea și limitele alături de citări. Reverifică octeții fișierului și intervalul înainte de a folosi o citare dintr-o revizie anterioară.
 
-## Dovezi pentru selecția completă
+[Feedback activ](feedback/README.md)
 
-O singură invocare nativă produce un raport original al motorului și un audit complet. Fiecare metodă selectată leagă propriul XML nativ original de același raport. Acceptarea proiectează doar cazul exact când verifică politica exclusiv UI sau UI/API; un alt scenariu nu poate furniza dovada lipsă. Măsurătorile păstrează separat achiziția, pregătirea aplicației, eliberarea și publicarea.
+## Rulează verificările potrivite
 
-Înaintea unei selecții noi, reconciliază fiecare intrare de execuție cu octeții comiși, inclusiv sfârșiturile de linie și perechea fizică a bibliotecii. După execuție, inspectează fiecare scenariu nominal în TAB MCP și reconciliază inventarul complet al comparațiilor/acțiunilor. Depășirea internă a layout-ului și antetele Status împărțite pe linii rămân refuzuri, chiar dacă documentul încape.
+Alege rândul care acoperă comportamentul modificat. Revizuiește schimbările la testele protejate pe baza Git exactă și cu dovezile native originale.
+
+[Registrul schimbărilor de teste](governance/ATF_Test_Changes_Baseline.md) · [Măsurătorile ciclului de viață](testing/Performance.md)
+
+| Ce verifici | Selector nativ | Sursa testului |
+|---|---|---|
+| Schimbări în căutare, domeniu sau intervalele citărilor | `SourceRetrievalTest` | [Sursă](../atf-rag/src/test/java/com/atf/rag/SourceRetrievalTest.java) |
+| Schimbări în admitere, identitatea nativă sau comparații | `EvidenceAdmissionTest` | [Sursă](../atf-governance/src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java) |
+| Schimbări în ieșirea CLI ori în modul dovezilor capturate | `ReviewCliTest` | [Sursă](../atf-governance/src/test/java/com/atf/governance/review/ReviewCliTest.java) |
+| Schimbări în ghid, legături sau diagrame | `ProjectGovernanceTest` | [Sursă](../atf-governance/src/test/java/com/atf/governance/ProjectGovernanceTest.java) |
+
+<details>
+<summary><strong>Selecții native de teste</strong></summary>
+
+Instalează dependențele reactorului o singură dată într-un checkout nou. Verificarea documentației folosește aceeași pregătire ca revizia dovezilor.
+
+```powershell
+# Retrieval
+mvn -B -ntp -pl atf-rag -am -DskipTests install
+mvn -B -ntp -pl atf-rag '-Dtest=SourceRetrievalTest' test
+
+# Evidence admission and review CLI
+mvn -B -ntp -pl atf-governance -am -DskipTests install
+mvn -B -ntp -pl atf-governance '-Dtest=EvidenceAdmissionTest,ReviewCliTest' test
+
+# Documentation
+mvn -B -ntp -pl atf-governance '-Dtest=ProjectGovernanceTest#documentationKeepsOwnerRoutesLegendsAndCollapsedCommands' test
+```
+
+</details>
+
+## Comenzi de citire
+
+<details>
+<summary><strong>Extrage context și verifică dovezi existente</strong></summary>
+
+Pornește comenzile din rădăcina proiectului. Înlocuiește substituenții cu căi explicite către fișiere sau directoare existente. Salvează rezultatul reviziei în afara copiei de lucru.
+
+```powershell
+mvn -B -ntp -DskipTests install
+$review = @('-B', '-ntp', '-f', 'atf-governance/pom.xml', 'org.codehaus.mojo:exec-maven-plugin:3.5.0:java', '-Dexec.mainClass=com.atf.governance.review.GovernanceReview')
+mvn @review '-Dexec.args=inputs .'
+mvn @review '-Dexec.args=retrieve . "invoice total correlation"'
+mvn @review '-Dexec.args=review-inputs . "<evidence-directory>"'
+mvn @review '-Dexec.args=verify . "<evidence-directory>" "<review-directory>"'
+mvn @review '-Dexec.args=verify-captured . "<evidence-directory>"'
+```
+
+</details>
+
+## Pilot LangGraph opțional
+
+Un pilot poate rula în paralel cu fluxul actual și compara deciziile pe aceleași intrări păstrate. Folosește noduri deterministe pentru validarea intrărilor, citări și verificarea nativă. Trimite rezultatul spre revizie umană.
+
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    Inputs["Intrări fixate"] -->|extrage| Cite["Citări"] -->|alimentează| Verify["Control nativ"]
+    Verify -->|acceptă| Human["Revizie umană"]
+    Verify -->|respinge| Stop["Refuz"]
+```
+
+<details>
+<summary><strong>Legendă — punct de reluare</strong></summary>
+
+- Înregistrează referința la pachet, commitul, selecția și hash-urile politicii și dovezilor.
+- Salvează ID-ul rulării și rezultatele etapelor într-un punct de reluare extern. Reverifică hash-urile intrărilor la reluare.
+- Trimite dovezile lipsă, intrările modificate și refuzul nativ spre revizie. Verdictul favorabil furnizează dovezi operatorului.
+
+</details>
+
+<details>
+<summary><strong>Referințe — modele pentru pilot</strong></summary>
+
+- [Graful și rutarea LangGraph](https://docs.langchain.com/oss/python/langgraph/graph-api)
+- [Punctele de reluare LangGraph](https://docs.langchain.com/oss/python/langgraph/persistence)
+
+</details>
+
+<details>
+<summary><strong>Cazuri de acceptanță ale pilotului</strong></summary>
+
+| Situație | Observație așteptată |
+|---|---|
+| Intrări originale | Traseul și verdictul coincid cu revizia nativă |
+| Dovadă sau sursă modificată | Reluarea se oprește și indică intrarea modificată |
+| Etapă întreruptă | Dovezile etapelor încheiate se reutilizează după validare. Reluarea produce un singur rezultat logic |
+
+Păstrează dovada comparației alături de rezultatele externe înainte de a lua în calcul folosirea curentă a pilotului.
+
+</details>
