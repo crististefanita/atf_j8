@@ -26,6 +26,20 @@ flowchart LR
 
 </details>
 
+<a id="ui-provider-behavior"></a>
+
+## UI adapter behavior
+
+Scenarios use the [shared interaction catalog](../atf-ui/README.md#ui-interactions). The adapter below executes those operations in the browser.
+
+| Operation | Browser behavior |
+|---|---|
+| Navigation | WebDriver opens the URI. Use a DOM observation to check application readiness. |
+| Click and fill | Explicit waits check visibility and enablement. Filling also requires an editable input. |
+| Read and select | Text waits for visibility and native selection uses the option’s visible label. A DOM snapshot inspects the first match. |
+
+[Adapter implementation](src/main/java/com/atf/selenium/SeleniumEngine.java).
+
 ## Ownership
 
 | Source | Responsibility |

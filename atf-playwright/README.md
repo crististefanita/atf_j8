@@ -26,6 +26,20 @@ flowchart LR
 
 </details>
 
+<a id="ui-provider-behavior"></a>
+
+## UI adapter behavior
+
+Scenarios use the [shared interaction catalog](../atf-ui/README.md#ui-interactions). The adapter below executes those operations in the browser.
+
+| Operation | Browser behavior |
+|---|---|
+| Navigation | Waits for `DOMContentLoaded`. Use a DOM observation to check when the application is ready. |
+| Click and fill | Playwright waits for the actionability required by the operation on the first CSS match. |
+| Read and select | Text waits for visibility. Selection uses the option’s visible label. A DOM snapshot can show an absent first match. |
+
+[Adapter implementation](src/main/java/com/atf/playwright/PlaywrightEngine.java).
+
 ## Ownership
 
 | Source | Responsibility |
