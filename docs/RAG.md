@@ -129,7 +129,7 @@ flowchart LR
 - The checkpoint binds the commit, selection, policy, evidence and prepared runner. It keeps citation paths, digests and line ranges.
 - Resume verifies the same inputs before any native check. A changed input produces a refusal and leaves the checkpoint intact.
 - An accepted native verdict becomes `HUMAN_REVIEW`. A native evidence refusal stays `NATIVE_REFUSAL`.
-- J8 uses `verify-captured`. The verdict is scoped to the archived bundle and carries `CAPTURED_EVIDENCE_ONLY`.
+- The pilot uses `verify-captured`. The verdict is scoped to the archived bundle and carries `CAPTURED_EVIDENCE_ONLY`.
 
 </details>
 
