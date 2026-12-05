@@ -34,6 +34,7 @@ public final class UiTestExtension implements BeforeAllCallback, BeforeEachCallb
         current.holder = holder;
         current.identity = context.getRequiredTestClass().getName() + '#' + context.getRequiredTestMethod().getName();
         test.invocation = current;
+        System.out.println("ATF_REPORT_RUN " + run.runId());
         try {
             long acquisition = System.nanoTime();
             try { current.engine = test.openEngine(current.configuration); }

@@ -30,22 +30,23 @@ The [documentation map](docs/README.md) routes each question to one owner.
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Test["JUnit case"] -->|uses| UI["UI contract"]
-    Test -->|reads| Choice{"Engine setting"}
-    Choice -->|selects| PW["Playwright"]
-    Choice -->|selects| SE["Selenium"]
-    PW -->|observes| Proof["UI + API proof"]
-    SE -->|observes| Proof
-    UI -->|compares| Proof
-    Proof -->|publishes| Report["Extent HTML"]
+    Runner["JUnit"] -->|runs| Case["Shop case"]
+    Runner -->|selects| Engine["Browser engine"]
+    Case -->|uses| Engine
+    Engine -->|observes| State["UI state"]
+    Case -->|when needed| Api["API evidence"]
+    State -->|feeds| Compare["Comparison"]
+    Api -->|adds proof| Compare
+    Compare -->|supports| Native["Native result"]
+    Compare -->|explains| Extent["Extent HTML"]
 ```
 
 <details>
 <summary><strong>Legend — ownership and proof</strong></summary>
 
-- Arrows trace the shared scenario through provider selection and evidence publication.
-- Providers own browser mechanics; consumer comparisons decide business acceptance.
-- An observed click is an action. A passing expected/actual comparison is a verdict.
+- JUnit starts the configured Playwright or Selenium engine. The Shop case uses the shared UI contract.
+- The Shop case owns expected values and attaches API evidence only when the scenario requires it.
+- The native result records the verdict. The run ID binds the original Extent HTML and audit to that selection.
 
 </details>
 

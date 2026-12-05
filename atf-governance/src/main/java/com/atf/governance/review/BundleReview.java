@@ -195,6 +195,11 @@ public final class BundleReview {
             audits.put(auditPath, audit);
         }
         String htmlPath = item.path("html").asText();
+        boolean requiresRunBinding = application || audit.path("schemaVersion").asInt() >= 2;
+        String runId = requiresRunBinding ? audit.path("runId").asText() : null;
+        if (requiresRunBinding && !ownsOriginalReport(engine, hashes.path(htmlPath).asText(), audit))
+            add(findings, "RAG-RUN-ARTIFACT", htmlPath,
+                    "Use the schema 2 audit from this original Extent report, with its native run ID and HTML digest.");
         String sourceKey = htmlPath + '|' + auditPath;
         var sourceFindings = inspectedHtml.get(sourceKey);
         if (sourceFindings == null) {
@@ -221,7 +226,7 @@ public final class BundleReview {
             add(findings, "RAG-AUDIT", engine, "Match the recorded engine and single original invocation.");
         String relative = item.path("nativeXml").asText();
         String method = item.path("testClass").asText() + '#' + item.path("method").asText();
-        if (!inspectNativeReport(EvidenceFiles.resolve(bundle, relative), relative, engine, method, findings)) return null;
+        if (!inspectNativeReport(EvidenceFiles.resolve(bundle, relative), relative, engine, method, runId, findings)) return null;
         var observed = audit.path("cases").path(0);
         if (!methods.add(method) || !method.endsWith('.' + observed.path("testClass").asText() + '#' + observed.path("method").asText())
                 || !observed.path("outcome").asText().equals("PASS"))
@@ -230,8 +235,15 @@ public final class BundleReview {
         return audit;
     }
 
+    static boolean ownsOriginalReport(String engine, String htmlHash, JsonNode audit) {
+        return audit.path("schemaVersion").isIntegralNumber() && audit.path("schemaVersion").asInt() == 2
+                && List.of("playwright", "selenium").contains(engine)
+                && audit.path("runId").asText().matches(engine + "-[0-9]{8}-[0-9]{9}-[0-9a-f]{8}")
+                && htmlHash.matches("[0-9a-f]{64}") && htmlHash.equals(audit.path("htmlSha256").asText());
+    }
+
     private static boolean inspectNativeReport(Path file, String relative, String engine, String identity,
-                                               List<Finding> findings) throws Exception {
+                                               String runId, List<Finding> findings) throws Exception {
         try {
             var suite = NativeTestReports.selected(file, Set.of(identity));
             var stamp = new NativeTestDocument.Property("ui.engine", engine);
@@ -252,12 +264,27 @@ public final class BundleReview {
             if (!suite.passed() || !zeroCounters) {
                 add(findings, "RAG-NATIVE", relative, "Preserve the unsuccessful run or noncanonical counters. Qualify an original complete run before admission.");
             }
+            if (runId != null && !hasRunStamp(file, runId)) {
+                add(findings, "RAG-NATIVE-RUN", relative,
+                        "Retain the original Surefire testcase that emitted this Extent run ID exactly once.");
+                return false;
+            }
             return true;
         } catch (NativeXmlReports.InvalidReport invalid) {
             String rule = invalid.code().equals("REPORT-XML") ? "RAG-EVIDENCE-INVALID" : "RAG-NATIVE";
             add(findings, rule, relative, "Restore the original native XML for " + identity + ". " + invalid.getMessage());
             return false;
         }
+    }
+
+    static boolean hasRunStamp(Path file, String runId) throws Exception {
+        var suite = NativeXmlReports.root(file, "testsuite");
+        var cases = NativeXmlReports.children(suite, "testcase");
+        if (cases.size() != 1) return false;
+        var output = NativeXmlReports.children(cases.getFirst(), "system-out");
+        return output.size() == 1 && output.getFirst().getTextContent().lines().map(String::strip)
+                .filter(line -> line.startsWith("ATF_REPORT_RUN"))
+                .toList().equals(List.of("ATF_REPORT_RUN " + runId));
     }
 
     static JsonNode invocationAudit(JsonNode audit, JsonNode invocation) {

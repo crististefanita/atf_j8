@@ -59,6 +59,8 @@ One original Extent report groups the existing scenarios for each configured eng
 
 Current acceptance requires lifecycle schema `2` and `releaseStatus: RELEASED` for every invocation. Older-schema receipts retain historical value only. Selenium lets the SDK close the session and verifies that the owned driver service has stopped. The lifecycle receipt measures the complete release separately against the 90-second qualification ceiling.
 
+For current acceptance, audit schema `2` stores the run ID and the original HTML SHA-256. Each Surefire testcase must contain exactly one matching `ATF_REPORT_RUN` line. Historical evidence retains its original schema.
+
 ## Keep claims current
 
 The [release catalog](../../artifacts/reports/README.md) owns the accepted reports. Source identities, native XML, lifecycle measurements and rendered-review receipts remain external. Counts and timings are run facts, not a permanent strategy: retrieve them from the qualified evidence when investigating a result.
