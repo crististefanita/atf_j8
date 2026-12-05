@@ -7,22 +7,22 @@ the deployed application through Playwright or Selenium.
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Case["Shop case"] -->|selects| Choice{"Engine"}
-    Choice -->|runs| PW["Playwright"]
-    Choice -->|runs| SE["Selenium"]
-    PW -->|drives| Shop["Practice Shop"]
-    SE -->|drives| Shop
-    Shop -->|provides| Facts["UI + API facts"]
-    Facts -->|compares| Verdict["Observed verdict"]
+    Case["Shop case"] -->|runs with| Driver["Playwright / Selenium"]
+    Driver -->|drives| Shop["Practice Shop"]
+    Shop -->|supplies| Mode{"Evidence mode"}
+    Mode -->|UI_ONLY| UiFacts["UI observations"]
+    Mode -->|UI_API| ApiFacts["UI + browser exchanges"]
+    UiFacts -->|compares| Verdict["Observed verdict"]
+    ApiFacts -->|compares| Verdict
     Verdict -->|publishes| Report["Extent HTML"]
 ```
 
 <details>
 <summary><strong>Legend — selection and proof</strong></summary>
 
-- Provider selection changes browser mechanics while preserving the same method and expected values.
-- UI-only scenarios own UI proof; UI+API scenarios correlate passive exchanges from that browser.
-- Observing a page or completing an action is not acceptance; an independent comparison decides the verdict.
+- Configuration selects the browser engine. The same scenario keeps its method and expected values.
+- The scenario declares its evidence mode. `UI_ONLY` checks observed UI state. `UI_API` also checks correlated passive exchanges from that browser session.
+- Both routes compare observations with independent expectations before Extent records the verdict.
 
 </details>
 

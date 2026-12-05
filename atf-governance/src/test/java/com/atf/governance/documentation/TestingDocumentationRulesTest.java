@@ -35,7 +35,18 @@ public final class TestingDocumentationRulesTest {
 
     @Test public void missingProofRoutesAndAnUnstableCountAreRejectedThenRepaired() {
         var valid = new HashMap<>(Map.of("README.md", "[Strategy](docs/testing/README.md)", "docs/README.md", "[Strategy](testing/README.md)",
-                "docs/testing/README.md", "Playwright Selenium UI_ONLY UI_API [Guide](ATF_TestingGuide.md) [Outcomes](Results.md)",
+                "docs/testing/README.md", """
+                        Playwright Selenium UI_ONLY UI_API [Guide](ATF_TestingGuide.md) [Outcomes](Results.md)
+                        ```mermaid
+                        flowchart LR
+                        Shop --> Mode
+                        Mode -->|UI_ONLY| UiFacts
+                        Mode -->|UI_API| ApiFacts
+                        UiFacts --> Verdict
+                        ApiFacts --> Verdict
+                        Verdict --> Report
+                        ```
+                        """,
                 "docs/testing/ATF_TestingGuide.md", "# Testing guide",
                 "docs/testing/Results.md", "PASS FAIL SKIP Extent GIVEN WHEN THEN RESULT"));
         Assertions.assertTrue(TestingDocumentationRules.inspect(valid).isEmpty());
@@ -59,6 +70,27 @@ public final class TestingDocumentationRulesTest {
         Assertions.assertTrue(TestingDocumentationRules.inspect(valid).stream().allMatch(row -> row.contains("Repair hint:") && row.contains("Owner:") && row.contains("Recheck:")));
     }
 
+
+    @Test
+    public void evidenceModesCannotBeMergedOrBypassComparison() throws Exception {
+        var root = com.atf.core.RunConfiguration.findRoot();
+        String strategy = Files.readString(root.resolve("docs/testing/README.md"));
+        Assertions.assertEquals(java.util.List.of(), evidenceFindings(strategy));
+        for (String invalid : java.util.List.of(
+                strategy.replace("|UI_API| ApiFacts", "|UI_API| UiFacts"),
+                strategy.replace("|UI_ONLY| UiFacts", "|UI_ONLY| ApiFacts"),
+                strategy.replaceAll("(?m)^    ApiFacts -->.+ Verdict$", "    ApiFacts -->|publishes| Report"))) {
+            Assertions.assertNotEquals(strategy, invalid, "The mutation must change the documented route.");
+            var findings = evidenceFindings(invalid);
+            Assertions.assertEquals(1, findings.size(), findings.toString());
+            Assertions.assertTrue(findings.getFirst().contains("DOC-TEST-EVIDENCE-LANES")
+                    && findings.getFirst().contains("Repair hint:"), findings.toString());
+        }
+    }
+
+    private static java.util.List<String> evidenceFindings(String source) {
+        return TestingDocumentationRules.evidenceDiagram(MarkdownSource.parse(source));
+    }
 
     @Test public void guideRoutesEachOptInToItsNativeOwnerAndRejectsDrift() throws Exception {
         var root = com.atf.core.RunConfiguration.findRoot();

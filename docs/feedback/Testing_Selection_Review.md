@@ -52,3 +52,32 @@ testChanges:
 ```
 
 </details>
+
+<a id="shop-evidence-diagram-scope"></a>
+
+<details>
+<summary><strong>Shop evidence modes</strong></summary>
+
+```yaml
+testChanges:
+  - id: F-084-EN
+    status: ACTIVE
+    base: 27f38b4768637e2c7514836c050ebc3d63c633d4
+    expires: 2027-01-03
+    reason: Prevent the Shop strategy diagram from combining independent evidence modes or bypassing the verdict.
+    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.governance.documentation.TestingDocumentationRulesTest test'
+    paths:
+      - atf-governance/src/main/java/com/atf/governance/documentation/TestingDocumentationRules.java
+      - atf-governance/src/test/java/com/atf/governance/documentation/TestingDocumentationRulesTest.java
+  - id: F-084-RO
+    status: ACTIVE
+    base: c4c1837f3f208392052012d7c3d284a9b3328289
+    expires: 2027-01-03
+    reason: Prevent the Shop strategy diagram from combining independent evidence modes or bypassing the verdict.
+    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.governance.documentation.TestingDocumentationRulesTest test'
+    paths:
+      - atf-governance/src/main/java/com/atf/governance/documentation/TestingDocumentationRules.java
+      - atf-governance/src/test/java/com/atf/governance/documentation/TestingDocumentationRulesTest.java
+```
+
+</details>
