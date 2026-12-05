@@ -50,6 +50,9 @@ runs give their own verdicts. For a test-change review, supply the full Git SHA
 or set `ATF_TEST_CHANGE_BASE_REF` in CI. A checkout without the Git history needed
 for that base fails the selected review.
 
+Before compiling, check the literal base and exact changed paths. Confirm
+the gate selection for the refusal and the declared selection for the pass.
+
 <details>
 <summary><strong>Run the selected JUnit gate and governance checks</strong></summary>
 
@@ -83,9 +86,7 @@ and their existing native governance checks.
 
 </details>
 
-<a id="pending-native-evidence"></a>
-
-## Controls awaiting native evidence
+## Control lifecycle
 
 | State | What it records | Next decision |
 |---|---|---|
@@ -95,14 +96,30 @@ and their existing native governance checks.
 
 To qualify a historical scope, restore it in an isolated worktree and obtain explicit owner approval for its `ACTIVE` declaration.
 A later change needs its own base and approval.
+## Verified controls
+
+The archived refusal and repaired pass cover each exact Git scope.
+
+| Control | Tested Git commit | Receipt |
+|---|---|---|
+| F-080-EN-ADMISSION | [4c0909a70349](https://github.com/crististefanita/atf_j8/tree/4c0909a70349572293aaff2449e525b64494fa7f) | `d8ce9b06689b` |
+| F-080-RO-ADMISSION | [08e7db56bbce](https://github.com/crististefanita/atf_j8/tree/08e7db56bbce0578b3cba008c685b580c3d58c0e) | `5858a6b4b9e3` |
+| F-080-EN-OWNERS | [141ff27688d8](https://github.com/crististefanita/atf_j8/tree/141ff27688d877022e0eb8597d6330f3fc94f65b) | `d2ce37f382fc` |
+| F-080-RO-OWNERS | [c5fcf107b529](https://github.com/crististefanita/atf_j8/tree/c5fcf107b5291a272f4d9deb3399e23d159ce9f3) | `171fb88ed3ed` |
+
+Open `receipts/<evidenceSha256>/receipt.properties` in the external evidence archive.
+It identifies `scope.properties` and the original `rejected-*.xml` and `passing-*.xml` reports.
+Use the full digest in the register below. Each tested commit links to
+the source used for both runs.
 
 <details>
-<summary><strong>Draft declarations — original scope and selectors</strong></summary>
+<summary><strong>Surefire refusal and repair receipts</strong></summary>
 
 ```yaml
 testChanges:
   - id: F-080-EN-ADMISSION
-    status: DRAFT
+    status: VERIFIED
+    evidenceSha256: d8ce9b06689bfc83b4e1b7ac61c481e1e08f185520f65b17dbc0fbedc71a2f68
     base: d84fd8c73ccafbba6d7c74a5b5d2534530f62814
     expires: 2027-01-03
     reason: Bind evidence admission, guide inventory and diagram limits to the exact changed governance sources.
@@ -117,7 +134,8 @@ testChanges:
       - atf-governance/src/test/java/com/atf/governance/documentation/TestingDocumentationRulesTest.java
       - atf-governance/src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java
   - id: F-080-RO-ADMISSION
-    status: DRAFT
+    status: VERIFIED
+    evidenceSha256: 5858a6b4b9e397be36971d1f45cd4c20245e6a48ac2eb4818ee20a8ac8355a58
     base: 3d12bd998998265edf022f7957d525e05c4b4573
     expires: 2027-01-03
     reason: Bind evidence admission, guide inventory and diagram limits to the exact changed governance sources.
@@ -132,7 +150,8 @@ testChanges:
       - atf-governance/src/test/java/com/atf/governance/documentation/TestingDocumentationRulesTest.java
       - atf-governance/src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java
   - id: F-080-EN-OWNERS
-    status: DRAFT
+    status: VERIFIED
+    evidenceSha256: d2ce37f382fc3d5459326fee5abdcbb5ef462885b5eeef6cb1bd27a9ae38ebfd
     base: 4c0909a70349572293aaff2449e525b64494fa7f
     expires: 2027-01-03
     reason: Retire producer-owned fixtures and expose a separate native report destination.
@@ -147,7 +166,8 @@ testChanges:
       - atf-governance/src/test/java/com/atf/governance/evidence/HistoricalEvidenceRulesTest.java
       - atf-governance/src/test/resources/governance/producer-owned-tests.tsv
   - id: F-080-RO-OWNERS
-    status: DRAFT
+    status: VERIFIED
+    evidenceSha256: 171fb88ed3edfb56b578c00c50824fe2927f76a9f2124dceb038ce811fa3f5ab
     base: 08e7db56bbce0578b3cba008c685b580c3d58c0e
     expires: 2027-01-03
     reason: Retire producer-owned fixtures and expose a separate native report destination.
@@ -164,8 +184,6 @@ testChanges:
 ```
 
 </details>
-
-## Verified controls
 
 The two editions share this register. Each control identifies the exact base
 and external receipt of its own edition.
