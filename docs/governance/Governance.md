@@ -75,7 +75,9 @@ flowchart LR
 
 ## Source and artifact ownership
 
-Source rules share one admitted JavaSourceContext per native inventory gate. The profile supplies project boundaries; compatibility names call the common algorithms. Namespace changes cannot hide copied governance engines.
+Source rules share one admitted JavaSourceContext per native inventory gate. The profile supplies project boundaries; compatibility names call the common algorithms.
+
+Namespace changes cannot hide copied governance engines.
 
 | Check | Executable boundary | Repair |
 |---|---|---|
@@ -89,27 +91,27 @@ Source rules share one admitted JavaSourceContext per native inventory gate. The
 | DOC-SUMMARY / DOC-COMMENT | Visible, balanced markup supplies disclosure labels | Close comments and label every collapsed detail |
 | DOC-TABLE-SHAPE | Header, separator and body have corresponding columns | Repair the row; preserve escaped and inline-code pipes |
 
-[Best practices](../architecture/BestPractices.md) owns the concise authoring standard for
-documentation and tests. The technology gate reads operative Markdown: comments,
-fenced examples and unrelated sections cannot supply a missing row. Roles link
-to selected declarations, including configuration and HTML verification dependencies.
+[Best practices](../architecture/BestPractices.md) owns the concise authoring standard for documentation and tests. The technology gate reads operative Markdown: comments, fenced examples and unrelated sections cannot supply a missing row.
 
-Every maintained diagram needs its own legend and source-reference disclosure,
-including module READMEs. Mermaid comments and quoted labels cannot supply
-relationships; repeated edges or isolated nodes cannot inflate the flow.
+Roles link to selected declarations, including configuration and HTML verification dependencies.
+
+Every maintained diagram needs its own legend and source-reference disclosure, including module READMEs. Mermaid comments and quoted labels cannot supply relationships; repeated edges or isolated nodes cannot inflate the flow.
+
 Maven wrappers and shell prompts obey the same collapsed-recipe contract.
 
-The local source boundary test verifies the reported path, line and repair for a missing blank line. The sealed producer suite covers whitespace, comments, annotations and Java declaration forms. See the [consumer controls](../../atf-governance/src/test/java/com/atf/governance/ProjectGovernanceTest.java) and the [library qualification](ATF_Governance_Library.md).
+The local source boundary test verifies the reported path, line and repair for a missing blank line. The sealed producer suite covers whitespace, comments, annotations and Java declaration forms.
+
+See the [consumer controls](../../atf-governance/src/test/java/com/atf/governance/ProjectGovernanceTest.java) and the [library qualification](ATF_Governance_Library.md).
 
 The declared size budgets keep code responsibilities small. Java 21 and Jupiter
 remain the selected baseline.
 
-Generic packages are `com.atf.<owner>`; local Maven coordinates use com.atf.
-The numbered checkout identity stays outside reusable source and document titles.
+Generic packages are `com.atf.<owner>`; local Maven coordinates use com.atf. The numbered checkout identity stays outside reusable source and document titles.
+
 Third-party versions and historical publication provenance remain intact.
 
-The producer owns renderer implementation and native tests. The consumer owns
-event mapping, JUnit lifecycle, adapter tests and its actual browser acceptance.
+The producer owns renderer implementation and native tests. The consumer owns event mapping, JUnit lifecycle, adapter tests and its actual browser acceptance.
+
 An action completion cannot substitute for a business comparison.
 
 ## Configuration and provenance
@@ -132,23 +134,21 @@ discovery, output base, physical pair identity and the unique provenance locatio
 | Local navigation | DOC-ANCHOR | A Markdown file must also declare the requested fragment; remote sites are not qualified |
 | Feedback | FEEDBACK-ID / FEEDBACK-PRIORITY / FEEDBACK-OWNER / FEEDBACK-ACTIVE / FEEDBACK-CONTENT | Active local work only; no ratings, comparisons, completed rows or execution history |
 
-The input inventory binds selected module POMs, production Java/resources,
-configuration, selected test sources/resources and the physical Reporting pair. The other
-provider and governance implementation stay outside that evidence scope.
+The input inventory binds selected module POMs, production Java/resources, configuration, selected test sources/resources and the physical Reporting pair. The other provider and governance implementation stay outside that evidence scope.
+
 New or removed owner inputs invalidate a partial retained receipt.
 
-A metadata review can extend provenance only after proving byte identity with
-the recorded source baseline. Keep the original HTML/XML and describe the
-retrospective method. Changed runtime inputs require new qualified execution;
-a new digest alone is not a repair.
+A metadata review can extend provenance only after proving byte identity with the recorded source baseline. Keep the original HTML/XML and describe the retrospective method.
 
-The feedback index is an active ToDo register, not an assessment or archive.
-Use ID, categorical priority P1/P2/P3, a local owner link and an observable
-closure criterion. P1 blocks correctness, P2 is material, and P3 is minor.
-Remove an item when its criterion passes; do not retain CLOSED rows.
+Changed runtime inputs require new qualified execution; a new digest alone is not a repair.
 
-Ratings belong in cited review evidence; comparative research stays outside the active backlog. Stable practices
-belong in this guide. Only accepted Extent HTML belongs in artifacts. Keep execution and governance receipts in an explicit external evidence directory, outside feedback.
+The feedback index is an active ToDo register, not an assessment or archive. Use ID, categorical priority P1/P2/P3, a local owner link and an observable closure criterion.
+
+P1 blocks correctness, P2 is material, and P3 is minor. Remove an item when its criterion passes; do not retain CLOSED rows.
+
+Ratings belong in cited review evidence; comparative research stays outside the active backlog. Stable practices belong in this guide.
+
+Only accepted Extent HTML belongs in artifacts. Keep execution and governance receipts in an explicit external evidence directory, outside feedback.
 
 Pure source policies: [input inventory](../../atf-governance/src/main/java/com/atf/governance/evidence/EvidenceInputRules.java)
 and [edition parity](../../atf-governance/src/main/java/com/atf/governance/TranslationRules.java).
@@ -159,12 +159,12 @@ complete the document guards without adding browser scenarios.
 
 ## Translation and language limits
 
-The paired audit checks every maintained Markdown path, narrative presence,
-commands, fence languages and relative link targets. Shared runtime files remain
-identical. Native mutation tests reject untranslated English and altered recipes.
+The paired audit checks every maintained Markdown path, narrative presence, commands, fence languages and relative link targets. Shared runtime files remain identical.
 
-Character checks do not prove complete English or Romanian meaning. Review the
-whole explanation against the live code, including diagrams and evidence limits.
+Native mutation tests reject untranslated English and altered recipes.
+
+Character checks do not prove complete English or Romanian meaning. Review the whole explanation against the live code, including diagrams and evidence limits.
+
 The source scanner also checks English comments outside data literals.
 
 <details>
@@ -193,7 +193,9 @@ paths and prints actionable findings; it does not regenerate translations.
 | RAG-HTML / REPORT-VALUES | Original cells and checkpoint ownership | Restore source-authored expected/actual evidence and PNG |
 | RAG-RETENTION | Single final verified releases | Verify candidates before cleanup; preserve failures separately |
 
-Historical evidence is checked against pinned Git blobs without being relabeled as current acceptance. The [RAG process](../RAG.md) separately requires semantic and visual review. Visual review expands every long selector disclosure and rejects horizontal clipping after expansion.
+Historical evidence is checked against pinned Git blobs without being relabeled as current acceptance. The [RAG process](../RAG.md) separately requires semantic and visual review.
+
+Visual review expands every long selector disclosure and rejects horizontal clipping after expansion.
 
 [Diagram support checks](../../atf-governance/src/main/java/com/atf/governance/DocumentationRules.java) and [violation and repair probes](../../atf-governance/src/test/java/com/atf/governance/DocumentationRulesTest.java) reject borrowed legends, paragraph padding, hidden examples and oversized items. Findings identify the document, rule, repair and recheck command.
 
@@ -212,7 +214,6 @@ The [governance module](../../atf-governance/README.md) retains local policy and
 - `GOV-ORIGIN` and `GOV-NATIVE-DISCOVERY` require the actual JAR and every prior native identity.
 - Budgets remain local: 2–5 legend bullets, 200 characters each, 500-character prose and one 128–512 MiB fork.
 
-Original browser evidence keeps its captured bytes and input identities. Historical
-integrity does not establish current acceptance: changed executable inputs require
-fresh qualified execution. Shared component qualification and the paired audit
-retain separate scopes and cannot substitute for application evidence.
+Original browser evidence keeps its captured bytes and input identities. Historical integrity does not establish current acceptance: changed executable inputs require fresh qualified execution.
+
+Shared component qualification and the paired audit retain separate scopes and cannot substitute for application evidence.

@@ -81,10 +81,9 @@ evidence. Versions below follow the selected project and publication POMs.
 | Jsoup | 1.23.2 | Original HTML inspection and component contracts | [Published POM](lib/atf-reporting-1.0.0-j31.pom) |
 | Mermaid | Markdown | Architecture and evidence-flow diagrams | [Practices](docs/architecture/BestPractices.md) |
 
-Maven's installed runtime is environment-specific. Java 21 is the project's
-compilation target. Jackson is also declared by atf-api; FreeMarker and Jsoup are consumed
-through the published Reporting pair. UI settings use
-[properties](config/atf.properties); reporting policy uses [YAML](config/atf.yaml).
+Maven's installed runtime is environment-specific. Java 21 is the project's compilation target.
+
+Jackson is also declared by atf-api; FreeMarker and Jsoup are consumed through the published Reporting pair. UI settings use [properties](config/atf.properties); reporting policy uses [YAML](config/atf.yaml).
 
 </details>
 

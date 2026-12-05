@@ -14,9 +14,9 @@ owns authoring practices; [governance](../governance/Governance.md) maps executa
 | Which tools are used? | A technology route with a clear label | Closed stack table linked to declarations |
 | How do I verify a change? | Required proof and its limits | Testing strategy; collapsed recipes |
 
-The root starts with At a glance. Its technology disclosure explains runtime,
-reporting and verification with selected versions, short roles and declaration
-links. A producer's test dependency is not the consumer's selected runner.
+The root starts with At a glance. Its technology disclosure explains runtime, reporting and verification with selected versions, short roles and declaration links.
+
+A producer's test dependency is not the consumer's selected runner.
 
 ## Diagrams, tables and reading flow
 
@@ -37,9 +37,9 @@ links. A producer's test dependency is not the consumer's selected runner.
 - Keep commands and secondary detail collapsed by default. Keep purpose,
   ownership and the principal diagram visible.
 
-Apply the flowchart rules in every maintained Markdown file. Use 3–8 concepts,
-short arrow labels of 2–16 characters, and the compact init shown below. Keep
-node labels within 24 characters, or 18 in the root README.
+Apply the flowchart rules in every maintained Markdown file. Use 3–8 concepts, short arrow labels of 2–16 characters, and the compact init shown below.
+
+Keep node labels within 24 characters, or 18 in the root README.
 
 - Check the rendered text in wide and compact document columns. Shorten labels or group runtime steps when the diagram scales them down.
 
@@ -85,16 +85,17 @@ flowchart LR
 | Truthful lifecycle | Are setup, abort, body and cleanup outcomes distinguishable? | JUnit adapter components |
 | Auditable evidence | Can a checkpoint explain expected, actual and result together? | Reporting adapter and original HTML |
 
-Keep annotated tests in `src/test`; reusable page helpers stay in their owner's
-`src/main`. Write code, comments and diagnostics in English. Localized product
-values remain test data. Bounded waits observe the required condition; sleeps
-and weakened expectations do not repair an unstable test.
+Keep annotated tests in `src/test`; reusable page helpers stay in their owner's `src/main`. Write code, comments and diagnostics in English.
 
-Separate adjacent method and constructor declarations with a blank physical line, including bodyless interface methods. Keep documentation and annotations with their method. Comment-only and comment-internal blank lines cannot replace the separator; the rule uses the syntax tree rather than matching Java-like example text.
+Localized product values remain test data. Bounded waits observe the required condition; sleeps and weakened expectations do not repair an unstable test.
 
-Choose the smallest layer that can observe the failure. A negative control must
-reject the intended defect with its rule, source and repair hint, then accept the
-actual repair. Recording ports qualify components, not application acceptance.
+Separate adjacent method and constructor declarations with a blank physical line, including bodyless interface methods. Keep documentation and annotations with their method.
+
+Comment-only and comment-internal blank lines cannot replace the separator; the rule uses the syntax tree rather than matching Java-like example text.
+
+Choose the smallest layer that can observe the failure. A negative control must reject the intended defect with its rule, source and repair hint, then accept the actual repair.
+
+Recording ports qualify components, not application acceptance.
 
 ## Review evidence and maintain both editions
 
@@ -128,7 +129,9 @@ protect different boundaries. None alone certifies the entire project.
 
 The [application contract](../PracticeShop.md) and [RAG process](../RAG.md) define concrete responsibilities.
 
-For reports, measure opened content in the actual viewport and retain its source inventory. A refusal must identify the exact rule, file, owner and recheck command. A negative control must reject its intended defect and accept a real repair; an unrelated failure is not proof.
+For reports, measure opened content in the actual viewport and retain its source inventory. A refusal must identify the exact rule, file, owner and recheck command.
+
+A negative control must reject its intended defect and accept a real repair; an unrelated failure is not proof.
 
 The [documentation map](../README.md) routes each guide to its owner. Legend checks enforce a bounded reading structure; authors still verify that each bullet explains the actual diagram and its live source.
 
@@ -144,8 +147,12 @@ The [documentation map](../README.md) routes each guide to its owner. Legend che
 
 [Journey component controls](../../atf-shop/src/test/java/com/atf/shop/flow/ShopJourneyTest.java) check the existing object lifecycle without a browser. [Shared purchase intent](../../atf-shop/src/test/java/com/atf/shop/ui/ShopPurchaseUiIT.java) remains small because pages, stages and domain rules own the details.
 
-Keep each invocation's mutable journey private to that invocation. Do not repair a failure by changing expected values, replacing a prepared scenario or repeating a mutation. Report mechanics never decide business acceptance.
+Keep each invocation's mutable journey private to that invocation. Do not repair a failure by changing expected values, replacing a prepared scenario or repeating a mutation.
+
+Report mechanics never decide business acceptance.
 
 ## Document the UI operations
 
-Keep one row per public page operation on `UiActions` in the [UI catalog](../../atf-ui/README.md#ui-interactions). Explain the purpose and keep provider mechanics in the adapter README. `DOC-UI-OPERATIONS` flags missing, duplicate or unsupported method entries.
+Keep one row per public page operation on `UiActions` in the [UI catalog](../../atf-ui/README.md#ui-interactions). Explain the purpose and keep provider mechanics in the adapter README.
+
+`DOC-UI-OPERATIONS` flags missing, duplicate or unsupported method entries.

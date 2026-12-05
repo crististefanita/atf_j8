@@ -42,10 +42,9 @@ flowchart LR
 | src/test — ui | The same six annotated application methods for either engine | Explicit opt-in; no duplicate engine-specific test sources |
 | [Governance policy](../atf-governance/contracts/shop/evidence-contract.json) | Owned separately by atf-governance | No policy data or governance tests in the Shop runtime |
 
-JUnit, Playwright and Selenium composition dependencies use test scope. The
-published module contains reusable application code; annotated scenarios remain
-local test sources. The [scenario contract](../docs/PracticeShop.md) owns exact
-business scope, account preparation and application settings.
+JUnit, Playwright and Selenium composition dependencies use test scope. The published module contains reusable application code; annotated scenarios remain local test sources.
+
+The [scenario contract](../docs/PracticeShop.md) owns exact business scope, account preparation and application settings.
 
 ### Account and checkout component evidence
 
@@ -60,11 +59,13 @@ Checks inspect typed audit events through the local UI port. Failure cases prese
 
 ## Verification and report reading
 
-Default verification runs the module's component controls. The ui profile adds
-the existing six real application scenarios. New-account registration and
-existing-account sign-in happen in SETUP, before purchase checkpoints.
+Default verification runs the module's component controls. The ui profile adds the existing six real application scenarios.
 
-For style changes, apply the published Checkstyle profile to both Shop Java source sets. Preserve the original XML and confirm that the shared reader covered the complete inventory. Rerun the Shop component suite. [Quality profile and evidence](../docs/governance/ATF_Governance_Library.md)
+New-account registration and existing-account sign-in happen in SETUP, before purchase checkpoints.
+
+For style changes, apply the published Checkstyle profile to both Shop Java source sets. Preserve the original XML and confirm that the shared reader covered the complete inventory.
+
+Rerun the Shop component suite. [Quality profile and evidence](../docs/governance/ATF_Governance_Library.md)
 
 <details>
 <summary><strong>Owner checks and existing engine selections</strong></summary>

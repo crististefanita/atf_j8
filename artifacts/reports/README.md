@@ -18,8 +18,12 @@ The same six existing methods passed on both real engines through one native sel
 | `com.atf.shop.ui.ShopSingleFlowUiIT#configuredGuestCompletesOneUiOnlyFlow` |
 | `com.atf.shop.ui.ShopUiOnlyPurchaseUiIT#configuredGuestCanCompletePurchaseWithUiEvidenceOnly` |
 
-Publication requires complete native framework results for both editions, with no failures, errors or skipped tests. Every scenario was reviewed in TAB MCP at 1100 px, with all UI/API comparisons and Actions rows reconciled against the original audit. Framework qualification and report review remain distinct evidence.
+Publication requires complete native framework results for both editions, with no failures, errors or skipped tests. Every scenario was reviewed in TAB MCP at 1100 px, with all UI/API comparisons and Actions rows reconciled against the original audit.
 
-Execution used prepared browser caches and an explicit 60-second UI observation budget. Acquisition, preparation, release and report-session costs are measured separately. Public-demo availability and host contention remain limits; this selection does not establish universal performance or other viewports.
+Framework qualification and report review remain distinct evidence.
+
+Execution used prepared browser caches and an explicit 60-second UI observation budget. Acquisition, preparation, release and report-session costs are measured separately.
+
+Public-demo availability and host contention remain limits; this selection does not establish universal performance or other viewports.
 
 The two original reports are published here. Native XML, audit data, timings, viewport captures and review receipts remain in the external execution dossier. [Ownership and retention](../README.md).

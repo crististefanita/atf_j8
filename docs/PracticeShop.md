@@ -1,6 +1,8 @@
 # Practice Shop scenario contract
 
-Five purchase scenarios are transferred from the pinned [reference source](https://github.com/crististefanita/atf_j1/tree/472f077ff69ee2ae1fe8d457a24f8d1fce9b2441/atf-test-practice-shop). This is a semantic transfer to neutral JUnit tests, not a byte copy of its runner or services. The original catalog check remains a sixth method.
+Five purchase scenarios are transferred from the pinned [reference source](https://github.com/crististefanita/atf_j1/tree/472f077ff69ee2ae1fe8d457a24f8d1fce9b2441/atf-test-practice-shop). This is a semantic transfer to neutral JUnit tests, not a byte copy of its runner or services.
+
+The original catalog check remains a sixth method.
 
 | Reference scenario | Local test | Evidence policy |
 |---|---|---|
@@ -10,7 +12,9 @@ Five purchase scenarios are transferred from the pinned [reference source](https
 | ShopNewAccountPurchaseE2eTest | ShopNewAccountUiIT | UI registration and sign-in in SETUP, purchase UI + API |
 | ShopAuthenticatedPurchaseE2eTest | ShopAuthenticatedUiIT | Existing local fixture sign-in in SETUP, purchase UI + API |
 
-All five retain catalog layout, filters, product grid, exact product selection, quantity, cart, identity, billing, payment and invoice confirmation. Rendered controls and enabled inputs accompany value checks. Price captured before checkout independently determines expected cart and order totals using BigDecimal.
+All five retain catalog layout, filters, product grid, exact product selection, quantity, cart, identity, billing, payment and invoice confirmation. Rendered controls and enabled inputs accompany value checks.
+
+Price captured before checkout independently determines expected cart and order totals using BigDecimal.
 
 | Boundary | Required agreement | Negative control |
 |---|---|---|
@@ -19,14 +23,20 @@ All five retain catalog layout, filters, product grid, exact product selection, 
 | Payment → order | One successful payment check, one confirmation mutation | No automatic mutation retry |
 | UI → API invoice | Exactly one complete invoice; API cart, id, invoice and numeric total | Missing, ambiguous or mismatched invoice and total |
 
-Only traffic from the configured API origin is captured. Sequence fences refer to request start, so an older delayed response cannot satisfy a new operation. Private JSON fields are redacted before storage. Browser credentials, tokens and raw request headers are not exported.
+Only traffic from the configured API origin is captured. Sequence fences refer to request start, so an older delayed response cannot satisfy a new operation.
 
-The demo creates synthetic accounts and orders. No admin or invoice editing scenario is included. Recording ports and pure component inputs are framework controls; no application emulator replaces the public deployment.
+Private JSON fields are redacted before storage. Browser credentials, tokens and raw request headers are not exported.
+
+The demo creates synthetic accounts and orders. No admin or invoice editing scenario is included.
+
+Recording ports and pure component inputs are framework controls; no application emulator replaces the public deployment.
 
 <details>
 <summary><strong>Prepare the existing-account fixture once</strong></summary>
 
-The explicit setup command creates one synthetic demo account when the ignored local fixture is missing. It never logs credential values or retries registration automatically. Preserve this local file for subsequent runs; execution order must not create dependencies between tests.
+The explicit setup command creates one synthetic demo account when the ignored local fixture is missing. It never logs credential values or retries registration automatically.
+
+Preserve this local file for subsequent runs; execution order must not create dependencies between tests.
 
 - Before a full selection, verify the exact configured product is in stock in the public demo.
 - Keep the same product for both engines and preserve evidence if the fixture is unavailable.
@@ -42,6 +52,10 @@ The application settings are [project-relative](../config/practice-shop.properti
 
 [Stages and controls](../atf-shop/README.md), [shared test sources](../atf-shop/src/test/java/com/atf/shop/ui) and [test strategy](testing/README.md) provide the implementation routes.
 
-The public demo may reset its data and invalidate the local account. Run explicit preparation immediately before each qualification; verify sign-in, preserve a stale file in diagnostics outside the project and prepare a replacement explicitly. Tests never silently recreate the account or replay mutations.
+The public demo may reset its data and invalidate the local account.
+
+Run explicit preparation before qualification. Verify sign-in and retain a stale fixture outside the project before creating a replacement.
+
+Tests never silently recreate the account or replay mutations.
 
 If registration or sign-in does not reach the required UI state, the report retains the original browser response alongside the UI observation in the failure context. The initial UI cause remains primary; no repeated login reconstructs evidence.

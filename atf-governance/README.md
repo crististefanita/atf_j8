@@ -52,11 +52,17 @@ The [library guide](../docs/governance/ATF_Governance_Library.md) explains the p
 | Testing | Visible strategy links and cross-engine audit coverage in [testing rules](src/main/java/com/atf/governance/documentation/TestingDocumentationRules.java) |
 | Evidence | Required Java and SPI roots in the [source-owner profile](src/main/java/com/atf/governance/evidence/SourceOwnerProfile.java) |
 
-Keep the smallest local test that proves each policy uses the published rule and reports an actionable finding. The producer qualifies generic parser and validation cases. The [transfer inventory](src/test/resources/governance/producer-owned-tests.tsv) records where those cases now run.
+Keep the smallest local test that proves each policy uses the published rule and reports an actionable finding. The producer qualifies generic parser and validation cases.
 
-The adoption test checks how the consumer reports a blank table header. The source boundary test checks the file, line and repair for a missing blank line. The producer covers table syntax, decorative legends and declaration spacing.
+The [transfer inventory](src/test/resources/governance/producer-owned-tests.tsv) records where those cases now run.
 
-`MavenSourceOwnership` admits required Java source sets and rejects files outside them. The project sets module order and excluded directories. The local check parses the admitted inventory in one batch.
+The adoption test checks how the consumer reports a blank table header. The source boundary test checks the file, line and repair for a missing blank line.
+
+The producer covers table syntax, decorative legends and declaration spacing.
+
+`MavenSourceOwnership` admits required Java source sets and rejects files outside them. The project sets module order and excluded directories.
+
+The local check parses the admitted inventory in one batch.
 
 The Shop alignment test reads executable declarations and verifies the contracted entry points, business titles and engine-neutral source.
 
@@ -68,7 +74,9 @@ build inputs. It uses the project register and original Surefire evidence.
 
 ## Acceptance boundary
 
-Current-source acceptance requires fresh execution of the existing selection, source-bound native evidence and actual rendered review. The final cohort is admitted separately from library and documentation checks. Historical reports remain external and cannot substitute for current qualification.
+Current-source acceptance requires fresh execution of the existing selection, source-bound native evidence and actual rendered review. The final cohort is admitted separately from library and documentation checks.
+
+Historical reports remain external and cannot substitute for current qualification.
 
 ## Verification
 

@@ -52,11 +52,17 @@ flowchart LR
 
 ## Boundaries and customization
 
-The [consumer policy](../../atf-governance/src/main/java/com/atf/governance/ConsumerGovernancePolicy.java) owns the module graph and diagnostic budgets. The [Shop evidence policy](../../atf-governance/contracts/shop/evidence-contract.json) owns the selected scenario identities and their cross-engine proof. Native tests exercise the published mechanisms against these local decisions.
+The [consumer policy](../../atf-governance/src/main/java/com/atf/governance/ConsumerGovernancePolicy.java) owns the module graph and diagnostic budgets. The [Shop evidence policy](../../atf-governance/contracts/shop/evidence-contract.json) owns the selected scenario identities and their cross-engine proof.
 
-The producer tests Java annotation resolution and XML parser behavior. The Shop wrapper checks the six selected methods and the engine stamp. Evidence admission requires exactly one `ui.engine` occurrence in the document, directly owned by the original suite.
+Native tests exercise the published mechanisms against these local decisions.
 
-Native tests invoke the shared rules directly for feedback, naming and copied-source ownership. Source and artifact fingerprints use the same published inventory mechanism. The local decisions specify approved files, Extent cohort membership and the evidence required for each Shop scenario.
+The producer tests Java annotation resolution and XML parser behavior. The Shop wrapper checks the six selected methods and the engine stamp.
+
+Evidence admission requires exactly one `ui.engine` occurrence in the document, directly owned by the original suite.
+
+Native tests invoke the shared rules directly for feedback, naming and copied-source ownership. Source and artifact fingerprints use the same published inventory mechanism.
+
+The local decisions specify approved files, Extent cohort membership and the evidence required for each Shop scenario.
 
 | Feedback scope | Owner | Closure evidence |
 |---|---|---|
@@ -67,7 +73,9 @@ Use the [producer feedback register](https://github.com/crististefanita/atf_j0/b
 
 Accept a new publication after producer qualification, loaded-binary verification and consumer tests. Recheck local policies on the current source, including the negative case and its repair.
 
-The evidence review reads each native suite once. The shared reader returns original counters, test outcomes and repeated properties. The local wrapper requires one engine label and checks the named scenario against its execution contract.
+The evidence review reads each native suite once. The shared reader returns original counters, test outcomes and repeated properties.
+
+The local wrapper requires one engine label and checks the named scenario against its execution contract.
 
 ## Distribution and portability
 
@@ -95,7 +103,9 @@ For static analysis, preserve the original XML, pinned tool version and selected
 - Rerun the affected module’s component tests. Keep their results and the analyzer receipt as separate evidence.
 - Review shared Checkstyle findings by rule and module before making a rule blocking. [Published quality profile](https://github.com/crististefanita/atf_j0/blob/c3a0986fdf98ea27303ec6061aa634d65503bd33/atf-governance-kit/toolkit/README.md#profiles-and-native-checks)
 
-The optional published Node reader cross-checks Surefire identities and numerical results. The Java admission gate verifies direct suite ownership, exact counter text and browser engine evidence. Record the tool version, report scope and result when using the independent check. [Producer tool contract](https://github.com/crististefanita/atf_j0/blob/db44704c/atf-governance-kit/toolkit/README.md)
+The optional published Node reader cross-checks Surefire identities and numerical results. The Java admission gate verifies direct suite ownership, exact counter text and browser engine evidence.
+
+Record the tool version, report scope and result when using the independent check. [Producer tool contract](https://github.com/crististefanita/atf_j0/blob/db44704c/atf-governance-kit/toolkit/README.md)
 
 <details>
 <summary><strong>Commands — Maven preparation</strong></summary>

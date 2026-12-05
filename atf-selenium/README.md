@@ -63,6 +63,10 @@ Use [Testing](../docs/testing/README.md) for browser opt-in, initialization and 
 
 </details>
 
-Performance logs and generic CDP commands read the actual Chrome session traffic. No version-specific generated CDP classes or request replay are used. Durations come from CDP timestamps. The [API contract](../atf-api/README.md) preserves the same semantics as Playwright.
+Performance logs and generic CDP commands read the actual Chrome session traffic. No version-specific generated CDP classes or request replay are used.
 
-The passive Network buffer is bounded and retained outside the renderer to survive navigation. Evidence remains the original browser response; authentication is never replayed to reconstruct a lost body. The [CDP contract](https://chromedevtools.github.io/devtools-protocol/tot/Network/#method-enable) explains this preservation.
+Durations come from CDP timestamps. The [API contract](../atf-api/README.md) preserves the same semantics as Playwright.
+
+The passive Network buffer is bounded and retained outside the renderer to survive navigation. Evidence remains the original browser response; authentication is never replayed to reconstruct a lost body.
+
+The [CDP contract](https://chromedevtools.github.io/devtools-protocol/tot/Network/#method-enable) explains this preservation.

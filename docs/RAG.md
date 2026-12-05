@@ -111,6 +111,8 @@ mvn @review '-Dexec.args=verify-captured . "<evidence-directory>"'
 
 </details>
 
+<a id="langgraph-review"></a>
+
 ## LangGraph pilot
 
 The opt-in pilot pauses after native retrieval and resumes in a new process. It verifies the original evidence with the project's own command and queues a passing result for human review.
@@ -118,7 +120,9 @@ The opt-in pilot pauses after native retrieval and resumes in a new process. It 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Inputs["Pinned inputs"] -->|retrieve| Cite["Native citations"] -->|resume| Verify["Native check"]
+    Inputs["Pinned inputs"] -->|retrieve| Cite["Native citations"]
+    Cite -->|saves| State["Checkpoint"]
+    State -->|resumes| Verify["Native check"]
     Verify -->|pass| Human["Human review"]
     Verify -->|refuse| Stop["Refusal"]
 ```

@@ -52,17 +52,27 @@ flowchart LR
 | Open evidence | Complete targets, captures, correlated API comparisons and explicit capture gaps where applicable |
 | Check RESULT and cleanup | Terminal outcome, owned release result and separate timing; cleanup cannot erase a body failure |
 
-`await` uses one monotonic deadline for polling, reading and evaluating readiness. On expiry, the audit records one failed observation. If a browser read is still active, the lifecycle receipt records deferred release.
+`await` uses one monotonic deadline for polling, reading and evaluating readiness. On expiry, the audit records one failed observation.
 
-One original Extent report groups the existing scenarios for each configured engine. This groups publication only: every invocation keeps its own browser, data, comparisons and terminal outcome. Both engines must support the same business propositions.
+If a browser read is still active, the lifecycle receipt records deferred release.
+
+One original Extent report groups the existing scenarios for each configured engine. This groups publication only: every invocation keeps its own browser, data, comparisons and terminal outcome.
+
+Both engines must support the same business propositions.
 
 
-Current acceptance requires lifecycle schema `2` and `releaseStatus: RELEASED` for every invocation. Older-schema receipts retain historical value only. Selenium lets the SDK close the session and verifies that the owned driver service has stopped. The lifecycle receipt measures the complete release separately against the 90-second qualification ceiling.
+Current acceptance requires lifecycle schema `2` and `releaseStatus: RELEASED` for every invocation. Older-schema receipts retain historical value only.
 
-For current acceptance, audit schema `2` stores the run ID and the original HTML SHA-256. Each Surefire testcase must contain exactly one matching `ATF_REPORT_RUN` line. Historical evidence retains its original schema.
+Selenium lets the SDK close the session and verifies that the owned driver service has stopped. The lifecycle receipt measures the complete release separately against the 90-second qualification ceiling.
+
+For current acceptance, audit schema `2` stores the run ID and the original HTML SHA-256. Each Surefire testcase must contain exactly one matching `ATF_REPORT_RUN` line.
+
+Historical evidence retains its original schema.
 
 ## Keep claims current
 
-The [release catalog](../../artifacts/reports/README.md) owns the accepted reports. Source identities, native XML, lifecycle measurements and rendered-review receipts remain external. Counts and timings are run facts, not a permanent strategy: retrieve them from the qualified evidence when investigating a result.
+The [release catalog](../../artifacts/reports/README.md) owns the accepted reports. Source identities, native XML, lifecycle measurements and rendered-review receipts remain external.
+
+Counts and timings are run facts, not a permanent strategy: retrieve them from the qualified evidence when investigating a result.
 
 Compare engine selections by named methods and authored contracts. A new source digest, a clean document or an attractive report cannot replace a fresh execution when executable owners change.

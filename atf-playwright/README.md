@@ -67,11 +67,15 @@ Actual request and completion events feed the neutral journal. An unavailable bo
 
 Passive event dispatch uses a browser-scoped CDP read, independent of the JavaScript context destroyed during navigation. A component control rejects page evaluation and verifies one-time session release.
 
-The provider reads completed responses from a bounded durable CDP buffer through the [Network contract](https://chromedevtools.github.io/devtools-protocol/tot/Network/#method-enable). It avoids synchronous body waits inside response callbacks. Missing buffers remain explicit capture gaps; no replacement login reconstructs the original exchange. Component controls cover retention, redaction and rejected reads.
+The provider reads completed responses from a bounded durable CDP buffer through the [Network contract](https://chromedevtools.github.io/devtools-protocol/tot/Network/#method-enable). It avoids synchronous body waits inside response callbacks.
+
+Missing buffers remain explicit capture gaps; no replacement login reconstructs the original exchange. Component controls cover retention, redaction and rejected reads.
 
 URL reads first dispatch queued navigation events. Cached SDK metadata cannot keep a wait on the old route; a component control verifies that transition without evaluating the page JavaScript context.
 
-A DOM read invalidated by navigation returns an absent observation once. The existing caller-owned budget may observe again; no action is replayed. Browser closure and unrelated evaluation failures propagate unchanged, as the [navigation controls](src/test/java/com/atf/playwright/NavigationTrafficTest.java) verify.
+A DOM read invalidated by navigation returns an absent observation once. The existing caller-owned budget may observe again; no action is replayed.
+
+Browser closure and unrelated evaluation failures propagate unchanged, as the [navigation controls](src/test/java/com/atf/playwright/NavigationTrafficTest.java) verify.
 
 <a id="browser-preparation"></a>
 

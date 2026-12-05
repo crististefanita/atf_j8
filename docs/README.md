@@ -39,8 +39,9 @@ flowchart LR
 | Write a useful document or test | [Best practices](architecture/BestPractices.md) | Concise structure, ownership and independent proof |
 | Find pending work | [Active feedback](feedback/README.md) | Current local ToDos and observable closure criteria |
 
-Module READMEs own their entry points, boundaries and component verification.
-[Artifacts](../artifacts/README.md) owns the published Extent catalog; auxiliary review evidence stays outside the project. Commands remain in labeled closed disclosures.
+Module READMEs own their entry points, boundaries and component verification. [Artifacts](../artifacts/README.md) owns the published Extent catalog; auxiliary review evidence stays outside the project.
+
+Commands remain in labeled closed disclosures.
 
 ## Indexes by responsibility
 

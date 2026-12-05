@@ -37,10 +37,9 @@ flowchart LR
 | [UiTestExtension](src/main/java/com/atf/junit/UiTestExtension.java) | Sequential admission, browser lifetime and original failure ownership |
 | [JUnitAdapterTest](src/test/java/com/atf/junit/JUnitAdapterTest.java) | Real Jupiter launcher checks using recording component ports |
 
-Use Jupiter `@Test` and `@DisplayName` in the same engine-neutral scenario.
-The runner is sequential. Consumer abort after initialization maps to SKIP;
-aborted browser initialization remains FAIL with its original cause. A cleanup
-failure still rejects an aborted invocation. A disabled test allocates no resources.
+Use Jupiter `@Test` and `@DisplayName` in the same engine-neutral scenario. The runner is sequential. Consumer abort after initialization maps to SKIP; aborted browser initialization remains FAIL with its original cause.
+
+A cleanup failure still rejects an aborted invocation. A disabled test allocates no resources.
 
 <details>
 <summary><strong>Run the owner checks</strong></summary>
@@ -55,6 +54,10 @@ See [testing](../docs/testing/README.md) for the application profile and native 
 
 ## Selection ownership and measured costs
 
-One native selection uses one sequential JVM and one report session. The Jupiter root store closes that session after every class has completed; each invocation still acquires and releases its own browser. Configuration stays immutable throughout the selection.
+One native selection uses one sequential JVM and one report session. The Jupiter root store closes that session after every class has completed; each invocation still acquires and releases its own browser.
 
-The adjacent lifecycle.json records monotonic acquisition, preparation, release and report publication costs. Keep this diagnostic outside the published HTML catalog. A failed operation retains its native cause; a timing measurement never turns it into success.
+Configuration stays immutable throughout the selection.
+
+The adjacent lifecycle.json records monotonic acquisition, preparation, release and report publication costs. Keep this diagnostic outside the published HTML catalog.
+
+A failed operation retains its native cause; a timing measurement never turns it into success.

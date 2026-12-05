@@ -57,15 +57,19 @@ The [testing guide](ATF_TestingGuide.md) maps each module to its test levels, se
 | New-account purchase | UI_API | After explicit registration, does purchase evidence remain correlated? |
 | Existing-account purchase | UI_API | After explicit sign-in, does purchase evidence remain correlated? |
 
-The [application contract](../PracticeShop.md) owns account preparation and exact
-assertions. UI-only does not imply an API verdict. Setup account operations are
-distinct from purchase checkpoints; the providers never replay a mutation to repair evidence.
+The [application contract](../PracticeShop.md) owns account preparation and exact assertions. UI-only does not imply an API verdict.
+
+Setup account operations are distinct from purchase checkpoints; the providers never replay a mutation to repair evidence.
 
 ## Map UI operations to proof
 
-The matrix assigns required proof owners. Real-browser components qualify engine mechanics with controlled local pages and traffic. The existing Shop methods check full provider/lifecycle composition and deployed application wiring. [Active feedback](../feedback/README.md) records the remaining verification.
+The matrix assigns required proof owners. Real-browser components qualify engine mechanics with controlled local pages and traffic.
 
-Each exposed `UiEngine` operation has one evidence row. The same rule applies to `await`. Governance Kit reports missing or repeated operations and links outside the allowed test roots. The documentation scan checks that the linked files exist.
+The existing Shop methods check full provider/lifecycle composition and deployed application wiring. [Active feedback](../feedback/README.md) records the remaining verification.
+
+Each exposed `UiEngine` operation has one evidence row. The same rule applies to `await`.
+
+Governance Kit reports missing or repeated operations and links outside the allowed test roots. The documentation scan checks that the linked files exist.
 
 | Operation and source | Component proof | Existing E2E observation | Owner |
 |---|---|---|---|
@@ -78,7 +82,8 @@ Each exposed `UiEngine` operation has one evidence row. The same rule applies to
 <details>
 <summary><strong>Execution recipe — opt-in local browser components</strong></summary>
 
-Prepare the browser cache matching the Playwright SDK and set `PLAYWRIGHT_BROWSERS_PATH` to it. Set `ATF_CHROME_BINARY` and `ATF_CHROMEDRIVER_BINARY` to the matching prepared Selenium executables; the command passes these recipe variables as the public binary properties.
+- **Playwright.** Set `PLAYWRIGHT_BROWSERS_PATH` to the prepared cache for the selected SDK.
+- **Selenium.** Set `ATF_CHROME_BINARY` and `ATF_CHROMEDRIVER_BINARY` to the prepared matching executables. The recipe passes them as public binary properties.
 
 Run the engines separately from the reactor root so the Selenium binary property does not override the Playwright cache. These local fixtures do not navigate to the application or qualify full provider startup.
 
@@ -103,11 +108,9 @@ mvn -B -ntp -pl atf-playwright '-Dtest=*BrowserComponentIT' test
 | Shared governance publication | Producer proof, loaded JAR, admitted scope and preserved native discovery | Local policy and historical evidence; a changed POM cannot reaccept an old execution |
 | Reporting publication | Producer proof, consumer controls and original rendered review | The exact published pair and source-authored audit values |
 
-Default verification runs local unit, component, integration and governance checks without starting browsers.
-Select local browser components explicitly. The ui profile adds the six application
-methods; it does not create separate Selenium and Playwright test sources.
-Current framework results and historical executions have separate homes in the
-[artifact catalog](../../artifacts/README.md).
+Default verification runs local unit, component, integration and governance checks without starting browsers. Select local browser components explicitly.
+
+The ui profile adds the six application methods; it does not create separate Selenium and Playwright test sources. Current framework results and historical executions have separate homes in the [artifact catalog](../../artifacts/README.md).
 
 <details>
 <summary><strong>Execution recipes — default and existing browser selections</strong></summary>
@@ -129,9 +132,9 @@ mvn -B -ntp -pl atf-shop -Pui '-Dtest=*UiIT' '-Dui.engine=playwright' verify
 mvn -B -ntp -pl atf-shop -Pui '-Dtest=*UiIT' '-Dui.engine=selenium' verify
 ```
 
-After moving resource ownership, use a clean owner build so deleted resources
-cannot remain in an incremental classpath. Preserve unsuccessful diagnostics
-outside qualified release folders; a new digest alone is not a new execution.
+After moving resource ownership, run a clean owner build. This removes stale resources from the incremental classpath.
+
+Keep unsuccessful diagnostics outside qualified releases. A new hash still needs a native execution.
 
 </details>
 

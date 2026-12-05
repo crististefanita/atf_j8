@@ -10,8 +10,8 @@ It is a new J0 publication of the reporting library used by J1; ATF preserves th
 | [Provenance](library-provenance.json) | Coordinates, SHA-256 and original producer package evidence |
 
 The root validate phase prepares this pair in target/published-reporting. A project-local file repository resolves that publication without replacing a JAR already in use by another consumer.
-The local com.atf:atf-reporting module is the consumer adapter, not another renderer.
-No J0 Core or Test Kit dependency is needed by the standalone reporting contract.
+
+The local com.atf:atf-reporting module is the consumer adapter, not another renderer. No J0 Core or Test Kit dependency is needed by the standalone reporting contract.
 
 The consumer keeps the J1-aligned audit contract (`GIVEN`/`WHEN`/`THEN`/`RESULT`)
 in its own adapter and component checks. It does not copy producer sources; the

@@ -1,8 +1,10 @@
 # Architecture and lifecycle
 
-Core owns immutable settings and evidence values. UI owns the neutral contract;
-the selected provider owns every browser resource. JUnit and Reporting are
-consumer adapters, so a page never imports WebDriver or Playwright.
+Shop calls the neutral UI contract. The configured engine owns the browser, and JUnit owns the invocation and native outcome.
+
+[Modules](#architecture-modules) · [Invocation lifecycle](#architecture-lifecycle) · [LangGraph review](../RAG.md#langgraph-review)
+
+<a id="architecture-modules"></a>
 
 ## Module ownership
 
@@ -40,6 +42,8 @@ flowchart LR
 - The [root POM](../../pom.xml) declares the modules at repository root.
 - Each module owns production Java in `src/main/java` and tests in `src/test/java`.
 - The ownership gate checks authored Java across the project. Maven's `target` directories contain generated output. [Ownership controls](../../atf-governance/src/test/java/com/atf/governance/ProjectGovernanceTest.java)
+
+<a id="architecture-lifecycle"></a>
 
 ## Selection and invocation lifecycle
 
@@ -89,23 +93,21 @@ The audit trail follows one visible chain in the generated report:
 | THEN | Checkpoint with expected, actual and captured viewport | Consumer comparison |
 | RESULT | PASS, FAIL or SKIP after teardown | JUnit and Reporting adapter |
 
-The adapter rejects a passing UI scenario without an auditable comparison.
-Phase timing separates screenshot capture and publication from execution. A
-failed test does not automatically turn successful resource release into a failed teardown.
+## What belongs to a run or an invocation?
 
-Screenshots preserve the complete configured viewport. The library fits the
-image and keeps its aspect ratio; the adapter neither crops the page nor forks
-the renderer. The report is published after all invocation scopes close.
+| Scope | Owner | Rule |
+|---|---|---|
+| Engine selection | Jupiter root store | Admits sequential execution before allocation. Opens one report and closes it after all invocations, including a failed class |
+| Test invocation | JUnit adapter and selected provider | Each invocation owns a fresh browser, mutable scenario state and its own verdict |
+| Resource release | JUnit adapter | Keeps the original failure. Capture and publication timing remain separate from teardown |
+| Report publication | Reporting library | Retains the full viewport and aspect ratio. Reconciles HTML against the authored phases and comparisons after all invocations close |
+| UI acceptance | Consumer comparison | A passing UI scenario requires an auditable comparison. UI-only scenarios use their own UI observations |
 
-Jupiter callbacks admit sequential execution before allocation. The root store owns
-one report session for the complete engine selection and closes it after all
-invocation scopes end, including when a class fails. HTML inspection reconciles the
-source-authored phase/comparison inventory. Each invocation owns a fresh browser,
-mutable scenario state and verdict; the shared report does not share them. UI cards
-never require invented HTTP evidence.
+## Where do application rules live?
 
-Application page helpers depend only on the neutral UI module. JUnit composition and both browser providers are test-scoped dependencies of the application module; each provider and the reporting adapter keep their own component checks.
-
-Shop stages compose application operations with [expected values and API rules](../../atf-shop-contracts/README.md). Providers observe browser traffic through the neutral journal. RAG and governance review evidence separately from execution.
-
-Application scenarios and composition checks belong to Shop. API rule and order expectation checks live beside their implementation in the contract library. [Governance](../../atf-governance/contracts/shop/evidence-contract.json) owns the executable evidence policy.
+| Responsibility | Source |
+|---|---|
+| Pages and browser actions | [Shop](../../atf-shop/README.md) calls the [neutral UI contract](../../atf-ui/README.md#ui-interactions) |
+| Business expectations and API checks | [Shop contracts](../../atf-shop-contracts/README.md) |
+| Test assembly | Shop composes JUnit and both browser providers in test scope. Each adapter owns its component checks |
+| Evidence admission | [Shop policy](../../atf-governance/contracts/shop/evidence-contract.json) defines the requirements. [RAG review](../RAG.md#langgraph-review) operates on an existing result |

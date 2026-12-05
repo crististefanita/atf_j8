@@ -1,10 +1,8 @@
 # Configuration contract
 
-[config/atf.properties](../../config/atf.properties) supplies the immutable configuration
-captured when the first invocation opens the engine-selection report. The adapter
-reloads the settings before each invocation and rejects changes within that selection.
-JVM properties override its supported keys. Invalid values fail before acquiring
-a browser; an unknown ui-prefixed property identifies the misspelled setting.
+[config/atf.properties](../../config/atf.properties) supplies the immutable configuration captured when the first invocation opens the engine-selection report. The adapter reloads the settings before each invocation and rejects changes within that selection.
+
+JVM properties override its supported keys. Invalid values fail before acquiring a browser; an unknown ui-prefixed property identifies the misspelled setting.
 
 | Key | Default | Admission |
 |---|---|---|
@@ -18,13 +16,13 @@ a browser; an unknown ui-prefixed property identifies the misspelled setting.
 | app.base.url | https://practicesoftwaretesting.com | HTTP(S), without embedded credentials |
 | reports.directory | target/atf-reports | Project-relative or explicitly absolute output |
 
-Optional binary keys are absent from the default file. JVM overrides
-`-Dui.browser.binary` and `-Dui.driver.binary` remain available for explicitly
-prepared executables. A missing key and a blank value have the same meaning.
+Optional binary keys are absent from the default file. JVM overrides `-Dui.browser.binary` and `-Dui.driver.binary` remain available for explicitly prepared executables.
 
-Relative paths resolve from the captured project root. Relative output cannot
-escape it through parent traversal. The optional atf.project.root JVM property
-selects that root explicitly when launching outside its hierarchy.
+A missing key and a blank value have the same meaning.
+
+Relative paths resolve from the captured project root. Relative output cannot escape it through parent traversal.
+
+The optional atf.project.root JVM property selects that root explicitly when launching outside its hierarchy.
 
 | Boundary | Budget |
 |---|---|
@@ -56,10 +54,9 @@ mvn -B -ntp -Pui '-Dui.engine=selenium' '-Dui.browser.binary=<browser-file>' '-D
 
 Keep machine-specific paths in local overrides, never in maintained defaults.
 
-Playwright tests require prepared browser binaries. The provider disables
-automatic browser installation only for its owned driver process; it does not
-change the shell environment. Prepare Chromium with the command in
-[provider preparation](../../atf-playwright/README.md#browser-preparation), or supply an existing binary explicitly.
+Playwright tests require prepared browser binaries. The provider disables automatic browser installation only for its owned driver process; it does not change the shell environment.
+
+Prepare Chromium with the command in [provider preparation](../../atf-playwright/README.md#browser-preparation), or supply an existing binary explicitly.
 
 ```powershell
 mvn -B -ntp -Pui '-Dui.engine=playwright' '-Dui.browser.binary=<browser-file>' verify
@@ -82,4 +79,8 @@ mvn -B -ntp -Pui '-Dui.engine=playwright' '-Dui.browser.binary=<browser-file>' v
 
 [Explicit preparation](../PracticeShop.md) creates the existing account once. New-account registration remains a UI action in its scenario. No workspace path belongs in maintained defaults.
 
-The public demo may reset its data and invalidate the local account. Run explicit preparation immediately before each qualification; verify sign-in, preserve a stale file in diagnostics outside the project and prepare a replacement explicitly. Tests never silently recreate the account or replay mutations.
+The public demo may reset its data and invalidate the local account.
+
+Run explicit preparation before qualification. Verify sign-in and retain a stale fixture outside the project before creating a replacement.
+
+Tests never silently recreate the account or replay mutations.

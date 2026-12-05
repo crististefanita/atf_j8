@@ -1,9 +1,8 @@
 # Active feedback
 
-Only pending work, ordered P1, P2, P3. The owner and observable closure criterion
-determine when the row is removed. Stable contracts belong in
-[governance](../governance/Governance.md). Use the [test-change register](../governance/ATF_Test_Changes_Baseline.md)
-for protected test changes.
+Only pending work, ordered P1, P2, P3. The owner and observable closure criterion determine when the row is removed.
+
+Stable contracts belong in [governance](../governance/Governance.md). Use the [test-change register](../governance/ATF_Test_Changes_Baseline.md) for protected test changes.
 
 Route reusable checks through the [library contract](../governance/ATF_Governance_Library.md). The [transfer inventory](../../atf-governance/src/test/resources/governance/producer-owned-tests.tsv) records producer-qualified replacements.
 
@@ -19,5 +18,22 @@ Route reusable checks through the [library contract](../governance/ATF_Governanc
 <summary><strong>Closure evidence for test ownership and changes</strong></summary>
 
 - **F-078.** Keep each original case XML, the audit with the HTML digest and the Extent report. Use the same evidence for the refusal and the repair.
+
+</details>
+
+<details>
+<summary><strong>UI example API review</strong></summary>
+
+```yaml
+testChanges:
+  - id: UI-API-EN
+    status: ACTIVE
+    base: 102aea78482872a07267c8a9cf453085f2f4fbd6
+    expires: 2027-01-03
+    reason: "Compile the documented examples against the current UI API and reject invalid calls."
+    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.governance.UiCatalogExamplesTest test'
+    paths:
+      - atf-governance/src/test/java/com/atf/governance/UiCatalogExamplesTest.java
+```
 
 </details>

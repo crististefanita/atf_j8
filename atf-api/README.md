@@ -12,7 +12,9 @@ Both providers feed the same neutral exchange record. A late response from a req
 
 Only the issuing journal can settle a request token. Settlement happens once, even after its exchange or diagnostic leaves the bounded history.
 
-The HTTPS budget starts before dispatch and covers the complete response body. Expiry requests transport cancellation and may leave the POST outcome uncertain. The client follows no redirects and does not replay the operation. A preparation POST remains separate from browser evidence.
+The HTTPS budget starts before dispatch and covers the complete response body. Expiry requests transport cancellation and may leave the POST outcome uncertain.
+
+The client follows no redirects and does not replay the operation. A preparation POST remains separate from browser evidence.
 
 [HTTPS component checks](src/test/java/com/atf/api/ApiClientTest.java) use a local TLS connection to verify a stalled body, the byte boundary and one received POST.
 

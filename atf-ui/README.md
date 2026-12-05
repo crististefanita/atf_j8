@@ -85,6 +85,8 @@ ui.await("Country option is selected", countryCss,
         () -> ui.observe(countryCss), state -> countryLabel.equals(state.selectedText()));
 ```
 
+The [example governance check](../atf-governance/src/test/java/com/atf/governance/UiCatalogExamplesTest.java) compiles these snippets with the current UI module sources. Update the calls here when the API changes.
+
 For execution details, see [Playwright](../atf-playwright/README.md#ui-provider-behavior) and [Selenium](../atf-selenium/README.md#ui-provider-behavior).
 
 ## Readiness deadline

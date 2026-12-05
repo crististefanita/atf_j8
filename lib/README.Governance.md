@@ -41,7 +41,9 @@ Source seal: 14ff9800322a60dce9584bda6e98e3091ae5ccde25be79379cba255e21e71741
 
 A wrong root, empty required inventory or unexecuted mandatory rule ID must stop verification. Findings retain the rule code, path, line, observation, requirement and repair hint.
 
-Producer tests cover reusable algorithms. Local tests invoke shared rules and retain fixtures for project policy and integration. Add a project-specific rule explicitly; it must not replace the required shared rule set.
+Producer tests cover reusable algorithms. Local tests invoke shared rules and retain fixtures for project policy and integration.
+
+Add a project-specific rule explicitly; it must not replace the required shared rule set.
 
 ## Maintenance
 
