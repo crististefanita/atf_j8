@@ -10,11 +10,11 @@ flowchart LR
     Case["Shop case"] -->|selects| Choice{"Engine"}
     Choice -->|runs| PW["Playwright"]
     Choice -->|runs| SE["Selenium"]
-    PW -->|drives| Shop["Shop"]
+    PW -->|drives| Shop["Practice Shop"]
     SE -->|drives| Shop
-    Shop -->|yields| Facts["UI + API"]
-    Facts -->|compares| Verdict["Verdict"]
-    Verdict -->|writes| Report["Extent HTML"]
+    Shop -->|provides| Facts["UI + API facts"]
+    Facts -->|compares| Verdict["Observed verdict"]
+    Verdict -->|publishes| Report["Extent HTML"]
 ```
 
 <details>

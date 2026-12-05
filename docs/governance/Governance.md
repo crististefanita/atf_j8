@@ -41,10 +41,10 @@ reject an altered input and accept its actual repair.
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Change["Change"] -->|triggers| Check["Source check"]
-    Check -->|identifies| Finding["Finding"]
+    Change["Owned change"] -->|triggers| Check["Parse and inspect"]
+    Check -->|identifies| Finding["Rule, source, repair"]
     Finding -->|guides| Probe["Refusal and repair"]
-    Probe -->|supports| Review["Proof review"]
+    Probe -->|supports| Review["Evidence review"]
 ```
 
 <details>
