@@ -54,7 +54,9 @@ Vezi [testarea](../docs/testing/README.md) pentru profilul aplicației și dovez
 
 ## Responsabilitatea selecției și costurile măsurate
 
-O selecție nativă folosește un singur JVM secvențial și o singură sesiune de raportare. Depozitul rădăcină Jupiter închide sesiunea după încheierea tuturor claselor; fiecare invocare continuă să deschidă și să elibereze propriul browser.
+O selecție nativă folosește un singur JVM secvențial și o singură sesiune de raportare.
+
+Depozitul rădăcină Jupiter închide sesiunea după încheierea tuturor claselor; fiecare invocare continuă să deschidă și să elibereze propriul browser.
 
 Configurația rămâne imuabilă pe durata selecției.
 

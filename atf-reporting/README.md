@@ -4,9 +4,9 @@ Adaptorul trimite acțiunile, valorile așteptate și observate și eșecurile o
 
 Consumatorul păstrează fiecare raport original ca `extent-report.html` și verifică dacă dovezile transmise apar în raport. [Publicația Reporting](../lib/README.md)
 
-`ReportRun.REPORT_FILE_NAME` este sursa de adevăr a consumatorului pentru nume;
-`config/atf.yaml` consemnează aceeași valoare ca un contract extern revizuibil. Orice
-schimbare trebuie să actualizeze atât dovada adaptorului, cât și ghidul artefactului.
+`ReportRun.REPORT_FILE_NAME` este sursa de adevăr a consumatorului pentru nume; `config/atf.yaml` consemnează aceeași valoare ca un contract extern revizuibil.
+
+Orice schimbare trebuie să actualizeze atât dovada adaptorului, cât și ghidul artefactului.
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%

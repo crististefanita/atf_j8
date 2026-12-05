@@ -65,7 +65,9 @@ Acceptarea curentă cere schema de ciclu de viață `2` și `releaseStatus: RELE
 
 Selenium lasă SDK-ul să închidă sesiunea și verifică oprirea serviciului de driver pe care îl deține. Chitanța ciclului de viață măsoară separat eliberarea completă, raportată la plafonul de calificare de 90 de secunde.
 
-Pentru acceptanța curentă, auditul de schemă `2` păstrează identificatorul rulării și amprenta SHA-256 a HTML-ului. Fiecare caz din XML-ul Surefire trebuie să conțină o singură linie `ATF_REPORT_RUN` cu același identificator.
+Pentru acceptanța curentă, auditul de schemă `2` păstrează identificatorul rulării și amprenta SHA-256 a HTML-ului.
+
+Fiecare caz din XML-ul Surefire trebuie să conțină o singură linie `ATF_REPORT_RUN` cu același identificator.
 
 Dovezile istorice își păstrează schema originală.
 

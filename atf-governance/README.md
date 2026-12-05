@@ -39,7 +39,9 @@ flowchart LR
 | src/test/java/com/atf/governance | Teste de guvernanță adnotate, date sintetice și probe negative/de remediere |
 | [contracts/shop](contracts/shop/evidence-contract.json) | Selecția Shop și politicile sale; fără dependență de execuție |
 
-Autoverificarea raportului rămâne în atf-reporting deoarece ReportRun o apelează la finalizarea raportului. Testele pentru validarea sumelor, conturilor și comenzilor Shop rămân în atf-shop deoarece verifică componente ale aplicației.
+Autoverificarea raportului rămâne în atf-reporting deoarece ReportRun o apelează la finalizarea raportului.
+
+Testele pentru validarea sumelor, conturilor și comenzilor Shop rămân în atf-shop deoarece verifică componente ale aplicației.
 
 ## Biblioteca comună și politica locală
 
@@ -66,7 +68,9 @@ Controlul local analizează inventarul admis într-un singur lot.
 
 Testul de aliniere Shop citește declarațiile executabile și verifică punctele de intrare contractate, titlurile de business și sursa comună celor două motoare.
 
-Verificarea documentației, auditul edițiilor pereche și validarea dovezii folosesc același inventar Markdown. Dovezile curente validează responsabilii obligatorii ai surselor, iar verificarea istorică folosește intrările consemnate la captură.
+Verificarea documentației, auditul edițiilor pereche și validarea dovezii folosesc același inventar Markdown.
+
+Dovezile curente validează responsabilii obligatorii ai surselor, iar verificarea istorică folosește intrările consemnate la captură.
 
 Revizia JUnit separată aplică biblioteca intrărilor protejate Shop, de testare
 și compilare. Folosește registrul proiectului și dovezile Surefire originale.

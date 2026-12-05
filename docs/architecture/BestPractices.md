@@ -156,3 +156,11 @@ Mecanica raportului nu decide acceptarea de business.
 Păstrează câte un rând pentru fiecare operație publică din `UiActions` în [catalogul UI](../../atf-ui/README.md#ui-interactions). Notează scopul și păstrează mecanica specifică în README-ul adaptorului.
 
 `DOC-UI-OPERATIONS` semnalează metodele lipsă, duplicate sau fără corespondent în cod.
+
+## Păstrează proza ușor de parcurs
+
+`DOC-READING` semnalează paragrafele care depășesc 224 de caractere după eliminarea destinațiilor din linkuri.
+
+- Folosește un tabel pentru comparații și responsabilități.
+- Scrie pașii într-o listă.
+- Arată fluxul într-o diagramă orizontală cu legendă.

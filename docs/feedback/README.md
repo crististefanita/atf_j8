@@ -20,3 +20,22 @@ Trimite verificările reutilizabile prin [contractul bibliotecii](../governance/
 - **F-078.** Păstrează XML-ul original al fiecărui caz, auditul cu amprenta HTML și raportul Extent. Folosește aceeași probă pentru refuz și remediere.
 
 </details>
+
+<details>
+<summary><strong>Revizia bugetului de lectură</strong></summary>
+
+```yaml
+testChanges:
+  - id: DOC-READ-RO
+    status: ACTIVE
+    base: d1c1bb2fe5c85d1a973454f4456688d709df730d
+    expires: 2027-01-03
+    reason: "Limitează proza vizibilă și explică remedierea potrivită pentru fiecare paragraf dens."
+    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.governance.DocumentationRulesTest test'
+    paths:
+      - atf-governance/src/main/java/com/atf/governance/ConsumerGovernancePolicy.java
+      - atf-governance/src/main/java/com/atf/governance/DocumentationRules.java
+      - atf-governance/src/test/java/com/atf/governance/DocumentationRulesTest.java
+```
+
+</details>

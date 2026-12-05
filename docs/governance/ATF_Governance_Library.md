@@ -81,7 +81,9 @@ Adaptorul local cere o singură etichetă a motorului și verifică scenariul no
 
 Perechile JAR/POM din `lib/` păstrează dependențele tranzitive. Maven le pregătește folosind căi relative la proiect. Testele verifică originea și hash-ul claselor încărcate efectiv.
 
-Pentru consumatori rulați în paralel, folosiți repository-uri Maven locale distincte prin `-Dmaven.repo.local`. Într-un cache comun, terminați bootstrap-ul înaintea JVM-urilor native și serializați reinstalările; Windows poate bloca JAR-urile încărcate.
+Pentru consumatori rulați în paralel, folosiți repository-uri Maven locale distincte prin `-Dmaven.repo.local`.
+
+Într-un cache comun, terminați bootstrap-ul înaintea JVM-urilor native și serializați reinstalările; Windows poate bloca JAR-urile încărcate.
 
 ## Verificare și limite
 

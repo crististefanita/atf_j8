@@ -91,11 +91,15 @@ Schimbarea namespace-ului nu poate ascunde motoare de guvernanță copiate.
 | DOC-SUMMARY / DOC-COMMENT | Marcajele vizibile și echilibrate furnizează etichetele secțiunilor | Închide comentariile și etichetează fiecare detaliu colapsat |
 | DOC-TABLE-SHAPE | Antetul, separatorul și corpul au coloane corespondente | Repară rândul; păstrează barele escape și din cod inline |
 
-[Bunele practici](../architecture/BestPractices.md) dețin standardul concis de redactare pentru documentație și teste. Controlul tehnologiilor citește Markdown operativ: comentariile, exemplele în blocuri de cod și secțiunile fără legătură nu pot furniza un rând lipsă.
+[Bunele practici](../architecture/BestPractices.md) dețin standardul concis de redactare pentru documentație și teste.
+
+Controlul tehnologiilor citește Markdown operativ: comentariile, exemplele în blocuri de cod și secțiunile fără legătură nu pot furniza un rând lipsă.
 
 Rolurile trimit spre declarații selectate, inclusiv dependențele pentru configurare și verificarea HTML.
 
-Fiecare diagramă menținută cere propria legendă și secțiune de referințe la sursă, inclusiv în README-urile modulelor. Comentariile Mermaid și etichetele între ghilimele nu furnizează relații; muchiile repetate sau nodurile izolate nu umflă fluxul.
+Fiecare diagramă menținută cere propria legendă și secțiune de referințe la sursă, inclusiv în README-urile modulelor.
+
+Comentariile Mermaid și etichetele între ghilimele nu furnizează relații; muchiile repetate sau nodurile izolate nu umflă fluxul.
 
 Wrapper-ele Maven și prompturile shell respectă aceeași cerință a rețetelor colapsate.
 
@@ -134,7 +138,10 @@ YAML dintr-un modul, baza ieșirii, perechea fizică și locația unică a prove
 | Navigare locală | DOC-ANCHOR | Fișierul Markdown trebuie să declare și fragmentul cerut; site-urile externe nu sunt calificate |
 | Feedback | FEEDBACK-ID / FEEDBACK-PRIORITY / FEEDBACK-OWNER / FEEDBACK-ACTIVE / FEEDBACK-CONTENT | Doar lucrări locale active; fără evaluări, comparații, rânduri închise sau istoric de execuții |
 
-Inventarul leagă POM-urile modulelor selectate, Java/resursele de producție, configurația, sursele/resursele testelor selectate și perechea Reporting fizică. Celălalt furnizor și implementarea guvernanței rămân în afara domeniului acelei dovezi.
+| Domeniu | Conținut |
+|---|---|
+| Legat de rulare | POM-urile selectate, Java și resursele de producție, configurația, testele și resursele selectate, perechea Reporting fizică |
+| În afara selecției | Celălalt furnizor și implementarea guvernanței |
 
 Intrările noi sau eliminate invalidează o chitanță păstrată parțial.
 
@@ -197,7 +204,9 @@ Dovezile istorice se verifică față de blob-urile Git fixate, fără să fie d
 
 Revizia vizuală deschide detaliile tuturor selectorilor lungi și respinge tăierea orizontală după deschidere.
 
-[Verificările explicațiilor diagramelor](../../atf-governance/src/main/java/com/atf/governance/DocumentationRules.java) și [probele de încălcare și remediere](../../atf-governance/src/test/java/com/atf/governance/DocumentationRulesTest.java) resping legendele împrumutate, paragrafele decorative, exemplele ascunse și elementele prea lungi. Constatările indică documentul, regula, remedierea și comanda de reverificare.
+[Verificările explicațiilor diagramelor](../../atf-governance/src/main/java/com/atf/governance/DocumentationRules.java) și [probele de încălcare și remediere](../../atf-governance/src/test/java/com/atf/governance/DocumentationRulesTest.java) resping legendele împrumutate, paragrafele decorative, exemplele ascunse și elementele prea lungi.
+
+Constatările indică documentul, regula, remedierea și comanda de reverificare.
 
 Biblioteca comună verifică intrările declarate față de obiectele Git fixate. [Contractul bibliotecii](ATF_Governance_Library.md) identifică probele producătorului și limitele dovezii istorice.
 
@@ -212,7 +221,7 @@ trebuie reparat un control sau dovada sa.
 - `GOV-ROOT` / `GOV-INVENTORY-EMPTY` / `GOV-SCOPE` refuză domeniul obligatoriu gol, lipsă sau necanonic.
 - `GOV-COVERAGE-MISSING` refuză regulile comune obligatorii care nu au fost executate.
 - `GOV-ORIGIN` și `GOV-NATIVE-DISCOVERY` cer JAR-ul real și toate identitățile native anterioare.
-- Bugetele rămân locale: legende de 2–5 puncte, maximum 200 de caractere, proză de 500 de caractere și un singur fork de 128–512 MiB.
+- Bugetele rămân locale: legende de 2–5 puncte, maximum 200 de caractere, proză de 224 de caractere fără destinațiile linkurilor și un singur fork de 128–512 MiB.
 
 Dovezile originale de browser își păstrează octeții capturați și identitățile intrărilor. Integritatea istorică nu stabilește acceptarea curentă: intrările executabile schimbate cer o execuție nouă calificată.
 

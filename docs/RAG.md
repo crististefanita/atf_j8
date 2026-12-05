@@ -160,7 +160,9 @@ flowchart LR
 <details>
 <summary><strong>Pregătește executabilul, rulează testele de componentă, apoi oprește și reia pilotul</strong></summary>
 
-Instalează și rulează pilotul cu Node.js 22 sau mai nou. Pornește comenzile dintr-un checkout Git curat. Folosește un director extern nou pentru copia pilotului, checkpoint și rezultat. Păstrează dovezile originale separat.
+- Folosește Node.js 22 sau mai nou.
+- Rulează comenzile dintr-un checkout Git curat.
+- Folosește un director extern nou pentru copia pilotului, checkpoint și rezultat. Păstrează rapoartele originale separat.
 
 ```powershell
 $runDir = (Resolve-Path '<existing-external-work-directory>').Path

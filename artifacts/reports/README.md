@@ -18,7 +18,9 @@ Aceleași șase metode existente au trecut pe ambele motoare reale, printr-o sin
 | `com.atf.shop.ui.ShopSingleFlowUiIT#configuredGuestCompletesOneUiOnlyFlow` |
 | `com.atf.shop.ui.ShopUiOnlyPurchaseUiIT#configuredGuestCanCompletePurchaseWithUiEvidenceOnly` |
 
-Publicarea cere rezultate native complete ale framework-ului pentru ambele ediții, fără eșecuri, erori sau teste omise. Fiecare scenariu a fost revizuit în TAB MCP la 1100 px, cu toate comparațiile UI/API și rândurile Actions reconciliate cu auditul original.
+Publicarea cere rezultate native complete ale framework-ului pentru ambele ediții, fără eșecuri, erori sau teste omise.
+
+Fiecare scenariu a fost revizuit în TAB MCP la 1100 px, cu toate comparațiile UI/API și rândurile Actions reconciliate cu auditul original.
 
 Calificarea framework-ului și revizia rapoartelor rămân dovezi distincte.
 

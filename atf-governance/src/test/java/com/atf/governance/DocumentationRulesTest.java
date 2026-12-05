@@ -21,6 +21,18 @@ public final class DocumentationRulesTest {
                 + "Use `<font>` only as a literal example, not page presentation.\n";
         Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", repaired).isEmpty());
         Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", "<!-- <div style='width:10px'> -->").isEmpty());
+        String dense = "Name the adapter before starting a browser operation.\n".repeat(5);
+        var reading = DocumentationRules.inspect(root, "README.md", dense).stream()
+                .filter(finding -> finding.rule().equals("DOC-READING")).toList();
+        Assertions.assertEquals(1, reading.size(), "Repair hint: a physical line break does not split a paragraph.");
+        Assertions.assertTrue(reading.getFirst().hint().contains("table for comparisons"));
+        Assertions.assertTrue(reading.getFirst().hint().contains("diagram with a legend"));
+        String repairedTable = "| Boundary | Owner |\n|---|---|\n| Browser lifetime | Adapter |";
+        Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", repairedTable).isEmpty());
+        String link = "See [the ownership guide](https://example.invalid/" + "owner/".repeat(50) + ") for details.";
+        Assertions.assertFalse(DocumentationRules.inspect(root, "README.md", link).stream()
+                .anyMatch(finding -> finding.rule().equals("DOC-READING")),
+                "Repair hint: measure the visible label, not the URL.");
     }
 
     @Test public void MavenWrappersAndShellPromptsObeyTheSameCollapsedRecipeContract() throws Exception {

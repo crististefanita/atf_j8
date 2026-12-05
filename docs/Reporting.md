@@ -59,7 +59,9 @@ Operațiunile încheiate înaintea unui checkpoint sunt atașate acestuia și ap
 
 Acțiunile finale fără validare rămân pași executați și nu devin dovezi business.
 
-Artefactul generat se numește întotdeauna `extent-report.html` în directorul izolat motor/timestamp. Numele stabil face raportul păstrat recognoscibil fără modificarea bibliotecii Reporting sau copierea renderer-ului.
+Artefactul generat se numește întotdeauna `extent-report.html` în directorul izolat motor/timestamp.
+
+Numele stabil face raportul păstrat recognoscibil fără modificarea bibliotecii Reporting sau copierea renderer-ului.
 
 Contractul de componentă verifică etichetele sursă, valorile așteptat/observat, verdictul final și HTML-ul inspectat independent.
 
@@ -75,7 +77,9 @@ Erorile de raportare apărute după închidere rămân diagnosticări și nu sch
 
 Pachetele externe de dovezi conțin HTML-ul și XML-ul nativ originale lângă o chitanță de verificare. Catalogul publicat conține doar HTML Extent și ghiduri de lectură.
 
-Hash-urile `sourceInputs` leagă testul de helper-ele paginilor, lifecycle, acțiuni și furnizorul selectat care au produs dovezile. Guvernanța respinge surse învechite sau artefacte alterate; chitanța trecută nu certifică așezarea.
+Hash-urile `sourceInputs` leagă testul de helper-ele paginilor, lifecycle, acțiuni și furnizorul selectat care au produs dovezile.
+
+Guvernanța respinge surse învechite sau artefacte alterate; chitanța trecută nu certifică așezarea.
 
 - Celulele folosesc previzualizarea comună de 240 de caractere. Comparația neutră
   păstrează valorile complete; previzualizarea singură nu reprezintă întregul lor audit.
@@ -85,9 +89,9 @@ Hash-urile `sourceInputs` leagă testul de helper-ele paginilor, lifecycle, acț
 - Tests, Category, Fails și Overview sunt vederi ale acelorași dovezi publicate.
   Copiile secundare nu pot satisface aserțiunile despre responsabilul original.
 
-Controalele de componentă inspectează DOM-ul original, resping verdictele alterate
-și verifică numărul acțiunilor și starea colapsată. Auditul în browser verifică și
-interacțiunea, așezarea și independența față de resurse externe.
+Controalele de componentă inspectează DOM-ul original, resping verdictele alterate și verifică numărul acțiunilor și starea colapsată.
+
+Auditul în browser verifică și interacțiunea, așezarea și independența față de resurse externe.
 
 Vezi [strategia de testare](testing/README.md), [arhitectura](architecture/Architecture.md) și
 [catalogul rapoartelor](../artifacts/README.md) pentru selecție și dovezi.
@@ -141,9 +145,12 @@ Observațiile absente păstrează celulele goale și verdictul respins în rapor
 
 Biblioteca Reporting publicată încadrează coloanele flexibile în spațiul gazdei și păstrează timpul, rezultatul și antetele. Țintele de peste 64 de caractere au detalii colapsate cu textul complet, redactat și escapetat.
 
-Calificarea vizuală deschide detaliile tuturor selectorilor lungi și verifică fiecare rând ACTION și toate cele șase coloane. Celulele tăiate și depășirea orizontală după deschidere resping calificarea; ascunderea overflow-ului nu reprezintă o corecție.
+- Deschide detaliile fiecărui selector lung. Verifică fiecare rând ACTION și toate cele șase coloane.
+- Respinge celulele tăiate sau depășirea orizontală după deschidere. Ascunderea depășirii prin stil lasă defectul prezent.
 
-Guvernanța verifică geometria reală din TAB MCP, hash-ul HTML-ului selectat și inventarul acțiunilor din audit. [RenderingReview](../atf-governance/src/main/java/com/atf/governance/review/RenderingReview.java) refuză un badge PASS cu scroll sau acoperire incompletă și indică responsabilul și comanda de reverificare.
+Guvernanța verifică geometria reală din TAB MCP, hash-ul HTML-ului selectat și inventarul acțiunilor din audit.
+
+[RenderingReview](../atf-governance/src/main/java/com/atf/governance/review/RenderingReview.java) refuză un badge PASS cu scroll sau acoperire incompletă și indică responsabilul și comanda de reverificare.
 
 La 1100 px, folosește aceste limite când verifici aspectul original.
 

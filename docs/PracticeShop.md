@@ -12,7 +12,11 @@ Verificarea originală de catalog rămâne a șasea metodă.
 | ShopNewAccountPurchaseE2eTest | ShopNewAccountUiIT | Înregistrare UI și autentificare în SETUP, cumpărare UI + API |
 | ShopAuthenticatedPurchaseE2eTest | ShopAuthenticatedUiIT | Autentificare cu un cont local existent în SETUP, cumpărare UI + API |
 
-Toate cinci păstrează structura catalogului, filtrele, grila, selecția exactă a produsului, cantitatea, coșul, identitatea, adresa, plata și confirmarea facturii. Controalele randate și câmpurile active însoțesc verificarea valorilor.
+| Etapă | Acoperire comună |
+|---|---|
+| Catalog | Structură, filtre, grilă și selecția exactă a produsului |
+| Achiziție | Cantitate, coș, identitate, adresă, plată și confirmarea facturii |
+| Verificări UI | Controalele randate și câmpurile active însoțesc verificările de valori |
 
 Prețul capturat înainte de checkout determină independent totalurile prin BigDecimal.
 
@@ -58,4 +62,6 @@ Rulează pregătirea explicită înainte de calificare. Verifică autentificarea
 
 Testele nu recreează contul în tăcere și nu repetă mutațiile.
 
-Dacă înregistrarea sau autentificarea nu ajunge în starea UI cerută, raportul păstrează răspunsul original al browser-ului și observația UI în contextul eșecului. Cauza UI inițială rămâne principală; nicio autentificare repetată nu reconstruiește dovezile.
+Dacă înregistrarea sau autentificarea nu ajunge în starea UI cerută, raportul păstrează răspunsul original al browser-ului și observația UI în contextul eșecului.
+
+Cauza UI inițială rămâne principală; nicio autentificare repetată nu reconstruiește dovezile.

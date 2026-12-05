@@ -1,6 +1,8 @@
 # Contractul configurării
 
-[config/atf.properties](../../config/atf.properties) furnizează configurația imuabilă capturată când prima invocare deschide raportul selecției de motor. Adaptorul recitește setările înaintea fiecărei invocări și respinge schimbările din aceeași selecție.
+[config/atf.properties](../../config/atf.properties) furnizează configurația imuabilă capturată când prima invocare deschide raportul selecției de motor.
+
+Adaptorul recitește setările înaintea fiecărei invocări și respinge schimbările din aceeași selecție.
 
 Proprietățile JVM suprascriu cheile susținute. Valorile greșite eșuează înaintea achiziției browser-ului; o proprietate ui necunoscută identifică greșeala de scriere.
 
@@ -39,11 +41,32 @@ comparațiile complete ajung la bibliotecă înainte de prezentare.
 
 ## O singură limită de validare
 
-Citirea proprietăților și construirea directă RunConfiguration validează aceleași
-URL-uri, executabile și căi de ieșire. Căile relative pornesc din rădăcina capturată;
-apelantul direct primește aceleași verificări înaintea achiziției resurselor.
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    File["Proprietăți"] -->|intră în| Check["Validare comună"]
+    Caller["Apel direct"] -->|intră în| Check
+    Check -->|permite| Browser["Alocare browser"]
+```
 
-Apelurile CDP de capturare și actualizare a URL-ului folosesc același ui.timeout.seconds pozitiv. SDK-ul Playwright și browser-ul instalat prin CLI trebuie să aparțină aceleiași versiuni; [contractul CDP](https://playwright.dev/java/docs/api/class-cdpsession#cdp-session-send) documentează limita explicită.
+<details>
+<summary><strong>Legendă — admiterea configurației</strong></summary>
+
+- Ambele intrări validează URL-urile, binarele și căile de ieșire.
+- Căile relative pornesc din rădăcina proiectului capturată. Alocarea începe după validare.
+
+</details>
+
+<details>
+<summary><strong>Referințe — sursa validării</strong></summary>
+
+[Implementarea configurării](../../atf-core/src/main/java/com/atf/core/RunConfiguration.java).
+
+</details>
+
+Apelurile CDP de capturare și actualizare a URL-ului folosesc același ui.timeout.seconds pozitiv.
+
+SDK-ul Playwright și browser-ul instalat prin CLI trebuie să aparțină aceleiași versiuni; [contractul CDP](https://playwright.dev/java/docs/api/class-cdpsession#cdp-session-send) documentează limita explicită.
 
 <details>
 <summary><strong>Suprascrierea motorului și executabilelor existente</strong></summary>

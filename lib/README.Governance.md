@@ -47,4 +47,6 @@ O regulă specifică se adaugă explicit; nu înlocuiește lista obligatorie de 
 
 ## Mentenanță
 
-Consultați [contractul de distribuire și acceptanță](../docs/governance/ATF_Governance_Library.md) pentru responsabilități, verificarea binarului încărcat și limitele dovezilor. Modificările algoritmilor și regresiile lor se întrețin la producător; politicile de produs rămân locale.
+Consultați [contractul de distribuire și acceptanță](../docs/governance/ATF_Governance_Library.md) pentru responsabilități, verificarea binarului încărcat și limitele dovezilor.
+
+Modificările algoritmilor și regresiile lor se întrețin la producător; politicile de produs rămân locale.

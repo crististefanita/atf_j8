@@ -85,7 +85,9 @@ Governance Kit semnalează operațiile lipsă sau repetate și linkurile din afa
 - **Playwright.** Setează `PLAYWRIGHT_BROWSERS_PATH` la cache-ul pregătit pentru SDK-ul selectat.
 - **Selenium.** Setează `ATF_CHROME_BINARY` și `ATF_CHROMEDRIVER_BINARY` la executabilele pregătite și compatibile. Rețeta le transmite prin proprietățile publice ale binarelor.
 
-Rulează motoarele separat din rădăcina reactorului pentru ca proprietatea binarului Selenium să nu înlocuiască alegerea cache-ului Playwright. Aceste pagini locale nu navighează la aplicație și nu califică pornirea completă a furnizorului.
+Rulează motoarele separat din rădăcina reactorului pentru ca proprietatea binarului Selenium să nu înlocuiască alegerea cache-ului Playwright.
+
+Aceste pagini locale nu navighează la aplicație și nu califică pornirea completă a furnizorului.
 
 ```powershell
 mvn -B -ntp '-DskipTests' install
@@ -110,7 +112,9 @@ mvn -B -ntp -pl atf-playwright '-Dtest=*BrowserComponentIT' test
 
 Verificarea implicită rulează probe unitare, de componentă, de integrare locală și de guvernanță fără a porni browsere. Selectează explicit componentele cu browser local.
 
-Profilul ui adaugă cele șase metode ale aplicației; nu creează surse de teste separate pentru Selenium și Playwright. Rezultatele curente ale framework-ului și execuțiile istorice au locuri distincte în [catalogul artefactelor](../../artifacts/README.md).
+Profilul ui adaugă cele șase metode ale aplicației; nu creează surse de teste separate pentru Selenium și Playwright.
+
+Rezultatele curente ale framework-ului și execuțiile istorice au locuri distincte în [catalogul artefactelor](../../artifacts/README.md).
 
 <details>
 <summary><strong>Rețete de execuție — selecția implicită și motoarele existente</strong></summary>
@@ -147,9 +151,9 @@ Păstrează diagnosticele nereușite în afara release-urilor calificate. O ampr
 | SKIP | Omiterea explicită sau anularea consumatorului rămâne distinctă | Inițializarea eșuată și curățarea eșuată nu devin SKIP |
 | Controale negative | Testul exterior a confirmat respingerea și repararea așteptate | Diagnosticele FAIL interioare nu sunt execuții suplimentare ale aplicației |
 
-Califică motoarele secvențial și reconciliază clasa, metoda și identitatea sursei,
-nu doar numărul de teste. Memoria procesului JVM nativ este separată de browser;
-inițializarea, comparațiile și eliberarea au dovezi și costuri distincte.
+Califică motoarele secvențial și reconciliază clasa, metoda și identitatea sursei, nu doar numărul de teste.
+
+Memoria procesului JVM nativ este separată de browser; inițializarea, comparațiile și eliberarea au dovezi și costuri distincte.
 
 [Pregătirea furnizorului](../../atf-playwright/README.md#browser-preparation) deține
 instalarea Chromium; [bunele practici](../architecture/BestPractices.md) dețin redactarea testelor.

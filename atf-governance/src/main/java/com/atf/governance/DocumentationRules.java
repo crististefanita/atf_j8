@@ -19,6 +19,7 @@ import java.util.regex.Pattern;
 /** Native adapter: shared mechanics execute against explicitly owned local documentation policy. */
 public final class DocumentationRules {
     static final String COMPACT_FLOW = "%%{init: {\"theme\":\"neutral\",\"themeVariables\":{\"fontSize\":\"15px\"},\"flowchart\":{\"curve\":\"linear\",\"nodeSpacing\":24,\"rankSpacing\":20,\"padding\":8}}}%%";
+    private static final Pattern READING_LINK = Pattern.compile("\\[([^\\]]+)\\]\\([^\\n)]+\\)");
     private static final Pattern PRESENTATION = Pattern.compile("(?i)<(?:font|style|div|span|h[1-6])\\b|<[^>]*\\bstyle\\s*=");
     private static final Pattern MAVEN = Pattern.compile(
             "^\\s*(?:(?:PS[^>]*>|\\$|>)\\s*)?(?:&\\s*)?(?:\\.?(?:/|\\\\))?mvnw?(?:\\.cmd|\\.bat)?(?:\\s|$)", Pattern.CASE_INSENSITIVE);
@@ -56,7 +57,7 @@ public final class DocumentationRules {
         if (relative.equals(UI_GUIDE)) append(findings, relative, uiOperations(root, document));
         if (relative.equals("docs/RAG.md")) append(findings, relative, ragSelection(root, relative, document));
         append(findings, relative, MarkdownChecks.presentation(document, PRESENTATION));
-        append(findings, relative, MarkdownChecks.prose(document, ConsumerGovernancePolicy.PROSE_CHARACTERS));
+        append(findings, relative, compactProse(document));
         append(findings, relative, MarkdownChecks.collapsedCommands(document, MAVEN,
                 Set.of("mermaid", "java", "javascript", "json", "xml")));
         var links = new ArrayList<DocumentationGovernanceSupport.Violation>();
@@ -67,6 +68,15 @@ public final class DocumentationRules {
         append(findings, relative, DiagramSupportRules.inspect(document, GovernanceProfiles.FLOW, GovernanceProfiles.SUPPORT));
         append(findings, relative, diagramBudgets(document, relative.equals("README.md") ? 18 : 24));
         return List.copyOf(findings);
+    }
+
+    private static List<MarkdownChecks.Check> compactProse(MarkdownSource source) {
+        var lines = source.lines().stream().map(line -> new MarkdownSource.Line(line.number(),
+                line.text().stripLeading().startsWith(">") ? "" : READING_LINK.matcher(line.text()).replaceAll("$1"),
+                line.depth())).toList();
+        return MarkdownChecks.prose(new MarkdownSource(lines, List.of(), List.of(), List.of()), ConsumerGovernancePolicy.PROSE_CHARACTERS).stream()
+                .map(check -> new MarkdownChecks.Check(check.code(), check.line(), check.observed(),
+                        "Keep one decision per paragraph. Use a table for comparisons, a list for steps, and a horizontal diagram with a legend for flow.")).toList();
     }
 
     private static List<MarkdownChecks.Check> uiOperations(Path root, MarkdownSource source) {

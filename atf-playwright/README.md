@@ -66,13 +66,17 @@ Vezi [Testare](../docs/testing/README.md) pentru selecția browser-ului, iniția
 
 Evenimentele reale de cerere și finalizare completează jurnalul neutru. Corpul indisponibil rămâne declarat astfel; nu este refăcut printr-o cerere separată. [Contractul API](../atf-api/README.md) separă capturarea de validarea aplicației.
 
-Distribuirea evenimentelor pasive folosește o citire CDP la nivelul browser-ului, independentă de contextul JavaScript distrus la navigare. Controlul de componentă respinge evaluarea paginii și verifică eliberarea unică a sesiunii.
+Distribuirea evenimentelor pasive folosește o citire CDP la nivelul browser-ului, independentă de contextul JavaScript distrus la navigare.
+
+Controlul de componentă respinge evaluarea paginii și verifică eliberarea unică a sesiunii.
 
 Adaptorul citește răspunsurile finalizate dintr-un buffer CDP durabil și limitat prin [contractul Network](https://chromedevtools.github.io/devtools-protocol/tot/Network/#method-enable). Evită așteptarea sincronă a corpului în callback-urile de răspuns.
 
 Buffer-ele lipsă rămân lacune explicite de captură; nicio autentificare repetată nu reconstruiește schimbul original. Controalele de componentă acoperă păstrarea, redactarea și citirile respinse.
 
-Citirea URL-ului distribuie mai întâi evenimentele de navigare aflate în coadă. Metadata memorată de SDK nu poate ține artificial o așteptare pe ruta veche; o probă de componentă verifică această tranziție fără evaluarea contextului JavaScript al paginii.
+Citirea URL-ului distribuie mai întâi evenimentele de navigare aflate în coadă.
+
+Metadata memorată de SDK nu poate ține artificial o așteptare pe ruta veche; o probă de componentă verifică această tranziție fără evaluarea contextului JavaScript al paginii.
 
 O citire DOM invalidată de navigare întoarce o observație absentă o singură dată. Bugetul existent al apelantului permite o citire ulterioară; nicio acțiune nu este repetată.
 

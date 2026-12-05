@@ -1,6 +1,8 @@
 # Catalog de rapoarte Extent
 
-Aici sunt publicate doar rapoartele Extent HTML originale acceptate și ghidurile de citire. [Rapoartele acceptate](reports/README.md) păstrează un singur lot acceptat, cu un raport original pe motor pentru întreaga selecție existentă de șase metode.
+Aici sunt publicate doar rapoartele Extent HTML originale acceptate și ghidurile de citire.
+
+[Rapoartele acceptate](reports/README.md) păstrează un singur lot acceptat, cu un raport original pe motor pentru întreaga selecție existentă de șase metode.
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
