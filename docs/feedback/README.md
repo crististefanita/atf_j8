@@ -20,22 +20,3 @@ Trimite verificările reutilizabile prin [contractul bibliotecii](../governance/
 - **F-078.** Păstrează XML-ul original al fiecărui caz, auditul cu amprenta HTML și raportul Extent. Folosește aceeași probă pentru refuz și remediere.
 
 </details>
-
-<details>
-<summary><strong>Revizia diagramelor de intrare</strong></summary>
-
-```yaml
-testChanges:
-  - id: DOC-DIAGRAM-RO
-    status: ACTIVE
-    base: 1f476faae880d81aca732f94ec69d4dd1ed63158
-    expires: 2027-01-03
-    reason: "Păstrează diagrama de intrare orientată pe o singură întrebare și explică remedierea."
-    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.governance.DocumentationRulesTest test'
-    paths:
-      - atf-governance/src/main/java/com/atf/governance/ConsumerGovernancePolicy.java
-      - atf-governance/src/main/java/com/atf/governance/DocumentationRules.java
-      - atf-governance/src/test/java/com/atf/governance/DocumentationRulesTest.java
-```
-
-</details>

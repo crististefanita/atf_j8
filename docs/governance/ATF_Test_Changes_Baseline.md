@@ -352,3 +352,34 @@ testChanges:
 ```
 
 </details>
+
+<details>
+<summary><strong>Guvernanța prozei concise</strong></summary>
+
+```yaml
+testChanges:
+  - id: DOC-DIAGRAM-EN
+    status: VERIFIED
+    evidenceSha256: a46e1698f56b6003bdb7c653f496f8956bb2476ce42a67d8e778fd3d6bbcddc0
+    base: 80ce8f63730b08c7dd7159b558db14a5df13419b
+    expires: 2027-01-03
+    reason: "Keep the opening diagram focused on one question and explain how to repair it."
+    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.governance.DocumentationRulesTest test'
+    paths:
+      - atf-governance/src/main/java/com/atf/governance/ConsumerGovernancePolicy.java
+      - atf-governance/src/main/java/com/atf/governance/DocumentationRules.java
+      - atf-governance/src/test/java/com/atf/governance/DocumentationRulesTest.java
+  - id: DOC-DIAGRAM-RO
+    status: VERIFIED
+    evidenceSha256: 407512ede2713b59c8cf7128a2a3cb1317969df9130938f6b48924971a97e172
+    base: 1f476faae880d81aca732f94ec69d4dd1ed63158
+    expires: 2027-01-03
+    reason: "Păstrează diagrama de intrare orientată pe o singură întrebare și explică remedierea."
+    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.governance.DocumentationRulesTest test'
+    paths:
+      - atf-governance/src/main/java/com/atf/governance/ConsumerGovernancePolicy.java
+      - atf-governance/src/main/java/com/atf/governance/DocumentationRules.java
+      - atf-governance/src/test/java/com/atf/governance/DocumentationRulesTest.java
+```
+
+</details>
