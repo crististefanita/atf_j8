@@ -145,3 +145,7 @@ Pentru rapoarte, măsoară conținutul deschis în fereastra reală și păstrea
 [Controalele de componentă ale fluxului](../../atf-shop/src/test/java/com/atf/shop/flow/ShopJourneyTest.java) verifică ciclul existent al obiectului fără browser. [Intenția comună de cumpărare](../../atf-shop/src/test/java/com/atf/shop/ui/ShopPurchaseUiIT.java) rămâne scurtă deoarece paginile, etapele și regulile domeniului dețin detaliile.
 
 Păstrează fluxul mutabil al fiecărei invocări privat acelei invocări. Nu repara un eșec schimbând valorile așteptate, înlocuind scenariul pregătit sau repetând o mutație. Mecanica raportului nu decide acceptarea de business.
+
+## Documentează operațiile din UI
+
+Păstrează câte un rând pentru fiecare operație publică din `UiActions` în [catalogul UI](../../atf-ui/README.md#ui-interactions). Notează scopul și păstrează mecanica specifică în README-ul adaptorului. `DOC-UI-OPERATIONS` semnalează metodele lipsă, duplicate sau fără corespondent în cod.

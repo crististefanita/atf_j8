@@ -5,17 +5,18 @@ Contractul motorului și acțiunile auditate întorc observații. Comparațiile 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Test["Test consumator"] -->|apelează| Actions["UiActions"]
-    Actions -->|delegă către| Engine["UiEngine"]
-    Actions -->|emite| Evidence["Evenimente de audit"]
+    Page["Obiect de pagină"] -->|apelează| Actions["UiActions"]
+    Actions -->|delegă| Engine["Contract UI"]
+    Engine -->|folosește| Playwright["Playwright"]
+    Engine -->|folosește| Selenium["Selenium"]
 ```
 
 <details>
 <summary><strong>Legendă — responsabilitate și dovezi</strong></summary>
 
-- O ramură deleagă operațiile către UiEngine; cealaltă publică evenimente neutre de audit.
-- Așteptările consumatorului rămân separate de acțiunile încheiate.
-- Controalele de componentă dovedesc responsabilitatea evenimentelor și erorilor, nu comportamentul aplicației publicate.
+- Obiectul de pagină exprimă intenția prin operații comune și selectori CSS.
+- Configurația selectează un singur adaptor pentru rulare.
+- Adaptorul execută acțiunea. Comparația decide dacă rezultatul este cel așteptat.
 
 </details>
 
@@ -26,6 +27,45 @@ flowchart LR
 
 </details>
 
+<a id="ui-interactions"></a>
+
+## Interacțiuni UI
+
+Folosește `UiActions` în obiectele de pagină. Alege motorul la pornire și păstrează aceleași acțiuni și așteptări în scenariu.
+
+| Acțiune | UiActions | Când o folosești |
+|---|---|---|
+| Deschide pagina | `open` | Navighează la un URI. Verifică separat când pagina este pregătită pentru acțiune. |
+| Apasă un control | `click` | Apasă prima potrivire CSS când permite interacțiunea. Alege un selector care identifică precis controlul. |
+| Completează un câmp | `fill` | Înlocuiește valoarea într-un câmp vizibil, activ și editabil. |
+| Alege o opțiune | `select` | Selectează o opțiune HTML nativă după eticheta vizibilă. |
+| Citește textul vizibil | `readText` | Citește prima potrivire când devine vizibilă și elimină spațiile de la capete. |
+| Inspectează starea DOM | `observe` | Citește prima potrivire și numărul total. Poți verifica vizibilitatea, starea activă, valoarea sau textul selectat. |
+| Așteaptă starea dorită | `await` | Repetă citirea stării într-un singur termen până când condiția este îndeplinită. |
+| Verifică textul exact | `expectText` | Compară textul observat cu valoarea așteptată. |
+| Verifică prezența textului | `expectNonBlank` | Cere o valoare completată când textul concret poate varia. |
+| Verifică navigarea | `expectPathPrefix` | Compară calea URL curentă cu prefixul așteptat. |
+| Verifică un rezultat de business | `checkpoint` | Evaluează comparațiile pregătite și, unde este cazul, rezultatele API capturate. |
+| Pornește captura pasivă | `captureTraffic` | Observă schimburile browserului pentru originea configurată. |
+| Marchează începutul acțiunii | `trafficMarker` | Ia un reper imediat înainte de acțiunea UI asociată cererii așteptate. |
+| Citește schimburile capturate | `trafficSince` | Citește schimburile originale apărute după reper. |
+| Inspectează lipsurile din captură | `trafficDiagnosticsSince` | Citește diagnosticul capturii pornind de la același reper. |
+
+Disponibilitatea browserului, capturile de ecran și închiderea resurselor țin de ciclul de viață al rulării. Pentru trafic, consultă [contractul API](../atf-api/README.md).
+
+### Exemplu de căutare în catalog
+
+Exemplul primește un `ui` pregătit și un selector `productCss` pentru produsul așteptat. Căutarea apasă butonul o singură dată. Așteptarea repetă citirea rezultatului.
+
+```java
+ui.open(catalogUri);
+ui.fill("Enter product name", "input#search-query", productName);
+ui.click("Submit product search", "button[data-test='search-submit']");
+ui.await("Product result appears", productCss,
+        () -> ui.observe(productCss), ElementState::visible);
+```
+
+Pentru diferențele de execuție, vezi [Playwright](../atf-playwright/README.md#ui-provider-behavior) și [Selenium](../atf-selenium/README.md#ui-provider-behavior).
 
 ## Termenul așteptării
 

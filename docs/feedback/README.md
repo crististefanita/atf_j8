@@ -22,3 +22,20 @@ Trimite verificările reutilizabile prin [contractul bibliotecii](../governance/
 - **F-078.** Păstrează XML-ul original al fiecărui caz, auditul cu amprenta HTML și raportul Extent. Folosește aceeași probă pentru refuz și remediere.
 
 </details>
+
+<details>
+<summary><strong>Verificarea guvernanței catalogului UI</strong></summary>
+
+```yaml
+testChanges:
+  - id: UI-DOC-RO
+    status: ACTIVE
+    base: 9822d69f18d3035758482d4debb21f9807a0f58e
+    expires: 2027-01-03
+    reason: "Verifică dacă documentația UI reflectă metodele publice din UiActions."
+    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.governance.DocumentationRulesTest test'
+    paths:
+      - atf-governance/src/main/java/com/atf/governance/DocumentationRules.java
+```
+
+</details>
