@@ -25,3 +25,30 @@ testChanges:
 ```
 
 </details>
+
+<a id="rag-selection-scope"></a>
+
+<details>
+<summary><strong>RAG selection scope</strong></summary>
+
+```yaml
+testChanges:
+  - id: F-082-EN
+    status: ACTIVE
+    base: 382b9ec1585be5e4ed47ae4508df87d03b1e6c70
+    expires: 2027-01-03
+    reason: Bind the local RAG selection table to the shared Markdown rule and exact test sources.
+    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.governance.ProjectGovernanceTest test'
+    paths:
+      - atf-governance/src/main/java/com/atf/governance/DocumentationRules.java
+  - id: F-082-RO
+    status: ACTIVE
+    base: de7c563326c0e5561ab8c21958ad19c435fdd91c
+    expires: 2027-01-03
+    reason: Bind the local RAG selection table to the shared Markdown rule and exact test sources.
+    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.governance.ProjectGovernanceTest test'
+    paths:
+      - atf-governance/src/main/java/com/atf/governance/DocumentationRules.java
+```
+
+</details>
