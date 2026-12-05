@@ -129,7 +129,7 @@ flowchart LR
 - Checkpoint-ul leagă commitul, selecția, politica, dovezile și executabilul pregătit. Păstrează căile referințelor, amprentele și intervalele de linii.
 - Reluarea verifică aceleași intrări înaintea oricărei verificări native. O intrare schimbată produce un refuz și păstrează checkpoint-ul.
 - Verdictul nativ acceptat devine `HUMAN_REVIEW`. Refuzul dovezilor rămâne `NATIVE_REFUSAL`.
-- J8 folosește `verify-captured`. Verdictul acoperă pachetul arhivat și poartă marcajul `CAPTURED_EVIDENCE_ONLY`.
+- Pilotul folosește `verify-captured`. Verdictul acoperă pachetul arhivat și poartă marcajul `CAPTURED_EVIDENCE_ONLY`.
 
 </details>
 
