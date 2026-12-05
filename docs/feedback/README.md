@@ -20,20 +20,3 @@ Route reusable checks through the [library contract](../governance/ATF_Governanc
 - **F-078.** Keep each original case XML, the audit with the HTML digest and the Extent report. Use the same evidence for the refusal and the repair.
 
 </details>
-
-<details>
-<summary><strong>UI example API review</strong></summary>
-
-```yaml
-testChanges:
-  - id: UI-API-EN
-    status: ACTIVE
-    base: 102aea78482872a07267c8a9cf453085f2f4fbd6
-    expires: 2027-01-03
-    reason: "Compile the documented examples against the current UI API and reject invalid calls."
-    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.governance.UiCatalogExamplesTest test'
-    paths:
-      - atf-governance/src/test/java/com/atf/governance/UiCatalogExamplesTest.java
-```
-
-</details>
