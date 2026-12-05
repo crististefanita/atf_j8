@@ -7,11 +7,12 @@ Cele șase metode JUnit aleg Playwright sau Selenium prin configurație.
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Tests["Șase scenarii comune"] -->|folosesc| Pages["Catalog și cumpărare"]
-    Pages -->|apelează| UI["Contract UI neutru"]
-    UI -->|expune| Facts["Fapte UI și API"]
-    Facts -->|se compară cu| Compare["Așteptări independente"]
-    Compare -->|înregistrează| Report["Puncte auditate"]
+    Tests["Cazuri Shop"] -->|apelează| Pages["Helpere Shop"]
+    Pages -->|folosesc| UI["Port UI"]
+    Tests -->|definesc| Expected["Așteptări"]
+    UI -->|observă| Check["Comparație UI / API"]
+    Expected -->|fundamentează| Check
+    Check -->|salvează| Report["Verificări Extent"]
 ```
 
 <details>

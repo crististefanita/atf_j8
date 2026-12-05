@@ -41,10 +41,10 @@ să respingă intrarea modificată și să accepte corecția efectivă.
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Change["Schimbare deținută"] -->|declanșează| Check["Parsare și inspecție"]
-    Check -->|identifică| Finding["Regulă, sursă, reparație"]
-    Finding -->|ghidează| Probe["Respingere și remediere"]
-    Probe -->|susține| Review["Revizie sursă și dovezi"]
+    Change["Schimbare"] -->|declanșează| Check["Control sursă"]
+    Check -->|identifică| Finding["Constatare"]
+    Finding -->|ghidează| Probe["Refuz și remediere"]
+    Probe -->|susține| Review["Revizie dovezi"]
 ```
 
 <details>

@@ -41,6 +41,8 @@ Aplică regulile diagramelor în fiecare fișier Markdown întreținut. Foloseș
 3–8 concepte, etichete de 2–16 caractere pe săgeți și profilul compact de mai jos.
 Păstrează etichetele nodurilor în 24 de caractere, sau 18 în README-ul principal.
 
+- Verifică textul randat în coloane late și compacte. Scurtează etichetele sau grupează etapele de execuție când textul devine prea mic.
+
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR

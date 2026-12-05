@@ -10,7 +10,7 @@ Trimite verificările reutilizabile prin [contractul bibliotecii](../governance/
 | ID | Prioritate | Responsabil | ToDo și criteriu de închidere |
 |---|---|---|---|
 | F-078 | P2 | [Guvernanță](../governance/Governance.md) | Folosește [verificatorul raportului](../../atf-reporting/src/main/java/com/atf/reporting/ReportEvidenceReview.java) pentru fiecare caz Shop selectat. Respinge comparațiile lipsă chiar dacă titlul și rezultatul cazului trec |
-| F-080 | P2 | [Guvernanță](../governance/Governance.md) | Arhivează refuzul și remedierea Surefire pentru [controalele active](Test_Change_Controls.md). |
+| F-080 | P2 | [Guvernanță](../governance/Governance.md) | Arhivează refuzul și remedierea Surefire pentru [controalele în așteptare](../governance/ATF_Test_Changes_Baseline.md#pending-native-evidence). |
 | F-069 | P3 | [Adaptor de raportare](../../atf-reporting/README.md) | Corelează rapoartele Extent originale cu dovezile de execuție salvate. Verifică dacă raportul Selenium se închide în cel mult 60 de secunde. Trimite producătorului defectele de randare |
 | F-077 | P3 | [RAG](../../atf-rag/README.md) | Indică fișierul cu UTF-8 invalid. Un test cu surse mixte trebuie să păstreze citările valide și să respingă sursele invalide selectate explicit |
 
@@ -18,6 +18,5 @@ Trimite verificările reutilizabile prin [contractul bibliotecii](../governance/
 <summary><strong>Dovezi de închidere pentru responsabilitatea și schimbarea testelor</strong></summary>
 
 - **F-078.** Leagă auditul original al fiecărui caz de fișierul HTML păstrat înainte de a folosi comparațiile sale. Folosește aceeași dovadă pentru respingere și remediere.
-- **F-080.** Păstrează verificările locale pentru binarul încărcat, limitele modulelor și SDK-urilor, matricea portului UI real, cele șase cazuri Shop selectate și dovezile lor pe ambele motoare. Folosește producătorul pentru verificările generice de parsare, clasificare și rapoarte native. Păstrează identitatea locală originală în inventarul de transfer când un caz calificat al producătorului o înlocuiește.
 
 </details>

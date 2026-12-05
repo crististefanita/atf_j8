@@ -46,14 +46,12 @@ flowchart LR
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Config["Setări de selecție"] -->|deschide| Session["Raport unic"]
-    Session -->|alocă| Browser["Browser alocat"]
-    Browser -->|rulează| Test["Execuție caz"]
-    Test -->|publică| Evidence["Comparații"]
-    Evidence -->|declanșează| Cleanup["Eliberare browser"]
-    Cleanup -->|decide| More{"Mai sunt cazuri?"}
-    More -->|da| Browser
-    More -->|nu| Close["Închide raportul"]
+    Config["Setări"] -->|deschid| Session["Raport de rulare"]
+    Session -->|cuprinde| Invocation["Invocare UI"]
+    Invocation -->|salvează| Evidence["Comparații"]
+    Invocation -->|eliberează| Cleanup["Închidere browser"]
+    Cleanup -->|următorul caz| Invocation
+    Cleanup -->|ultimul caz| Close["Închide raportul"]
 ```
 
 <details>

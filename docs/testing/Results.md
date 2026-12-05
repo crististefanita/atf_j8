@@ -5,10 +5,11 @@ Un rezultat răspunde unei întrebări declarate într-o graniță de dovadă. C
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Question["Întrebare de business"] -->|orientează| Oracle["Așteptare independentă"]
-    Oracle -->|se compară cu| Observation["UI / API observat"]
-    Observation -->|informează| Verdict["Rezultat nativ"]
-    Verdict -->|trimite la| Review["Dovezi Extent originale"]
+    Question["Întrebare business"] -->|stabilește| Oracle["Valoare așteptată"]
+    Question -->|orientează| Observation["Dovadă UI / API"]
+    Oracle -->|susține| Verdict["Rezultat nativ"]
+    Observation -->|susține| Verdict
+    Verdict -->|indică| Review["Extent original"]
     Review -->|susține| Decision["Decizie de revizie"]
 ```
 
