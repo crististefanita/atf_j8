@@ -5,17 +5,18 @@ The engine contract and audited actions return observations. Business comparison
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Test["Consumer test"] -->|calls| Actions["UiActions"]
-    Actions -->|dispatches to| Engine["UiEngine"]
-    Actions -->|emits| Evidence["Neutral audit events"]
+    Page["Page object"] -->|calls| Actions["UiActions"]
+    Actions -->|delegates to| Engine["UI contract"]
+    Engine -->|uses| Playwright["Playwright"]
+    Engine -->|uses| Selenium["Selenium"]
 ```
 
 <details>
 <summary><strong>Legend — ownership and proof</strong></summary>
 
-- One branch delegates mechanics to UiEngine; the other publishes neutral audit events.
-- Consumer expectations remain separate from completed actions.
-- Component controls prove event and failure ownership, not deployed application behavior.
+- The page object expresses intent through shared operations and CSS selectors.
+- Configuration selects one adapter for the run.
+- The adapter performs the action. The comparison decides whether the result meets the expectation.
 
 </details>
 
@@ -26,6 +27,45 @@ flowchart LR
 
 </details>
 
+<a id="ui-interactions"></a>
+
+## UI interactions
+
+Use `UiActions` in page objects. Select the engine at startup and keep the same actions and expectations in the scenario.
+
+| Task | UiActions | When to use it |
+|---|---|---|
+| Open a page | `open` | Navigate to a URI. Wait for business readiness separately. |
+| Click a control | `click` | Click the first CSS match when actionable. Use a selector that identifies the intended control. |
+| Set an input | `fill` | Replace the value in a visible, enabled and editable input. |
+| Choose an option | `select` | Select a native HTML option by its visible label. |
+| Read visible text | `readText` | Read the first matching element once visible and trim outer whitespace. |
+| Inspect DOM state | `observe` | Read the first match and total match count. Use visibility, enablement, value or selected text in a check. |
+| Wait for readiness | `await` | Repeat a state read within one deadline until a predicate succeeds. |
+| Check exact text | `expectText` | Compare the observed text with the supplied expectation. |
+| Check presence of text | `expectNonBlank` | Require a populated value when the specific text can vary. |
+| Check navigation | `expectPathPrefix` | Compare the current URL path with the expected prefix. |
+| Check a business outcome | `checkpoint` | Evaluate prepared comparisons and, where needed, captured API results. |
+| Start passive capture | `captureTraffic` | Observe browser exchanges for the configured origin. |
+| Mark an action boundary | `trafficMarker` | Take a marker just before the UI action associated with the expected request. |
+| Read captured exchanges | `trafficSince` | Read original exchanges after that marker. |
+| Inspect capture gaps | `trafficDiagnosticsSince` | Read capture diagnostics from the same boundary. |
+
+Browser availability, screenshots and resource release belong to the run lifecycle. For traffic, see the [API contract](../atf-api/README.md).
+
+### Catalog search example
+
+The example receives a prepared `ui` and a `productCss` selector for the expected product. The search clicks once. The wait repeats the result observation.
+
+```java
+ui.open(catalogUri);
+ui.fill("Enter product name", "input#search-query", productName);
+ui.click("Submit product search", "button[data-test='search-submit']");
+ui.await("Product result appears", productCss,
+        () -> ui.observe(productCss), ElementState::visible);
+```
+
+For execution details, see [Playwright](../atf-playwright/README.md#ui-provider-behavior) and [Selenium](../atf-selenium/README.md#ui-provider-behavior).
 
 ## Readiness deadline
 

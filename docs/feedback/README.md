@@ -22,3 +22,20 @@ Route reusable checks through the [library contract](../governance/ATF_Governanc
 - **F-078.** Keep each original case XML, the audit with the HTML digest and the Extent report. Use the same evidence for the refusal and the repair.
 
 </details>
+
+<details>
+<summary><strong>UI catalog governance review</strong></summary>
+
+```yaml
+testChanges:
+  - id: UI-DOC-EN
+    status: ACTIVE
+    base: 5d109e7bcc859b9e2a7394d294f6cdbfc782d614
+    expires: 2027-01-03
+    reason: "Check that the UI catalog reflects the public methods on UiActions."
+    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.governance.DocumentationRulesTest test'
+    paths:
+      - atf-governance/src/main/java/com/atf/governance/DocumentationRules.java
+```
+
+</details>

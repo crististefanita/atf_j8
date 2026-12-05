@@ -145,3 +145,7 @@ The [documentation map](../README.md) routes each guide to its owner. Legend che
 [Journey component controls](../../atf-shop/src/test/java/com/atf/shop/flow/ShopJourneyTest.java) check the existing object lifecycle without a browser. [Shared purchase intent](../../atf-shop/src/test/java/com/atf/shop/ui/ShopPurchaseUiIT.java) remains small because pages, stages and domain rules own the details.
 
 Keep each invocation's mutable journey private to that invocation. Do not repair a failure by changing expected values, replacing a prepared scenario or repeating a mutation. Report mechanics never decide business acceptance.
+
+## Document the UI operations
+
+Keep one row per public page operation on `UiActions` in the [UI catalog](../../atf-ui/README.md#ui-interactions). Explain the purpose and keep provider mechanics in the adapter README. `DOC-UI-OPERATIONS` flags missing, duplicate or unsupported method entries.
