@@ -7,11 +7,12 @@ The six JUnit methods select Playwright or Selenium through configuration.
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Tests["Six shared scenarios"] -->|use| Pages["Catalog and checkout"]
-    Pages -->|call| UI["Neutral UI contract"]
-    UI -->|exposes| Facts["UI and API facts"]
-    Facts -->|checked against| Compare["Independent expectations"]
-    Compare -->|records| Report["Audited checkpoints"]
+    Tests["Shop cases"] -->|call| Pages["Shop helpers"]
+    Pages -->|use| UI["UI port"]
+    Tests -->|define| Expected["Expectations"]
+    UI -->|observes| Check["UI / API comparison"]
+    Expected -->|grounds| Check
+    Check -->|records| Report["Extent checks"]
 ```
 
 <details>

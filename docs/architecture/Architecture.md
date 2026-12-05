@@ -46,14 +46,12 @@ flowchart LR
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Config["Selection settings"] -->|opens| Session["One report"]
-    Session -->|acquires| Browser["Owned browser"]
-    Browser -->|drives| Test["Case execution"]
-    Test -->|publishes| Evidence["Comparisons"]
-    Evidence -->|triggers| Cleanup["Browser release"]
-    Cleanup -->|decides| More{"More cases?"}
-    More -->|yes| Browser
-    More -->|no| Close["Close report"]
+    Config["Settings"] -->|open| Session["Run report"]
+    Session -->|scopes| Invocation["Browser invocation"]
+    Invocation -->|records| Evidence["Comparisons"]
+    Invocation -->|releases| Cleanup["Browser release"]
+    Cleanup -->|next case| Invocation
+    Cleanup -->|last case| Close["Close report"]
 ```
 
 <details>

@@ -5,10 +5,11 @@ A result answers a declared question within a proof boundary. Read the original 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Question["Business question"] -->|drives| Oracle["Independent expectation"]
-    Oracle -->|compares with| Observation["Observed UI / API"]
-    Observation -->|informs| Verdict["Native outcome"]
-    Verdict -->|routes to| Review["Original Extent evidence"]
+    Question["Business question"] -->|sets| Oracle["Expected value"]
+    Question -->|directs| Observation["UI / API evidence"]
+    Oracle -->|informs| Verdict["Native outcome"]
+    Observation -->|informs| Verdict
+    Verdict -->|links| Review["Original Extent"]
     Review -->|supports| Decision["Review decision"]
 ```
 

@@ -10,7 +10,7 @@ Route reusable checks through the [library contract](../governance/ATF_Governanc
 | ID | Priority | Owner | ToDo and closure criterion |
 |---|---|---|---|
 | F-078 | P2 | [Governance](../governance/Governance.md) | Use the [report reconciler](../../atf-reporting/src/main/java/com/atf/reporting/ReportEvidenceReview.java) for each selected Shop case. Reject missing comparisons even when its header and outcome pass |
-| F-080 | P2 | [Governance](../governance/Governance.md) | Archive the original Surefire refusal and repair for the [active controls](Test_Change_Controls.md). |
+| F-080 | P2 | [Governance](../governance/Governance.md) | Archive the original Surefire refusal and repair for the [draft controls](../governance/ATF_Test_Changes_Baseline.md#pending-native-evidence). |
 | F-069 | P3 | [Reporting](../../atf-reporting/README.md) | Match the original Extent reports to their saved execution evidence. Verify that Selenium report closure stays within 60 seconds. Route renderer defects to the library owner |
 | F-077 | P3 | [RAG](../../atf-rag/README.md) | Add a path-specific diagnostic for malformed UTF-8. A mixed-corpus check must preserve valid citations and reject malformed sources selected explicitly |
 
@@ -18,6 +18,5 @@ Route reusable checks through the [library contract](../governance/ATF_Governanc
 <summary><strong>Closure evidence for test ownership and changes</strong></summary>
 
 - **F-078.** Bind the original per-case audit to the retained HTML before relying on its comparisons. Use the same evidence for the rejection and repair.
-- **F-080.** Keep local checks for the binary actually loaded, module and SDK boundaries, the real UI port matrix, the six selected Shop cases and their evidence on both engines. Use the producer for parser, classification and native report fixtures. Keep the original local identity in the transfer inventory when its qualifying producer case replaces it.
 
 </details>
