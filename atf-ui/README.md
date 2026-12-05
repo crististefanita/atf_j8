@@ -3,10 +3,11 @@
 The engine contract and audited actions return observations. Business comparisons own expected/actual values and preserve the original rejection.
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Test["Consumer test"] --> Actions["UiActions"]
-    Actions --> Engine["UiEngine"]
-    Actions --> Evidence["Neutral audit events"]
+    Test["Consumer test"] -->|calls| Actions["UiActions"]
+    Actions -->|dispatches to| Engine["UiEngine"]
+    Actions -->|emits| Evidence["Neutral audit events"]
 ```
 
 <details>
@@ -29,6 +30,7 @@ flowchart LR
 ## Readiness deadline
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     Wait["Readiness wait"] -->|shares| Deadline["One deadline"]
     Deadline -->|admits| Ready["Timely result"]

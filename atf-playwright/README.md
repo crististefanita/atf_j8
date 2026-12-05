@@ -3,10 +3,11 @@
 This provider owns Playwright, Chromium, context and page resources. SDK types remain package-local behind UiEngine.
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    UI["UI contract"] --> Provider["PlaywrightProvider"]
-    Provider --> SDK["Playwright SDK"]
-    SDK --> Browser["Desktop Chromium"]
+    UI["UI contract"] -->|binds to| Provider["PlaywrightProvider"]
+    Provider -->|calls| SDK["Playwright SDK"]
+    SDK -->|drives| Browser["Desktop Chromium"]
 ```
 
 <details>

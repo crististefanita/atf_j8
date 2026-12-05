@@ -4,10 +4,11 @@ Choose the decision you need to make. The root README explains the project; this
 map routes deeper questions without repeating module catalogs or technology tables.
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Question["Reader question"] --> Design["Architecture and configuration"]
-    Question --> Proof["Testing and reporting"]
-    Question --> Change["Governance and authoring"]
+    Question["Reader question"] -->|explore| Design["Architecture & settings"]
+    Question -->|verify| Proof["Testing and reporting"]
+    Question -->|maintain| Change["Governance and authoring"]
 ```
 
 <details>

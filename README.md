@@ -28,7 +28,7 @@ The [documentation map](docs/README.md) routes each question to one owner.
 ## The evidence flow
 
 ```mermaid
-%%{init: {"theme":"neutral","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     Test["JUnit case"] -->|uses| UI["UI contract"]
     Test -->|reads| Choice{"Engine setting"}

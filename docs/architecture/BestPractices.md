@@ -37,14 +37,19 @@ links. A producer's test dependency is not the consumer's selected runner.
 - Keep commands and secondary detail collapsed by default. Keep purpose,
   ownership and the principal diagram visible.
 
+Apply the flowchart rules in every maintained Markdown file. Use 3–8 concepts,
+short arrow labels of 2–16 characters, and the compact init shown below. Keep
+node labels within 24 characters, or 18 in the root README.
+
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Claim["Required behavior"] --> Owner["Live owner"]
-    Owner --> Proof["Scoped verification"]
-    Proof --> Review["Evidence review"]
-    Review --> Guide["Current contract"]
-    Review --> Gap["Active gap"]
-    Gap --> Owner
+    Claim["Required behavior"] -->|belongs to| Owner["Live owner"]
+    Owner -->|selects| Proof["Scoped verification"]
+    Proof -->|supports| Review["Evidence review"]
+    Review -->|confirms| Guide["Current contract"]
+    Review -->|records| Gap["Active gap"]
+    Gap -->|routes to| Owner
 ```
 
 <details>

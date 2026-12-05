@@ -3,10 +3,11 @@
 This library retrieves bounded public source excerpts. It has no production dependency on governance, application code, browser SDKs or reporting.
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Files["Public project sources"] --> Scope["Bounded source inventory"]
-    Scope --> Search["Lexical relevance"]
-    Search --> Context["Path · SHA-256 · exact lines"]
+    Files["Public project sources"] -->|enter| Scope["Bounded source inventory"]
+    Scope -->|limits| Search["Lexical relevance"]
+    Search -->|returns| Context["Source citation"]
 ```
 
 <details>

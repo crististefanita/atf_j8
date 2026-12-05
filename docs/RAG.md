@@ -3,13 +3,14 @@
 Source retrieval and evidence governance have separate owners. atf-rag supplies bounded citations; atf-governance checks policy, provenance, engine parity, rendering and retention. The operator owns semantic judgment and publication.
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Source["Live source and documentation"] --> RAG["RAG citations"]
-    Policy["Governance policy"] --> Review["Cited review"]
-    RAG --> Review
-    Proof["External native and report proof"] --> Review
-    Review --> Decision["Operator decision"]
-    Decision --> HTML["Accepted Extent catalog"]
+    Source["Live code and docs"] -->|grounds| RAG["RAG citations"]
+    Policy["Governance policy"] -->|guides| Review["Cited review"]
+    RAG -->|supports| Review
+    Proof["External proof"] -->|corroborates| Review
+    Review -->|informs| Decision["Operator decision"]
+    Decision -->|approves| HTML["Accepted Extent catalog"]
 ```
 
 <details>

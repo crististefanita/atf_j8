@@ -7,7 +7,7 @@ consumer adapters, so a page never imports WebDriver or Playwright.
 ## Module ownership
 
 ```mermaid
-%%{init: {"theme":"neutral","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     Shop["Shop"] -->|uses| UI["UI contract"]
     Shop -->|checks| Contracts["Shop contracts"]
@@ -44,7 +44,7 @@ flowchart LR
 ## Selection and invocation lifecycle
 
 ```mermaid
-%%{init: {"theme":"neutral","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     Config["Selection settings"] -->|opens| Session["One report"]
     Session -->|acquires| Browser["Owned browser"]

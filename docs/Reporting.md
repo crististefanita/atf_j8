@@ -4,15 +4,15 @@ The consumer supplies observations and evaluated comparisons. The published
 Reporting library owns HTML, styling, redaction and interaction.
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Setup["GIVEN setup"] --> Mechanics["WHEN action"]
-    Mechanics --> Checkpoint["THEN checkpoint"]
-    Observation["Captured state"] --> Comparison["Expected / actual"]
-    Comparison --> Checkpoint
-    Checkpoint --> Actions["Collapsed Actions table"]
-    Checkpoint --> Assertions["Assert table"]
-    Checkpoint --> Image["Full viewport PNG"]
-    Assertions --> Verdict["RESULT verdict"]
+    Setup["GIVEN setup"] -->|prepares| Mechanics["WHEN action"]
+    Mechanics -->|reaches| Checkpoint["THEN checkpoint"]
+    Observation["Captured state"] -->|feeds| Comparison["Expected / actual"]
+    Comparison -->|supports| Checkpoint
+    Checkpoint -->|retains| Actions["Actions and capture"]
+    Checkpoint -->|retains| Assertions["Assert table"]
+    Assertions -->|determines| Verdict["RESULT verdict"]
 ```
 
 <details>

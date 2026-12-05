@@ -174,11 +174,20 @@ public final class ProjectGovernanceTest {
         ProjectScope.required(root, MODULES.stream().map(module -> module + "/README.md").toList());
         var documents = DocumentationRules.maintainedInventory(root);
         Assertions.assertFalse(documents.isEmpty(), "DOC-INVENTORY-EMPTY: Repair hint: restore the maintained Markdown owners.");
+        var documentationFindings = new ArrayList<BoundaryRules.Finding>();
         for (var document : documents) {
             Assertions.assertFalse(document.escaped(), "DOC-SCOPE: Repair hint: restore " + document.relative() + " inside the project.");
-            var findings = DocumentationRules.inspect(root, document.relative(), Files.readString(document.path()));
-            Assertions.assertTrue(findings.isEmpty(), findings.toString());
+            documentationFindings.addAll(DocumentationRules.inspect(root, document.relative(), Files.readString(document.path())));
         }
+        Assertions.assertTrue(documentationFindings.isEmpty(), documentationFindings.toString());
+        String diagramOwner = "docs/governance/Governance.md";
+        var governanceDocument = documents.stream().filter(document -> document.relative().equals(diagramOwner))
+                .findFirst().orElseThrow(() -> new AssertionError("Restore the maintained governance guide: " + diagramOwner));
+        String actualDiagram = Files.readString(governanceDocument.path());
+        assertDiagramFinding(root, diagramOwner, actualDiagram.replace(DocumentationRules.COMPACT_FLOW, "%% Missing profile"), "DOC-DIAGRAM-STYLE");
+        assertDiagramFinding(root, diagramOwner, actualDiagram.replaceFirst("-->\\|[^|]+\\|", "-->"), "DOC-DIAGRAM-EDGE");
+        Assertions.assertTrue(DocumentationRules.inspect(root, diagramOwner, actualDiagram).isEmpty(),
+                "Restoring the actual governance guide must clear the diagram findings.");
         Assertions.assertFalse(Files.exists(root.resolve("atf-atlas"))); Assertions.assertFalse(Files.exists(root.resolve("AGENTS.md")));
         String readme = Files.readString(root.resolve("README.md"));
         Assertions.assertFalse(readme.contains("main_RO") || readme.contains("main_ro"));
@@ -190,6 +199,13 @@ public final class ProjectGovernanceTest {
         Assertions.assertTrue(ownership.isEmpty(), ownership.toString());
         var route = TechnologyRules.retainedEvidenceRoutes(Files.readString(root.resolve("artifacts/reports/README.md")));
         Assertions.assertTrue(route.isEmpty(), route.toString());
+    }
+
+    private static void assertDiagramFinding(Path root, String path, String mutated, String rule) {
+        var findings = DocumentationRules.inspect(root, path, mutated);
+        Assertions.assertTrue(findings.stream().anyMatch(finding -> finding.rule().equals(rule)
+                && finding.path().equals(path) && finding.observed().startsWith("line ")
+                && finding.hint().contains("Recheck:")), findings.toString());
     }
 
     @Test public void documentationMapRoutesTheCurrentGuideInventoryWithoutRepeatingOwnership() throws Exception {

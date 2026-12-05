@@ -3,12 +3,13 @@
 A result answers a declared question within a proof boundary. Read the original cause, comparisons and observed context before deciding whether a change is acceptable.
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Question["Business question"] --> Oracle["Independent expectation"]
-    Oracle --> Observation["Observed UI / API"]
-    Observation --> Verdict["Native outcome"]
-    Verdict --> Review["Original Extent evidence"]
-    Review --> Decision["Accept · repair · investigate"]
+    Question["Business question"] -->|drives| Oracle["Independent expectation"]
+    Oracle -->|compares with| Observation["Observed UI / API"]
+    Observation -->|informs| Verdict["Native outcome"]
+    Verdict -->|routes to| Review["Original Extent evidence"]
+    Review -->|supports| Decision["Review decision"]
 ```
 
 <details>

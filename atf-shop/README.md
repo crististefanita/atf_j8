@@ -5,12 +5,13 @@ confirmation. Pages and stages use [Shop contracts](../atf-shop-contracts/README
 The six JUnit methods select Playwright or Selenium through configuration.
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Tests["Six shared scenarios"] --> Pages["Catalog and purchase helpers"]
-    Pages --> UI["Neutral UI contract"]
-    UI --> Facts["UI and passive API observations"]
-    Facts --> Compare["Independent expectations"]
-    Compare --> Report["Auditable Extent checkpoints"]
+    Tests["Six shared scenarios"] -->|use| Pages["Catalog and checkout"]
+    Pages -->|call| UI["Neutral UI contract"]
+    UI -->|exposes| Facts["UI and API facts"]
+    Facts -->|checked against| Compare["Independent expectations"]
+    Compare -->|records| Report["Audited checkpoints"]
 ```
 
 <details>

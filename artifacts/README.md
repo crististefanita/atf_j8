@@ -3,11 +3,12 @@
 Only accepted original Extent HTML and reading guides are published here. [Accepted reports](reports/README.md) retains one accepted cohort, with one original report per engine for the entire existing six-method selection.
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Native["Native execution"] --> Review["Audit and render review"]
-    Review --> HTML["One original HTML per engine"]
-    Review --> Proof["Auxiliary proof outside project"]
-    HTML --> Catalog["Accepted report · engine"]
+    Native["Native execution"] -->|feeds| Review["Audit and render review"]
+    Review -->|retains| HTML["HTML per engine"]
+    Review -->|stores| Proof["External proof"]
+    HTML -->|indexes| Catalog["Accepted report · engine"]
 ```
 
 <details>

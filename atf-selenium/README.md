@@ -3,10 +3,11 @@
 This provider owns ChromeDriver and its browser session. Selenium Manager resolves a driver when no explicit executable is supplied.
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    UI["UI contract"] --> Provider["SeleniumProvider"]
-    Provider --> Driver["ChromeDriver"]
-    Driver --> Browser["Desktop Chrome"]
+    UI["UI contract"] -->|binds to| Provider["SeleniumProvider"]
+    Provider -->|calls| Driver["ChromeDriver"]
+    Driver -->|drives| Browser["Desktop Chrome"]
 ```
 
 <details>

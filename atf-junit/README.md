@@ -4,11 +4,12 @@ The inherited Jupiter extension starts a fresh browser for each invocation,
 publishes auditable comparisons and closes one engine-selection report after all invocations.
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Class["JUnit engine selection"] --> Setup["Acquire invocation"]
-    Setup --> Test["Business comparisons"]
-    Test --> Cleanup["Release browser"]
-    Cleanup --> Report["Inspect Extent HTML"]
+    Class["JUnit engine selection"] -->|starts| Setup["Acquire invocation"]
+    Setup -->|runs| Test["Business comparisons"]
+    Test -->|triggers| Cleanup["Release browser"]
+    Cleanup -->|precedes| Report["Inspect Extent HTML"]
 ```
 
 <details>

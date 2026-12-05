@@ -3,13 +3,14 @@
 This module owns project policy, thin adapters and annotated governance tests. The pinned common library owns reusable mechanisms. Component behavior stays with the component it verifies.
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Source["Code and documentation"] --> Rules["Owned governance rules"]
-    Context["RAG citations"] --> Rules
-    Proof["External execution proof"] --> Rules
-    Shared["Pinned common mechanisms"] --> Rules
-    Rules --> Finding["Finding · owner · repair hint"]
-    Finding --> Decision["Verified repair and review"]
+    Source["Code and documentation"] -->|feeds| Rules["Owned governance rules"]
+    Context["RAG citations"] -->|grounds| Rules
+    Proof["External execution proof"] -->|corroborates| Rules
+    Shared["Pinned common mechanisms"] -->|powers| Rules
+    Rules -->|emit| Finding["Owned finding"]
+    Finding -->|guides| Decision["Verified repair"]
 ```
 
 <details>

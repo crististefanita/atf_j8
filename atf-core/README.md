@@ -3,10 +3,11 @@
 Configuration, immutable comparisons and neutral evidence ports. No browser, JUnit runner or renderer is required by its runtime.
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Settings["Settings"] --> Capture["Capture once"]
-    Capture --> Values["Typed values"]
-    Values --> Consumers["Consumer modules"]
+    Settings["Settings"] -->|admitted by| Capture["Capture once"]
+    Capture -->|produces| Values["Typed values"]
+    Values -->|configure| Consumers["Consumer modules"]
 ```
 
 <details>

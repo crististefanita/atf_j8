@@ -5,7 +5,7 @@ and governance protect the framework; the existing six shared scenarios observe
 the deployed application through Playwright or Selenium.
 
 ```mermaid
-%%{init: {"theme":"neutral","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     Case["Shop case"] -->|selects| Choice{"Engine"}
     Choice -->|runs| PW["Playwright"]

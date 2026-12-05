@@ -7,10 +7,11 @@ The adapter sends actions, expected and observed values, and original failures t
 must update both the adapter proof and the artifact guidance.
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Events["Neutral events"] --> Adapter["ATF adapter"]
-    Adapter --> Library["Published Reporting"]
-    Library --> HTML["Standalone Extent"]
+    Events["Neutral events"] -->|feed| Adapter["ATF adapter"]
+    Adapter -->|calls| Library["Published Reporting"]
+    Library -->|renders| HTML["Standalone Extent"]
 ```
 
 <details>

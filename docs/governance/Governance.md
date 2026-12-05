@@ -19,6 +19,7 @@ reject an altered input and accept its actual repair.
 | DOC-STYLE / DOC-FENCE-LANGUAGE | Portable semantic Markdown | Remove page-specific presentation markup and declare each example's actual language |
 | DOC-DIAGRAM-SIZE | Flow diagrams explain a meaningful relationship | Use at least three named nodes and a legend for each diagram |
 | REPORT-AUDIT / REPORT-NAME | Extent evidence remains traceable from source event to retained HTML | Keep `GIVEN → WHEN → THEN → RESULT`, expected/actual values and the explicit `extent-report.html` name; repair the adapter and component proof together |
+| DOC-DIAGRAM-STYLE / DOC-DIAGRAM-LABEL / DOC-DIAGRAM-EDGE | Every flowchart uses the same compact layout | Use the documented init, concise concepts and a verb on each relationship |
 | DOC-FENCE | Examples remain distinct from operative markup | Close code fences; literal disclosure tags cannot hide an uncollapsed recipe |
 | RETAINED-REVIEW-INTEGRITY | Retained admission and every bound file | Preserve the original document audit at its documented archive path; do not rewrite historical hashes |
 | DOC-PAIR / DOC-TRANSLATION | EN/RO document correspondence | Preserve paths, commands and link targets while translating narrative |
@@ -38,11 +39,12 @@ reject an altered input and accept its actual repair.
 ## Reviewed practices
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Change["Owned change"] --> Check["Parse and inspect"]
-    Check --> Finding["Rule, source, repair"]
-    Finding --> Probe["Reject and repair probe"]
-    Probe --> Review["Source and evidence review"]
+    Change["Owned change"] -->|triggers| Check["Parse and inspect"]
+    Check -->|identifies| Finding["Rule, source, repair"]
+    Finding -->|guides| Probe["Refusal and repair"]
+    Probe -->|supports| Review["Evidence review"]
 ```
 
 <details>

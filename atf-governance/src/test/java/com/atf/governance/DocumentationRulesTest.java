@@ -38,9 +38,9 @@ public final class DocumentationRulesTest {
         Path root = fixture(); Files.writeString(root.resolve("owner.java"), "owned source");
         String context = "\n```\n\n" + legend()
                 + "<details>\n<summary>References</summary>\n\n[Owner](owner.java)\n\n</details>";
-        String valid = "```mermaid\nflowchart LR\nA[\"Input\"] -->|feeds| B[\"Decision\"] -->|records| C[\"Outcome\"]";
+        String valid = "```mermaid\n" + DocumentationRules.COMPACT_FLOW + "\nflowchart LR\nA[\"Input\"] -->|feeds| B[\"Decision\"] -->|records| C[\"Outcome\"]";
         Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", valid + context).isEmpty());
-        assertFinding(root, valid.replace("Decision", "Decision with an overloaded implementation label") + context, "DOC-OVERVIEW-LABEL");
+        assertFinding(root, valid.replace("Decision", "Decision with an overloaded implementation label") + context, "DOC-DIAGRAM-LABEL");
         assertFinding(root, valid.replace("-->|feeds|", "-->") + context, "DOC-DIAGRAM-EDGE");
         String isolated = "```mermaid\nflowchart LR\nA --> B\n%% B --> C\nC[\"Decorative B --> C\"]";
         assertFinding(root, isolated + context, "DOC-DIAGRAM-RELATIONS");
