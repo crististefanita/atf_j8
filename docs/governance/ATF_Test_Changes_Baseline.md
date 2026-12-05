@@ -321,3 +321,34 @@ testChanges:
 ```
 
 </details>
+
+<details>
+<summary><strong>Guvernanța prozei concise</strong></summary>
+
+```yaml
+testChanges:
+  - id: DOC-READ-EN
+    status: VERIFIED
+    evidenceSha256: df9c2ba9d971896b7633d79ee6e6f61593668abdc7921f8e36104c8f401a7d39
+    base: 1b76aabdedbf944e22f4c87963b0c3e0798d8ee1
+    expires: 2027-01-03
+    reason: "Bound visible prose and explain how to repair a dense paragraph."
+    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.governance.DocumentationRulesTest test'
+    paths:
+      - atf-governance/src/main/java/com/atf/governance/ConsumerGovernancePolicy.java
+      - atf-governance/src/main/java/com/atf/governance/DocumentationRules.java
+      - atf-governance/src/test/java/com/atf/governance/DocumentationRulesTest.java
+  - id: DOC-READ-RO
+    status: VERIFIED
+    evidenceSha256: d3240426e7224eb6309257b696255ec5e48546d9648e7d5a117e282b01e6da8a
+    base: d1c1bb2fe5c85d1a973454f4456688d709df730d
+    expires: 2027-01-03
+    reason: "Limitează proza vizibilă și explică remedierea potrivită pentru fiecare paragraf dens."
+    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.governance.DocumentationRulesTest test'
+    paths:
+      - atf-governance/src/main/java/com/atf/governance/ConsumerGovernancePolicy.java
+      - atf-governance/src/main/java/com/atf/governance/DocumentationRules.java
+      - atf-governance/src/test/java/com/atf/governance/DocumentationRulesTest.java
+```
+
+</details>
