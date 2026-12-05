@@ -186,3 +186,34 @@ testChanges:
 ```
 
 </details>
+
+<details>
+<summary><strong>Native run and original Extent evidence</strong></summary>
+
+```yaml
+testChanges:
+  - id: F-078-EN-RUN
+    status: VERIFIED
+    evidenceSha256: f5bd6c1ff3541360cdbc37f8329670b5fdfb42d19341c6278857cf005d420938
+    base: a7a48cdffbb742ae2c1eaef14fe279c3251441b0
+    expires: 2027-01-03
+    reason: Bind the original Surefire case output to the audited Extent run and reject foreign run evidence.
+    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.governance.review.EvidenceAdmissionTest test'
+    paths:
+      - atf-governance/src/main/java/com/atf/governance/review/BundleReview.java
+      - atf-governance/src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java
+      - atf-junit/src/main/java/com/atf/junit/UiTestExtension.java
+  - id: F-078-RO-RUN
+    status: VERIFIED
+    evidenceSha256: 840e2ba1e7e6246cd61c28101625c01622a33f8dd49c42a28c93817a7c88554d
+    base: 689a9f3f0cf8f002b2e0e48f47c0cc01ff322e09
+    expires: 2027-01-03
+    reason: Bind the original Surefire case output to the audited Extent run and reject foreign run evidence.
+    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.governance.review.EvidenceAdmissionTest test'
+    paths:
+      - atf-governance/src/main/java/com/atf/governance/review/BundleReview.java
+      - atf-governance/src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java
+      - atf-junit/src/main/java/com/atf/junit/UiTestExtension.java
+```
+
+</details>

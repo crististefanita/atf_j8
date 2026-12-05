@@ -20,22 +20,3 @@ Route reusable checks through the [library contract](../governance/ATF_Governanc
 - **F-078.** Keep each original case XML, the audit with the HTML digest and the Extent report. Use the same evidence for the refusal and the repair.
 
 </details>
-
-<details>
-<summary><strong>Protected change review for run evidence</strong></summary>
-
-```yaml
-testChanges:
-  - id: F-078-EN-RUN
-    status: ACTIVE
-    base: a7a48cdffbb742ae2c1eaef14fe279c3251441b0
-    expires: 2027-01-03
-    reason: Bind the original Surefire case output to the audited Extent run and reject foreign run evidence.
-    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.governance.review.EvidenceAdmissionTest test'
-    paths:
-      - atf-governance/src/main/java/com/atf/governance/review/BundleReview.java
-      - atf-governance/src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java
-      - atf-junit/src/main/java/com/atf/junit/UiTestExtension.java
-```
-
-</details>
