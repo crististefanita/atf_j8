@@ -2,119 +2,83 @@
 
 ## Pe scurt
 
-Schimbările protejate ale testelor cer o bază Git exactă, un responsabil și
-dovezi native originale. [Biblioteca de guvernanță](ATF_Governance_Library.md)
-furnizează clasificarea Git și verifică registrul și dovezile. Proiectul deține
-[căile protejate](../../atf-governance/contracts/test-change-paths.txt) și
-[punctul de intrare JUnit](../../atf-governance/src/test/java/com/atf/governance/ProtectedTestChangesIT.java).
+Schimbările la testele protejate cer un motiv clar, un domeniu agreat și rezultate originale. Pagina ghidează revizia și păstrează dovezile deciziilor încheiate.
 
-[Indexul de guvernanță](README.md) leagă aceste controale de reactorul GAT și
-Practice Shop. Consultă [politica locală](Governance.md) și
-[controalele comune ale producătorului](https://github.com/crististefanita/atf_j0/blob/main/docs/governance/ATF_Test_Changes_Baseline.md).
+## Ce intră în revizie
 
-## Ce trebuie revizuit
+- Surse și date de test. Revizuiește aserțiunile, selecția, acoperirea și așteptările pe care le exprimă.
+- Configurația de compilare și rulare. Revizuiește efectele asupra execuției, raportării și dovezilor păstrate.
+- La mutare, declară ambele căi și aprobă eliminarea celei inițiale.
 
-| Domeniu protejat | Obiectul reviziei |
-|---|---|
-| Sursele de test din reactor și fișierele POM | Selecția, aserțiunile, acoperirea și datele de test |
-| Sursele Shop și contractele | Așteptările de business, gestionarea datelor și sensul punctelor de verificare |
-| JUnit, guvernanța și contractele lor | Execuția, politica și trasabilitatea |
-| Configurațiile browserului, Shop, Extent, reviziei și compilării | Intrările execuției, dovezile și vizibilitatea |
+[Profilul căilor protejate](../../atf-governance/contracts/test-change-paths.txt) definește domeniul local. Include sursele de test, fișierele POM și setările de rulare.
 
-Responsabilul Shop sau al modulului explică schimbarea și aprobă căile exacte.
-Responsabilul guvernanței validează dovada nativă înainte de promovare.
-Folosește SHA-ul complet al unui commit strămoș. Git include schimbările comise,
-pregătite, nepregătite și fișierele neurmărite. O mutare cere aprobarea ambelor
-căi și permisiunea de a șterge fișierul original.
+## De la schimbare la dovadă
 
-## De la cerere la control verificat
-
-1. Pune controlul `ACTIVE` într-un document dedicat de
-   [feedback al responsabilului](../feedback/README.md) și leagă-l de sarcina
-   deschisă. Declară un ID unic, baza fixă, expirarea, motivul, selecția nativă și
-   căile exacte. Declară ștergerea când este necesară.
-2. Rulează testele native selectate într-o copie de lucru izolată. Păstrează
-   XML-urile Surefire originale și dovada domeniului în afara copiei. Folosește
-   aceleași surse pentru respingere și rularea reușită.
-3. Mută controlul în registru ca `VERIFIED`, cu amprenta dovezii. Verifică
-   folosind dovada arhivată. Corelează baza, căile schimbate și sursele testate.
-   Păstrează înregistrările anterioare cu baza și dovezile originale.
-
-Un control lipsă, expirat sau cu altă bază nu poate autoriza o schimbare
-protejată. O ștergere nedeclarată cere aprobare sau restaurare. La o constatare
-privind dovezile, repetă verificarea nativă și păstrează rapoartele originale.
-
-## Rularea reviziei
-
-Controlul JUnit se selectează explicit. Rulările obișnuite de componentă și
-guvernanță emit propriile verdicte. Pentru modificări ale testelor, furnizează
-SHA-ul Git complet sau setează `ATF_TEST_CHANGE_BASE_REF` în CI. O copie fără
-istoricul Git necesar bazei nu poate trece revizia selectată.
-
-Înainte de compilare, verifică baza literală și lista exactă a căilor modificate.
-Confirmă selecția controlului pentru refuz și selecția declarată pentru acceptare.
-
-<details>
-<summary><strong>Rulează controlul JUnit selectat și verificările de guvernanță</strong></summary>
-
-```powershell
-$base = '<full ancestor Git SHA>'
-$archive = '<absolute path to the external evidence directory>'
-$stamp = '<scope stamp printed by the Governance Kit>'
-mvn -B -ntp -pl atf-governance -am -DskipTests install
-
-$gate = 'com.atf.governance.ProtectedTestChangesIT'
-$tests = @(
-    $gate
-    'com.atf.governance.DocumentationRulesTest'
-    'com.atf.governance.GovernanceRulesTest'
-    'com.atf.governance.documentation.TestingDocumentationRulesTest'
-)
-mvn -B -ntp -pl atf-governance "-Dtest=$($tests -join ',')" "-Datf.governance.testChanges.baseRef=$base" "-Datf.governance.testChanges.evidenceDirectory=$archive" "-Datf.governance.testChanges.runStamp=$stamp" test
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    Scope["Domeniu"] -->|trimite| Owner["Aprobare"]
+    Owner -->|aprobă| Proof["Dovadă"]
+    Proof -->|verifică| Record["Registru"]
 ```
 
-[Contractul de comenzi al producătorului](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md)
-definește pregătirea domeniului și înregistrarea dovezii.
+<details>
+<summary><strong>Legendă — roluri și dovezi</strong></summary>
 
-Prima comandă pregătește dependențele locale ale reactorului. Pentru
-respingere, omite temporar intrarea `ACTIVE` în copia izolată și setează
-`$tests = @($gate)` înainte să rulezi a doua comandă. XML-ul original al
-controlului trebuie să indice `TEST-CHANGE-REQUIRED`, calea protejată reală și baza.
-
-Restaurează intrarea și păstrează XML-ul original al fiecărei clase selectate
-în rularea reușită. Selecția acoperă regulile modificate ale documentației de
-testare și verificările native de guvernanță aferente.
+- **Domeniu.** Stabilește baza Git completă și căile protejate exacte. Starea `DRAFT` consemnează propunerea.
+- **Aprobare.** Responsabilul modulului explică schimbarea și aprobă declarația `ACTIVE` în [feedback](../feedback/README.md). Verifică termenul și selecția nativă.
+- **Dovadă.** Într-o copie de lucru izolată, folosește aceeași sursă pentru refuzul așteptat și rularea după remediere. Păstrează rezultatul original `TEST-CHANGE-REQUIRED` cu calea și baza.
+- **Registru.** Responsabilul de guvernanță verifică rezultatele native și dovada asociată înainte de a marca intrarea `VERIFIED`.
 
 </details>
 
-## Ciclul de viață al controlului
+<details>
+<summary><strong>Referințe — politică și punct de intrare nativ</strong></summary>
 
-| Stare | Ce păstrează | Următoarea decizie |
-|---|---|---|
-| `DRAFT` | Baza originală, căile exacte și selecția nativă | Obține dovezile originale de refuz și remediere |
-| `ACTIVE` | Aprobarea curentă a responsabilului din feedback | Revizuiește baza fixă și confirmă modificările exacte |
-| `VERIFIED` | Dovada calificată și legată de domeniul revizuit | Verifică hash-ul dovezii și rezultatele originale ale runnerului |
+- [Politica proiectului](Governance.md)
+- [Punctul de intrare pentru revizie](../../atf-governance/src/test/java/com/atf/governance/ProtectedTestChangesIT.java)
+- [Registrul bibliotecii comune](https://github.com/crististefanita/atf_j0/blob/main/docs/governance/ATF_Test_Changes_Baseline.md)
 
-Pentru calificarea unui domeniu istoric, restaurează-l într-o copie de lucru izolată și obține aprobarea explicită a responsabilului pentru declarația `ACTIVE`.
-O schimbare ulterioară cere propria bază și aprobare.
-## Controale verificate
+</details>
 
-Refuzul și rularea după remediere au fost arhivate pentru fiecare domeniu Git exact.
+## Rularea reviziei
 
-| Control | Commit Git testat | Dovadă |
-|---|---|---|
-| F-080-EN-ADMISSION | [4c0909a70349](https://github.com/crististefanita/atf_j8/tree/4c0909a70349572293aaff2449e525b64494fa7f) | `d8ce9b06689b` |
-| F-080-RO-ADMISSION | [08e7db56bbce](https://github.com/crististefanita/atf_j8/tree/08e7db56bbce0578b3cba008c685b580c3d58c0e) | `5858a6b4b9e3` |
-| F-080-EN-OWNERS | [141ff27688d8](https://github.com/crististefanita/atf_j8/tree/141ff27688d877022e0eb8597d6330f3fc94f65b) | `d2ce37f382fc` |
-| F-080-RO-OWNERS | [c5fcf107b529](https://github.com/crististefanita/atf_j8/tree/c5fcf107b5291a272f4d9deb3399e23d159ce9f3) | `171fb88ed3ed` |
-
-Deschide `receipts/<evidenceSha256>/receipt.properties` în arhiva externă de dovezi.
-Fișierul identifică `scope.properties` și rapoartele originale `rejected-*.xml` și `passing-*.xml`.
-Folosește hash-ul complet din registrul de mai jos. Fiecare commit testat
-trimite la sursa folosită pentru ambele rulări.
+Înainte de compilare, compară căile declarate cu diferența protejată și confirmă selecția nativă pentru fiecare rulare. Păstrează rezultatele originale în afara copiei de lucru.
 
 <details>
-<summary><strong>Dovezile Surefire de refuz și remediere</strong></summary>
+<summary><strong>Comenzi native și păstrarea dovezii</strong></summary>
+
+- Folosește valorile din domeniul revizuit. Urmează [contractul de comenzi al producătorului](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md) pentru a pregăti domeniul și a înregistra dovada.
+- Retrage temporar aprobarea și rulează controlul pentru refuz. Restabilește aprobarea și folosește selecția pozitivă declarată, cu același identificator al domeniului.
+- Păstrează fiecare fișier Surefire XML original. În CI, transmite baza completă a reviziei prin `ATF_TEST_CHANGE_BASE_REF`.
+
+```powershell
+$base = '<full ancestor Git SHA>'
+$archive = '<path to the external evidence directory>'
+$stamp = '<scope stamp prepared by the Governance Kit>'
+$selection = '<exact positive Surefire selection from the control>'
+
+mvn -B -ntp -pl atf-governance -am -DskipTests install
+mvn -B -ntp -pl atf-governance "-Dtest=$selection" "-Datf.governance.testChanges.baseRef=$base" "-Datf.governance.testChanges.evidenceDirectory=$archive" "-Datf.governance.testChanges.runStamp=$stamp" test
+```
+
+</details>
+
+## Controale verificate
+
+Fiecare intrare consemnează o revizie încheiată. O revizie nouă folosește propria bază Git și aprobare, cu dovezi pentru domeniul modificat.
+
+<details>
+<summary><strong>Cum găsești rapoartele originale</strong></summary>
+
+- Caută controlul după ID și deschide `receipts/<evidenceSha256>/receipt.properties` în arhiva externă.
+- `scope.properties` identifică domeniul Git și sursa testată.
+- Compară rapoartele originale `rejected-*.xml` și `passing-*.xml` enumerate în manifest.
+
+</details>
+
+<details>
+<summary><strong>Admiterea dovezilor și responsabilitatea pentru reguli</strong></summary>
 
 ```yaml
 testChanges:
@@ -186,11 +150,8 @@ testChanges:
 
 </details>
 
-Ambele ediții folosesc acest registru. Fiecare control indică baza exactă și
-dovada externă a ediției proprii.
-
 <details>
-<summary><strong>Dovezile native calificate ale adoptării inițiale</strong></summary>
+<summary><strong>Adoptarea inițială a controlului comun</strong></summary>
 
 ```yaml
 testChanges:
