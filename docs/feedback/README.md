@@ -10,6 +10,7 @@ Route reusable checks through the [library contract](../governance/ATF_Governanc
 | ID | Priority | Owner | ToDo and closure criterion |
 |---|---|---|---|
 | F-078 | P2 | [Governance](../governance/Governance.md) | Use the [report reconciler](../../atf-reporting/src/main/java/com/atf/reporting/ReportEvidenceReview.java) for each selected Shop case. Reject missing comparisons even when its header and outcome pass |
+| F-081 | P2 | [Governance](../governance/Governance.md) | Retain native refusal and repair evidence for the testing matrix and profile checks.. [Review scope](Testing_Selection_Review.md) |
 | F-069 | P3 | [Reporting](../../atf-reporting/README.md) | Match the original Extent reports to their saved execution evidence. Verify that Selenium report closure stays within 60 seconds. Route renderer defects to the library owner |
 | F-077 | P3 | [RAG](../../atf-rag/README.md) | Add a path-specific diagnostic for malformed UTF-8. A mixed-corpus check must preserve valid citations and reject malformed sources selected explicitly |
 

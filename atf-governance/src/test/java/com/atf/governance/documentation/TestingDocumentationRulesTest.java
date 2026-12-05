@@ -59,6 +59,64 @@ public final class TestingDocumentationRulesTest {
         Assertions.assertTrue(TestingDocumentationRules.inspect(valid).stream().allMatch(row -> row.contains("Repair hint:") && row.contains("Owner:") && row.contains("Recheck:")));
     }
 
+
+    @Test public void guideRoutesEachOptInToItsNativeOwnerAndRejectsDrift() throws Exception {
+        var root = com.atf.core.RunConfiguration.findRoot();
+        String guide = Files.readString(root.resolve("docs/testing/ATF_TestingGuide.md"));
+        Assertions.assertEquals(java.util.List.of(), selectionFindings(guide),
+                "DOC-TEST-SELECTION: Repair hint: link matrix lanes to their native Maven selections.");
+        Assertions.assertEquals(java.util.List.of("atf-shop"), selectionFindings(guide.replace(
+                "[Shop](#native-selections)", "Shop")));
+        Assertions.assertEquals(java.util.List.of("*BrowserComponentIT"), selectionFindings(guide.replace(
+                "(../../atf-selenium/src/test/java/com/atf/selenium/SeleniumBrowserComponentIT.java)", "(README.md)")));
+
+        var pom = atf.governance.maven.MavenProject.read(root.resolve("atf-shop/pom.xml"));
+        var profiles = pom.document().getElementsByTagNameNS("*", "profile");
+        var includes = new java.util.ArrayList<String>();
+        for (int index = 0; index < profiles.getLength(); index++) {
+            var profile = (org.w3c.dom.Element) profiles.item(index);
+            var ids = profile.getElementsByTagNameNS("*", "id");
+            if (ids.getLength() != 1 || !ids.item(0).getTextContent().strip().equals("ui")) continue;
+            var plugins = profile.getElementsByTagNameNS("*", "plugin");
+            for (int pluginIndex = 0; pluginIndex < plugins.getLength(); pluginIndex++) {
+                var plugin = (org.w3c.dom.Element) plugins.item(pluginIndex);
+                var artifact = plugin.getElementsByTagNameNS("*", "artifactId");
+                if (artifact.getLength() != 1 || !artifact.item(0).getTextContent().equals("maven-surefire-plugin")) continue;
+                var sources = plugin.getElementsByTagNameNS("*", "include");
+                for (int item = 0; item < sources.getLength(); item++) includes.add(sources.item(item).getTextContent().strip());
+            }
+        }
+        Assertions.assertEquals(java.util.List.of("**/*Test.java", "**/*UiIT.java"), includes,
+                "DOC-TEST-SELECTION: Repair hint: keep regular Shop tests and add only native UI ITs in the ui profile.");
+    }
+
+    private static java.util.List<String> selectionFindings(String guide) {
+        var visible = MarkdownSource.parse(guide).lines().stream().filter(line -> line.depth() == 0)
+                .map(MarkdownSource.Line::text).toList();
+        var tables = MarkdownSource.parse(String.join("\n", visible)).tables();
+        var findings = new java.util.ArrayList<String>();
+        var rows = tables.stream().flatMap(table -> table.rows().stream()).toList();
+        var lanes = Map.of("atf-playwright", "[Local](#native-selections)", "atf-selenium", "[Local](#native-selections)",
+                "atf-shop", "[Shop](#native-selections)");
+        for (var lane : new java.util.TreeMap<>(lanes).entrySet()) {
+            int column = lane.getKey().equals("atf-shop") ? 4 : 3;
+            var owned = rows.stream().filter(row -> row.size() == 6 && row.getFirst().startsWith("[" + lane.getKey() + "]")).toList();
+            if (owned.size() != 1 || !owned.getFirst().get(column).equals(lane.getValue())) findings.add(lane.getKey());
+        }
+        var selected = rows.stream().filter(row -> row.size() == 3).toList();
+        if (selected.stream().filter(row -> row.get(1).endsWith("](../../pom.xml)")).count() != 1) findings.add("default");
+        if (selected.stream().filter(row -> row.get(1).contains("\u0060ui\u0060")
+                && row.get(1).endsWith("](../../atf-shop/pom.xml)")).count() != 1) findings.add("ui");
+        String browser = "\u0060*BrowserComponentIT\u0060";
+        var providers = selected.stream().filter(row -> row.get(1).equals(browser)).toList();
+        if (providers.size() != 1 || !providers.getFirst().get(2).contains(
+                "(../../atf-playwright/src/test/java/com/atf/playwright/PlaywrightBrowserComponentIT.java)")
+                || !providers.getFirst().get(2).contains(
+                "(../../atf-selenium/src/test/java/com/atf/selenium/SeleniumBrowserComponentIT.java)"))
+            findings.add("*BrowserComponentIT");
+        return java.util.List.copyOf(findings);
+    }
+
     @Test public void everyCurrentUiPortMethodHasOneOwnedProofRow() throws Exception {
         var root = com.atf.core.RunConfiguration.findRoot();
         var source = Files.readString(root.resolve("atf-ui/src/main/java/com/atf/ui/UiEngine.java"));
