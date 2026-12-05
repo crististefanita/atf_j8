@@ -153,17 +153,4 @@ instalarea Chromium; [bunele practici](../architecture/BestPractices.md) dețin 
 
 [Interpretarea rezultatelor](Results.md) explică citirea rezultatelor și dovezilor originale.
 
-## Bugete de pornire și eliberare
-
-Rulează selecția existentă completă o singură dată pe motor, într-un JVM secvențial. JVM-ul reutilizează clasele Java încărcate și o sesiune de raportare; fiecare invocare pornește și eliberează în continuare resursele SDK/browser ale furnizorului său. Cache-urile de browser pregătite exclud prima instalare din această calificare.
-
-| Fază măsurată | Plafon de calificare | Responsabilitate |
-|---|---|---|
-| Achiziție browser | 90 s pentru prima invocare; apoi 60 s | Provider-ul selectat și gazda/SDK-ul |
-| Pregătire scenariu | Măsurată separat | Fixture-ul aplicației și operațiile sale limitate |
-| Eliberare browser | 90 s pe invocare | Provider-ul selectat și gazda/SDK-ul |
-| Deschidere / închidere raport | 30 s / 60 s pe selecție | Adaptorul Reporting comun |
-
-Acestea sunt plafoane operaționale cu acoperire delimitată, nu garanții de viteză pe orice calculator. Măsurătorile monotone și selecția nativă exactă trebuie să însoțească acceptarea. Păstrează depășirea unui buget și investighează gazda, SDK-ul și responsabilul resursei înainte să modifici o limită. Timeout-ul observației aplicației este un contract separat al configurației.
-
-Prima invocare este la rece în proces; cele următoare sunt la cald. Ordinea lor trebuie să corespundă auditului din sursă. Eșantioanele folosesc cache-uri SDK/browser pregătite; nu măsoară instalarea pe un calculator curat. Înregistrează condițiile eșantioanelor și costurile măsurate în dovezile externe de calificare. Pregătirea aplicației poate conține mai multe operații UI limitate, deci totalul ei este înregistrat separat de achiziția browser-ului.
+[Măsurătorile ciclului de viață](Performance.md) explică duratele înregistrate și cum compari rulările.
