@@ -153,17 +153,4 @@ Chromium installation; [best practices](../architecture/BestPractices.md) owns t
 
 [Interpreting results](Results.md) explains how to read outcomes and original evidence.
 
-## Startup and release budgets
-
-Run the complete existing selection once per engine in a sequential JVM. The JVM reuses loaded Java classes and one report session; each invocation still starts and releases its provider SDK/browser resources. Prepared browser caches exclude first-time installation from this qualification.
-
-| Measured phase | Qualification ceiling | Ownership |
-|---|---|---|
-| Browser acquisition | 90 s for the first invocation; 60 s thereafter | Selected provider and host/SDK |
-| Scenario preparation | Measured separately | Application fixture and its bounded operations |
-| Browser release | 90 s per invocation | Selected provider and host/SDK |
-| Report open / close | 30 s / 60 s per selection | Shared Reporting adapter |
-
-These are scoped operational ceilings, not speed guarantees on every machine. Monotonic lifecycle measurements and the exact native selection must accompany acceptance. Preserve a budget overrun and investigate the host, SDK and resource owner before changing a limit. Application observation timeout is a separate configuration contract.
-
-The first invocation is process-cold; later invocations are process-warm. Their order must match the source-authored audit. Samples use prepared SDK/browser caches; they do not measure installation on a clean machine. Record the sample conditions and measured costs in external qualification evidence. Application setup can contain several bounded UI operations, so its total is recorded separately from browser acquisition.
+[Lifecycle measurements](Performance.md) explains the timing fields and how to compare runs.
