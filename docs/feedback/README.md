@@ -20,22 +20,3 @@ Route reusable checks through the [library contract](../governance/ATF_Governanc
 - **F-078.** Keep each original case XML, the audit with the HTML digest and the Extent report. Use the same evidence for the refusal and the repair.
 
 </details>
-
-<details>
-<summary><strong>Opening diagram review</strong></summary>
-
-```yaml
-testChanges:
-  - id: DOC-DIAGRAM-EN
-    status: ACTIVE
-    base: 80ce8f63730b08c7dd7159b558db14a5df13419b
-    expires: 2027-01-03
-    reason: "Keep the opening diagram focused on one question and explain how to repair it."
-    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.governance.DocumentationRulesTest test'
-    paths:
-      - atf-governance/src/main/java/com/atf/governance/ConsumerGovernancePolicy.java
-      - atf-governance/src/main/java/com/atf/governance/DocumentationRules.java
-      - atf-governance/src/test/java/com/atf/governance/DocumentationRulesTest.java
-```
-
-</details>
