@@ -70,6 +70,7 @@ Choose the row that owns the changed behavior. Review a protected test change ag
 | Change admission, native identity or comparisons | `EvidenceAdmissionTest` | [Source](../atf-governance/src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java) |
 | Change CLI output or captured-evidence mode | `ReviewCliTest` | [Source](../atf-governance/src/test/java/com/atf/governance/review/ReviewCliTest.java) |
 | Change this guide, its links or diagrams | `ProjectGovernanceTest` | [Source](../atf-governance/src/test/java/com/atf/governance/ProjectGovernanceTest.java) |
+| Change graph routing, checkpoint or native parity | `node --test pilot.test.mjs` | [Source](../atf-rag/pilot/pilot.test.mjs) |
 
 <details>
 <summary><strong>Native test selections</strong></summary>
@@ -110,32 +111,34 @@ mvn @review '-Dexec.args=verify-captured . "<evidence-directory>"'
 
 </details>
 
-## Optional LangGraph pilot
+## LangGraph pilot
 
-A pilot can run alongside the current workflow to compare decisions on the same saved inputs. Use deterministic nodes for input validation, citations and native verification. Route the result to human review.
+The opt-in pilot pauses after native retrieval and resumes in a new process. It verifies the original evidence with the project's own command and queues a passing result for human review.
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Inputs["Pinned inputs"] -->|retrieve| Cite["Citations"] -->|feed| Verify["Native check"]
+    Inputs["Pinned inputs"] -->|retrieve| Cite["Native citations"] -->|resume| Verify["Native check"]
     Verify -->|pass| Human["Human review"]
     Verify -->|refuse| Stop["Refusal"]
 ```
 
 <details>
-<summary><strong>Legend — pilot checkpoint</strong></summary>
+<summary><strong>Legend — checkpoint and disposition</strong></summary>
 
-- Record the bundle reference, commit, selection, policy digest and evidence hashes.
-- Save a run ID and stage results in an external checkpoint. Revalidate input hashes before resuming.
-- Route missing proof, changed inputs or native refusal to review. A passing result supplies evidence for the operator.
+- The checkpoint binds the commit, selection, policy, evidence and prepared runner. It keeps citation paths, digests and line ranges.
+- Resume verifies the same inputs before any native check. A changed input produces a refusal and leaves the checkpoint intact.
+- An accepted native verdict becomes `HUMAN_REVIEW`. A native evidence refusal stays `NATIVE_REFUSAL`.
+- J8 uses `verify-captured`. The verdict is scoped to the archived bundle and carries `CAPTURED_EVIDENCE_ONLY`.
 
 </details>
 
 <details>
-<summary><strong>References — pilot patterns</strong></summary>
+<summary><strong>References — implementation and checkpoint pattern</strong></summary>
 
-- [LangGraph graph and routing](https://docs.langchain.com/oss/python/langgraph/graph-api)
-- [LangGraph checkpoints](https://docs.langchain.com/oss/python/langgraph/persistence)
+- [Pilot implementation](../atf-rag/pilot/pilot.mjs)
+- [Component and native replay checks](../atf-rag/pilot/pilot.test.mjs)
+- [LangGraph](https://docs.langchain.com/oss/javascript/langgraph/persistence)
 
 </details>
 
@@ -144,10 +147,43 @@ flowchart LR
 
 | Scenario | Expected observation |
 |---|---|
-| Original inputs | Route and verdict match the native review |
-| Changed evidence or source | Resume stops and identifies the changed input |
-| Interrupted stage | Completed receipts are reused after validation. A retried stage produces one logical result |
+| Original evidence | The graph and the native command agree on the verdict and exit status |
+| Evidence changed after pause | Resume exits with `PILOT-INPUT-CHANGED` before native verification |
+| Interrupted process | A new process reuses the saved citations. A completed retry returns the saved result |
 
-Retain the comparison receipt with the external evidence before considering the pilot for routine use.
+</details>
+
+<details>
+<summary><strong>Prepare the runtime, run component checks, then pause and resume</strong></summary>
+
+Install and run the pilot with Node.js 22 or later. Run the commands from a clean Git checkout. Use a fresh external directory for the copied pilot, the checkpoint and its result. Keep the original evidence separate.
+
+```powershell
+$runDir = (Resolve-Path '<existing-external-work-directory>').Path
+$pilot = Join-Path $runDir 'pilot'
+Copy-Item 'atf-rag/pilot' -Destination $pilot -Recurse
+npm --prefix $pilot ci --ignore-scripts
+npm --prefix $pilot test
+
+$checkpoint = Join-Path $runDir 'review.checkpoint.json'
+mvn -B -ntp -pl atf-governance -am -DskipTests install
+$cpFile = Join-Path $runDir 'runtime-classpath.txt'
+mvn -B -ntp -pl atf-governance org.apache.maven.plugins:maven-dependency-plugin:3.8.1:build-classpath '-DincludeScope=runtime' "-Dmdep.outputFile=$cpFile"
+$runtime = (Get-Command java).Source
+$inputs = @('--runtime', $runtime, '--classpath', $cpFile, '--evidence', '<original-capture-directory>', '--query', 'order total browser api')
+node "$pilot/pilot.mjs" pause --checkpoint $checkpoint @inputs
+node "$pilot/pilot.mjs" resume --checkpoint $checkpoint @inputs
+```
+
+</details>
+
+<details>
+<summary><strong>Replay against original native evidence</strong></summary>
+
+Set `ATF_PILOT_NATIVE_CASE` to a JSON descriptor in the external review directory. Run the same component command with this variable set to add the cross-process native comparison.
+
+- `root`, `runtime` and `nativeArgs` identify the checkout and direct native verification command.
+- `pilotArgs` holds the same review inputs. `expectedExitCode` records the native expectation.
+- `checkpoint` and `changedCheckpoint` name unused files. `changedFile` is the relative path of an original file to alter in a test-owned copy.
 
 </details>

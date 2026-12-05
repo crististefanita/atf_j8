@@ -12,6 +12,7 @@ Route reusable checks through the [library contract](../governance/ATF_Governanc
 | F-078 | P2 | [Governance](../governance/Governance.md) | Qualify all six existing cases on both engines with XML, audit and Extent from the same run. Reject another run’s XML and missing comparisons in a passing report |
 | F-081 | P2 | [Governance](../governance/Governance.md) | Retain native refusal and repair evidence for the testing matrix and profile checks. [Review scope](Testing_Selection_Review.md) |
 | F-082 | P2 | [Governance](../governance/Governance.md) | Retain the native refusal and repair for the shared RAG selector profile. [Review scope](Testing_Selection_Review.md#rag-selection-scope) |
+| F-083 | P2 | [RAG](../../atf-rag/README.md) | Retain the protected-change refusal and repair receipts for the pilot test lane. Link the native parity and replay evidence. [Review scope](Testing_Selection_Review.md#langgraph-pilot-scope) |
 | F-069 | P3 | [Reporting](../../atf-reporting/README.md) | Match the original Extent reports to their saved execution evidence. Verify that Selenium report closure stays within 60 seconds. Route renderer defects to the library owner |
 | F-077 | P3 | [RAG](../../atf-rag/README.md) | Add a path-specific diagnostic for malformed UTF-8. A mixed-corpus check must preserve valid citations and reject malformed sources selected explicitly |
 

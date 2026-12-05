@@ -22,6 +22,7 @@ public final class DocumentationRules {
     private static final Pattern MAVEN = Pattern.compile(
             "^\\s*(?:(?:PS[^>]*>|\\$|>)\\s*)?(?:&\\s*)?(?:\\.?(?:/|\\\\))?mvnw?(?:\\.cmd|\\.bat)?(?:\\s|$)", Pattern.CASE_INSENSITIVE);
     private static final java.util.Map<String, Path> RAG_TESTS = java.util.Map.of(
+            "node --test pilot.test.mjs", Path.of("atf-rag/pilot/pilot.test.mjs"),
             "SourceRetrievalTest", Path.of("atf-rag/src/test/java/com/atf/rag/SourceRetrievalTest.java"),
             "EvidenceAdmissionTest", Path.of("atf-governance/src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java"),
             "ReviewCliTest", Path.of("atf-governance/src/test/java/com/atf/governance/review/ReviewCliTest.java"),
