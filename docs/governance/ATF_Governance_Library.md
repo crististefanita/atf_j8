@@ -81,7 +81,9 @@ The local wrapper requires one engine label and checks the named scenario agains
 
 The JAR/POM pairs in `lib/` retain transitive dependencies. Maven bootstraps them from project-relative paths. Tests verify the origin and hash of the classes actually loaded.
 
-For parallel consumer runs, use distinct owned Maven local repositories through `-Dmaven.repo.local`. With a shared cache, finish bootstrap before native JVMs start and serialize reinstalls; Windows can lock loaded JARs.
+For parallel consumer runs, use distinct owned Maven local repositories through `-Dmaven.repo.local`.
+
+With a shared cache, finish bootstrap before native JVMs start and serialize reinstalls; Windows can lock loaded JARs.
 
 ## Verification and limits
 

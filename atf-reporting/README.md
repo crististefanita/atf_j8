@@ -4,9 +4,9 @@ The adapter sends actions, expected and observed values, and original failures t
 
 The consumer keeps each original as `extent-report.html` and verifies that the input evidence reaches the report. [Reporting publication](../lib/README.md)
 
-`ReportRun.REPORT_FILE_NAME` is the consumer source of truth for the filename;
-`config/atf.yaml` records the same value as the reviewable external contract. A change
-must update both the adapter proof and the artifact guidance.
+`ReportRun.REPORT_FILE_NAME` is the consumer source of truth for the filename; `config/atf.yaml` records the same value as the reviewable external contract.
+
+A change must update both the adapter proof and the artifact guidance.
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%

@@ -13,16 +13,21 @@ The root validate phase prepares this pair in target/published-reporting. A proj
 
 The local com.atf:atf-reporting module is the consumer adapter, not another renderer. No J0 Core or Test Kit dependency is needed by the standalone reporting contract.
 
-The consumer keeps the J1-aligned audit contract (`GIVEN`/`WHEN`/`THEN`/`RESULT`)
-in its own adapter and component checks. It does not copy producer sources; the
-published JAR remains the exact byte-qualified pair.
+The consumer keeps the J1-aligned audit contract (`GIVEN`/`WHEN`/`THEN`/`RESULT`) in its own adapter and component checks.
+
+It does not copy producer sources; the published JAR remains the exact byte-qualified pair.
 
 Historical producer counts are provenance; ATF acceptance has separate native
 results. A file copy or directory rename is neither a new release nor a test run.
 
 Git preserves the published POM as exact bytes through an explicit -text attribute. Runtime-origin governance also hashes the JAR actually loaded by Maven; matching a catalog entry alone is insufficient.
 
-Automatic Reporting discovery checks `atf.yaml/yml` and `config/atf.yaml/yml` at each ancestor; explicit paths retain priority. With YAML inside `config`, `reporting.extent.outputDirectoryBase: project` keeps output under the project.
+An explicit Reporting configuration path takes priority.
+
+| Case | Resolution |
+|---|---|
+| No explicit path | Check `atf.yaml/yml` and `config/atf.yaml/yml` at each ancestor |
+| YAML inside `config` | `reporting.extent.outputDirectoryBase: project` keeps output under the project |
 
 J0 owns library code, tests and [feedback](https://github.com/crististefanita/atf_j0/blob/main/docs/feedback/ATF_Reporting_Feedback.md).
 

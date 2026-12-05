@@ -12,7 +12,11 @@ The original catalog check remains a sixth method.
 | ShopNewAccountPurchaseE2eTest | ShopNewAccountUiIT | UI registration and sign-in in SETUP, purchase UI + API |
 | ShopAuthenticatedPurchaseE2eTest | ShopAuthenticatedUiIT | Existing local fixture sign-in in SETUP, purchase UI + API |
 
-All five retain catalog layout, filters, product grid, exact product selection, quantity, cart, identity, billing, payment and invoice confirmation. Rendered controls and enabled inputs accompany value checks.
+| Stage | Shared coverage |
+|---|---|
+| Catalog | Layout, filters, product grid and exact product selection |
+| Purchase | Quantity, cart, identity, billing, payment and invoice confirmation |
+| UI checks | Rendered controls and enabled inputs accompany value checks |
 
 Price captured before checkout independently determines expected cart and order totals using BigDecimal.
 
@@ -58,4 +62,6 @@ Run explicit preparation before qualification. Verify sign-in and retain a stale
 
 Tests never silently recreate the account or replay mutations.
 
-If registration or sign-in does not reach the required UI state, the report retains the original browser response alongside the UI observation in the failure context. The initial UI cause remains primary; no repeated login reconstructs evidence.
+If registration or sign-in does not reach the required UI state, the report retains the original browser response alongside the UI observation in the failure context.
+
+The initial UI cause remains primary; no repeated login reconstructs evidence.

@@ -59,7 +59,9 @@ Completed operations preceding a checkpoint are attached to that checkpoint and 
 
 Trailing actions without a validation remain execution steps and do not become business proof.
 
-The generated artifact is always named `extent-report.html` inside the isolated engine/timestamp directory. This stable name makes a retained report directly recognisable without changing the published Reporting library or copying its renderer.
+The generated artifact is always named `extent-report.html` inside the isolated engine/timestamp directory.
+
+This stable name makes a retained report directly recognisable without changing the published Reporting library or copying its renderer.
 
 The component contract checks the source labels, expected/actual values, terminal verdict and the independently inspected HTML.
 
@@ -75,7 +77,9 @@ Reporter failures after close remain diagnostic failures without relabeling the 
 
 External evidence bundles keep the original HTML and native XML beside a verification receipt. The published catalog contains only Extent HTML and reading guides.
 
-Its `sourceInputs` digests bind the test to the page helpers, lifecycle, actions and selected provider that produced the evidence. Governance rejects stale sources or altered artifacts; a passing receipt does not certify layout.
+Its `sourceInputs` digests bind the test to the page helpers, lifecycle, actions and selected provider that produced the evidence.
+
+Governance rejects stale sources or altered artifacts; a passing receipt does not certify layout.
 
 - Cells follow the shared 240-character preview. The neutral comparison retains
   complete supplied values; the visible preview alone is not their full audit.
@@ -85,9 +89,9 @@ Its `sourceInputs` digests bind the test to the page helpers, lifecycle, actions
 - Tests, Category, Fails and Overview are views of the same published evidence.
   Copies in secondary views must not satisfy original-owner assertions.
 
-Component controls inspect the original DOM, reject altered verdicts and verify
-action cardinality and collapsed state. Browser audits additionally check
-disclosure interaction, layout and external-resource independence.
+Component controls inspect the original DOM, reject altered verdicts and verify action cardinality and collapsed state.
+
+Browser audits additionally check disclosure interaction, layout and external-resource independence.
 
 See [testing strategy](testing/README.md), [architecture](architecture/Architecture.md) and the
 [report catalog](../artifacts/README.md) for selection and retained proof.
@@ -141,9 +145,12 @@ Absent observations retain empty cells and the rejected verdict in the report. T
 
 The published Reporting library fits flexible columns to the host while preserving time, result and headers. Targets over 64 characters use a closed disclosure with complete redacted, escaped text.
 
-Visual qualification expands every long selector disclosure before checking every ACTION row and all six columns. Clipped cells and horizontal overflow after expansion reject qualification; hiding overflow is not a repair.
+- Open every long selector disclosure. Check every ACTION row and all six columns.
+- Reject clipped cells or horizontal overflow in the expanded view. A style that hides overflow leaves the defect in place.
 
-Governance reconciles actual TAB MCP geometry, the selected HTML hash and the audit action inventory. [RenderingReview](../atf-governance/src/main/java/com/atf/governance/review/RenderingReview.java) rejects a PASS badge with scrolling or incomplete coverage and names its owner and recheck command.
+Governance reconciles actual TAB MCP geometry, the selected HTML hash and the audit action inventory.
+
+[RenderingReview](../atf-governance/src/main/java/com/atf/governance/review/RenderingReview.java) rejects a PASS badge with scrolling or incomplete coverage and names its owner and recheck command.
 
 At 1100 px, use these bounds when reviewing the original layout.
 

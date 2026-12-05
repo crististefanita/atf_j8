@@ -20,3 +20,22 @@ Route reusable checks through the [library contract](../governance/ATF_Governanc
 - **F-078.** Keep each original case XML, the audit with the HTML digest and the Extent report. Use the same evidence for the refusal and the repair.
 
 </details>
+
+<details>
+<summary><strong>Reading budget review</strong></summary>
+
+```yaml
+testChanges:
+  - id: DOC-READ-EN
+    status: ACTIVE
+    base: 1b76aabdedbf944e22f4c87963b0c3e0798d8ee1
+    expires: 2027-01-03
+    reason: "Bound visible prose and explain how to repair a dense paragraph."
+    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.governance.DocumentationRulesTest test'
+    paths:
+      - atf-governance/src/main/java/com/atf/governance/ConsumerGovernancePolicy.java
+      - atf-governance/src/main/java/com/atf/governance/DocumentationRules.java
+      - atf-governance/src/test/java/com/atf/governance/DocumentationRulesTest.java
+```
+
+</details>

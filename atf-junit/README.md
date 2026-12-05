@@ -54,7 +54,9 @@ See [testing](../docs/testing/README.md) for the application profile and native 
 
 ## Selection ownership and measured costs
 
-One native selection uses one sequential JVM and one report session. The Jupiter root store closes that session after every class has completed; each invocation still acquires and releases its own browser.
+One native selection uses one sequential JVM and one report session.
+
+The Jupiter root store closes that session after every class has completed; each invocation still acquires and releases its own browser.
 
 Configuration stays immutable throughout the selection.
 

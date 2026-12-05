@@ -39,7 +39,9 @@ flowchart LR
 | src/test/java/com/atf/governance | Annotated governance tests, synthetic fixtures and negative/repair probes |
 | [contracts/shop](contracts/shop/evidence-contract.json) | Shop selection and policy data; no runtime dependency |
 
-Runtime report self-checks remain in atf-reporting because ReportRun invokes them while finalizing a report. Shop money, account and order validation tests remain in atf-shop because they verify application components.
+Runtime report self-checks remain in atf-reporting because ReportRun invokes them while finalizing a report.
+
+Shop money, account and order validation tests remain in atf-shop because they verify application components.
 
 ## Shared library and local policy
 
@@ -66,7 +68,9 @@ The local check parses the admitted inventory in one batch.
 
 The Shop alignment test reads executable declarations and verifies the contracted entry points, business titles and engine-neutral source.
 
-The documentation check, paired-edition audit and receipt validation share one Markdown inventory. Current evidence validates the required source owners, and historical verification uses the inputs recorded at capture.
+The documentation check, paired-edition audit and receipt validation share one Markdown inventory.
+
+Current evidence validates the required source owners, and historical verification uses the inputs recorded at capture.
 
 The separate JUnit review applies the library to the protected Shop, test and
 build inputs. It uses the project register and original Surefire evidence.

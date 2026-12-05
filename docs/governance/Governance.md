@@ -91,11 +91,15 @@ Namespace changes cannot hide copied governance engines.
 | DOC-SUMMARY / DOC-COMMENT | Visible, balanced markup supplies disclosure labels | Close comments and label every collapsed detail |
 | DOC-TABLE-SHAPE | Header, separator and body have corresponding columns | Repair the row; preserve escaped and inline-code pipes |
 
-[Best practices](../architecture/BestPractices.md) owns the concise authoring standard for documentation and tests. The technology gate reads operative Markdown: comments, fenced examples and unrelated sections cannot supply a missing row.
+[Best practices](../architecture/BestPractices.md) owns the concise authoring standard for documentation and tests.
+
+The technology gate reads operative Markdown: comments, fenced examples and unrelated sections cannot supply a missing row.
 
 Roles link to selected declarations, including configuration and HTML verification dependencies.
 
-Every maintained diagram needs its own legend and source-reference disclosure, including module READMEs. Mermaid comments and quoted labels cannot supply relationships; repeated edges or isolated nodes cannot inflate the flow.
+Every maintained diagram needs its own legend and source-reference disclosure, including module READMEs.
+
+Mermaid comments and quoted labels cannot supply relationships; repeated edges or isolated nodes cannot inflate the flow.
 
 Maven wrappers and shell prompts obey the same collapsed-recipe contract.
 
@@ -134,7 +138,10 @@ discovery, output base, physical pair identity and the unique provenance locatio
 | Local navigation | DOC-ANCHOR | A Markdown file must also declare the requested fragment; remote sites are not qualified |
 | Feedback | FEEDBACK-ID / FEEDBACK-PRIORITY / FEEDBACK-OWNER / FEEDBACK-ACTIVE / FEEDBACK-CONTENT | Active local work only; no ratings, comparisons, completed rows or execution history |
 
-The input inventory binds selected module POMs, production Java/resources, configuration, selected test sources/resources and the physical Reporting pair. The other provider and governance implementation stay outside that evidence scope.
+| Scope | Contents |
+|---|---|
+| Bound to the run | Selected module POMs, production Java and resources, configuration, selected tests and resources, physical Reporting pair |
+| Outside this selection | The other provider and the governance implementation |
 
 New or removed owner inputs invalidate a partial retained receipt.
 
@@ -197,7 +204,9 @@ Historical evidence is checked against pinned Git blobs without being relabeled 
 
 Visual review expands every long selector disclosure and rejects horizontal clipping after expansion.
 
-[Diagram support checks](../../atf-governance/src/main/java/com/atf/governance/DocumentationRules.java) and [violation and repair probes](../../atf-governance/src/test/java/com/atf/governance/DocumentationRulesTest.java) reject borrowed legends, paragraph padding, hidden examples and oversized items. Findings identify the document, rule, repair and recheck command.
+[Diagram support checks](../../atf-governance/src/main/java/com/atf/governance/DocumentationRules.java) and [violation and repair probes](../../atf-governance/src/test/java/com/atf/governance/DocumentationRulesTest.java) reject borrowed legends, paragraph padding, hidden examples and oversized items.
+
+Findings identify the document, rule, repair and recheck command.
 
 The shared library verifies declared inputs against pinned Git objects. The [library contract](ATF_Governance_Library.md) identifies the producer cases and the limits of historical evidence.
 
@@ -212,7 +221,7 @@ The [governance module](../../atf-governance/README.md) retains local policy and
 - `GOV-ROOT` / `GOV-INVENTORY-EMPTY` / `GOV-SCOPE` refuse empty, missing or noncanonical required scope.
 - `GOV-COVERAGE-MISSING` refuses required shared rules that were not executed.
 - `GOV-ORIGIN` and `GOV-NATIVE-DISCOVERY` require the actual JAR and every prior native identity.
-- Budgets remain local: 2–5 legend bullets, 200 characters each, 500-character prose and one 128–512 MiB fork.
+- Budgets remain local: 2–5 legend bullets, 200 characters each, 224-character prose after removing link destinations and one 128–512 MiB fork.
 
 Original browser evidence keeps its captured bytes and input identities. Historical integrity does not establish current acceptance: changed executable inputs require fresh qualified execution.
 

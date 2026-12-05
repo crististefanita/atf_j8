@@ -85,7 +85,9 @@ Governance Kit reports missing or repeated operations and links outside the allo
 - **Playwright.** Set `PLAYWRIGHT_BROWSERS_PATH` to the prepared cache for the selected SDK.
 - **Selenium.** Set `ATF_CHROME_BINARY` and `ATF_CHROMEDRIVER_BINARY` to the prepared matching executables. The recipe passes them as public binary properties.
 
-Run the engines separately from the reactor root so the Selenium binary property does not override the Playwright cache. These local fixtures do not navigate to the application or qualify full provider startup.
+Run the engines separately from the reactor root so the Selenium binary property does not override the Playwright cache.
+
+These local fixtures do not navigate to the application or qualify full provider startup.
 
 ```powershell
 mvn -B -ntp '-DskipTests' install
@@ -110,7 +112,9 @@ mvn -B -ntp -pl atf-playwright '-Dtest=*BrowserComponentIT' test
 
 Default verification runs local unit, component, integration and governance checks without starting browsers. Select local browser components explicitly.
 
-The ui profile adds the six application methods; it does not create separate Selenium and Playwright test sources. Current framework results and historical executions have separate homes in the [artifact catalog](../../artifacts/README.md).
+The ui profile adds the six application methods; it does not create separate Selenium and Playwright test sources.
+
+Current framework results and historical executions have separate homes in the [artifact catalog](../../artifacts/README.md).
 
 <details>
 <summary><strong>Execution recipes — default and existing browser selections</strong></summary>
@@ -147,9 +151,9 @@ Keep unsuccessful diagnostics outside qualified releases. A new hash still needs
 | SKIP | Explicit disabling or consumer abort remains distinct | Failed initialization and failed cleanup do not become SKIP |
 | Negative controls | The enclosing test confirmed the intended refusal and repair | Inner FAIL diagnostics are not extra application executions |
 
-Qualify engines sequentially and reconcile class, method and source identity,
-not just test counts. Native JVM memory is separate from the browser; setup,
-comparisons and release have distinct evidence and costs.
+Qualify engines sequentially and reconcile class, method and source identity, not just test counts.
+
+Native JVM memory is separate from the browser; setup, comparisons and release have distinct evidence and costs.
 
 [Provider preparation](../../atf-playwright/README.md#browser-preparation) owns
 Chromium installation; [best practices](../architecture/BestPractices.md) owns test authoring.

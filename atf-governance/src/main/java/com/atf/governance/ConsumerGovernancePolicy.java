@@ -16,7 +16,7 @@ public final class ConsumerGovernancePolicy {
     public static final String PACKAGE_PREFIX = "com.atf.";
     public static final int METHOD_LINES = 100;
     public static final int CLASS_LINES = 320;
-    public static final int PROSE_CHARACTERS = 500;
+    public static final int PROSE_CHARACTERS = 224;
     public static final int LEGEND_MINIMUM = 2;
     public static final int LEGEND_MAXIMUM = 5;
     public static final int LEGEND_CHARACTERS = 200;

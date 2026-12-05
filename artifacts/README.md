@@ -1,6 +1,8 @@
 # Extent report catalog
 
-Only accepted original Extent HTML and reading guides are published here. [Accepted reports](reports/README.md) retains one accepted cohort, with one original report per engine for the entire existing six-method selection.
+Only accepted original Extent HTML and reading guides are published here.
+
+[Accepted reports](reports/README.md) retains one accepted cohort, with one original report per engine for the entire existing six-method selection.
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%

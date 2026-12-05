@@ -18,7 +18,9 @@ The same six existing methods passed on both real engines through one native sel
 | `com.atf.shop.ui.ShopSingleFlowUiIT#configuredGuestCompletesOneUiOnlyFlow` |
 | `com.atf.shop.ui.ShopUiOnlyPurchaseUiIT#configuredGuestCanCompletePurchaseWithUiEvidenceOnly` |
 
-Publication requires complete native framework results for both editions, with no failures, errors or skipped tests. Every scenario was reviewed in TAB MCP at 1100 px, with all UI/API comparisons and Actions rows reconciled against the original audit.
+Publication requires complete native framework results for both editions, with no failures, errors or skipped tests.
+
+Every scenario was reviewed in TAB MCP at 1100 px, with all UI/API comparisons and Actions rows reconciled against the original audit.
 
 Framework qualification and report review remain distinct evidence.
 

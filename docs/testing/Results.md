@@ -65,7 +65,9 @@ Current acceptance requires lifecycle schema `2` and `releaseStatus: RELEASED` f
 
 Selenium lets the SDK close the session and verifies that the owned driver service has stopped. The lifecycle receipt measures the complete release separately against the 90-second qualification ceiling.
 
-For current acceptance, audit schema `2` stores the run ID and the original HTML SHA-256. Each Surefire testcase must contain exactly one matching `ATF_REPORT_RUN` line.
+For current acceptance, audit schema `2` stores the run ID and the original HTML SHA-256.
+
+Each Surefire testcase must contain exactly one matching `ATF_REPORT_RUN` line.
 
 Historical evidence retains its original schema.
 

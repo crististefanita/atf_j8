@@ -1,6 +1,8 @@
 # Configuration contract
 
-[config/atf.properties](../../config/atf.properties) supplies the immutable configuration captured when the first invocation opens the engine-selection report. The adapter reloads the settings before each invocation and rejects changes within that selection.
+[config/atf.properties](../../config/atf.properties) supplies the immutable configuration captured when the first invocation opens the engine-selection report.
+
+The adapter reloads the settings before each invocation and rejects changes within that selection.
 
 JVM properties override its supported keys. Invalid values fail before acquiring a browser; an unknown ui-prefixed property identifies the misspelled setting.
 
@@ -39,11 +41,32 @@ full comparisons reach the library before presentation.
 
 ## One admission boundary
 
-Both property loading and direct RunConfiguration construction validate the
-same URL, binary files and output paths. Relative paths resolve from the captured
-project root; direct callers receive the same admission checks before allocation.
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    File["Properties"] -->|enter| Check["Shared validation"]
+    Caller["Direct caller"] -->|enters| Check
+    Check -->|admits| Browser["Browser allocation"]
+```
 
-CDP capture and URL refresh calls use the same positive ui.timeout.seconds. The Playwright SDK and CLI-installed browser must belong to the same release; the [CDP contract](https://playwright.dev/java/docs/api/class-cdpsession#cdp-session-send) documents the explicit limit.
+<details>
+<summary><strong>Legend — configuration admission</strong></summary>
+
+- Both inputs validate URLs, binary paths and output paths.
+- Relative paths resolve from the captured project root. Allocation starts after validation.
+
+</details>
+
+<details>
+<summary><strong>References — validation source</strong></summary>
+
+[Configuration implementation](../../atf-core/src/main/java/com/atf/core/RunConfiguration.java).
+
+</details>
+
+CDP capture and URL refresh calls use the same positive ui.timeout.seconds.
+
+The Playwright SDK and CLI-installed browser must belong to the same release; the [CDP contract](https://playwright.dev/java/docs/api/class-cdpsession#cdp-session-send) documents the explicit limit.
 
 <details>
 <summary><strong>Override the engine and existing executables</strong></summary>

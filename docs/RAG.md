@@ -160,7 +160,9 @@ flowchart LR
 <details>
 <summary><strong>Prepare the runtime, run component checks, then pause and resume</strong></summary>
 
-Install and run the pilot with Node.js 22 or later. Run the commands from a clean Git checkout. Use a fresh external directory for the copied pilot, the checkpoint and its result. Keep the original evidence separate.
+- Use Node.js 22 or later.
+- Run the commands from a clean Git checkout.
+- Use a fresh external directory for the copied pilot, checkpoint and result. Keep the original reports separate.
 
 ```powershell
 $runDir = (Resolve-Path '<existing-external-work-directory>').Path
