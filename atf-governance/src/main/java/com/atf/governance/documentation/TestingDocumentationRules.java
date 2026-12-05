@@ -3,6 +3,7 @@ package com.atf.governance.documentation;
 import atf.governance.documentation.tables.EvidenceTableRules;
 import atf.governance.documentation.profiled.TechnologyOverviewRules;
 import atf.governance.markdown.MarkdownSource;
+import atf.governance.markdown.MermaidGraph;
 import com.atf.governance.ConsumerGovernancePolicy;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -44,8 +45,38 @@ public final class TestingDocumentationRules {
         for (var entry : documents.entrySet()) if (entry.getKey().startsWith("docs/testing/")
                 && entry.getValue().matches("(?s).*\\b[0-9]+ (?:tests|de teste)\\b.*"))
             findings.add("Keep changing run counts in qualified evidence, not in " + entry.getKey());
-        return findings.stream().map(finding -> "DOC-TESTING-OWNER: Repair hint: " + finding
-                + ". Keep strategy, evidence limits and result interpretation under docs/testing; commands remain collapsed. Owner: docs/testing/README.md. Recheck: mvn -pl atf-governance -am verify.").toList();
+        var result = new ArrayList<>(findings.stream().map(finding -> "DOC-TESTING-OWNER: Repair hint: " + finding
+                + ". Keep strategy, evidence limits and result interpretation under docs/testing; commands remain collapsed. Owner: docs/testing/README.md. Recheck: mvn -pl atf-governance -am verify.").toList());
+        if (documents.containsKey(STRATEGY)) result.addAll(evidenceDiagram(MarkdownSource.parse(strategy)));
+        return List.copyOf(result);
+    }
+
+    static List<String> evidenceDiagram(MarkdownSource strategy) {
+        var diagram = strategy.blocks().stream()
+                .filter(block -> block.closed() && block.language().equals("mermaid"))
+                .findFirst().map(block -> MermaidGraph.parse(block.body()));
+        if (diagram.isPresent() && followsEvidenceContract(diagram.get())) return List.of();
+
+        return List.of("DOC-TEST-EVIDENCE-LANES | Repair hint: in the first strategy diagram, route UI_ONLY "
+                + "to UI observations and UI_API to UI plus correlated browser exchanges. Compare both routes "
+                + "before publishing one Extent verdict. Owner: " + STRATEGY
+                + ". Recheck: " + ConsumerGovernancePolicy.RECHECK + ".");
+    }
+
+    private static boolean followsEvidenceContract(MermaidGraph graph) {
+        return destinations(graph, "Shop").equals(List.of("Mode"))
+                && graph.edges().stream().filter(edge -> edge.from().equals("Mode")).toList().equals(List.of(
+                        new MermaidGraph.Edge("Mode", "UiFacts", "UI_ONLY", "-->"),
+                        new MermaidGraph.Edge("Mode", "ApiFacts", "UI_API", "-->")))
+                && destinations(graph, "UiFacts").equals(List.of("Verdict"))
+                && destinations(graph, "ApiFacts").equals(List.of("Verdict"))
+                && destinations(graph, "Verdict").equals(List.of("Report"))
+                && graph.edges().stream().filter(edge -> edge.to().equals("Report")).count() == 1;
+    }
+
+    private static List<String> destinations(MermaidGraph graph, String source) {
+        return graph.edges().stream().filter(edge -> edge.from().equals(source))
+                .map(MermaidGraph.Edge::to).toList();
     }
 
     private static void route(List<String> findings, Map<String,String> documents, String owner, String target) {

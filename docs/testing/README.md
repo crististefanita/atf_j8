@@ -7,22 +7,22 @@ aplicația publicată prin Playwright sau Selenium.
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Case["Scenariu Shop"] -->|selectează| Choice{"Motor"}
-    Choice -->|pornește| PW["Playwright"]
-    Choice -->|pornește| SE["Selenium"]
-    PW -->|acționează| Shop["Practice Shop"]
-    SE -->|acționează| Shop
-    Shop -->|oferă| Facts["Date UI + API"]
-    Facts -->|compară| Verdict["Verdict observat"]
+    Case["Scenariu Shop"] -->|rulează cu| Driver["Playwright / Selenium"]
+    Driver -->|acționează| Shop["Practice Shop"]
+    Shop -->|furnizează| Mode{"Mod de verificare"}
+    Mode -->|UI_ONLY| UiFacts["Observații UI"]
+    Mode -->|UI_API| ApiFacts["UI + schimburi browser"]
+    UiFacts -->|compară| Verdict["Verdict observat"]
+    ApiFacts -->|compară| Verdict
     Verdict -->|publică| Report["Extent HTML"]
 ```
 
 <details>
 <summary><strong>Legendă — selecție și dovezi</strong></summary>
 
-- Selecția furnizorului schimbă mecanica browser-ului, păstrând aceeași metodă și aceleași valori așteptate.
-- Scenariile UI-only dețin dovezi UI; scenariile UI+API corelează schimburile pasive din acel browser.
-- Observarea paginii sau finalizarea unei acțiuni nu reprezintă acceptanță; comparația independentă decide verdictul.
+- Configurația selectează motorul de browser. Scenariul păstrează metoda și valorile așteptate.
+- Scenariul declară modul de verificare. `UI_ONLY` verifică starea observată în interfață. `UI_API` verifică și schimburile pasive corelate din aceeași sesiune de browser.
+- Ambele rute compară observațiile cu așteptări independente înainte ca Extent să înregistreze verdictul.
 
 </details>
 
