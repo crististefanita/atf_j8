@@ -23,7 +23,7 @@
     <dependency>
       <groupId>atf.api</groupId>
       <artifactId>atf-reporting</artifactId>
-      <scope>test</scope>
+      <scope>runtime</scope>
     </dependency>
     <dependency>
       <groupId>org.junit.jupiter</groupId>

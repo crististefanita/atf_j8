@@ -70,6 +70,7 @@ Alege rândul care acoperă comportamentul modificat. Revizuiește schimbările 
 | Schimbări în admitere, identitatea nativă sau comparații | `EvidenceAdmissionTest` | [Sursă](../atf-governance/src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java) |
 | Schimbări în ieșirea CLI ori în modul dovezilor capturate | `ReviewCliTest` | [Sursă](../atf-governance/src/test/java/com/atf/governance/review/ReviewCliTest.java) |
 | Schimbări în ghid, legături sau diagrame | `ProjectGovernanceTest` | [Sursă](../atf-governance/src/test/java/com/atf/governance/ProjectGovernanceTest.java) |
+| Schimbări în rutarea grafului, checkpoint sau paritatea nativă | `node --test pilot.test.mjs` | [Sursă](../atf-rag/pilot/pilot.test.mjs) |
 
 <details>
 <summary><strong>Selecții native de teste</strong></summary>
@@ -110,44 +111,79 @@ mvn @review '-Dexec.args=verify-captured . "<evidence-directory>"'
 
 </details>
 
-## Pilot LangGraph opțional
+## Pilot LangGraph
 
-Un pilot poate rula în paralel cu fluxul actual și compara deciziile pe aceleași intrări păstrate. Folosește noduri deterministe pentru validarea intrărilor, citări și verificarea nativă. Trimite rezultatul spre revizie umană.
+Pilotul opțional se oprește după căutarea nativă și se reia într-un proces nou. Verifică dovezile originale cu comanda proiectului și trimite un rezultat acceptat către revizia umană.
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Inputs["Intrări fixate"] -->|extrage| Cite["Citări"] -->|alimentează| Verify["Control nativ"]
+    Inputs["Intrări fixate"] -->|caută| Cite["Referințe native"] -->|reia| Verify["Verificare nativă"]
     Verify -->|acceptă| Human["Revizie umană"]
     Verify -->|respinge| Stop["Refuz"]
 ```
 
 <details>
-<summary><strong>Legendă — punct de reluare</strong></summary>
+<summary><strong>Legendă — checkpoint și decizie</strong></summary>
 
-- Înregistrează referința la pachet, commitul, selecția și hash-urile politicii și dovezilor.
-- Salvează ID-ul rulării și rezultatele etapelor într-un punct de reluare extern. Reverifică hash-urile intrărilor la reluare.
-- Trimite dovezile lipsă, intrările modificate și refuzul nativ spre revizie. Verdictul favorabil furnizează dovezi operatorului.
-
-</details>
-
-<details>
-<summary><strong>Referințe — modele pentru pilot</strong></summary>
-
-- [Graful și rutarea LangGraph](https://docs.langchain.com/oss/python/langgraph/graph-api)
-- [Punctele de reluare LangGraph](https://docs.langchain.com/oss/python/langgraph/persistence)
+- Checkpoint-ul leagă commitul, selecția, politica, dovezile și executabilul pregătit. Păstrează căile referințelor, amprentele și intervalele de linii.
+- Reluarea verifică aceleași intrări înaintea oricărei verificări native. O intrare schimbată produce un refuz și păstrează checkpoint-ul.
+- Verdictul nativ acceptat devine `HUMAN_REVIEW`. Refuzul dovezilor rămâne `NATIVE_REFUSAL`.
+- J8 folosește `verify-captured`. Verdictul acoperă pachetul arhivat și poartă marcajul `CAPTURED_EVIDENCE_ONLY`.
 
 </details>
 
 <details>
-<summary><strong>Cazuri de acceptanță ale pilotului</strong></summary>
+<summary><strong>Referințe — implementare și modelul de checkpoint</strong></summary>
 
-| Situație | Observație așteptată |
+- [Implementarea pilotului](../atf-rag/pilot/pilot.mjs)
+- [Verificări de componentă și reluare nativă](../atf-rag/pilot/pilot.test.mjs)
+- [LangGraph](https://docs.langchain.com/oss/javascript/langgraph/persistence)
+
+</details>
+
+<details>
+<summary><strong>Cazuri de acceptare ale pilotului</strong></summary>
+
+| Scenariu | Rezultat așteptat |
 |---|---|
-| Intrări originale | Traseul și verdictul coincid cu revizia nativă |
-| Dovadă sau sursă modificată | Reluarea se oprește și indică intrarea modificată |
-| Etapă întreruptă | Dovezile etapelor încheiate se reutilizează după validare. Reluarea produce un singur rezultat logic |
+| Dovezi originale | Graful și comanda nativă dau același verdict și cod de ieșire |
+| Dovezi schimbate după pauză | Reluarea se oprește cu `PILOT-INPUT-CHANGED` înainte de verificarea nativă |
+| Proces întrerupt | Un proces nou refolosește referințele salvate. O reluare încheiată returnează rezultatul păstrat |
 
-Păstrează dovada comparației alături de rezultatele externe înainte de a lua în calcul folosirea curentă a pilotului.
+</details>
+
+<details>
+<summary><strong>Pregătește executabilul, rulează testele de componentă, apoi oprește și reia pilotul</strong></summary>
+
+Instalează și rulează pilotul cu Node.js 22 sau mai nou. Pornește comenzile dintr-un checkout Git curat. Folosește un director extern nou pentru copia pilotului, checkpoint și rezultat. Păstrează dovezile originale separat.
+
+```powershell
+$runDir = (Resolve-Path '<existing-external-work-directory>').Path
+$pilot = Join-Path $runDir 'pilot'
+Copy-Item 'atf-rag/pilot' -Destination $pilot -Recurse
+npm --prefix $pilot ci --ignore-scripts
+npm --prefix $pilot test
+
+$checkpoint = Join-Path $runDir 'review.checkpoint.json'
+mvn -B -ntp -pl atf-governance -am -DskipTests install
+$cpFile = Join-Path $runDir 'runtime-classpath.txt'
+mvn -B -ntp -pl atf-governance org.apache.maven.plugins:maven-dependency-plugin:3.8.1:build-classpath '-DincludeScope=runtime' "-Dmdep.outputFile=$cpFile"
+$runtime = (Get-Command java).Source
+$inputs = @('--runtime', $runtime, '--classpath', $cpFile, '--evidence', '<original-capture-directory>', '--query', 'order total browser api')
+node "$pilot/pilot.mjs" pause --checkpoint $checkpoint @inputs
+node "$pilot/pilot.mjs" resume --checkpoint $checkpoint @inputs
+```
+
+</details>
+
+<details>
+<summary><strong>Reluare cu dovezile native originale</strong></summary>
+
+Setează `ATF_PILOT_NATIVE_CASE` la un descriptor JSON din directorul extern de revizie. Rulează aceeași comandă de test cu variabila definită pentru a adăuga comparația nativă în procese separate.
+
+- `root`, `runtime` și `nativeArgs` identifică proiectul și comanda nativă directă.
+- `pilotArgs` cuprinde aceleași intrări de revizie. `expectedExitCode` consemnează rezultatul nativ așteptat.
+- `checkpoint` și `changedCheckpoint` indică fișiere încă nefolosite. `changedFile` este calea relativă către un fișier original, modificat într-o copie de test.
 
 </details>

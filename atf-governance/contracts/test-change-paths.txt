@@ -13,6 +13,7 @@ atf-junit/src/
 atf-playwright/pom.xml
 atf-playwright/src/test/
 atf-rag/pom.xml
+atf-rag/pilot/
 atf-rag/src/test/
 atf-reporting/pom.xml
 atf-reporting/src/test/
