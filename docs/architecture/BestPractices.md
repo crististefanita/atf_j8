@@ -164,3 +164,11 @@ Keep one row per public page operation on `UiActions` in the [UI catalog](../../
 - Use a table for comparisons and ownership.
 - Put steps in a list.
 - Show a flow in a horizontal diagram with a legend.
+
+## The opening diagram
+
+The opening README map answers one question. It uses at most six concepts and five left-to-right stages.
+
+- Group observations on the diagram and explain their sources in the legend.
+- Place the legend and references in separate closed sections after the diagram.
+- Route the full inventory to its owner and review the render at the width readers use.

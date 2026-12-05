@@ -11,22 +11,21 @@ Shop calls the neutral UI contract. The configured engine owns the browser, and 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Shop["Shop"] -->|uses| UI["UI contract"]
-    Shop -->|checks| Contracts["Shop contracts"]
-    Shop -.->|test scope| JUnit["JUnit adapter"]
-    Shop -.->|test scope| Providers["Browser providers"]
-    Providers -->|implement| UI
-    JUnit -->|publishes| Reporting["Reporting"]
-    UI -->|records| API["HTTP evidence"]
-    UI -->|uses| Core["Core"]
+    Checks["Shop checks"] -.->|compose| Shop["Shop module"]
+    Checks -.->|select| Providers["UI providers"]
+    Checks -.->|use| Runtime["JUnit adapter"]
+    Shop -->|uses| Port["UI contract"]
+    Providers -->|implement| Port
+    Runtime -->|publishes via| Reporting["Reporting"]
+    Port -->|uses| Api["HTTP evidence"]
 ```
 
 <details>
 <summary><strong>Legend — ownership and dependency direction</strong></summary>
 
-- Solid arrows point from a consumer module to a compile dependency; dashed arrows are test-scoped composition.
-- Providers depend on the neutral UI contract. Core never depends on UI or a provider.
-- This view shows runtime and application composition; the root catalog also covers RAG and governance.
+- Dashed arrows show test composition. The fixture selects the configured adapter.
+- Solid arrows show production dependencies. Both providers implement the shared UI contract.
+- The map follows Shop execution modules. The inventory also covers supporting responsibilities.
 
 </details>
 

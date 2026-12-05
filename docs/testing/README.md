@@ -7,12 +7,10 @@ the deployed application through Playwright or Selenium.
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Case["Shop case"] -->|runs with| Driver["Playwright / Selenium"]
-    Driver -->|drives| Shop["Practice Shop"]
-    Shop -->|supplies| Mode{"Evidence mode"}
-    Mode -->|UI_ONLY| UiFacts["UI observations"]
-    Mode -->|UI_API| ApiFacts["UI + browser exchanges"]
-    UiFacts -->|compares| Verdict["Observed verdict"]
+    Shop["Shop case"] -->|declares| Mode{"Mode"}
+    Mode -->|UI_ONLY| UiFacts["UI state"]
+    Mode -->|UI_API| ApiFacts["UI and HTTP"]
+    UiFacts -->|compares| Verdict["Verdict"]
     ApiFacts -->|compares| Verdict
     Verdict -->|publishes| Report["Extent HTML"]
 ```

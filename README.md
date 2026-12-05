@@ -16,29 +16,19 @@ captures become Extent evidence through the published Reporting library.
 | Runtime | JUnit lifecycle plus the selected Playwright or Selenium provider | Provider mechanics remain behind the neutral UI contract |
 | Reporting | A consumer adapter to the published Reporting library and a stable Extent artifact | `GIVEN → WHEN → THEN → RESULT`, with the original HTML inspected after closure |
 
-The [documentation map](docs/README.md) routes each question to one owner.
-
-| Your next question | Reading route |
-|---|---|
-| How is ATF composed? | [Module ownership](#module-ownership) and [architecture](docs/architecture/Architecture.md) |
-| Which checks should run? | [Testing strategy](docs/testing/README.md) and [configuration](docs/architecture/Configuration.md) |
-| Why trust an outcome? | [Reporting contract](docs/Reporting.md) and [original artifacts](artifacts/README.md) |
-| How should a change be reviewed? | [Best practices](docs/architecture/BestPractices.md) and [governance](docs/governance/Governance.md) |
 
 ## The evidence flow
+
+The same Shop case produces a verdict and an explanation in the report.
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     Runner["JUnit"] -->|runs| Case["Shop case"]
-    Runner -->|selects| Engine["Browser engine"]
-    Case -->|uses| Engine
-    Engine -->|observes| State["UI state"]
-    Case -->|when needed| Api["API evidence"]
-    State -->|feeds| Compare["Comparison"]
-    Api -->|adds proof| Compare
-    Compare -->|supports| Native["Native result"]
-    Compare -->|explains| Extent["Extent HTML"]
+    Case -->|collects| Observed["Observations"]
+    Observed -->|feed| Check["Comparison"]
+    Check -->|supports| Native["Native verdict"]
+    Check -->|explains| Report["Extent HTML"]
 ```
 
 <details>
@@ -56,6 +46,22 @@ flowchart LR
 [Application scenario](atf-shop/src/test/java/com/atf/shop/ui/ShopPurchaseUiIT.java); [Jupiter lifecycle](atf-junit/src/main/java/com/atf/junit/UiTestExtension.java).
 
 </details>
+
+<details>
+<summary><strong>Reading routes</strong></summary>
+
+The [documentation map](docs/README.md) routes each question to one owner.
+
+| Your next question | Reading route |
+|---|---|
+| How is ATF composed? | [Module ownership](#module-ownership) and [architecture](docs/architecture/Architecture.md) |
+| Which checks should run? | [Testing strategy](docs/testing/README.md) and [configuration](docs/architecture/Configuration.md) |
+| Why trust an outcome? | [Reporting contract](docs/Reporting.md) and [original artifacts](artifacts/README.md) |
+| How should a change be reviewed? | [Best practices](docs/architecture/BestPractices.md) and [governance](docs/governance/Governance.md) |
+
+</details>
+
+The [testing strategy](docs/testing/README.md) explains the checks and their limits.
 
 <a id="technology-stack"></a>
 
