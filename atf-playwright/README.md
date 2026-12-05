@@ -5,17 +5,17 @@ Furnizorul deține resursele Playwright, Chromium, context și pagină. Tipurile
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    UI["Contract UI"] -->|se leagă de| Provider["PlaywrightProvider"]
-    Provider -->|apelează| SDK["SDK Playwright"]
-    SDK -->|controlează| Browser["Chromium desktop"]
+    Action["Click sau scriere"] -->|localizează| Match["Prima potrivire CSS"]
+    Match -->|verifică| Ready["Pregătire prin SDK"]
+    Ready -->|execută în| Browser["Chromium"]
 ```
 
 <details>
 <summary><strong>Legendă — responsabilitate și dovezi</strong></summary>
 
-- Săgețile urmăresc achiziția prin furnizor și SDK până la Chromium desktop pregătit.
-- Furnizorul deține runtime-ul, browser-ul, contextul, pagina și eliberarea lor.
-- Operațiile SDK nu decid dacă o așteptare business a trecut.
+- Playwright folosește prima potrivire CSS. SDK-ul așteaptă condițiile cerute de click sau de completarea câmpului.
+- Adaptorul pregătește și eliberează runtime-ul, browserul, contextul și pagina.
+- După acțiune, scenariul așteaptă starea aplicației și face comparația.
 
 </details>
 
@@ -30,13 +30,15 @@ flowchart LR
 
 ## Comportamentul adaptorului UI
 
-Scenariile folosesc [catalogul comun de interacțiuni](../atf-ui/README.md#ui-interactions). Adaptorul de mai jos execută acțiunile în browser.
+Pornește din [catalogul comun](../atf-ui/README.md#ui-interactions). Urmărește [căutarea unui produs](../atf-ui/README.md#ui-catalog-example) pentru click și verificarea rezultatului sau [selecția nativă](../atf-ui/README.md#ui-select-example) pentru alegerea după etichetă.
 
 | Operație | Comportament în browser |
 |---|---|
 | Navigare | Așteaptă `DOMContentLoaded`. Folosește o observație DOM ca să verifici când aplicația este pregătită. |
 | Click și scriere | Playwright așteaptă ca prima potrivire CSS să permită acțiunea cerută. |
 | Citire și selecție | Citirea textului așteaptă vizibilitatea. Selecția folosește eticheta opțiunii. O observație DOM poate indica lipsa primei potriviri. |
+
+Când acțiunea a reușit, dar interfața încă se actualizează, așteaptă o observație de stare. Pentru identificare ambiguă, verifică numărul de potriviri și restrânge selectorul.
 
 [Implementarea adaptorului](src/main/java/com/atf/playwright/PlaywrightEngine.java).
 

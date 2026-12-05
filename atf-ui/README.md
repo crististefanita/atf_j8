@@ -7,16 +7,17 @@ Contractul motorului și acțiunile auditate întorc observații. Comparațiile 
 flowchart LR
     Page["Obiect de pagină"] -->|apelează| Actions["UiActions"]
     Actions -->|delegă| Engine["Contract UI"]
-    Engine -->|folosește| Playwright["Playwright"]
-    Engine -->|folosește| Selenium["Selenium"]
+    Engine -->|implementat de| Playwright["Playwright"]
+    Engine -->|implementat de| Selenium["Selenium"]
+    Actions -->|compară| Result["Așteptat și observat"]
 ```
 
 <details>
 <summary><strong>Legendă — responsabilitate și dovezi</strong></summary>
 
-- Obiectul de pagină exprimă intenția prin operații comune și selectori CSS.
-- Configurația selectează un singur adaptor pentru rulare.
-- Adaptorul execută acțiunea. Comparația decide dacă rezultatul este cel așteptat.
+- Obiectul de pagină folosește operații comune și selectori CSS.
+- Configurația selectează un singur adaptor pentru rulare. Săgețile spre motoare indică implementările disponibile.
+- Ramura de comparație verifică valoarea observată față de așteptarea scenariului.
 
 </details>
 
@@ -53,16 +54,35 @@ Folosește `UiActions` în obiectele de pagină. Alege motorul la pornire și p�
 
 Disponibilitatea browserului, capturile de ecran și închiderea resurselor țin de ciclul de viață al rulării. Pentru trafic, consultă [contractul API](../atf-api/README.md).
 
-### Exemplu de căutare în catalog
+<a id="ui-catalog-example"></a>
 
-Exemplul primește un `ui` pregătit și un selector `productCss` pentru produsul așteptat. Căutarea apasă butonul o singură dată. Așteptarea repetă citirea rezultatului.
+### Caută și verifică numele produsului
+
+Primești `ui` pregătit, URI-ul catalogului, ID-ul produsului și numele așteptat din datele scenariului. Selectorul identifică produsul după ID. Comparația citește separat numele afișat.
 
 ```java
+var resultCss = "a[data-test='product-" + productId + "'] [data-test='product-name']";
 ui.open(catalogUri);
-ui.fill("Enter product name", "input#search-query", productName);
+ui.fill("Enter product name", "input#search-query", expectedName);
 ui.click("Submit product search", "button[data-test='search-submit']");
-ui.await("Product result appears", productCss,
-        () -> ui.observe(productCss), ElementState::visible);
+ui.await("Product result is ready", resultCss,
+        () -> ui.observe(resultCss), state -> state.count() == 1 && state.visible());
+ui.expectText("Check product name", resultCss, expectedName);
+```
+
+Așteptarea cere o singură potrivire vizibilă și repetă doar citirea. Exemplul verifică numele cardului vizibil. Dacă verifici filtrul, urmărește semnalul de actualizare al aplicației și verifică lista rezultată.
+
+<a id="ui-select-example"></a>
+
+### Alege o opțiune dintr-un control nativ
+
+Pe formularul de înregistrare, `countryLabel` este eticheta vizibilă a țării. Alege opțiunea o dată și verifică textul selectat.
+
+```java
+var countryCss = "select#country";
+ui.select("Select registration country", countryCss, countryLabel);
+ui.await("Country option is selected", countryCss,
+        () -> ui.observe(countryCss), state -> countryLabel.equals(state.selectedText()));
 ```
 
 Pentru diferențele de execuție, vezi [Playwright](../atf-playwright/README.md#ui-provider-behavior) și [Selenium](../atf-selenium/README.md#ui-provider-behavior).
