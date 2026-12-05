@@ -217,3 +217,53 @@ testChanges:
 ```
 
 </details>
+
+<a id="langgraph-pilot-evidence"></a>
+
+<details>
+<summary><strong>LangGraph pilot and native approval</strong></summary>
+
+- The [RAG guide](../RAG.md) shows how to run the optional pilot.
+- The native receipts bind each approved change to the original refusal and repair on its exact Git base.
+- Open the pilot manifest at `pilot/2f0b057d8ece6809ab230c65da408bca5c7c5c1106e0587e17fe0f4ed9c640aa/manifest.json` in the same external archive. It binds the native receipts to the restarted runs and their file hashes.
+- The replay evidence covers a native pass, a native refusal and refusal of changed evidence before verification.
+
+```yaml
+testChanges:
+  - id: F-083-EN
+    status: VERIFIED
+    evidenceSha256: e8efb75a826185ad2c005bcb82a216240b8ee13cd8e25ca47c6964515d00cb40
+    base: 6a63bc91de2cbb8ad2afbc7fdde8e3affb184d6d
+    expires: 2027-01-03
+    reason: Bind the local LangGraph pilot, dependency lock, native adapter and replay tests to the protected scope.
+    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.governance.ProjectGovernanceTest test'
+    paths:
+      - atf-governance/pom.xml
+      - atf-governance/contracts/test-change-paths.txt
+      - atf-governance/src/main/java/com/atf/governance/DocumentationRules.java
+      - atf-rag/pilot/native-review.mjs
+      - atf-rag/pilot/package-lock.json
+      - atf-rag/pilot/package.json
+      - atf-rag/pilot/pilot.mjs
+      - atf-rag/pilot/pilot.test.mjs
+      - atf-rag/pilot/review-inputs.mjs
+  - id: F-083-RO
+    status: VERIFIED
+    evidenceSha256: bfae7a458342403770b1497692e991048c4a3b1a29e5cb40000868f1f44eeca4
+    base: 2773bed7a9660a6c9233aa48c78d449f9a00d9e2
+    expires: 2027-01-03
+    reason: Bind the local LangGraph pilot, dependency lock, native adapter and replay tests to the protected scope.
+    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.governance.ProjectGovernanceTest test'
+    paths:
+      - atf-governance/pom.xml
+      - atf-governance/contracts/test-change-paths.txt
+      - atf-governance/src/main/java/com/atf/governance/DocumentationRules.java
+      - atf-rag/pilot/native-review.mjs
+      - atf-rag/pilot/package-lock.json
+      - atf-rag/pilot/package.json
+      - atf-rag/pilot/pilot.mjs
+      - atf-rag/pilot/pilot.test.mjs
+      - atf-rag/pilot/review-inputs.mjs
+```
+
+</details>
