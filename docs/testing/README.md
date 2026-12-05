@@ -5,7 +5,7 @@ Verifică un contract la cel mai mic nivel care îi poate observa eșecul. Compo
 aplicația publicată prin Playwright sau Selenium.
 
 ```mermaid
-%%{init: {"theme":"neutral","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     Case["Scenariu Shop"] -->|selectează| Choice{"Motor"}
     Choice -->|pornește| PW["Playwright"]

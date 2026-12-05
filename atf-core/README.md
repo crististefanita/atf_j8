@@ -3,10 +3,11 @@
 Configurare, comparații imuabile și porturi neutre de dovezi. Runtime-ul nu cere browser, runner JUnit sau renderer.
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Settings["Setări"] --> Capture["Capturare unică"]
-    Capture --> Values["Valori tipizate"]
-    Values --> Consumers["Module consumatoare"]
+    Settings["Setări"] -->|intră în| Capture["Capturare unică"]
+    Capture -->|produce| Values["Valori tipizate"]
+    Values -->|configurează| Consumers["Module consumatoare"]
 ```
 
 <details>

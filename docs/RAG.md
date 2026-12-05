@@ -3,13 +3,14 @@
 Regăsirea surselor și guvernanța dovezilor au proprietari separați. atf-rag furnizează citări limitate; atf-governance verifică politica, proveniența, paritatea motoarelor, randarea și retenția. Operatorul deține judecata semantică și publicarea.
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Source["Cod și documentație live"] --> RAG["Citări RAG"]
-    Policy["Politica de guvernanță"] --> Review["Revizie cu citări"]
-    RAG --> Review
-    Proof["Dovezi native și de raport externe"] --> Review
-    Review --> Decision["Decizia operatorului"]
-    Decision --> HTML["Catalogul Extent acceptat"]
+    Source["Cod și documentație live"] -->|fundamentează| RAG["Citări RAG"]
+    Policy["Politica de guvernanță"] -->|ghidează| Review["Revizie cu citări"]
+    RAG -->|susține| Review
+    Proof["Dovezi externe"] -->|confirmă| Review
+    Review -->|informează| Decision["Decizia operatorului"]
+    Decision -->|aprobă| HTML["Catalog Extent"]
 ```
 
 <details>

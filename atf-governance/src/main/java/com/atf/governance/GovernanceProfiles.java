@@ -17,10 +17,6 @@ public final class GovernanceProfiles {
             atf.governance.documentation.links.DocumentationLocalLinks.Profile.references();
     public static final DocumentationParityRules.Profile EDITIONS = new DocumentationParityRules.Profile(true, true, true, true);
     public static final DiagramSupportRules.FlowProfile FLOW = new DiagramSupportRules.FlowProfile(
-            Set.of("flowchart", "graph"), Set.of("LR"), 3, 2, 3, false);
-    public static final Set<String> OVERVIEW_DOCUMENTS = Set.of(
-            "README.md", "docs/architecture/Architecture.md", "docs/testing/README.md");
-    public static final DiagramSupportRules.FlowProfile OVERVIEW_FLOW = new DiagramSupportRules.FlowProfile(
             Set.of("flowchart", "graph"), Set.of("LR"), 3, 2, 3, true);
     public static final DiagramSupportRules.SupportProfile SUPPORT = new DiagramSupportRules.SupportProfile(
             Pattern.compile("(?iu)^(?:Legend|Legend\u0103)(?=\\s|[\u2014\u2013:-]|$)"),

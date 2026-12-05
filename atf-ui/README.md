@@ -3,10 +3,11 @@
 Contractul motorului și acțiunile auditate întorc observații. Comparațiile business dețin valorile așteptate/observate și păstrează respingerea originală.
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Test["Test consumator"] --> Actions["UiActions"]
-    Actions --> Engine["UiEngine"]
-    Actions --> Evidence["Evenimente neutre de audit"]
+    Test["Test consumator"] -->|apelează| Actions["UiActions"]
+    Actions -->|delegă către| Engine["UiEngine"]
+    Actions -->|emite| Evidence["Evenimente de audit"]
 ```
 
 <details>
@@ -29,6 +30,7 @@ flowchart LR
 ## Termenul așteptării
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     Wait["Readiness wait"] -->|shares| Deadline["One deadline"]
     Deadline -->|admits| Ready["Timely result"]

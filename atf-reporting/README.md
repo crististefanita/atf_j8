@@ -7,10 +7,11 @@ Adaptorul trimite acțiunile, valorile așteptate și observate și eșecurile o
 schimbare trebuie să actualizeze atât dovada adaptorului, cât și ghidul artefactului.
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Events["Evenimente neutre"] --> Adapter["Adaptor ATF"]
-    Adapter --> Library["Reporting publicat"]
-    Library --> HTML["Extent autonom"]
+    Events["Evenimente neutre"] -->|alimentează| Adapter["Adaptor ATF"]
+    Adapter -->|apelează| Library["Reporting publicat"]
+    Library -->|generează| HTML["Extent autonom"]
 ```
 
 <details>

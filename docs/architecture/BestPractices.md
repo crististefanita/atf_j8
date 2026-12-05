@@ -37,14 +37,19 @@ spre declarații. O dependență de test a producătorului nu este runner-ul sel
 - Păstrează comenzile și detaliile secundare colapsate implicit. Păstrează vizibile
   scopul, responsabilitatea și diagrama principală.
 
+Aplică regulile diagramelor în fiecare fișier Markdown întreținut. Folosește
+3–8 concepte, etichete de 2–16 caractere pe săgeți și profilul compact de mai jos.
+Păstrează etichetele nodurilor în 24 de caractere, sau 18 în README-ul principal.
+
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Claim["Comportament cerut"] --> Owner["Responsabil live"]
-    Owner --> Proof["Verificare delimitată"]
-    Proof --> Review["Revizia dovezilor"]
-    Review --> Guide["Contract actual"]
-    Review --> Gap["Lipsă activă"]
-    Gap --> Owner
+    Claim["Comportament cerut"] -->|aparține| Owner["Responsabil live"]
+    Owner -->|selectează| Proof["Verificare delimitată"]
+    Proof -->|susține| Review["Revizia dovezilor"]
+    Review -->|confirmă| Guide["Contract actual"]
+    Review -->|înregistrează| Gap["Lipsă activă"]
+    Gap -->|trimite către| Owner
 ```
 
 <details>

@@ -4,10 +4,11 @@ Alege decizia pe care trebuie să o iei. README-ul rădăcină explică proiectu
 această hartă trimite la detalii fără să repete cataloage de module sau tabele de tehnologii.
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Question["Întrebarea cititorului"] --> Design["Arhitectură și configurație"]
-    Question --> Proof["Testare și raportare"]
-    Question --> Change["Guvernanță și redactare"]
+    Question["Întrebarea cititorului"] -->|explorează| Design["Arhitectură și setări"]
+    Question -->|verifică| Proof["Testare și raportare"]
+    Question -->|întreține| Change["Guvernanță și redactare"]
 ```
 
 <details>

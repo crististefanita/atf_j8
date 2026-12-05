@@ -28,7 +28,7 @@ complete devin dovezi Extent prin biblioteca Reporting publicată.
 ## Fluxul dovezilor
 
 ```mermaid
-%%{init: {"theme":"neutral","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     Test["Caz JUnit"] -->|folosește| UI["Contract UI"]
     Test -->|citește| Choice{"Setare motor"}

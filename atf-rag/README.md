@@ -3,10 +3,11 @@
 Biblioteca regăsește fragmente limitate din surse publice. Nu are dependențe de producție către guvernanță, codul aplicației, SDK-uri de browser sau raportare.
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Files["Sursele publice ale proiectului"] --> Scope["Inventarul limitat al surselor"]
-    Scope --> Search["Relevanță lexicală"]
-    Search --> Context["Cale · SHA-256 · linii exacte"]
+    Files["Surse publice"] -->|intră în| Scope["Inventar delimitat"]
+    Scope -->|limitează| Search["Relevanță lexicală"]
+    Search -->|returnează| Context["Citarea sursei"]
 ```
 
 <details>

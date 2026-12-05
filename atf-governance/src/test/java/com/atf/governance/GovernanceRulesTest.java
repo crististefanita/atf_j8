@@ -67,7 +67,7 @@ public final class GovernanceRulesTest {
             Assertions.assertTrue(findings.stream().anyMatch(row -> row.rule().equals(rule)), rule);
         Assertions.assertTrue(findings.stream().allMatch(row -> !row.hint().isBlank()));
         Files.writeString(root.resolve("source.md"), "# Source");
-        String repaired = "# Testing\n\n```mermaid\nflowchart LR\nA -->|feeds| B -->|records| C\n```\n\n" + legend()
+        String repaired = "# Testing\n\n```mermaid\n" + DocumentationRules.COMPACT_FLOW + "\nflowchart LR\nA -->|feeds| B -->|records| C\n```\n\n" + legend()
                 + "\n<details>\n<summary>References</summary>\n\n[Source](source.md)\n\n</details>\n\n<details>\n<summary>Commands</summary>\n\nmvn verify\n\n</details>";
         Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", repaired).isEmpty());
     }

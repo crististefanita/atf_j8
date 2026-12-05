@@ -7,7 +7,7 @@ adaptoare consumatoare, astfel încât o pagină nu importă WebDriver sau Playw
 ## Responsabilitatea modulelor
 
 ```mermaid
-%%{init: {"theme":"neutral","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     Shop["Shop"] -->|folosește| UI["Contract UI"]
     Shop -->|verifică| Contracts["Contracte Shop"]
@@ -44,7 +44,7 @@ flowchart LR
 ## Ciclul de viață al selecției și invocării
 
 ```mermaid
-%%{init: {"theme":"neutral","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":6}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     Config["Setări de selecție"] -->|deschide| Session["Raport unic"]
     Session -->|alocă| Browser["Browser alocat"]

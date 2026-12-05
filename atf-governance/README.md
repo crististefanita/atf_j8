@@ -3,13 +3,14 @@
 Acest modul deține politica proiectului, adaptoarele subțiri și testele de guvernanță adnotate. Biblioteca comună fixată deține mecanismele reutilizabile. Comportamentul unei componente rămâne lângă componenta verificată.
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Source["Cod și documentație"] --> Rules["Reguli de guvernanță cu proprietar"]
-    Context["Citări RAG"] --> Rules
-    Proof["Dovezi externe de execuție"] --> Rules
-    Shared["Mecanisme comune fixate"] --> Rules
-    Rules --> Finding["Constatare · proprietar · remediere"]
-    Finding --> Decision["Remediere verificată și revizie"]
+    Source["Cod și documentație"] -->|alimentează| Rules["Reguli proprii"]
+    Context["Citări RAG"] -->|fundamentează| Rules
+    Proof["Dovezi externe"] -->|confirmă| Rules
+    Shared["Mecanisme comune fixate"] -->|susține| Rules
+    Rules -->|emit| Finding["Constatare atribuită"]
+    Finding -->|ghidează| Decision["Remediere verificată"]
 ```
 
 <details>

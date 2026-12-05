@@ -19,9 +19,9 @@ Publicația activă este `atf.api:atf-governance-kit:1.0.0-g12`, cu dependența 
 ## Fluxul de verificare
 
 ```mermaid
-%%{init: {"themeVariables":{"fontSize":"15px"},"themeCSS":".nodeLabel, .nodeLabel p { font-size: 15px !important; line-height: 1.35 !important; } .edgeLabel, .edgeLabel p { font-size: 12px !important; font-weight: 400 !important; line-height: 1.2 !important; } .edgeLabel .labelBkg, .edgeLabel p { background: transparent !important; } .edgeLabel foreignObject { transform: translateY(-18px); overflow: visible; } .node rect { rx: 6px; ry: 6px; }","flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":16,"padding":10,"diagramPadding":16}}}%%
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Policy["Profil local"] -->|configurează| Scan["Governance Kit<br/>reguli comune"]
+    Policy["Profil local"] -->|configurează| Scan["Governance Kit"]
     Input["Inventar explicit"] -->|furnizează| Scan
     Scan -->|explică| Finding["Constatări + hint-uri"]
     Finding -->|informează| Wrapper["Wrapper JUnit local"]

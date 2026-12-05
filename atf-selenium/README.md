@@ -3,10 +3,11 @@
 Furnizorul deține ChromeDriver și sesiunea browser-ului. Selenium Manager rezolvă driver-ul când nu este furnizat un executabil explicit.
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    UI["Contract UI"] --> Provider["SeleniumProvider"]
-    Provider --> Driver["ChromeDriver"]
-    Driver --> Browser["Chrome desktop"]
+    UI["Contract UI"] -->|se leagă de| Provider["SeleniumProvider"]
+    Provider -->|apelează| Driver["ChromeDriver"]
+    Driver -->|controlează| Browser["Chrome desktop"]
 ```
 
 <details>

@@ -3,12 +3,13 @@
 Un rezultat răspunde unei întrebări declarate într-o graniță de dovadă. Citește cauza originală, comparațiile și contextul observat înainte să decizi dacă o schimbare este acceptabilă.
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Question["Întrebare de business"] --> Oracle["Așteptare independentă"]
-    Oracle --> Observation["UI / API observat"]
-    Observation --> Verdict["Rezultat nativ"]
-    Verdict --> Review["Dovezi Extent originale"]
-    Review --> Decision["Acceptă · repară · investighează"]
+    Question["Întrebare de business"] -->|orientează| Oracle["Așteptare independentă"]
+    Oracle -->|se compară cu| Observation["UI / API observat"]
+    Observation -->|informează| Verdict["Rezultat nativ"]
+    Verdict -->|trimite la| Review["Dovezi Extent originale"]
+    Review -->|susține| Decision["Decizie de revizie"]
 ```
 
 <details>

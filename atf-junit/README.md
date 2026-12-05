@@ -4,11 +4,12 @@ Extensia Jupiter moștenită pornește un browser nou pentru fiecare invocare,
 publică comparații auditabile și închide un raport al selecției motorului după toate invocările.
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Class["Selecție JUnit pe motor"] --> Setup["Inițializare invocare"]
-    Setup --> Test["Comparații business"]
-    Test --> Cleanup["Eliberare browser"]
-    Cleanup --> Report["Inspecție Extent HTML"]
+    Class["Selecție JUnit pe motor"] -->|pornește| Setup["Inițializare invocare"]
+    Setup -->|rulează| Test["Comparații business"]
+    Test -->|declanșează| Cleanup["Eliberare browser"]
+    Cleanup -->|precedă| Report["Inspecție Extent HTML"]
 ```
 
 <details>

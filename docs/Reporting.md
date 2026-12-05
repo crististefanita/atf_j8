@@ -4,15 +4,15 @@ Consumatorul furnizează observațiile și comparațiile evaluate. Biblioteca
 Reporting publicată deține HTML-ul, stilul, redactarea și interacțiunea.
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Setup["GIVEN inițializare"] --> Mechanics["WHEN acțiune"]
-    Mechanics --> Checkpoint["THEN checkpoint"]
-    Observation["Stare capturată"] --> Comparison["Așteptat / observat"]
-    Comparison --> Checkpoint
-    Checkpoint --> Actions["Tabel Actions colapsat"]
-    Checkpoint --> Assertions["Tabel Assert"]
-    Checkpoint --> Image["PNG cu întregul viewport"]
-    Assertions --> Verdict["RESULT verdict"]
+    Setup["GIVEN inițializare"] -->|pregătește| Mechanics["WHEN acțiune"]
+    Mechanics -->|atinge| Checkpoint["THEN checkpoint"]
+    Observation["Stare capturată"] -->|alimentează| Comparison["Așteptat / observat"]
+    Comparison -->|susține| Checkpoint
+    Checkpoint -->|păstrează| Actions["Acțiuni și captură"]
+    Checkpoint -->|păstrează| Assertions["Tabel Assert"]
+    Assertions -->|determină| Verdict["RESULT verdict"]
 ```
 
 <details>

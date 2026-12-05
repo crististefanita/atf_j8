@@ -19,6 +19,7 @@ să respingă intrarea modificată și să accepte corecția efectivă.
 | DOC-STYLE / DOC-FENCE-LANGUAGE | Markdown semantic portabil | Elimină marcajele locale de prezentare și declară limbajul real al fiecărui exemplu |
 | DOC-DIAGRAM-SIZE | Diagramele de flux explică o relație utilă | Folosește minimum trei noduri și o legendă pentru fiecare diagramă |
 | REPORT-AUDIT / REPORT-NAME | Dovezile Extent rămân trasabile de la evenimentul sursă la HTML-ul păstrat | Păstrează `GIVEN → WHEN → THEN → RESULT`, valorile așteptat/observat și numele explicit `extent-report.html`; repară împreună adaptorul și proba componentei |
+| DOC-DIAGRAM-STYLE / DOC-DIAGRAM-LABEL / DOC-DIAGRAM-EDGE | Fiecare diagramă folosește aceeași așezare compactă | Aplică profilul documentat și folosește concepte concise și un verb pe fiecare relație |
 | DOC-FENCE | Exemplele rămân distincte de markup-ul activ | Închide blocurile de cod; tag-urile literale nu pot ascunde comenzi necolapsate |
 | RETAINED-REVIEW-INTEGRITY | Admiterea păstrată și fiecare fișier legat | Conservă auditul original al documentelor la calea arhivată declarată; nu rescrie hash-uri istorice |
 | DOC-PAIR / DOC-TRANSLATION | Corespondența documentelor EN/RO | Păstrează căile, comenzile și țintele în timp ce traduci explicațiile |
@@ -38,11 +39,12 @@ să respingă intrarea modificată și să accepte corecția efectivă.
 ## Practici revizuite
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Change["Schimbare deținută"] --> Check["Parsare și inspecție"]
-    Check --> Finding["Regulă, sursă, reparație"]
-    Finding --> Probe["Probă de respingere și reparare"]
-    Probe --> Review["Revizie sursă și dovezi"]
+    Change["Schimbare deținută"] -->|declanșează| Check["Parsare și inspecție"]
+    Check -->|identifică| Finding["Regulă, sursă, reparație"]
+    Finding -->|ghidează| Probe["Respingere și remediere"]
+    Probe -->|susține| Review["Revizie sursă și dovezi"]
 ```
 
 <details>

@@ -3,10 +3,11 @@
 Furnizorul deține resursele Playwright, Chromium, context și pagină. Tipurile SDK rămân în spatele UiEngine.
 
 ```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    UI["Contract UI"] --> Provider["PlaywrightProvider"]
-    Provider --> SDK["SDK Playwright"]
-    SDK --> Browser["Chromium desktop"]
+    UI["Contract UI"] -->|se leagă de| Provider["PlaywrightProvider"]
+    Provider -->|apelează| SDK["SDK Playwright"]
+    SDK -->|controlează| Browser["Chromium desktop"]
 ```
 
 <details>
