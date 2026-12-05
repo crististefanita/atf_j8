@@ -52,6 +52,7 @@ public final class ReportRun implements AutoCloseable {
     public RunConfiguration configuration() { return configuration; }
 
     public Path path() { return session.reportPath(); }
+    public String runId() { return path().getParent().getFileName().toString(); }
 
     public ReportCase openCase(String testClass, String testPackage, String title) {
         return openCase(testClass, testPackage, title, "");
@@ -82,7 +83,12 @@ public final class ReportRun implements AutoCloseable {
         if (!violations.isEmpty()) throw new IllegalStateException("Published report contract failed: " + violations
                 + "; Repair hint: compare the source-authored UI inventory with the original HTML. Check phase, step and comparison ownership, then verify the pinned library pair.");
         try {
-            var audit = java.util.Map.of("schemaVersion", 1, "engine", configuration.engine().id(), "viewportWidth", configuration.width(),
+            var digest = java.security.MessageDigest.getInstance("SHA-256");
+            try (var html = new java.security.DigestInputStream(java.nio.file.Files.newInputStream(path()), digest)) {
+                html.transferTo(java.io.OutputStream.nullOutputStream());
+            }
+            var audit = java.util.Map.of("schemaVersion", 2, "engine", configuration.engine().id(), "runId", runId(),
+                    "htmlSha256", java.util.HexFormat.of().formatHex(digest.digest()), "viewportWidth", configuration.width(),
                     "viewportHeight", configuration.height(), "cases", cases.stream().map(ReportCase::audit).toList());
             java.nio.file.Files.writeString(path().resolveSibling("audit.json"), new com.fasterxml.jackson.databind.ObjectMapper().writeValueAsString(audit) + "\n");
             var findings = ReportEvidenceReview.inspect(path(), new com.fasterxml.jackson.databind.ObjectMapper().valueToTree(audit));

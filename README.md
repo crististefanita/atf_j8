@@ -30,22 +30,23 @@ complete devin dovezi Extent prin biblioteca Reporting publicată.
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Test["Caz JUnit"] -->|folosește| UI["Contract UI"]
-    Test -->|citește| Choice{"Setare motor"}
-    Choice -->|alege| PW["Playwright"]
-    Choice -->|alege| SE["Selenium"]
-    PW -->|observă| Proof["Dovezi UI + API"]
-    SE -->|observă| Proof
-    UI -->|compară| Proof
-    Proof -->|publică| Report["Extent HTML"]
+    Runner["JUnit"] -->|rulează| Case["Caz Shop"]
+    Runner -->|selectează| Engine["Motor UI"]
+    Case -->|folosește| Engine
+    Engine -->|observă| State["Stare UI"]
+    Case -->|când e cerut| Api["Dovadă API"]
+    State -->|alimentează| Compare["Comparație"]
+    Api -->|completează| Compare
+    Compare -->|susține| Native["Rezultat nativ"]
+    Compare -->|explică| Extent["Extent HTML"]
 ```
 
 <details>
 <summary><strong>Legendă — responsabilitate și dovezi</strong></summary>
 
-- Săgețile urmăresc scenariul comun prin selecția furnizorului și publicarea dovezilor.
-- Furnizorii dețin mecanica browser-ului; comparațiile consumatorului decid acceptanța business.
-- Un clic observat este o acțiune. O comparație așteptat/observat trecută este un verdict.
+- JUnit pornește motorul Playwright sau Selenium din configurație. Cazul Shop folosește contractul UI comun.
+- Cazul Shop deține valorile așteptate și adaugă dovezi API doar când scenariul le cere.
+- Rezultatul nativ consemnează verdictul. Identificatorul rulării leagă auditul și HTML-ul Extent de aceeași selecție.
 
 </details>
 

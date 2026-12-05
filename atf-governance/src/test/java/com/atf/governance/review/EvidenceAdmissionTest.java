@@ -169,6 +169,26 @@ public final class EvidenceAdmissionTest {
         Assertions.assertEquals("PASS", BundleReview.review(root, root.resolve("bundle"), false).status());
     }
 
+    @Test public void originalHtmlAndCaseOutputMustBelongToTheSameRun() throws Exception {
+        String runId = "playwright-20261205-123456789-1234abcd";
+        String digest = "a".repeat(64);
+        var audit = JsonEvidence.object().put("schemaVersion", 2).put("runId", runId).put("htmlSha256", digest);
+        Assertions.assertTrue(BundleReview.ownsOriginalReport("playwright", digest, audit));
+        Assertions.assertFalse(BundleReview.ownsOriginalReport("playwright", "b".repeat(64), audit));
+        Assertions.assertFalse(BundleReview.ownsOriginalReport("selenium", digest, audit));
+        Assertions.assertFalse(BundleReview.ownsOriginalReport("playwright", digest, audit.deepCopy().put("schemaVersion", 1)));
+
+        String stamp = "ATF_REPORT_RUN " + runId;
+        String testcase = "<testcase><system-out>" + stamp + "</system-out></testcase>";
+        Path nativeXml = write("native-run.xml", "<testsuite>" + testcase + "</testsuite>");
+        Assertions.assertTrue(BundleReview.hasRunStamp(nativeXml, runId));
+        Assertions.assertFalse(BundleReview.hasRunStamp(nativeXml, "playwright-20261205-123456789-fedcba98"));
+        write("native-run.xml", "<testsuite>" + testcase.replace(stamp, stamp + "\n" + stamp) + "</testsuite>");
+        Assertions.assertFalse(BundleReview.hasRunStamp(nativeXml, runId));
+        write("native-run.xml", "<testsuite><testcase/><system-out>" + stamp + "</system-out></testsuite>");
+        Assertions.assertFalse(BundleReview.hasRunStamp(nativeXml, runId));
+    }
+
     private void assertNativeRejection(ObjectNode manifest, String path, String content, String rule, String diagnostic) throws Exception {
         replaceNativeXml(manifest, path, content);
         var rejected = BundleReview.review(root, root.resolve("bundle"), false);

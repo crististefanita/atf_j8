@@ -59,6 +59,8 @@ Un raport Extent original grupează scenariile existente pentru fiecare motor co
 
 Acceptarea curentă cere schema de ciclu de viață `2` și `releaseStatus: RELEASED` pentru fiecare invocare. Chitanțele cu scheme anterioare păstrează doar valoare istorică. Selenium lasă SDK-ul să închidă sesiunea și verifică oprirea serviciului de driver pe care îl deține. Chitanța ciclului de viață măsoară separat eliberarea completă, raportată la plafonul de calificare de 90 de secunde.
 
+Pentru acceptanța curentă, auditul de schemă `2` păstrează identificatorul rulării și amprenta SHA-256 a HTML-ului. Fiecare caz din XML-ul Surefire trebuie să conțină o singură linie `ATF_REPORT_RUN` cu același identificator. Dovezile istorice își păstrează schema originală.
+
 ## Menține afirmațiile actuale
 
 [Catalogul de release](../../artifacts/reports/README.md) deține rapoartele acceptate. Identitățile surselor, XML-ul nativ, măsurătorile ciclului de viață și recipisele reviziei randării rămân externe. Numerele și duratele sunt fapte ale rulării, nu o strategie permanentă: consultă dovezile calificate când investighezi un rezultat.
