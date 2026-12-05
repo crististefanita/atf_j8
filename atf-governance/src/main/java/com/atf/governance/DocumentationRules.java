@@ -67,6 +67,7 @@ public final class DocumentationRules {
                 "line " + link.line() + ": " + link.finding(), link.fix()));
         append(findings, relative, DiagramSupportRules.inspect(document, GovernanceProfiles.FLOW, GovernanceProfiles.SUPPORT));
         append(findings, relative, diagramBudgets(document, relative.equals("README.md") ? 18 : 24));
+        if (relative.equals("README.md")) append(findings, relative, openingFlow(document));
         return List.copyOf(findings);
     }
 
@@ -138,6 +139,29 @@ public final class DocumentationRules {
                         "Name the relationship with a short verb; explain its limits in the legend."));
         }
         return List.copyOf(findings);
+    }
+
+    private static List<MarkdownChecks.Check> openingFlow(MarkdownSource source) {
+        return source.blocks().stream().filter(block -> block.language().equals("mermaid")).findFirst()
+                .filter(block -> {
+                    var graph = MermaidGraph.parse(block.body());
+                    return Set.of("flowchart", "graph").contains(graph.type())
+                            && (graph.nodes().size() > 6 || hasSixStageWalk(graph));
+                }).map(block -> List.of(new MarkdownChecks.Check("DOC-DIAGRAM-OVERVIEW", block.start(),
+                        "Opening flow has more than six nodes or spans six stages",
+                        "Keep one question and at most five left-to-right stages. Combine sibling details in the legend; split a second question into its own diagram.")))
+                .orElseGet(List::of);
+    }
+
+    private static boolean hasSixStageWalk(MermaidGraph graph) {
+        var destinations = graph.nodes();
+        for (int link = 0; link < 5; link++) {
+            var previous = destinations;
+            destinations = graph.edges().stream().filter(edge -> previous.contains(edge.from()))
+                    .map(MermaidGraph.Edge::to).collect(java.util.stream.Collectors.toUnmodifiableSet());
+            if (destinations.isEmpty()) return false;
+        }
+        return true;
     }
 
     private static boolean usesCompactFlow(String body) {

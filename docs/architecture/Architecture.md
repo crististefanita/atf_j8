@@ -11,22 +11,21 @@ Shop apelează contractul UI neutru. Motorul configurat deține browserul, iar J
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Shop["Shop"] -->|folosește| UI["Contract UI"]
-    Shop -->|verifică| Contracts["Contracte Shop"]
-    Shop -.->|la testare| JUnit["Adaptor JUnit"]
-    Shop -.->|la testare| Providers["Furnizori UI"]
-    Providers -->|implementează| UI
-    JUnit -->|publică| Reporting["Raportare"]
-    UI -->|înregistrează| API["Dovezi HTTP"]
-    UI -->|folosește| Core["Core"]
+    Checks["Verificări Shop"] -.->|compun| Shop["Modul Shop"]
+    Checks -.->|selectează| Providers["Adaptoare UI"]
+    Checks -.->|folosesc| Runtime["Adaptor JUnit"]
+    Shop -->|folosește| Port["Contract UI"]
+    Providers -->|implementează| Port
+    Runtime -->|publică prin| Reporting["Reporting"]
+    Port -->|folosește| Api["Dovezi HTTP"]
 ```
 
 <details>
 <summary><strong>Legendă — responsabilitate și direcția dependențelor</strong></summary>
 
-- Săgețile continue merg de la consumator la dependența de compilare; cele punctate arată compoziția în scope test.
-- Furnizorii depind de contractul UI neutru. Core nu depinde de UI sau de un furnizor.
-- Vederea arată compoziția runtime și a aplicației; catalogul rădăcină acoperă și RAG și guvernanța.
+- Săgețile punctate arată compunerea verificărilor. Scenariul alege adaptorul configurat.
+- Săgețile continue arată dependențe de producție. Ambii furnizori implementează același contract UI.
+- Harta urmărește modulele folosite de cazurile Shop. Inventarul descrie și responsabilitățile auxiliare.
 
 </details>
 

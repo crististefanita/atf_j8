@@ -164,3 +164,11 @@ Păstrează câte un rând pentru fiecare operație publică din `UiActions` în
 - Folosește un tabel pentru comparații și responsabilități.
 - Scrie pașii într-o listă.
 - Arată fluxul într-o diagramă orizontală cu legendă.
+
+## Harta de la intrare
+
+Harta principală din README răspunde unei singure întrebări. Folosește maximum șase concepte și cinci etape de la stânga la dreapta.
+
+- Grupează observațiile în diagramă și detaliază sursele în legendă.
+- După diagramă, închide legenda și referințele în secțiuni separate.
+- Mută inventarul detaliat în pagina responsabilă și verifică randarea în lățimea folosită de cititori.

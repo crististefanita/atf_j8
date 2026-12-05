@@ -52,6 +52,12 @@ public final class DocumentationRulesTest {
                 + "<details>\n<summary>References</summary>\n\n[Owner](owner.java)\n\n</details>";
         String valid = "```mermaid\n" + DocumentationRules.COMPACT_FLOW + "\nflowchart LR\nA[\"Input\"] -->|feeds| B[\"Decision\"] -->|records| C[\"Outcome\"]";
         Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", valid + context).isEmpty());
+        String longOpening = valid + "\nC -->|drives| D[\"Browser\"] -->|adds| E[\"Details\"] -->|records| F[\"Report\"]";
+        var opening = DocumentationRules.inspect(root, "README.md", longOpening + context).stream()
+                .filter(finding -> finding.rule().equals("DOC-DIAGRAM-OVERVIEW")).findFirst().orElseThrow();
+        Assertions.assertTrue(opening.hint().contains("five left-to-right stages"));
+        String rebalanced = longOpening.replace(" -->|records| F[\"Report\"]", "\nC -->|records| F[\"Report\"]");
+        Assertions.assertTrue(DocumentationRules.inspect(root, "README.md", rebalanced + context).isEmpty());
         assertFinding(root, valid.replace("Decision", "Decision with an overloaded implementation label") + context, "DOC-DIAGRAM-LABEL");
         assertFinding(root, valid.replace("-->|feeds|", "-->") + context, "DOC-DIAGRAM-EDGE");
         String isolated = "```mermaid\nflowchart LR\nA --> B\n%% B --> C\nC[\"Decorative B --> C\"]";

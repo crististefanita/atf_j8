@@ -16,29 +16,19 @@ complete devin dovezi Extent prin biblioteca Reporting publicată.
 | Runtime | Ciclul JUnit și furnizorul Playwright sau Selenium selectat | Mecanica furnizorului rămâne în spatele contractului UI neutru |
 | Raportare | Un adaptor consumator pentru biblioteca Reporting publicată și un artefact Extent stabil | `GIVEN → WHEN → THEN → RESULT`, cu HTML-ul original inspectat după închidere |
 
-[Harta documentației](docs/README.md) trimite fiecare întrebare la un responsabil.
-
-| Următoarea întrebare | Traseu de lectură |
-|---|---|
-| Cum este compus ATF? | [Responsabilitatea modulelor](#module-ownership) și [arhitectura](docs/architecture/Architecture.md) |
-| Ce verificări trebuie executate? | [Strategia de testare](docs/testing/README.md) și [configurația](docs/architecture/Configuration.md) |
-| De ce putem avea încredere în rezultat? | [Contractul de raportare](docs/Reporting.md) și [artefactele originale](artifacts/README.md) |
-| Cum se revizuiește o schimbare? | [Bune practici](docs/architecture/BestPractices.md) și [guvernanță](docs/governance/Governance.md) |
 
 ## Fluxul dovezilor
+
+Același caz Shop produce un verdict și o explicație în raport.
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     Runner["JUnit"] -->|rulează| Case["Caz Shop"]
-    Runner -->|selectează| Engine["Motor UI"]
-    Case -->|folosește| Engine
-    Engine -->|observă| State["Stare UI"]
-    Case -->|când e cerut| Api["Dovadă API"]
-    State -->|alimentează| Compare["Comparație"]
-    Api -->|completează| Compare
-    Compare -->|susține| Native["Rezultat nativ"]
-    Compare -->|explică| Extent["Extent HTML"]
+    Case -->|colectează| Observed["Observații"]
+    Observed -->|intră în| Check["Comparație"]
+    Check -->|susține| Native["Verdict nativ"]
+    Check -->|explică| Report["Extent HTML"]
 ```
 
 <details>
@@ -56,6 +46,22 @@ flowchart LR
 [Scenariul aplicației](atf-shop/src/test/java/com/atf/shop/ui/ShopPurchaseUiIT.java); [Ciclul Jupiter](atf-junit/src/main/java/com/atf/junit/UiTestExtension.java).
 
 </details>
+
+<details>
+<summary><strong>Trasee în documentație</strong></summary>
+
+[Harta documentației](docs/README.md) trimite fiecare întrebare la un responsabil.
+
+| Următoarea întrebare | Traseu de lectură |
+|---|---|
+| Cum este compus ATF? | [Responsabilitatea modulelor](#module-ownership) și [arhitectura](docs/architecture/Architecture.md) |
+| Ce verificări trebuie executate? | [Strategia de testare](docs/testing/README.md) și [configurația](docs/architecture/Configuration.md) |
+| De ce putem avea încredere în rezultat? | [Contractul de raportare](docs/Reporting.md) și [artefactele originale](artifacts/README.md) |
+| Cum se revizuiește o schimbare? | [Bune practici](docs/architecture/BestPractices.md) și [guvernanță](docs/governance/Governance.md) |
+
+</details>
+
+[Strategia de testare](docs/testing/README.md) explică verificările și limitele lor.
 
 <a id="technology-stack"></a>
 

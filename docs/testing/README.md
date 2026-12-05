@@ -7,12 +7,10 @@ aplicația publicată prin Playwright sau Selenium.
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Case["Scenariu Shop"] -->|rulează cu| Driver["Playwright / Selenium"]
-    Driver -->|acționează| Shop["Practice Shop"]
-    Shop -->|furnizează| Mode{"Mod de verificare"}
-    Mode -->|UI_ONLY| UiFacts["Observații UI"]
-    Mode -->|UI_API| ApiFacts["UI + schimburi browser"]
-    UiFacts -->|compară| Verdict["Verdict observat"]
+    Shop["Caz Shop"] -->|declară| Mode{"Mod"}
+    Mode -->|UI_ONLY| UiFacts["Stare UI"]
+    Mode -->|UI_API| ApiFacts["UI și HTTP"]
+    UiFacts -->|compară| Verdict["Verdict"]
     ApiFacts -->|compară| Verdict
     Verdict -->|publică| Report["Extent HTML"]
 ```
