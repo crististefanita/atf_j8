@@ -1,9 +1,8 @@
 # Feedback activ
 
-Doar lucrări rămase, ordonate P1, P2, P3. Responsabilul și criteriul verificabil
-stabilesc când se elimină rândul. Contractele stabile aparțin
-[guvernanței](../governance/Governance.md). Folosește [registrul schimbărilor de teste](../governance/ATF_Test_Changes_Baseline.md)
-pentru modificările protejate.
+Doar lucrări rămase, ordonate P1, P2, P3. Responsabilul și criteriul verificabil stabilesc când se elimină rândul.
+
+Contractele stabile aparțin [guvernanței](../governance/Governance.md). Folosește [registrul schimbărilor de teste](../governance/ATF_Test_Changes_Baseline.md) pentru modificările protejate.
 
 Trimite verificările reutilizabile prin [contractul bibliotecii](../governance/ATF_Governance_Library.md). [Inventarul de transfer](../../atf-governance/src/test/resources/governance/producer-owned-tests.tsv) consemnează înlocuirile calificate de producător.
 
@@ -19,5 +18,22 @@ Trimite verificările reutilizabile prin [contractul bibliotecii](../governance/
 <summary><strong>Dovezi de închidere pentru responsabilitatea și schimbarea testelor</strong></summary>
 
 - **F-078.** Păstrează XML-ul original al fiecărui caz, auditul cu amprenta HTML și raportul Extent. Folosește aceeași probă pentru refuz și remediere.
+
+</details>
+
+<details>
+<summary><strong>Verificarea API-ului din exemplele UI</strong></summary>
+
+```yaml
+testChanges:
+  - id: UI-API-RO
+    status: ACTIVE
+    base: 76e4429bffebaaeb3f51c452a96fcba0a42d6389
+    expires: 2027-01-03
+    reason: "Compilează exemplele documentate cu API-ul UI curent și respinge apelurile invalide."
+    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.governance.UiCatalogExamplesTest test'
+    paths:
+      - atf-governance/src/test/java/com/atf/governance/UiCatalogExamplesTest.java
+```
 
 </details>

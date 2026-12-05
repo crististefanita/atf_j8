@@ -81,10 +81,9 @@ publicate. Versiunile urmează POM-urile selectate ale proiectului și publicaț
 | Jsoup | 1.23.2 | Inspecția HTML-ului original și contracte de componentă | [POM publicat](lib/atf-reporting-1.0.0-j31.pom) |
 | Mermaid | Markdown | Diagrame de arhitectură și flux al dovezilor | [Practici](docs/architecture/BestPractices.md) |
 
-Runtime-ul Maven instalat depinde de mediu. Java 21 este ținta de compilare a
-proiectului. Jackson este declarat și de atf-api; FreeMarker și Jsoup sunt consumate
-prin perechea Reporting publicată. Setările UI folosesc
-[properties](config/atf.properties); politica de raportare folosește [YAML](config/atf.yaml).
+Runtime-ul Maven instalat depinde de mediu. Java 21 este ținta de compilare a proiectului.
+
+Jackson este declarat și de atf-api; FreeMarker și Jsoup sunt consumate prin perechea Reporting publicată. Setările UI folosesc [properties](config/atf.properties); politica de raportare folosește [YAML](config/atf.yaml).
 
 </details>
 

@@ -1,6 +1,8 @@
 # Contractul scenariilor Practice Shop
 
-Cinci scenarii de cumpărare sunt transferate din [sursa de referință fixată](https://github.com/crististefanita/atf_j1/tree/472f077ff69ee2ae1fe8d457a24f8d1fce9b2441/atf-test-practice-shop). Este un transfer semantic în teste JUnit neutre, nu copierea runner-ului sau serviciilor sale. Verificarea originală de catalog rămâne a șasea metodă.
+Cinci scenarii de cumpărare sunt transferate din [sursa de referință fixată](https://github.com/crististefanita/atf_j1/tree/472f077ff69ee2ae1fe8d457a24f8d1fce9b2441/atf-test-practice-shop). Este un transfer semantic în teste JUnit neutre, nu copierea runner-ului sau serviciilor sale.
+
+Verificarea originală de catalog rămâne a șasea metodă.
 
 | Scenariu de referință | Test local | Politica dovezilor |
 |---|---|---|
@@ -10,7 +12,9 @@ Cinci scenarii de cumpărare sunt transferate din [sursa de referință fixată]
 | ShopNewAccountPurchaseE2eTest | ShopNewAccountUiIT | Înregistrare UI și autentificare în SETUP, cumpărare UI + API |
 | ShopAuthenticatedPurchaseE2eTest | ShopAuthenticatedUiIT | Autentificare cu un cont local existent în SETUP, cumpărare UI + API |
 
-Toate cinci păstrează structura catalogului, filtrele, grila, selecția exactă a produsului, cantitatea, coșul, identitatea, adresa, plata și confirmarea facturii. Controalele randate și câmpurile active însoțesc verificarea valorilor. Prețul capturat înainte de checkout determină independent totalurile prin BigDecimal.
+Toate cinci păstrează structura catalogului, filtrele, grila, selecția exactă a produsului, cantitatea, coșul, identitatea, adresa, plata și confirmarea facturii. Controalele randate și câmpurile active însoțesc verificarea valorilor.
+
+Prețul capturat înainte de checkout determină independent totalurile prin BigDecimal.
 
 | Limită | Concordanță necesară | Control negativ |
 |---|---|---|
@@ -19,14 +23,20 @@ Toate cinci păstrează structura catalogului, filtrele, grila, selecția exact�
 | Plată → comandă | O verificare de plată reușită, o singură confirmare | Fără repetarea automată a mutațiilor |
 | UI → factură API | Exact o factură completă; coș, id, factură și total numeric API | Factură absentă, ambiguă sau valori neconcordante |
 
-Se capturează doar traficul originii API configurate. Delimitările urmăresc începutul cererii, astfel încât un răspuns vechi întârziat nu satisface o operație nouă. Câmpurile JSON private sunt redactate înainte de stocare. Parolele browser-ului, token-urile și antetele brute nu sunt exportate.
+Se capturează doar traficul originii API configurate. Delimitările urmăresc începutul cererii, astfel încât un răspuns vechi întârziat nu satisface o operație nouă.
 
-Demo-ul creează conturi și comenzi sintetice. Nu sunt incluse scenarii de administrare sau editare a facturilor. Porturile de înregistrare și intrările pure sunt controale de componentă; niciun emulator al aplicației nu înlocuiește implementarea publică.
+Câmpurile JSON private sunt redactate înainte de stocare. Parolele browser-ului, token-urile și antetele brute nu sunt exportate.
+
+Demo-ul creează conturi și comenzi sintetice. Nu sunt incluse scenarii de administrare sau editare a facturilor.
+
+Porturile de înregistrare și intrările pure sunt controale de componentă; niciun emulator al aplicației nu înlocuiește implementarea publică.
 
 <details>
 <summary><strong>Pregătirea unică a contului existent</strong></summary>
 
-Comanda explicită creează un cont sintetic în demo când lipsește fișierul local ignorat. Nu afișează credentialele și nu repetă automat înregistrarea. Păstrează fișierul local pentru rulările următoare; ordinea testelor nu trebuie să creeze dependențe între ele.
+Comanda explicită creează un cont sintetic în demo când lipsește fișierul local ignorat. Nu afișează credentialele și nu repetă automat înregistrarea.
+
+Păstrează fișierul local pentru rulările următoare; ordinea testelor nu trebuie să creeze dependențe între ele.
 
 - Înaintea unei selecții complete, verifică stocul produsului configurat în demo-ul public.
 - Folosește același produs pe ambele motoare și păstrează dovezile dacă fixture-ul este indisponibil.
@@ -42,6 +52,10 @@ Setările aplicației sunt [relative la proiect](../config/practice-shop.propert
 
 [Etapele și controalele](../atf-shop/README.md), [sursele comune de test](../atf-shop/src/test/java/com/atf/shop/ui) și [strategia de testare](testing/README.md) oferă rutele de implementare.
 
-Demo-ul public își poate reseta datele și invalida contul local. Rulează pregătirea explicită imediat înaintea fiecărei calificări; verifică autentificarea, păstrează un fișier expirat în diagnosticul din afara proiectului și pregătește unul nou doar explicit. Testele nu recreează contul în tăcere și nu repetă mutațiile.
+Demo-ul public își poate reseta datele și invalida contul local.
+
+Rulează pregătirea explicită înainte de calificare. Verifică autentificarea și păstrează fișierul expirat în afara proiectului înainte să creezi un înlocuitor.
+
+Testele nu recreează contul în tăcere și nu repetă mutațiile.
 
 Dacă înregistrarea sau autentificarea nu ajunge în starea UI cerută, raportul păstrează răspunsul original al browser-ului și observația UI în contextul eșecului. Cauza UI inițială rămâne principală; nicio autentificare repetată nu reconstruiește dovezile.

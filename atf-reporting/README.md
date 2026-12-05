@@ -1,6 +1,8 @@
 # Adaptor de raportare
 
-Adaptorul trimite acțiunile, valorile așteptate și observate și eșecurile originale către API-ul Reporting publicat. Producătorul întreține motorul de randare Extent, stilurile și interacțiunile. Consumatorul păstrează fiecare raport original ca `extent-report.html` și verifică dacă dovezile transmise apar în raport. [Publicația Reporting](../lib/README.md)
+Adaptorul trimite acțiunile, valorile așteptate și observate și eșecurile originale către API-ul Reporting publicat. Producătorul întreține motorul de randare Extent, stilurile și interacțiunile.
+
+Consumatorul păstrează fiecare raport original ca `extent-report.html` și verifică dacă dovezile transmise apar în raport. [Publicația Reporting](../lib/README.md)
 
 `ReportRun.REPORT_FILE_NAME` este sursa de adevăr a consumatorului pentru nume;
 `config/atf.yaml` consemnează aceeași valoare ca un contract extern revizuibil. Orice
@@ -52,4 +54,6 @@ Vezi [Testare](../docs/testing/README.md) pentru selecția browser-ului, iniția
 
 </details>
 
-Grupul Maven local este com.atf; coordonata renderer-ului partajat este atf.api:atf-reporting. Numele asemănătoare nu înseamnă cod copiat. Acțiunile înregistrează încheierea; validatorii decid acceptanța business. Testele de componentă inspectează HTML-ul original și resping etichetele lipsă, dovezile așteptat/observat alterate sau numele generic al raportului.
+Grupul Maven local este com.atf; coordonata renderer-ului partajat este atf.api:atf-reporting. Numele asemănătoare nu înseamnă cod copiat.
+
+Acțiunile înregistrează încheierea; validatorii decid acceptanța business. Testele de componentă inspectează HTML-ul original și resping etichetele lipsă, dovezile așteptat/observat alterate sau numele generic al raportului.

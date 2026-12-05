@@ -10,8 +10,8 @@ Este o publicație J0 nouă a bibliotecii utilizate de J1; ATF păstrează perec
 | [Proveniență](library-provenance.json) | Coordonate, SHA-256 și dovezile originale ale pachetului producător |
 
 Faza validate a rădăcinii pregătește perechea în target/published-reporting. Un depozit local al proiectului rezolvă publicația fără a înlocui un JAR deja folosit de alt consumator.
-Modulul local com.atf:atf-reporting este adaptorul consumator, nu alt renderer.
-Contractul autonom de raportare nu cere J0 Core sau Test Kit.
+
+Modulul local com.atf:atf-reporting este adaptorul consumator, nu alt renderer. Contractul autonom de raportare nu cere J0 Core sau Test Kit.
 
 Consumatorul păstrează contractul de audit aliniat cu J1 (`GIVEN`/`WHEN`/`THEN`/`RESULT`)
 în adaptorul și testele sale de componentă. Nu copiază surse ale producătorului;

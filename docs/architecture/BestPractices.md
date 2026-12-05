@@ -14,9 +14,9 @@ executabile, [testarea](../testing/README.md) deține selecția și [raportarea]
 | Ce instrumente folosește? | O trimitere clară către tehnologii | Tabel colapsat cu legături spre declarații |
 | Cum verific o schimbare? | Dovada necesară și limitele sale | Strategia de testare; rețete colapsate |
 
-Rădăcina începe cu Privire de ansamblu. Secțiunea colapsată a tehnologiilor explică
-execuția, raportarea și verificarea prin versiuni selectate, roluri scurte și legături
-spre declarații. O dependență de test a producătorului nu este runner-ul selectat al consumatorului.
+Rădăcina începe cu Privire de ansamblu. Secțiunea colapsată a tehnologiilor explică execuția, raportarea și verificarea prin versiuni selectate, roluri scurte și legături spre declarații.
+
+O dependență de test a producătorului nu este runner-ul selectat al consumatorului.
 
 ## Diagrame, tabele și flux de lectură
 
@@ -37,8 +37,8 @@ spre declarații. O dependență de test a producătorului nu este runner-ul sel
 - Păstrează comenzile și detaliile secundare colapsate implicit. Păstrează vizibile
   scopul, responsabilitatea și diagrama principală.
 
-Aplică regulile diagramelor în fiecare fișier Markdown întreținut. Folosește
-3–8 concepte, etichete de 2–16 caractere pe săgeți și profilul compact de mai jos.
+Aplică regulile diagramelor în fiecare fișier Markdown întreținut. Folosește 3–8 concepte, etichete de 2–16 caractere pe săgeți și profilul compact de mai jos.
+
 Păstrează etichetele nodurilor în 24 de caractere, sau 18 în README-ul principal.
 
 - Verifică textul randat în coloane late și compacte. Scurtează etichetele sau grupează etapele de execuție când textul devine prea mic.
@@ -85,16 +85,17 @@ flowchart LR
 | Ciclu de viață fidel | Se disting inițializarea, abandonul, corpul și curățarea? | Componentele adaptorului JUnit |
 | Dovezi auditabile | Poate un checkpoint explica împreună așteptat, observat și rezultat? | Adaptorul Reporting și HTML-ul original |
 
-Păstrează testele adnotate în `src/test`; helperele reutilizabile de pagină rămân în
-`src/main` al responsabilului lor. Scrie codul, comentariile și diagnosticele în engleză.
-Valorile localizate ale produsului rămân date de test. Așteptările delimitate observă
-condiția cerută; pauzele fixe și slăbirea așteptărilor nu repară un test instabil.
+Păstrează testele adnotate în `src/test`; helperele reutilizabile de pagină rămân în `src/main` al responsabilului lor. Scrie codul, comentariile și diagnosticele în engleză.
 
-Separă declarațiile consecutive de metode și constructori printr-o linie fizică goală, inclusiv metodele de interfață fără corp. Păstrează documentația și anotările la metoda lor. Liniile doar cu comentarii și liniile goale din comentarii nu înlocuiesc separatorul; regula folosește arborele sintactic, nu potrivirea textului care seamănă cu Java.
+Valorile localizate ale produsului rămân date de test. Așteptările delimitate observă condiția cerută; pauzele fixe și slăbirea așteptărilor nu repară un test instabil.
 
-Alege cel mai mic nivel care poate observa defectul. Un control negativ trebuie
-să respingă defectul vizat prin regulă, sursă și indiciu de corectare, apoi să accepte
-reparația reală. Porturile de înregistrare califică componentele, nu acceptanța aplicației.
+Separă declarațiile consecutive de metode și constructori printr-o linie fizică goală, inclusiv metodele de interfață fără corp. Păstrează documentația și anotările la metoda lor.
+
+Liniile doar cu comentarii și liniile goale din comentarii nu înlocuiesc separatorul; regula folosește arborele sintactic, nu potrivirea textului care seamănă cu Java.
+
+Alege cel mai mic nivel care poate observa defectul. Un control negativ trebuie să respingă defectul vizat prin regulă, sursă și indiciu de corectare, apoi să accepte reparația reală.
+
+Porturile de înregistrare califică componentele, nu acceptanța aplicației.
 
 ## Revizia dovezilor și întreținerea ambelor ediții
 
@@ -128,7 +129,9 @@ protejează limite diferite. Niciunul singur nu certifică întregul proiect.
 
 [Contractul aplicației](../PracticeShop.md) și [procesul RAG](../RAG.md) definesc responsabilitățile concrete.
 
-Pentru rapoarte, măsoară conținutul deschis în fereastra reală și păstrează inventarul sursă. Refuzul trebuie să indice regula exactă, fișierul, responsabilul și comanda de reverificare. Un control negativ trebuie să respingă defectul vizat și să accepte corecția reală; un eșec fără legătură nu este dovadă.
+Pentru rapoarte, măsoară conținutul deschis în fereastra reală și păstrează inventarul sursă. Refuzul trebuie să indice regula exactă, fișierul, responsabilul și comanda de reverificare.
+
+Un control negativ trebuie să respingă defectul vizat și să accepte corecția reală; un eșec fără legătură nu este dovadă.
 
 [Harta documentației](../README.md) trimite fiecare ghid la responsabilul său. Controalele legendelor impun o structură de lectură delimitată; autorii verifică în continuare că fiecare bullet explică diagrama reală și sursa live.
 
@@ -144,8 +147,12 @@ Pentru rapoarte, măsoară conținutul deschis în fereastra reală și păstrea
 
 [Controalele de componentă ale fluxului](../../atf-shop/src/test/java/com/atf/shop/flow/ShopJourneyTest.java) verifică ciclul existent al obiectului fără browser. [Intenția comună de cumpărare](../../atf-shop/src/test/java/com/atf/shop/ui/ShopPurchaseUiIT.java) rămâne scurtă deoarece paginile, etapele și regulile domeniului dețin detaliile.
 
-Păstrează fluxul mutabil al fiecărei invocări privat acelei invocări. Nu repara un eșec schimbând valorile așteptate, înlocuind scenariul pregătit sau repetând o mutație. Mecanica raportului nu decide acceptarea de business.
+Păstrează fluxul mutabil al fiecărei invocări privat acelei invocări. Nu repara un eșec schimbând valorile așteptate, înlocuind scenariul pregătit sau repetând o mutație.
+
+Mecanica raportului nu decide acceptarea de business.
 
 ## Documentează operațiile din UI
 
-Păstrează câte un rând pentru fiecare operație publică din `UiActions` în [catalogul UI](../../atf-ui/README.md#ui-interactions). Notează scopul și păstrează mecanica specifică în README-ul adaptorului. `DOC-UI-OPERATIONS` semnalează metodele lipsă, duplicate sau fără corespondent în cod.
+Păstrează câte un rând pentru fiecare operație publică din `UiActions` în [catalogul UI](../../atf-ui/README.md#ui-interactions). Notează scopul și păstrează mecanica specifică în README-ul adaptorului.
+
+`DOC-UI-OPERATIONS` semnalează metodele lipsă, duplicate sau fără corespondent în cod.

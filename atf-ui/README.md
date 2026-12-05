@@ -85,6 +85,8 @@ ui.await("Country option is selected", countryCss,
         () -> ui.observe(countryCss), state -> countryLabel.equals(state.selectedText()));
 ```
 
+Verificarea de [guvernanță a exemplelor](../atf-governance/src/test/java/com/atf/governance/UiCatalogExamplesTest.java) compilează aceste fragmente cu sursele actuale ale modulului UI. Corectează apelurile aici când se schimbă API-ul.
+
 Pentru diferențele de execuție, vezi [Playwright](../atf-playwright/README.md#ui-provider-behavior) și [Selenium](../atf-selenium/README.md#ui-provider-behavior).
 
 ## Termenul așteptării

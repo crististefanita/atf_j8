@@ -42,10 +42,9 @@ flowchart LR
 | src/test — ui | Aceleași șase metode adnotate ale aplicației pentru oricare motor | Activare explicită; fără surse de teste duplicate pe motor |
 | [Politica de guvernanță](../atf-governance/contracts/shop/evidence-contract.json) | Deținută separat de atf-governance | Fără politici sau teste de guvernanță în execuția Shop |
 
-Dependențele de compoziție JUnit, Playwright și Selenium folosesc scope test.
-Modulul publicat conține cod reutilizabil al aplicației; scenariile adnotate rămân
-surse locale de test. [Contractul scenariilor](../docs/PracticeShop.md) deține
-limita business exactă, pregătirea contului și setările aplicației.
+Dependențele de compoziție JUnit, Playwright și Selenium folosesc scope test. Modulul publicat conține cod reutilizabil al aplicației; scenariile adnotate rămân surse locale de test.
+
+[Contractul scenariilor](../docs/PracticeShop.md) deține limita business exactă, pregătirea contului și setările aplicației.
 
 ### Dovezi de componentă pentru cont și checkout
 
@@ -60,11 +59,13 @@ Probele verifică evenimentele de audit tipizate prin portul UI local. Cazurile 
 
 ## Verificare și citirea rapoartelor
 
-Verificarea implicită execută controalele de componentă ale modulului. Profilul ui
-adaugă cele șase scenarii reale existente ale aplicației. Înregistrarea contului nou
-și autentificarea contului existent au loc în SETUP, înaintea checkpoint-urilor cumpărării.
+Verificarea implicită execută controalele de componentă ale modulului. Profilul ui adaugă cele șase scenarii reale existente ale aplicației.
 
-Pentru modificări de stil, aplică profilul Checkstyle publicat ambelor seturi de surse Java din Shop. Păstrează XML-ul original și confirmă că cititorul comun a verificat inventarul complet. Rulează din nou testele de componentă Shop. [Profilul de calitate și dovezile](../docs/governance/ATF_Governance_Library.md)
+Înregistrarea contului nou și autentificarea contului existent au loc în SETUP, înaintea checkpoint-urilor cumpărării.
+
+Pentru modificări de stil, aplică profilul Checkstyle publicat ambelor seturi de surse Java din Shop. Păstrează XML-ul original și confirmă că cititorul comun a verificat inventarul complet.
+
+Rulează din nou testele de componentă Shop. [Profilul de calitate și dovezile](../docs/governance/ATF_Governance_Library.md)
 
 <details>
 <summary><strong>Controalele responsabilului și selecțiile existente de motoare</strong></summary>

@@ -52,11 +52,17 @@ flowchart LR
 
 ## Granițe și personalizare
 
-[Politica de consum](../../atf-governance/src/main/java/com/atf/governance/ConsumerGovernancePolicy.java) definește graful modulelor și limitele verificate. [Politica dovezilor Shop](../../atf-governance/contracts/shop/evidence-contract.json) stabilește identitățile scenariilor selectate și dovezile pentru ambele motoare. Testele native aplică mecanismele publicate acestor decizii locale.
+[Politica de consum](../../atf-governance/src/main/java/com/atf/governance/ConsumerGovernancePolicy.java) definește graful modulelor și limitele verificate. [Politica dovezilor Shop](../../atf-governance/contracts/shop/evidence-contract.json) stabilește identitățile scenariilor selectate și dovezile pentru ambele motoare.
 
-Producătorul testează rezolvarea adnotărilor Java și comportamentul parserului XML. Adaptorul Shop verifică cele șase metode selectate și marcajul motorului. Admiterea dovezilor cere o singură apariție a `ui.engine` în document, declarată direct în suita originală.
+Testele native aplică mecanismele publicate acestor decizii locale.
 
-Testele native apelează direct regulile comune pentru feedback, denumiri și detectarea codului copiat. Amprentele surselor și artefactelor folosesc același mecanism publicat de inventariere. Deciziile locale stabilesc fișierele aprobate, componența lotului Extent și dovezile necesare fiecărui scenariu Shop.
+Producătorul testează rezolvarea adnotărilor Java și comportamentul parserului XML. Adaptorul Shop verifică cele șase metode selectate și marcajul motorului.
+
+Admiterea dovezilor cere o singură apariție a `ui.engine` în document, declarată direct în suita originală.
+
+Testele native apelează direct regulile comune pentru feedback, denumiri și detectarea codului copiat. Amprentele surselor și artefactelor folosesc același mecanism publicat de inventariere.
+
+Deciziile locale stabilesc fișierele aprobate, componența lotului Extent și dovezile necesare fiecărui scenariu Shop.
 
 | Domeniul feedbackului | Responsabil | Dovadă de închidere |
 |---|---|---|
@@ -67,7 +73,9 @@ Folosește [registrul de feedback al producătorului](https://github.com/cristis
 
 Acceptă o publicație după calificarea producătorului, verificarea binarului încărcat și testele consumatorului. Reverifică politicile locale pe sursa curentă, inclusiv cazul negativ și remedierea lui.
 
-Revizia dovezilor citește fiecare suită nativă o singură dată. Cititorul comun returnează contoarele originale, rezultatele testelor și proprietățile repetate. Adaptorul local cere o singură etichetă a motorului și verifică scenariul nominal față de contractul său de execuție.
+Revizia dovezilor citește fiecare suită nativă o singură dată. Cititorul comun returnează contoarele originale, rezultatele testelor și proprietățile repetate.
+
+Adaptorul local cere o singură etichetă a motorului și verifică scenariul nominal față de contractul său de execuție.
 
 ## Distribuire și portabilitate
 
@@ -95,7 +103,9 @@ Pentru analiza statică, păstrează XML-ul original, versiunea fixată a instru
 - Rulează din nou testele de componentă ale modulului afectat. Păstrează rezultatele lor separat de dovada analizei statice.
 - Analizează constatările din profilul comun Checkstyle pe reguli și module înainte ca o regulă să devină obligatorie. [Profilul de calitate publicat](https://github.com/crististefanita/atf_j0/blob/c3a0986fdf98ea27303ec6061aa634d65503bd33/atf-governance-kit/toolkit/README.md#profiles-and-native-checks)
 
-Cititorul Node publicat opțional verifică independent identitățile Surefire și rezultatele numerice. Admiterea Java verifică apartenența directă la suită, forma exactă a contoarelor și dovada motorului. Consemnează versiunea instrumentului, domeniul și rezultatul verificării. [Contractul instrumentelor](https://github.com/crististefanita/atf_j0/blob/db44704c/atf-governance-kit/toolkit/README.md)
+Cititorul Node publicat opțional verifică independent identitățile Surefire și rezultatele numerice. Admiterea Java verifică apartenența directă la suită, forma exactă a contoarelor și dovada motorului.
+
+Consemnează versiunea instrumentului, domeniul și rezultatul verificării. [Contractul instrumentelor](https://github.com/crististefanita/atf_j0/blob/db44704c/atf-governance-kit/toolkit/README.md)
 
 <details>
 <summary><strong>Comenzi — pregătire Maven</strong></summary>

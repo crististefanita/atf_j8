@@ -37,10 +37,9 @@ flowchart LR
 | [UiTestExtension](src/main/java/com/atf/junit/UiTestExtension.java) | Validare secvențială, durata browser-ului și cauza originală |
 | [JUnitAdapterTest](src/test/java/com/atf/junit/JUnitAdapterTest.java) | Verificări prin launcher-ul Jupiter real, folosind porturi de componentă |
 
-Folosește `@Test` și `@DisplayName` Jupiter în același scenariu neutru.
-Execuția este secvențială. Abandonul consumatorului după inițializare devine SKIP;
-inițializarea browser-ului abandonată rămâne FAIL cu propria cauză. O eroare de
-curățare respinge și invocarea abandonată. Un test dezactivat nu alocă resurse.
+Folosește `@Test` și `@DisplayName` Jupiter în același scenariu neutru. Execuția este secvențială. Abandonul consumatorului după inițializare devine SKIP; inițializarea browser-ului abandonată rămâne FAIL cu propria cauză.
+
+O eroare de curățare respinge și invocarea abandonată. Un test dezactivat nu alocă resurse.
 
 <details>
 <summary><strong>Rulează verificările modulului</strong></summary>
@@ -55,6 +54,10 @@ Vezi [testarea](../docs/testing/README.md) pentru profilul aplicației și dovez
 
 ## Responsabilitatea selecției și costurile măsurate
 
-O selecție nativă folosește un singur JVM secvențial și o singură sesiune de raportare. Depozitul rădăcină Jupiter închide sesiunea după încheierea tuturor claselor; fiecare invocare continuă să deschidă și să elibereze propriul browser. Configurația rămâne imuabilă pe durata selecției.
+O selecție nativă folosește un singur JVM secvențial și o singură sesiune de raportare. Depozitul rădăcină Jupiter închide sesiunea după încheierea tuturor claselor; fiecare invocare continuă să deschidă și să elibereze propriul browser.
 
-Fișierul lifecycle.json alăturat înregistrează costurile monotone ale achiziției, pregătirii, eliberării și publicării raportului. Păstrează diagnosticul în afara catalogului HTML publicat. O operație eșuată își păstrează cauza nativă; o măsurătoare nu o transformă în succes.
+Configurația rămâne imuabilă pe durata selecției.
+
+Fișierul lifecycle.json alăturat înregistrează costurile monotone ale achiziției, pregătirii, eliberării și publicării raportului. Păstrează diagnosticul în afara catalogului HTML publicat.
+
+O operație eșuată își păstrează cauza nativă; o măsurătoare nu o transformă în succes.

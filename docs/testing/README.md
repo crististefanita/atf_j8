@@ -57,15 +57,19 @@ flowchart LR
 | Cumpărare cu un cont nou | UI_API | După înregistrarea explicită, dovezile cumpărării rămân corelate? |
 | Cumpărare cu un cont existent | UI_API | După autentificarea explicită, dovezile cumpărării rămân corelate? |
 
-[Contractul aplicației](../PracticeShop.md) deține pregătirea contului și aserțiunile
-exacte. UI-only nu implică un verdict API. Operațiile de cont din setup sunt
-distincte de checkpoint-urile cumpărării; furnizorii nu repetă mutații pentru a repara dovezile.
+[Contractul aplicației](../PracticeShop.md) deține pregătirea contului și aserțiunile exacte. UI-only nu implică un verdict API.
+
+Operațiile de cont din setup sunt distincte de checkpoint-urile cumpărării; furnizorii nu repetă mutații pentru a repara dovezile.
 
 ## Leagă operațiile UI de dovezi
 
-Matricea atribuie responsabilitatea dovezilor necesare. Componentele cu browsere reale califică mecanica motoarelor prin pagini locale și trafic controlat. Metodele Shop existente verifică integrarea completă a furnizorului și ciclului de viață cu aplicația publicată. [Feedback-ul activ](../feedback/README.md) păstrează verificările rămase.
+Matricea atribuie responsabilitatea dovezilor necesare. Componentele cu browsere reale califică mecanica motoarelor prin pagini locale și trafic controlat.
 
-Fiecare operație expusă prin `UiEngine` are un singur rând de dovezi. Aceeași regulă se aplică lui `await`. Governance Kit semnalează operațiile lipsă sau repetate și linkurile din afara directoarelor de test permise. Verificarea documentației confirmă existența fișierelor indicate.
+Metodele Shop existente verifică integrarea completă a furnizorului și ciclului de viață cu aplicația publicată. [Feedback-ul activ](../feedback/README.md) păstrează verificările rămase.
+
+Fiecare operație expusă prin `UiEngine` are un singur rând de dovezi. Aceeași regulă se aplică lui `await`.
+
+Governance Kit semnalează operațiile lipsă sau repetate și linkurile din afara directoarelor de test permise. Verificarea documentației confirmă existența fișierelor indicate.
 
 | Operație și sursă | Dovadă de componentă | Observație E2E existentă | Responsabil |
 |---|---|---|---|
@@ -78,7 +82,8 @@ Fiecare operație expusă prin `UiEngine` are un singur rând de dovezi. Aceeaș
 <details>
 <summary><strong>Rețetă de execuție — componente locale cu browser, selectate explicit</strong></summary>
 
-Pregătește cache-ul de browser potrivit SDK-ului Playwright și indică-l prin `PLAYWRIGHT_BROWSERS_PATH`. Setează `ATF_CHROME_BINARY` și `ATF_CHROMEDRIVER_BINARY` la executabilele Selenium pregătite și compatibile; comanda transmite aceste variabile ale rețetei prin proprietățile publice ale binarelor.
+- **Playwright.** Setează `PLAYWRIGHT_BROWSERS_PATH` la cache-ul pregătit pentru SDK-ul selectat.
+- **Selenium.** Setează `ATF_CHROME_BINARY` și `ATF_CHROMEDRIVER_BINARY` la executabilele pregătite și compatibile. Rețeta le transmite prin proprietățile publice ale binarelor.
 
 Rulează motoarele separat din rădăcina reactorului pentru ca proprietatea binarului Selenium să nu înlocuiască alegerea cache-ului Playwright. Aceste pagini locale nu navighează la aplicație și nu califică pornirea completă a furnizorului.
 
@@ -103,11 +108,9 @@ mvn -B -ntp -pl atf-playwright '-Dtest=*BrowserComponentIT' test
 | Publicația comună de guvernanță | Dovezi ale producătorului, JAR încărcat, domeniu admis și descoperire nativă păstrată | Politici locale și dovezi istorice; schimbarea POM-ului nu reacceptă o execuție veche |
 | Publicația Reporting | Dovezile producătorului, controalele consumatorului și revizia randării originale | Perechea publicată exactă și valorile auditului scrise în sursă |
 
-Verificarea implicită rulează probe unitare, de componentă, de integrare locală și de guvernanță fără a porni browsere.
-Selectează explicit componentele cu browser local. Profilul ui adaugă cele șase metode
-ale aplicației; nu creează surse de teste separate pentru Selenium și Playwright.
-Rezultatele curente ale framework-ului și execuțiile istorice au locuri distincte în
-[catalogul artefactelor](../../artifacts/README.md).
+Verificarea implicită rulează probe unitare, de componentă, de integrare locală și de guvernanță fără a porni browsere. Selectează explicit componentele cu browser local.
+
+Profilul ui adaugă cele șase metode ale aplicației; nu creează surse de teste separate pentru Selenium și Playwright. Rezultatele curente ale framework-ului și execuțiile istorice au locuri distincte în [catalogul artefactelor](../../artifacts/README.md).
 
 <details>
 <summary><strong>Rețete de execuție — selecția implicită și motoarele existente</strong></summary>
@@ -129,9 +132,9 @@ mvn -B -ntp -pl atf-shop -Pui '-Dtest=*UiIT' '-Dui.engine=playwright' verify
 mvn -B -ntp -pl atf-shop -Pui '-Dtest=*UiIT' '-Dui.engine=selenium' verify
 ```
 
-După mutarea responsabilității resurselor, folosește o construcție curată a modulului
-pentru ca resursele șterse să nu rămână în classpath-ul incremental. Păstrează
-diagnosticele nereușite în afara release-urilor calificate; un hash nou nu reprezintă o execuție nouă.
+După mutarea responsabilității resurselor, rulează o construcție curată a modulului. Astfel, elimini resursele vechi din classpath-ul incremental.
+
+Păstrează diagnosticele nereușite în afara release-urilor calificate. O amprentă nouă tot cere o execuție nativă.
 
 </details>
 

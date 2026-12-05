@@ -1,8 +1,10 @@
 # Arhitectură și ciclu de viață
 
-Core deține setările imuabile și valorile dovezilor. UI deține contractul neutru;
-furnizorul selectat deține toate resursele browser-ului. JUnit și Reporting sunt
-adaptoare consumatoare, astfel încât o pagină nu importă WebDriver sau Playwright.
+Shop apelează contractul UI neutru. Motorul configurat deține browserul, iar JUnit deține invocarea și rezultatul nativ.
+
+[Module](#architecture-modules) · [Ciclul de viață](#architecture-lifecycle) · [Revizia LangGraph](../RAG.md#langgraph-review)
+
+<a id="architecture-modules"></a>
 
 ## Responsabilitatea modulelor
 
@@ -40,6 +42,8 @@ flowchart LR
 - [POM-ul rădăcină](../../pom.xml) declară modulele de la rădăcina proiectului.
 - Fiecare modul își păstrează sursele Java în `src/main/java` și testele în `src/test/java`.
 - Controlul de responsabilitate verifică sursele Java din proiect. Directoarele Maven `target` conțin ieșiri generate. [Controale de responsabilitate](../../atf-governance/src/test/java/com/atf/governance/ProjectGovernanceTest.java)
+
+<a id="architecture-lifecycle"></a>
 
 ## Ciclul de viață al selecției și invocării
 
@@ -89,23 +93,21 @@ Lanțul de audit urmează o singură succesiune vizibilă în raportul generat:
 | THEN | Checkpoint cu așteptat, observat și viewport capturat | Comparația consumatorului |
 | RESULT | PASS, FAIL sau SKIP după teardown | Adaptorul JUnit și Reporting |
 
-Adaptorul respinge un scenariu UI trecut fără comparație auditabilă.
-Cronometrarea fazelor separă captura și publicarea de execuție. Un test eșuat
-nu transformă automat eliberarea reușită a resurselor într-o curățare eșuată.
+## Ce aparține rulării și ce aparține invocării?
 
-Capturile păstrează întregul viewport configurat. Biblioteca încadrează imaginea
-și îi păstrează proporțiile; adaptorul nu decupează pagina și nu copiază renderer-ul.
-Raportul este publicat după închiderea tuturor invocărilor.
+| Domeniu | Responsabil | Regulă |
+|---|---|---|
+| Selecția motorului | Stocul rădăcină Jupiter | Admite execuția secvențială înaintea alocării. Deschide un raport și îl închide după toate invocările, inclusiv când o clasă eșuează |
+| Invocarea testului | Adaptorul JUnit și furnizorul selectat | Fiecare invocare deține browserul propriu, starea mutabilă a scenariului și verdictul propriu |
+| Eliberarea resurselor | Adaptorul JUnit | Păstrează eșecul original. Cronometrarea capturii și a publicării rămâne separată de curățare |
+| Publicarea raportului | Biblioteca Reporting | Păstrează întregul viewport și proporțiile. Reconciliază HTML-ul cu fazele și comparațiile din sursă după închiderea tuturor invocărilor |
+| Acceptanța UI | Comparația consumatorului | Un scenariu UI trecut cere o comparație auditabilă. Scenariile strict UI folosesc observațiile UI proprii |
 
-Callback-urile Jupiter admit execuția secvențială înaintea alocării. Stocul rădăcină
-deține o sesiune de raportare pentru întreaga selecție a motorului și o închide după
-toate invocările, inclusiv când o clasă eșuează. Inspectarea HTML verifică inventarul
-fazelor și comparațiilor din sursă. Fiecare invocare deține un browser nou, starea
-mutabilă a scenariului și verdictul propriu; raportul comun nu le partajează.
-Cardurile UI nu cer dovezi HTTP inventate.
+## Unde stau regulile aplicației?
 
-Ajutoarele de pagină ale aplicației depind doar de modulul UI neutru. Compoziția JUnit și ambii furnizori de browser sunt dependențe de test ale modulului aplicației; fiecare furnizor și adaptorul de raportare își păstrează propriile verificări de componentă.
-
-Etapele Shop compun operațiile aplicației cu [valorile așteptate și regulile API](../../atf-shop-contracts/README.md). Furnizorii observă traficul browserului prin jurnalul neutru. RAG și guvernanța verifică dovezile separat de execuție.
-
-Scenariile de aplicație și probele de compunere aparțin modulului Shop. Probele pentru regulile API și așteptările de comandă sunt lângă implementare, în biblioteca de contracte. Politica executabilă a dovezilor aparține [guvernanței](../../atf-governance/contracts/shop/evidence-contract.json).
+| Responsabilitate | Sursă |
+|---|---|
+| Pagini și acțiuni de browser | [Shop](../../atf-shop/README.md) apelează [contractul UI neutru](../../atf-ui/README.md#ui-interactions) |
+| Așteptări de business și verificări API | [Contractele Shop](../../atf-shop-contracts/README.md) |
+| Compoziția testelor | Shop compune JUnit și ambii furnizori de browser în domeniul testelor. Fiecare adaptor deține verificările sale de componentă |
+| Admiterea dovezilor | [Politica Shop](../../atf-governance/contracts/shop/evidence-contract.json) stabilește cerințele. [Revizia RAG](../RAG.md#langgraph-review) pornește de la un rezultat existent |

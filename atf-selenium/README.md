@@ -64,6 +64,10 @@ Vezi [Testare](../docs/testing/README.md) pentru selecția browser-ului, iniția
 </details>
 
 
-Jurnalul performance și comenzile CDP generice citesc traficul sesiunii Chrome. Nu se folosesc clase CDP generate pentru o versiune fixă și nu se repetă cereri. Duratele provin din timestamp-urile CDP. [Contractul API](../atf-api/README.md) păstrează aceeași semantică precum Playwright.
+Jurnalul performance și comenzile CDP generice citesc traficul sesiunii Chrome. Nu se folosesc clase CDP generate pentru o versiune fixă și nu se repetă cereri.
 
-Bufferul pasiv Network este limitat și păstrat în afara renderer-ului pentru a supraviețui navigării. Dovada rămâne răspunsul original al browser-ului; autentificarea nu este repetată pentru a reconstrui un corp pierdut. [Contractul CDP](https://chromedevtools.github.io/devtools-protocol/tot/Network/#method-enable) explică această conservare.
+Duratele provin din timestamp-urile CDP. [Contractul API](../atf-api/README.md) păstrează aceeași semantică precum Playwright.
+
+Bufferul pasiv Network este limitat și păstrat în afara renderer-ului pentru a supraviețui navigării. Dovada rămâne răspunsul original al browser-ului; autentificarea nu este repetată pentru a reconstrui un corp pierdut.
+
+[Contractul CDP](https://chromedevtools.github.io/devtools-protocol/tot/Network/#method-enable) explică această conservare.

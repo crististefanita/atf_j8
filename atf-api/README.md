@@ -12,7 +12,9 @@ Ambii furnizori completează același schimb neutru. Un răspuns întârziat al 
 
 Doar jurnalul emitent poate finaliza tokenul unei cereri. Finalizarea are loc o singură dată, inclusiv după eliminarea schimbului sau a diagnosticului din istoricul limitat.
 
-Bugetul HTTPS începe înainte de expediere și acoperă întregul corp al răspunsului. La expirare, clientul solicită anularea transportului, iar rezultatul POST-ului poate rămâne incert. Clientul nu urmează redirecționările și nu repetă operația. POST-ul de pregătire rămâne separat de dovezile din browser.
+Bugetul HTTPS începe înainte de expediere și acoperă întregul corp al răspunsului. La expirare, clientul solicită anularea transportului, iar rezultatul POST-ului poate rămâne incert.
+
+Clientul nu urmează redirecționările și nu repetă operația. POST-ul de pregătire rămâne separat de dovezile din browser.
 
 [Verificările de componentă HTTPS](src/test/java/com/atf/api/ApiClientTest.java) folosesc o conexiune TLS locală pentru a verifica un corp blocat, limita de octeți și recepția unui singur POST.
 

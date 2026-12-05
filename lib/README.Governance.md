@@ -41,7 +41,9 @@ Source seal: 14ff9800322a60dce9584bda6e98e3091ae5ccde25be79379cba255e21e71741
 
 Un root greșit, un inventar obligatoriu gol sau un ID obligatoriu neexecutat trebuie să oprească verificarea. O constatare păstrează codul regulii, calea, linia, observația, cerința și remedierea.
 
-Testele producătorului acoperă algoritmii reutilizabili. Testele locale folosesc regulile comune și păstrează probele pentru politica proiectului și integrare. O regulă specifică se adaugă explicit; nu înlocuiește lista obligatorie de reguli comune.
+Testele producătorului acoperă algoritmii reutilizabili. Testele locale folosesc regulile comune și păstrează probele pentru politica proiectului și integrare.
+
+O regulă specifică se adaugă explicit; nu înlocuiește lista obligatorie de reguli comune.
 
 ## Mentenanță
 

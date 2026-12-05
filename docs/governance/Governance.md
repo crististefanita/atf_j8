@@ -75,7 +75,9 @@ flowchart LR
 
 ## Responsabilitatea sursei și a artefactului
 
-Regulile pentru surse împart un singur JavaSourceContext admis în controlul nativ al inventarului. Profilul declară granițele proiectului; numele de compatibilitate apelează algoritmii comuni. Schimbarea namespace-ului nu poate ascunde motoare de guvernanță copiate.
+Regulile pentru surse împart un singur JavaSourceContext admis în controlul nativ al inventarului. Profilul declară granițele proiectului; numele de compatibilitate apelează algoritmii comuni.
+
+Schimbarea namespace-ului nu poate ascunde motoare de guvernanță copiate.
 
 | Control | Limită executabilă | Reparație |
 |---|---|---|
@@ -89,28 +91,28 @@ Regulile pentru surse împart un singur JavaSourceContext admis în controlul na
 | DOC-SUMMARY / DOC-COMMENT | Marcajele vizibile și echilibrate furnizează etichetele secțiunilor | Închide comentariile și etichetează fiecare detaliu colapsat |
 | DOC-TABLE-SHAPE | Antetul, separatorul și corpul au coloane corespondente | Repară rândul; păstrează barele escape și din cod inline |
 
-[Bunele practici](../architecture/BestPractices.md) dețin standardul concis de redactare pentru
-documentație și teste. Controlul tehnologiilor citește Markdown operativ: comentariile,
-exemplele în blocuri de cod și secțiunile fără legătură nu pot furniza un rând lipsă.
+[Bunele practici](../architecture/BestPractices.md) dețin standardul concis de redactare pentru documentație și teste. Controlul tehnologiilor citește Markdown operativ: comentariile, exemplele în blocuri de cod și secțiunile fără legătură nu pot furniza un rând lipsă.
+
 Rolurile trimit spre declarații selectate, inclusiv dependențele pentru configurare și verificarea HTML.
 
-Fiecare diagramă menținută cere propria legendă și secțiune de referințe la sursă,
-inclusiv în README-urile modulelor. Comentariile Mermaid și etichetele între
-ghilimele nu furnizează relații; muchiile repetate sau nodurile izolate nu umflă fluxul.
+Fiecare diagramă menținută cere propria legendă și secțiune de referințe la sursă, inclusiv în README-urile modulelor. Comentariile Mermaid și etichetele între ghilimele nu furnizează relații; muchiile repetate sau nodurile izolate nu umflă fluxul.
+
 Wrapper-ele Maven și prompturile shell respectă aceeași cerință a rețetelor colapsate.
 
-Testul local al granițelor sursei verifică fișierul, linia și remedierea raportate pentru lipsa unei linii goale. Suita fixată a producătorului acoperă spațiile, comentariile, adnotările și formele declarațiilor Java. Consultă [controalele locale](../../atf-governance/src/test/java/com/atf/governance/ProjectGovernanceTest.java) și [calificarea bibliotecii](ATF_Governance_Library.md).
+Testul local al granițelor sursei verifică fișierul, linia și remedierea raportate pentru lipsa unei linii goale. Suita fixată a producătorului acoperă spațiile, comentariile, adnotările și formele declarațiilor Java.
+
+Consultă [controalele locale](../../atf-governance/src/test/java/com/atf/governance/ProjectGovernanceTest.java) și [calificarea bibliotecii](ATF_Governance_Library.md).
 
 Bugetele declarate de dimensiune păstrează responsabilitățile mici. Java 21 și
 Jupiter rămân baza selectată.
 
-Pachetele generice sunt `com.atf.<owner>`; coordonatele Maven locale folosesc com.atf.
-Identitatea numerotată a checkout-ului rămâne în afara surselor reutilizabile și a
-titlurilor. Versiunile externe și proveniența istorică a publicației rămân intacte.
+Pachetele generice sunt `com.atf.<owner>`; coordonatele Maven locale folosesc com.atf. Identitatea numerotată a checkout-ului rămâne în afara surselor reutilizabile și a titlurilor.
 
-Producătorul deține implementarea renderer-ului și testele sale native.
-Consumatorul deține maparea evenimentelor, ciclul JUnit, testele adaptoarelor și
-acceptanța proprie în browser. Încheierea unei acțiuni nu înlocuiește comparația business.
+Versiunile externe și proveniența istorică a publicației rămân intacte.
+
+Producătorul deține implementarea renderer-ului și testele sale native. Consumatorul deține maparea evenimentelor, ciclul JUnit, testele adaptoarelor și acceptanța proprie în browser.
+
+Încheierea unei acțiuni nu înlocuiește comparația business.
 
 ## Configurație și proveniență
 
@@ -132,23 +134,21 @@ YAML dintr-un modul, baza ieșirii, perechea fizică și locația unică a prove
 | Navigare locală | DOC-ANCHOR | Fișierul Markdown trebuie să declare și fragmentul cerut; site-urile externe nu sunt calificate |
 | Feedback | FEEDBACK-ID / FEEDBACK-PRIORITY / FEEDBACK-OWNER / FEEDBACK-ACTIVE / FEEDBACK-CONTENT | Doar lucrări locale active; fără evaluări, comparații, rânduri închise sau istoric de execuții |
 
-Inventarul leagă POM-urile modulelor selectate, Java/resursele de producție,
-configurația, sursele/resursele testelor selectate și perechea Reporting fizică. Celălalt furnizor și
-implementarea guvernanței rămân în afara domeniului acelei dovezi.
+Inventarul leagă POM-urile modulelor selectate, Java/resursele de producție, configurația, sursele/resursele testelor selectate și perechea Reporting fizică. Celălalt furnizor și implementarea guvernanței rămân în afara domeniului acelei dovezi.
+
 Intrările noi sau eliminate invalidează o chitanță păstrată parțial.
 
-O revizie de metadate poate extinde proveniența doar după dovedirea identității
-octeților față de baza sursă înregistrată. Păstrează HTML/XML originale și descrie
-metoda retrospectivă. Intrările runtime schimbate cer o execuție calificată nouă;
-un hash nou, singur, nu este o reparație.
+O revizie de metadate poate extinde proveniența doar după dovedirea identității octeților față de baza sursă înregistrată. Păstrează HTML/XML originale și descrie metoda retrospectivă.
 
-Indexul de feedback este registrul ToDo-urilor active, nu o evaluare sau arhivă.
-Folosește ID, prioritate P1/P2/P3, responsabil local cu link și criteriu observabil.
-P1 blochează corectitudinea, P2 este important, iar P3 este minor.
-Elimină rândul după acceptanță; nu păstra rânduri CLOSED.
+Intrările runtime schimbate cer o execuție calificată nouă; un hash nou, singur, nu este o reparație.
 
-Notele aparțin dovezilor de revizie citate; cercetarea comparativă rămâne în afara listei active. Practicile
-stabile aparțin acestui ghid. Doar HTML-ul Extent acceptat aparține artefactelor. Păstrează recipisele de execuție și guvernanță într-un director extern explicit de dovezi, în afara feedback-ului.
+Indexul de feedback este registrul ToDo-urilor active, nu o evaluare sau arhivă. Folosește ID, prioritate P1/P2/P3, responsabil local cu link și criteriu observabil.
+
+P1 blochează corectitudinea, P2 este important, iar P3 este minor. Elimină rândul după acceptanță; nu păstra rânduri CLOSED.
+
+Notele aparțin dovezilor de revizie citate; cercetarea comparativă rămâne în afara listei active. Practicile stabile aparțin acestui ghid.
+
+Doar HTML-ul Extent acceptat aparține artefactelor. Păstrează recipisele de execuție și guvernanță într-un director extern explicit de dovezi, în afara feedback-ului.
 
 Politici pure pentru surse: [inventarul de intrări](../../atf-governance/src/main/java/com/atf/governance/evidence/EvidenceInputRules.java)
 și [paritatea edițiilor](../../atf-governance/src/main/java/com/atf/governance/TranslationRules.java).
@@ -159,13 +159,13 @@ completează verificările documentelor, fără a adăuga scenarii în browser.
 
 ## Limitele traducerii și ale verificării limbii
 
-Auditul pereche verifică fiecare cale Markdown menținută, prezența explicațiilor,
-comenzile, limbajele blocurilor și țintele relative. Fișierele runtime comune
-rămân identice. Mutațiile native resping engleza netradusă și comenzile modificate.
+Auditul pereche verifică fiecare cale Markdown menținută, prezența explicațiilor, comenzile, limbajele blocurilor și țintele relative. Fișierele runtime comune rămân identice.
 
-Verificarea caracterelor nu dovedește întregul sens în engleză sau română.
-Revizuiește explicația completă față de codul live, inclusiv diagramele și limitele
-dovezilor. Scannerul sursei verifică și comentariile în engleză în afara literalelor de date.
+Mutațiile native resping engleza netradusă și comenzile modificate.
+
+Verificarea caracterelor nu dovedește întregul sens în engleză sau română. Revizuiește explicația completă față de codul live, inclusiv diagramele și limitele dovezilor.
+
+Scannerul sursei verifică și comentariile în engleză în afara literalelor de date.
 
 <details>
 <summary><strong>Verificări ale responsabilului și auditul efectiv al documentelor pereche</strong></summary>
@@ -193,7 +193,9 @@ Folosește rădăcinile existente ale celor două ediții. Auditul respinge căi
 | RAG-HTML / REPORT-VALUES | Celule originale și responsabilitatea checkpoint-ului | Restaurează dovezile așteptat/observat și PNG-ul sursă |
 | RAG-RETENTION | Un singur lot final release-uri verificate | Verifică noii candidați înaintea curățării; păstrează eșecurile separat |
 
-Dovezile istorice se verifică față de blob-urile Git fixate, fără să fie declarate acceptanță curentă. [Procesul RAG](../RAG.md) cere separat revizie semantică și vizuală. Revizia vizuală deschide detaliile tuturor selectorilor lungi și respinge tăierea orizontală după deschidere.
+Dovezile istorice se verifică față de blob-urile Git fixate, fără să fie declarate acceptanță curentă. [Procesul RAG](../RAG.md) cere separat revizie semantică și vizuală.
+
+Revizia vizuală deschide detaliile tuturor selectorilor lungi și respinge tăierea orizontală după deschidere.
 
 [Verificările explicațiilor diagramelor](../../atf-governance/src/main/java/com/atf/governance/DocumentationRules.java) și [probele de încălcare și remediere](../../atf-governance/src/test/java/com/atf/governance/DocumentationRulesTest.java) resping legendele împrumutate, paragrafele decorative, exemplele ascunse și elementele prea lungi. Constatările indică documentul, regula, remedierea și comanda de reverificare.
 
@@ -212,7 +214,6 @@ trebuie reparat un control sau dovada sa.
 - `GOV-ORIGIN` și `GOV-NATIVE-DISCOVERY` cer JAR-ul real și toate identitățile native anterioare.
 - Bugetele rămân locale: legende de 2–5 puncte, maximum 200 de caractere, proză de 500 de caractere și un singur fork de 128–512 MiB.
 
-Dovezile originale de browser își păstrează octeții capturați și identitățile intrărilor.
-Integritatea istorică nu stabilește acceptarea curentă: intrările executabile schimbate
-cer o execuție nouă calificată. Calificarea componentei comune și auditul perechii
-își păstrează domeniile distincte și nu înlocuiesc dovezile aplicației.
+Dovezile originale de browser își păstrează octeții capturați și identitățile intrărilor. Integritatea istorică nu stabilește acceptarea curentă: intrările executabile schimbate cer o execuție nouă calificată.
+
+Calificarea componentei comune și auditul perechii își păstrează domeniile distincte și nu înlocuiesc dovezile aplicației.

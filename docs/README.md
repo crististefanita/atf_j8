@@ -39,8 +39,9 @@ flowchart LR
 | Scrierea unui document sau test util | [Bune practici](architecture/BestPractices.md) | Structură concisă, responsabilitate și dovadă independentă |
 | Găsirea lucrărilor rămase | [Feedback activ](feedback/README.md) | ToDo-uri locale actuale și criterii verificabile de închidere |
 
-README-urile modulelor dețin punctele de intrare, limitele și verificarea componentelor.
-[Artefactele](../artifacts/README.md) dețin catalogul Extent publicat; dovezile auxiliare de revizie rămân în afara proiectului. Comenzile rămân în secțiuni etichetate și colapsate.
+README-urile modulelor dețin punctele de intrare, limitele și verificarea componentelor. [Artefactele](../artifacts/README.md) dețin catalogul Extent publicat; dovezile auxiliare de revizie rămân în afara proiectului.
+
+Comenzile rămân în secțiuni etichetate și colapsate.
 
 ## Indici pe responsabilități
 
