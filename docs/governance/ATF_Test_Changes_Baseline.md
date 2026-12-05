@@ -2,118 +2,83 @@
 
 ## At a glance
 
-Protected test changes need an exact Git base, an accountable owner and original
-native evidence. The [governance library](ATF_Governance_Library.md) supplies
-Git classification, register validation and receipt checks. The project owns
-[protected paths](../../atf-governance/contracts/test-change-paths.txt) and the
-[JUnit entry point](../../atf-governance/src/test/java/com/atf/governance/ProtectedTestChangesIT.java).
-
-The [governance index](README.md) connects these controls to the GAT reactor
-and Practice Shop. Follow the [local ownership policy](Governance.md) and
-[shared producer controls](https://github.com/crististefanita/atf_j0/blob/main/docs/governance/ATF_Test_Changes_Baseline.md).
+Changes to protected tests need a clear reason, an agreed scope and original test results. This page guides the review and keeps the evidence for completed decisions.
 
 ## What needs review
 
-| Protected scope | Review focus |
-|---|---|
-| Reactor test sources and POMs | Selection, assertions, coverage and fixtures |
-| Shop and contract sources | Business expectations, fixture ownership and checkpoint meaning |
-| JUnit, governance and their contracts | Execution, policy and the audit trail |
-| Browser, Shop, Extent, review and build settings | Execution inputs, evidence and visibility |
+- Test sources and fixtures. Review assertions, selection, coverage and the expectations they encode.
+- Build and runner settings. Review effects on execution, reporting and the evidence retained.
+- For moves, declare both paths and approve removal of the original.
 
-The Shop or module owner explains the change and approves its exact paths.
-The governance owner reviews the native proof before promoting the record.
-Use a full ancestor commit. Git includes committed, staged, unstaged and
-untracked changes. A move requires approval for both paths and permission to
-delete the original.
+The [protected path profile](../../atf-governance/contracts/test-change-paths.txt) defines the local scope. It covers test sources, reactor POMs and execution settings.
 
-## From request to verified control
+## From change to evidence
 
-1. Put the `ACTIVE` control in a dedicated [owner feedback](../feedback/README.md)
-   document and link it from pending work. Give it a unique ID, immutable base,
-   expiry, reason, native selector and exact paths. Declare deletion when needed.
-2. Run the selected native tests in an isolated worktree. Keep original
-   Surefire XML and the scope receipt outside the checkout. Use the same
-   tested source for the refusal and the passing run.
-3. Move the control to this register as `VERIFIED` with its evidence digest.
-   Recheck with the archived receipt. Match the reviewed base, changed paths
-   and tested source. Keep earlier records with their original base and evidence.
-
-A missing, expired or wrong-base control cannot authorize a protected change.
-An undeclared deletion requires approval or restoration. For evidence findings,
-repeat actual native qualification and retain the original reports.
-
-## Run the review
-
-The JUnit gate is an explicit selection. Ordinary component and governance
-runs give their own verdicts. For a test-change review, supply the full Git SHA
-or set `ATF_TEST_CHANGE_BASE_REF` in CI. A checkout without the Git history needed
-for that base fails the selected review.
-
-Before compiling, check the literal base and exact changed paths. Confirm
-the gate selection for the refusal and the declared selection for the pass.
-
-<details>
-<summary><strong>Run the selected JUnit gate and governance checks</strong></summary>
-
-```powershell
-$base = '<full ancestor Git SHA>'
-$archive = '<absolute path to the external evidence directory>'
-$stamp = '<scope stamp printed by the Governance Kit>'
-mvn -B -ntp -pl atf-governance -am -DskipTests install
-
-$gate = 'com.atf.governance.ProtectedTestChangesIT'
-$tests = @(
-    $gate
-    'com.atf.governance.DocumentationRulesTest'
-    'com.atf.governance.GovernanceRulesTest'
-    'com.atf.governance.documentation.TestingDocumentationRulesTest'
-)
-mvn -B -ntp -pl atf-governance "-Dtest=$($tests -join ',')" "-Datf.governance.testChanges.baseRef=$base" "-Datf.governance.testChanges.evidenceDirectory=$archive" "-Datf.governance.testChanges.runStamp=$stamp" test
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    Scope["Scope"] -->|submit| Owner["Approval"]
+    Owner -->|approve| Proof["Evidence"]
+    Proof -->|verify| Record["Register"]
 ```
 
-The [producer command contract](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md)
-defines scope preparation and receipt recording.
+<details>
+<summary><strong>Legend — roles and evidence</strong></summary>
 
-The first command prepares the local reactor dependencies. For the refusal,
-withhold the `ACTIVE` entry in the isolated worktree and set `$tests = @($gate)`
-before running the second command. The original gate XML
-must report `TEST-CHANGE-REQUIRED` with the actual protected path and base.
-
-Restore the entry and retain the original XML for every selected class in the
-passing run. The selection covers the changed testing-documentation rules
-and their existing native governance checks.
+- **Scope.** Resolve the full Git base and exact protected paths. A `DRAFT` captures the proposal.
+- **Approval.** The module owner explains the change and approves the `ACTIVE` declaration in [feedback](../feedback/README.md). Check its expiry and native selection.
+- **Evidence.** In an isolated worktree, use the same tested source for the expected refusal and repaired pass. Keep the original `TEST-CHANGE-REQUIRED` result with its path and base.
+- **Record.** The governance reviewer checks the native results and the receipt before marking the record `VERIFIED`.
 
 </details>
 
-## Control lifecycle
+<details>
+<summary><strong>References — policy and native entry point</strong></summary>
 
-| State | What it records | Next decision |
-|---|---|---|
-| `DRAFT` | Original review base, exact paths and native selection | Obtain the original refusal and repair evidence |
-| `ACTIVE` | Current approval held by its feedback owner | Review the immutable base and confirm the exact diff |
-| `VERIFIED` | Qualified receipt bound to the reviewed scope | Verify the receipt digest and original runner results |
+- [Project policy](Governance.md)
+- [Native review entry point](../../atf-governance/src/test/java/com/atf/governance/ProtectedTestChangesIT.java)
+- [Shared library register](https://github.com/crististefanita/atf_j0/blob/main/docs/governance/ATF_Test_Changes_Baseline.md)
 
-To qualify a historical scope, restore it in an isolated worktree and obtain explicit owner approval for its `ACTIVE` declaration.
-A later change needs its own base and approval.
-## Verified controls
+</details>
 
-The archived refusal and repaired pass cover each exact Git scope.
+## Run the review
 
-| Control | Tested Git commit | Receipt |
-|---|---|---|
-| F-080-EN-ADMISSION | [4c0909a70349](https://github.com/crististefanita/atf_j8/tree/4c0909a70349572293aaff2449e525b64494fa7f) | `d8ce9b06689b` |
-| F-080-RO-ADMISSION | [08e7db56bbce](https://github.com/crististefanita/atf_j8/tree/08e7db56bbce0578b3cba008c685b580c3d58c0e) | `5858a6b4b9e3` |
-| F-080-EN-OWNERS | [141ff27688d8](https://github.com/crististefanita/atf_j8/tree/141ff27688d877022e0eb8597d6330f3fc94f65b) | `d2ce37f382fc` |
-| F-080-RO-OWNERS | [c5fcf107b529](https://github.com/crististefanita/atf_j8/tree/c5fcf107b5291a272f4d9deb3399e23d159ce9f3) | `171fb88ed3ed` |
-
-Open `receipts/<evidenceSha256>/receipt.properties` in the external evidence archive.
-It identifies `scope.properties` and the original `rejected-*.xml` and `passing-*.xml` reports.
-Use the full digest in the register below. Each tested commit links to
-the source used for both runs.
+Before building, compare the declared paths with the protected diff and confirm the native selection for each run. Retain the original results outside the worktree.
 
 <details>
-<summary><strong>Surefire refusal and repair receipts</strong></summary>
+<summary><strong>Native commands and evidence capture</strong></summary>
+
+- Set the values from the reviewed scope. Read the [producer command contract](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/README.md) to prepare the scope and record the receipt.
+- Temporarily withdraw approval and run the gate for the refusal. Restore approval and run the declared positive selection with the same scope stamp.
+- Retain each original Surefire XML file. Use the complete reviewed base in CI through `ATF_TEST_CHANGE_BASE_REF`.
+
+```powershell
+$base = '<full ancestor Git SHA>'
+$archive = '<path to the external evidence directory>'
+$stamp = '<scope stamp prepared by the Governance Kit>'
+$selection = '<exact positive Surefire selection from the control>'
+
+mvn -B -ntp -pl atf-governance -am -DskipTests install
+mvn -B -ntp -pl atf-governance "-Dtest=$selection" "-Datf.governance.testChanges.baseRef=$base" "-Datf.governance.testChanges.evidenceDirectory=$archive" "-Datf.governance.testChanges.runStamp=$stamp" test
+```
+
+</details>
+
+## Verified controls
+
+Each entry records a past review. A new review uses its own Git base and approval, with fresh evidence for the changed scope.
+
+<details>
+<summary><strong>Find the original reports</strong></summary>
+
+- Find the control by ID and open `receipts/<evidenceSha256>/receipt.properties` in the external archive.
+- `scope.properties` identifies the Git scope and tested source.
+- Compare the original `rejected-*.xml` and `passing-*.xml` reports listed in the manifest.
+
+</details>
+
+<details>
+<summary><strong>Evidence admission and rule ownership</strong></summary>
 
 ```yaml
 testChanges:
@@ -185,11 +150,8 @@ testChanges:
 
 </details>
 
-The two editions share this register. Each control identifies the exact base
-and external receipt of its own edition.
-
 <details>
-<summary><strong>Qualified native evidence from initial adoption</strong></summary>
+<summary><strong>Initial adoption of the shared gate</strong></summary>
 
 ```yaml
 testChanges:
