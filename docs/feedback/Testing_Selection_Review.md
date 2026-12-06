@@ -1,5 +1,6 @@
 # Native selection and early admission
 
+The [UI operation matrix](../testing/ATF_TestingGuide.md#ui-operation-proof) owns the proof check. A missing component link identifies its row and repair. [Verified control](../governance/ATF_Test_Changes_Baseline.md#ui-operation-proof-review).
 
 <details>
 <summary><strong>Native selection and early admission</strong></summary>

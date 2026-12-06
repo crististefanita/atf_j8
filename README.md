@@ -8,6 +8,8 @@ Each invocation owns its browser. Explicit comparisons and complete viewport
 captures become Extent evidence through the published Reporting library.
 
 
+The [documentation map](docs/README.md) routes each question to one owner.
+
 ## At a glance
 
 | Perspective | What ATF owns | Proof boundary |
@@ -49,8 +51,6 @@ flowchart LR
 
 <details>
 <summary><strong>Reading routes</strong></summary>
-
-The [documentation map](docs/README.md) routes each question to one owner.
 
 | Your next question | Reading route |
 |---|---|

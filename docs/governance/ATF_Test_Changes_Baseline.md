@@ -383,3 +383,34 @@ testChanges:
 ```
 
 </details>
+
+<a id="ui-operation-proof-review"></a>
+
+<details>
+<summary><strong>Verified UI operation proof</strong></summary>
+
+```yaml
+testChanges:
+  - id: DOC-UI-PROOF-EN
+    status: VERIFIED
+    evidenceSha256: 1cd6a98d04dc96a10525c40f3d2cf8960e8af947331802de33f55c86c8662307
+    base: 071fc310f56612463ab26e64820e2c76b392c7c4
+    expires: 2027-01-03
+    reason: Keep the operation matrix in the detailed guide and report a missing component evidence link at its row.
+    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.governance.documentation.TestingDocumentationRulesTest test'
+    paths:
+      - atf-governance/src/main/java/com/atf/governance/documentation/TestingDocumentationRules.java
+      - atf-governance/src/test/java/com/atf/governance/documentation/TestingDocumentationRulesTest.java
+  - id: DOC-UI-PROOF-RO
+    status: VERIFIED
+    evidenceSha256: 7347044520703d12bae0c30c3c8e8dbbde756a8cc7fd85ad9555e8506ff32c4b
+    base: b637bd16814056983803936d52147547a6fcd7f0
+    expires: 2027-01-03
+    reason: Keep the operation matrix in the detailed guide and report a missing component evidence link at its row.
+    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.governance.documentation.TestingDocumentationRulesTest test'
+    paths:
+      - atf-governance/src/main/java/com/atf/governance/documentation/TestingDocumentationRules.java
+      - atf-governance/src/test/java/com/atf/governance/documentation/TestingDocumentationRulesTest.java
+```
+
+</details>

@@ -15,6 +15,7 @@ import java.util.Set;
 public final class TestingDocumentationRules {
     private static final String STRATEGY = "docs/testing/README.md";
     private static final String GUIDE = "ATF_TestingGuide.md";
+    private static final String GUIDE_PATH = "docs/testing/" + GUIDE;
     private static final EvidenceTableRules.Profile UI_PROOF = new EvidenceTableRules.Profile(
             List.of(List.of("Operation and source", "Component proof", "Existing E2E observation", "Owner"),
                     List.of("Operație și sursă", "Dovadă de componentă", "Observație E2E existentă", "Responsabil")),
@@ -27,7 +28,7 @@ public final class TestingDocumentationRules {
 
     public static List<String> inspect(Map<String,String> documents) {
         var findings = new ArrayList<String>();
-        for (String required : List.of(STRATEGY, "docs/testing/" + GUIDE, "docs/testing/Results.md"))
+        for (String required : List.of(STRATEGY, GUIDE_PATH, "docs/testing/Results.md"))
             if (!documents.containsKey(required)) findings.add("Restore " + required);
         if (documents.containsKey("docs/Testing.md")) findings.add("Remove the competing top-level strategy owner");
         for (String route : List.of("README.md", "docs/README.md")) {
@@ -47,7 +48,14 @@ public final class TestingDocumentationRules {
             findings.add("Keep changing run counts in qualified evidence, not in " + entry.getKey());
         var result = new ArrayList<>(findings.stream().map(finding -> "DOC-TESTING-OWNER: Repair hint: " + finding
                 + ". Keep strategy, evidence limits and result interpretation under docs/testing; commands remain collapsed. Owner: docs/testing/README.md. Recheck: mvn -pl atf-governance -am verify.").toList());
-        if (documents.containsKey(STRATEGY)) result.addAll(evidenceDiagram(MarkdownSource.parse(strategy)));
+        if (documents.containsKey(STRATEGY)) {
+            var source = MarkdownSource.parse(strategy);
+            result.addAll(evidenceDiagram(source));
+            if (source.tables().stream().anyMatch(table -> UI_PROOF.headings().contains(table.rows().getFirst())))
+                result.add("DOC-UI-PROOF-OWNER | Repair hint: keep the operation matrix in " + GUIDE_PATH
+                        + " and link to it from the strategy. Owner: " + STRATEGY
+                        + ". Recheck: " + ConsumerGovernancePolicy.RECHECK + ".");
+        }
         return List.copyOf(result);
     }
 
@@ -86,10 +94,10 @@ public final class TestingDocumentationRules {
                 .forEach(check -> findings.add(check.observed()));
     }
 
-    public static List<String> uiOperationProof(Path project, String strategy, Set<String> required) {
-        return EvidenceTableRules.inspect(project, STRATEGY, MarkdownSource.parse(strategy), UI_PROOF, required).stream()
-                .map(finding -> "DOC-UI-PROOF at " + STRATEGY + ":" + finding.line() + " | Repair hint: " + repair(finding)
-                        + ". Owner: " + STRATEGY + ". Recheck: " + ConsumerGovernancePolicy.RECHECK + ".").toList();
+    public static List<String> uiOperationProof(Path project, String guide, Set<String> required) {
+        return EvidenceTableRules.inspect(project, GUIDE_PATH, MarkdownSource.parse(guide), UI_PROOF, required).stream()
+                .map(finding -> "DOC-UI-PROOF at " + GUIDE_PATH + ":" + finding.line() + " | Repair hint: " + repair(finding)
+                        + ". Owner: " + GUIDE_PATH + ". Recheck: " + ConsumerGovernancePolicy.RECHECK + ".").toList();
     }
 
     private static String repair(EvidenceTableRules.Finding finding) {

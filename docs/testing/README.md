@@ -35,6 +35,8 @@ flowchart LR
 
 The [testing guide](ATF_TestingGuide.md) maps each module to its test levels, selection and verification boundary.
 
+The [UI operation matrix](ATF_TestingGuide.md#ui-operation-proof) links each operation to its component checks and existing application evidence.
+
 ## Select the layer that can observe the failure
 
 | Layer | What it decides | Proof limit |
@@ -58,45 +60,6 @@ The [testing guide](ATF_TestingGuide.md) maps each module to its test levels, se
 The [application contract](../PracticeShop.md) owns account preparation and exact assertions. UI-only does not imply an API verdict.
 
 Setup account operations are distinct from purchase checkpoints; the providers never replay a mutation to repair evidence.
-
-## Map UI operations to proof
-
-The matrix assigns required proof owners. Real-browser components qualify engine mechanics with controlled local pages and traffic.
-
-The existing Shop methods check full provider/lifecycle composition and deployed application wiring. [Active feedback](../feedback/README.md) records the remaining verification.
-
-Each exposed `UiEngine` operation has one evidence row. The same rule applies to `await`.
-
-Governance Kit reports missing or repeated operations and links outside the allowed test roots. The documentation scan checks that the linked files exist.
-
-| Operation and source | Component proof | Existing E2E observation | Owner |
-|---|---|---|---|
-| `navigate`, `click`, `text`, `currentUrl`, `screenshot` — [neutral port](../../atf-ui/src/main/java/com/atf/ui/UiEngine.java) | [Selenium](../../atf-selenium/src/test/java/com/atf/selenium/SeleniumBrowserComponentIT.java) and [Playwright](../../atf-playwright/src/test/java/com/atf/playwright/PlaywrightBrowserComponentIT.java) local-browser controls: local URL, click/text and PNG signature | [Catalog selection](../../atf-shop/src/test/java/com/atf/shop/ui/CatalogUiIT.java) exercises the [journey](../../atf-shop/src/main/java/com/atf/shop/flow/ShopJourney.java); [shared actions](../../atf-ui/src/main/java/com/atf/ui/UiActions.java) retain checkpoint screenshots | UI contract; provider mechanics |
-| `fill`, `select`, `observe` — [neutral port](../../atf-ui/src/main/java/com/atf/ui/UiEngine.java) | [Selenium](../../atf-selenium/src/test/java/com/atf/selenium/SeleniumBrowserComponentIT.java) and [Playwright](../../atf-playwright/src/test/java/com/atf/playwright/PlaywrightBrowserComponentIT.java) local controls: editable text/date, disabled/read-only refusal and repair, first match and total count | [Registration](../../atf-shop/src/test/java/com/atf/shop/ui/ShopNewAccountUiIT.java) and [checkout](../../atf-shop/src/test/java/com/atf/shop/ui/ShopPurchaseUiIT.java) use shared controls | UI contract; provider mechanics |
-| `captureTraffic`, `trafficMarker`, `trafficSince`, `trafficDiagnosticsSince` — [journal](../../atf-api/src/main/java/com/atf/api/TrafficJournal.java) | [Journal](../../atf-api/src/test/java/com/atf/api/PassiveTrafficTest.java), [Selenium](../../atf-selenium/src/test/java/com/atf/selenium/SeleniumTrafficTest.java) and [Playwright](../../atf-playwright/src/test/java/com/atf/playwright/DurableTrafficTest.java) controls: origin, request-start fence, late/unavailable body and failed request | [UI+API purchase](../../atf-shop/src/test/java/com/atf/shop/ui/ShopPurchaseUiIT.java) correlates independently expected order evidence and explains capture gaps | API journal; provider capture |
-| `await` — [named observation](../../atf-ui/src/main/java/com/atf/ui/UiActions.java) | [UI controls](../../atf-ui/src/test/java/com/atf/ui/UiContractTest.java) and [report controls](../../atf-reporting/src/test/java/com/atf/reporting/ReportAdapterTest.java): timeout, observation exception and interruption | [Sign-in](../../atf-shop/src/test/java/com/atf/shop/ui/ShopAuthenticatedUiIT.java) and purchase preparation wait for declared application states | UI failure semantics; Reporting presentation |
-| `description`, `close` — [neutral port](../../atf-ui/src/main/java/com/atf/ui/UiEngine.java) | Local-browser controls check description and repeated close. [Provider controls](../../atf-selenium/src/test/java/com/atf/selenium/ProviderTest.java) check transport policy. [Jupiter controls](../../atf-junit/src/test/java/com/atf/junit/JUnitAdapterTest.java) check cause preservation | [Catalog](../../atf-shop/src/test/java/com/atf/shop/ui/CatalogUiIT.java) and [each selected invocation](../../atf-governance/contracts/shop/evidence-contract.json) record engine identity and release timing | Provider resources and Jupiter lifecycle |
-
-<details>
-<summary><strong>Execution recipe — opt-in local browser components</strong></summary>
-
-- **Playwright.** Set `PLAYWRIGHT_BROWSERS_PATH` to the prepared cache for the selected SDK.
-- **Selenium.** Set `ATF_CHROME_BINARY` and `ATF_CHROMEDRIVER_BINARY` to the prepared matching executables. The recipe passes them as public binary properties.
-
-Run the engines separately from the reactor root so the Selenium binary property does not override the Playwright cache.
-
-These local fixtures do not navigate to the application or qualify full provider startup.
-
-```powershell
-mvn -B -ntp '-DskipTests' install
-mvn -B -ntp -pl atf-selenium `
-  '-Dtest=*BrowserComponentIT' `
-  "-Dui.browser.binary=$env:ATF_CHROME_BINARY" `
-  "-Dui.driver.binary=$env:ATF_CHROMEDRIVER_BINARY" test
-mvn -B -ntp -pl atf-playwright '-Dtest=*BrowserComponentIT' test
-```
-
-</details>
 
 ## Match the change to its proof
 
