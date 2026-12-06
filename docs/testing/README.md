@@ -1,4 +1,8 @@
-# Strategia de testare
+<a id="strategia-de-testare"></a>
+
+# Inventarul verificărilor
+
+[Strategia de testare](ATF_TestingStrategy.md) stabilește nivelurile și dovezile. Această pagină le leagă de selecțiile existente.
 
 Verifică un contract la cel mai mic nivel care îi poate observa eșecul. Componentele
 și guvernanța protejează framework-ul; cele șase scenarii comune existente observă

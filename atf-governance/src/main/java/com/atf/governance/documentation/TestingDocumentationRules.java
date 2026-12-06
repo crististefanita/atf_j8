@@ -13,7 +13,9 @@ import java.util.Set;
 
 /** Testing has one strategy owner and a separate interpretation guide, rather than a run-count ledger. */
 public final class TestingDocumentationRules {
-    private static final String STRATEGY = "docs/testing/README.md";
+    private static final String INVENTORY = "docs/testing/README.md";
+    private static final String STRATEGY_FILE = "ATF_TestingStrategy.md";
+    private static final String STRATEGY = "docs/testing/" + STRATEGY_FILE;
     private static final String GUIDE = "ATF_TestingGuide.md";
     private static final String GUIDE_PATH = "docs/testing/" + GUIDE;
     private static final EvidenceTableRules.Profile UI_PROOF = new EvidenceTableRules.Profile(
@@ -28,18 +30,20 @@ public final class TestingDocumentationRules {
 
     public static List<String> inspect(Map<String,String> documents) {
         var findings = new ArrayList<String>();
-        for (String required : List.of(STRATEGY, GUIDE_PATH, "docs/testing/Results.md"))
+        for (String required : List.of(INVENTORY, STRATEGY, GUIDE_PATH, "docs/testing/Results.md"))
             if (!documents.containsKey(required)) findings.add("Restore " + required);
         if (documents.containsKey("docs/Testing.md")) findings.add("Remove the competing top-level strategy owner");
         for (String route : List.of("README.md", "docs/README.md")) {
-            String target = route.equals("README.md") ? STRATEGY : "testing/README.md";
+            String target = route.equals("README.md") ? INVENTORY : "testing/README.md";
             route(findings, documents, route, target);
         }
-        String strategy = documents.getOrDefault(STRATEGY, "");
-        route(findings, documents, STRATEGY, GUIDE);
-        route(findings, documents, STRATEGY, "Results.md");
+        route(findings, documents, INVENTORY, STRATEGY_FILE);
+        route(findings, documents, STRATEGY, "README.md");
+        String inventory = documents.getOrDefault(INVENTORY, "");
+        route(findings, documents, INVENTORY, GUIDE);
+        route(findings, documents, INVENTORY, "Results.md");
         for (String required : List.of("Playwright", "Selenium", "UI_ONLY", "UI_API"))
-            if (!strategy.contains(required)) findings.add("Explain the proof boundary of " + required);
+            if (!inventory.contains(required)) findings.add("Explain the proof boundary of " + required);
         String results = documents.getOrDefault("docs/testing/Results.md", "");
         for (String required : List.of("PASS", "FAIL", "SKIP", "Extent", "GIVEN", "WHEN", "THEN", "RESULT"))
             if (!results.contains(required)) findings.add("Explain outcome or report stage " + required);
@@ -47,13 +51,13 @@ public final class TestingDocumentationRules {
                 && entry.getValue().matches("(?s).*\\b[0-9]+ (?:tests|de teste)\\b.*"))
             findings.add("Keep changing run counts in qualified evidence, not in " + entry.getKey());
         var result = new ArrayList<>(findings.stream().map(finding -> "DOC-TESTING-OWNER: Repair hint: " + finding
-                + ". Keep strategy, evidence limits and result interpretation under docs/testing; commands remain collapsed. Owner: docs/testing/README.md. Recheck: mvn -pl atf-governance -am verify.").toList());
-        if (documents.containsKey(STRATEGY)) {
-            var source = MarkdownSource.parse(strategy);
+                + ". Keep strategy, evidence limits and result interpretation under docs/testing; commands remain collapsed. Owner: " + STRATEGY + ". Recheck: mvn -pl atf-governance -am verify.").toList());
+        if (documents.containsKey(INVENTORY)) {
+            var source = MarkdownSource.parse(inventory);
             result.addAll(evidenceDiagram(source));
             if (source.tables().stream().anyMatch(table -> UI_PROOF.headings().contains(table.rows().getFirst())))
                 result.add("DOC-UI-PROOF-OWNER | Repair hint: keep the operation matrix in " + GUIDE_PATH
-                        + " and link to it from the strategy. Owner: " + STRATEGY
+                        + " and link to it from the strategy. Owner: " + INVENTORY
                         + ". Recheck: " + ConsumerGovernancePolicy.RECHECK + ".");
         }
         return List.copyOf(result);
@@ -67,7 +71,7 @@ public final class TestingDocumentationRules {
 
         return List.of("DOC-TEST-EVIDENCE-LANES | Repair hint: in the first strategy diagram, route UI_ONLY "
                 + "to UI observations and UI_API to UI plus correlated browser exchanges. Compare both routes "
-                + "before publishing one Extent verdict. Owner: " + STRATEGY
+                + "before publishing one Extent verdict. Owner: " + INVENTORY
                 + ". Recheck: " + ConsumerGovernancePolicy.RECHECK + ".");
     }
 
