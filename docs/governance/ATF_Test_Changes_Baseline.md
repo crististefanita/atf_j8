@@ -414,3 +414,32 @@ testChanges:
 ```
 
 </details>
+
+<details>
+<summary><strong>Testing strategy receipts</strong></summary>
+
+```yaml
+testChanges:
+  - id: J8-CANONICAL-TEST-STRATEGY-EN
+    status: VERIFIED
+    base: 4f1d0bdc4edd7996fb0438e2a2d3ca3d9e6bc9af
+    expires: 2027-01-03
+    reason: Require the canonical testing strategy and its visible route in the native JUnit documentation review.
+    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.governance.documentation.TestingDocumentationRulesTest test'
+    evidenceSha256: ec4522dbf9fa3c572c515cda90466fe9c3f080e401503673de3267d2bcc7d292
+    paths:
+      - atf-governance/src/main/java/com/atf/governance/documentation/TestingDocumentationRules.java
+      - atf-governance/src/test/java/com/atf/governance/documentation/TestingDocumentationRulesTest.java
+  - id: J8-CANONICAL-TEST-STRATEGY-RO
+    status: VERIFIED
+    base: b879839bd09691d58e49e0e0529e795dbe055d6b
+    expires: 2027-01-03
+    reason: Require the canonical testing strategy and its visible route in the native JUnit documentation review.
+    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.governance.documentation.TestingDocumentationRulesTest test'
+    evidenceSha256: 8b49f8297c345330a379614a82a04f1ecd47da7b8cb12e49eeefb076cb93dcf3
+    paths:
+      - atf-governance/src/main/java/com/atf/governance/documentation/TestingDocumentationRules.java
+      - atf-governance/src/test/java/com/atf/governance/documentation/TestingDocumentationRulesTest.java
+```
+
+</details>
