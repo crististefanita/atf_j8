@@ -82,3 +82,22 @@ testChanges:
 ```
 
 </details>
+
+<details>
+<summary><strong>Governance Kit publication control</strong></summary>
+```yaml
+testChanges:
+  - id: J8-GOVERNANCE-KIT-G19
+    status: ACTIVE
+    base: e5566374b918cdc7b9474fbfd90fa929023cd4d9
+    expires: 2027-01-03
+    reason: Select the qualified producer pair and retain the local governance and binary admission.
+    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.governance.SharedGovernanceAdoptionTest test'
+    paths:
+      - pom.xml
+      - atf-governance/src/main/java/com/atf/governance/ConsumerGovernancePolicy.java
+      - lib/library-provenance.json
+
+```
+
+</details>

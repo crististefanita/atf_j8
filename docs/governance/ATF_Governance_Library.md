@@ -14,7 +14,7 @@ The Governance Kit is consumed as a pinned JAR/POM with an explicit local profil
 | Test-change control | Protected paths, governed tests and owner register | [JUnit gate](../../atf-governance/src/test/java/com/atf/governance/ProtectedTestChangesIT.java) · [Test-change register](ATF_Test_Changes_Baseline.md) |
 | Publication identity | Loaded Governance Kit and Extent JAR/POM pairs | [Kit adoption](../../atf-governance/src/test/java/com/atf/governance/SharedGovernanceAdoptionTest.java) · [Extent pair](../../atf-governance/src/test/java/com/atf/governance/ProjectGovernanceTest.java) |
 
-The active publication is `atf.api:atf-governance-kit:1.0.0-g12` with neutral `atf.api:atf-core:1.0.0-c6`. Recorded historical evidence keeps its original versions and hashes.
+The active publication is `atf.api:atf-governance-kit:1.0.0-g19` with neutral `atf.api:atf-core:1.0.0-c6`. Recorded historical evidence keeps its original versions and hashes.
 
 ## Verification flow
 
