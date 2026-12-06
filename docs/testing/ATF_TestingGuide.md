@@ -39,4 +39,43 @@ Consultă [selecțiile native](#native-selections) pentru a alege dovada necesar
 
 [Verificarea selecțiilor](../../atf-governance/src/test/java/com/atf/governance/documentation/TestingDocumentationRulesTest.java) controlează inventarul modulelor și trimiterile către aceste declarații.
 
+<a id="ui-operation-proof"></a>
+
+## Leagă operațiile UI de dovezi
+
+- Componentele cu browsere reale verifică mecanica motoarelor pe pagini și trafic controlate.
+- Scenariile Shop verifică integrarea furnizorului cu aplicația și ciclul de viață.
+- Fiecare operație expusă de `UiEngine` și `await` apare o singură dată în matrice.
+
+| Operație și sursă | Dovadă de componentă | Observație E2E existentă | Responsabil |
+|---|---|---|---|
+| `navigate`, `click`, `text`, `currentUrl`, `screenshot` — [port neutru](../../atf-ui/src/main/java/com/atf/ui/UiEngine.java) | Controalele cu browser local [Selenium](../../atf-selenium/src/test/java/com/atf/selenium/SeleniumBrowserComponentIT.java) și [Playwright](../../atf-playwright/src/test/java/com/atf/playwright/PlaywrightBrowserComponentIT.java): URL local, clic/text și semnătură PNG | [Selecția de catalog](../../atf-shop/src/test/java/com/atf/shop/ui/CatalogUiIT.java) exercită [parcursul](../../atf-shop/src/main/java/com/atf/shop/flow/ShopJourney.java); [acțiunile comune](../../atf-ui/src/main/java/com/atf/ui/UiActions.java) păstrează capturile punctelor de control | Contract UI; mecanica furnizorilor |
+| `fill`, `select`, `observe` — [port neutru](../../atf-ui/src/main/java/com/atf/ui/UiEngine.java) | Controale locale [Selenium](../../atf-selenium/src/test/java/com/atf/selenium/SeleniumBrowserComponentIT.java) și [Playwright](../../atf-playwright/src/test/java/com/atf/playwright/PlaywrightBrowserComponentIT.java): text/dată editabile, refuz și remediere pentru câmpuri dezactivate/doar în citire, prima potrivire și numărul total | [Înregistrarea](../../atf-shop/src/test/java/com/atf/shop/ui/ShopNewAccountUiIT.java) și [finalizarea comenzii](../../atf-shop/src/test/java/com/atf/shop/ui/ShopPurchaseUiIT.java) folosesc controalele comune | Contract UI; mecanica furnizorilor |
+| `captureTraffic`, `trafficMarker`, `trafficSince`, `trafficDiagnosticsSince` — [jurnal](../../atf-api/src/main/java/com/atf/api/TrafficJournal.java) | Controale de [jurnal](../../atf-api/src/test/java/com/atf/api/PassiveTrafficTest.java), [Selenium](../../atf-selenium/src/test/java/com/atf/selenium/SeleniumTrafficTest.java) și [Playwright](../../atf-playwright/src/test/java/com/atf/playwright/DurableTrafficTest.java): origine, limită la pornirea cererii, corp întârziat/indisponibil și cerere eșuată | [Achiziția UI+API](../../atf-shop/src/test/java/com/atf/shop/ui/ShopPurchaseUiIT.java) corelează dovezile comenzii cu așteptări independente și explică lipsurile capturii | Jurnal API; captura furnizorilor |
+| `await` — [observație numită](../../atf-ui/src/main/java/com/atf/ui/UiActions.java) | [Controale UI](../../atf-ui/src/test/java/com/atf/ui/UiContractTest.java) și [controale de raport](../../atf-reporting/src/test/java/com/atf/reporting/ReportAdapterTest.java): expirare, excepție de observare și întrerupere | [Autentificarea](../../atf-shop/src/test/java/com/atf/shop/ui/ShopAuthenticatedUiIT.java) și pregătirea achiziției așteaptă stările declarate ale aplicației | Semantica eșecurilor UI; prezentarea Reporting |
+| `description`, `close` — [port neutru](../../atf-ui/src/main/java/com/atf/ui/UiEngine.java) | Controalele cu browser local verifică descrierea și închiderea repetată. [Controalele furnizorului](../../atf-selenium/src/test/java/com/atf/selenium/ProviderTest.java) verifică politica de transport. [Controalele Jupiter](../../atf-junit/src/test/java/com/atf/junit/JUnitAdapterTest.java) verifică păstrarea cauzei | [Catalogul](../../atf-shop/src/test/java/com/atf/shop/ui/CatalogUiIT.java) și [fiecare invocare selectată](../../atf-governance/contracts/shop/evidence-contract.json) înregistrează motorul și durata eliberării | Resursele furnizorilor și ciclul de viață Jupiter |
+
+[Verificarea matricei](../../atf-governance/src/test/java/com/atf/governance/documentation/TestingDocumentationRulesTest.java) semnalează operațiile omise sau repetate și referințele lipsă la testele de componentă ori Shop. Diagnosticul indică rândul, operația și remedierea.
+
+<details>
+<summary><strong>Rețetă de execuție — componente locale cu browser, selectate explicit</strong></summary>
+
+- **Playwright.** Setează `PLAYWRIGHT_BROWSERS_PATH` la cache-ul pregătit pentru SDK-ul selectat.
+- **Selenium.** Setează `ATF_CHROME_BINARY` și `ATF_CHROMEDRIVER_BINARY` la executabilele pregătite și compatibile. Rețeta le transmite prin proprietățile publice ale binarelor.
+
+Rulează motoarele separat din rădăcina reactorului pentru ca proprietatea binarului Selenium să nu înlocuiască alegerea cache-ului Playwright.
+
+Aceste pagini locale nu navighează la aplicație și nu califică pornirea completă a furnizorului.
+
+```powershell
+mvn -B -ntp '-DskipTests' install
+mvn -B -ntp -pl atf-selenium `
+  '-Dtest=*BrowserComponentIT' `
+  "-Dui.browser.binary=$env:ATF_CHROME_BINARY" `
+  "-Dui.driver.binary=$env:ATF_CHROMEDRIVER_BINARY" test
+mvn -B -ntp -pl atf-playwright '-Dtest=*BrowserComponentIT' test
+```
+
+</details>
+
 [Strategia de testare](README.md) · [Admiterea dovezilor](Results.md) · [Registrul testelor](../governance/ATF_Test_Changes_Baseline.md).

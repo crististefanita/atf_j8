@@ -1,5 +1,6 @@
 # Selecție nativă și admitere timpurie
 
+[Matricea operațiilor UI](../testing/ATF_TestingGuide.md#ui-operation-proof) include verificarea dovezilor. Un link de componentă lipsă indică rândul și remedierea. [Control verificat](../governance/ATF_Test_Changes_Baseline.md#ui-operation-proof-review).
 
 <details>
 <summary><strong>Selecție nativă și admitere timpurie</strong></summary>

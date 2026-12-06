@@ -8,6 +8,8 @@ Fiecare invocare deține propriul browser. Comparațiile explicite și capturile
 complete devin dovezi Extent prin biblioteca Reporting publicată.
 
 
+[Harta documentației](docs/README.md) trimite fiecare întrebare la un responsabil.
+
 ## Privire de ansamblu
 
 | Perspectivă | Ce deține ATF | Limita dovezii |
@@ -49,8 +51,6 @@ flowchart LR
 
 <details>
 <summary><strong>Trasee în documentație</strong></summary>
-
-[Harta documentației](docs/README.md) trimite fiecare întrebare la un responsabil.
 
 | Următoarea întrebare | Traseu de lectură |
 |---|---|

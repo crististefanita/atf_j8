@@ -157,22 +157,30 @@ public final class TestingDocumentationRulesTest {
         for (var member : port.getMembers()) if (member instanceof MethodTree method
                 && !method.getModifiers().getFlags().contains(Modifier.STATIC)
                 && !method.getModifiers().getFlags().contains(Modifier.PRIVATE)) operations.add(method.getName().toString());
-        String strategy = Files.readString(root.resolve("docs/testing/README.md"));
+        String guide = Files.readString(root.resolve("docs/testing/ATF_TestingGuide.md"));
         String shopSource = "../../atf-shop/src/test/java/com/atf/shop/ui/CatalogUiIT.java";
         String componentSource = "atf-ui/src/test/java/com/atf/ui/UiContractTest.java";
         Assertions.assertTrue(Files.isRegularFile(root.resolve(componentSource)));
-        var borrowedGuide = new ArrayList<>(strategy.lines().toList());
+        var borrowedGuide = new ArrayList<>(guide.lines().toList());
         int row = IntStream.range(0, borrowedGuide.size())
                 .filter(index -> borrowedGuide.get(index).startsWith("| \u0060") && borrowedGuide.get(index).contains(shopSource))
                 .findFirst().orElseThrow();
         borrowedGuide.set(row, borrowedGuide.get(row).replace(shopSource, "../../" + componentSource));
         var borrowed = TestingDocumentationRules.uiOperationProof(root, String.join("\n", borrowedGuide), operations);
         Assertions.assertEquals(1, borrowed.size(), borrowed.toString());
-        Assertions.assertTrue(borrowed.getFirst().startsWith("DOC-UI-PROOF at docs/testing/README.md:" + (row + 1) + " | ")
+        Assertions.assertTrue(borrowed.getFirst().startsWith("DOC-UI-PROOF at docs/testing/ATF_TestingGuide.md:" + (row + 1) + " | ")
                 && borrowed.getFirst().contains("Link an existing Shop E2E test source")
-                && borrowed.getFirst().contains("Owner: docs/testing/README.md") && borrowed.getFirst().contains("Recheck:"),
+                && borrowed.getFirst().contains("Owner: docs/testing/ATF_TestingGuide.md") && borrowed.getFirst().contains("Recheck:"),
                 borrowed::toString);
-        var repaired = TestingDocumentationRules.uiOperationProof(root, strategy, operations);
+        var missingGuide = new ArrayList<>(guide.lines().toList());
+        var cells = missingGuide.get(row).split("\\|", -1);
+        cells[2] = " Component proof missing ";
+        missingGuide.set(row, String.join("|", cells));
+        var missing = TestingDocumentationRules.uiOperationProof(root, String.join("\n", missingGuide), operations);
+        Assertions.assertEquals(1, missing.size(), missing.toString());
+        Assertions.assertTrue(missing.getFirst().startsWith("DOC-UI-PROOF at docs/testing/ATF_TestingGuide.md:" + (row + 1) + " | ")
+                && missing.getFirst().contains("Link a component test source") && missing.getFirst().contains("navigate"), missing::toString);
+        var repaired = TestingDocumentationRules.uiOperationProof(root, guide, operations);
         Assertions.assertTrue(repaired.isEmpty(), repaired.toString());
     }
 }
