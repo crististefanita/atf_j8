@@ -14,7 +14,7 @@ Integrarea Governance Kit folosește o pereche JAR/POM fixată și un profil loc
 | Controlul schimbărilor de teste | Căile protejate, verificările de guvernanță și registrul responsabilului | [Control JUnit](../../atf-governance/src/test/java/com/atf/governance/ProtectedTestChangesIT.java) · [Registrul schimbărilor de teste](ATF_Test_Changes_Baseline.md) |
 | Identitatea publicației | Perechile JAR/POM încărcate pentru Governance Kit și Extent | [Adoptarea kitului](../../atf-governance/src/test/java/com/atf/governance/SharedGovernanceAdoptionTest.java) · [Perechea Extent](../../atf-governance/src/test/java/com/atf/governance/ProjectGovernanceTest.java) |
 
-Publicația activă este `atf.api:atf-governance-kit:1.0.0-g12`, cu dependența neutră `atf.api:atf-core:1.0.0-c6`. Dovezile istorice păstrează versiunile și hash-urile originale.
+Publicația activă este `atf.api:atf-governance-kit:1.0.0-g19`, cu dependența neutră `atf.api:atf-core:1.0.0-c6`. Dovezile istorice păstrează versiunile și hash-urile originale.
 
 ## Fluxul de verificare
 

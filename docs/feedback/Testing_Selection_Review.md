@@ -82,3 +82,22 @@ testChanges:
 ```
 
 </details>
+
+<details>
+<summary><strong>Controlul publicării Governance Kit</strong></summary>
+```yaml
+testChanges:
+  - id: J8-GOVERNANCE-KIT-G19
+    status: ACTIVE
+    base: 5448a28f69a77af1fa3245a22b210009c31fe687
+    expires: 2027-01-03
+    reason: Selectează perechea calificată de producător și păstrează guvernanța locală și admiterea binarelor.
+    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.governance.SharedGovernanceAdoptionTest test'
+    paths:
+      - pom.xml
+      - atf-governance/src/main/java/com/atf/governance/ConsumerGovernancePolicy.java
+      - lib/library-provenance.json
+
+```
+
+</details>
