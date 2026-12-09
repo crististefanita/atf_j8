@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "sourceRevision": "a882c8b259c78d0e6d89efcdff9ac72455c714e7",
+  "toolshopRevision": "d397d9c627691b186497e218436934c196288059",
+  "mariaDBVersion": "10.6.11",
+  "environment": "isolated",
+  "engines": [
+    {
+      "name": "playwright",
+      "passed": 6,
+      "caseMethods": [
+        "selectedProductKeepsItsIdentityOnTheDetailPage",
+        "configuredGuestCanCompletePurchase",
+        "configuredGuestCanCompletePurchaseWithUiEvidenceOnly",
+        "configuredGuestCompletesOneUiOnlyFlow",
+        "newAccountCanCompletePurchase",
+        "existingAccountCanCompletePurchase"
+      ],
+      "files": {
+        "qualification-inputs.json": "470d83d73c5fd1f07c0fcd7fc61000a6b6b7f1c58748221844c38fb247f21ec1",
+        "audit.json": "64ff1c0ee7967a020f21f4ff521edff4b5ba9bceb2506ed07e0adaeaf7b2c2ed",
+        "extent-report.html": "a682dd64e058f4e03e7dbac841540333c4ead75ac7d8bbe9ef660eca26e7c5a1",
+        "lifecycle.json": "4715c1aa566c782a6e6c7b3ba4ddfed8369ba0ac1f449a2ff070b76a6e97960f",
+        "TEST-junit-jupiter.xml": "baee7345bc963d0712bd8d2b174b4b122c9da8f0b1b295f4e38968e58976e5ed"
+      }
+    },
+    {
+      "name": "selenium",
+      "passed": 6,
+      "caseMethods": [
+        "selectedProductKeepsItsIdentityOnTheDetailPage",
+        "configuredGuestCanCompletePurchase",
+        "configuredGuestCanCompletePurchaseWithUiEvidenceOnly",
+        "configuredGuestCompletesOneUiOnlyFlow",
+        "newAccountCanCompletePurchase",
+        "existingAccountCanCompletePurchase"
+      ],
+      "files": {
+        "qualification-inputs.json": "9a7459de1f51e39166425a65a34f1f6e5d0d725dda3c96a7c109ab4f656f32c0",
+        "audit.json": "8e93fe8ca3e472ea7113629b1d7a5643c688f62d7b278d1a5c162f96015f67d9",
+        "extent-report.html": "bb4ebce0606b0d1b000dcaea067c216d692f4f7f1145a03a57388a954d0fc0d1",
+        "lifecycle.json": "fdbf94ae8d230423604e796cba9eee2e9bcd67ae19a6cd738c2b7c4d69eb52c8",
+        "TEST-junit-jupiter.xml": "306fcc10f21e38868ca2fa952159a68249897db7d877918f6692d46a0813c459"
+      }
+    }
+  ]
+}
