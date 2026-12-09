@@ -70,7 +70,7 @@ flowchart LR
 
 [Prezentare și tehnologii](../../atf-governance/src/main/java/com/atf/governance/TechnologyRules.java);
 [Contracte Markdown](../../atf-governance/src/main/java/com/atf/governance/DocumentationRules.java);
-[Controale negative](../../atf-governance/src/test/java/com/atf/governance/DocumentationRulesTest.java).
+[Controale negative](../../atf-governance/src/test/java/com/atf/governance/documentation/DocumentationRulesTest.java).
 
 </details>
 

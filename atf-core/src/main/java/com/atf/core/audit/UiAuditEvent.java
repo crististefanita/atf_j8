@@ -1,5 +1,7 @@
-package com.atf.core;
+package com.atf.core.audit;
 
+import com.atf.core.Comparison;
+import com.atf.core.NetworkValidation;
 import java.util.List;
 import java.util.Objects;
 

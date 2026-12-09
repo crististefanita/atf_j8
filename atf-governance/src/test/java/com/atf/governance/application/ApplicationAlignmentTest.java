@@ -1,5 +1,6 @@
-package com.atf.governance;
+package com.atf.governance.application;
 
+import com.atf.governance.BoundaryRules;
 import atf.governance.jvm.JavaSourceContext;
 import atf.governance.jvm.layers.JavaLayerRules;
 import atf.governance.sources.SourceInventory;

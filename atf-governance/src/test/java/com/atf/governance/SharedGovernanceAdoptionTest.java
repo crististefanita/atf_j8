@@ -170,10 +170,16 @@ public final class SharedGovernanceAdoptionTest {
         Path classes = Path.of(getClass().getProtectionDomain().getCodeSource().getLocation().toURI());
         var request = LauncherDiscoveryRequestBuilder.request().selectors(DiscoverySelectors.selectClasspathRoots(Set.of(classes)))
                 .filters(org.junit.platform.launcher.EngineFilter.includeEngines("junit-jupiter")).build();
+        var previousOwners = Map.of(
+                com.atf.governance.application.ApplicationAlignmentTest.class.getName(), "com.atf.governance.ApplicationAlignmentTest",
+                com.atf.governance.application.ApplicationOwnershipRulesTest.class.getName(), "com.atf.governance.ApplicationOwnershipRulesTest",
+                com.atf.governance.documentation.DocumentationRulesTest.class.getName(), "com.atf.governance.DocumentationRulesTest",
+                com.atf.governance.publication.ArtifactReleaseTest.class.getName(), "com.atf.governance.ArtifactReleaseTest",
+                com.atf.governance.publication.ReportingPublicationTest.class.getName(), "com.atf.governance.ReportingPublicationTest");
         var plan = LauncherFactory.create().discover(request); var discovered = new HashSet<String>();
         for (var root : plan.getRoots()) for (var test : plan.getDescendants(root)) if (test.isTest())
             test.getSource().filter(MethodSource.class::isInstance).map(MethodSource.class::cast)
-                    .ifPresent(method -> discovered.add(method.getClassName() + '#' + method.getMethodName()));
+                    .ifPresent(method -> discovered.add(previousOwners.getOrDefault(method.getClassName(), method.getClassName()) + '#' + method.getMethodName()));
         var transferred = transferredTests().keySet();
         var copied = new HashSet<>(transferred);
         copied.retainAll(discovered);
@@ -181,7 +187,7 @@ public final class SharedGovernanceAdoptionTest {
                 () -> "GOV-NATIVE-MIGRATION: remove duplicated producer-owned cases " + copied);
         requireConsumerDiscovery(expected, discovered, transferred);
         Assertions.assertTrue(discovered.containsAll(Set.of(
-                "com.atf.governance.JavaGovernanceTest#governanceProductionPackagesUseThePublishedJ0Budget",
+                "com.atf.governance.JavaGovernanceTest#reactorJavaPackagesUseThePublishedJ0Budget",
                 "com.atf.governance.JavaGovernanceTest#ninthGovernanceFileIsRejectedUntilItMovesToAnOwnedPackage")),
                 "GOV-NATIVE-DISCOVERY: run the J0 package-budget controls in Jupiter.");
         try (var source = getClass().getResourceAsStream("/governance/native-identities-3011fbc.txt")) {

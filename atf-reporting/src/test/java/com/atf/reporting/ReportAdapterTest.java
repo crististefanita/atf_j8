@@ -4,7 +4,7 @@ import com.atf.core.Comparison;
 import com.atf.core.Engine;
 import com.atf.core.Outcome;
 import com.atf.core.RunConfiguration;
-import com.atf.core.UiAuditEvent;
+import com.atf.core.audit.UiAuditEvent;
 import atf.reporting.artifact.ReportArtifactInspector;
 import atf.reporting.artifact.ReportArtifactProfile;
 import atf.reporting.configuration.ReportingSettings;

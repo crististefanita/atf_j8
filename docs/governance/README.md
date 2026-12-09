@@ -14,6 +14,6 @@ Schimbările testelor pentru reactorul GAT, Practice Shop, Selenium și Playwrig
 
 ## Verificări specifice proiectului
 
-- [ApplicationAlignmentTest](../../atf-governance/src/test/java/com/atf/governance/ApplicationAlignmentTest.java) — aceleași scenarii Practice Shop pe Selenium și Playwright.
+- [ApplicationAlignmentTest](../../atf-governance/src/test/java/com/atf/governance/application/ApplicationAlignmentTest.java) — aceleași scenarii Practice Shop pe Selenium și Playwright.
 - [EvidenceAdmissionTest](../../atf-governance/src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java) — identitatea execuțiilor native și dovezile browserelor.
-- [JavaGovernanceTest](../../atf-governance/src/test/java/com/atf/governance/JavaGovernanceTest.java) aplică pragul de opt fișiere publicat în J0 pachetelor proprii de producție din `atf-governance`.
+- [JavaGovernanceTest](../../atf-governance/src/test/java/com/atf/governance/JavaGovernanceTest.java) aplică pragul de opt fișiere publicat în J0 pachetelor proprii de producție și de test din fiecare modul al reactorului.

@@ -1,8 +1,8 @@
 package com.atf.reporting;
 
 import com.atf.core.Outcome;
-import com.atf.core.UiAuditEvent;
-import com.atf.core.UiAuditSink;
+import com.atf.core.audit.UiAuditEvent;
+import com.atf.core.audit.UiAuditSink;
 import atf.reporting.contract.AtfAssertion;
 import atf.reporting.contract.AtfGherkinKeyword;
 import atf.reporting.contract.AtfReportStatus;

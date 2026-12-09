@@ -2,7 +2,7 @@ package com.atf.ui.api;
 
 import com.atf.api.TrafficJournal;
 import com.atf.core.NetworkExchange;
-import com.atf.core.UiAuditEvent;
+import com.atf.core.audit.UiAuditEvent;
 import com.atf.ui.UiActions;
 import com.atf.ui.UiEngine;
 import java.lang.reflect.Proxy;

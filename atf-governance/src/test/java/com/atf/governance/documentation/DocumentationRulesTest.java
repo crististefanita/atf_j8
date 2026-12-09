@@ -1,5 +1,6 @@
-package com.atf.governance;
+package com.atf.governance.documentation;
 
+import com.atf.governance.DocumentationRules;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;

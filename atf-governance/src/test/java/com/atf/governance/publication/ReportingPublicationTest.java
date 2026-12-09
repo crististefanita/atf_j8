@@ -1,4 +1,4 @@
-package com.atf.governance;
+package com.atf.governance.publication;
 
 import atf.governance.ProjectScope;
 import atf.governance.publication.PublishedLibrary;

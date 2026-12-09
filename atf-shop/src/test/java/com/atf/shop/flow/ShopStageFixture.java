@@ -2,7 +2,7 @@ package com.atf.shop.flow;
 
 import com.atf.core.ElementState;
 import com.atf.core.NetworkExchange;
-import com.atf.core.UiAuditEvent;
+import com.atf.core.audit.UiAuditEvent;
 import com.atf.shop.config.ShopSettings;
 import com.atf.shop.pages.ShopControl;
 import com.atf.ui.UiActions;
