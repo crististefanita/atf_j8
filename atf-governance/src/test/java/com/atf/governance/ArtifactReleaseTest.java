@@ -10,8 +10,10 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 public final class ArtifactReleaseTest {
-    @Test public void onlySelectedExtentOriginalsAndNavigationRemainInThePublishedCatalog() throws Exception {
+    @Test public void thePublishedCatalogKeepsSelectedExtentOriginalsAndTheQualifiedShopCohort() throws Exception {
         var root = RunConfiguration.findRoot();
+        Assertions.assertTrue(Files.isRegularFile(root.resolve(ReportCatalogRules.QUALIFIED_DIRECTORY).resolve("manifest.json")),
+                "REPORT-QUALIFICATION: restore the retained Shop cohort and its manifest.");
         Set<String> scenarios = ReviewContract.load(root).scenarios().keySet().stream()
                 .map(identity -> identity.substring(0, identity.indexOf('#')))
                 .map(type -> type.substring(type.lastIndexOf('.') + 1)).collect(Collectors.toSet());

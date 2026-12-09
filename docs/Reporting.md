@@ -75,7 +75,7 @@ Erorile de raportare apărute după închidere rămân diagnosticări și nu sch
 
 ## Contractul de prezentare
 
-Pachetele externe de dovezi conțin HTML-ul și XML-ul nativ originale lângă o chitanță de verificare. Catalogul publicat conține doar HTML Extent și ghiduri de lectură.
+Pachetele externe de dovezi păstrează HTML-ul și XML-ul nativ originale împreună cu dovada verificării. Catalogul publicat păstrează perechea stabilă Extent și [dosarul calificat Pliers](../artifacts/reports/shop-pliers-20261209/manifest.json), cu rezultatele native originale, auditul, măsurătorile și datele de intrare.
 
 Hash-urile `sourceInputs` leagă testul de helper-ele paginilor, lifecycle, acțiuni și furnizorul selectat care au produs dovezile.
 
