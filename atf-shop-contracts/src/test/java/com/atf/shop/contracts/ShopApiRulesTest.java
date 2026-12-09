@@ -1,7 +1,10 @@
 package com.atf.shop.contracts;
 
+import com.atf.api.JsonEvidence;
 import com.atf.core.NetworkExchange;
+import com.atf.core.RunConfiguration;
 import java.net.URI;
+import java.nio.file.Files;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
@@ -50,6 +53,27 @@ final class ShopApiRulesTest {
         var payment = exchange("POST", "/payment/check", 200, "{\"payment_method\":\"cash-on-delivery\"}", "{\"message\":\"Payment was successful\"}");
         Assertions.assertTrue(ShopApiRules.payment(payment, "Cash on Delivery").passed());
         Assertions.assertFalse(ShopApiRules.payment(payment, "Other method").passed());
+    }
+
+    @Test public void sharedShopFixturesKeepTheReferenceVerdicts() throws Exception {
+        var path = RunConfiguration.findRoot().resolve("atf-governance/contracts/shop/shop-acceptance.json");
+        var fixture = JsonEvidence.read(Files.readString(path));
+        Assertions.assertEquals(1, fixture.path("schemaVersion").asInt());
+        for (var cart : fixture.path("cart")) {
+            String line = "{\"product_id\":" + cart.path("product") + ",\"quantity\":" + cart.path("quantity").asText() + "}";
+            var request = exchange("POST", "/carts/cart-a", 200, line, "{}");
+            var state = exchange("GET", "/carts/cart-a", 200, "", "{\"cart_items\":[" + line + "]}");
+            boolean accepted = cart.path("accepted").asBoolean();
+            Assertions.assertEquals(accepted, ShopApiRules.cartAddition(request, "product-a", 1).passed(), line);
+            Assertions.assertEquals(accepted, ShopApiRules.cartState(state, "product-a", 1).passed(), line);
+        }
+        for (var order : fixture.path("orders")) {
+            String request = "{\"cart_id\":" + order.path("cart") + "}";
+            String response = "{\"id\":" + order.path("orderId") + ",\"invoice_number\":" + order.path("invoice") + ",\"total\":10}";
+            var observed = exchange("POST", "/invoices", 201, request, response);
+            var result = ShopApiRules.order(observed, "Thanks for your order! INV-123", OrderExpectation.fromUi("10.00", 1), "cart-a");
+            Assertions.assertEquals(order.path("accepted").asBoolean(), result.passed(), response);
+        }
     }
 
     private static NetworkExchange exchange(String method, String path, int status, String request, String response) {
