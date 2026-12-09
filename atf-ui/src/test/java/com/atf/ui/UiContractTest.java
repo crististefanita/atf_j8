@@ -3,7 +3,7 @@ package com.atf.ui;
 import com.atf.core.Engine;
 import com.atf.core.ElementState;
 import com.atf.core.RunConfiguration;
-import com.atf.core.UiAuditEvent;
+import com.atf.core.audit.UiAuditEvent;
 import java.net.URI;
 import java.time.Duration;
 import java.util.ArrayList;

@@ -1,5 +1,8 @@
-package com.atf.governance;
+package com.atf.governance.application;
 
+import com.atf.governance.ConsumerGovernancePolicy;
+import com.atf.governance.GovernanceProfiles;
+import com.atf.governance.BoundaryRules;
 import atf.governance.jvm.JavaSourceFacts;
 import atf.governance.jvm.NamespaceOwnershipRules;
 import atf.governance.jvm.layers.JavaLayerRules;
@@ -20,10 +23,10 @@ import java.util.TreeSet;
 import javax.lang.model.element.Modifier;
 
 /** Qualifies Shop scenario identities, engine-neutral source and passive browser evidence. */
-final class ShopScenarioSources {
+public final class ShopScenarioSources {
     static final String OWNER = "atf-shop";
     static final String MAIN_ROOT = OWNER + "/src/main/java";
-    static final String TEST_ROOT = OWNER + "/src/test/java";
+    public static final String TEST_ROOT = OWNER + "/src/test/java";
     private static final String FIXTURE_BOOTSTRAP = MAIN_ROOT + "/com/atf/shop/service/ShopFixtureBootstrap.java";
     private static final List<NamespaceOwnershipRules.Rule> ACTIVE_HTTP = List.of(new NamespaceOwnershipRules.Rule(
             "BROWSER-PROVENANCE", List.of("com.atf.api.ApiClient", "java.net.http", "io.restassured"),
@@ -40,7 +43,7 @@ final class ShopScenarioSources {
 
     private ShopScenarioSources() { }
 
-    static List<BoundaryRules.Finding> inspect(JavaLayerRules.Model model, Set<String> expected) {
+    public static List<BoundaryRules.Finding> inspect(JavaLayerRules.Model model, Set<String> expected) {
         var findings = new ArrayList<BoundaryRules.Finding>();
         var observed = new TreeSet<String>();
         for (var entry : new TreeMap<>(model.facts()).entrySet()) {

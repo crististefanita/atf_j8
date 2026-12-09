@@ -1,4 +1,4 @@
-package com.atf.governance;
+package com.atf.governance.application;
 
 import com.atf.governance.maven.MavenRules;
 import java.util.List;

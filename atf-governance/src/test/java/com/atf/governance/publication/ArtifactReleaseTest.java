@@ -1,4 +1,4 @@
-package com.atf.governance;
+package com.atf.governance.publication;
 
 import com.atf.core.RunConfiguration;
 import com.atf.governance.evidence.ReportCatalogRules;

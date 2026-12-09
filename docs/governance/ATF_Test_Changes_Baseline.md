@@ -540,3 +540,74 @@ testChanges:
       - atf-governance/src/test/java/com/atf/governance/review/ReviewContractTest.java
       - atf-governance/src/test/java/com/atf/governance/review/SelectionEvidenceRulesTest.java
 ```
+
+
+## J8-REACTOR-PACKAGES-20261209
+
+```yaml
+testChanges:
+  - id: J8-REACTOR-PACKAGES-20261209-EN
+    status: VERIFIED
+    evidenceSha256: 789cfaf0364660c94b4424254481637a33eab728aff2913ba1826fd4d3ffb828
+    allowDelete: true
+    base: 535a6ac9e437fba10b18f2089c4f0858c2fd4570
+    expires: 2027-03-09
+    reason: Separate the audit contracts and governance test owners, and apply the J0 budget to both source sets.
+    proof: 'mvn -o -pl atf-governance "-Dtest=JavaGovernanceTest,ProtectedTestChangesIT,GovernanceRulesTest,ReviewContractTest,EvidenceAdmissionTest,SelectionEvidenceRulesTest,RenderingReviewTest,ApplicationAlignmentTest,ApplicationOwnershipRulesTest,ExternalReviewTest,SharedGovernanceAdoptionTest,DocumentationRulesTest,ArtifactReleaseTest,ReportingPublicationTest" -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-governance/src/main/java/com/atf/governance/DocumentationRules.java
+      - atf-governance/src/test/java/com/atf/governance/ApplicationAlignmentTest.java
+      - atf-governance/src/test/java/com/atf/governance/ApplicationOwnershipRulesTest.java
+      - atf-governance/src/test/java/com/atf/governance/ArtifactReleaseTest.java
+      - atf-governance/src/test/java/com/atf/governance/DocumentationRulesTest.java
+      - atf-governance/src/test/java/com/atf/governance/JavaGovernanceTest.java
+      - atf-governance/src/test/java/com/atf/governance/ProjectGovernanceTest.java
+      - atf-governance/src/test/java/com/atf/governance/ReportingPublicationTest.java
+      - atf-governance/src/test/java/com/atf/governance/SharedGovernanceAdoptionTest.java
+      - atf-governance/src/test/java/com/atf/governance/ShopScenarioSources.java
+      - atf-governance/src/test/java/com/atf/governance/application/ApplicationAlignmentTest.java
+      - atf-governance/src/test/java/com/atf/governance/application/ApplicationOwnershipRulesTest.java
+      - atf-governance/src/test/java/com/atf/governance/application/ShopScenarioSources.java
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationRulesTest.java
+      - atf-governance/src/test/java/com/atf/governance/publication/ArtifactReleaseTest.java
+      - atf-governance/src/test/java/com/atf/governance/publication/ReportingPublicationTest.java
+      - atf-reporting/src/test/java/com/atf/reporting/BrowserApiReportTest.java
+      - atf-reporting/src/test/java/com/atf/reporting/ReportAdapterTest.java
+      - atf-shop/src/test/java/com/atf/shop/flow/AccountStageTest.java
+      - atf-shop/src/test/java/com/atf/shop/flow/CheckoutStageTest.java
+      - atf-shop/src/test/java/com/atf/shop/flow/ShopStageFixture.java
+      - atf-ui/src/test/java/com/atf/ui/UiContractTest.java
+      - atf-ui/src/test/java/com/atf/ui/api/BrowserApiTest.java
+  - id: J8-REACTOR-PACKAGES-20261209-RO
+    status: VERIFIED
+    evidenceSha256: 9976d155ac58c3121e85e41fc8c7a6be8e171d2f614168c50dc538214b65def8
+    allowDelete: true
+    base: f22a4c4f1deef565552d90afe10be5f6a0120b9d
+    expires: 2027-03-09
+    reason: Separă contractele de audit și responsabilitățile testelor, apoi aplică pragul J0 ambelor seturi de surse.
+    proof: 'mvn -o -pl atf-governance "-Dtest=JavaGovernanceTest,ProtectedTestChangesIT,GovernanceRulesTest,ReviewContractTest,EvidenceAdmissionTest,SelectionEvidenceRulesTest,RenderingReviewTest,ApplicationAlignmentTest,ApplicationOwnershipRulesTest,ExternalReviewTest,SharedGovernanceAdoptionTest,DocumentationRulesTest,ArtifactReleaseTest,ReportingPublicationTest" -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-governance/src/main/java/com/atf/governance/DocumentationRules.java
+      - atf-governance/src/test/java/com/atf/governance/ApplicationAlignmentTest.java
+      - atf-governance/src/test/java/com/atf/governance/ApplicationOwnershipRulesTest.java
+      - atf-governance/src/test/java/com/atf/governance/ArtifactReleaseTest.java
+      - atf-governance/src/test/java/com/atf/governance/DocumentationRulesTest.java
+      - atf-governance/src/test/java/com/atf/governance/JavaGovernanceTest.java
+      - atf-governance/src/test/java/com/atf/governance/ProjectGovernanceTest.java
+      - atf-governance/src/test/java/com/atf/governance/ReportingPublicationTest.java
+      - atf-governance/src/test/java/com/atf/governance/SharedGovernanceAdoptionTest.java
+      - atf-governance/src/test/java/com/atf/governance/ShopScenarioSources.java
+      - atf-governance/src/test/java/com/atf/governance/application/ApplicationAlignmentTest.java
+      - atf-governance/src/test/java/com/atf/governance/application/ApplicationOwnershipRulesTest.java
+      - atf-governance/src/test/java/com/atf/governance/application/ShopScenarioSources.java
+      - atf-governance/src/test/java/com/atf/governance/documentation/DocumentationRulesTest.java
+      - atf-governance/src/test/java/com/atf/governance/publication/ArtifactReleaseTest.java
+      - atf-governance/src/test/java/com/atf/governance/publication/ReportingPublicationTest.java
+      - atf-reporting/src/test/java/com/atf/reporting/BrowserApiReportTest.java
+      - atf-reporting/src/test/java/com/atf/reporting/ReportAdapterTest.java
+      - atf-shop/src/test/java/com/atf/shop/flow/AccountStageTest.java
+      - atf-shop/src/test/java/com/atf/shop/flow/CheckoutStageTest.java
+      - atf-shop/src/test/java/com/atf/shop/flow/ShopStageFixture.java
+      - atf-ui/src/test/java/com/atf/ui/UiContractTest.java
+      - atf-ui/src/test/java/com/atf/ui/api/BrowserApiTest.java
+```

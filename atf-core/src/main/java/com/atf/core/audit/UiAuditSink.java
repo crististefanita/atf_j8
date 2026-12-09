@@ -1,4 +1,4 @@
-package com.atf.core;
+package com.atf.core.audit;
 
 @FunctionalInterface
 public interface UiAuditSink {

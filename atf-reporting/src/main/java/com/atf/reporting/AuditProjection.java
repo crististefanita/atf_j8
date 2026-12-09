@@ -1,6 +1,6 @@
 package com.atf.reporting;
 
-import com.atf.core.UiAuditEvent;
+import com.atf.core.audit.UiAuditEvent;
 import java.security.MessageDigest;
 import java.util.HexFormat;
 import java.util.LinkedHashMap;

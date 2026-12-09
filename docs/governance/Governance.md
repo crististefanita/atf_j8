@@ -62,7 +62,7 @@ flowchart LR
 [Java source rules](../../atf-governance/src/main/java/com/atf/governance/BoundaryRules.java);
 [Markdown structure](../../atf-governance/src/main/java/com/atf/governance/DocumentationRules.java);
 [Code probes](../../atf-governance/src/test/java/com/atf/governance/JavaGovernanceTest.java);
-[Document probes](../../atf-governance/src/test/java/com/atf/governance/DocumentationRulesTest.java).
+[Document probes](../../atf-governance/src/test/java/com/atf/governance/documentation/DocumentationRulesTest.java).
 
 </details>
 
@@ -204,7 +204,7 @@ Historical evidence is checked against pinned Git blobs without being relabeled 
 
 Visual review expands every long selector disclosure and rejects horizontal clipping after expansion.
 
-[Diagram support checks](../../atf-governance/src/main/java/com/atf/governance/DocumentationRules.java) and [violation and repair probes](../../atf-governance/src/test/java/com/atf/governance/DocumentationRulesTest.java) reject borrowed legends, paragraph padding, hidden examples and oversized items.
+[Diagram support checks](../../atf-governance/src/main/java/com/atf/governance/DocumentationRules.java) and [violation and repair probes](../../atf-governance/src/test/java/com/atf/governance/documentation/DocumentationRulesTest.java) reject borrowed legends, paragraph padding, hidden examples and oversized items.
 
 Findings identify the document, rule, repair and recheck command.
 

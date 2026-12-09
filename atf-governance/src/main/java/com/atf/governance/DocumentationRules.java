@@ -18,7 +18,7 @@ import java.util.regex.Pattern;
 
 /** Native adapter: shared mechanics execute against explicitly owned local documentation policy. */
 public final class DocumentationRules {
-    static final String COMPACT_FLOW = "%%{init: {\"theme\":\"neutral\",\"themeVariables\":{\"fontSize\":\"15px\"},\"flowchart\":{\"curve\":\"linear\",\"nodeSpacing\":24,\"rankSpacing\":20,\"padding\":8}}}%%";
+    public static final String COMPACT_FLOW = "%%{init: {\"theme\":\"neutral\",\"themeVariables\":{\"fontSize\":\"15px\"},\"flowchart\":{\"curve\":\"linear\",\"nodeSpacing\":24,\"rankSpacing\":20,\"padding\":8}}}%%";
     private static final Pattern READING_LINK = Pattern.compile("\\[([^\\]]+)\\]\\([^\\n)]+\\)");
     private static final Pattern PRESENTATION = Pattern.compile("(?i)<(?:font|style|div|span|h[1-6])\\b|<[^>]*\\bstyle\\s*=");
     private static final Pattern MAVEN = Pattern.compile(

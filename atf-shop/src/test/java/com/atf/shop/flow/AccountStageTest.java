@@ -1,7 +1,7 @@
 package com.atf.shop.flow;
 
 import com.atf.core.Comparison;
-import com.atf.core.UiAuditEvent;
+import com.atf.core.audit.UiAuditEvent;
 import com.atf.shop.config.ShopCredentials;
 import com.atf.shop.validation.ShopEvidence;
 import java.io.IOException;

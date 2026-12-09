@@ -56,12 +56,19 @@ public final class JavaGovernanceTest {
         Assertions.assertTrue(findings.stream().anyMatch(row -> row.observed().contains("101 lines")));
     }
 
-    @Test public void governanceProductionPackagesUseThePublishedJ0Budget() throws Exception {
-        Path sources = RunConfiguration.findRoot().resolve("atf-governance/src/main/java");
-        var inventory = packageInventory(sources);
-        Assertions.assertFalse(inventory.isEmpty(), "Governance production sources must be present");
+    @Test public void reactorJavaPackagesUseThePublishedJ0Budget() throws Exception {
+        Path project = RunConfiguration.findRoot();
+        var inventory = new TreeMap<String, List<String>>();
+        for (String module : ConsumerGovernancePolicy.MODULES) {
+            for (String sourceSet : List.of("main", "test")) {
+                Path sources = project.resolve(module).resolve("src/" + sourceSet + "/java");
+                String prefix = module + ":" + sourceSet + ":";
+                packageInventory(sources).forEach((owner, files) -> inventory.put(prefix + owner, files));
+            }
+        }
+        Assertions.assertFalse(inventory.isEmpty(), "Authored reactor Java sources must be present");
         var findings = PackageCohesionRules.check(inventory, 8, Map.of());
-        Assertions.assertTrue(findings.isEmpty(), () -> "Split the oversized governance package by responsibility: " + findings);
+        Assertions.assertTrue(findings.isEmpty(), () -> "Split the oversized Java package by responsibility: " + findings);
     }
 
     @Test public void ninthGovernanceFileIsRejectedUntilItMovesToAnOwnedPackage(@TempDir Path sources) throws Exception {

@@ -70,7 +70,7 @@ flowchart LR
 
 [Overview and technologies](../../atf-governance/src/main/java/com/atf/governance/TechnologyRules.java);
 [Markdown contracts](../../atf-governance/src/main/java/com/atf/governance/DocumentationRules.java);
-[Negative controls](../../atf-governance/src/test/java/com/atf/governance/DocumentationRulesTest.java).
+[Negative controls](../../atf-governance/src/test/java/com/atf/governance/documentation/DocumentationRulesTest.java).
 
 </details>
 

@@ -1,7 +1,7 @@
 package com.atf.shop.flow;
 
 import com.atf.core.Comparison;
-import com.atf.core.UiAuditEvent;
+import com.atf.core.audit.UiAuditEvent;
 import com.atf.shop.contracts.OrderExpectation;
 import com.atf.shop.validation.ShopEvidence;
 import java.nio.file.Path;

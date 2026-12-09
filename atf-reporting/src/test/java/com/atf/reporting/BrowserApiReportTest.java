@@ -6,7 +6,7 @@ import com.atf.core.NetworkExchange;
 import com.atf.core.NetworkValidation;
 import com.atf.core.Outcome;
 import com.atf.core.RunConfiguration;
-import com.atf.core.UiAuditEvent;
+import com.atf.core.audit.UiAuditEvent;
 import java.net.URI;
 import java.nio.file.Files;
 import java.nio.file.Path;
