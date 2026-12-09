@@ -5,7 +5,7 @@ import atf.governance.jvm.layers.JavaLayerRules;
 import atf.governance.sources.SourceInventory;
 import atf.governance.sources.SourceRoot;
 import com.atf.core.RunConfiguration;
-import com.atf.governance.review.ReviewContract;
+import com.atf.governance.review.contract.ReviewContract;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -100,7 +100,7 @@ public final class ApplicationAlignmentTest {
         Assertions.assertEquals(java.util.Set.of("config/practice-shop.properties"), contract.configurationFiles());
         var expectedNames = java.util.Set.of("API product id", "API selected product belongs to search", "API cart request product",
                 "API cart contains configured line", "API order uses active cart", "UI/API invoice correlation");
-        Assertions.assertEquals(expectedNames, contract.parity().expectedValues().stream().map(com.atf.governance.review.ParityPolicy.ValueRule::comparison).collect(java.util.stream.Collectors.toSet()));
+        Assertions.assertEquals(expectedNames, contract.parity().expectedValues().stream().map(com.atf.governance.review.contract.ParityPolicy.ValueRule::comparison).collect(java.util.stream.Collectors.toSet()));
         Assertions.assertEquals(6, contract.parity().expectedValues().size());
         for (var rule : contract.parity().expectedValues()) {
             Assertions.assertEquals("API", rule.owner());

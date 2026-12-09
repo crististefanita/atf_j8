@@ -152,7 +152,7 @@ Biblioteca Reporting publicată încadrează coloanele flexibile în spațiul ga
 
 Guvernanța verifică geometria reală din TAB MCP, hash-ul HTML-ului selectat și inventarul acțiunilor din audit.
 
-[RenderingReview](../atf-governance/src/main/java/com/atf/governance/review/RenderingReview.java) refuză un badge PASS cu scroll sau acoperire incompletă și indică responsabilul și comanda de reverificare.
+[RenderingReview](../atf-governance/src/main/java/com/atf/governance/review/presentation/RenderingReview.java) refuză un badge PASS cu scroll sau acoperire incompletă și indică responsabilul și comanda de reverificare.
 
 La 1100 px, folosește aceste limite când verifici aspectul original.
 

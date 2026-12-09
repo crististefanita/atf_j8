@@ -1,6 +1,8 @@
-package com.atf.governance;
+package com.atf.governance.maven;
 
+import com.atf.governance.BoundaryRules;
 import atf.governance.maven.MavenPolicyRules;
+import com.atf.governance.ConsumerGovernancePolicy;
 import atf.governance.maven.MavenProject;
 import java.util.ArrayList;
 import java.util.List;

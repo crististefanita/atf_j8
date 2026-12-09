@@ -49,7 +49,7 @@ public final class GovernanceProfiles {
         return atf.governance.ownership.LegacyImplementationRules.Profile.consumer(List.of(
                 facade("BoundaryRules", "atf.governance.jvm.JavaSourceRules", "atf.governance.jvm.NamespaceOwnershipRules",
                         "atf.governance.jvm.JavaDeclarationSpacing"),
-                facade("MavenRules", "atf.governance.maven.MavenPolicyRules"),
+                facade("maven.MavenRules", "atf.governance.maven.MavenPolicyRules"),
                 facade("TechnologyRules", "atf.governance.documentation.profiled.TechnologyOverviewRules", "atf.governance.maven.MavenDependencyRules"),
                 facade("TranslationRules", "atf.governance.documentation.profiled.EditionLanguageRules"),
                 facade("DocumentationRules", "atf.governance.markdown.MarkdownChecks", "atf.governance.documentation.profiled.DiagramSupportRules",
@@ -60,7 +60,7 @@ public final class GovernanceProfiles {
                 facade("evidence.ReportCatalogRules", "atf.governance.evidence.CanonicalFiles"),
                 facade("review.EvidenceFiles", "atf.governance.evidence.CanonicalFiles"),
                 facade("review.PinnedSource", "atf.governance.evidence.GitPinnedFiles"),
-                facade("review.DocumentationReceiptReview", "atf.governance.evidence.CanonicalFiles")));
+                facade("review.receipts.DocumentationReceiptReview", "atf.governance.evidence.CanonicalFiles")));
     }
 
     private static atf.governance.ownership.LegacyImplementationRules.Facade facade(String relativeType, String... targets) {

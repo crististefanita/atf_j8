@@ -1,5 +1,6 @@
 package com.atf.governance.review;
 
+import com.atf.governance.review.contract.ReviewContract;
 import atf.governance.evidence.CanonicalFiles;
 import com.atf.rag.SourceRetrieval;
 import com.atf.api.JsonEvidence;

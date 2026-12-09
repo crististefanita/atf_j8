@@ -27,7 +27,7 @@ flowchart LR
 <summary><strong>Referințe — sursa măsurătorilor și a dovezilor</strong></summary>
 
 - [Colectarea duratelor în JUnit](../../atf-junit/src/main/java/com/atf/junit/UiTestExtension.java)
-- [Revizia dovezilor din raport](../../atf-governance/src/main/java/com/atf/governance/review/SelectionEvidenceRules.java)
+- [Revizia dovezilor din raport](../../atf-governance/src/main/java/com/atf/governance/review/selection/SelectionEvidenceRules.java)
 
 </details>
 

@@ -2,7 +2,7 @@ package com.atf.governance;
 
 import com.atf.core.RunConfiguration;
 import com.atf.governance.evidence.ReportCatalogRules;
-import com.atf.governance.review.ReviewContract;
+import com.atf.governance.review.contract.ReviewContract;
 import java.nio.file.Files;
 import java.util.Set;
 import java.util.stream.Collectors;

@@ -443,3 +443,100 @@ testChanges:
 ```
 
 </details>
+
+
+## J8-GOVERNANCE-DIRECTORIES-20261209
+
+```yaml
+testChanges:
+  - id: J8-GOVERNANCE-DIRECTORIES-20261209-EN
+    status: VERIFIED
+    evidenceSha256: 28981a4a87acef5bb5ec6f575984c20ef4b472aceec5dba83c73c635fe33aa01
+    allowDelete: true
+    base: d02bbd5d5277f056d3b624b52e191592820f0728
+    expires: 2027-03-09
+    reason: Group production review and Maven rules by responsibility and apply the published J0 package budget.
+    proof: 'mvn -o -pl atf-governance "-Dtest=JavaGovernanceTest,ProtectedTestChangesIT,GovernanceRulesTest,ReviewContractTest,EvidenceAdmissionTest,SelectionEvidenceRulesTest,RenderingReviewTest,ApplicationAlignmentTest,ApplicationOwnershipRulesTest,ExternalReviewTest,SharedGovernanceAdoptionTest" -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-governance/src/main/java/com/atf/governance/GovernanceProfiles.java
+      - atf-governance/src/main/java/com/atf/governance/MavenProfiles.java
+      - atf-governance/src/main/java/com/atf/governance/MavenRules.java
+      - atf-governance/src/main/java/com/atf/governance/evidence/ReportCatalogRules.java
+      - atf-governance/src/main/java/com/atf/governance/maven/MavenProfiles.java
+      - atf-governance/src/main/java/com/atf/governance/maven/MavenRules.java
+      - atf-governance/src/main/java/com/atf/governance/review/BundleReview.java
+      - atf-governance/src/main/java/com/atf/governance/review/DocumentationReceiptReview.java
+      - atf-governance/src/main/java/com/atf/governance/review/EngineParity.java
+      - atf-governance/src/main/java/com/atf/governance/review/EvidencePolicy.java
+      - atf-governance/src/main/java/com/atf/governance/review/ExecutionInputs.java
+      - atf-governance/src/main/java/com/atf/governance/review/GovernanceReview.java
+      - atf-governance/src/main/java/com/atf/governance/review/ParityPolicy.java
+      - atf-governance/src/main/java/com/atf/governance/review/RenderingReview.java
+      - atf-governance/src/main/java/com/atf/governance/review/ReviewContract.java
+      - atf-governance/src/main/java/com/atf/governance/review/ReviewInputs.java
+      - atf-governance/src/main/java/com/atf/governance/review/SelectionEvidenceRules.java
+      - atf-governance/src/main/java/com/atf/governance/review/contract/EngineParity.java
+      - atf-governance/src/main/java/com/atf/governance/review/contract/ParityPolicy.java
+      - atf-governance/src/main/java/com/atf/governance/review/contract/ReviewContract.java
+      - atf-governance/src/main/java/com/atf/governance/review/presentation/RenderingReview.java
+      - atf-governance/src/main/java/com/atf/governance/review/receipts/DocumentationReceiptReview.java
+      - atf-governance/src/main/java/com/atf/governance/review/selection/SelectionEvidenceRules.java
+      - atf-governance/src/test/java/com/atf/governance/ApplicationAlignmentTest.java
+      - atf-governance/src/test/java/com/atf/governance/ApplicationOwnershipRulesTest.java
+      - atf-governance/src/test/java/com/atf/governance/ArtifactReleaseTest.java
+      - atf-governance/src/test/java/com/atf/governance/GovernanceRulesTest.java
+      - atf-governance/src/test/java/com/atf/governance/JavaGovernanceTest.java
+      - atf-governance/src/test/java/com/atf/governance/OwnershipRulesTest.java
+      - atf-governance/src/test/java/com/atf/governance/ProjectGovernanceTest.java
+      - atf-governance/src/test/java/com/atf/governance/SharedGovernanceAdoptionTest.java
+      - atf-governance/src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java
+      - atf-governance/src/test/java/com/atf/governance/review/ExternalReviewTest.java
+      - atf-governance/src/test/java/com/atf/governance/review/RenderingReviewTest.java
+      - atf-governance/src/test/java/com/atf/governance/review/ReviewContractTest.java
+      - atf-governance/src/test/java/com/atf/governance/review/SelectionEvidenceRulesTest.java
+  - id: J8-GOVERNANCE-DIRECTORIES-20261209-RO
+    status: VERIFIED
+    evidenceSha256: 8a5d99d3cc5c4457f42c308876f80bc804eb4826241cb8a801deff056d907a57
+    allowDelete: true
+    base: 74606f07b54adf27e694df15838eef70a6ee9964
+    expires: 2027-03-09
+    reason: Grupează regulile Maven și de evaluare după responsabilitate și aplică pragul de pachete publicat în J0.
+    proof: 'mvn -o -pl atf-governance "-Dtest=JavaGovernanceTest,ProtectedTestChangesIT,GovernanceRulesTest,ReviewContractTest,EvidenceAdmissionTest,SelectionEvidenceRulesTest,RenderingReviewTest,ApplicationAlignmentTest,ApplicationOwnershipRulesTest,ExternalReviewTest,SharedGovernanceAdoptionTest" -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-governance/src/main/java/com/atf/governance/GovernanceProfiles.java
+      - atf-governance/src/main/java/com/atf/governance/MavenProfiles.java
+      - atf-governance/src/main/java/com/atf/governance/MavenRules.java
+      - atf-governance/src/main/java/com/atf/governance/evidence/ReportCatalogRules.java
+      - atf-governance/src/main/java/com/atf/governance/maven/MavenProfiles.java
+      - atf-governance/src/main/java/com/atf/governance/maven/MavenRules.java
+      - atf-governance/src/main/java/com/atf/governance/review/BundleReview.java
+      - atf-governance/src/main/java/com/atf/governance/review/DocumentationReceiptReview.java
+      - atf-governance/src/main/java/com/atf/governance/review/EngineParity.java
+      - atf-governance/src/main/java/com/atf/governance/review/EvidencePolicy.java
+      - atf-governance/src/main/java/com/atf/governance/review/ExecutionInputs.java
+      - atf-governance/src/main/java/com/atf/governance/review/GovernanceReview.java
+      - atf-governance/src/main/java/com/atf/governance/review/ParityPolicy.java
+      - atf-governance/src/main/java/com/atf/governance/review/RenderingReview.java
+      - atf-governance/src/main/java/com/atf/governance/review/ReviewContract.java
+      - atf-governance/src/main/java/com/atf/governance/review/ReviewInputs.java
+      - atf-governance/src/main/java/com/atf/governance/review/SelectionEvidenceRules.java
+      - atf-governance/src/main/java/com/atf/governance/review/contract/EngineParity.java
+      - atf-governance/src/main/java/com/atf/governance/review/contract/ParityPolicy.java
+      - atf-governance/src/main/java/com/atf/governance/review/contract/ReviewContract.java
+      - atf-governance/src/main/java/com/atf/governance/review/presentation/RenderingReview.java
+      - atf-governance/src/main/java/com/atf/governance/review/receipts/DocumentationReceiptReview.java
+      - atf-governance/src/main/java/com/atf/governance/review/selection/SelectionEvidenceRules.java
+      - atf-governance/src/test/java/com/atf/governance/ApplicationAlignmentTest.java
+      - atf-governance/src/test/java/com/atf/governance/ApplicationOwnershipRulesTest.java
+      - atf-governance/src/test/java/com/atf/governance/ArtifactReleaseTest.java
+      - atf-governance/src/test/java/com/atf/governance/GovernanceRulesTest.java
+      - atf-governance/src/test/java/com/atf/governance/JavaGovernanceTest.java
+      - atf-governance/src/test/java/com/atf/governance/OwnershipRulesTest.java
+      - atf-governance/src/test/java/com/atf/governance/ProjectGovernanceTest.java
+      - atf-governance/src/test/java/com/atf/governance/SharedGovernanceAdoptionTest.java
+      - atf-governance/src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java
+      - atf-governance/src/test/java/com/atf/governance/review/ExternalReviewTest.java
+      - atf-governance/src/test/java/com/atf/governance/review/RenderingReviewTest.java
+      - atf-governance/src/test/java/com/atf/governance/review/ReviewContractTest.java
+      - atf-governance/src/test/java/com/atf/governance/review/SelectionEvidenceRulesTest.java
+```

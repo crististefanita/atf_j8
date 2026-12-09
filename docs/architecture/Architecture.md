@@ -32,7 +32,7 @@ flowchart LR
 <details>
 <summary><strong>Referințe — sursă și limita reviziei</strong></summary>
 
-[Regulile modulelor](../../atf-governance/src/main/java/com/atf/governance/MavenRules.java); [Ciclul Jupiter](../../atf-junit/src/main/java/com/atf/junit/UiTestExtension.java).
+[Regulile modulelor](../../atf-governance/src/main/java/com/atf/governance/maven/MavenRules.java); [Ciclul Jupiter](../../atf-junit/src/main/java/com/atf/junit/UiTestExtension.java).
 
 </details>
 
@@ -70,7 +70,7 @@ flowchart LR
 <details>
 <summary><strong>Referințe — sursă și limita reviziei</strong></summary>
 
-[Regulile modulelor](../../atf-governance/src/main/java/com/atf/governance/MavenRules.java); [Ciclul Jupiter](../../atf-junit/src/main/java/com/atf/junit/UiTestExtension.java).
+[Regulile modulelor](../../atf-governance/src/main/java/com/atf/governance/maven/MavenRules.java); [Ciclul Jupiter](../../atf-junit/src/main/java/com/atf/junit/UiTestExtension.java).
 
 </details>
 

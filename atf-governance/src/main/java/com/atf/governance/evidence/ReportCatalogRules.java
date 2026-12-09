@@ -3,7 +3,7 @@ package com.atf.governance.evidence;
 import atf.governance.evidence.CanonicalFiles;
 import com.atf.api.JsonEvidence;
 import com.atf.governance.BoundaryRules;
-import com.atf.governance.review.ReviewContract;
+import com.atf.governance.review.contract.ReviewContract;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;

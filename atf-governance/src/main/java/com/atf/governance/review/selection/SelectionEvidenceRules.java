@@ -1,4 +1,4 @@
-package com.atf.governance.review;
+package com.atf.governance.review.selection;
 
 import atf.governance.evidence.OrderedExecutionEvidence;
 import com.fasterxml.jackson.databind.JsonNode;
@@ -49,7 +49,7 @@ public final class SelectionEvidenceRules {
         };
     }
 
-    static int schemaVersion(JsonNode timings) {
+    public static int schemaVersion(JsonNode timings) {
         var version = timings.path("schemaVersion");
         if (version.isMissingNode()) return 1;
         return version.isIntegralNumber() && version.canConvertToInt() ? version.intValue() : 0;
