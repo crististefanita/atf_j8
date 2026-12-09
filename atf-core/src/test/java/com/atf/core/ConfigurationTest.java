@@ -1,5 +1,7 @@
 package com.atf.core;
 
+import com.atf.core.audit.UiAuditEvent;
+
 import java.nio.file.Path;
 import java.util.Properties;
 import org.junit.jupiter.api.Assertions;
