@@ -611,3 +611,30 @@ testChanges:
       - atf-ui/src/test/java/com/atf/ui/UiContractTest.java
       - atf-ui/src/test/java/com/atf/ui/api/BrowserApiTest.java
 ```
+
+
+## J8-AUDIT-CONSUMER-20261210
+
+```yaml
+testChanges:
+  - id: J8-AUDIT-CONSUMER-20261210-EN
+    status: VERIFIED
+    evidenceSha256: cac3ffc699bce6d3ace588e1596850e581e73d3b41e369a63f2d187752abdc57
+    allowDelete: false
+    base: 76f9d69bb44e3c39f01406ec75c07e7946c2b4b5
+    expires: 2027-03-09
+    reason: Keep the existing core audit contract test on the relocated UiAuditEvent type.
+    proof: 'mvn -o -pl atf-core,atf-ui,atf-reporting,atf-junit,atf-governance "-Dtest=ConfigurationTest,UiContractTest,ReportAdapterTest,BrowserApiReportTest,JUnitAdapterTest,JavaGovernanceTest,ProtectedTestChangesIT" -Dsurefire.failIfNoSpecifiedTests=false clean test'
+    paths:
+      - atf-core/src/test/java/com/atf/core/ConfigurationTest.java
+  - id: J8-AUDIT-CONSUMER-20261210-RO
+    status: VERIFIED
+    evidenceSha256: 474af7793710eb3eb9a9a6348a66b18efb2173ce69d7a418dadaed3ddae41bac
+    allowDelete: false
+    base: 48c428b8987f54a0d090bc283dcd6a894276f494
+    expires: 2027-03-09
+    reason: Păstrează testul contractului de audit din Core după mutarea tipului UiAuditEvent.
+    proof: 'mvn -o -pl atf-core,atf-ui,atf-reporting,atf-junit,atf-governance "-Dtest=ConfigurationTest,UiContractTest,ReportAdapterTest,BrowserApiReportTest,JUnitAdapterTest,JavaGovernanceTest,ProtectedTestChangesIT" -Dsurefire.failIfNoSpecifiedTests=false clean test'
+    paths:
+      - atf-core/src/test/java/com/atf/core/ConfigurationTest.java
+```
