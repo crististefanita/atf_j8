@@ -1,5 +1,16 @@
 # Rapoarte Extent acceptate
 
+<a id="shop-pliers-20261209"></a>
+
+## Șase scenarii Shop pe Playwright și Selenium
+
+Rularea din 9 decembrie 2026 a trecut 6/6 pe fiecare motor pe revizia `a882c8b`. Instanța izolată Toolshop Sprint 5 a folosit Pliers din stoc, cantitatea 2 și câte un cont sintetic proaspăt. [Manifestul](shop-pliers-20261209/manifest.json) leagă fișierele originale, revizia și intrările rulării.
+
+| Motor | Raport Extent | Comparații | Rezultat nativ |
+| --- | --- | --- | --- |
+| Playwright | [Extent](shop-pliers-20261209/playwright/extent-report.html) | [Audit](shop-pliers-20261209/playwright/audit.json) | [6/6](shop-pliers-20261209/playwright/TEST-junit-jupiter.xml) |
+| Selenium | [Extent](shop-pliers-20261209/selenium/extent-report.html) | [Audit](shop-pliers-20261209/selenium/audit.json) | [6/6](shop-pliers-20261209/selenium/TEST-junit-jupiter.xml) |
+
 Lotul păstrat **20261203-082131** aparține reviziei `2395ba2`. Pentru o calificare actuală, urmează [strategia de testare](../../docs/testing/README.md) și [ghidul rezultatelor](../../docs/testing/Results.md).
 
 Aceleași șase metode existente au trecut pe ambele motoare reale, printr-o singură selecție nativă pe motor. Fiecare HTML este raportul original complet al motorului, cu navigare între scenarii și rezultate independente.
