@@ -4,6 +4,7 @@ import com.atf.api.JsonEvidence;
 import com.atf.core.Comparison;
 import com.atf.core.NetworkExchange;
 import com.atf.core.NetworkValidation;
+import com.fasterxml.jackson.databind.JsonNode;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -55,7 +56,7 @@ public final class ShopApiRules {
         var body = JsonEvidence.read(exchange.requestJson());
         rows.add(Comparison.text("API cart request product", productId, body.path("product_id").asText()));
         rows.add(new Comparison("API cart request quantity", Integer.toString(quantity), body.path("quantity").asText(),
-                body.path("quantity").isIntegralNumber() && body.path("quantity").asInt() == quantity));
+                quantityMatches(body.path("quantity"), quantity)));
         return new NetworkValidation(exchange, rows);
     }
 
@@ -64,14 +65,17 @@ public final class ShopApiRules {
         var items = JsonEvidence.read(exchange.responseJson()).path("cart_items");
         boolean found = false;
         for (var item : items) {
-            if (item.path("product_id").asText().equals(productId) && item.path("quantity").isIntegralNumber()
-                    && item.path("quantity").asInt() == quantity) {
+            if (item.path("product_id").asText().equals(productId) && quantityMatches(item.path("quantity"), quantity)) {
                 found = true;
             }
         }
         rows.add(new Comparison("API cart contains configured line", productId + " quantity=" + quantity,
                 found ? productId + " quantity=" + quantity : "matching line absent", found));
         return new NetworkValidation(exchange, rows);
+    }
+
+    private static boolean quantityMatches(JsonNode observed, int expected) {
+        return observed.isIntegralNumber() && observed.canConvertToInt() && observed.intValue() == expected;
     }
 
     public static NetworkValidation payment(NetworkExchange exchange, String configured) {
