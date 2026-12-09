@@ -1,4 +1,4 @@
-package com.atf.governance.review;
+package com.atf.governance.review.contract;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import java.util.ArrayList;
@@ -39,7 +39,7 @@ public record ParityPolicy(List<ValueRule> expectedValues, List<String> routeSeg
         return new ParityPolicy(values, segments);
     }
 
-    String expected(String owner, String name, String value) {
+    public String expected(String owner, String name, String value) {
         for (var rule : expectedValues) if (rule.owner().equals(owner) && rule.comparison().equals(name)) {
             if (rule.format().equals("ULID")) return value.replaceAll("(?i)\\b" + ULID + "\\b", "{generated-id}");
             return value.replaceAll(Pattern.quote(rule.prefix()) + "[A-Za-z0-9-]+", rule.prefix() + "{generated}");
@@ -47,7 +47,7 @@ public record ParityPolicy(List<ValueRule> expectedValues, List<String> routeSeg
         return value;
     }
 
-    String url(String value) {
+    public String url(String value) {
         for (String segment : routeSegments)
             value = value.replaceAll("(?i)(" + Pattern.quote('/' + segment + '/') + ")" + ULID + "(?=[/?#]|$)", "$1{generated-id}");
         return value;

@@ -1,5 +1,7 @@
-package com.atf.governance.review;
+package com.atf.governance.review.receipts;
 
+import com.atf.governance.review.BundleReview;
+import com.atf.governance.review.ReviewInputs;
 import atf.governance.evidence.CanonicalFiles;
 import com.atf.governance.DocumentationRules;
 import com.fasterxml.jackson.databind.JsonNode;

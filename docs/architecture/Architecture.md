@@ -32,7 +32,7 @@ flowchart LR
 <details>
 <summary><strong>References — source and review scope</strong></summary>
 
-[Module rules](../../atf-governance/src/main/java/com/atf/governance/MavenRules.java); [Jupiter lifecycle](../../atf-junit/src/main/java/com/atf/junit/UiTestExtension.java).
+[Module rules](../../atf-governance/src/main/java/com/atf/governance/maven/MavenRules.java); [Jupiter lifecycle](../../atf-junit/src/main/java/com/atf/junit/UiTestExtension.java).
 
 </details>
 
@@ -70,7 +70,7 @@ flowchart LR
 <details>
 <summary><strong>References — source and review scope</strong></summary>
 
-[Module rules](../../atf-governance/src/main/java/com/atf/governance/MavenRules.java); [Jupiter lifecycle](../../atf-junit/src/main/java/com/atf/junit/UiTestExtension.java).
+[Module rules](../../atf-governance/src/main/java/com/atf/governance/maven/MavenRules.java); [Jupiter lifecycle](../../atf-junit/src/main/java/com/atf/junit/UiTestExtension.java).
 
 </details>
 

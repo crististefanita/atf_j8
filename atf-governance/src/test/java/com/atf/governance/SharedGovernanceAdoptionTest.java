@@ -1,5 +1,6 @@
 package com.atf.governance;
 
+import com.atf.governance.maven.MavenRules;
 import atf.governance.Admission;
 import atf.governance.LibraryIdentity;
 import atf.governance.ProjectScope;
@@ -161,7 +162,7 @@ public final class SharedGovernanceAdoptionTest {
         // Preserve the published baseline and make the reviewed catalog-boundary renames explicit.
         var renames = Map.of(
                 "com.atf.governance.ArtifactReleaseTest#onlyTheLatestTwoIdentifiedEvidenceReleasesRemain",
-                "com.atf.governance.ArtifactReleaseTest#onlySelectedExtentOriginalsAndNavigationRemainInThePublishedCatalog",
+                "com.atf.governance.ArtifactReleaseTest#thePublishedCatalogKeepsSelectedExtentOriginalsAndTheQualifiedShopCohort",
                 "com.atf.governance.ArtifactReleaseTest#renderingAndPairedDocumentationReviewsBindTheActualFiles",
                 "com.atf.governance.ArtifactReleaseTest#retainedHtmlKeepsNamedPassedScenariosAndReadableAuthoredComparisons");
         Assertions.assertTrue(expected.containsAll(renames.keySet()), "GOV-NATIVE-MIGRATION: retain an explicit original identity for each reviewed rename.");
@@ -179,11 +180,17 @@ public final class SharedGovernanceAdoptionTest {
         Assertions.assertTrue(copied.isEmpty(),
                 () -> "GOV-NATIVE-MIGRATION: remove duplicated producer-owned cases " + copied);
         requireConsumerDiscovery(expected, discovered, transferred);
+        Assertions.assertTrue(discovered.containsAll(Set.of(
+                "com.atf.governance.JavaGovernanceTest#governanceProductionPackagesUseThePublishedJ0Budget",
+                "com.atf.governance.JavaGovernanceTest#ninthGovernanceFileIsRejectedUntilItMovesToAnOwnedPackage")),
+                "GOV-NATIVE-DISCOVERY: run the J0 package-budget controls in Jupiter.");
         try (var source = getClass().getResourceAsStream("/governance/native-identities-3011fbc.txt")) {
             Assertions.assertNotNull(source, "GOV-NATIVE-BASELINE: retain the actual independent pre-migration discovery inventory.");
             var actualBaseline = new String(source.readAllBytes(), StandardCharsets.UTF_8).lines().toList();
             Assertions.assertEquals(109, actualBaseline.size());
             var catalogRename = Map.of(
+                    "com.atf.governance.ArtifactReleaseTest#onlySelectedExtentOriginalsAndNavigationRemainInThePublishedCatalog",
+                    "com.atf.governance.ArtifactReleaseTest#thePublishedCatalogKeepsSelectedExtentOriginalsAndTheQualifiedShopCohort",
                     "com.atf.governance.OwnershipRulesTest#sameDayCohortsRequireARealUtcTimestampInsteadOfTopicAlphabeticalOrder",
                     "com.atf.governance.OwnershipRulesTest#datedCopiesOfAnAcceptedReportAreRefusedByTheStableCatalog");
             Assertions.assertTrue(actualBaseline.containsAll(catalogRename.keySet()), "GOV-NATIVE-MIGRATION: retain the original dated-catalog identity.");

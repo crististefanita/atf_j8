@@ -1,8 +1,17 @@
 package com.atf.governance;
 
+import atf.governance.packages.PackageCohesionRules;
+import atf.governance.sources.SourceInventory;
+import com.atf.core.RunConfiguration;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 public final class JavaGovernanceTest {
     private static final String MAIN = "atf-ui/src/main/java/com/atf/ui/Probe.java";
@@ -45,6 +54,44 @@ public final class JavaGovernanceTest {
         assertFinding(findings, "CODE-METHOD-SIZE", MAIN);
         assertFinding(findings, "CODE-CLASS-SIZE", MAIN);
         Assertions.assertTrue(findings.stream().anyMatch(row -> row.observed().contains("101 lines")));
+    }
+
+    @Test public void governanceProductionPackagesUseThePublishedJ0Budget() throws Exception {
+        Path sources = RunConfiguration.findRoot().resolve("atf-governance/src/main/java");
+        var inventory = packageInventory(sources);
+        Assertions.assertFalse(inventory.isEmpty(), "Governance production sources must be present");
+        var findings = PackageCohesionRules.check(inventory, 8, Map.of());
+        Assertions.assertTrue(findings.isEmpty(), () -> "Split the oversized governance package by responsibility: " + findings);
+    }
+
+    @Test public void ninthGovernanceFileIsRejectedUntilItMovesToAnOwnedPackage(@TempDir Path sources) throws Exception {
+        Path owner = Files.createDirectories(sources.resolve("com/atf/governance"));
+        for (int index = 1; index <= 8; index++) {
+            Files.writeString(owner.resolve("Rule" + index + ".java"), "package com.atf.governance;");
+        }
+        Assertions.assertTrue(PackageCohesionRules.check(packageInventory(sources), 8, Map.of()).isEmpty());
+
+        Path ninth = Files.writeString(owner.resolve("Rule9.java"), "package com.atf.governance;");
+        var findings = PackageCohesionRules.check(packageInventory(sources), 8, Map.of());
+        Assertions.assertEquals(1, findings.size());
+        Assertions.assertEquals("com.atf.governance", findings.getFirst().scope());
+        Assertions.assertTrue(findings.getFirst().files().contains("Rule9.java"));
+
+        Path maven = Files.createDirectory(owner.resolve("maven"));
+        Files.delete(ninth);
+        Files.writeString(maven.resolve("Rule9.java"), "package com.atf.governance.maven;");
+        Assertions.assertTrue(PackageCohesionRules.check(packageInventory(sources), 8, Map.of()).isEmpty());
+    }
+
+    private static Map<String, List<String>> packageInventory(Path sourceRoot) throws Exception {
+        var inventory = new TreeMap<String, List<String>>();
+        for (Path file : SourceInventory.files(sourceRoot)) {
+            String name = file.getFileName().toString();
+            if (!name.endsWith(".java") || name.equals("package-info.java") || name.equals("module-info.java")) continue;
+            String owner = sourceRoot.relativize(file.getParent()).toString().replace(java.io.File.separatorChar, '.');
+            inventory.computeIfAbsent(owner, ignored -> new ArrayList<>()).add(name);
+        }
+        return inventory;
     }
 
     private static void assertFinding(List<BoundaryRules.Finding> findings, String rule, String path) {

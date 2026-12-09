@@ -1,5 +1,7 @@
-package com.atf.governance.review;
+package com.atf.governance.review.contract;
 
+import com.atf.governance.review.BundleReview;
+import com.atf.governance.review.EvidenceFiles;
 import atf.governance.evidence.CanonicalFiles;
 import com.atf.api.JsonEvidence;
 import com.fasterxml.jackson.databind.JsonNode;
@@ -108,7 +110,7 @@ public record ReviewContract(String path, Map<String, Mode> scenarios, ParityPol
         return value.asText();
     }
 
-    static Invalid invalid(String rule, String path, String repair) { return new Invalid(rule, path, repair); }
+    public static Invalid invalid(String rule, String path, String repair) { return new Invalid(rule, path, repair); }
 
     public static final class Invalid extends IllegalArgumentException {
         private final String rule;

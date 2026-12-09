@@ -1,4 +1,4 @@
-package com.atf.governance.review;
+package com.atf.governance.review.contract;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import java.util.ArrayList;

@@ -1,5 +1,6 @@
 package com.atf.governance.review;
 
+import com.atf.governance.review.receipts.DocumentationReceiptReview;
 import atf.governance.evidence.CanonicalFiles;
 import com.atf.api.JsonEvidence;
 import java.nio.file.Files;

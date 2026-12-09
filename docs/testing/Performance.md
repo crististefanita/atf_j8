@@ -27,7 +27,7 @@ flowchart LR
 <summary><strong>References — timing and evidence owners</strong></summary>
 
 - [JUnit timing capture](../../atf-junit/src/main/java/com/atf/junit/UiTestExtension.java)
-- [Report evidence review](../../atf-governance/src/main/java/com/atf/governance/review/SelectionEvidenceRules.java)
+- [Report evidence review](../../atf-governance/src/main/java/com/atf/governance/review/selection/SelectionEvidenceRules.java)
 
 </details>
 

@@ -1,5 +1,6 @@
 package com.atf.governance;
 
+import com.atf.governance.maven.MavenRules;
 import java.util.List;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;

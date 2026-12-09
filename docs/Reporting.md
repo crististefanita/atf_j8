@@ -152,7 +152,7 @@ The published Reporting library fits flexible columns to the host while preservi
 
 Governance reconciles actual TAB MCP geometry, the selected HTML hash and the audit action inventory.
 
-[RenderingReview](../atf-governance/src/main/java/com/atf/governance/review/RenderingReview.java) rejects a PASS badge with scrolling or incomplete coverage and names its owner and recheck command.
+[RenderingReview](../atf-governance/src/main/java/com/atf/governance/review/presentation/RenderingReview.java) rejects a PASS badge with scrolling or incomplete coverage and names its owner and recheck command.
 
 At 1100 px, use these bounds when reviewing the original layout.
 

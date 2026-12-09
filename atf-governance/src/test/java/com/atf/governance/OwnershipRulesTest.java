@@ -1,5 +1,6 @@
 package com.atf.governance;
 
+import com.atf.governance.maven.MavenRules;
 import atf.governance.jvm.JavaSourceContext;
 import atf.governance.ownership.LegacyImplementationRules;
 import com.atf.governance.evidence.ReportCatalogRules;
@@ -28,7 +29,7 @@ public final class OwnershipRulesTest {
     @Test public void governanceImportsAndQualifiedCallsCannotLeakIntoOtherOwners() throws Exception {
         String path = "atf-shop/src/test/java/com/atf/shop/Probe.java";
         for (String source : List.of("package com.atf.shop; import com.atf.governance.BoundaryRules; class Probe {}",
-                "package com.atf.shop; class Probe { com.atf.governance.review.ReviewContract contract; }"))
+                "package com.atf.shop; class Probe { com.atf.governance.review.contract.ReviewContract contract; }"))
             assertRule(BoundaryRules.inspect("atf-shop", path, source), "GOVERNANCE-DEPENDENCY");
         Assertions.assertTrue(BoundaryRules.inspect("atf-shop", path,
                 "package com.atf.shop; class Probe { String example = \"com.atf.governance.BoundaryRules\"; }").isEmpty());

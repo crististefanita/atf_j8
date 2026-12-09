@@ -1,5 +1,6 @@
 package com.atf.governance;
 
+import com.atf.governance.maven.MavenRules;
 import atf.governance.LibraryIdentity;
 import atf.governance.ProjectScope;
 import atf.governance.documentation.profiled.FeedbackTableRules;

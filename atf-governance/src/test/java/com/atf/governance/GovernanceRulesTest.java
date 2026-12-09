@@ -1,5 +1,6 @@
 package com.atf.governance;
 
+import com.atf.governance.maven.MavenRules;
 import atf.governance.documentation.profiled.TextIdentityRules;
 import java.nio.file.Files;
 import java.nio.file.Path;
