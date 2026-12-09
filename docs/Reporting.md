@@ -75,7 +75,7 @@ Reporter failures after close remain diagnostic failures without relabeling the 
 
 ## Presentation contract
 
-External evidence bundles keep the original HTML and native XML beside a verification receipt. The published catalog contains only Extent HTML and reading guides.
+External evidence bundles keep the original HTML and native XML beside a verification receipt. The published catalog retains the stable Extent pair and the qualified [Pliers cohort](../artifacts/reports/shop-pliers-20261209/manifest.json), with its original native results, audit, lifecycle and input receipts.
 
 Its `sourceInputs` digests bind the test to the page helpers, lifecycle, actions and selected provider that produced the evidence.
 
