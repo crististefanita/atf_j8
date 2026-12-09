@@ -94,7 +94,7 @@ mvn -B -ntp -Pui '-Dui.engine=playwright' '-Dui.browser.binary=<browser-file>' v
 | Familie | Valori | Contract |
 |---|---|---|
 | shop.api.url | Originea API HTTPS | Fără credentiale, query, fragment sau cale de serviciu |
-| shop.product.name / shop.quantity | Combination Pliers / 2 | Produs explicit și cantitate 1..99 |
+| shop.product.name / shop.quantity | Pliers / 2 | Produs explicit și cantitate 1..99 |
 | shop.payment.method | Cash on Delivery | Doar metoda demo selectată |
 | shop.guest.* | Email și nume sintetice | Date de test configurate, fără identități reale |
 | shop.billing.* | Țară, cod poștal, număr, stradă, oraș și stat | Completare după stabilizarea căutării asincrone |
