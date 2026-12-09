@@ -88,6 +88,11 @@ final class CheckoutStage {
 
     private void billing() {
         evidence.ready(ShopControl.COUNTRY);
+        if (scenario.authenticated()) {
+            String postalCode = ShopControl.POSTAL_CODE.selector();
+            ui.await("Saved billing address is populated", postalCode, () -> ui.observe(postalCode),
+                    field -> field.visible() && !field.value().isBlank());
+        }
         long fence = ui.trafficMarker();
         ui.select("Select billing country", ShopControl.COUNTRY.selector(), settings.billing().country());
         fill(ShopControl.POSTAL_CODE, settings.billing().postalCode());
