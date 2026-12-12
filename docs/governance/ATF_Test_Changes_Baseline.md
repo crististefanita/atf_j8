@@ -644,3 +644,36 @@ testChanges:
     paths:
       - atf-core/src/test/java/com/atf/core/ConfigurationTest.java
 ```
+
+<a id="reusable-naming"></a>
+
+<details>
+<summary><strong>Denumiri reutilizabile</strong></summary>
+
+```yaml
+testChanges:
+  - id: REUSABLE-NAMING-EN
+    status: VERIFIED
+    evidenceSha256: 1e882173cc926af657d43be3e189e311761085209c5944d5f8d8045cba09bb6a
+    allowDelete: false
+    base: 3c1b036500705c77774177b5b94346891d65c13e
+    expires: 2027-01-03
+    reason: Confirm generic identities in maintained sources while preserving the original verified controls.
+    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.governance.ProjectGovernanceTest,com.atf.governance.SharedGovernanceAdoptionTest test'
+    paths:
+      - atf-governance/src/test/java/com/atf/governance/ProjectGovernanceTest.java
+      - atf-governance/src/test/java/com/atf/governance/SharedGovernanceAdoptionTest.java
+  - id: REUSABLE-NAMING-RO
+    status: VERIFIED
+    evidenceSha256: 9c2161a4c5aa65cb320cbd5ccaa4d7cb009754511cfeeccce290314e4874045f
+    allowDelete: false
+    base: cbe9cbfd39de29c16f28072101fd4fd797b8f028
+    expires: 2027-01-03
+    reason: Confirm generic identities in maintained sources while preserving the original verified controls.
+    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.governance.ProjectGovernanceTest,com.atf.governance.SharedGovernanceAdoptionTest test'
+    paths:
+      - atf-governance/src/test/java/com/atf/governance/ProjectGovernanceTest.java
+      - atf-governance/src/test/java/com/atf/governance/SharedGovernanceAdoptionTest.java
+```
+
+</details>

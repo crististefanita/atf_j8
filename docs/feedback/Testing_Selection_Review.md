@@ -101,32 +101,3 @@ testChanges:
 ```
 
 </details>
-
-<details>
-<summary><strong>Reusable naming</strong></summary>
-
-```yaml
-testChanges:
-  - id: REUSABLE-NAMING-EN
-    status: ACTIVE
-    allowDelete: false
-    base: 3c1b036500705c77774177b5b94346891d65c13e
-    expires: 2027-01-03
-    reason: Confirm generic identities in maintained sources while preserving the original verified controls.
-    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.governance.ProjectGovernanceTest,com.atf.governance.SharedGovernanceAdoptionTest test'
-    paths:
-      - atf-governance/src/test/java/com/atf/governance/ProjectGovernanceTest.java
-      - atf-governance/src/test/java/com/atf/governance/SharedGovernanceAdoptionTest.java
-  - id: REUSABLE-NAMING-RO
-    status: ACTIVE
-    allowDelete: false
-    base: cbe9cbfd39de29c16f28072101fd4fd797b8f028
-    expires: 2027-01-03
-    reason: Confirm generic identities in maintained sources while preserving the original verified controls.
-    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.governance.ProjectGovernanceTest,com.atf.governance.SharedGovernanceAdoptionTest test'
-    paths:
-      - atf-governance/src/test/java/com/atf/governance/ProjectGovernanceTest.java
-      - atf-governance/src/test/java/com/atf/governance/SharedGovernanceAdoptionTest.java
-```
-
-</details>
