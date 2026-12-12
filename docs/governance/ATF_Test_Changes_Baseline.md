@@ -2,7 +2,7 @@
 
 ## Pe scurt
 
-Schimbările la testele protejate cer un motiv clar, un domeniu agreat și rezultate originale. Pagina ghidează revizia și păstrează dovezile deciziilor încheiate.
+Testele și controalele locale aparțin proiectului J8. J0 întreține regulile și bibliotecile comune. Registrul leagă schimbările protejate de domeniul revizuit și de rezultatul nativ.
 
 ## Ce intră în revizie
 
@@ -12,11 +12,15 @@ Schimbările la testele protejate cer un motiv clar, un domeniu agreat și rezul
 
 [Profilul căilor protejate](../../atf-governance/contracts/test-change-paths.txt) definește domeniul local. Include sursele de test, fișierele POM și setările de rulare.
 
+<a id="test-change-review"></a>
+
 ## De la schimbare la dovadă
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
+    accTitle: Traseul unei schimbări de test
+    accDescr: Domeniul trece prin aprobare, probă nativă și înregistrare.
     Scope["Domeniu"] -->|trimite| Owner["Aprobare"]
     Owner -->|aprobă| Proof["Dovadă"]
     Proof -->|verifică| Record["Registru"]
@@ -37,7 +41,7 @@ flowchart LR
 
 - [Politica proiectului](Governance.md)
 - [Punctul de intrare pentru revizie](../../atf-governance/src/test/java/com/atf/governance/ProtectedTestChangesIT.java)
-- [Registrul bibliotecii comune](https://github.com/crististefanita/atf_j0/blob/main/docs/governance/ATF_Test_Changes_Baseline.md)
+- [Registrul bibliotecii comune](https://github.com/crististefanita/atf_j0/blob/main_RO/docs/governance/ATF_Test_Changes_Baseline.md)
 
 </details>
 
