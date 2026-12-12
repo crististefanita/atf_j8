@@ -31,7 +31,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: j8-shop-quick-${{ github.ref }}
+  group: shop-quick-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -53,7 +53,7 @@ jobs:
       - name: Run existing Shop and evidence checks
         shell: bash
         run: |
-          proof="$RUNNER_TEMP/j8-shop-quick"
+          proof="$RUNNER_TEMP/shop-quick"
           mkdir -p "$proof"
           git rev-parse HEAD > "$proof/reviewer-commit.txt"
           mvn -B -ntp -pl atf-shop,atf-governance -am -DskipTests install
@@ -74,20 +74,20 @@ jobs:
       - name: Retain the native replay and its refusal control
         shell: bash
         run: |
-          export J8_REPLAY="$RUNNER_TEMP/j8-shop-quick/replay"
-          mkdir -p "$J8_REPLAY"
+          export SHOP_REPLAY="$RUNNER_TEMP/shop-quick/replay"
+          mkdir -p "$SHOP_REPLAY"
           mvn -B -ntp -pl atf-governance org.apache.maven.plugins:maven-dependency-plugin:3.8.1:build-classpath \
-            -DincludeScope=runtime -Dmdep.outputFile="$J8_REPLAY/native.classpath"
+            -DincludeScope=runtime -Dmdep.outputFile="$SHOP_REPLAY/native.classpath"
 
-          cp -R atf-rag/pilot "$RUNNER_TEMP/j8-pilot"
-          npm --prefix "$RUNNER_TEMP/j8-pilot" ci --ignore-scripts
-          export ATF_PILOT_NATIVE_CASE="$J8_REPLAY/native-case.json"
+          cp -R atf-rag/pilot "$RUNNER_TEMP/shop-rag-pilot"
+          npm --prefix "$RUNNER_TEMP/shop-rag-pilot" ci --ignore-scripts
+          export ATF_PILOT_NATIVE_CASE="$SHOP_REPLAY/native-case.json"
           node --input-type=module <<'JS'
           import { readFileSync, writeFileSync } from 'node:fs';
           import { delimiter, join, resolve } from 'node:path';
 
           const root = process.cwd();
-          const proof = process.env.J8_REPLAY;
+          const proof = process.env.SHOP_REPLAY;
           const runtime = join(process.env.JAVA_HOME, 'bin', 'java');
           const evidence = resolve('artifacts/reports/shop-pliers-20261209');
           const classpathFile = join(proof, 'native.classpath');
@@ -105,17 +105,17 @@ jobs:
           };
           writeFileSync(process.env.ATF_PILOT_NATIVE_CASE, JSON.stringify(descriptor));
           JS
-          node --test --test-reporter=tap "$RUNNER_TEMP/j8-pilot/pilot.test.mjs" | tee "$J8_REPLAY/pilot.tap"
-          test -s "$J8_REPLAY/accepted.json.result.json"
-          test -s "$J8_REPLAY/changed.json"
+          node --test --test-reporter=tap "$RUNNER_TEMP/shop-rag-pilot/pilot.test.mjs" | tee "$SHOP_REPLAY/pilot.tap"
+          test -s "$SHOP_REPLAY/accepted.json.result.json"
+          test -s "$SHOP_REPLAY/changed.json"
       - name: Retain native results and replay receipts
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: j8-shop-quick-${{ github.run_attempt }}-${{ github.sha }}
+          name: shop-quick-${{ github.run_attempt }}-${{ github.sha }}
           path: |
-            ${{ runner.temp }}/j8-shop-quick/reviewer-commit.txt
-            ${{ runner.temp }}/j8-shop-quick/replay/*.json
-            ${{ runner.temp }}/j8-shop-quick/replay/pilot.tap
+            ${{ runner.temp }}/shop-quick/reviewer-commit.txt
+            ${{ runner.temp }}/shop-quick/replay/*.json
+            ${{ runner.temp }}/shop-quick/replay/pilot.tap
             atf-*/target/surefire-reports/TEST-*.xml
           if-no-files-found: error
