@@ -77,6 +77,8 @@ Operațiile de cont din setup sunt distincte de checkpoint-urile cumpărării; f
 
 Verificarea implicită rulează probe unitare, de componentă, de integrare locală și de guvernanță fără a porni browsere. Selectează explicit componentele cu browser local.
 
+[Shop Quick în CI](../../.github/workflows/shop-quick.yml) rulează probele existente pentru contractul Shop, UI, ciclul de viață JUnit și admiterea dovezilor. Artefactul păstrează rezultatele JUnit originale și [proba de reluare LangGraph](../RAG.md#langgraph-review).
+
 Profilul ui adaugă cele șase metode ale aplicației; nu creează surse de teste separate pentru Selenium și Playwright.
 
 Rezultatele curente ale framework-ului și execuțiile istorice au locuri distincte în [catalogul artefactelor](../../artifacts/README.md).

@@ -157,6 +157,8 @@ flowchart LR
 
 </details>
 
+[Shop Quick](../.github/workflows/shop-quick.yml) păstrează în același artefact rezultatul TAP, recipisa reluării acceptate și checkpointul folosit la refuz. Proba de reluare verifică lotul Shop arhivat.
+
 <details>
 <summary><strong>Pregătește executabilul, rulează testele de componentă, apoi oprește și reia pilotul</strong></summary>
 
