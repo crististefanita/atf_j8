@@ -16,4 +16,4 @@ Test changes for GAT reactor, Practice Shop, Selenium, Playwright and native evi
 
 - [ApplicationAlignmentTest](../../atf-governance/src/test/java/com/atf/governance/application/ApplicationAlignmentTest.java) — Practice Shop scenario alignment for Selenium and Playwright.
 - [EvidenceAdmissionTest](../../atf-governance/src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java) — native invocation evidence and browser identity.
-- [JavaGovernanceTest](../../atf-governance/src/test/java/com/atf/governance/JavaGovernanceTest.java) applies the published J0 eight-file budget to the authored production and test packages in each reactor module.
+- [JavaGovernanceTest](../../atf-governance/src/test/java/com/atf/governance/JavaGovernanceTest.java) applies the published eight-file package budget to the authored production and test packages in each reactor module.

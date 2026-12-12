@@ -2,7 +2,7 @@
 
 ## At a glance
 
-Local tests and controls belong to J8. J0 maintains the shared rules and libraries. The register ties protected changes to the reviewed scope and native result.
+The project owns its tests and controls. The library producer owns the shared rules. The register ties protected changes to the reviewed scope and native result.
 
 ## What needs review
 
@@ -422,6 +422,8 @@ testChanges:
 <details>
 <summary><strong>Testing strategy receipts</strong></summary>
 
+Historical entries retain the identifiers and wording bound to their receipts.
+
 ```yaml
 testChanges:
   - id: J8-CANONICAL-TEST-STRATEGY-EN
@@ -449,7 +451,7 @@ testChanges:
 </details>
 
 
-## J8-GOVERNANCE-DIRECTORIES-20261209
+## Governance directory receipts
 
 ```yaml
 testChanges:
@@ -546,7 +548,7 @@ testChanges:
 ```
 
 
-## J8-REACTOR-PACKAGES-20261209
+## Reactor package receipts
 
 ```yaml
 testChanges:
@@ -617,7 +619,7 @@ testChanges:
 ```
 
 
-## J8-AUDIT-CONSUMER-20261210
+## Core audit consumer receipts
 
 ```yaml
 testChanges:

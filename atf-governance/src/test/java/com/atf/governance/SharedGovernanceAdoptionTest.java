@@ -189,7 +189,7 @@ public final class SharedGovernanceAdoptionTest {
         Assertions.assertTrue(discovered.containsAll(Set.of(
                 "com.atf.governance.JavaGovernanceTest#reactorJavaPackagesUseThePublishedJ0Budget",
                 "com.atf.governance.JavaGovernanceTest#ninthGovernanceFileIsRejectedUntilItMovesToAnOwnedPackage")),
-                "GOV-NATIVE-DISCOVERY: run the J0 package-budget controls in Jupiter.");
+                "GOV-NATIVE-DISCOVERY: run the published package-budget controls in Jupiter.");
         try (var source = getClass().getResourceAsStream("/governance/native-identities-3011fbc.txt")) {
             Assertions.assertNotNull(source, "GOV-NATIVE-BASELINE: retain the actual independent pre-migration discovery inventory.");
             var actualBaseline = new String(source.readAllBytes(), StandardCharsets.UTF_8).lines().toList();

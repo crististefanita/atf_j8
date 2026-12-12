@@ -2,7 +2,7 @@
 
 ## Scope
 
-ATF J8 verifies one Practice Shop contract through Playwright and Selenium.
+The same Practice Shop contract runs through Playwright and Selenium.
 
 The application owns the expected product, order and invoice values. The test runner and reporting library carry the observations and verdict.
 
