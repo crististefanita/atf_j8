@@ -2,7 +2,7 @@
 
 ## Perimetru
 
-ATF J8 verifică același contract Practice Shop prin Playwright și Selenium.
+Același contract Practice Shop este verificat cu Playwright și Selenium.
 
 Aplicația deține valorile așteptate pentru produs, comandă și factură. Runnerul de teste și biblioteca de raportare transmit observațiile și verdictul.
 

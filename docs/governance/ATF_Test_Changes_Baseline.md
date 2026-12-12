@@ -2,7 +2,7 @@
 
 ## Pe scurt
 
-Testele și controalele locale aparțin proiectului J8. J0 întreține regulile și bibliotecile comune. Registrul leagă schimbările protejate de domeniul revizuit și de rezultatul nativ.
+Proiectul răspunde de testele și controalele proprii. Producătorul bibliotecii întreține regulile comune. Registrul leagă schimbările protejate de domeniul revizuit și de rezultatul nativ.
 
 ## Ce intră în revizie
 
@@ -422,6 +422,8 @@ testChanges:
 <details>
 <summary><strong>Recepțiile strategiei de testare</strong></summary>
 
+Înregistrările istorice păstrează identificatorii și formulările legate de dovezile lor.
+
 ```yaml
 testChanges:
   - id: J8-CANONICAL-TEST-STRATEGY-EN
@@ -449,7 +451,7 @@ testChanges:
 </details>
 
 
-## J8-GOVERNANCE-DIRECTORIES-20261209
+## Dovezi pentru directoarele de guvernanță
 
 ```yaml
 testChanges:
@@ -546,7 +548,7 @@ testChanges:
 ```
 
 
-## J8-REACTOR-PACKAGES-20261209
+## Dovezi pentru pachetele reactorului
 
 ```yaml
 testChanges:
@@ -617,7 +619,7 @@ testChanges:
 ```
 
 
-## J8-AUDIT-CONSUMER-20261210
+## Dovezi pentru integrarea auditului Core
 
 ```yaml
 testChanges:
