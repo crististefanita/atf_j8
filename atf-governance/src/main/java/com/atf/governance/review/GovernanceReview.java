@@ -29,7 +29,16 @@ public final class GovernanceReview {
         } else if (args[0].equals("verify") || args[0].equals("verify-captured")) {
             boolean current = args[0].equals("verify");
             if (current && args.length != 4 || !current && args.length != 3) throw new IllegalArgumentException("Use GovernanceReview verify <root> <bundle> <review-directory>");
-            var result = BundleReview.review(root, Path.of(args[2]).toAbsolutePath().normalize(), current,
+            Path bundle = Path.of(args[2]).toAbsolutePath().normalize();
+            if (!current && java.nio.file.Files.isRegularFile(bundle.resolve("manifest.json"), java.nio.file.LinkOption.NOFOLLOW_LINKS)
+                    && !java.nio.file.Files.exists(bundle.resolve("release.json"), java.nio.file.LinkOption.NOFOLLOW_LINKS)) {
+                var findings = com.atf.governance.evidence.ReportCatalogRules.inspectPublishedCapture(root, bundle);
+                emit(Map.of("scope", "CAPTURED_EVIDENCE_ONLY", "kind", "PUBLISHED_SHOP_CAPTURE",
+                        "result", Map.of("status", findings.isEmpty() ? "PASS" : "BLOCKED", "findings", findings)));
+                if (!findings.isEmpty()) throw new IllegalStateException("RAG admission blocked; follow owned repair hints");
+                return;
+            }
+            var result = BundleReview.review(root, bundle, current,
                     current ? Path.of(args[3]).toAbsolutePath().normalize() : root);
             emit(Map.of("scope", current ? "CURRENT_SOURCE" : "CAPTURED_EVIDENCE_ONLY", "result", result));
             if (!result.status().equals("PASS")) throw new IllegalStateException("RAG admission blocked; follow owned repair hints");

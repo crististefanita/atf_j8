@@ -49,10 +49,21 @@ public final class ReportCatalogRules {
             };
             add(findings, code, "artifacts/" + entry.path(), entry.kind().name());
         }
-        if (hasQualification && findings.isEmpty()) {
+        if (hasQualification && findings.isEmpty()) findings.addAll(inspectPublishedCapture(root, qualified));
+        return List.copyOf(findings);
+    }
+
+    public static List<BoundaryRules.Finding> inspectPublishedCapture(Path root, Path directory) throws Exception {
+        var findings = new ArrayList<BoundaryRules.Finding>();
+        var expected = new HashSet<>(Set.of("manifest.json", ".gitattributes"));
+        for (String engine : ENGINES) for (String file : PROOF) expected.add(engine + "/" + file);
+        for (var entry : CanonicalFiles.inspectTree(directory, expected)) {
+            add(findings, "REPORT-QUALIFICATION", entry.path(), entry.kind().name());
+        }
+        if (findings.isEmpty()) {
             Set<String> methods = ReviewContract.load(root).scenarios().keySet().stream()
                     .map(identity -> identity.substring(identity.indexOf('#') + 1)).collect(Collectors.toSet());
-            inspectQualification(qualified, methods, findings);
+            inspectQualification(directory, methods, findings);
         }
         return List.copyOf(findings);
     }
