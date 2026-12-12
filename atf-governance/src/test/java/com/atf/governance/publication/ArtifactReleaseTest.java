@@ -22,6 +22,32 @@ public final class ArtifactReleaseTest {
         Assertions.assertEquals(6, scenarios.size(), "REPORT-SELECTION: preserve the existing cohort; do not add application scenarios during ownership changes.");
     }
 
+    @Test public void rejectsWrongEngineEvenWhenThePublishedManifestMatchesTheChangedBytes(
+            @org.junit.jupiter.api.io.TempDir java.nio.file.Path copy) throws Exception {
+        var root = RunConfiguration.findRoot();
+        var published = root.resolve(ReportCatalogRules.QUALIFIED_DIRECTORY);
+        try (var tree = Files.walk(published)) {
+            for (var source : tree.toList()) {
+                var destination = copy.resolve(published.relativize(source));
+                if (Files.isDirectory(source)) Files.createDirectories(destination);
+                else Files.copy(source, destination);
+            }
+        }
+        Assertions.assertTrue(ReportCatalogRules.inspectPublishedCapture(root, copy).isEmpty());
+        var inputs = copy.resolve("playwright/qualification-inputs.json");
+        var original = atf.governance.evidence.CanonicalFiles.digest(inputs);
+        var receipt = (com.fasterxml.jackson.databind.node.ObjectNode)
+                com.atf.api.JsonEvidence.read(Files.readString(inputs));
+        receipt.put("engine", "selenium");
+        Files.writeString(inputs, com.atf.api.JsonEvidence.write(receipt));
+        var manifest = copy.resolve("manifest.json");
+        var updated = atf.governance.evidence.CanonicalFiles.digest(inputs);
+        Files.writeString(manifest, Files.readString(manifest).replace(original, updated));
+        var findings = ReportCatalogRules.inspectPublishedCapture(root, copy);
+        Assertions.assertEquals(1, findings.size(), findings.toString());
+        Assertions.assertTrue(findings.toString().contains("Input receipt belongs to a different source or engine"));
+    }
+
     @Test public void retainedHtmlKeepsNamedPassedScenariosAndReadableAuthoredComparisons() throws Exception {
         var root = RunConfiguration.findRoot(); var contract = ReviewContract.load(root);
         for (String engine : ReportCatalogRules.ENGINES) {
