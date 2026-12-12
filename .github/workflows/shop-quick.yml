@@ -1,4 +1,4 @@
-name: ATF J8 Shop Quick
+name: ATF Shop Quick
 
 on:
   pull_request:
