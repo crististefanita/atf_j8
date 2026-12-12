@@ -2,7 +2,7 @@
 
 ## At a glance
 
-Changes to protected tests need a clear reason, an agreed scope and original test results. This page guides the review and keeps the evidence for completed decisions.
+Local tests and controls belong to J8. J0 maintains the shared rules and libraries. The register ties protected changes to the reviewed scope and native result.
 
 ## What needs review
 
@@ -12,11 +12,15 @@ Changes to protected tests need a clear reason, an agreed scope and original tes
 
 The [protected path profile](../../atf-governance/contracts/test-change-paths.txt) defines the local scope. It covers test sources, reactor POMs and execution settings.
 
+<a id="test-change-review"></a>
+
 ## From change to evidence
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
+    accTitle: Test-change review path
+    accDescr: Scope leads to approval, native evidence and the register.
     Scope["Scope"] -->|submit| Owner["Approval"]
     Owner -->|approve| Proof["Evidence"]
     Proof -->|verify| Record["Register"]
