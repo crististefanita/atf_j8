@@ -77,6 +77,8 @@ Setup account operations are distinct from purchase checkpoints; the providers n
 
 Default verification runs local unit, component, integration and governance checks without starting browsers. Select local browser components explicitly.
 
+[Shop Quick in CI](../../.github/workflows/shop-quick.yml) runs existing checks for the Shop contract, UI, JUnit lifecycle and evidence admission. Its artifact keeps the original JUnit results and the [LangGraph replay](../RAG.md#langgraph-review).
+
 The ui profile adds the six application methods; it does not create separate Selenium and Playwright test sources.
 
 Current framework results and historical executions have separate homes in the [artifact catalog](../../artifacts/README.md).

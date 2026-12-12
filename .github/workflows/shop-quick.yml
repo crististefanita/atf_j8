@@ -1,0 +1,121 @@
+name: ATF J8 Shop Quick
+
+on:
+  pull_request:
+    branches: [main, main_RO]
+    paths: &quick-paths
+      - '.github/workflows/shop-quick.yml'
+      - '.gitattributes'
+      - '.mvn/**'
+      - 'pom.xml'
+      - 'config/**'
+      - 'lib/**'
+      - 'atf-api/**'
+      - 'atf-core/**'
+      - 'atf-governance/**'
+      - 'atf-junit/**'
+      - 'atf-playwright/**'
+      - 'atf-rag/**'
+      - 'atf-reporting/**'
+      - 'atf-selenium/**'
+      - 'atf-shop-contracts/**'
+      - 'atf-shop/**'
+      - 'atf-ui/**'
+      - 'artifacts/reports/shop-pliers-20261209/**'
+  push:
+    branches: [main, main_RO]
+    paths: *quick-paths
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: j8-shop-quick-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Run existing Shop and evidence checks
+        shell: bash
+        run: |
+          proof="$RUNNER_TEMP/j8-shop-quick"
+          mkdir -p "$proof"
+          git rev-parse HEAD > "$proof/reviewer-commit.txt"
+          mvn -B -ntp -pl atf-shop,atf-governance -am -DskipTests install
+
+          tests=(ShopApiRulesTest OrderExpectationTest AccountStageTest CheckoutStageTest
+                 UiContractTest JUnitAdapterTest EvidenceAdmissionTest)
+          selection=$(IFS=,; echo "${tests[*]}")
+          mvn -B -ntp -pl atf-shop-contracts,atf-shop,atf-ui,atf-junit,atf-governance \
+            "-Dtest=$selection" test
+          shopt -s nullglob
+          for test in "${tests[@]}"; do
+            reports=(atf-*/target/surefire-reports/TEST-*."$test".xml)
+            if (( ${#reports[@]} != 1 )) || [[ ! -s "${reports[0]}" ]]; then
+              echo "Expected one native result for $test"
+              exit 1
+            fi
+          done
+      - name: Retain the native replay and its refusal control
+        shell: bash
+        run: |
+          export J8_REPLAY="$RUNNER_TEMP/j8-shop-quick/replay"
+          mkdir -p "$J8_REPLAY"
+          mvn -B -ntp -pl atf-governance org.apache.maven.plugins:maven-dependency-plugin:3.8.1:build-classpath \
+            -DincludeScope=runtime -Dmdep.outputFile="$J8_REPLAY/native.classpath"
+
+          cp -R atf-rag/pilot "$RUNNER_TEMP/j8-pilot"
+          npm --prefix "$RUNNER_TEMP/j8-pilot" ci --ignore-scripts
+          export ATF_PILOT_NATIVE_CASE="$J8_REPLAY/native-case.json"
+          node --input-type=module <<'JS'
+          import { readFileSync, writeFileSync } from 'node:fs';
+          import { delimiter, join, resolve } from 'node:path';
+
+          const root = process.cwd();
+          const proof = process.env.J8_REPLAY;
+          const runtime = join(process.env.JAVA_HOME, 'bin', 'java');
+          const evidence = resolve('artifacts/reports/shop-pliers-20261209');
+          const classpathFile = join(proof, 'native.classpath');
+          const classpath = [resolve('atf-governance/target/classes'),
+            readFileSync(classpathFile, 'utf8').trim()].join(delimiter);
+          const descriptor = {
+            root, runtime, expectedExitCode: 0,
+            nativeArgs: ['-cp', classpath, 'com.atf.governance.review.GovernanceReview',
+              'verify-captured', root, evidence],
+            pilotArgs: ['--runtime', runtime, '--classpath', classpathFile,
+              '--evidence', evidence, '--query', 'order total browser api'],
+            checkpoint: join(proof, 'accepted.json'),
+            changedCheckpoint: join(proof, 'changed.json'),
+            changedFile: 'manifest.json'
+          };
+          writeFileSync(process.env.ATF_PILOT_NATIVE_CASE, JSON.stringify(descriptor));
+          JS
+          node --test --test-reporter=tap "$RUNNER_TEMP/j8-pilot/pilot.test.mjs" | tee "$J8_REPLAY/pilot.tap"
+          test -s "$J8_REPLAY/accepted.json.result.json"
+          test -s "$J8_REPLAY/changed.json"
+      - name: Retain native results and replay receipts
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: j8-shop-quick-${{ github.run_attempt }}-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/j8-shop-quick/reviewer-commit.txt
+            ${{ runner.temp }}/j8-shop-quick/replay/*.json
+            ${{ runner.temp }}/j8-shop-quick/replay/pilot.tap
+            atf-*/target/surefire-reports/TEST-*.xml
+          if-no-files-found: error

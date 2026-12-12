@@ -157,6 +157,8 @@ flowchart LR
 
 </details>
 
+[Shop Quick](../.github/workflows/shop-quick.yml) retains the TAP result, the accepted replay receipt and the refusal checkpoint in one artifact. The replay verifies the archived Shop capture.
+
 <details>
 <summary><strong>Prepare the runtime, run component checks, then pause and resume</strong></summary>
 
