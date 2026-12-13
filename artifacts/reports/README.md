@@ -1,5 +1,16 @@
 # Accepted Extent reports
 
+<a id="read-shop-report"></a>
+
+## How to read a Shop report
+
+Choose a browser in the [Shop results](#shop-pliers-20261209) and open a scenario by its title.
+
+- **Actions.** Follow the browser steps from setup to the test body. Locate the first failed event when a run is interrupted.
+- **Validations.** Compare expected and observed values for each assertion. The single UI-only flow groups its comparisons in one validation.
+- **API evidence.** In scenarios with API checks, read the browser request, response and the comparisons made on them.
+- **Verdict.** Match the scenario to its entry in JUnit XML. Audit JSON preserves the ordered steps and comparisons for independent inspection.
+
 <a id="shop-pliers-20261209"></a>
 
 ## Six Shop scenarios on Playwright and Selenium

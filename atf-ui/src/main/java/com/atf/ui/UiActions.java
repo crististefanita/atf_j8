@@ -49,6 +49,7 @@ public final class UiActions {
     public void select(String title, String css, String label) { action(title, css, () -> { engine.select(css, label); return null; }); }
 
     public ElementState observe(String css) { return browser(() -> engine.observe(css)); }
+    public URI currentUrl() { return browser(engine::currentUrl); }
 
     public void captureTraffic(URI origin) {
         requireOutsideObservation();

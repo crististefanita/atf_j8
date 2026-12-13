@@ -677,3 +677,21 @@ testChanges:
 ```
 
 </details>
+
+## Shop route and readable audit
+
+```yaml
+testChanges:
+  - id: SHOP-REPORT-PARITY-EN
+    status: VERIFIED
+    evidenceSha256: ce1082c73e87847c4009198f2303aaa2c511f6e116f8afc3526d88dc62772178
+    base: f6e239bbb8191805b31e904025e0ec64479309f4
+    expires: 2027-01-03
+    reason: Preserve the selected product route and make retained Shop checkpoints independently readable.
+    proof: 'mvn -o -pl atf-governance -Dtest=ProtectedTestChangesIT test'
+    paths:
+      - atf-shop/src/main/java/com/atf/shop/flow/CatalogStage.java
+      - atf-shop/src/main/java/com/atf/shop/pages/CatalogPage.java
+      - atf-shop/src/main/java/com/atf/shop/pages/ProductPage.java
+      - atf-shop/src/main/java/com/atf/shop/validation/ShopEvidence.java
+```

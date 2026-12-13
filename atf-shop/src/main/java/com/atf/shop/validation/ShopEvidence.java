@@ -13,6 +13,7 @@ public final class ShopEvidence {
     private final UiActions ui;
     private final boolean unified;
     private final List<Comparison> accumulated = new ArrayList<>();
+    private boolean terminal;
 
     public ShopEvidence(UiActions ui, boolean unified) {
         this.ui = ui;
@@ -54,22 +55,27 @@ public final class ShopEvidence {
         }
         accumulated.addAll(comparisons.stream().map(row -> new Comparison(title + " · " + row.name(), row.expected(), row.actual(), row.passed())).toList());
         if (comparisons.stream().anyMatch(row -> !row.passed())) {
-            ui.checkpoint("Purchase flow interrupted", "Practice Shop", List.copyOf(accumulated), List.of());
+            publish("Purchase flow interrupted");
         }
     }
 
     public void finish() {
-        if (unified) {
-            ui.checkpoint("Complete guest purchase flow", "Practice Shop", List.copyOf(accumulated), List.of());
+        if (unified && !terminal) {
+            publish("Complete guest purchase flow");
         }
     }
 
+    private void publish(String title) {
+        terminal = true;
+        ui.checkpoint(title, "Practice Shop", List.copyOf(accumulated), List.of());
+    }
+
     public void interrupted(Throwable primary) {
-        if (!unified || accumulated.isEmpty()) {
+        if (!unified || terminal || accumulated.isEmpty()) {
             return;
         }
         accumulated.add(new Comparison("Purchase completion", "complete journey", "interrupted before completion", false));
-        try { ui.checkpoint("Purchase flow interrupted", "Practice Shop", List.copyOf(accumulated), List.of()); }
+        try { publish("Purchase flow interrupted"); }
         catch (RuntimeException | AssertionError secondary) {
             if (primary != secondary) {
                 primary.addSuppressed(secondary);
