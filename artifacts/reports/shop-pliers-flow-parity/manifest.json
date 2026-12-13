@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "repo": "atf_j8",
+  "sourceRevision": "7fd9e29d42c39222f0504e4f6f1dea2f7f138267",
+  "javaReferenceRevision": "7fd9e29d42c39222f0504e4f6f1dea2f7f138267",
+  "engines": [
+    {
+      "name": "playwright",
+      "engine": "playwright",
+      "passed": 6,
+      "caseMethods": [
+        "selectedProductKeepsItsIdentityOnTheDetailPage",
+        "configuredGuestCanCompletePurchase",
+        "configuredGuestCanCompletePurchaseWithUiEvidenceOnly",
+        "configuredGuestCompletesOneUiOnlyFlow",
+        "newAccountCanCompletePurchase",
+        "existingAccountCanCompletePurchase"
+      ],
+      "runId": "playwright-20261213-084847933-ed7be9fe",
+      "currentSource": "PASSED",
+      "accountIdentitySha256": "abc5ecfa215fe6c02fe001ef3cf576e3efe8d46aea1fff1b21926d0d87f7badb",
+      "files": {
+        "TEST-junit-jupiter.xml": "1f77d0d7fccfbb238ea25fb13b9ebb46817fdeb526659c6155664b7eabb98cb6",
+        "audit.json": "768d8d8feb707a5d53f6a286a1e3cd8805018454ae4fc735dd1346cd2b2c6966",
+        "extent-report.html": "8d2cba6b62e3b13ca1b416e16f2626f433c881a2f58d9c93a8a5133525258ece",
+        "lifecycle.json": "afd083e5677408c6371cac238aec61e7951510df748467d46f5cc313659fc7cb",
+        "qualification-inputs.json": "eafefafcd344ada1c06bae869cdab94c0b64ddf1cd4c55a6a57b5673a9e8504a",
+        "source-receipt.json": "fc72fbef7cda537b433cf392a850edcea3ebc8ad703df516fa4bf08d04fd9452"
+      }
+    },
+    {
+      "name": "selenium",
+      "engine": "selenium",
+      "passed": 6,
+      "caseMethods": [
+        "selectedProductKeepsItsIdentityOnTheDetailPage",
+        "configuredGuestCanCompletePurchase",
+        "configuredGuestCanCompletePurchaseWithUiEvidenceOnly",
+        "configuredGuestCompletesOneUiOnlyFlow",
+        "newAccountCanCompletePurchase",
+        "existingAccountCanCompletePurchase"
+      ],
+      "runId": "selenium-20261213-094543674-c9102a05",
+      "currentSource": "PASSED",
+      "accountIdentitySha256": "cd631efcfd8b299b3a8793878daa71d02c5e97135ff8862e6426a814baba42f3",
+      "files": {
+        "TEST-junit-jupiter.xml": "908fa0ad26c7e88d0c98cfae1dac7049db777833aa9a97d9593a6b9bcb3c2001",
+        "audit.json": "40bdbc5b575a7502fcfa09d8979dbd6c9b6bcfca3cccef820a62044c62f9ee29",
+        "extent-report.html": "103f4c4b2af6579582e1eb61047a5fa6a16fd9408d757730bd2de571d7c2999a",
+        "lifecycle.json": "2380ca878bfc436ee2bc1d39233084dbe30f32aaec7121a2d05c73de99544003",
+        "qualification-inputs.json": "1736f7afd5fd47bc4d71d7aa26faae1f22eb80bda817291b936d3aea84fd6750",
+        "source-receipt.json": "b50e8cfb16627c1a9a16a82bb4716b7582ea2ceea0ed4bcb15e9eedc8e0b32ad"
+      }
+    }
+  ],
+  "buildEvidence": {
+    "source-before-build.json": "18986190622043dc3c6ac8b3795c1d3926332d8280b500a723c7ca4b56ae6449",
+    "runtime-before-run.json": "7ef5eb9c82448e4948870f0e094c9f7c5d701f1a565241bda2796802a44c84d7"
+  }
+}

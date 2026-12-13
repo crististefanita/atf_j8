@@ -695,3 +695,18 @@ testChanges:
       - atf-shop/src/main/java/com/atf/shop/pages/ProductPage.java
       - atf-shop/src/main/java/com/atf/shop/validation/ShopEvidence.java
 ```
+
+## Admiterea dovezilor pentru fluxul Shop
+
+```yaml
+testChanges:
+  - id: SHOP-QUALIFICATION-CATALOG-RO
+    status: VERIFIED
+    evidenceSha256: f98ff5e0893fd7b896e1b368eb429023e01f01dde2d6c7fee5ec98205fde35a4
+    base: 63cc4a0cbbb2647680a6335163905c0302e5bb6c
+    expires: 2027-01-03
+    reason: Admite lotul Shop verificat si pastreaza dovezile si controalele lotului original.
+    proof: 'mvn -o -pl atf-governance -Dtest=ProtectedTestChangesIT test'
+    paths:
+      - atf-governance/src/main/java/com/atf/governance/evidence/ReportCatalogRules.java
+```
