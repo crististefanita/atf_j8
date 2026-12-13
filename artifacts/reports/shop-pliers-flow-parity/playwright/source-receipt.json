@@ -1,0 +1,9 @@
+{
+  "sourceRevision": "7fd9e29d42c39222f0504e4f6f1dea2f7f138267",
+  "engine": "playwright",
+  "currentSource": "PASSED",
+  "buildInputsSha256": "18986190622043dc3c6ac8b3795c1d3926332d8280b500a723c7ca4b56ae6449",
+  "runtimeSha256": "7ef5eb9c82448e4948870f0e094c9f7c5d701f1a565241bda2796802a44c84d7",
+  "nativeSha256": "1f77d0d7fccfbb238ea25fb13b9ebb46817fdeb526659c6155664b7eabb98cb6",
+  "reportSha256": "8d2cba6b62e3b13ca1b416e16f2626f433c881a2f58d9c93a8a5133525258ece"
+}

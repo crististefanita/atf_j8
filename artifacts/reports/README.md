@@ -4,12 +4,25 @@
 
 ## How to read a Shop report
 
-Choose a browser in the [Shop results](#shop-pliers-20261209) and open a scenario by its title.
+Download the Extent report from the [Shop results](#shop-pliers-flow-parity) and open it in your browser. Find the scenario by title.
 
 - **Actions.** Follow the browser steps from setup to the test body. Locate the first failed event when a run is interrupted.
 - **Validations.** Compare expected and observed values for each assertion. The single UI-only flow groups its comparisons in one validation.
 - **API evidence.** In scenarios with API checks, read the browser request, response and the comparisons made on them.
 - **Verdict.** Match the scenario to its entry in JUnit XML. Audit JSON preserves the ordered steps and comparisons for independent inspection.
+
+<a id="shop-pliers-flow-parity"></a>
+
+## Shop flow qualification
+
+The six scenarios passed on each engine. Purchases used two in-stock Pliers and the account scenarios used fresh synthetic accounts. The source of each run was verified.
+
+[Run manifest](shop-pliers-flow-parity/manifest.json)
+
+| Engine | Extent | Native result | Audit and timing |
+| --- | --- | --- | --- |
+| Playwright | [Extent](shop-pliers-flow-parity/playwright/extent-report.html) | [JUnit XML](shop-pliers-flow-parity/playwright/TEST-junit-jupiter.xml) | [Audit JSON](shop-pliers-flow-parity/playwright/audit.json) · [Lifecycle](shop-pliers-flow-parity/playwright/lifecycle.json) |
+| Selenium | [Extent](shop-pliers-flow-parity/selenium/extent-report.html) | [JUnit XML](shop-pliers-flow-parity/selenium/TEST-junit-jupiter.xml) | [Audit JSON](shop-pliers-flow-parity/selenium/audit.json) · [Lifecycle](shop-pliers-flow-parity/selenium/lifecycle.json) |
 
 <a id="shop-pliers-20261209"></a>
 

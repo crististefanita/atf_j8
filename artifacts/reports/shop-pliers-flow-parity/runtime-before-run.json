@@ -1,0 +1,393 @@
+{
+  "sourceRevision": "7fd9e29d42c39222f0504e4f6f1dea2f7f138267",
+  "files": [
+    {
+      "name": "atf-ui-1.0.0-SNAPSHOT.jar",
+      "sha256": "028ca85669f66b1ef29ab175ef38aafde8b76aed096f13f5193afaf9db0320a0"
+    },
+    {
+      "name": "atf-api-1.0.0-SNAPSHOT.jar",
+      "sha256": "b185a1eae732e5b51f4006220144da5a579f642ab40dd1a5aaf409049c663331"
+    },
+    {
+      "name": "jackson-databind-2.17.2.jar",
+      "sha256": "c04993f33c0f845342653784f14f38373d005280e6359db5f808701cfae73c0c"
+    },
+    {
+      "name": "jackson-annotations-2.17.2.jar",
+      "sha256": "873a606e23507969f9bbbea939d5e19274a88775ea5a169ba7e2d795aa5156e1"
+    },
+    {
+      "name": "jackson-core-2.17.2.jar",
+      "sha256": "721a189241dab0525d9e858e5cb604d3ecc0ede081e2de77d6f34fa5779a5b46"
+    },
+    {
+      "name": "atf-core-1.0.0-SNAPSHOT.jar",
+      "sha256": "b0a665d37970640007d10687121c229d3441d79a22be70b523235f3e257a5ac4"
+    },
+    {
+      "name": "atf-shop-contracts-1.0.0-SNAPSHOT.jar",
+      "sha256": "3dc407ada0e0c943cfd9b4b92bf697e661acac81f7b8331994f35ede2333dc93"
+    },
+    {
+      "name": "junit-jupiter-5.13.4.jar",
+      "sha256": "b960f79217dd01c863031b678f07df4730bbf1eac650c74ad6b0c61faad78379"
+    },
+    {
+      "name": "junit-jupiter-api-5.13.4.jar",
+      "sha256": "d1bb81abfd9e03418306b4e6a3390c8db52c58372e749c2980ac29f0c08278f1"
+    },
+    {
+      "name": "opentest4j-1.3.0.jar",
+      "sha256": "48e2df636cab6563ced64dcdff8abb2355627cb236ef0bf37598682ddf742f1b"
+    },
+    {
+      "name": "junit-platform-commons-1.13.4.jar",
+      "sha256": "1c25ca641ebaae44ff3ad21ca1b2ef68d0dd84bfeb07c4805ba7840899b77408"
+    },
+    {
+      "name": "apiguardian-api-1.1.2.jar",
+      "sha256": "b509448ac506d607319f182537f0b35d71007582ec741832a1f111e5b5b70b38"
+    },
+    {
+      "name": "junit-jupiter-params-5.13.4.jar",
+      "sha256": "3a8c6365716dbb698c0d49a05456c1e1ad05c406613c550f9dd50037872efc41"
+    },
+    {
+      "name": "junit-jupiter-engine-5.13.4.jar",
+      "sha256": "027404a92fe618b72465792a257951495c503a7d5751e2791e0f51c87f67f5bc"
+    },
+    {
+      "name": "junit-platform-engine-1.13.4.jar",
+      "sha256": "390c5f77b84283a64b644f88251b397e0b0debb80bdcc50f899881aecff43a5a"
+    },
+    {
+      "name": "atf-junit-1.0.0-SNAPSHOT.jar",
+      "sha256": "0972fdc7d5c5ae028bc6804733bf94519a4fdabdf742a21fa34ef6b869367a16"
+    },
+    {
+      "name": "atf-reporting-1.0.0-SNAPSHOT.jar",
+      "sha256": "a6559a795200d44ba64bfde5a443136c18ee6f123bd7912c681ef823fc3ebae8"
+    },
+    {
+      "name": "atf-reporting-1.0.0-j31.jar",
+      "sha256": "51ae7dc147990dedc67ed7b443acd51df1ff164ab6b56266d85ba386392a567f"
+    },
+    {
+      "name": "jsoup-1.23.2.jar",
+      "sha256": "e9d8c856856680427f096d156f02a414289985c930998fcb519ce5be39b42003"
+    },
+    {
+      "name": "jackson-dataformat-yaml-2.17.2.jar",
+      "sha256": "941bcd8b1381bb3b0d726fab41624fa8ece0ee7b6cf2860ad95e8157ce673376"
+    },
+    {
+      "name": "snakeyaml-2.2.jar",
+      "sha256": "1467931448a0817696ae2805b7b8b20bfb082652bf9c4efaed528930dc49389b"
+    },
+    {
+      "name": "extentreports-5.1.2.jar",
+      "sha256": "256bc4e2a0f0f393b23b977fe88c3e6e630acaf0a1479f84870b7090414be0c5"
+    },
+    {
+      "name": "rxjava-3.1.6.jar",
+      "sha256": "34682bd3ec6f043c5defb589a2d18113ba3e2d2372dd401744f8e4815c1db638"
+    },
+    {
+      "name": "reactive-streams-1.0.4.jar",
+      "sha256": "f75ca597789b3dac58f61857b9ac2e1034a68fa672db35055a8fb4509e325f28"
+    },
+    {
+      "name": "lombok-1.18.26.jar",
+      "sha256": "1ea5ad6c6afcff902d75072b2aaa6695585aebee9f12127e15c0036ba95d2918"
+    },
+    {
+      "name": "freemarker-2.3.32.jar",
+      "sha256": "04d65ec1bde6cea20e3495d5e78ef96ab774d9936434861d3254bd88e7e94f92"
+    },
+    {
+      "name": "atf-playwright-1.0.0-SNAPSHOT.jar",
+      "sha256": "6f468bf90d028c5c9ec183ac607bffbd632b2fe8c46574b71bd78844028671b8"
+    },
+    {
+      "name": "playwright-1.65.1.jar",
+      "sha256": "fd4938729cf0a76f8dc7b0b12cc328ca3a8ed147ff1105b5c201572de6474515"
+    },
+    {
+      "name": "gson-2.15.0.jar",
+      "sha256": "96d3dd843dc2911de01cdabcd50064cb9e860353102a0a78c96fd833d396fc7d"
+    },
+    {
+      "name": "error_prone_annotations-2.50.0.jar",
+      "sha256": "4667724877f1d37a689202da191e23efa7657c62eef93ccdac406eccfe5cdd0a"
+    },
+    {
+      "name": "jspecify-1.0.1.jar",
+      "sha256": "070d75f261fe4c5b8202508366715f7f2d4660f88c8ef7e6d3575e48c9683b66"
+    },
+    {
+      "name": "driver-1.65.1.jar",
+      "sha256": "4842f07d02ee47fc3b9654359b9858d91bf6a7e97e5fb453fdea112821669035"
+    },
+    {
+      "name": "driver-bundle-1.65.1.jar",
+      "sha256": "573720447e0a394e5bf53829859a8802ef15e04ffaf64520da0d0148dc765c06"
+    },
+    {
+      "name": "atf-selenium-1.0.0-SNAPSHOT.jar",
+      "sha256": "d010e9c2311af2e7770d2c216c453d9c202a972872de34f292fec822ec92ba57"
+    },
+    {
+      "name": "selenium-java-4.54.0.jar",
+      "sha256": "09b5b634f28f43dd1f7f60f26f68b4b5f408b15b349d4fa8d1ceb1ba839d7ea2"
+    },
+    {
+      "name": "selenium-api-4.54.0.jar",
+      "sha256": "386fff8465d22ede0ab66a9039ad0bef07dde6a7b8f948438a90a02113f31016"
+    },
+    {
+      "name": "selenium-chrome-driver-4.54.0.jar",
+      "sha256": "b34d45e45585b0392b51f8c4b147d393c2385228c0e58d15c926e9268888db32"
+    },
+    {
+      "name": "auto-service-annotations-1.1.1.jar",
+      "sha256": "16a76dd00a2650568447f5d6e3a9e2c809d9a42367d56b45215cfb89731f4d24"
+    },
+    {
+      "name": "selenium-chromium-driver-4.54.0.jar",
+      "sha256": "c036201a3b8f034ed2ffd9d4d8d89eaac1813bd8f707f24a79dc61900cea1720"
+    },
+    {
+      "name": "selenium-json-4.54.0.jar",
+      "sha256": "a1e7536f549787e7388697980c50b0c1dac180fcfd0b3678ed8f9ccc1749ec21"
+    },
+    {
+      "name": "selenium-manager-4.54.0.jar",
+      "sha256": "e26f4052c24ad3e42cb06b31ecebc7d0a971842eb7e84d1cf122ce46eb58c80c"
+    },
+    {
+      "name": "selenium-devtools-latest-4.54.0.jar",
+      "sha256": "29eb9e59654f6a5aa54a9f30c894e1561a91a51534f507e82a812b6b968e9e4e"
+    },
+    {
+      "name": "selenium-devtools-v156-4.54.0.jar",
+      "sha256": "c12b8b7e931d3729b36e480c675ab6fb5a9068d677ecc3327aecf459c532eaa6"
+    },
+    {
+      "name": "selenium-devtools-v157-4.54.0.jar",
+      "sha256": "e8cf4d51f15a82ba452812b0b66aa3ba2e4966a6a35b78d82bfaa41901e6bd71"
+    },
+    {
+      "name": "selenium-devtools-v158-4.54.0.jar",
+      "sha256": "fd252cb7691b317ef245c58a4523d0c1f92edff6463ca1865d89cca2bf95f6a3"
+    },
+    {
+      "name": "selenium-edge-driver-4.54.0.jar",
+      "sha256": "993a2abbb76988a4ff460af5a6b6da2500b61a035e086f4594ea4897fe9f9936"
+    },
+    {
+      "name": "selenium-firefox-driver-4.54.0.jar",
+      "sha256": "2a0453a722cc9dcd84759a27f752e46acf3fbce312d05229f6c597d05a69a502"
+    },
+    {
+      "name": "selenium-ie-driver-4.54.0.jar",
+      "sha256": "013d225002ce88b5a4d77ae97f84967fb1bb060e55a8ddbdfbb8ed2611fa4d41"
+    },
+    {
+      "name": "selenium-remote-driver-4.54.0.jar",
+      "sha256": "38cc84fea94d9485bed1f4983d6aa90b2451b9806cc80197fdd9496ab2683ee3"
+    },
+    {
+      "name": "guava-33.8.0-jre.jar",
+      "sha256": "97b79ec3f2c0a6313a0c2df51ce1abdf8907e6531803467b81efcaaf99b35161"
+    },
+    {
+      "name": "failureaccess-1.0.3.jar",
+      "sha256": "cbfc3906b19b8f55dd7cfd6dfe0aa4532e834250d7f080bd8d211a3e246b59cb"
+    },
+    {
+      "name": "listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar",
+      "sha256": "b372a037d4230aa57fbeffdef30fd6123f9c0c2db85d0aced00c91b974f33f99"
+    },
+    {
+      "name": "j2objc-annotations-3.1.jar",
+      "sha256": "84d3a150518485f8140ea99b8a985656749629f6433c92b80c75b36aba3b099b"
+    },
+    {
+      "name": "opentelemetry-api-1.68.0.jar",
+      "sha256": "921398d19e2723a356a4e86442daa8e7cb3d8edd84e97e44f5e34807e9b46c2a"
+    },
+    {
+      "name": "opentelemetry-context-1.68.0.jar",
+      "sha256": "9ca2a322fbe6736c610086e2fecec8d292daca6fd755bd5670f751bb373c2b70"
+    },
+    {
+      "name": "opentelemetry-common-1.68.0.jar",
+      "sha256": "c69addeb5de9c96c4ca036ed6935f21c12949032d2798698d76c5931f2b4bc2a"
+    },
+    {
+      "name": "opentelemetry-exporter-logging-1.68.0.jar",
+      "sha256": "de416a322f724748d275ffaa0e8efe06c1e8591e9c3e53ed94fe2499fac3ebd0"
+    },
+    {
+      "name": "opentelemetry-sdk-common-1.68.0.jar",
+      "sha256": "430c03d5c19d025209856bbb5492aa45db617625df32f0adcb5cc0d3e5f80be6"
+    },
+    {
+      "name": "opentelemetry-sdk-extension-autoconfigure-spi-1.68.0.jar",
+      "sha256": "2a4aed0e5bbf240dad4712a3b942f1a34d3695631eb1a2214871eba794dc8e2b"
+    },
+    {
+      "name": "opentelemetry-sdk-extension-autoconfigure-1.68.0.jar",
+      "sha256": "9b63bc0b671e14609eeff48e8bab60e7d02a33ea94fa5c66d98fd1bcc94e2fb4"
+    },
+    {
+      "name": "opentelemetry-sdk-trace-1.68.0.jar",
+      "sha256": "101b87e9a95838e75771d4f07c4f04eacd9b95612de3ebaf744b3642404764e8"
+    },
+    {
+      "name": "opentelemetry-sdk-1.68.0.jar",
+      "sha256": "49a59f222fa2c676e5868a67077ce06fc30f428de6e0eb542691c7b555f6cd33"
+    },
+    {
+      "name": "opentelemetry-sdk-metrics-1.68.0.jar",
+      "sha256": "c9ff85bd4ba89e0431bd39d8b6ad5d409f9351881abff87e3002a7ee0e890787"
+    },
+    {
+      "name": "opentelemetry-sdk-logs-1.68.0.jar",
+      "sha256": "dab55661dd2bc3c2bae39f5b6c505c1508602975ec1f7d0d05600f2723eefc18"
+    },
+    {
+      "name": "byte-buddy-1.18.17.jar",
+      "sha256": "bb78cc9d290d13e27e86fe89fb171521516a33c9822a528c0f151bece5790276"
+    },
+    {
+      "name": "annotations-26.1.0.jar",
+      "sha256": "ebc7aec252ed0c7d2d04c039d7f00e69f7b86b1f493c741d67b3ef31b986b054"
+    },
+    {
+      "name": "selenium-http-4.54.0.jar",
+      "sha256": "49f2b418b13cc84a06001837b867b00b6c90e886bdf0522c22c7c16cf0cabf08"
+    },
+    {
+      "name": "selenium-os-4.54.0.jar",
+      "sha256": "b48e7515b81eb6e812d859f4aa1cfa4eaf42abee389fa963ddadcba77856ed24"
+    },
+    {
+      "name": "selenium-safari-driver-4.54.0.jar",
+      "sha256": "58b4f5d6f224ca7cc0d8eeeca52f44844c0550c3964592fe222eee7088cb0c33"
+    },
+    {
+      "name": "selenium-support-4.54.0.jar",
+      "sha256": "4b54233b5bd6440faac1d62f7d0c857f7a9f757aeafc9f51c1cfed473da67b0c"
+    },
+    {
+      "name": "junit-platform-console-standalone-1.13.4.jar",
+      "sha256": "3fdfc37e29744a9a67dd5365e81467e26fbde0b7aa204e6f8bbe79eeaa7ae892"
+    },
+    {
+      "name": "classes/com/atf/shop/config/ShopCredentials.class",
+      "sha256": "7f73a97f09c972b0177cb0240896cfd6a9a8e6654b999c92e0004d061aebd65e"
+    },
+    {
+      "name": "classes/com/atf/shop/config/ShopSettings.class",
+      "sha256": "6f27ea1a60134db7571027916a12bf0718f22445a8089feda0189ff4ea55576b"
+    },
+    {
+      "name": "classes/com/atf/shop/config/ShopSettings$Billing.class",
+      "sha256": "edb8ff0ecb629e41624cff94cc8037888f3416a8cd849e48f9223a367b2bccfd"
+    },
+    {
+      "name": "classes/com/atf/shop/config/ShopSettings$Guest.class",
+      "sha256": "2aab5043013899be93fd903f9056edc10bb855ef08d076bde61cffe6eae32fed"
+    },
+    {
+      "name": "classes/com/atf/shop/flow/AccountStage.class",
+      "sha256": "2e5d360459205c1b2b26275c1edf49961d9e74a05a16379561179ebcec9f7f84"
+    },
+    {
+      "name": "classes/com/atf/shop/flow/CatalogStage.class",
+      "sha256": "69250868aaf85294938e2d03f93690eadb4aae695a2fff2df9f231f5ef57937c"
+    },
+    {
+      "name": "classes/com/atf/shop/flow/CatalogStage$PreparedProduct.class",
+      "sha256": "7d0fad9876cf1b595fd0900446721f46c8c3060e30bd7b16b2523716abc1e404"
+    },
+    {
+      "name": "classes/com/atf/shop/flow/CheckoutStage.class",
+      "sha256": "603774ede58aa6d2dd3995282ec60af7e13dbd9c232b4384426e709afdc86024"
+    },
+    {
+      "name": "classes/com/atf/shop/flow/CheckoutStage$OrderObservation.class",
+      "sha256": "bd0ea563f2e6dad38aac81c88dd46f495fdf8e6ddb1a63f345231cc2bfa9e813"
+    },
+    {
+      "name": "classes/com/atf/shop/flow/ShopJourney.class",
+      "sha256": "0ce74c5e4efe156730ab300db69ee60c3150dc3d6c601638b30567e8bf4f6f8a"
+    },
+    {
+      "name": "classes/com/atf/shop/flow/ShopScenario.class",
+      "sha256": "5cea708d6da16cc55d533699da86a8f012b1055c785b53f2b6f9e932513a18ec"
+    },
+    {
+      "name": "classes/com/atf/shop/pages/CatalogPage.class",
+      "sha256": "28430086f710621a2bfd96b6d951cb3e0c2030489674451c26aca5a74dde06ff"
+    },
+    {
+      "name": "classes/com/atf/shop/pages/ProductPage.class",
+      "sha256": "267410ef71b87565284e3cb65c38a00fbd8f3e708706fb24571d4f722aeb8bf9"
+    },
+    {
+      "name": "classes/com/atf/shop/pages/ShopControl.class",
+      "sha256": "6b5263a12e1fbf61ccbeb66051178839604a09fec2e2bedecdcf199d77c3b250"
+    },
+    {
+      "name": "classes/com/atf/shop/service/ShopFixtureBootstrap.class",
+      "sha256": "b3f01c1cdad10d7f5b9d21fa71e748e44e83f172a431ce5418382575902c57d7"
+    },
+    {
+      "name": "classes/com/atf/shop/validation/ShopEvidence.class",
+      "sha256": "02b7a678c584e006c1687117b784fd5fc5ff6a351a0c440a5e59370b01511f60"
+    },
+    {
+      "name": "test-classes/com/atf/shop/flow/AccountStageTest.class",
+      "sha256": "a9a70abf657fca12bbd5704a57f0d0753f2484729ed9c9b4c00058ee8d60a399"
+    },
+    {
+      "name": "test-classes/com/atf/shop/flow/CheckoutStageTest.class",
+      "sha256": "902493c2d6d312fb2445359232bbbd3f0ace262778a997d92c6ea3559c5d7c63"
+    },
+    {
+      "name": "test-classes/com/atf/shop/flow/ShopJourneyTest.class",
+      "sha256": "cc3a9fe7e1051de12801fff585319dbcb247b11494b53b55a922b9cabdab4205"
+    },
+    {
+      "name": "test-classes/com/atf/shop/flow/ShopStageFixture.class",
+      "sha256": "b1ff39f86fec529d13b0c20b1969516ce3efa87b2a478843d6df8c34608b55cd"
+    },
+    {
+      "name": "test-classes/com/atf/shop/ui/CatalogUiIT.class",
+      "sha256": "649f182f474d3dcdd65aeb213e15f1c851c22997605e9f206e9202813b1aa2cc"
+    },
+    {
+      "name": "test-classes/com/atf/shop/ui/ShopAuthenticatedUiIT.class",
+      "sha256": "8c7702c7ac85ca65f654cfb351f07b5461397ee0056b746c3d2518deedf9c01a"
+    },
+    {
+      "name": "test-classes/com/atf/shop/ui/ShopNewAccountUiIT.class",
+      "sha256": "c3cd83d813050741f0109716e66c7dc1c85695fb4fc184b2e376560f24baa013"
+    },
+    {
+      "name": "test-classes/com/atf/shop/ui/ShopPurchaseUiIT.class",
+      "sha256": "cd4772872bb6f11453834e8d79f6e77b09bd320c48b0cac10239d5f3ed8e0f52"
+    },
+    {
+      "name": "test-classes/com/atf/shop/ui/ShopSingleFlowUiIT.class",
+      "sha256": "5525d1131fdf4e3e2bb5a75af146eba588c81994f2db3a36758822ae32cb3c4f"
+    },
+    {
+      "name": "test-classes/com/atf/shop/ui/ShopUiOnlyPurchaseUiIT.class",
+      "sha256": "e6f28d2687ae0d022f0739f74296790290786ef8497dd64743e7dafb5a5587c6"
+    }
+  ]
+}

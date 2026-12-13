@@ -695,3 +695,18 @@ testChanges:
       - atf-shop/src/main/java/com/atf/shop/pages/ProductPage.java
       - atf-shop/src/main/java/com/atf/shop/validation/ShopEvidence.java
 ```
+
+## Admit the readback evidence for the Shop flow
+
+```yaml
+testChanges:
+  - id: SHOP-QUALIFICATION-CATALOG-EN
+    status: VERIFIED
+    evidenceSha256: 61b2efd05a68faaa47302fb0935d8f3d2beb9c4200906f06ab8ce1de14379916
+    base: 7fd9e29d42c39222f0504e4f6f1dea2f7f138267
+    expires: 2027-01-03
+    reason: Admit the new verified Shop cohort while preserving the original evidence and its checks.
+    proof: 'mvn -o -pl atf-governance -Dtest=ProtectedTestChangesIT test'
+    paths:
+      - atf-governance/src/main/java/com/atf/governance/evidence/ReportCatalogRules.java
+```
