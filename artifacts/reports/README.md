@@ -1,5 +1,16 @@
 # Rapoarte Extent acceptate
 
+<a id="read-shop-report"></a>
+
+## Cum citești un raport Shop
+
+Alege un browser din [rezultatele Shop](#shop-pliers-20261209) și deschide scenariul după titlu.
+
+- **Acțiuni.** Urmărește pașii din browser, de la pregătire la corpul testului. Un clic consemnează o acțiune.
+- **Validări.** Compară valoarea așteptată cu cea observată la fiecare aserțiune. Fluxul exclusiv UI grupează comparațiile într-o singură validare.
+- **Dovadă API.** În scenariile cu verificări API, găsești cererea din browser, răspunsul și comparațiile făcute pe baza lor.
+- **Verdict.** Regăsește scenariul în rezultatul JUnit XML. Audit JSON păstrează pașii și comparațiile în ordine, pentru o verificare independentă.
+
 <a id="shop-pliers-20261209"></a>
 
 ## Șase scenarii Shop pe Playwright și Selenium

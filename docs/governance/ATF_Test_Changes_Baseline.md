@@ -677,3 +677,21 @@ testChanges:
 ```
 
 </details>
+
+## Ruta Shop si lizibilitatea dovezii
+
+```yaml
+testChanges:
+  - id: SHOP-REPORT-PARITY-RO
+    status: VERIFIED
+    evidenceSha256: 4ffa41f327b6fc01110e09151cca32336899ab347054ab8d3fd89605fd1211a7
+    base: c0d98ad874b5a29548a6cf0d97cd5a4a80eb02f4
+    expires: 2027-01-03
+    reason: Verifica ruta produsului selectat si face validarile Shop pastrate lizibile pentru audit.
+    proof: 'mvn -o -pl atf-governance -Dtest=ProtectedTestChangesIT test'
+    paths:
+      - atf-shop/src/main/java/com/atf/shop/flow/CatalogStage.java
+      - atf-shop/src/main/java/com/atf/shop/pages/CatalogPage.java
+      - atf-shop/src/main/java/com/atf/shop/pages/ProductPage.java
+      - atf-shop/src/main/java/com/atf/shop/validation/ShopEvidence.java
+```

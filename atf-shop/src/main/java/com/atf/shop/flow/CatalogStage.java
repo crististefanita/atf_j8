@@ -39,7 +39,7 @@ final class CatalogStage {
                 && row.url().getPath().equals("/products/search"), "catalog search");
         String selector = selectedProduct(settings.product());
         var selected = ui.await("Configured product appears", selector, () -> ui.observe(selector), state -> state.visible());
-        String path = selected.href();
+        String path = baseUrl.resolve(selected.href()).getRawPath();
         String id = path.substring(path.lastIndexOf('/') + 1);
         long detailFence = ui.trafficMarker();
         ui.click("Open configured product", selector);
@@ -47,9 +47,11 @@ final class CatalogStage {
         var rows = evidence.rendered(ShopControl.PRODUCT_NAME, ShopControl.PRICE, ShopControl.DESCRIPTION, ShopControl.QUANTITY, ShopControl.ADD_TO_CART);
         rows.addAll(evidence.interactive(ShopControl.QUANTITY, ShopControl.ADD_TO_CART));
         rows.add(Comparison.text("Configured product name", settings.product(), product.text()));
-        rows.add(new Comparison("Selected product route", "/product/{id}", path, path.startsWith("/product/") && !id.isBlank()));
+        String actualPath = ui.currentUrl().getRawPath();
+        boolean routeMatches = path.startsWith("/product/") && !id.isBlank() && path.equals(actualPath);
+        rows.add(new Comparison("Selected product route", path, actualPath, routeMatches));
         List<NetworkValidation> network = List.of();
-        if (api) {
+        if (api && routeMatches) {
             var detail = browserApi.await(detailFence, row -> BrowserApi.route(row, "GET", "/products/" + id), "selected product detail");
             network = List.of(ShopApiRules.search(search, settings.product(), id), ShopApiRules.product(detail, settings.product(), id));
         }
