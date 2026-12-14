@@ -39,3 +39,5 @@ The directory is portable: no machine path is required to browse retained HTML. 
 [Catalog rules](../atf-governance/src/main/java/com/atf/governance/evidence/ReportCatalogRules.java); [verification strategy](../docs/testing/README.md); [review process](../docs/RAG.md).
 
 </details>
+
+The [shared report storage check](../.github/workflows/report-artifacts.yml) verifies the destinations in the [project profile](../config/atf-report-artifacts.json).

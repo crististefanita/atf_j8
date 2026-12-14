@@ -16,7 +16,7 @@ JVM properties override its supported keys. Invalid values fail before acquiring
 | ui.browser.binary | not set | Optional existing browser file |
 | ui.driver.binary | not set | Optional Selenium driver file |
 | app.base.url | https://practicesoftwaretesting.com | HTTP(S), without embedded credentials |
-| reports.directory | target/atf-reports | Project-relative or explicitly absolute output |
+| reports.directory | artifacts/runs | Project-relative or explicitly absolute output |
 
 Optional binary keys are absent from the default file. JVM overrides `-Dui.browser.binary` and `-Dui.driver.binary` remain available for explicitly prepared executables.
 

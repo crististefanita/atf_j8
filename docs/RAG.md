@@ -44,7 +44,7 @@ flowchart LR
 <details>
 <summary><strong>What counts as evidence</strong></summary>
 
-- Retain accepted original HTML in the report catalog. Keep raw runtime output under `target/atf-reports` until review.
+- Retain accepted original HTML in the report catalog. Keep raw runtime output under `artifacts/runs` until review.
 - Keep `release.json`, original audit and XML, HTML and rendering captures in the external release directory. Store current input, parity and quality review receipts in the supplied review directory.
 - Bind each native case to the selected method and engine. Preserve totals and quantities when normalizing generated identities.
 - Match `UI_ONLY` and `UI_API` proof to its own case. Each case supplies its own comparisons and browser API ownership.
