@@ -1,7 +1,7 @@
 {
   "project": "atf_j8",
   "edition": "main_RO",
-  "sourceBase": "6549d1be3538b8181ff2244942000db2ef46388e",
+  "sourceBase": "f01a3249b2e979294e15e22500dd31be8f5b9012",
   "package": {
     "coordinate": "atf.api:atf-reporting:1.0.0-j34",
     "jar": "lib/atf-reporting-1.0.0-j34.jar",
@@ -14,8 +14,8 @@
     "selector": "ConfigurationTest,ReportAdapterTest",
     "nativeTests": [
       {
+        "sha256": "0034ffa3423e78e07a27c7c399bb6ef88f60ac307de0be0750361b1d55cd3889",
         "class": "com.atf.reporting.ReportAdapterTest",
-        "sha256": "32da943a71ce28a9b5ac8fe0e0014e05ba9687361c44ba5cd1c712b2f0636f50",
         "cases": [
           "closingAnUnfinishedInvocationCannotCreatePassingEvidence",
           "observationFailureKeepsItsSafeActualAndCauseInOneNamedCheckpoint",
@@ -30,7 +30,7 @@
       "plainComparisonPreserved": true,
       "basicCredentialMasked": true
     },
-    "runId": "f97e911f-52ee-494b-a8f0-db9166f61221",
-    "mavenLogSha256": "457f48f4ec9cc9d8165f5994a2ec5a71e7bd2dc5da411cfcaa28d67f352968bf"
+    "runId": "cfcf879a-f406-44a2-ad78-013fd81cb1c1",
+    "mavenLogSha256": "07ed3f8c2a5b694d565a4ee8b1f1999736a92fe3c946e918b20d6ba4fdba9ca3"
   }
 }
