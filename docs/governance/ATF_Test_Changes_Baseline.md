@@ -710,3 +710,21 @@ testChanges:
     paths:
       - atf-governance/src/main/java/com/atf/governance/evidence/ReportCatalogRules.java
 ```
+
+## REPORT-ARTIFACT-PATH-RO
+
+```yaml
+testChanges:
+  - id: REPORT-ARTIFACT-PATH-RO
+    status: VERIFIED
+    evidenceSha256: 2139a1364a3b38d35156d2e52cb84d7e26541f4ffb60e8f1dedd561f0bf3bdb7
+    base: 6549d1be3538b8181ff2244942000db2ef46388e
+    expires: 2027-01-03
+    reason: Fixeaza iesirea rapoartelor sub directorul artifacts si verifica destinatia configurata.
+    proof: 'mvn -o -pl atf-governance -Dtest=ProtectedTestChangesIT test'
+    paths:
+      - .gitignore
+      - atf-reporting/src/test/java/com/atf/reporting/ReportAdapterTest.java
+      - config/atf.properties
+      - config/atf.yaml
+```
