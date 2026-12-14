@@ -710,3 +710,21 @@ testChanges:
     paths:
       - atf-governance/src/main/java/com/atf/governance/evidence/ReportCatalogRules.java
 ```
+
+## REPORT-ARTIFACT-PATH-EN
+
+```yaml
+testChanges:
+  - id: REPORT-ARTIFACT-PATH-EN
+    status: VERIFIED
+    evidenceSha256: 946962ad9edad8b0f586f8d8f89ef9087027bb7e8e28d77aa288b0c0f48fada2
+    base: c2ecfcb56c7630868d307c2f96cb28e959d24b96
+    expires: 2027-01-03
+    reason: Move the actual report output below the project artifacts root and verify the configured path.
+    proof: 'mvn -o -pl atf-governance -Dtest=ProtectedTestChangesIT test'
+    paths:
+      - .gitignore
+      - atf-reporting/src/test/java/com/atf/reporting/ReportAdapterTest.java
+      - config/atf.properties
+      - config/atf.yaml
+```
