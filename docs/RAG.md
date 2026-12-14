@@ -44,7 +44,7 @@ flowchart LR
 <details>
 <summary><strong>Ce se califică drept dovadă</strong></summary>
 
-- Păstrează HTML-ul original acceptat în catalog. Ține rezultatele brute în `target/atf-reports` până la revizie.
+- Păstrează HTML-ul original acceptat în catalog. Ține rezultatele brute în `artifacts/runs` până la revizie.
 - Păstrează `release.json`, HTML-ul, auditul, XML-ul și capturile originale în directorul extern al livrării. Salvează dovezile de intrare, paritate și calitate în directorul de revizie indicat.
 - Leagă fiecare caz nativ original de metoda și motorul selectate. Păstrează totalurile și cantitățile când normalizezi identificatorii generați.
 - Leagă dovada `UI_ONLY` sau `UI_API` de cazul ei. Fiecare caz furnizează comparațiile și traficul browserului care îi aparțin.

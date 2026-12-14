@@ -39,3 +39,5 @@ Directorul este portabil: citirea HTML-ului păstrat nu cere o cale locală. Că
 [Regulile catalogului](../atf-governance/src/main/java/com/atf/governance/evidence/ReportCatalogRules.java); [strategia de verificare](../docs/testing/README.md); [procesul de revizie](../docs/RAG.md).
 
 </details>
+
+[Controlul comun pentru rapoarte](../.github/workflows/report-artifacts.yml) verifică destinațiile din [profilul proiectului](../config/atf-report-artifacts.json).
