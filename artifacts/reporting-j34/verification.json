@@ -1,0 +1,36 @@
+{
+  "project": "atf_j8",
+  "edition": "main_RO",
+  "sourceBase": "6549d1be3538b8181ff2244942000db2ef46388e",
+  "package": {
+    "coordinate": "atf.api:atf-reporting:1.0.0-j34",
+    "jar": "lib/atf-reporting-1.0.0-j34.jar",
+    "jarSha256": "a1c0a3f507f5d71a64aded55e05aac79cd7519c47e04019edc9ff18a5cf145c4",
+    "pom": "lib/atf-reporting-1.0.0-j34.pom",
+    "pomSha256": "da477cc83354d7dbf0e6c7a5f6ce106354e51cafa73081ab58822a22c115f6f0"
+  },
+  "checks": {
+    "scope": "native Maven tests and packaged-JAR probe",
+    "selector": "ConfigurationTest,ReportAdapterTest",
+    "nativeTests": [
+      {
+        "class": "com.atf.reporting.ReportAdapterTest",
+        "sha256": "32da943a71ce28a9b5ac8fe0e0014e05ba9687361c44ba5cd1c712b2f0636f50",
+        "cases": [
+          "closingAnUnfinishedInvocationCannotCreatePassingEvidence",
+          "observationFailureKeepsItsSafeActualAndCauseInOneNamedCheckpoint",
+          "rejectedComparisonCannotBePublishedAsAPassingScenario",
+          "completedActionsBelongToTheirNextCheckpointWithoutBeingDuplicated",
+          "theLibraryPreviewRemainsBoundedAndAnEmptyUiTestCannotPass"
+        ]
+      }
+    ],
+    "packagedJarProbe": {
+      "codeSourceVerified": true,
+      "plainComparisonPreserved": true,
+      "basicCredentialMasked": true
+    },
+    "runId": "f97e911f-52ee-494b-a8f0-db9166f61221",
+    "mavenLogSha256": "457f48f4ec9cc9d8165f5994a2ec5a71e7bd2dc5da411cfcaa28d67f352968bf"
+  }
+}

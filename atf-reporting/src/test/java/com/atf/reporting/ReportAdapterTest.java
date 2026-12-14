@@ -71,12 +71,11 @@ public final class ReportAdapterTest {
             Assertions.assertTrue(html.contains(marker), "REPORT-AUDIT: Repair hint: retain the Gherkin-labelled action/checkpoint chain in the Extent HTML: " + marker);
         var document = org.jsoup.Jsoup.parse(html);
         var actions = document.select("#test-view details.atf-ui-action-sequence");
-        var targetDetails = actions.getFirst().selectFirst("details.atf-ui-action-target");
-        Assertions.assertNotNull(targetDetails, "ACTION-TARGET: Repair hint: adopt the published long-target disclosure without patching generated HTML.");
-        Assertions.assertFalse(targetDetails.hasAttr("open"));
-        Assertions.assertEquals(target, targetDetails.selectFirst("pre").wholeText());
         Assertions.assertEquals(2, actions.size(), "UI-ACTIONS: Repair hint: attach completed mechanics to the next UI validation through the published action-list overload.");
         Assertions.assertTrue(actions.stream().noneMatch(node -> node.hasAttr("open")), "UI-ACTIONS: action details must start collapsed");
+        var firstAction = actions.getFirst().selectFirst("table.atf-ui-action-table tbody > tr");
+        Assertions.assertEquals(target, firstAction.children().get(1).wholeText(),
+                "ACTION-TARGET: preserve the complete target under its collapsed action sequence");
         for (int index = 0; index < actions.size(); index++) {
             var rows = actions.get(index).select("table.atf-ui-action-table tbody > tr");
             Assertions.assertEquals(1, rows.size(), "UI-ACTIONS: an action must belong to one checkpoint only");
@@ -139,10 +138,21 @@ public final class ReportAdapterTest {
         run.close();
         var html = org.jsoup.Jsoup.parse(Files.readString(run.path()));
         var values = html.select("#test-view table.helm-validation-table tbody > tr").getFirst().select("td");
-        Assertions.assertEquals(240, values.get(1).text().length());
-        Assertions.assertEquals(values.get(1).text(), values.get(2).text());
-        Assertions.assertTrue(values.get(1).text().startsWith(full.substring(0, 239)));
-        Assertions.assertTrue(values.get(1).text().endsWith("…"));
+        String preview = full.substring(0, 239) + '…';
+        for (int column : List.of(1, 2)) {
+            var disclosure = values.get(column).selectFirst("> details.atf-ui-value");
+            Assertions.assertNotNull(disclosure);
+            Assertions.assertFalse(disclosure.hasAttr("open"));
+            Assertions.assertEquals(preview, disclosure.selectFirst("> summary").text());
+            Assertions.assertEquals(full, disclosure.selectFirst("> .body > pre.atf-observation-body").wholeText());
+        }
+        values.get(2).selectFirst("pre").text(full + " changed");
+        Path altered = run.path().resolveSibling("altered-full-value.html");
+        Files.writeString(altered, html.outerHtml());
+        var source = new com.fasterxml.jackson.databind.ObjectMapper()
+                .readTree(run.path().resolveSibling("audit.json").toFile());
+        Assertions.assertTrue(ReportEvidenceReview.inspect(altered, source).stream()
+                .anyMatch(finding -> finding.contains("REPORT-VALUES")));
     }
 
     @Test public void closingAnUnfinishedInvocationCannotCreatePassingEvidence() throws Exception {
