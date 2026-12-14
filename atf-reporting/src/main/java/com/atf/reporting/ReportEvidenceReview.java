@@ -1,5 +1,7 @@
 package com.atf.reporting;
 
+import atf.reporting.configuration.ReportingSettings;
+import atf.reporting.markup.ExtentReportNodeSupport;
 import com.fasterxml.jackson.databind.JsonNode;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -124,12 +126,29 @@ public final class ReportEvidenceReview {
             findings.add("REPORT-OWNER: Repair hint: keep " + owner + " evidence under its authored checkpoint: " + title);
         var rows = group.select("table.helm-validation-table > tbody > tr");
         if (rows.size() != expected.size()) findings.add("REPORT-ROWS: Repair hint: preserve every authored comparison under " + title);
+        boolean fullValues = owner.equals("ui");
         for (int index = 0; index < Math.min(rows.size(), expected.size()); index++) {
-            var cells = rows.get(index).select("td"); var source = expected.path(index);
-            var wanted = List.of(preview(source.path("name").asText()), preview(source.path("expected").asText()),
-                    preview(source.path("actual").asText()), source.path("passed").asBoolean() ? "✅" : "❌");
-            if (!cells.stream().map(Element::text).toList().equals(wanted)) findings.add("REPORT-VALUES: Repair hint: restore source-authored expected/actual/verdict cells at " + title + " row " + index);
+            var cells = rows.get(index).children();
+            var source = expected.path(index);
+            String verdict = source.path("passed").asBoolean() ? "✅" : "❌";
+            if (cells.size() != 4 || !cells.get(0).text().equals(normalized(source.path("name").asText()))
+                    || !matchesValue(cells.get(1), source.path("expected").asText(), fullValues)
+                    || !matchesValue(cells.get(2), source.path("actual").asText(), fullValues)
+                    || !cells.get(3).text().equals(verdict)) {
+                findings.add("REPORT-VALUES: Repair hint: restore source-authored expected/actual/verdict cells at "
+                        + title + " row " + index);
+            }
         }
+    }
+
+    private static boolean matchesValue(Element cell, String source, boolean fullValue) {
+        String preview = ExtentReportNodeSupport.display(source, ReportingSettings.defaults());
+        var disclosure = cell.selectFirst("> details.atf-ui-value");
+        if (!fullValue || source.equals(preview)) return disclosure == null && cell.text().equals(normalized(preview));
+        if (disclosure == null || disclosure.hasAttr("open") || cell.childrenSize() != 1) return false;
+        var summary = disclosure.selectFirst("> summary");
+        var body = disclosure.selectFirst("> .body > pre.atf-observation-body");
+        return summary != null && body != null && summary.text().equals(normalized(preview)) && body.wholeText().equals(source);
     }
 
     private static boolean checkpointOwns(Element element, String title) {
@@ -141,8 +160,5 @@ public final class ReportEvidenceReview {
         return false;
     }
 
-    private static String preview(String text) {
-        String normalized = text.replaceAll("\\s+", " ").strip();
-        return normalized.length() > 240 ? normalized.substring(0, 239) + '…' : normalized;
-    }
+    private static String normalized(String text) { return text.replaceAll("\\s+", " ").strip(); }
 }

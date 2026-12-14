@@ -1,12 +1,12 @@
 # Published Reporting library
 
-The selected pair is atf.api:atf-reporting:1.0.0-j31. Java 21 is required.
+The selected pair is atf.api:atf-reporting:1.0.0-j34. Java 21 is required.
 It is a new J0 publication of the reporting library used by J1; ATF preserves the complete original pair.
 
 | File | Meaning |
 |---|---|
-| [JAR](atf-reporting-1.0.0-j31.jar) | Standalone renderer, contracts and embedded assets |
-| [POM](atf-reporting-1.0.0-j31.pom) | Exact transitive dependency declaration |
+| [JAR](atf-reporting-1.0.0-j34.jar) | Standalone renderer, contracts and embedded assets |
+| [POM](atf-reporting-1.0.0-j34.pom) | Exact transitive dependency declaration |
 | [Provenance](library-provenance.json) | Coordinates, SHA-256 and original producer package evidence |
 
 The root validate phase prepares this pair in target/published-reporting. A project-local file repository resolves that publication without replacing a JAR already in use by another consumer.
@@ -38,10 +38,18 @@ paths stay relative to the project root; relocation preserves original bytes.
 
 [Governance Kit](README.Governance.md) supplies portable algorithms; the [contract](../docs/governance/ATF_Governance_Library.md) describes distribution and local acceptance.
 
+## Reporting package adopted here
+
+[JAR](atf-reporting-1.0.0-j34.jar) and [POM](atf-reporting-1.0.0-j34.pom) ship together. The [producer qualification](https://github.com/crististefanita/atf_j0/blob/main/release/reporting/1.0.0-j34/README.md) binds the pair to source and native tests.
+
+The project build selects this version. See the [consumer verification](../artifacts/reporting-j34/README.md).
+
 ## Derived publication source
 
 The current renderer is derived from the recorded producer baseline. Its compact navigation and evidence insets are library changes, not consumer overrides.
 
-The [published source archive](atf-reporting-1.0.0-j31-sources.jar) contains the actual Java/resources and versioned POM; provenance identifies changed producer inputs and the archive digest.
+The [published source archive](atf-reporting-1.0.0-j34-sources.jar) contains the actual Java/resources and versioned POM; provenance identifies changed producer inputs and the archive digest.
 
 The upstream commit identifies the base, not an unmodified publication. Native producer controls and consumer acceptance remain separate.
+
+For UI comparisons, the adapter checks the preview and the complete value against its audit record. The action sequence keeps the complete target with its checkpoint.
