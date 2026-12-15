@@ -853,3 +853,27 @@ testChanges:
       - scripts/CodeQualityEvidence.java
       - scripts/Run-CodeQuality.ps1
 ```
+
+## BROWSER-MAINTENANCE-EN
+
+```yaml
+testChanges:
+  - id: BROWSER-MAINTENANCE-EN
+    status: VERIFIED
+    evidenceSha256: d5afdd3b6d5833b564368462a9212a2ef0ae2e9608f1bf9357f96a3358c693cc
+    base: 2c767787d6e6767b2c1a55fac00f712aad6b1a02
+    expires: 2027-01-05
+    reason: Verify transactional browser capture and JUnit teardown, and move the native analyzer reader from scripts to its declared Maven owner.
+    allowDelete: true
+    proof: 'mvn -o -pl atf-governance -Dtest=ProtectedTestChangesIT test'
+    paths:
+      - .github/workflows/code-quality.yml
+      - atf-api/src/test/java/com/atf/api/PassiveTrafficTest.java
+      - atf-governance/src/main/java/com/atf/governance/quality/CodeQualityEvidence.java
+      - atf-junit/src/main/java/com/atf/junit/UiTestExtension.java
+      - atf-playwright/src/test/java/com/atf/playwright/NavigationTrafficTest.java
+      - atf-selenium/src/test/java/com/atf/selenium/SeleniumTrafficTest.java
+      - atf-shop/src/test/java/com/atf/shop/flow/ShopStageFixture.java
+      - scripts/CodeQualityEvidence.java
+      - scripts/Run-CodeQuality.ps1
+```
