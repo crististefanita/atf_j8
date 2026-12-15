@@ -1,6 +1,6 @@
 # Catalog de rapoarte Extent
 
-Aici sunt publicate doar rapoartele Extent HTML originale acceptate și ghidurile de citire.
+Catalogul publică rapoartele Extent originale acceptate, ghidurile de citire și dovada adoptării bibliotecii Reporting.
 
 [Rapoartele acceptate](reports/README.md) păstrează un singur lot acceptat, cu un raport original pe motor pentru întreaga selecție existentă de șase metode.
 
@@ -27,6 +27,7 @@ flowchart LR
 | reports/engine/extent-report.html | Un raport original pentru selecția completă a motorului | Un singur lot final acceptat |
 | `artifacts/runs/` | Rapoarte și audituri locale | Ieșiri generate, excluse din Git |
 | `artifacts/runs/quality-*/` | [Dovezi pentru calitatea codului Java](../docs/governance/Code_Quality.md) | Un pachet original pe rulare |
+| [`reporting-j34/`](reporting-j34/README.md) | Verificarea pachetului Reporting adoptat | Legată de proveniența bibliotecii |
 | `artifacts/test-results/governance/<run-id>` în spațiul extern | XML Surefire original și rezultate text | Director distinct pentru fiecare rulare; păstrează selecția și revizia testată |
 | Director extern de dovezi | Audit original, XML nativ, măsurători, manifeste și recipise de revizie | Păstrare înainte de curățare; în afara catalogului |
 

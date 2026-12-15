@@ -752,3 +752,21 @@ testChanges:
       - scripts/CodeQualityEvidence.java
       - scripts/Run-CodeQuality.ps1
 ```
+
+## J8-REPORT-CATALOG-RO
+
+```yaml
+testChanges:
+  - id: J8-REPORT-CATALOG-RO
+    status: VERIFIED
+    evidenceSha256: fc6c483a297584ccd783ab47309da997c4d8971c74ab9a9a333f21302ecfa981
+    base: b6cf0b390846f958e6a8fd065344c4660726b405
+    expires: 2027-01-05
+    reason: Guverneaza rularile de calitate si dovada Reporting, cu inventarul complet al bibliotecilor pentru verificarea sursei executiei.
+    proof: 'mvn -o -pl atf-governance -Dtest=ProtectedTestChangesIT test'
+    paths:
+      - atf-governance/src/main/java/com/atf/governance/evidence/ReportCatalogRules.java
+      - atf-governance/src/main/java/com/atf/governance/review/EvidenceFiles.java
+      - atf-governance/src/main/java/com/atf/governance/review/ExecutionInputs.java
+      - atf-governance/src/test/java/com/atf/governance/OwnershipRulesTest.java
+```

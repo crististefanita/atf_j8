@@ -33,7 +33,7 @@ public final class ExecutionInputs {
             }
         }
         inputs.add("lib/library-provenance.json");
-        var provenance = JsonEvidence.read(Files.readString(EvidenceFiles.resolve(root, "lib/library-provenance.json")));
+        var provenance = EvidenceFiles.readLibraryProvenance(root);
         for (var library : provenance.path("libraries")) for (String kind : java.util.List.of("jar", "pom")) {
             String path = library.path(kind).asText(); EvidenceFiles.resolve(root, path); inputs.add(path);
         }

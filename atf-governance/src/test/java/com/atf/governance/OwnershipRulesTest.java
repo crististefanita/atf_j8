@@ -62,13 +62,26 @@ public final class OwnershipRulesTest {
 
     @Test public void reportCatalogRejectsAuxiliaryFilesAndEmptyFoldersAndAcceptsTheirRemoval() throws Exception {
         write("artifacts/README.md");
-        String release = "artifacts/reports/"; write(release + "README.md");
-        for (String engine : List.of("selenium", "playwright")) write(release + engine + "/extent-report.html");
+        String release = "artifacts/reports/";
+        write(release + "README.md");
+        for (String engine : List.of("selenium", "playwright")) {
+            write(release + engine + "/extent-report.html");
+        }
+        write("artifacts/runs/quality-review/summary.tsv");
         Assertions.assertTrue(ReportCatalogRules.inspect(root).isEmpty());
-        Path json = write(release + "release.json"); Path folder = Files.createDirectories(root.resolve("artifacts/reports/verification"));
+        Path json = write(release + "release.json");
+        Path folder = Files.createDirectories(root.resolve("artifacts/reports/runs"));
         var rejected = ReportCatalogRules.inspect(root);
-        assertRule(rejected, "REPORT-CONTENT"); assertRule(rejected, "REPORT-FOLDER");
-        Files.delete(json); Files.delete(folder);
+        assertRule(rejected, "REPORT-CONTENT");
+        assertRule(rejected, "REPORT-FOLDER");
+        Files.delete(json);
+        Files.delete(folder);
+        Path receipt = write("artifacts/reporting-j34/verification.json");
+        Path guide = write("artifacts/reporting-j34/README.md");
+        assertRule(ReportCatalogRules.inspect(root), "REPORT-LIBRARY");
+        Files.delete(receipt);
+        Files.delete(guide);
+        Files.delete(guide.getParent());
         Assertions.assertTrue(ReportCatalogRules.inspect(root).isEmpty());
         Files.delete(root.resolve(release + "selenium/extent-report.html"));
         assertRule(ReportCatalogRules.inspect(root), "REPORT-MISSING");
