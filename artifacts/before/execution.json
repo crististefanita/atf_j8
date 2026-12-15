@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "kind": "e2e",
   "engine": "playwright",
-  "sourceRevision": "86c16c57bed4e069f1db3b93c73cf2a4a36c2bc0",
-  "executionId": "f3cc6bcf33fe422db46058837101ebc0",
+  "sourceRevision": "2c767787d6e6767b2c1a55fac00f712aad6b1a02",
+  "executionId": "cb8c692f609c4a4a811c8b69871390e4",
   "selector": "com.atf.shop.ui.ShopPurchaseUiIT#configuredGuestCanCompletePurchase",
   "originals": {
-    "extent-report.html": "d4a194f9cbf1b8626f8dcd2e0ef5bbc675efb8e8860c39b3622474f0da686d74",
-    "audit.json": "e556152e6143a6826958851158ac660025018197ab754731c69b22e57ca4e387",
-    "junit.xml": "023ab64442d0c6c9d085adf13c5fb1aeb6d5078b67faf51baa45b15083f7aa25"
+    "extent-report.html": "948f1f6a286c4c07743dee476d23cf73e73ac35f7de282b8cefdd03555341645",
+    "audit.json": "59c1e78cda385cd39e33e6b7d3a815fad55866278de2b50f6b25495063481251",
+    "junit.xml": "8ccc3e5825567cd7abe7e53764fa253f94fa23e24895b823b820b86f2afb5f2c"
   }
 }
