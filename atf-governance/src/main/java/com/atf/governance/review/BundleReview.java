@@ -11,6 +11,7 @@ import atf.governance.reports.NativeTestDocument;
 import atf.governance.reports.NativeTestReports;
 import atf.governance.reports.NativeXmlReports;
 import atf.governance.evidence.CanonicalFiles;
+import com.atf.governance.review.receipts.ReportRunReview;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -269,7 +270,7 @@ public final class BundleReview {
             if (!suite.passed() || !zeroCounters) {
                 add(findings, "RAG-NATIVE", relative, "Preserve the unsuccessful run or noncanonical counters. Qualify an original complete run before admission.");
             }
-            if (runId != null && !hasRunStamp(file, runId)) {
+            if (runId != null && !ReportRunReview.hasRunStamp(file, runId)) {
                 add(findings, "RAG-NATIVE-RUN", relative,
                         "Retain the original Surefire testcase that emitted this Extent run ID exactly once.");
                 return false;
@@ -280,16 +281,6 @@ public final class BundleReview {
             add(findings, rule, relative, "Restore the original native XML for " + identity + ". " + invalid.getMessage());
             return false;
         }
-    }
-
-    static boolean hasRunStamp(Path file, String runId) throws Exception {
-        var suite = NativeXmlReports.root(file, "testsuite");
-        var cases = NativeXmlReports.children(suite, "testcase");
-        if (cases.size() != 1) return false;
-        var output = NativeXmlReports.children(cases.getFirst(), "system-out");
-        return output.size() == 1 && output.getFirst().getTextContent().lines().map(String::strip)
-                .filter(line -> line.startsWith("ATF_REPORT_RUN"))
-                .toList().equals(List.of("ATF_REPORT_RUN " + runId));
     }
 
     static JsonNode invocationAudit(JsonNode audit, JsonNode invocation) {

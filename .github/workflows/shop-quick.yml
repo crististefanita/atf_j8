@@ -21,7 +21,7 @@ on:
       - 'atf-shop-contracts/**'
       - 'atf-shop/**'
       - 'atf-ui/**'
-      - 'artifacts/reports/shop-pliers-20261209/**'
+      - 'artifacts/e2e/shop-pliers-20261209/**'
   push:
     branches: [main, main_RO]
     paths: *quick-paths
@@ -89,7 +89,7 @@ jobs:
           const root = process.cwd();
           const proof = process.env.SHOP_REPLAY;
           const runtime = join(process.env.JAVA_HOME, 'bin', 'java');
-          const evidence = resolve('artifacts/reports/shop-pliers-20261209');
+          const evidence = resolve('artifacts/e2e/shop-pliers-20261209');
           const classpathFile = join(proof, 'native.classpath');
           const classpath = [resolve('atf-governance/target/classes'),
             readFileSync(classpathFile, 'utf8').trim()].join(delimiter);

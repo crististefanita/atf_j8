@@ -225,7 +225,7 @@ public final class ProjectGovernanceTest {
                 check.code(), feedbackPath, "line " + check.line() + ": " + check.observed(), check.hint())).toList().toString());
         var ownership = GovernanceOwnershipRules.inspect(root);
         Assertions.assertTrue(ownership.isEmpty(), ownership.toString());
-        var route = TechnologyRules.retainedEvidenceRoutes(Files.readString(root.resolve("artifacts/reports/README.md")));
+        var route = TechnologyRules.retainedEvidenceRoutes(Files.readString(root.resolve("artifacts/e2e/README.md")));
         Assertions.assertTrue(route.isEmpty(), route.toString());
     }
 

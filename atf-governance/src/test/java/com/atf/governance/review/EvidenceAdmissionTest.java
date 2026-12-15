@@ -4,6 +4,7 @@ import com.atf.governance.review.contract.EngineParity;
 import com.atf.governance.review.contract.ParityPolicy;
 import com.atf.governance.review.contract.ReviewContract;
 import atf.governance.evidence.CanonicalFiles;
+import com.atf.governance.review.receipts.ReportRunReview;
 import com.atf.api.JsonEvidence;
 import com.atf.governance.evidence.ReportCatalogRules;
 import com.fasterxml.jackson.databind.node.ObjectNode;
@@ -24,10 +25,11 @@ public final class EvidenceAdmissionTest {
         Assertions.assertEquals(owned.toRealPath(), EvidenceFiles.resolve(root, "owned.txt").toRealPath());
 
         write("artifacts/README.md", "Artifacts");
-        String cohort = "artifacts/reports/";
+        String cohort = "artifacts/e2e/";
         var empty = ReportCatalogRules.inspect(root);
         Assertions.assertTrue(empty.stream().anyMatch(row -> row.rule().equals("REPORT-MISSING")), empty.toString());
 
+        write("artifacts/component/README.md", "Component");
         write(cohort + "README.md", "Release");
         write(cohort + "playwright/extent-report.html", "Original Playwright report");
         var incomplete = ReportCatalogRules.inspect(root);
@@ -184,12 +186,12 @@ public final class EvidenceAdmissionTest {
         String stamp = "ATF_REPORT_RUN " + runId;
         String testcase = "<testcase><system-out>" + stamp + "</system-out></testcase>";
         Path nativeXml = write("native-run.xml", "<testsuite>" + testcase + "</testsuite>");
-        Assertions.assertTrue(BundleReview.hasRunStamp(nativeXml, runId));
-        Assertions.assertFalse(BundleReview.hasRunStamp(nativeXml, "playwright-20261205-123456789-fedcba98"));
+        Assertions.assertTrue(ReportRunReview.hasRunStamp(nativeXml, runId));
+        Assertions.assertFalse(ReportRunReview.hasRunStamp(nativeXml, "playwright-20261205-123456789-fedcba98"));
         write("native-run.xml", "<testsuite>" + testcase.replace(stamp, stamp + "\n" + stamp) + "</testsuite>");
-        Assertions.assertFalse(BundleReview.hasRunStamp(nativeXml, runId));
+        Assertions.assertFalse(ReportRunReview.hasRunStamp(nativeXml, runId));
         write("native-run.xml", "<testsuite><testcase/><system-out>" + stamp + "</system-out></testsuite>");
-        Assertions.assertFalse(BundleReview.hasRunStamp(nativeXml, runId));
+        Assertions.assertFalse(ReportRunReview.hasRunStamp(nativeXml, runId));
     }
 
     private void assertNativeRejection(ObjectNode manifest, String path, String content, String rule, String diagnostic) throws Exception {

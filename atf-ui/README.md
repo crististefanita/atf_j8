@@ -45,6 +45,7 @@ Folosește `UiActions` în obiectele de pagină. Alege motorul la pornire și p�
 | Așteaptă starea dorită | `await` | Repetă citirea stării într-un singur termen până când condiția este îndeplinită. |
 | Verifică textul exact | `expectText` | Compară textul observat cu valoarea așteptată. |
 | Verifică prezența textului | `expectNonBlank` | Cere o valoare completată când textul concret poate varia. |
+| Citește URL-ul curent | `currentUrl` | Obține adresa observată după navigare. |
 | Verifică navigarea | `expectPathPrefix` | Compară calea URL curentă cu prefixul așteptat. |
 | Verifică un rezultat de business | `checkpoint` | Evaluează comparațiile pregătite și, unde este cazul, rezultatele API capturate. |
 | Pornește captura pasivă | `captureTraffic` | Observă schimburile browserului pentru originea configurată. |

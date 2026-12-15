@@ -77,7 +77,7 @@ Erorile de raportare apărute după închidere rămân diagnosticări și nu sch
 
 Pachetele externe de dovezi păstrează HTML-ul și XML-ul nativ originale împreună cu dovada verificării.
 
-Catalogul păstrează perechea stabilă Extent și [dosarul calificat Pliers](../artifacts/reports/shop-pliers-20261209/manifest.json), cu rezultatele native, auditul, măsurătorile și datele de intrare.
+Catalogul păstrează perechea stabilă Extent și [dosarul calificat Pliers](../artifacts/e2e/shop-pliers-20261209/manifest.json), cu rezultatele native, auditul, măsurătorile și datele de intrare.
 
 Hash-urile `sourceInputs` leagă testul de helper-ele paginilor, lifecycle, acțiuni și furnizorul selectat care au produs dovezile.
 
@@ -119,7 +119,11 @@ Doar o publicație calificată a bibliotecii poate închide constatarea; octeți
 
 Checkpoint-urile UI+API atașează cererile și răspunsurile observate în același browser. Validările păstrează statusul, identitatea produsului și coșului, cantitatea, factura și totalul independent.
 
-Scenariul existent `ShopPurchaseUiIT` parcurge cumpărarea cu validări UI și API observate în browser. În raportul Extent, **Network Inspector**, la finalul corpului testului, arată metodele, rutele, statusurile HTTP și checkpoint-urile asociate. Cererea și răspunsul original redactat se deschid în **API validation**, inclusiv când observația UI eșuează.
+Scenariul existent `ShopPurchaseUiIT` parcurge cumpărarea cu validări UI și API observate în browser.
+
+În raportul Extent, **Network Inspector**, la finalul corpului testului, arată metodele, rutele, statusurile HTTP și checkpoint-urile asociate.
+
+Cererea și răspunsul original redactat se deschid în **API validation**, inclusiv când observația UI eșuează.
 
 | Dovadă | Responsabilitate | Control |
 |---|---|---|

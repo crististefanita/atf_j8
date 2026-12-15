@@ -62,22 +62,24 @@ public final class OwnershipRulesTest {
 
     @Test public void reportCatalogRejectsAuxiliaryFilesAndEmptyFoldersAndAcceptsTheirRemoval() throws Exception {
         write("artifacts/README.md");
-        String release = "artifacts/reports/";
+        write("artifacts/component/README.md");
+        String release = "artifacts/e2e/";
         write(release + "README.md");
         for (String engine : List.of("selenium", "playwright")) {
             write(release + engine + "/extent-report.html");
         }
-        write("artifacts/runs/quality-review/summary.tsv");
+        write("artifacts/component/runs/quality-review/summary.tsv");
+        write("artifacts/e2e/runs/shop/extent-report.html");
         Assertions.assertTrue(ReportCatalogRules.inspect(root).isEmpty());
         Path json = write(release + "release.json");
-        Path folder = Files.createDirectories(root.resolve("artifacts/reports/runs"));
+        Path folder = Files.createDirectories(root.resolve("artifacts/e2e/unowned"));
         var rejected = ReportCatalogRules.inspect(root);
         assertRule(rejected, "REPORT-CONTENT");
         assertRule(rejected, "REPORT-FOLDER");
         Files.delete(json);
         Files.delete(folder);
-        Path receipt = write("artifacts/reporting-j34/verification.json");
-        Path guide = write("artifacts/reporting-j34/README.md");
+        Path receipt = write("artifacts/component/reporting-j34/verification.json");
+        Path guide = write("artifacts/component/reporting-j34/README.md");
         assertRule(ReportCatalogRules.inspect(root), "REPORT-LIBRARY");
         Files.delete(receipt);
         Files.delete(guide);
@@ -89,9 +91,10 @@ public final class OwnershipRulesTest {
 
     @Test public void datedCopiesOfAnAcceptedReportAreRefusedByTheStableCatalog() throws Exception {
         write("artifacts/README.md");
-        write("artifacts/reports/README.md");
-        write("artifacts/reports/playwright/extent-report.html");
-        write("artifacts/reports/selenium/extent-report.html");
+        write("artifacts/component/README.md");
+        write("artifacts/e2e/README.md");
+        write("artifacts/e2e/playwright/extent-report.html");
+        write("artifacts/e2e/selenium/extent-report.html");
         Path dated = write("artifacts/releases/20261202-120000/playwright/extent-report.html");
         assertRule(ReportCatalogRules.inspect(root), "REPORT-FOLDER");
         assertRule(ReportCatalogRules.inspect(root), "REPORT-CONTENT");

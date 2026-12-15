@@ -5,3 +5,5 @@
 
 # Test report output
 /artifacts/runs/
+/artifacts/e2e/runs/
+/artifacts/component/runs/

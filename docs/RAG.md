@@ -44,7 +44,7 @@ flowchart LR
 <details>
 <summary><strong>Ce se califică drept dovadă</strong></summary>
 
-- Păstrează HTML-ul original acceptat în catalog. Ține rezultatele brute în `artifacts/runs` până la revizie.
+- Păstrează HTML-ul original acceptat în catalog. Dovezile locale rămân în ruta de componentă sau E2E.
 - Păstrează `release.json`, HTML-ul, auditul, XML-ul și capturile originale în directorul extern al livrării. Salvează dovezile de intrare, paritate și calitate în directorul de revizie indicat.
 - Leagă fiecare caz nativ original de metoda și motorul selectate. Păstrează totalurile și cantitățile când normalizezi identificatorii generați.
 - Leagă dovada `UI_ONLY` sau `UI_API` de cazul ei. Fiecare caz furnizează comparațiile și traficul browserului care îi aparțin.
@@ -57,6 +57,43 @@ flowchart LR
 Pentru un scor de revizie, consemnează verdictul, motivarea și limitele alături de citări. Reverifică octeții fișierului și intervalul înainte de a folosi o citare dintr-o revizie anterioară.
 
 [Feedback activ](feedback/README.md)
+
+<a id="report-evidence"></a>
+
+## Dovezi dintr-o rulare
+
+| Rută | Selecția existentă | Ce admite revizia |
+|---|---|---|
+| [Componentă](../artifacts/component/README.md) | Probă de raportare cu o verificare UI respinsă | JUnit **PASS** și cazul controlat Extent **FAIL**, cu dovada API |
+| [E2E](../artifacts/e2e/README.md) | Cumpărare Shop ca vizitator, cu verificări UI și API | JUnit și Extent **PASS** pentru browserul ales |
+
+Lansatorul construiește sursa din Git într-un checkout izolat. Verificatorul confruntă selecția și identitatea rulării în Surefire, audit și Extent.
+
+Fiecare rulare admisă păstrează patru fișiere în directorul `runs/` al rutei sale. După succes se elimină fișierele intermediare. O rulare respinsă sau întreruptă păstrează diagnosticul în `.partial`.
+
+<details>
+<summary><strong>Rulează selecția și reverifică dovada</strong></summary>
+
+```powershell
+$run = .\scripts\Run-ReportEvidence.ps1 -Kind component
+$run = .\scripts\Run-ReportEvidence.ps1 -Kind e2e -Engine playwright
+mvn @review "-Dexec.args=verify-captured . `"$run`""
+```
+
+Inițializează `$review` din [comenzile de citire](#comenzi-de-citire). Pentru E2E ai nevoie de un browser configurat. Citește raportul original alături de audit și de rezultatul Surefire înainte să accepți afirmația.
+
+</details>
+
+<details>
+<summary><strong>Referințe — practici aplicate în proiect</strong></summary>
+
+| Sursă | Practică |
+|---|---|
+| [Calificare Whist](https://github.com/crististefanita/whist/blob/main/docs/testing/ATF_ReleaseQualification.md) | Separă rapoartele de componentă de E2E. Păstrează un original și o recipisă pe selecție. |
+| [Calificare Rentz](https://github.com/crististefanita/rentz/blob/main/docs/rentz/verification/ATF_Qualification.md#quick-engine-rag-review) | Confruntă sursa, selecția nativă și fișierele originale înainte de admitere. |
+| [RAG Chess](https://github.com/crististefanita/chess/blob/main/release-tools/src/main/java/ro/atf/chess/release/ReleaseRag.java) | Leagă zona de cod de ghidul și de verificarea nativă care o acoperă. |
+
+</details>
 
 ## Rulează verificările potrivite
 

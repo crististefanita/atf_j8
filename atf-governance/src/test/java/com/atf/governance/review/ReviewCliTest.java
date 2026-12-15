@@ -50,6 +50,38 @@ public final class ReviewCliTest {
         try (var files = Files.walk(root)) { Assertions.assertEquals(1, files.filter(Files::isRegularFile).count()); }
     }
 
+    @Test public void capturedRunRefusesARelabelledSourceEvenWithFreshOriginalDigests() throws Exception {
+        Path bundle = Files.createDirectory(allocation.resolve("component evidence"));
+        String selector = "com.atf.reporting.BrowserApiReportTest#failedCheckpointRetainsItsCapturedApiAndFinalNetworkInspector";
+        String executed = "a".repeat(40);
+        String claimed = "b".repeat(40);
+        String execution = "c".repeat(32);
+        Files.writeString(bundle.resolve("junit.xml"), """
+                <testsuite name="reporting" tests="1" failures="0" errors="0" skipped="0">
+                  <properties>
+                    <property name="atf.evidence.sourceRevision" value="%s"/>
+                    <property name="atf.evidence.executionId" value="%s"/>
+                  </properties>
+                  <testcase classname="com.atf.reporting.BrowserApiReportTest"
+                            name="failedCheckpointRetainsItsCapturedApiAndFinalNetworkInspector"/>
+                </testsuite>
+                """.formatted(executed, execution));
+        Files.writeString(bundle.resolve("extent-report.html"), "<html></html>");
+        Files.writeString(bundle.resolve("audit.json"), "{}");
+        var originals = new java.util.TreeMap<String, String>();
+        for (String file : List.of("junit.xml", "extent-report.html", "audit.json")) {
+            originals.put(file, CanonicalFiles.digest(bundle.resolve(file)));
+        }
+        Files.writeString(bundle.resolve("execution.json"), JsonEvidence.write(java.util.Map.of(
+                "schemaVersion", 1, "kind", "component", "engine", "playwright",
+                "selector", selector, "sourceRevision", claimed, "executionId", execution, "originals", originals)));
+        var result = invoke("UTF-8", GovernanceReview.class.getName(), "verify-captured", allocation.toString(), bundle.toString());
+        var verdict = JsonEvidence.read(new String(result.output(), StandardCharsets.UTF_8));
+        Assertions.assertNotEquals(0, result.exit());
+        Assertions.assertEquals("BLOCKED", verdict.path("result").path("status").asText());
+        Assertions.assertTrue(verdict.path("result").path("findings").path(0).asText().contains("atf.evidence.sourceRevision"), verdict::toString);
+    }
+
     @Test public void rejectedOperationPreservesNonzeroExitAndDoesNotInventJsonOrChangeSource() throws Exception {
         Path root = Files.createDirectories(allocation.resolve("source"));
         Path source = root.resolve("README.md"); Files.writeString(source, "Owned source\n");

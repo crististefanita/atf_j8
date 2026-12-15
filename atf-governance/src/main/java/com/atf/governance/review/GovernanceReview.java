@@ -3,6 +3,7 @@ package com.atf.governance.review;
 import com.atf.governance.review.contract.ReviewContract;
 import atf.governance.evidence.CanonicalFiles;
 import com.atf.rag.SourceRetrieval;
+import com.atf.governance.review.receipts.ReportRunReview;
 import com.atf.api.JsonEvidence;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
@@ -30,6 +31,10 @@ public final class GovernanceReview {
             boolean current = args[0].equals("verify");
             if (current && args.length != 4 || !current && args.length != 3) throw new IllegalArgumentException("Use GovernanceReview verify <root> <bundle> <review-directory>");
             Path bundle = Path.of(args[2]).toAbsolutePath().normalize();
+            if (!current && java.nio.file.Files.exists(bundle.resolve("execution.json"), java.nio.file.LinkOption.NOFOLLOW_LINKS)) {
+                reviewReportRun(bundle);
+                return;
+            }
             if (!current && java.nio.file.Files.isRegularFile(bundle.resolve("manifest.json"), java.nio.file.LinkOption.NOFOLLOW_LINKS)
                     && !java.nio.file.Files.exists(bundle.resolve("release.json"), java.nio.file.LinkOption.NOFOLLOW_LINKS)) {
                 var findings = com.atf.governance.evidence.ReportCatalogRules.inspectPublishedCapture(root, bundle);
@@ -45,6 +50,19 @@ public final class GovernanceReview {
         } else if (args[0].equals("review-inputs")) {
             emit(ReviewInputs.capture(root, Path.of(args[2]).toAbsolutePath().normalize()));
         } else throw new IllegalArgumentException("Unknown read-only governance operation");
+    }
+
+    private static void reviewReportRun(Path bundle) throws Exception {
+        Map<String, String> execution;
+        try {
+            execution = ReportRunReview.inspect(bundle);
+        } catch (Exception invalid) {
+            emit(Map.of("scope", "CAPTURED_EVIDENCE_ONLY",
+                    "result", Map.of("status", "BLOCKED", "findings", List.of(invalid.getMessage() == null
+                            ? "Malformed execution evidence" : invalid.getMessage()))));
+            throw new IllegalStateException("RAG admission blocked; restore the original run evidence", invalid);
+        }
+        emit(Map.of("scope", "CAPTURED_EVIDENCE_ONLY", "execution", execution, "result", Map.of("status", "PASS", "findings", List.of())));
     }
 
     private static void emit(Object value) {
