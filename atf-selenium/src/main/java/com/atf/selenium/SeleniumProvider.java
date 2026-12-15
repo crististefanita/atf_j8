@@ -6,14 +6,20 @@ import com.atf.core.RunConfiguration;
 import com.atf.ui.UiEngine;
 import com.atf.ui.UiEngineProvider;
 import java.time.Duration;
+import java.util.List;
+import java.util.logging.Level;
 import org.openqa.selenium.Dimension;
-import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeDriverService;
 import org.openqa.selenium.chrome.ChromeOptions;
+import org.openqa.selenium.logging.LoggingPreferences;
+import org.openqa.selenium.logging.LogType;
 import org.openqa.selenium.remote.http.ClientConfig;
 
 public final class SeleniumProvider implements UiEngineProvider {
+    private static final String LOGGING_CAPABILITY = "goog:loggingPrefs";
+    private static final String VIEWPORT_SIZE = "return [window.innerWidth, window.innerHeight];";
+
     @Override public Engine engine() { return Engine.SELENIUM; }
 
     @Override public UiEngine open(RunConfiguration configuration) {
@@ -21,28 +27,40 @@ public final class SeleniumProvider implements UiEngineProvider {
         var service = driverService(configuration);
         ChromeDriver driver = null;
         try {
-            var options = new ChromeOptions();
-            var logging = new org.openqa.selenium.logging.LoggingPreferences();
-            logging.enable(org.openqa.selenium.logging.LogType.PERFORMANCE, java.util.logging.Level.ALL);
-            options.setCapability("goog:loggingPrefs", logging);
-            if (configuration.headless()) options.addArguments("--headless=new");
-            options.addArguments("--lang=en-US", "--force-device-scale-factor=1", "--window-size=" + configuration.width() + ',' + configuration.height());
-            if (configuration.browserBinary() != null) options.setBinary(configuration.browserBinary().toString());
-            driver = new ChromeDriver(service, options, clientConfiguration(configuration));
-            driver.manage().timeouts().implicitlyWait(Duration.ZERO).pageLoadTimeout(configuration.timeout()).scriptTimeout(configuration.timeout());
-            int innerWidth = ((Number)((JavascriptExecutor)driver).executeScript("return window.innerWidth")).intValue();
-            int innerHeight = ((Number)((JavascriptExecutor)driver).executeScript("return window.innerHeight")).intValue();
-            Dimension outer = driver.manage().window().getSize();
-            driver.manage().window().setSize(new Dimension(outer.getWidth() + configuration.width() - innerWidth,
-                    outer.getHeight() + configuration.height() - innerHeight));
+            driver = new ChromeDriver(service, launchOptions(configuration), clientConfiguration(configuration));
+            configureSession(driver, configuration);
             var owned = driver;
             return new SeleniumEngine(owned, configuration.timeout(),
                     () -> Closeables.closeAll(owned::quit, () -> stopOwnedService(service)));
         } catch (RuntimeException | Error failure) {
-            if (driver != null) { var owned = driver; Closeables.suppress(failure, owned::quit); }
+            if (driver != null) Closeables.suppress(failure, driver::quit);
             Closeables.suppress(failure, service::stop);
             throw failure;
         }
+    }
+
+    private static ChromeOptions launchOptions(RunConfiguration configuration) {
+        var options = new ChromeOptions();
+        var logging = new LoggingPreferences();
+        logging.enable(LogType.PERFORMANCE, Level.ALL);
+        options.setCapability(LOGGING_CAPABILITY, logging);
+        if (configuration.headless()) options.addArguments("--headless=new");
+        options.addArguments("--lang=en-US", "--force-device-scale-factor=1",
+                "--window-size=" + configuration.width() + ',' + configuration.height());
+        if (configuration.browserBinary() != null) options.setBinary(configuration.browserBinary().toString());
+        return options;
+    }
+
+    private static void configureSession(ChromeDriver driver, RunConfiguration configuration) {
+        driver.manage().timeouts().implicitlyWait(Duration.ZERO)
+                .pageLoadTimeout(configuration.timeout()).scriptTimeout(configuration.timeout());
+        var viewport = (List<?>) driver.executeScript(VIEWPORT_SIZE);
+        int innerWidth = ((Number) viewport.get(0)).intValue();
+        int innerHeight = ((Number) viewport.get(1)).intValue();
+        var window = driver.manage().window();
+        Dimension outer = window.getSize();
+        window.setSize(new Dimension(outer.getWidth() + configuration.width() - innerWidth,
+                outer.getHeight() + configuration.height() - innerHeight));
     }
 
     private static void stopOwnedService(ChromeDriverService service) {

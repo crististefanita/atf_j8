@@ -62,52 +62,88 @@ public final class UiTestExtension implements BeforeAllCallback, BeforeEachCallb
         var test = (BaseUiTest) context.getRequiredTestInstance();
         var current = test.invocation;
         if (current == null) return;
+
         Throwable nativeCause = context.getExecutionException().orElse(null);
         boolean aborted = nativeCause instanceof TestAbortedException && current.setupFailure == null;
-        Throwable primary = current.setupFailure != null ? current.setupFailure : aborted ? null : nativeCause;
-        Throwable original = primary;
+        Throwable original = current.setupFailure != null ? current.setupFailure : aborted ? null : nativeCause;
+        Throwable primary = original;
         try {
-            if (aborted) {
-                try { current.report.skipped(nativeCause.getMessage()); }
-                catch (RuntimeException | Error failure) { primary = preserve(primary, failure); }
-            }
-            if (primary != null && current.setupFailure == null && !current.report.hasReportedFailure(primary)) {
-                byte[] screenshot = null;
-                if (current.engine != null && (current.actions == null || current.actions.browserAvailable()))
-                    try { screenshot = current.engine.screenshot(); }
-                catch (RuntimeException | Error capture) { preserve(primary, capture); }
-                try { current.report.failure("Test failure diagnostic", primary, screenshot); }
-                catch (RuntimeException | Error diagnostic) { preserve(primary, diagnostic); }
-            }
-            try { current.report.beginCleanup(primary != null ? Outcome.FAIL : aborted ? Outcome.SKIP : Outcome.PASS); }
-            catch (RuntimeException | Error failure) { primary = preserve(primary, failure); }
-            Throwable releaseFailure = current.releaseBrowser();
-            if (releaseFailure != null) {
-                primary = preserve(primary, releaseFailure);
-                try { current.report.failure("Browser cleanup failed", releaseFailure, null, current.releaseNanos); }
-                catch (RuntimeException | Error diagnostic) { preserve(primary, diagnostic); }
-            }
-            if (current.releaseStatus == ReleaseStatus.RELEASED) try {
-                current.report.released(current.configuration.engine().id() + " · " + current.releaseNanos / 1_000_000 + " ms");
-            }
-            catch (RuntimeException | Error diagnostic) { primary = preserve(primary, diagnostic); }
-            try {
-                Outcome requested = primary != null ? Outcome.FAIL : aborted ? Outcome.SKIP : Outcome.PASS;
-                if (current.report.finish(requested) == Outcome.FAIL && primary == null)
-                    primary = new AssertionError("The report contains a rejected or missing auditable comparison");
-            } catch (RuntimeException | Error failure) { primary = preserve(primary, failure); }
+            primary = recordBodyOutcome(current, nativeCause, aborted, primary);
+            primary = releaseBrowser(current, aborted, primary);
+            primary = finishReport(current.report, aborted, primary);
         } finally {
-            try { current.report.close(); }
-            catch (RuntimeException | Error failure) { primary = preserve(primary, failure); }
-            finally {
-                current.holder.timings.add(java.util.Map.of("identity", current.identity,
-                        "acquireMillis", current.acquireNanos / 1e6, "prepareMillis", current.prepareNanos / 1e6,
-                        "releaseMillis", current.releaseNanos / 1e6, "releaseStatus", current.releaseStatus.name()));
+            try {
+                primary = closeReport(current, primary);
+            } finally {
                 test.invocation = null;
             }
         }
-        // Jupiter already owns an existing cause. Only a new cleanup/contract failure is thrown here.
+        // Jupiter owns the original body or setup failure.
         if (primary != null && original == null) rethrow(primary);
+    }
+
+    private static Throwable recordBodyOutcome(Invocation current, Throwable nativeCause, boolean aborted, Throwable primary) {
+        if (aborted) {
+            try { current.report.skipped(nativeCause.getMessage()); }
+            catch (RuntimeException | Error failure) { primary = preserve(primary, failure); }
+        }
+        if (primary == null || current.setupFailure != null || current.report.hasReportedFailure(primary)) return primary;
+
+        byte[] screenshot = null;
+        if (current.engine != null && (current.actions == null || current.actions.browserAvailable())) {
+            try { screenshot = current.engine.screenshot(); }
+            catch (RuntimeException | Error capture) { preserve(primary, capture); }
+        }
+        try { current.report.failure("Test failure diagnostic", primary, screenshot); }
+        catch (RuntimeException | Error diagnostic) { preserve(primary, diagnostic); }
+        return primary;
+    }
+
+    private static Throwable releaseBrowser(Invocation current, boolean aborted, Throwable primary) {
+        try { current.report.beginCleanup(outcome(primary, aborted)); }
+        catch (RuntimeException | Error failure) { primary = preserve(primary, failure); }
+
+        Throwable releaseFailure = current.releaseBrowser();
+        if (releaseFailure != null) {
+            primary = preserve(primary, releaseFailure);
+            try { current.report.failure("Browser cleanup failed", releaseFailure, null, current.releaseNanos); }
+            catch (RuntimeException | Error diagnostic) { preserve(primary, diagnostic); }
+        }
+        if (current.releaseStatus == ReleaseStatus.RELEASED) {
+            try {
+                current.report.released(current.configuration.engine().id() + " · " + current.releaseNanos / 1_000_000 + " ms");
+            } catch (RuntimeException | Error diagnostic) {
+                primary = preserve(primary, diagnostic);
+            }
+        }
+        return primary;
+    }
+
+    private static Throwable finishReport(ReportCase report, boolean aborted, Throwable primary) {
+        try {
+            if (report.finish(outcome(primary, aborted)) == Outcome.FAIL && primary == null) {
+                return new AssertionError("The report contains a rejected or missing auditable comparison");
+            }
+        } catch (RuntimeException | Error failure) {
+            return preserve(primary, failure);
+        }
+        return primary;
+    }
+
+    private static Throwable closeReport(Invocation current, Throwable primary) {
+        try {
+            current.report.close();
+            return primary;
+        } catch (RuntimeException | Error failure) {
+            return preserve(primary, failure);
+        } finally {
+            current.holder.timings.add(current.timings());
+        }
+    }
+
+    private static Outcome outcome(Throwable failure, boolean aborted) {
+        if (failure != null) return Outcome.FAIL;
+        return aborted ? Outcome.SKIP : Outcome.PASS;
     }
 
     private static void requireSequential(ExtensionContext context) {
@@ -172,6 +208,12 @@ public final class UiTestExtension implements BeforeAllCallback, BeforeEachCallb
         long acquireNanos, prepareNanos, releaseNanos;
         ReleaseStatus releaseStatus = ReleaseStatus.NOT_ACQUIRED;
         Invocation(RunConfiguration configuration, ReportCase report) { this.configuration = configuration; this.report = report; }
+
+        private java.util.Map<String, Object> timings() {
+            return java.util.Map.of("identity", identity,
+                    "acquireMillis", acquireNanos / 1e6, "prepareMillis", prepareNanos / 1e6,
+                    "releaseMillis", releaseNanos / 1e6, "releaseStatus", releaseStatus.name());
+        }
 
         Throwable releaseBrowser() {
             if (engine == null) return null;

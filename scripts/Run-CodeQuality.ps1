@@ -40,7 +40,7 @@ try {
     if ($LASTEXITCODE) { throw "Native analysis failed. Read $output/maven.log." }
     if ((Get-AuditRevision) -cne $revision) { throw 'The source changed during native analysis.' }
 
-    & java --class-path $governanceKit (Join-Path $PSScriptRoot 'CodeQualityEvidence.java') $root $RunId
+    & java --class-path $governanceKit (Join-Path $root 'atf-governance/src/main/java/com/atf/governance/quality/CodeQualityEvidence.java') $root $RunId
     if ($LASTEXITCODE) { throw "Audit evidence is incomplete. Read the native reports in $output." }
     if ((Get-AuditRevision) -cne $revision) { throw 'The source changed during evidence collection.' }
 

@@ -63,3 +63,5 @@ Configurația rămâne imuabilă pe durata selecției.
 Fișierul lifecycle.json alăturat înregistrează costurile monotone ale achiziției, pregătirii, eliberării și publicării raportului. Păstrează diagnosticul în afara catalogului HTML publicat.
 
 O operație eșuată își păstrează cauza nativă; o măsurătoare nu o transformă în succes.
+
+Teardown-ul consemnează verdictul testului, eliberează browserul și închide raportul. Erorile de eliberare și raportare rămân atașate cauzei inițiale când aceasta există.

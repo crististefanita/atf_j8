@@ -85,12 +85,34 @@ public final class PassiveTrafficTest {
         Assertions.assertTrue(validation.comparisons().stream().anyMatch(row -> row.name().equals("API request capture") && !row.passed()));
     }
 
+    @Test public void aProtocolCallbackCannotMakeTheSameFlushReadAReplacedRequestId() {
+        var fixture = new Fixture();
+        fixture.request("first", "https://api.example.test/invoices", 10);
+        fixture.response("first", 201);
+        fixture.finish("first", 11);
+        fixture.request("replaced", "https://api.example.test/invoices", 12);
+        fixture.response("replaced", 201);
+        fixture.finish("replaced", 13);
+        fixture.beforeBodyRead = id -> {
+            if (id.equals("first")) fixture.request("replaced", "https://foreign.example.invalid/invoices", 14);
+        };
+
+        fixture.capture.flush();
+
+        Assertions.assertEquals(List.of("first"), fixture.reads);
+        Assertions.assertEquals(1, fixture.journal.since(0).size());
+        Assertions.assertEquals("request-id-reused-before-completion",
+                fixture.journal.diagnosticsSince(0).getFirst().reason());
+    }
+
     private static final class Fixture {
         private final TrafficJournal journal = new TrafficJournal(URI.create("https://api.example.test"), 8);
         private final ArrayList<String> reads = new ArrayList<>();
         private final HashMap<String,Integer> unreadable = new HashMap<>();
+        private java.util.function.Consumer<String> beforeBodyRead = id -> { };
         private final PassiveTraffic capture = new PassiveTraffic(journal, id -> {
             reads.add(id);
+            beforeBodyRead.accept(id);
             int failures = unreadable.getOrDefault(id, 0);
             if (failures > 0) { unreadable.put(id, failures - 1); throw new IllegalStateException("Original body is not readable yet"); }
             return new PassiveTraffic.Body("{\"id\":\"" + id + "\"}", false);

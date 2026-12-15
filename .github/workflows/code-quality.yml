@@ -9,7 +9,6 @@ on:
       - 'pom.xml'
       - 'config/quality/**'
       - 'lib/**'
-      - 'scripts/CodeQualityEvidence.java'
       - 'scripts/Run-CodeQuality.ps1'
       - 'atf-*/pom.xml'
       - 'atf-*/src/**'

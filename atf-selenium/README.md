@@ -68,6 +68,8 @@ Jurnalul performance și comenzile CDP generice citesc traficul sesiunii Chrome.
 
 Duratele provin din timestamp-urile CDP. [Contractul API](../atf-api/README.md) păstrează aceeași semantică precum Playwright.
 
+Inițializarea golește jurnalul performance înainte de a activa captura. Dacă citirea eșuează, adaptorul dezactivează captura și păstrează cauza inițială.
+
 Bufferul pasiv Network este limitat și păstrat în afara renderer-ului pentru a supraviețui navigării. Dovada rămâne răspunsul original al browser-ului; autentificarea nu este repetată pentru a reconstrui un corp pierdut.
 
 [Contractul CDP](https://chromedevtools.github.io/devtools-protocol/tot/Network/#method-enable) explică această conservare.

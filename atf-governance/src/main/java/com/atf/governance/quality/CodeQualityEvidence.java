@@ -1,3 +1,5 @@
+package com.atf.governance.quality;
+
 import atf.governance.evidence.CanonicalFiles;
 import atf.governance.reports.NativeAnalyzerReports;
 import atf.governance.reports.NativeSourceLocations;
@@ -13,7 +15,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-/** Enrolls the Maven reactor and reconciles each original analyzer report through J0. */
+/** Enrolls the Maven reactor and reconciles each original analyzer report through shared governance. */
 final class CodeQualityEvidence {
     private record Report(String tool, String file) { }
 
@@ -35,7 +37,7 @@ final class CodeQualityEvidence {
         var inventory = SourceInventory.maven(root, DISCOVERY_EXCLUSIONS);
         var modules = SourceInventory.reactorModules(root, inventory.poms());
         if (modules.isEmpty()) {
-            throw new IOException("Expected the J8 Maven reactor modules.");
+            throw new IOException("Expected the declared Maven reactor modules.");
         }
         var inputs = new LinkedHashMap<String, String>();
         var rows = new ArrayList<String>();

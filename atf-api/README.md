@@ -8,6 +8,8 @@ Acest modul reutilizabil deține JSON-ul limitat, redactarea, delimitarea încep
 | JsonEvidence | Respinge chei duplicate, conținut suplimentar și imbricare excesivă | Redactarea urmează câmpuri declarate, nu detectează orice secret |
 | ApiClient | Un POST HTTPS explicit cu termen până la citirea corpului | Corpul răspunsului este limitat la `262144` octeți |
 
+Ambele adaptoare folosesc [profilul Chromium](src/main/java/com/atf/api/ChromiumNetwork.java) pentru evenimente și limitele bufferului. Jurnalul leagă observațiile de cererea originală.
+
 Ambii furnizori completează același schimb neutru. Un răspuns întârziat al unei cereri începute înaintea delimitării rămâne în afara operației. Ferestrele pierdute sunt respinse, fără omiterea tăcută a dovezilor.
 
 Doar jurnalul emitent poate finaliza tokenul unei cereri. Finalizarea are loc o singură dată, inclusiv după eliminarea schimbului sau a diagnosticului din istoricul limitat.

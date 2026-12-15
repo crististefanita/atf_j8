@@ -68,6 +68,8 @@ Evenimentele reale de cerere și finalizare completează jurnalul neutru. Corpul
 
 Distribuirea evenimentelor pasive folosește o citire CDP la nivelul browser-ului, independentă de contextul JavaScript distrus la navigare.
 
+Captura devine activă după ce ambele sesiuni CDP sunt disponibile. La o eroare de pornire, adaptorul detașează sesiunea paginii și permite reluarea inițializării.
+
 Controlul de componentă respinge evaluarea paginii și verifică eliberarea unică a sesiunii.
 
 Adaptorul citește răspunsurile finalizate dintr-un buffer CDP durabil și limitat prin [contractul Network](https://chromedevtools.github.io/devtools-protocol/tot/Network/#method-enable). Evită așteptarea sincronă a corpului în callback-urile de răspuns.
