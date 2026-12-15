@@ -785,3 +785,38 @@ testChanges:
     paths:
       - atf-reporting/src/test/java/com/atf/reporting/BrowserApiReportTest.java
 ```
+
+## REPORT-EVIDENCE-EN
+
+```yaml
+testChanges:
+  - id: REPORT-EVIDENCE-EN
+    status: VERIFIED
+    evidenceSha256: fb70861b1acb334ed818bf37ae94b79d0c2fc5eaec27005642e2494b3b113fee
+    base: 0a72cd4ecf2768e2f5b42113cf9fe89cd6d02926
+    expires: 2027-01-05
+    reason: Bind the two report routes to their original Extent, audit, Surefire selection and captured source.
+    proof: 'mvn -o -pl atf-governance -Dtest=ProtectedTestChangesIT test'
+    paths:
+      - .gitattributes
+      - .github/workflows/code-quality.yml
+      - .gitignore
+      - atf-core/src/test/java/com/atf/core/ConfigurationTest.java
+      - atf-governance/src/main/java/com/atf/governance/evidence/ReportCatalogRules.java
+      - atf-governance/src/main/java/com/atf/governance/review/BundleReview.java
+      - atf-governance/src/main/java/com/atf/governance/review/GovernanceReview.java
+      - atf-governance/src/main/java/com/atf/governance/review/receipts/ReportRunReview.java
+      - atf-governance/src/main/java/com/atf/governance/TechnologyRules.java
+      - atf-governance/src/test/java/com/atf/governance/OwnershipRulesTest.java
+      - atf-governance/src/test/java/com/atf/governance/ProjectGovernanceTest.java
+      - atf-governance/src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java
+      - atf-governance/src/test/java/com/atf/governance/review/ReviewCliTest.java
+      - atf-rag/src/test/java/com/atf/rag/SourceRetrievalTest.java
+      - atf-reporting/src/test/java/com/atf/reporting/BrowserApiReportTest.java
+      - atf-reporting/src/test/java/com/atf/reporting/ReportAdapterTest.java
+      - config/atf.properties
+      - config/atf.yaml
+      - pom.xml
+      - scripts/CodeQualityEvidence.java
+      - scripts/Run-CodeQuality.ps1
+```
