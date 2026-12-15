@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "kind": "e2e",
+  "engine": "playwright",
+  "sourceRevision": "86c16c57bed4e069f1db3b93c73cf2a4a36c2bc0",
+  "executionId": "f3cc6bcf33fe422db46058837101ebc0",
+  "selector": "com.atf.shop.ui.ShopPurchaseUiIT#configuredGuestCanCompletePurchase",
+  "originals": {
+    "extent-report.html": "d4a194f9cbf1b8626f8dcd2e0ef5bbc675efb8e8860c39b3622474f0da686d74",
+    "audit.json": "e556152e6143a6826958851158ac660025018197ab754731c69b22e57ca4e387",
+    "junit.xml": "023ab64442d0c6c9d085adf13c5fb1aeb6d5078b67faf51baa45b15083f7aa25"
+  }
+}
