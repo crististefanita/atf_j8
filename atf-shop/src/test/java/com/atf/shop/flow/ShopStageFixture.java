@@ -7,7 +7,6 @@ import com.atf.shop.config.ShopSettings;
 import com.atf.shop.pages.ShopControl;
 import com.atf.ui.UiActions;
 import com.atf.ui.UiEngine;
-import java.lang.reflect.Proxy;
 import java.net.URI;
 import java.nio.file.Path;
 import java.time.Duration;
@@ -31,22 +30,35 @@ final class ShopStageFixture {
     }
 
     UiActions actions(Duration budget) {
-        var engine = (UiEngine) Proxy.newProxyInstance(UiEngine.class.getClassLoader(), new Class<?>[]{UiEngine.class},
-                (proxy, method, args) -> switch (method.getName()) {
-                    case "navigate", "fill", "close" -> null;
-                    case "click" -> {
-                        clicks++;
-                        yield null;
-                    }
-                    case "observe" -> observe((String) args[0]);
-                    case "screenshot" -> new byte[0];
-                    case "trafficMarker" -> 0L;
-                    case "trafficSince" -> List.of(captured);
-                    case "currentUrl" -> UI_ORIGIN.resolve("/auth/login");
-                    case "description" -> "Shop stage component port";
-                    default -> throw new AssertionError("Unexpected port operation: " + method.getName());
-                });
-        return new UiActions(engine, events::add, budget);
+        return new UiActions(new StageBrowser(), events::add, budget);
+    }
+
+    private final class StageBrowser implements UiEngine {
+        @Override public void navigate(URI url) { }
+
+        @Override public void click(String selector) { clicks++; }
+
+        @Override public void fill(String selector, String value) { }
+
+        @Override public String text(String selector) {
+            throw new AssertionError("This stage reads the observed element state");
+        }
+
+        @Override public ElementState observe(String selector) {
+            return ShopStageFixture.this.observe(selector);
+        }
+
+        @Override public URI currentUrl() { return UI_ORIGIN.resolve("/auth/login"); }
+
+        @Override public byte[] screenshot() { return new byte[0]; }
+
+        @Override public String description() { return "Shop stage component port"; }
+
+        @Override public long trafficMarker() { return 0L; }
+
+        @Override public List<NetworkExchange> trafficSince(long marker) { return List.of(captured); }
+
+        @Override public void close() { }
     }
 
     private ElementState observe(String selector) {

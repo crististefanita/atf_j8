@@ -67,6 +67,23 @@ public final class SeleniumTrafficTest {
         Assertions.assertTrue(fixture.traffic.diagnosticsSince(fixture.traffic.marker()).isEmpty());
     }
 
+    @Test public void failedLogAdmissionDisablesCaptureAndPreservesTheOriginalFailure() {
+        var commands = new ArrayList<String>();
+        var failure = new IllegalStateException("Performance log unavailable");
+        var cleanupFailure = new IllegalStateException("Cannot disable instrumentation");
+
+        var thrown = Assertions.assertThrows(IllegalStateException.class, () ->
+                new SeleniumTraffic(URI.create("https://api.example.test"), (command, arguments) -> {
+                    commands.add(command);
+                    if (command.equals("Network.disable")) throw cleanupFailure;
+                    return Map.of();
+                }, () -> { throw failure; }));
+
+        Assertions.assertSame(failure, thrown);
+        Assertions.assertArrayEquals(new Throwable[]{cleanupFailure}, thrown.getSuppressed());
+        Assertions.assertEquals(List.of("Network.enable", "Network.disable"), commands);
+    }
+
     private static final class Fixture {
         private final ArrayList<String> events = new ArrayList<>();
         private final ArrayList<String> commands = new ArrayList<>();

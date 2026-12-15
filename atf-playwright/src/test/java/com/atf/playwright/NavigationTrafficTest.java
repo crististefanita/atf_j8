@@ -6,10 +6,13 @@ import com.microsoft.playwright.CDPSession;
 import com.microsoft.playwright.Page;
 import java.lang.reflect.Proxy;
 import java.net.URI;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EnumSource;
 
 public final class NavigationTrafficTest {
     @Test public void passiveDispatchSurvivesNavigationWithoutEvaluatingTheDestroyedPageContext() {
@@ -68,6 +71,57 @@ public final class NavigationTrafficTest {
         Assertions.assertEquals("My account", engine.observe("h1").text());
         Assertions.assertSame(terminal, Assertions.assertThrows(com.microsoft.playwright.PlaywrightException.class, () -> engine.observe("h1")));
         Assertions.assertEquals(3, reads[0]);
+    }
+
+    private enum FailedStart { PAGE_ENABLE, BROWSER_SESSION }
+
+    @ParameterizedTest
+    @EnumSource(FailedStart.class)
+    void failedCaptureDetachesItsPageSessionAndLeavesTheEngineReadyToRetry(FailedStart step) {
+        var failure = new IllegalStateException("Capture setup failed");
+        var calls = new ArrayList<String>();
+        var pages = new ArrayDeque<CDPSession>();
+        pages.add(pageSession("first", calls, step == FailedStart.PAGE_ENABLE ? failure : null));
+        pages.add(pageSession("retry", calls, null));
+        var pump = port(CDPSession.class, (proxy, method, args) -> {
+            if (method.getName().equals("detach")) calls.add("browser.detach");
+            return null;
+        });
+        var browser = port(Browser.class, (proxy, method, args) -> {
+            if (!method.getName().equals("newBrowserCDPSession")) return null;
+            if (step == FailedStart.BROWSER_SESSION && !pages.isEmpty()) throw failure;
+            return pump;
+        });
+        var context = port(BrowserContext.class, (proxy, method, args) ->
+                method.getName().equals("newCDPSession") ? pages.removeFirst() : null);
+        var origin = URI.create("https://api.example.invalid");
+
+        try (var engine = new PlaywrightEngine(null, browser, context, null, 1000)) {
+            Assertions.assertSame(failure, Assertions.assertThrows(IllegalStateException.class, () -> engine.captureTraffic(origin)));
+            Assertions.assertEquals(List.of("first.enable", "first.detach"), calls);
+            var inactive = Assertions.assertThrows(IllegalStateException.class,
+                    () -> engine.trafficDiagnosticsSince(0));
+            Assertions.assertEquals("Traffic capture is not active", inactive.getMessage());
+
+            engine.captureTraffic(origin);
+            Assertions.assertEquals(0, engine.trafficMarker());
+        }
+        Assertions.assertEquals(List.of("first.enable", "first.detach", "retry.enable", "retry.detach", "browser.detach"), calls);
+    }
+
+    private static CDPSession pageSession(String label, List<String> calls, RuntimeException enableFailure) {
+        return port(CDPSession.class, (proxy, method, args) -> {
+            switch (method.getName()) {
+                case "send" -> {
+                    Assertions.assertEquals("Network.enable", args[0]);
+                    calls.add(label + ".enable");
+                    if (enableFailure != null) throw enableFailure;
+                }
+                case "detach" -> calls.add(label + ".detach");
+                default -> { }
+            }
+            return null;
+        });
     }
 
     private static <T> T port(Class<T> type, java.lang.reflect.InvocationHandler handler) {

@@ -63,3 +63,5 @@ Configuration stays immutable throughout the selection.
 The adjacent lifecycle.json records monotonic acquisition, preparation, release and report publication costs. Keep this diagnostic outside the published HTML catalog.
 
 A failed operation retains its native cause; a timing measurement never turns it into success.
+
+Teardown records the body outcome first, releases the browser and then closes the report. Release and reporting errors remain attached to the original cause when one exists.

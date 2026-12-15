@@ -67,6 +67,8 @@ Performance logs and generic CDP commands read the actual Chrome session traffic
 
 Durations come from CDP timestamps. The [API contract](../atf-api/README.md) preserves the same semantics as Playwright.
 
+Startup drains the performance log before exposing capture. If the read fails, the adapter disables capture and preserves the original cause.
+
 The passive Network buffer is bounded and retained outside the renderer to survive navigation. Evidence remains the original browser response; authentication is never replayed to reconstruct a lost body.
 
 The [CDP contract](https://chromedevtools.github.io/devtools-protocol/tot/Network/#method-enable) explains this preservation.

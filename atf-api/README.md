@@ -8,6 +8,8 @@ This reusable module owns bounded JSON, redaction, request-start fences and an H
 | JsonEvidence | Reject duplicate keys, trailing content and excessive nesting | Redaction is a declared field policy, not arbitrary secret detection |
 | ApiClient | One explicit HTTPS POST with a deadline through body reading | Response body capped at `262144` bytes |
 
+Both adapters use the [Chromium capture profile](src/main/java/com/atf/api/ChromiumNetwork.java) for event names and buffer limits. The journal keeps only observations tied to the original request.
+
 Both providers feed the same neutral exchange record. A late response from a request started before a fence remains outside that operation. Lost windows fail closed instead of silently omitting evidence.
 
 Only the issuing journal can settle a request token. Settlement happens once, even after its exchange or diagnostic leaves the bounded history.

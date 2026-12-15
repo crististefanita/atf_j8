@@ -67,6 +67,8 @@ Actual request and completion events feed the neutral journal. An unavailable bo
 
 Passive event dispatch uses a browser-scoped CDP read, independent of the JavaScript context destroyed during navigation.
 
+Page capture becomes active once both CDP sessions are ready. If startup fails, the adapter detaches the page session and leaves capture available for a later attempt.
+
 A component control rejects page evaluation and verifies one-time session release.
 
 The provider reads completed responses from a bounded durable CDP buffer through the [Network contract](https://chromedevtools.github.io/devtools-protocol/tot/Network/#method-enable). It avoids synchronous body waits inside response callbacks.

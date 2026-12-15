@@ -13,6 +13,7 @@ import java.util.Objects;
 public final class PassiveTraffic {
     private static final int MAX_PENDING = 256;
     private static final int MAX_OBSERVATIONS = 2;
+    private static final String LOADING_FAILED = "network-loading-failed";
     private final TrafficJournal journal;
     private final BodyReader reader;
     private final LinkedHashMap<String,Capture> pending = new LinkedHashMap<>();
@@ -22,60 +23,85 @@ public final class PassiveTraffic {
         this.reader = Objects.requireNonNull(reader);
     }
 
-    public synchronized void accept(String event, JsonNode params) {
-        String id = params.path("requestId").asText();
+    public void accept(String protocolEvent, JsonNode params) {
+        var event = ChromiumNetwork.Event.fromProtocolName(protocolEvent);
+        if (event != null) acceptEvent(event, params);
+    }
+
+    public synchronized void acceptEvent(ChromiumNetwork.Event event, JsonNode params) {
+        String id = params.path(ChromiumNetwork.REQUEST_ID).asText();
         if (id.isBlank()) return;
-        if (event.equals("Network.requestWillBeSent")) {
-            var previous = pending.remove(id);
-            if (previous != null) journal.failed(previous.request, "request-id-reused-before-completion");
-            var request = params.path("request");
-            String body = request.path("hasPostData").asBoolean() && !request.hasNonNull("postData")
-                    ? "{\"capture\":\"unavailable\",\"reason\":\"original-request-not-readable\"}" : request.path("postData").asText();
-            var observed = journal.request(request.path("method").asText(), request.path("url").asText(), body);
-            if (observed != null) pending.put(id, new Capture(observed, params.path("timestamp").asDouble()));
-            if (pending.size() > MAX_PENDING) throw new IllegalStateException("Pending traffic capture exceeds its budget");
-            return;
-        }
-        var capture = pending.get(id);
-        if (capture == null) return;
-        if (event.equals("Network.responseReceived")) {
-            capture.status = params.path("response").path("status").asInt();
-            capture.contentType = params.path("response").path("mimeType").asText();
-        } else if (event.equals("Network.loadingFinished")) capture.ended = params.path("timestamp").asDouble();
-        else if (event.equals("Network.loadingFailed")) {
-            pending.remove(id);
-            if (params.path("timestamp").isNumber()) capture.ended = params.path("timestamp").asDouble();
-            if (capture.validStatus()) unavailable(capture, "network-loading-failed");
-            else journal.failed(capture.request, "network-loading-failed");
+        switch (event) {
+            case REQUEST_STARTED -> trackRequest(id, params);
+            case RESPONSE_RECEIVED -> recordResponse(id, params.path("response"));
+            case LOAD_FINISHED -> finishRequest(id, params.path("timestamp").asDouble());
+            case LOAD_FAILED -> failRequest(id, params.path("timestamp"));
         }
     }
 
-    /** One read per observation, with one later retry of that read; no sleep or request replay. */
+    private void trackRequest(String id, JsonNode params) {
+        var previous = pending.remove(id);
+        if (previous != null) journal.failed(previous.request, "request-id-reused-before-completion");
+        var request = params.path("request");
+        String body = request.path("hasPostData").asBoolean() && !request.hasNonNull("postData")
+                ? "{\"capture\":\"unavailable\",\"reason\":\"original-request-not-readable\"}"
+                : request.path("postData").asText();
+        var observed = journal.request(request.path("method").asText(), request.path("url").asText(), body);
+        if (observed != null) pending.put(id, new Capture(observed, params.path("timestamp").asDouble()));
+        if (pending.size() > MAX_PENDING) throw new IllegalStateException("Pending traffic capture exceeds its budget");
+    }
+
+    private void recordResponse(String id, JsonNode response) {
+        var capture = pending.get(id);
+        if (capture == null) return;
+        capture.status = response.path("status").asInt();
+        capture.contentType = response.path("mimeType").asText();
+    }
+
+    private void finishRequest(String id, double timestamp) {
+        var capture = pending.get(id);
+        if (capture != null) capture.ended = timestamp;
+    }
+
+    private void failRequest(String id, JsonNode timestamp) {
+        var capture = pending.remove(id);
+        if (capture == null) return;
+        if (timestamp.isNumber()) capture.ended = timestamp.asDouble();
+        if (capture.validStatus()) unavailable(capture, LOADING_FAILED);
+        else journal.failed(capture.request, LOADING_FAILED);
+    }
+
+    /** One read per observation, with one later retry of that read. */
     public synchronized void flush() {
         for (var entry : List.copyOf(pending.entrySet())) {
-            String id = entry.getKey(); var capture = entry.getValue();
-            if (capture.ended == null) continue;
-            if (!capture.validStatus()) {
-                if (++capture.metadataObservations >= MAX_OBSERVATIONS) {
-                    pending.remove(id); journal.failed(capture.request, "response-metadata-unavailable");
-                }
-                continue;
-            }
-            capture.bodyReads++;
-            String body;
-            try { body = reader.read(id).decoded(); }
-            catch (RuntimeException unavailable) {
-                if (pending.get(id) != capture) continue;
-                if (capture.bodyReads >= MAX_OBSERVATIONS) {
-                    pending.remove(id); unavailable(capture, "original-response-not-readable");
-                }
-                continue;
-            }
-            // A protocol read can dispatch another event; never overwrite its terminal observation.
-            if (pending.get(id) != capture) continue;
-            pending.remove(id);
-            journal.complete(capture.request, capture.status, body, capture.contentType, capture.elapsed());
+            settle(entry.getKey(), entry.getValue());
         }
+    }
+
+    private void settle(String id, Capture capture) {
+        if (pending.get(id) != capture || capture.ended == null) return;
+        if (!capture.validStatus()) {
+            if (++capture.metadataObservations >= MAX_OBSERVATIONS) {
+                pending.remove(id);
+                journal.failed(capture.request, "response-metadata-unavailable");
+            }
+            return;
+        }
+        capture.bodyReads++;
+        String body;
+        try {
+            body = reader.read(id).decoded();
+        } catch (RuntimeException unavailable) {
+            if (pending.get(id) == capture && capture.bodyReads >= MAX_OBSERVATIONS) {
+                pending.remove(id);
+                unavailable(capture, "original-response-not-readable");
+            }
+            return;
+        }
+        // A protocol read can dispatch another event and change ownership of the request ID.
+        if (pending.get(id) != capture) return;
+        pending.remove(id);
+        journal.complete(capture.request, capture.status, body, capture.contentType, capture.elapsed());
     }
 
     private void unavailable(Capture capture, String reason) {
