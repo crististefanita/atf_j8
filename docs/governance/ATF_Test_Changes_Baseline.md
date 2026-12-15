@@ -820,3 +820,36 @@ testChanges:
       - scripts/CodeQualityEvidence.java
       - scripts/Run-CodeQuality.ps1
 ```
+
+## REPORT-COMPARISON-EN
+
+```yaml
+testChanges:
+  - id: REPORT-COMPARISON-EN
+    status: VERIFIED
+    evidenceSha256: 9d7f139c4ee8b9598067b85c08c1dd9a1c00247608aae11314d6b2f29fa60384
+    base: c7eea04ece659d095deee41be6d626584eb16336
+    expires: 2027-01-05
+    reason: Compare the same executed Shop flow across the reporting refactor and retain the original audit, native result and Extent from each source.
+    proof: 'mvn -o -pl atf-governance -Dtest=ProtectedTestChangesIT test'
+    paths:
+      - .gitattributes
+      - .github/workflows/code-quality.yml
+      - .gitignore
+      - atf-core/src/test/java/com/atf/core/ConfigurationTest.java
+      - atf-governance/src/main/java/com/atf/governance/evidence/PublishedShopCapture.java
+      - atf-governance/src/main/java/com/atf/governance/evidence/ReportCatalogRules.java
+      - atf-governance/src/main/java/com/atf/governance/review/GovernanceReview.java
+      - atf-governance/src/main/java/com/atf/governance/review/receipts/ReportRunReview.java
+      - atf-governance/src/main/java/com/atf/governance/TechnologyRules.java
+      - atf-governance/src/test/java/com/atf/governance/OwnershipRulesTest.java
+      - atf-governance/src/test/java/com/atf/governance/ProjectGovernanceTest.java
+      - atf-governance/src/test/java/com/atf/governance/publication/ArtifactReleaseTest.java
+      - atf-governance/src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java
+      - atf-rag/src/test/java/com/atf/rag/SourceRetrievalTest.java
+      - atf-reporting/src/test/java/com/atf/reporting/ReportAdapterTest.java
+      - config/atf.properties
+      - config/atf.yaml
+      - scripts/CodeQualityEvidence.java
+      - scripts/Run-CodeQuality.ps1
+```
