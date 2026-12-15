@@ -1,4 +1,5 @@
 .gitattributes
+.github/workflows/code-quality.yml
 .gitignore
 .mvn/
 atf-api/pom.xml
@@ -28,6 +29,9 @@ atf-ui/src/test/
 config/atf.properties
 config/atf.yaml
 config/practice-shop.properties
+config/quality/
 config/review-policy.json
 lib/library-provenance.json
 pom.xml
+scripts/CodeQualityEvidence.java
+scripts/Run-CodeQuality.ps1

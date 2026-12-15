@@ -8,6 +8,7 @@ Test changes for GAT reactor, Practice Shop, Selenium, Playwright and native evi
 
 - [Governance library — distribution and acceptance](ATF_Governance_Library.md)
 - [Test change register](ATF_Test_Changes_Baseline.md)
+- [Java code quality](Code_Quality.md)
 - [Constructive governance](Governance.md)
 
 [Parent index](../README.md).

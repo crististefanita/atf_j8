@@ -25,7 +25,8 @@ flowchart LR
 | Location | Content | Lifecycle |
 |---|---|---|
 | reports/engine/extent-report.html | One original report for the complete engine selection | One accepted final cohort |
-| target/atf-reports | Local raw reports and audit files | Ignored build output; never automatic acceptance |
+| `artifacts/runs/` | Local reports and audit files | Ignored generated output |
+| `artifacts/runs/quality-*/` | [Java code quality evidence](../docs/governance/Code_Quality.md) | One original bundle per run |
 | `artifacts/test-results/governance/<run-id>` in the external workspace | Original Surefire XML and text results | One directory per run; preserve the tested revision and selection |
 | External evidence directory | Original audit, native XML, measurements, manifests and review receipts | Preserve before cleanup; outside this catalog |
 

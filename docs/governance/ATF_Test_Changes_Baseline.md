@@ -12,6 +12,8 @@ The project owns its tests and controls. The library producer owns the shared ru
 
 The [protected path profile](../../atf-governance/contracts/test-change-paths.txt) defines the local scope. It covers test sources, reactor POMs and execution settings.
 
+A [code quality finding](Code_Quality.md) identifies the change to review. When the repair touches a protected path, the register records its approval and native proof.
+
 <a id="test-change-review"></a>
 
 ## From change to evidence
@@ -727,4 +729,26 @@ testChanges:
       - atf-reporting/src/test/java/com/atf/reporting/ReportAdapterTest.java
       - config/atf.properties
       - config/atf.yaml
+```
+
+## J8-CODE-QUALITY-EN
+
+```yaml
+testChanges:
+  - id: J8-CODE-QUALITY-EN
+    status: VERIFIED
+    evidenceSha256: 1d19ecc019e12f13f8d5582ab501c231845e69491aa5dbc9bcadb3256cfa2af8
+    base: 390e227c412f9826e92f5cfbc8c6265e92696394
+    expires: 2027-01-05
+    reason: Adopt the J0 quality profile, enroll native analyzer output and separate review data checks from citation verification.
+    proof: 'mvn -o -pl atf-governance -Dtest=ProtectedTestChangesIT test'
+    paths:
+      - .github/workflows/code-quality.yml
+      - atf-governance/contracts/test-change-paths.txt
+      - atf-governance/src/main/java/com/atf/governance/review/QualityReview.java
+      - config/quality/checkstyle.xml
+      - config/quality/pmd.xml
+      - pom.xml
+      - scripts/CodeQualityEvidence.java
+      - scripts/Run-CodeQuality.ps1
 ```
