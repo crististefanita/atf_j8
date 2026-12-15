@@ -752,3 +752,21 @@ testChanges:
       - scripts/CodeQualityEvidence.java
       - scripts/Run-CodeQuality.ps1
 ```
+
+## J8-REPORT-CATALOG-EN
+
+```yaml
+testChanges:
+  - id: J8-REPORT-CATALOG-EN
+    status: VERIFIED
+    evidenceSha256: 9c94dc6cb98deb5ec04b9b92533ba1341157e6fb7d41301fc6853ae5a2f7bc8a
+    base: ea46fe7aea3894c377e47a24f02e3817796af27f
+    expires: 2027-01-05
+    reason: Govern generated quality runs, bind the Reporting adoption receipt and read the complete library inventory for execution source verification.
+    proof: 'mvn -o -pl atf-governance -Dtest=ProtectedTestChangesIT test'
+    paths:
+      - atf-governance/src/main/java/com/atf/governance/evidence/ReportCatalogRules.java
+      - atf-governance/src/main/java/com/atf/governance/review/EvidenceFiles.java
+      - atf-governance/src/main/java/com/atf/governance/review/ExecutionInputs.java
+      - atf-governance/src/test/java/com/atf/governance/OwnershipRulesTest.java
+```

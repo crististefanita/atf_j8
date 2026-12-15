@@ -1,6 +1,6 @@
 # Extent report catalog
 
-Only accepted original Extent HTML and reading guides are published here.
+Published artifacts include accepted Extent originals, reading guides and the Reporting library adoption receipt.
 
 [Accepted reports](reports/README.md) retains one accepted cohort, with one original report per engine for the entire existing six-method selection.
 
@@ -27,6 +27,7 @@ flowchart LR
 | reports/engine/extent-report.html | One original report for the complete engine selection | One accepted final cohort |
 | `artifacts/runs/` | Local reports and audit files | Ignored generated output |
 | `artifacts/runs/quality-*/` | [Java code quality evidence](../docs/governance/Code_Quality.md) | One original bundle per run |
+| [`reporting-j34/`](reporting-j34/README.md) | Verification of the adopted Reporting package | Bound to the library provenance |
 | `artifacts/test-results/governance/<run-id>` in the external workspace | Original Surefire XML and text results | One directory per run; preserve the tested revision and selection |
 | External evidence directory | Original audit, native XML, measurements, manifests and review receipts | Preserve before cleanup; outside this catalog |
 

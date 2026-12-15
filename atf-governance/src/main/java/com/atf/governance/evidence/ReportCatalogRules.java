@@ -3,9 +3,11 @@ package com.atf.governance.evidence;
 import atf.governance.evidence.CanonicalFiles;
 import com.atf.api.JsonEvidence;
 import com.atf.governance.BoundaryRules;
+import com.atf.governance.review.EvidenceFiles;
 import com.atf.governance.review.contract.ReviewContract;
 import java.io.IOException;
 import java.nio.file.Files;
+import java.nio.file.LinkOption;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -24,6 +26,9 @@ public final class ReportCatalogRules {
     private static final Cohort REFERENCE = new Cohort("reports/shop-pliers-20261209", PROOF, Set.of());
     private static final Cohort PARITY = new Cohort("reports/shop-pliers-flow-parity", PARITY_PROOF,
             Set.of("source-before-build.json", "runtime-before-run.json"));
+    private static final String REPORTING_RELEASE = "j34";
+    private static final String REPORTING_DOSSIER = "reporting-" + REPORTING_RELEASE;
+    private static final String REPORTING_RECEIPT = REPORTING_DOSSIER + "/verification.json";
     public static final Path QUALIFIED_DIRECTORY = Path.of("artifacts").resolve(REFERENCE.directory());
 
     private record Cohort(String directory, Set<String> proof, Set<String> buildEvidence) {
@@ -46,13 +51,24 @@ public final class ReportCatalogRules {
         var expected = new HashSet<>(Set.of("README.md", "reports/README.md"));
         for (String engine : ENGINES) expected.add("reports/" + reportLink(engine));
         Path artifacts = root.resolve("artifacts");
+        if (Files.exists(artifacts.resolve(REPORTING_DOSSIER), LinkOption.NOFOLLOW_LINKS)) {
+            expected.add(REPORTING_DOSSIER + "/README.md");
+            expected.add(REPORTING_RECEIPT);
+            inspectReportingReceipt(root, findings);
+        }
         var admitted = List.of(REFERENCE, PARITY).stream()
-                .filter(cohort -> Files.exists(artifacts.resolve(cohort.directory()), java.nio.file.LinkOption.NOFOLLOW_LINKS))
+                .filter(cohort -> Files.exists(artifacts.resolve(cohort.directory()), LinkOption.NOFOLLOW_LINKS))
                 .toList();
         for (var cohort : admitted) {
             for (String path : cohort.inventory()) expected.add(cohort.directory() + "/" + path);
         }
+        boolean localRuns = Files.isDirectory(artifacts.resolve("runs"), LinkOption.NOFOLLOW_LINKS);
         for (var entry : CanonicalFiles.inspectTree(artifacts, expected)) {
+            if (localRuns && entry.kind() != CanonicalFiles.TreeKind.ESCAPE
+                    && (entry.path().equals("runs") || entry.path().startsWith("runs/"))) {
+                // The J0 artifact control checks that this generated directory is excluded from Git.
+                continue;
+            }
             String code = switch (entry.kind()) {
                 case ESCAPE -> "REPORT-PATH";
                 case EXTRA_DIRECTORY -> "REPORT-FOLDER";
@@ -65,6 +81,29 @@ public final class ReportCatalogRules {
             findings.addAll(inspectPublishedCapture(root, artifacts.resolve(cohort.directory()), cohort));
         }
         return List.copyOf(findings);
+    }
+
+    private static void inspectReportingReceipt(Path root, List<BoundaryRules.Finding> findings) {
+        String scope = "artifacts/" + REPORTING_RECEIPT;
+        try {
+            Path original = CanonicalFiles.resolve(root, scope);
+            if (!Files.isRegularFile(original, LinkOption.NOFOLLOW_LINKS)) {
+                throw new IOException("Expected a regular Reporting receipt");
+            }
+            var proof = JsonEvidence.read(Files.readString(original)).path("package");
+            var provenance = EvidenceFiles.readLibraryProvenance(root);
+            for (var entry : provenance.path("libraries")) {
+                if (("atf.api:atf-reporting:1.0.0-" + REPORTING_RELEASE).equals(entry.path("coordinate").asText())
+                        && Set.of("coordinate", "jar", "jarSha256", "pom", "pomSha256").stream()
+                                .allMatch(key -> entry.path(key).isTextual() && !entry.path(key).asText().isBlank()
+                                        && entry.path(key).equals(proof.path(key)))) {
+                    return;
+                }
+            }
+            add(findings, "REPORT-LIBRARY", scope, "Reporting receipt differs from the declared Maven pair");
+        } catch (IOException | RuntimeException invalid) {
+            add(findings, "REPORT-LIBRARY", scope, "Missing or malformed Reporting receipt or library provenance");
+        }
     }
 
     public static List<BoundaryRules.Finding> inspectPublishedCapture(Path root, Path directory) throws Exception {
