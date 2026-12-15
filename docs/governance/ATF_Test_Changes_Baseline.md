@@ -770,3 +770,18 @@ testChanges:
       - atf-governance/src/main/java/com/atf/governance/review/ExecutionInputs.java
       - atf-governance/src/test/java/com/atf/governance/OwnershipRulesTest.java
 ```
+
+## J8-NETWORK-INSPECTOR-RO
+
+```yaml
+testChanges:
+  - id: J8-NETWORK-INSPECTOR-RO
+    status: VERIFIED
+    evidenceSha256: a5abfce54f198ab9dc8a86fa3be1f1b2ce229b2743b4787da31ad6385cd5cadd
+    base: e580b08b90e89638f5c8b3b9cb149ee68e147ee8
+    expires: 2027-01-05
+    reason: Protejeaza probele de componenta pentru indexul cererilor, absenta traficului si observatiile API dintr-un checkpoint esuat.
+    proof: 'mvn -o -pl atf-governance -Dtest=ProtectedTestChangesIT test'
+    paths:
+      - atf-reporting/src/test/java/com/atf/reporting/BrowserApiReportTest.java
+```

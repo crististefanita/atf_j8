@@ -119,12 +119,13 @@ Doar o publicație calificată a bibliotecii poate închide constatarea; octeți
 
 Checkpoint-urile UI+API atașează cererile și răspunsurile observate în același browser. Validările păstrează statusul, identitatea produsului și coșului, cantitatea, factura și totalul independent.
 
-Variantele UI-only nu inventează dovezi HTTP.
+Scenariul existent `ShopPurchaseUiIT` parcurge cumpărarea cu validări UI și API observate în browser. În raportul Extent, **Network Inspector**, la finalul corpului testului, arată metodele, rutele, statusurile HTTP și checkpoint-urile asociate. Cererea și răspunsul original redactat se deschid în **API validation**, inclusiv când observația UI eșuează.
 
 | Dovadă | Responsabilitate | Control |
 |---|---|---|
 | UI | Valori așteptate/observate și captură completă | Comparație în ordinea checkpoint-urilor |
 | API | Schimburi pasive cu câmpuri private redactate | Origine exactă și delimitare la începutul cererii |
+| Network Inspector | Un index al schimburilor observate în fiecare fază | Auditul confruntă semnăturile, răspunsurile și numărul lor cu evenimentele sursă |
 | audit.json | Proiecție a evenimentelor sursă, metodă, motor și hash-uri PNG | Reconciliere cu XML-ul nominal și HTML-ul original |
 | Release | Fișiere originale și intrări de execuție fixate | Admitere prin guvernanță înaintea retenției |
 
