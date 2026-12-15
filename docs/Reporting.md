@@ -77,7 +77,7 @@ Reporter failures after close remain diagnostic failures without relabeling the 
 
 External evidence bundles keep the original HTML and native XML beside a verification receipt.
 
-The catalog retains the stable Extent pair and the qualified [Pliers cohort](../artifacts/reports/shop-pliers-20261209/manifest.json). The cohort includes native results, audit, lifecycle and input receipts.
+The catalog retains the stable Extent pair and the qualified [Pliers cohort](../artifacts/e2e/shop-pliers-20261209/manifest.json). The cohort includes native results, audit, lifecycle and input receipts.
 
 Its `sourceInputs` digests bind the test to the page helpers, lifecycle, actions and selected provider that produced the evidence.
 
@@ -119,7 +119,11 @@ Only a qualified library publication can close the finding; generated HTML remai
 
 UI+API checkpoints attach requests and responses observed in the same browser. Validations retain status, product and cart identity, quantity, invoice and independent total.
 
-Run the existing `ShopPurchaseUiIT` to see the full purchase with UI and browser API validation. In the Extent report, open **Network Inspector** at the end of the test body for methods, routes, HTTP statuses and checkpoint correlation. The original redacted request and response remain under **API validation** at each checkpoint, including when a UI observation fails.
+Run the existing `ShopPurchaseUiIT` to see the full purchase with UI and browser API validation.
+
+In the Extent report, open **Network Inspector** at the end of the test body for methods, routes, HTTP statuses and checkpoint correlation.
+
+The original redacted request and response remain under **API validation** at each checkpoint, including when a UI observation fails.
 
 | Evidence | Ownership | Check |
 |---|---|---|

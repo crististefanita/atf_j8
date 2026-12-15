@@ -80,7 +80,9 @@ public final class BrowserApiReportTest {
     }
 
     @Test public void failedCheckpointRetainsItsCapturedApiAndFinalNetworkInspector() throws Exception {
-        try (var run = run()) {
+        String output = System.getProperty("atf.component.evidenceDirectory");
+        try (var run = output == null ? run() : run(Path.of(output))) {
+            System.out.println("ATF_REPORT_RUN " + run.runId());
             var report = run.openCase("InterruptedCheckpoint", "com.atf.reporting", "Network survives failure", "failAfterLogin");
             report.ready("Component port");
             var exchange = new NetworkExchange(1, "POST", URI.create("https://api.example.invalid/users/login"), 200,
@@ -183,9 +185,13 @@ public final class BrowserApiReportTest {
     }
 
     private static ReportRun run() throws Exception {
+        return run(Files.createTempDirectory(Path.of("target"), "api-report-").toAbsolutePath());
+    }
+
+    private static ReportRun run(Path output) {
         var config = new RunConfiguration(RunConfiguration.findRoot(), Engine.PLAYWRIGHT, true, Duration.ofSeconds(1),
                 800, 600, URI.create("https://component.example.invalid"), null, null,
-                Files.createTempDirectory(Path.of("target"), "api-report-").toAbsolutePath());
+                output);
         return new ReportRun(config, "Browser API component");
     }
 }

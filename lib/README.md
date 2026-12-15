@@ -42,7 +42,7 @@ paths stay relative to the project root; relocation preserves original bytes.
 
 [JAR](atf-reporting-1.0.0-j34.jar) and [POM](atf-reporting-1.0.0-j34.pom) ship together. The [producer qualification](https://github.com/crististefanita/atf_j0/blob/main/release/reporting/1.0.0-j34/README.md) binds the pair to source and native tests.
 
-The project build selects this version. See the [consumer verification](../artifacts/reporting-j34/README.md).
+The project build selects this version. See the [consumer verification](../artifacts/component/reporting-j34/README.md).
 
 ## Derived publication source
 

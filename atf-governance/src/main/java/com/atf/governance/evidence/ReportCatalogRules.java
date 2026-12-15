@@ -18,16 +18,16 @@ import java.util.stream.Collectors;
 /** Stable Extent originals and the explicitly admitted Shop proof. */
 public final class ReportCatalogRules {
     public static final List<String> ENGINES = List.of("playwright", "selenium");
-    public static final Path DIRECTORY = Path.of("artifacts", "reports");
+    public static final Path DIRECTORY = Path.of("artifacts", "e2e");
     private static final Set<String> PROOF = Set.of("TEST-junit-jupiter.xml", "audit.json", "extent-report.html",
             "lifecycle.json", "qualification-inputs.json");
     private static final Set<String> PARITY_PROOF = Set.of("TEST-junit-jupiter.xml", "audit.json", "extent-report.html",
             "lifecycle.json", "qualification-inputs.json", "source-receipt.json");
-    private static final Cohort REFERENCE = new Cohort("reports/shop-pliers-20261209", PROOF, Set.of());
-    private static final Cohort PARITY = new Cohort("reports/shop-pliers-flow-parity", PARITY_PROOF,
+    private static final Cohort REFERENCE = new Cohort("e2e/shop-pliers-20261209", PROOF, Set.of());
+    private static final Cohort PARITY = new Cohort("e2e/shop-pliers-flow-parity", PARITY_PROOF,
             Set.of("source-before-build.json", "runtime-before-run.json"));
     private static final String REPORTING_RELEASE = "j34";
-    private static final String REPORTING_DOSSIER = "reporting-" + REPORTING_RELEASE;
+    private static final String REPORTING_DOSSIER = "component/reporting-" + REPORTING_RELEASE;
     private static final String REPORTING_RECEIPT = REPORTING_DOSSIER + "/verification.json";
     public static final Path QUALIFIED_DIRECTORY = Path.of("artifacts").resolve(REFERENCE.directory());
 
@@ -48,8 +48,8 @@ public final class ReportCatalogRules {
 
     public static List<BoundaryRules.Finding> inspect(Path root) throws Exception {
         var findings = new ArrayList<BoundaryRules.Finding>();
-        var expected = new HashSet<>(Set.of("README.md", "reports/README.md"));
-        for (String engine : ENGINES) expected.add("reports/" + reportLink(engine));
+        var expected = new HashSet<>(Set.of("README.md", "e2e/README.md", "component/README.md"));
+        for (String engine : ENGINES) expected.add("e2e/" + reportLink(engine));
         Path artifacts = root.resolve("artifacts");
         if (Files.exists(artifacts.resolve(REPORTING_DOSSIER), LinkOption.NOFOLLOW_LINKS)) {
             expected.add(REPORTING_DOSSIER + "/README.md");
@@ -62,13 +62,8 @@ public final class ReportCatalogRules {
         for (var cohort : admitted) {
             for (String path : cohort.inventory()) expected.add(cohort.directory() + "/" + path);
         }
-        boolean localRuns = Files.isDirectory(artifacts.resolve("runs"), LinkOption.NOFOLLOW_LINKS);
         for (var entry : CanonicalFiles.inspectTree(artifacts, expected)) {
-            if (localRuns && entry.kind() != CanonicalFiles.TreeKind.ESCAPE
-                    && (entry.path().equals("runs") || entry.path().startsWith("runs/"))) {
-                // The J0 artifact control checks that this generated directory is excluded from Git.
-                continue;
-            }
+            if (isLocalRun(artifacts, entry)) continue;
             String code = switch (entry.kind()) {
                 case ESCAPE -> "REPORT-PATH";
                 case EXTRA_DIRECTORY -> "REPORT-FOLDER";
@@ -81,6 +76,13 @@ public final class ReportCatalogRules {
             findings.addAll(inspectPublishedCapture(root, artifacts.resolve(cohort.directory()), cohort));
         }
         return List.copyOf(findings);
+    }
+
+    private static boolean isLocalRun(Path artifacts, CanonicalFiles.TreeFinding entry) {
+        if (entry.kind() == CanonicalFiles.TreeKind.ESCAPE) return false;
+        return List.of("component/runs", "e2e/runs", "runs").stream().anyMatch(directory ->
+                Files.isDirectory(artifacts.resolve(directory), LinkOption.NOFOLLOW_LINKS)
+                        && (entry.path().equals(directory) || entry.path().startsWith(directory + "/")));
     }
 
     private static void inspectReportingReceipt(Path root, List<BoundaryRules.Finding> findings) {

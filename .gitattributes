@@ -15,5 +15,5 @@ lib/*.zip -text
 lib/*-tools-loader.mjs -text
 
 # Exclude archived report outputs from GitHub language statistics.
-/artifacts/reports/** -linguist-detectable
+/artifacts/e2e/** -linguist-detectable
 /artifacts/releases/**/extent-report.html -linguist-detectable

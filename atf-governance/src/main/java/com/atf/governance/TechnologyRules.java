@@ -74,7 +74,7 @@ public final class TechnologyRules {
                 route(ReportCatalogRules.reportLink(engine) + "#test-view", "DOC-CURRENT-EVIDENCE",
                         "Missing visible route to the retained " + engine + " report",
                         "Link each original report directly from the catalog.")).toList();
-        return adapt("artifacts/reports/README.md", atf.governance.documentation.profiled.TechnologyOverviewRules.routes(
+        return adapt("artifacts/e2e/README.md", atf.governance.documentation.profiled.TechnologyOverviewRules.routes(
                 MarkdownSource.parse(markdown), routes));
     }
 
