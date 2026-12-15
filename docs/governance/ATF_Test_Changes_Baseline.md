@@ -70,6 +70,19 @@ mvn -B -ntp -pl atf-governance "-Dtest=$selection" "-Datf.governance.testChanges
 
 </details>
 
+<a id="ci-receipt-review"></a>
+### Archived receipt in Actions
+
+Use the [protected review workflow](../../.github/workflows/test-change-review.yml) for the selected J8 candidate. The workflow runs the local JUnit gate with the protected path profile.
+
+| Input or result | What to use |
+|---|---|
+| Review base | Full SHA of the reviewed ancestor in the candidate history. |
+| Receipt run | ID of the J8 Actions run holding `test-change-receipts` when a verified control applies. |
+| Review evidence | Scope, diagnostics, exit codes and original Surefire XML when the native gate ran. |
+
+The archive contains one directory per receipt digest. The gate checks the original files against the declared Git scope and native selection.
+
 ## Verified controls
 
 Each entry records a past review. A new review uses its own Git base and approval, with fresh evidence for the changed scope.
