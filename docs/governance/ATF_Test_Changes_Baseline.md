@@ -12,6 +12,8 @@ Proiectul răspunde de testele și controalele proprii. Producătorul biblioteci
 
 [Profilul căilor protejate](../../atf-governance/contracts/test-change-paths.txt) definește domeniul local. Include sursele de test, fișierele POM și setările de rulare.
 
+O [constatare de calitate](Code_Quality.md) identifică schimbarea de revizuit. Dacă remedierea atinge o cale protejată, registrul păstrează aprobarea și dovada nativă.
+
 <a id="test-change-review"></a>
 
 ## De la schimbare la dovadă
@@ -727,4 +729,26 @@ testChanges:
       - atf-reporting/src/test/java/com/atf/reporting/ReportAdapterTest.java
       - config/atf.properties
       - config/atf.yaml
+```
+
+## J8-CODE-QUALITY-RO
+
+```yaml
+testChanges:
+  - id: J8-CODE-QUALITY-RO
+    status: VERIFIED
+    evidenceSha256: 46913d18e4f4d774f730fc7b6ea63334de6017bca2cf0c7c9bf17f3b63593fdf
+    base: f99710214b592c4bc78d6594b020786bcfdf68ae
+    expires: 2027-01-05
+    reason: Adopta profilul de calitate J0, verifica rapoartele native si separa validarea datelor de verificarea citarilor.
+    proof: 'mvn -o -pl atf-governance -Dtest=ProtectedTestChangesIT test'
+    paths:
+      - .github/workflows/code-quality.yml
+      - atf-governance/contracts/test-change-paths.txt
+      - atf-governance/src/main/java/com/atf/governance/review/QualityReview.java
+      - config/quality/checkstyle.xml
+      - config/quality/pmd.xml
+      - pom.xml
+      - scripts/CodeQualityEvidence.java
+      - scripts/Run-CodeQuality.ps1
 ```

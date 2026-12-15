@@ -8,6 +8,7 @@ Schimbările testelor pentru reactorul GAT, Practice Shop, Selenium și Playwrig
 
 - [Biblioteca de guvernanță — distribuire și acceptanță](ATF_Governance_Library.md)
 - [Registrul schimbărilor de teste](ATF_Test_Changes_Baseline.md)
+- [Calitatea codului Java](Code_Quality.md)
 - [Guvernanță constructivă](Governance.md)
 
 [Indexul părinte](../README.md).

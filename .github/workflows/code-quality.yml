@@ -1,0 +1,63 @@
+name: Code quality evidence
+
+on:
+  pull_request:
+    branches: [main, main_RO]
+    paths: &quality-inputs
+      - '.github/workflows/code-quality.yml'
+      - '.mvn/**'
+      - 'pom.xml'
+      - 'config/quality/**'
+      - 'lib/**'
+      - 'scripts/CodeQualityEvidence.java'
+      - 'scripts/Run-CodeQuality.ps1'
+      - 'atf-*/pom.xml'
+      - 'atf-*/src/**'
+  push:
+    branches: [main, main_RO]
+    paths: *quality-inputs
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      QUALITY_RUN: quality-${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          path: j8
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: crististefanita/atf_j0
+          ref: 752da032fa17bf59a16e3122b81efde986d63664
+          path: j0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-dependency-path: j8/**/pom.xml
+      - name: Verify the shared profile
+        run: node j0/atf-governance-kit/toolkit/bundle/tools/quality/rulesets.mjs check j8/config/quality com.atf
+      - name: Analyze and reconcile the native reports
+        working-directory: j8
+        shell: pwsh
+        run: ./scripts/Run-CodeQuality.ps1 -RunId $env:QUALITY_RUN
+      - name: Retain the quality evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ env.QUALITY_RUN }}
+          path: j8/artifacts/runs/${{ env.QUALITY_RUN }}
+          if-no-files-found: ignore
