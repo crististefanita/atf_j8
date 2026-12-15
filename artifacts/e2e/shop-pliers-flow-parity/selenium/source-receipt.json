@@ -1,9 +1,0 @@
-{
-  "sourceRevision": "7fd9e29d42c39222f0504e4f6f1dea2f7f138267",
-  "engine": "selenium",
-  "currentSource": "PASSED",
-  "buildInputsSha256": "18986190622043dc3c6ac8b3795c1d3926332d8280b500a723c7ca4b56ae6449",
-  "runtimeSha256": "7ef5eb9c82448e4948870f0e094c9f7c5d701f1a565241bda2796802a44c84d7",
-  "nativeSha256": "908fa0ad26c7e88d0c98cfae1dac7049db777833aa9a97d9593a6b9bcb3c2001",
-  "reportSha256": "103f4c4b2af6579582e1eb61047a5fa6a16fd9408d757730bd2de571d7c2999a"
-}
