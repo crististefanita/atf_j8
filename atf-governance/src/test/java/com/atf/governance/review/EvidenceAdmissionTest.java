@@ -25,18 +25,19 @@ public final class EvidenceAdmissionTest {
         Assertions.assertEquals(owned.toRealPath(), EvidenceFiles.resolve(root, "owned.txt").toRealPath());
 
         write("artifacts/README.md", "Artifacts");
-        String cohort = "artifacts/e2e/";
-        var empty = ReportCatalogRules.inspect(root);
-        Assertions.assertTrue(empty.stream().anyMatch(row -> row.rule().equals("REPORT-MISSING")), empty.toString());
+        var empty = ReportCatalogRules.inspectInventory(root);
+        Assertions.assertTrue(empty.stream().anyMatch(row -> row.rule().equals("REPORT-MISSING")), empty::toString);
 
-        write("artifacts/component/README.md", "Component");
-        write(cohort + "README.md", "Release");
-        write(cohort + "playwright/extent-report.html", "Original Playwright report");
-        var incomplete = ReportCatalogRules.inspect(root);
-        Assertions.assertTrue(incomplete.stream().anyMatch(row -> row.rule().equals("REPORT-MISSING")
-                && row.path().equals(cohort + "selenium/extent-report.html")), incomplete.toString());
-        write(cohort + "selenium/extent-report.html", "Original Selenium report");
-        Assertions.assertTrue(ReportCatalogRules.inspect(root).isEmpty());
+        for (String stage : ReportCatalogRules.STAGES) {
+            for (String file : ReportRunReview.bundleFiles()) {
+                if (!stage.equals("after") || !file.equals("junit.xml")) write("artifacts/" + stage + "/" + file, "Original");
+            }
+        }
+        var incomplete = ReportCatalogRules.inspectInventory(root);
+        Assertions.assertEquals(1, incomplete.size(), incomplete::toString);
+        Assertions.assertEquals("artifacts/after/junit.xml", incomplete.getFirst().path());
+        write("artifacts/after/junit.xml", "Original");
+        Assertions.assertTrue(ReportCatalogRules.inspectInventory(root).isEmpty());
     }
 
     @Test public void inventedOrMissingSelectionCannotBeAdmittedByAGreenManifest() throws Exception {

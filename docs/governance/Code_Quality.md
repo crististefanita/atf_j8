@@ -48,7 +48,7 @@ pwsh -File scripts/Run-CodeQuality.ps1 -RunId quality-review
 
 </details>
 
-Open `artifacts/component/runs/quality-review/summary.tsv` to compare findings by module and tool. The bundle preserves native XML, analyzed sources, the Maven log and the source revision.
+Open `artifacts/runs/quality-review/summary.tsv` to compare findings by module and tool. The bundle preserves native XML, analyzed sources, the Maven log and the source revision.
 
 Read `status.txt` for completeness and `maven.log` for diagnostics. CI rejects rule drift, producer errors, missing reports and mismatched sources.
 

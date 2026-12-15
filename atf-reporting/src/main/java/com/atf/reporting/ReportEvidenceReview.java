@@ -3,14 +3,18 @@ package com.atf.reporting;
 import atf.reporting.configuration.ReportingSettings;
 import atf.reporting.markup.ExtentReportNodeSupport;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.node.ArrayNode;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.security.MessageDigest;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.Base64;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.regex.Pattern;
 import org.jsoup.nodes.Element;
 
@@ -18,6 +22,8 @@ import org.jsoup.nodes.Element;
 public final class ReportEvidenceReview {
     private static final String COMPARISONS = ".atf-ui-assertions[data-atf-evidence-owner=ui], .atf-ui-assertions[data-atf-evidence-owner=api]";
     private static final String SIGNATURES = ".network-signature-list";
+    private static final String SCREENSHOTS = "a[data-atf-screenshot=base64]";
+    private static final String INLINE_PNG = "data:image/png;base64,";
     private static final Pattern HTTP_STATUS = Pattern.compile("\\b[1-5][0-9]{2}\\b");
 
     private ReportEvidenceReview() { }
@@ -30,12 +36,27 @@ public final class ReportEvidenceReview {
     public static List<String> inspect(Path html, JsonNode audit) throws Exception {
         var view = org.jsoup.Jsoup.parse(Files.readString(html)).selectFirst("#test-view");
         if (view == null) return List.of("REPORT-OWNER: Repair hint: restore the original Tests view.");
+
         var findings = new ArrayList<String>();
-        var rendered = new java.util.HashMap<String,java.util.ArrayDeque<Element>>();
-        int ownedGroups = 0;
-        int ownedImages = 0;
-        int ownedSignatures = 0;
-        // The original artifact stores each class here; the browser clones its test-contents into test-content-detail.
+        var indexed = indexScenarios(view, findings);
+        var owned = indexed.values().stream().flatMap(java.util.Collection::stream).toList();
+        reviewScenarios(audit.path("cases"), indexed, findings);
+        if (!ownsAllEvidence(view, owned)) {
+            findings.add("REPORT-CASE: Repair hint: keep comparisons, screenshots and network summaries inside their original scenario.");
+        }
+        return List.copyOf(findings);
+    }
+
+    private record ScenarioKey(String testClass, String title) {
+        ScenarioKey {
+            testClass = normalized(testClass);
+            title = normalized(title);
+        }
+    }
+
+    private static Map<ScenarioKey, ArrayDeque<Element>> indexScenarios(Element view, List<String> findings) {
+        var indexed = new HashMap<ScenarioKey, ArrayDeque<Element>>();
+        // The browser clones an original test-contents node into the visible detail pane.
         for (var item : view.select(".test-list > .test-list-wrapper > .test-list-item > .test-item")) {
             var name = item.selectFirst("> .test-detail > .name");
             var contents = item.selectFirst("> .test-contents");
@@ -44,99 +65,134 @@ public final class ReportEvidenceReview {
                 findings.add("REPORT-CASE: Repair hint: preserve the matching rendered class list and detail heading.");
                 continue;
             }
-            var scenarios = contents.select("> .mt-4 > .accordion > .card");
-            if (scenarios.isEmpty()) findings.add("REPORT-CASE: Repair hint: preserve every original rendered scenario under its class.");
-            for (var scenario : scenarios) {
-                var title = scenario.selectFirst("> .card-header .card-title > a.node > span");
-                if (title == null || title.text().isBlank()) {
-                    findings.add("REPORT-CASE: Repair hint: preserve the original scenario title under its rendered class.");
-                    continue;
-                }
-                rendered.computeIfAbsent(caseKey(name.text(), title.text()), key -> new java.util.ArrayDeque<>()).add(scenario);
-                ownedGroups += scenario.select(COMPARISONS).size();
-                ownedImages += scenario.select("a[data-atf-screenshot=base64]").size();
-                ownedSignatures += scenario.select(SIGNATURES).size();
-            }
+            indexClass(indexed, name.text(), contents, findings);
         }
-        if (!audit.path("cases").isArray() || audit.path("cases").isEmpty())
+        return indexed;
+    }
+
+    private static void indexClass(Map<ScenarioKey, ArrayDeque<Element>> indexed, String testClass,
+                                   Element contents, List<String> findings) {
+        var scenarios = contents.select("> .mt-4 > .accordion > .card");
+        if (scenarios.isEmpty()) findings.add("REPORT-CASE: Repair hint: preserve every original rendered scenario under its class.");
+        for (var scenario : scenarios) {
+            var title = scenario.selectFirst("> .card-header .card-title > a.node > span");
+            if (title == null || title.text().isBlank()) {
+                findings.add("REPORT-CASE: Repair hint: preserve the original scenario title under its rendered class.");
+                continue;
+            }
+            var key = new ScenarioKey(testClass, title.text());
+            indexed.computeIfAbsent(key, ignored -> new ArrayDeque<>()).add(scenario);
+        }
+    }
+
+    private static void reviewScenarios(JsonNode cases, Map<ScenarioKey, ArrayDeque<Element>> indexed,
+                                        List<String> findings) throws Exception {
+        if (!cases.isArray() || cases.isEmpty()) {
             findings.add("REPORT-CASE: Repair hint: retain the original source-authored scenario inventory.");
-        for (var test : audit.path("cases")) {
+        }
+        for (var test : cases) {
             if (!test.path("testClass").isTextual() || !test.path("title").isTextual()) {
                 findings.add("REPORT-CASE: Repair hint: retain the source-authored class and scenario title.");
                 continue;
             }
-            String key = caseKey(test.path("testClass").asText(), test.path("title").asText());
-            var matches = rendered.get(key);
+            String testClass = test.path("testClass").asText();
+            String title = test.path("title").asText();
+            var matches = indexed.get(new ScenarioKey(testClass, title));
             if (matches == null || matches.isEmpty()) {
-                findings.add("REPORT-CASE: Repair hint: restore the rendered scenario for " + test.path("testClass").asText() + " / " + test.path("title").asText() + '.');
+                findings.add("REPORT-CASE: Repair hint: restore the rendered scenario for " + testClass + " / " + title + '.');
                 continue;
             }
-            for (String finding : inspectCase(matches.removeFirst(), test))
-                findings.add(finding + " Case: " + test.path("testClass").asText() + " / " + test.path("title").asText() + '.');
+            for (String finding : inspectCase(matches.removeFirst(), test)) {
+                findings.add(finding + " Case: " + testClass + " / " + title + '.');
+            }
         }
-        if (rendered.values().stream().anyMatch(matches -> !matches.isEmpty()))
+        if (indexed.values().stream().anyMatch(matches -> !matches.isEmpty())) {
             findings.add("REPORT-CASE: Repair hint: retain exactly the original rendered scenarios, including repeated invocations.");
-        if (ownedGroups != view.select(COMPARISONS).size()
-                || ownedImages != view.select("a[data-atf-screenshot=base64]").size()
-                || ownedSignatures != view.select(SIGNATURES).size()) {
-            findings.add("REPORT-CASE: Repair hint: keep comparisons, screenshots and network summaries inside their original scenario.");
         }
-        return List.copyOf(findings);
     }
 
-    private static String caseKey(String testClass, String title) {
-        return testClass.replaceAll("\\s+", " ").strip() + '\0' + title.replaceAll("\\s+", " ").strip();
+    private static boolean ownsAllEvidence(Element view, List<Element> scenarios) {
+        for (String selector : List.of(COMPARISONS, SCREENSHOTS, SIGNATURES)) {
+            int owned = scenarios.stream().mapToInt(scenario -> scenario.select(selector).size()).sum();
+            if (owned != view.select(selector).size()) return false;
+        }
+        return true;
     }
 
     private static List<String> inspectCase(Element scenario, JsonNode test) throws Exception {
         var findings = new ArrayList<String>();
         var groups = scenario.select(COMPARISONS);
         boolean hasNetworkProjection = test.has("networkInspectors");
-        int index = 0;
         var expectedImages = new ArrayList<String>();
-        for (var event : test.path("events")) {
-            String image = event.path("screenshotSha256").asText(); if (!image.isBlank()) expectedImages.add(image);
-            if (event.path("kind").asText().equals("FAILURE")) {
-                if (index >= groups.size()) { findings.add("REPORT-FAILURE: Repair hint: preserve the original diagnostic group."); continue; }
-                var group = groups.get(index++);
-                String type = event.path("failureType").asText();
-                boolean correlatedFailure = hasNetworkProjection && !event.path("exchanges").isEmpty();
-                if (event.path("comparisons") instanceof com.fasterxml.jackson.databind.node.ArrayNode rows
-                        && (!rows.isEmpty() || correlatedFailure)) {
-                    var diagnostics = rows.deepCopy();
-                    diagnostics.addObject().put("name", "Failure cause").put("expected", "no failure").put("actual", type).put("passed", false);
-                    compare(group, diagnostics, "ui", event.path("title").asText(), findings);
-                    if (correlatedFailure) {
-                        index = compareExchanges(groups, index, event, findings);
-                    }
-                    continue;
+        int used = inspectCheckpoints(test.path("events"), groups, hasNetworkProjection, expectedImages, findings);
+        if (hasNetworkProjection) inspectNetwork(scenario, test, findings);
+        if (used != groups.size()) {
+            findings.add("REPORT-EXTRA: Repair hint: preserve exact source-to-HTML comparison cardinality.");
+        }
+        inspectScreenshots(scenario, expectedImages, findings);
+        return List.copyOf(findings);
+    }
+
+    private static int inspectCheckpoints(JsonNode events, List<Element> groups, boolean hasNetworkProjection,
+                                          List<String> expectedImages, List<String> findings) {
+        int index = 0;
+        for (var event : events) {
+            String image = event.path("screenshotSha256").asText();
+            if (!image.isBlank()) expectedImages.add(image);
+            String kind = event.path("kind").asText();
+            if (kind.equals("FAILURE")) {
+                index = inspectFailure(groups, index, event, hasNetworkProjection, findings);
+            } else if (kind.equals("VALIDATION")) {
+                if (index >= groups.size()) {
+                    findings.add("REPORT-ROWS: Repair hint: restore every original UI/API comparison group.");
+                    break;
                 }
-                var cells = group.select("table.helm-validation-table > tbody > tr > td");
-                type = type.substring(type.lastIndexOf('.') + 1);
-                if (!checkpointOwns(group, "THEN " + event.path("title").asText()) || cells.size() != 4
-                        || !cells.get(0).text().equals("Failure cause") || !cells.get(1).text().equals("no failure")
-                        || !cells.get(2).text().contains(type) || !cells.get(3).text().equals("❌"))
-                    findings.add("REPORT-FAILURE: Repair hint: preserve cause ownership and the rejected verdict.");
+                compare(groups.get(index++), event.path("comparisons"), "ui", event.path("title").asText(), findings);
+                index = compareExchanges(groups, index, event, findings);
+            }
+        }
+        return index;
+    }
+
+    private static int inspectFailure(List<Element> groups, int index, JsonNode event,
+                                      boolean hasNetworkProjection, List<String> findings) {
+        if (index >= groups.size()) {
+            findings.add("REPORT-FAILURE: Repair hint: preserve the original diagnostic group.");
+            return index;
+        }
+        var group = groups.get(index++);
+        String type = event.path("failureType").asText();
+        String title = event.path("title").asText();
+        boolean correlated = hasNetworkProjection && !event.path("exchanges").isEmpty();
+        if (event.path("comparisons") instanceof ArrayNode rows && (!rows.isEmpty() || correlated)) {
+            var diagnostics = rows.deepCopy();
+            diagnostics.addObject().put("name", "Failure cause").put("expected", "no failure").put("actual", type).put("passed", false);
+            compare(group, diagnostics, "ui", title, findings);
+            return correlated ? compareExchanges(groups, index, event, findings) : index;
+        }
+        var cells = group.select("table.helm-validation-table > tbody > tr > td");
+        String shortType = type.substring(type.lastIndexOf('.') + 1);
+        if (!checkpointOwns(group, "THEN " + title) || cells.size() != 4
+                || !cells.get(0).text().equals("Failure cause") || !cells.get(1).text().equals("no failure")
+                || !cells.get(2).text().contains(shortType) || !cells.get(3).text().equals("❌")) {
+            findings.add("REPORT-FAILURE: Repair hint: preserve cause ownership and the rejected verdict.");
+        }
+        return index;
+    }
+
+    private static void inspectScreenshots(Element scenario, List<String> expectedImages, List<String> findings)
+            throws java.security.NoSuchAlgorithmException {
+        var images = new ArrayList<String>();
+        for (var image : scenario.select(SCREENSHOTS)) {
+            String href = image.attr("href");
+            if (!href.startsWith(INLINE_PNG)) {
+                findings.add("REPORT-PNG: Repair hint: retain the original inline PNG.");
                 continue;
             }
-            if (!event.path("kind").asText().equals("VALIDATION")) continue;
-            if (index >= groups.size()) { findings.add("REPORT-ROWS: Repair hint: restore every original UI/API comparison group."); break; }
-            compare(groups.get(index++), event.path("comparisons"), "ui", event.path("title").asText(), findings);
-            index = compareExchanges(groups, index, event, findings);
-        }
-        if (hasNetworkProjection) {
-            inspectNetwork(scenario, test, findings);
-        }
-        if (index != groups.size()) findings.add("REPORT-EXTRA: Repair hint: preserve exact source-to-HTML comparison cardinality.");
-        var images = new ArrayList<String>();
-        for (var image : scenario.select("a[data-atf-screenshot=base64]")) {
-            String href = image.attr("href");
-            if (!href.startsWith("data:image/png;base64,")) { findings.add("REPORT-PNG: Repair hint: retain the original inline PNG."); continue; }
-            byte[] png = Base64.getDecoder().decode(href.substring("data:image/png;base64,".length()));
+            byte[] png = Base64.getDecoder().decode(href.substring(INLINE_PNG.length()));
             images.add(java.util.HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(png)));
         }
         if (!images.equals(expectedImages)) findings.add("REPORT-PNG: Repair hint: match checkpoint screenshots in authored order, without borrowing another capture.");
-        return List.copyOf(findings);
     }
 
     private static int compareExchanges(List<Element> groups, int index, JsonNode event, List<String> findings) {

@@ -14,8 +14,3 @@ jobs:
         with:
           node-version: '24'
       - uses: crististefanita/atf_j0/.github/actions/report-artifacts@ffa420a92ad5d044d44020dee563414e7e66bc1c
-      - name: Verify both run destinations
-        run: |
-          git check-ignore -q artifacts/component/runs/probe/extent-report.html
-          git check-ignore -q artifacts/e2e/runs/probe/extent-report.html
-          test -z "$(git ls-files -- artifacts/component/runs artifacts/e2e/runs)"

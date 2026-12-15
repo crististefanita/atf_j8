@@ -77,7 +77,7 @@ Reporter failures after close remain diagnostic failures without relabeling the 
 
 External evidence bundles keep the original HTML and native XML beside a verification receipt.
 
-The catalog retains the stable Extent pair and the qualified [Pliers cohort](../artifacts/e2e/shop-pliers-20261209/manifest.json). The cohort includes native results, audit, lifecycle and input receipts.
+The [comparison catalog](../artifacts/README.md) retains the original before and after reports with their audit, native results and execution receipts.
 
 Its `sourceInputs` digests bind the test to the page helpers, lifecycle, actions and selected provider that produced the evidence.
 

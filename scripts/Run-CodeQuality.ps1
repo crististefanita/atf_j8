@@ -17,7 +17,7 @@ function Get-AuditRevision {
 }
 
 $revision = Get-AuditRevision
-$output = Join-Path $root "artifacts/component/runs/$RunId"
+$output = Join-Path $root "artifacts/runs/$RunId"
 $parent = Split-Path -Parent $output
 New-Item -ItemType Directory -Path $parent -Force | Out-Null
 foreach ($directory in (Join-Path $root 'artifacts'), $parent) {

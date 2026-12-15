@@ -2,7 +2,7 @@
 
 ## At a glance
 
-The matrix follows the modules declared in [pom.xml](../../pom.xml). [Test strategy](README.md) · [Retained evidence](../../artifacts/e2e/README.md).
+The matrix follows the modules declared in [pom.xml](../../pom.xml). [Test strategy](README.md) · [Retained evidence](../../artifacts/README.md).
 
 ## Detailed module × test level matrix
 

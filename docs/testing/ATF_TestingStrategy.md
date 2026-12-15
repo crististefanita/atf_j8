@@ -23,4 +23,4 @@ Use the [verification map](README.md) to choose the cases and the [execution gui
 
 Keep the native verdict, original Extent report and same-run audit when qualifying Shop. A local fixture or a standalone report cannot establish public Shop acceptance.
 
-[Result interpretation](Results.md) · [Retained reports](../../artifacts/e2e/README.md)
+[Result interpretation](Results.md) · [Retained reports](../../artifacts/README.md)

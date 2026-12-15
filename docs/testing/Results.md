@@ -73,7 +73,7 @@ Historical evidence retains its original schema.
 
 ## Keep claims current
 
-The [release catalog](../../artifacts/e2e/README.md) owns the accepted reports. Source identities, native XML, lifecycle measurements and rendered-review receipts remain external.
+The [comparison catalog](../../artifacts/README.md) retains both original reports next to their native results and audit.
 
 Counts and timings are run facts, not a permanent strategy: retrieve them from the qualified evidence when investigating a result.
 

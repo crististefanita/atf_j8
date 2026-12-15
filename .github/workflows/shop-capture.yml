@@ -4,7 +4,8 @@ on:
   push:
     branches: [main, main_RO]
     paths:
-      - 'artifacts/e2e/shop-pliers-20261209/**'
+      - 'artifacts/before/**'
+      - 'artifacts/after/**'
       - 'atf-governance/**'
       - '.github/workflows/shop-capture.yml'
   workflow_dispatch:
@@ -39,8 +40,8 @@ jobs:
           mvn -B -ntp -pl atf-governance org.apache.maven.plugins:maven-dependency-plugin:3.8.1:build-classpath \
             -Dmdep.outputFile="$evidence/native.classpath"
           classpath="atf-governance/target/classes:$(cat "$evidence/native.classpath")"
-          java -cp "$classpath" com.atf.governance.review.GovernanceReview verify-captured . \
-            artifacts/e2e/shop-pliers-20261209 > "$evidence/verdict.json"
+          java -cp "$classpath" com.atf.governance.review.GovernanceReview compare-captured . \
+            artifacts/before artifacts/after > "$evidence/verdict.json"
       - name: Retain the native verdict and control
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

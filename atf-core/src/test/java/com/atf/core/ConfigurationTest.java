@@ -13,7 +13,7 @@ public final class ConfigurationTest {
         values.setProperty("ui.engine", "playwright"); values.setProperty("ui.headless", "true");
         values.setProperty("ui.timeout.seconds", "20"); values.setProperty("ui.viewport.width", "1440");
         values.setProperty("ui.viewport.height", "900"); values.setProperty("app.base.url", "https://example.invalid");
-        values.setProperty("reports.directory", "artifacts/e2e/runs"); return values;
+        values.setProperty("reports.directory", "artifacts/runs"); return values;
     }
 
     @Test public void engineAndPathsAreCapturedWithoutAllocatingResources() {
@@ -22,7 +22,7 @@ public final class ConfigurationTest {
         var configuration = RunConfiguration.from(root, values);
         values.setProperty("ui.engine", "playwright");
         Assertions.assertEquals(Engine.SELENIUM, configuration.engine());
-        Assertions.assertEquals(root.resolve("artifacts/e2e/runs"), configuration.reportDirectory());
+        Assertions.assertEquals(root.resolve("artifacts/runs"), configuration.reportDirectory());
         Assertions.assertEquals(1440, configuration.width()); Assertions.assertEquals(20, configuration.timeout().toSeconds());
         Assertions.assertNull(configuration.browserBinary()); Assertions.assertNull(configuration.driverBinary());
         var absent = RunConfiguration.from(root, settings());

@@ -1,10 +1,10 @@
-# Test evidence
+# Refactoring evidence
 
-| Route | What to open | Question |
-|---|---|---|
-| [Component](component/README.md) | Extent from a controlled reporting probe | Did the reporter preserve the evidence and its verdict? |
-| [E2E](e2e/README.md) | Extent from the existing Shop browser scenarios | Did the application meet the selected expectations? |
+| Run | Extent original |
+|---|---|
+| Before | [Shop guest purchase](before/extent-report.html#test-view) |
+| After | [Shop guest purchase](after/extent-report.html#test-view) |
 
-Each admitted local run keeps its original Extent, audit JSON and Surefire XML with one execution receipt. The two routes have independent selections and verdicts.
+Both runs use Playwright and purchase two Pliers. Each folder keeps the original Extent, audit, Surefire XML and execution receipt. The comparison checks the authored checkpoints, assertion expectations and observed HTTP statuses.
 
-[Run and review evidence](../docs/RAG.md#report-evidence) · [Shared storage check](../.github/workflows/report-artifacts.yml)
+[Run and compare evidence](../docs/RAG.md#report-evidence) · [Library verification](../lib/README.md)

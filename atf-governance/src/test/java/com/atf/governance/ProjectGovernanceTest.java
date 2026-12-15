@@ -115,6 +115,15 @@ public final class ProjectGovernanceTest {
         var descriptor = new PublishedLibrary.Pair(library.path("coordinate").asText(),
                 library.path("jar").asText(), library.path("pom").asText(),
                 library.path("jarSha256").asText(), library.path("pomSha256").asText());
+        var consumer = new ObjectMapper().readTree(root.resolve("lib/reporting-verification.json").toFile());
+        for (String field : List.of("coordinate", "jar", "jarSha256", "pom", "pomSha256")) {
+            Assertions.assertEquals(library.path(field), consumer.path("package").path(field),
+                    "The consumer verification must describe the adopted Reporting pair: " + field);
+        }
+        var probe = consumer.path("checks").path("packagedJarProbe");
+        for (String check : List.of("codeSourceVerified", "plainComparisonPreserved", "basicCredentialMasked")) {
+            Assertions.assertTrue(probe.path(check).asBoolean(), "Preserve the recorded packaged-JAR probe: " + check);
+        }
         var loaded = LibraryIdentity.loaded(atf.reporting.ui.UiExtentReportSession.class);
         var reporting = PublishedLibrary.verifyPair(root, descriptor, loaded);
         try (var jar = new java.util.jar.JarFile(reporting.jar().toFile())) {
@@ -225,7 +234,7 @@ public final class ProjectGovernanceTest {
                 check.code(), feedbackPath, "line " + check.line() + ": " + check.observed(), check.hint())).toList().toString());
         var ownership = GovernanceOwnershipRules.inspect(root);
         Assertions.assertTrue(ownership.isEmpty(), ownership.toString());
-        var route = TechnologyRules.retainedEvidenceRoutes(Files.readString(root.resolve("artifacts/e2e/README.md")));
+        var route = TechnologyRules.retainedEvidenceRoutes(Files.readString(root.resolve("artifacts/README.md")));
         Assertions.assertTrue(route.isEmpty(), route.toString());
     }
 
@@ -304,35 +313,23 @@ public final class ProjectGovernanceTest {
         }
     }
 
-    @Test public void retainedExtentArtifactIsCheckedAsEvidenceNotAsSourceText() throws Exception {
+    @Test public void retainedExtentReportsExposeTheOwnedShopComparisons() throws Exception {
         Path root = RunConfiguration.findRoot();
-        for (String engine : ReportCatalogRules.ENGINES) {
-            Path html = root.resolve(ReportCatalogRules.DIRECTORY).resolve(ReportCatalogRules.reportLink(engine));
-            Assertions.assertTrue(Files.isRegularFile(html), "REPORT-CATALOG: Repair hint: restore the retained original engine report. Owner: artifacts. Missing: " + root.relativize(html));
-            var report = org.jsoup.Jsoup.parse(Files.readString(html));
-            var classes = report.select("#test-view .test-list > .test-list-wrapper > .test-list-item > .test-item").stream()
-                    .filter(item -> item.select("> .test-detail > .name").text().equals("CatalogUiIT")).toList();
-            Assertions.assertEquals(1, classes.size(), "REPORT-IDENTITY: Repair hint: retain exactly one original CatalogUiIT class in the shared engine report.");
-            var contents = classes.getFirst().select("> .test-contents");
-            Assertions.assertEquals(1, contents.size(), "REPORT-IDENTITY: Repair hint: retain the original catalog class contents.");
-            Assertions.assertEquals("CatalogUiIT", contents.getFirst().select("> .detail-head .info > h5").text(),
-                    "REPORT-IDENTITY: Repair hint: preserve the catalog class heading belonging to these comparisons.");
-            var scenarios = contents.getFirst().select("> .mt-4 > .accordion > .card");
-            Assertions.assertEquals(1, scenarios.size(), "REPORT-IDENTITY: Repair hint: retain exactly one original catalog scenario under its class.");
-            Assertions.assertEquals("Catalog navigation preserves the selected product",
-                    scenarios.getFirst().select("> .card-header .card-title > a.node > span").text(),
-                    "REPORT-IDENTITY: Repair hint: preserve the original catalog scenario title belonging to these comparisons.");
-            var rows = scenarios.getFirst().select("table.helm-validation-table tbody > tr");
-            Assertions.assertEquals(4, rows.size(), "REPORT-COMPARISONS: Repair hint: preserve the four original catalog comparisons while rotating releases.");
-            Assertions.assertEquals(List.of("Catalog product has a name", "Product detail route",
-                    "Selected product name is preserved", "Product detail offers its purchase action"),
-                    rows.stream().map(row -> row.select("td").getFirst().text()).toList());
-            String selectedName = rows.get(0).select("td").get(2).text(); Assertions.assertFalse(selectedName.isBlank());
-            Assertions.assertTrue(rows.get(1).select("td").get(2).text().startsWith("/product/"));
-            Assertions.assertEquals(selectedName, rows.get(2).select("td").get(1).text(), "REPORT-ORACLE: Repair hint: use the catalog observation as the independent expected detail name.");
-            Assertions.assertEquals(selectedName, rows.get(2).select("td").get(2).text());
-            Assertions.assertEquals("Add to cart", rows.get(3).select("td").get(1).text());
-            Assertions.assertEquals("Add to cart", rows.get(3).select("td").get(2).text());
+        for (String stage : ReportCatalogRules.STAGES) {
+            Path html = root.resolve(ReportCatalogRules.DIRECTORY).resolve(ReportCatalogRules.reportLink(stage));
+            var document = org.jsoup.Jsoup.parse(Files.readString(html));
+            var content = document.select("#test-view .test-contents");
+            Assertions.assertEquals(1, content.size(), "Retain the selected original case.");
+            Assertions.assertEquals("ShopPurchaseUiIT", content.select(".detail-head .info > h5").text());
+            var rows = content.select("table.helm-validation-table tbody > tr");
+            for (String name : List.of("Cart product", "Cart quantity", "API order total", "UI/API invoice correlation")) {
+                var cell = rows.stream().map(org.jsoup.nodes.Element::children)
+                        .filter(row -> row.getFirst().text().equals(name)).findFirst().orElseThrow();
+                Assertions.assertFalse(cell.get(2).text().isBlank(), name);
+                Assertions.assertEquals(cell.get(1).text(), cell.get(2).text(), name);
+                Assertions.assertEquals("\u2705", cell.get(3).text(), name);
+            }
         }
     }
+
 }

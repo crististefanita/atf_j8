@@ -70,11 +70,11 @@ public final class TechnologyRules {
     }
 
     public static List<BoundaryRules.Finding> retainedEvidenceRoutes(String markdown) {
-        var routes = ReportCatalogRules.ENGINES.stream().map(engine ->
-                route(ReportCatalogRules.reportLink(engine) + "#test-view", "DOC-CURRENT-EVIDENCE",
-                        "Missing visible route to the retained " + engine + " report",
+        var routes = ReportCatalogRules.STAGES.stream().map(stage ->
+                route(ReportCatalogRules.reportLink(stage) + "#test-view", "DOC-CURRENT-EVIDENCE",
+                        "Missing visible route to the retained " + stage + " report",
                         "Link each original report directly from the catalog.")).toList();
-        return adapt("artifacts/e2e/README.md", atf.governance.documentation.profiled.TechnologyOverviewRules.routes(
+        return adapt("artifacts/README.md", atf.governance.documentation.profiled.TechnologyOverviewRules.routes(
                 MarkdownSource.parse(markdown), routes));
     }
 

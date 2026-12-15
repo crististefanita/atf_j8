@@ -44,7 +44,7 @@ flowchart LR
 <details>
 <summary><strong>What counts as evidence</strong></summary>
 
-- Retain accepted original HTML in the report catalog. Keep local evidence in its component or E2E route.
+- Retain accepted original HTML in the report catalog. Keep local runs in the generated evidence directory.
 - Keep `release.json`, original audit and XML, HTML and rendering captures in the external release directory. Store current input, parity and quality review receipts in the supplied review directory.
 - Bind each native case to the selected method and engine. Preserve totals and quantities when normalizing generated identities.
 - Match `UI_ONLY` and `UI_API` proof to its own case. Each case supplies its own comparisons and browser API ownership.
@@ -60,38 +60,50 @@ For a review score, record the verdict, rationale and limits beside its citation
 
 <a id="report-evidence"></a>
 
-## Evidence from a test run
+## Before and after a refactoring
 
-| Route | Existing selection | What the reviewer admits |
-|---|---|---|
-| [Component](../artifacts/component/README.md) | Reporting probe with a rejected UI checkpoint | JUnit **PASS** and the controlled Extent case **FAIL** with its API evidence |
-| [E2E](../artifacts/e2e/README.md) | Shop guest purchase with UI and API checks | JUnit and Extent **PASS** for the selected browser |
-
-The launcher builds the committed source in an isolated checkout. The verifier matches the selector and run identity across Surefire, the audit and Extent.
-
-Each admitted run keeps four files in its route's `runs/` directory. Successful runs remove their intermediate files. A refused or interrupted run keeps its `.partial` diagnostics for inspection.
-
-<details>
-<summary><strong>Run a selection and replay its evidence</strong></summary>
-
-```powershell
-$run = .\scripts\Run-ReportEvidence.ps1 -Kind component
-$run = .\scripts\Run-ReportEvidence.ps1 -Kind e2e -Engine playwright
-mvn @review "-Dexec.args=verify-captured . `"$run`""
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    Before["Baseline run"] -->|admits| Compare["Compare evidence"]
+    After["Refactored run"] -->|admits| Compare
+    Compare -->|matches| Retain["Retain both originals"]
+    Compare -->|differs| Review["Review the finding"]
 ```
 
-Set `$review` as shown under [Read-only commands](#read-only-commands). A configured browser is needed for E2E. Read the original Extent alongside the audit and Surefire result before accepting the claim.
+<details>
+<summary><strong>Legend — equivalence and originals</strong></summary>
+
+- The two executions use distinct revisions with the same native selector and browser.
+- The verifier reconciles each run with its own Surefire, audit and Extent before comparing them.
+- The comparison uses the ordered checkpoints, authored expectations, routes and observed HTTP statuses. Generated identities follow the Shop normalization policy.
+- Retain the two original directories once the comparison passes. Runtime output goes to `artifacts/runs`. A failed capture preserves diagnostics in `.partial`.
 
 </details>
 
 <details>
-<summary><strong>References — practices applied here</strong></summary>
+<summary><strong>References — evidence owners</strong></summary>
 
-| Source | Practice |
-|---|---|
-| [Whist qualification](https://github.com/crististefanita/whist/blob/main/docs/testing/ATF_ReleaseQualification.md) | Separate component and E2E reports. Keep one original per selection with its receipt. |
-| [Rentz qualification](https://github.com/crististefanita/rentz/blob/main/docs/rentz/verification/ATF_Qualification.md#quick-engine-rag-review) | Reconcile source, native selection and original files before accepting evidence. |
-| [Chess release RAG](https://github.com/crististefanita/chess/blob/main/release-tools/src/main/java/ro/atf/chess/release/ReleaseRag.java) | Link an owned source area to the guide and the native check. |
+- [Retained comparison](../artifacts/README.md)
+- [Report runner](../scripts/Run-ReportEvidence.ps1)
+- [Shop normalization policy](../atf-governance/contracts/shop/evidence-contract.json)
+
+</details>
+
+<details>
+<summary><strong>Run the same selection and compare it</strong></summary>
+
+Use clean checkouts of the baseline and refactored revisions. Preserve the baseline path through the second run. Initialize `$review` from [read-only commands](#read-only-commands).
+
+```powershell
+# In the baseline checkout
+$before = .\scripts\Run-ReportEvidence.ps1 -Kind e2e -Engine playwright
+# In the refactored checkout
+$after = .\scripts\Run-ReportEvidence.ps1 -Kind e2e -Engine playwright
+mvn @review "-Dexec.args=compare-captured . `"$before`" `"$after`""
+```
+
+The existing component selection uses `-Kind component` and shows an expected Extent failure when the native probe passes.
 
 </details>
 
