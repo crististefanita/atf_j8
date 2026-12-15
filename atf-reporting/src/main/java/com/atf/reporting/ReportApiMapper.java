@@ -27,22 +27,24 @@ final class ReportApiMapper {
 
     private static UiApiValidationEvidence.Exchange exchange(NetworkValidation validation) {
         var observed = validation.exchange();
-        var request = ReportRequest.builder(observed.method(), observed.url().getPath())
+        var request = ReportRequest.builder(observed.method(), observed.url().getRawPath())
                 .headers(ReportRequestHeaders.observed(Map.of()))
                 .authProfile("browser-observation")
                 .authentication(new ReportAuthObservation(ReportAuthMethod.OTHER_UNKNOWN, ReportAuthSource.NONE))
-                .body(observed.requestJson(), availability(observed.requestJson())).build();
+                .body(observed.requestJson(), availability(observed.requestJson(), observed.requestCaptured())).build();
         var duration = Duration.ofNanos(observed.elapsedNanos());
         var response = new ReportResponse(observed.status(), observed.responseJson(), Map.of("content-type", observed.contentType()),
-                duration, observed.url().toString(), availability(observed.responseJson()));
+                duration, observed.url().toString(), availability(observed.responseJson(), observed.responseCaptured()));
         var execution = new ReportExecutionEvidence(response, 1, duration, List.of(), List.of(), request, ReportTransportProvenance.LIVE_HTTP);
         return new UiApiValidationEvidence.Exchange(execution, validation.comparisons().stream()
                 .map(row -> new AtfAssertion(row.name(), row.expected(), row.actual(), row.passed())).toList(),
                 validation.passed() ? AtfReportStatus.PASS : AtfReportStatus.FAIL);
     }
 
-    private static ReportBodyAvailability availability(String body) {
-        if (body.isBlank()) return ReportBodyAvailability.ABSENT;
-        return body.contains("\"capture\":\"unavailable\"") ? ReportBodyAvailability.NOT_CAPTURED : ReportBodyAvailability.AVAILABLE;
+    private static ReportBodyAvailability availability(String body, boolean captured) {
+        if (body.isBlank()) {
+            return ReportBodyAvailability.ABSENT;
+        }
+        return captured ? ReportBodyAvailability.AVAILABLE : ReportBodyAvailability.NOT_CAPTURED;
     }
 }

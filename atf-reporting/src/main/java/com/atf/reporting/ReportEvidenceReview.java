@@ -8,11 +8,18 @@ import java.nio.file.Path;
 import java.security.MessageDigest;
 import java.util.ArrayList;
 import java.util.Base64;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.regex.Pattern;
 import org.jsoup.nodes.Element;
 
 /** Checks original Tests-view values and checkpoint ownership, including nested browser API evidence. */
 public final class ReportEvidenceReview {
+    private static final String COMPARISONS = ".atf-ui-assertions[data-atf-evidence-owner=ui], .atf-ui-assertions[data-atf-evidence-owner=api]";
+    private static final String SIGNATURES = ".network-signature-list";
+    private static final Pattern HTTP_STATUS = Pattern.compile("\\b[1-5][0-9]{2}\\b");
+
     private ReportEvidenceReview() { }
 
     public static List<String> publishedContract(Path html) {
@@ -25,7 +32,9 @@ public final class ReportEvidenceReview {
         if (view == null) return List.of("REPORT-OWNER: Repair hint: restore the original Tests view.");
         var findings = new ArrayList<String>();
         var rendered = new java.util.HashMap<String,java.util.ArrayDeque<Element>>();
-        int ownedGroups = 0, ownedImages = 0;
+        int ownedGroups = 0;
+        int ownedImages = 0;
+        int ownedSignatures = 0;
         // The original artifact stores each class here; the browser clones its test-contents into test-content-detail.
         for (var item : view.select(".test-list > .test-list-wrapper > .test-list-item > .test-item")) {
             var name = item.selectFirst("> .test-detail > .name");
@@ -44,8 +53,9 @@ public final class ReportEvidenceReview {
                     continue;
                 }
                 rendered.computeIfAbsent(caseKey(name.text(), title.text()), key -> new java.util.ArrayDeque<>()).add(scenario);
-                ownedGroups += scenario.select(".atf-ui-assertions[data-atf-evidence-owner=ui], .atf-ui-assertions[data-atf-evidence-owner=api]").size();
+                ownedGroups += scenario.select(COMPARISONS).size();
                 ownedImages += scenario.select("a[data-atf-screenshot=base64]").size();
+                ownedSignatures += scenario.select(SIGNATURES).size();
             }
         }
         if (!audit.path("cases").isArray() || audit.path("cases").isEmpty())
@@ -66,9 +76,11 @@ public final class ReportEvidenceReview {
         }
         if (rendered.values().stream().anyMatch(matches -> !matches.isEmpty()))
             findings.add("REPORT-CASE: Repair hint: retain exactly the original rendered scenarios, including repeated invocations.");
-        if (ownedGroups != view.select(".atf-ui-assertions[data-atf-evidence-owner=ui], .atf-ui-assertions[data-atf-evidence-owner=api]").size()
-                || ownedImages != view.select("a[data-atf-screenshot=base64]").size())
-            findings.add("REPORT-CASE: Repair hint: keep every comparison and screenshot inside its original rendered scenario.");
+        if (ownedGroups != view.select(COMPARISONS).size()
+                || ownedImages != view.select("a[data-atf-screenshot=base64]").size()
+                || ownedSignatures != view.select(SIGNATURES).size()) {
+            findings.add("REPORT-CASE: Repair hint: keep comparisons, screenshots and network summaries inside their original scenario.");
+        }
         return List.copyOf(findings);
     }
 
@@ -78,7 +90,8 @@ public final class ReportEvidenceReview {
 
     private static List<String> inspectCase(Element scenario, JsonNode test) throws Exception {
         var findings = new ArrayList<String>();
-        var groups = scenario.select(".atf-ui-assertions[data-atf-evidence-owner=ui], .atf-ui-assertions[data-atf-evidence-owner=api]");
+        var groups = scenario.select(COMPARISONS);
+        boolean hasNetworkProjection = test.has("networkInspectors");
         int index = 0;
         var expectedImages = new ArrayList<String>();
         for (var event : test.path("events")) {
@@ -87,10 +100,15 @@ public final class ReportEvidenceReview {
                 if (index >= groups.size()) { findings.add("REPORT-FAILURE: Repair hint: preserve the original diagnostic group."); continue; }
                 var group = groups.get(index++);
                 String type = event.path("failureType").asText();
-                if (event.path("comparisons") instanceof com.fasterxml.jackson.databind.node.ArrayNode rows && !rows.isEmpty()) {
+                boolean correlatedFailure = hasNetworkProjection && !event.path("exchanges").isEmpty();
+                if (event.path("comparisons") instanceof com.fasterxml.jackson.databind.node.ArrayNode rows
+                        && (!rows.isEmpty() || correlatedFailure)) {
                     var diagnostics = rows.deepCopy();
                     diagnostics.addObject().put("name", "Failure cause").put("expected", "no failure").put("actual", type).put("passed", false);
                     compare(group, diagnostics, "ui", event.path("title").asText(), findings);
+                    if (correlatedFailure) {
+                        index = compareExchanges(groups, index, event, findings);
+                    }
                     continue;
                 }
                 var cells = group.select("table.helm-validation-table > tbody > tr > td");
@@ -104,10 +122,10 @@ public final class ReportEvidenceReview {
             if (!event.path("kind").asText().equals("VALIDATION")) continue;
             if (index >= groups.size()) { findings.add("REPORT-ROWS: Repair hint: restore every original UI/API comparison group."); break; }
             compare(groups.get(index++), event.path("comparisons"), "ui", event.path("title").asText(), findings);
-            for (var exchange : event.path("exchanges")) {
-                if (index >= groups.size()) { findings.add("REPORT-API: Repair hint: restore the original API validation group."); break; }
-                compare(groups.get(index++), exchange.path("comparisons"), "api", event.path("title").asText(), findings);
-            }
+            index = compareExchanges(groups, index, event, findings);
+        }
+        if (hasNetworkProjection) {
+            inspectNetwork(scenario, test, findings);
         }
         if (index != groups.size()) findings.add("REPORT-EXTRA: Repair hint: preserve exact source-to-HTML comparison cardinality.");
         var images = new ArrayList<String>();
@@ -119,6 +137,64 @@ public final class ReportEvidenceReview {
         }
         if (!images.equals(expectedImages)) findings.add("REPORT-PNG: Repair hint: match checkpoint screenshots in authored order, without borrowing another capture.");
         return List.copyOf(findings);
+    }
+
+    private static int compareExchanges(List<Element> groups, int index, JsonNode event, List<String> findings) {
+        for (var exchange : event.path("exchanges")) {
+            if (index >= groups.size()) {
+                findings.add("REPORT-API: Repair hint: restore the original API validation group.");
+                break;
+            }
+            compare(groups.get(index++), exchange.path("comparisons"), "api", event.path("title").asText(), findings);
+        }
+        return index;
+    }
+
+    private static void inspectNetwork(Element scenario, JsonNode test, List<String> findings) {
+        var observed = new LinkedHashMap<String, LinkedHashSet<Long>>();
+        for (var event : test.path("events")) {
+            for (var exchange : event.path("exchanges")) {
+                observed.computeIfAbsent(event.path("phase").asText(), ignored -> new LinkedHashSet<>())
+                        .add(exchange.path("exchange").path("sequence").asLong());
+            }
+        }
+        var sizes = observed.values().stream().map(LinkedHashSet::size).toList();
+        var declared = test.path("networkInspectors");
+        var rendered = scenario.select(SIGNATURES);
+        if (!declared.isArray() || declared.size() != sizes.size() || rendered.size() != sizes.size()) {
+            findings.add("REPORT-NETWORK: Repair hint: retain one network summary per phase with observed exchanges.");
+            return;
+        }
+        for (int index = 0; index < declared.size(); index++) {
+            var summary = declared.path(index);
+            var group = rendered.get(index);
+            var cards = group.select(".network-signature-card");
+            var signatures = summary.path("signatures");
+            if (summary.path("exchanges").asInt() != sizes.get(index) || !signatures.isArray()
+                    || !checkpointOwns(group, ReportNetworkProjection.TITLE)
+                    || !checkpointOwns(group, "Network aggregate · " + sizes.get(index) + " exchanges")
+                    || cards.size() != signatures.size() || !matchSignatures(cards, signatures)) {
+                findings.add("REPORT-NETWORK: Repair hint: reconcile unique request signatures with the observed exchanges.");
+            }
+        }
+    }
+
+    private static boolean matchSignatures(List<Element> cards, JsonNode signatures) {
+        for (int index = 0; index < cards.size(); index++) {
+            var card = cards.get(index);
+            var signature = signatures.path(index);
+            var statuses = new ArrayList<Integer>();
+            signature.path("statuses").forEach(status -> statuses.add(status.asInt()));
+            var renderedStatuses = HTTP_STATUS.matcher(card.select(".network-signature-status").text()).results()
+                    .map(result -> Integer.valueOf(result.group())).toList();
+            if (!card.select(".network-signature-method").text().equals(signature.path("method").asText())
+                    || !card.select(".network-signature-route").text().equals(signature.path("route").asText())
+                    || !card.select(".network-signature-count").text().equals("Count " + signature.path("count").asInt())
+                    || !renderedStatuses.equals(statuses)) {
+                return false;
+            }
+        }
+        return true;
     }
 
     private static void compare(Element group, JsonNode expected, String owner, String title, List<String> findings) {

@@ -46,6 +46,8 @@ public final class BrowserApiReportTest {
         var api = new NetworkValidation(exchange, List.of(Comparison.text("Independent order total", "24.02", "25.00")));
         report.accept(new UiAuditEvent(UiAuditEvent.Kind.VALIDATION, "Order identity", "confirmation",
                 List.of(Comparison.text("UI invoice", "INV-1", "INV-1")), null, 2, null, List.of(api)));
+        report.accept(new UiAuditEvent(UiAuditEvent.Kind.VALIDATION, "Reconcile the same observed order", "confirmation",
+                List.of(Comparison.text("UI invoice", "INV-1", "INV-1")), null, 2, null, List.of(api)));
         report.beginCleanup(Outcome.PASS); Assertions.assertEquals(Outcome.FAIL, report.finish(Outcome.PASS)); run.close();
         String html = Files.readString(run.path());
         for (String marker : List.of("Independent order total", "24.02", "25.00", "/invoices/guest", "cart-1", "INV-1"))
@@ -55,8 +57,19 @@ public final class BrowserApiReportTest {
         Assertions.assertEquals("FAIL", audit.path("cases").path(0).path("outcome").asText());
         Assertions.assertEquals(3, audit.path("cases").path(0).path("events").path(0).path("exchanges").path(0).path("exchange").path("sequence").asInt());
         var document = org.jsoup.Jsoup.parse(html);
+        var signatures = document.select("#test-view .network-signature-card");
+        Assertions.assertEquals(1, signatures.size(), "Index the same browser observation once across its checkpoints.");
+        Assertions.assertEquals("POST", signatures.getFirst().select(".network-signature-method").text());
+        Assertions.assertEquals("/invoices/guest", signatures.getFirst().select(".network-signature-route").text());
+        Assertions.assertEquals("Count 1", signatures.getFirst().select(".network-signature-count").text());
+        signatures.getFirst().selectFirst(".network-signature-status").text("Status 202");
+        Path altered = run.path().resolveSibling("altered-api-total.html");
+        Files.writeString(altered, document.outerHtml());
+        Assertions.assertTrue(ReportEvidenceReview.inspect(altered, audit).stream().anyMatch(row -> row.startsWith("REPORT-NETWORK")),
+                "Reject an inspector that attributes a different HTTP response to the original observation.");
+        document = org.jsoup.Jsoup.parse(html);
         document.select("#test-view .atf-ui-assertions[data-atf-evidence-owner=api] td").get(2).text("24.02");
-        Path altered = run.path().resolveSibling("altered-api-total.html"); Files.writeString(altered, document.outerHtml());
+        Files.writeString(altered, document.outerHtml());
         Assertions.assertTrue(ReportEvidenceReview.inspect(altered, audit).stream().anyMatch(row -> row.startsWith("REPORT-VALUES")),
                 "REPORT-API: Repair hint: an altered rendered total cannot borrow the original audit verdict.");
         document = org.jsoup.Jsoup.parse(html);
@@ -64,6 +77,26 @@ public final class BrowserApiReportTest {
         Files.writeString(altered, document.outerHtml());
         Assertions.assertFalse(ReportEvidenceReview.inspect(altered, audit).isEmpty(),
                 "REPORT-API: Repair hint: removing a nested API group must fail even when the remaining UI table is correct.");
+    }
+
+    @Test public void failedCheckpointRetainsItsCapturedApiAndFinalNetworkInspector() throws Exception {
+        try (var run = run()) {
+            var report = run.openCase("InterruptedCheckpoint", "com.atf.reporting", "Network survives failure", "failAfterLogin");
+            report.ready("Component port");
+            var exchange = new NetworkExchange(1, "POST", URI.create("https://api.example.invalid/users/login"), 200,
+                    "{\"email\":\"[redacted]\"}", "{\"access_token\":\"[redacted]\"}", "application/json", 1);
+            var api = new NetworkValidation(exchange, List.of(Comparison.text("Login status", "200", "200")));
+            var cause = new IllegalStateException("Account heading did not settle");
+            report.accept(new UiAuditEvent(UiAuditEvent.Kind.FAILURE, "Account heading", "account",
+                    List.of(), null, 1, cause, List.of(api)));
+            report.beginCleanup(Outcome.FAIL);
+            Assertions.assertEquals(Outcome.FAIL, report.finish(Outcome.PASS));
+            run.close();
+            var html = org.jsoup.Jsoup.parse(Files.readString(run.path()));
+            Assertions.assertEquals("/users/login", html.select(".network-signature-route").text());
+            Assertions.assertTrue(html.select(".atf-ui-assertions[data-atf-evidence-owner=api]").text().contains("Login status"));
+            Assertions.assertTrue(html.text().contains("Failure cause"));
+        }
     }
 
     @Test public void aSharedReportCannotMoveACompleteCheckpointsEvidenceIntoAnotherScenario() throws Exception {

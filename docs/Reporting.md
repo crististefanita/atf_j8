@@ -119,12 +119,13 @@ Only a qualified library publication can close the finding; generated HTML remai
 
 UI+API checkpoints attach requests and responses observed in the same browser. Validations retain status, product and cart identity, quantity, invoice and independent total.
 
-UI-only variants never invent HTTP evidence.
+Run the existing `ShopPurchaseUiIT` to see the full purchase with UI and browser API validation. In the Extent report, open **Network Inspector** at the end of the test body for methods, routes, HTTP statuses and checkpoint correlation. The original redacted request and response remain under **API validation** at each checkpoint, including when a UI observation fails.
 
 | Evidence | Ownership | Check |
 |---|---|---|
 | UI | Expected/actual values and full capture | Comparison in authored checkpoint order |
 | API | Passive exchanges with private fields redacted | Exact origin and request-start fence |
+| Network Inspector | One index of observed exchanges per phase | The report audit reconciles signatures, responses and counts against the source events |
 | audit.json | Source-event projection, method, engine and PNG digests | Reconcile named native XML and original HTML |
 | Release | Original files and pinned execution inputs | Governance admission before retention |
 

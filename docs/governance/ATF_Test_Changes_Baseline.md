@@ -770,3 +770,18 @@ testChanges:
       - atf-governance/src/main/java/com/atf/governance/review/ExecutionInputs.java
       - atf-governance/src/test/java/com/atf/governance/OwnershipRulesTest.java
 ```
+
+## J8-NETWORK-INSPECTOR-EN
+
+```yaml
+testChanges:
+  - id: J8-NETWORK-INSPECTOR-EN
+    status: VERIFIED
+    evidenceSha256: db21b93f6dc7c43a8583b21312fceda41f5f89705f16f48337422e5035b8dd96
+    base: cd1ee193882dd377a817eda4f4d197fe7fe102ba
+    expires: 2027-01-05
+    reason: Protect the report component probes for causal request indexing, absent traffic and API observations on a failed checkpoint.
+    proof: 'mvn -o -pl atf-governance -Dtest=ProtectedTestChangesIT test'
+    paths:
+      - atf-reporting/src/test/java/com/atf/reporting/BrowserApiReportTest.java
+```
