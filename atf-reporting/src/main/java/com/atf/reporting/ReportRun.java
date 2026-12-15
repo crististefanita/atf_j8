@@ -74,27 +74,44 @@ public final class ReportRun implements AutoCloseable {
         var resources = new ArrayList<AutoCloseable>(cases);
         resources.add(session);
         Closeables.closeAll(resources.toArray(AutoCloseable[]::new));
+        verifyOriginalHtml();
+        retainAndVerifyAudit();
+    }
+
+    private void verifyOriginalHtml() {
         var profile = new ReportArtifactProfile(ReportArtifactProfile.Renderer.EXTENT,
                 cases.stream().map(ReportCase::inventory).toList());
         boolean nestedApi = cases.stream().anyMatch(ReportCase::hasApi);
         var inspection = nestedApi ? ReportArtifactInspector.inspectFresh(path(), started)
                 : ReportArtifactInspector.inspectFresh(path(), started, profile).artifact();
-        var violations = inspection.violations().stream().filter(rule -> !(rule.equals("request response evidence split")
-                && nestedApi && cases.stream().filter(ReportCase::hasApi).allMatch(ReportCase::rejectedCaptureGap))).toList();
+        boolean gapsAreRejected = nestedApi && cases.stream().filter(ReportCase::hasApi).allMatch(ReportCase::rejectedCaptureGap);
+        var violations = inspection.violations().stream()
+                .filter(rule -> !gapsAreRejected || !rule.equals("request response evidence split")).toList();
         if (!violations.isEmpty()) throw new IllegalStateException("Published report contract failed: " + violations
                 + "; Repair hint: compare the source-authored UI inventory with the original HTML. Check phase, step and comparison ownership, then verify the pinned library pair.");
+    }
+
+    private void retainAndVerifyAudit() {
         try {
-            var digest = java.security.MessageDigest.getInstance("SHA-256");
-            try (var html = new java.security.DigestInputStream(java.nio.file.Files.newInputStream(path()), digest)) {
-                html.transferTo(java.io.OutputStream.nullOutputStream());
-            }
             var audit = java.util.Map.of("schemaVersion", 2, "engine", configuration.engine().id(), "runId", runId(),
-                    "htmlSha256", java.util.HexFormat.of().formatHex(digest.digest()), "viewportWidth", configuration.width(),
-                    "viewportHeight", configuration.height(), "cases", cases.stream().map(ReportCase::audit).toList());
-            java.nio.file.Files.writeString(path().resolveSibling("audit.json"), new com.fasterxml.jackson.databind.ObjectMapper().writeValueAsString(audit) + "\n");
-            var findings = ReportEvidenceReview.inspect(path(), new com.fasterxml.jackson.databind.ObjectMapper().valueToTree(audit));
+                    "htmlSha256", htmlDigest(), "viewportWidth", configuration.width(), "viewportHeight", configuration.height(),
+                    "cases", cases.stream().map(ReportCase::audit).toList());
+            var mapper = new com.fasterxml.jackson.databind.ObjectMapper();
+            java.nio.file.Files.writeString(path().resolveSibling("audit.json"), mapper.writeValueAsString(audit) + "\n");
+            var findings = ReportEvidenceReview.inspect(path(), mapper.valueToTree(audit));
             if (!findings.isEmpty()) throw new IllegalStateException(findings.toString());
-        } catch (java.io.IOException failed) { throw new IllegalStateException("Cannot retain source-authored report audit", failed); }
-        catch (Exception failed) { throw new IllegalStateException("Source-to-HTML evidence audit failed", failed); }
+        } catch (java.io.IOException failed) {
+            throw new IllegalStateException("Cannot retain source-authored report audit", failed);
+        } catch (Exception failed) {
+            throw new IllegalStateException("Source-to-HTML evidence audit failed", failed);
+        }
+    }
+
+    private String htmlDigest() throws java.io.IOException, java.security.NoSuchAlgorithmException {
+        var digest = java.security.MessageDigest.getInstance("SHA-256");
+        try (var html = new java.security.DigestInputStream(java.nio.file.Files.newInputStream(path()), digest)) {
+            html.transferTo(java.io.OutputStream.nullOutputStream());
+        }
+        return java.util.HexFormat.of().formatHex(digest.digest());
     }
 }

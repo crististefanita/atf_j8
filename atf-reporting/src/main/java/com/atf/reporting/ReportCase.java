@@ -82,33 +82,39 @@ public final class ReportCase implements UiAuditSink, AutoCloseable {
         String png = screenshot.length == 0 ? "" : Base64.getEncoder().encodeToString(screenshot);
         var assertions = event.comparisons().stream()
                 .map(row -> new AtfAssertion(row.name(), row.expected(), row.actual(), row.passed())).toList();
-        if (event.kind() == UiAuditEvent.Kind.VALIDATION) {
-            comparisons += assertions.size() + event.exchanges().stream().mapToInt(row -> row.comparisons().size()).sum();
-        }
         boolean failed = event.failure() != null || event.comparisons().stream().anyMatch(row -> !row.passed())
                 || event.exchanges().stream().anyMatch(row -> !row.passed());
         rejected |= failed;
         phaseRejected |= failed;
-        if (event.kind() == UiAuditEvent.Kind.VALIDATION) {
-            publishCheckpoint(event, png, assertions, !failed);
-        } else if (event.kind() == UiAuditEvent.Kind.FAILURE) {
-            if (assertions.isEmpty() && event.exchanges().isEmpty()) {
-                recordFailure(event.title());
-                phase.failureEvidence(event.title(), event.target(), List.copyOf(pendingActions), event.failure(), png);
-                pendingActions.clear();
-            } else {
-                var diagnostics = new ArrayList<>(assertions);
-                diagnostics.add(new AtfAssertion("Failure cause", "no failure", event.failure().getClass().getName(), false));
-                publishCheckpoint(event, png, diagnostics, false);
+        switch (event.kind()) {
+            case VALIDATION -> {
+                comparisons += assertions.size() + event.exchanges().stream().mapToInt(row -> row.comparisons().size()).sum();
+                publishCheckpoint(event, png, assertions, !failed);
             }
-            reportedFailure = event.failure();
-        } else {
-            recordStep("WHEN " + event.title(), List.of(), AtfReportStatus.INFO);
-            var action = new AtfUiActionRecord(++sequence, event.title(), event.target(), "operation completes",
-                    "completed", event.elapsedNanos()/1_000_000, AtfReportStatus.PASS);
-            pendingActions.add(action);
-            phase.step(AtfGherkinKeyword.WHEN, event.title(), event.target(), "", List.of(), List.of(action), AtfReportStatus.INFO);
+            case FAILURE -> publishFailure(event, png, assertions);
+            default -> publishAction(event);
         }
+    }
+
+    private void publishFailure(UiAuditEvent event, String png, List<AtfAssertion> assertions) {
+        if (assertions.isEmpty() && event.exchanges().isEmpty()) {
+            recordFailure(event.title());
+            phase.failureEvidence(event.title(), event.target(), List.copyOf(pendingActions), event.failure(), png);
+            pendingActions.clear();
+        } else {
+            var diagnostics = new ArrayList<>(assertions);
+            diagnostics.add(new AtfAssertion("Failure cause", "no failure", event.failure().getClass().getName(), false));
+            publishCheckpoint(event, png, diagnostics, false);
+        }
+        reportedFailure = event.failure();
+    }
+
+    private void publishAction(UiAuditEvent event) {
+        recordStep("WHEN " + event.title(), List.of(), AtfReportStatus.INFO);
+        var action = new AtfUiActionRecord(++sequence, event.title(), event.target(), "operation completes",
+                "completed", event.elapsedNanos() / 1_000_000, AtfReportStatus.PASS);
+        pendingActions.add(action);
+        phase.step(AtfGherkinKeyword.WHEN, event.title(), event.target(), "", List.of(), List.of(action), AtfReportStatus.INFO);
     }
 
     private void publishCheckpoint(UiAuditEvent event, String png, List<AtfAssertion> assertions, boolean passed) {

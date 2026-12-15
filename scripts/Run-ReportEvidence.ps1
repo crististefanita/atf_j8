@@ -38,10 +38,8 @@ function Assert-OrdinaryDirectory([string]$Path) {
 
 $revision = Get-RunRevision
 $execution = [Guid]::NewGuid().ToString('N')
-$lane = Join-Path $root "artifacts/$Kind"
-$runRoot = Join-Path $lane 'runs'
+$runRoot = Join-Path $root 'artifacts/runs'
 Assert-OrdinaryDirectory (Join-Path $root 'artifacts')
-Assert-OrdinaryDirectory $lane
 [void][IO.Directory]::CreateDirectory($runRoot)
 Assert-OrdinaryDirectory $runRoot
 $working = Join-Path $runRoot "$execution.partial"

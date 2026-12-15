@@ -24,7 +24,7 @@ public final class SourceRetrievalTest {
         write("atf-shop/src/main/java/target/Generated.java", "independent total generated");
         write("atf-unowned/src/main/java/Lookalike.java", "independent total without a module POM");
         write("config/account.local.properties", "independent total secret");
-        write("artifacts/e2e/runs/report.html", "independent total generated");
+        write("artifacts/runs/report.html", "independent total generated");
         Assertions.assertEquals(List.of("atf-shop/README.md", "atf-shop/pom.xml", source, component),
                 SourceRetrieval.inventory(root), "RAG-SCOPE: Repair hint: keep discovery within the owner module's Java lanes.");
         var found = SourceRetrieval.retrieve(root, "independent total", 5);

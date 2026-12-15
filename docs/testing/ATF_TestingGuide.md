@@ -2,7 +2,7 @@
 
 ## Pe scurt
 
-Matricea urmărește modulele declarate în [pom.xml](../../pom.xml). [Strategia de testare](README.md) · [Dovezi păstrate](../../artifacts/e2e/README.md).
+Matricea urmărește modulele declarate în [pom.xml](../../pom.xml). [Strategia de testare](README.md) · [Dovezi păstrate](../../artifacts/README.md).
 
 ## Matrice detaliată module × niveluri de testare
 

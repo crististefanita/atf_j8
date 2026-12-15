@@ -73,7 +73,7 @@ Dovezile istorice își păstrează schema originală.
 
 ## Menține afirmațiile actuale
 
-[Catalogul de release](../../artifacts/e2e/README.md) deține rapoartele acceptate. Identitățile surselor, XML-ul nativ, măsurătorile ciclului de viață și recipisele reviziei randării rămân externe.
+[Catalogul comparației](../../artifacts/README.md) păstrează rapoartele originale împreună cu rezultatele native și auditul.
 
 Numerele și duratele sunt fapte ale rulării, nu o strategie permanentă: consultă dovezile calificate când investighezi un rezultat.
 

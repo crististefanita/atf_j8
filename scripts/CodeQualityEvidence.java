@@ -28,9 +28,9 @@ final class CodeQualityEvidence {
             throw new IllegalArgumentException("Supply the project root and a portable run name.");
         }
         Path root = Path.of(args[0]).toRealPath();
-        Path output = root.resolve("artifacts/component/runs/" + args[1]);
+        Path output = root.resolve("artifacts/runs/" + args[1]);
         if (!output.toRealPath().equals(output) || !Files.isDirectory(output)) {
-            throw new IOException("Expected the ordinary run directory under artifacts/component/runs.");
+            throw new IOException("Expected the ordinary run directory under artifacts/runs.");
         }
         var inventory = SourceInventory.maven(root, DISCOVERY_EXCLUSIONS);
         var modules = SourceInventory.reactorModules(root, inventory.poms());

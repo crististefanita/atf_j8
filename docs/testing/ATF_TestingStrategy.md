@@ -23,4 +23,4 @@ Consultă [harta verificărilor](README.md) pentru cazuri și [ghidul de execuț
 
 La calificarea Shop, păstrează verdictul nativ, raportul Extent original și auditul aceleiași rulări. Un fixture local sau un raport izolat nu califică Shop-ul public.
 
-[Interpretarea rezultatelor](Results.md) · [Rapoartele păstrate](../../artifacts/e2e/README.md)
+[Interpretarea rezultatelor](Results.md) · [Rapoartele păstrate](../../artifacts/README.md)

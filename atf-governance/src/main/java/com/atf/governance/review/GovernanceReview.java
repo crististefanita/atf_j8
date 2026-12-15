@@ -3,6 +3,8 @@ package com.atf.governance.review;
 import com.atf.governance.review.contract.ReviewContract;
 import atf.governance.evidence.CanonicalFiles;
 import com.atf.rag.SourceRetrieval;
+import com.atf.governance.evidence.PublishedShopCapture;
+import com.atf.governance.evidence.ReportCatalogRules;
 import com.atf.governance.review.receipts.ReportRunReview;
 import com.atf.api.JsonEvidence;
 import java.nio.charset.StandardCharsets;
@@ -37,7 +39,7 @@ public final class GovernanceReview {
             }
             if (!current && java.nio.file.Files.isRegularFile(bundle.resolve("manifest.json"), java.nio.file.LinkOption.NOFOLLOW_LINKS)
                     && !java.nio.file.Files.exists(bundle.resolve("release.json"), java.nio.file.LinkOption.NOFOLLOW_LINKS)) {
-                var findings = com.atf.governance.evidence.ReportCatalogRules.inspectPublishedCapture(root, bundle);
+                var findings = PublishedShopCapture.inspectPublishedCapture(root, bundle);
                 emit(Map.of("scope", "CAPTURED_EVIDENCE_ONLY", "kind", "PUBLISHED_SHOP_CAPTURE",
                         "result", Map.of("status", findings.isEmpty() ? "PASS" : "BLOCKED", "findings", findings)));
                 if (!findings.isEmpty()) throw new IllegalStateException("RAG admission blocked; follow owned repair hints");
@@ -47,9 +49,24 @@ public final class GovernanceReview {
                     current ? Path.of(args[3]).toAbsolutePath().normalize() : root);
             emit(Map.of("scope", current ? "CURRENT_SOURCE" : "CAPTURED_EVIDENCE_ONLY", "result", result));
             if (!result.status().equals("PASS")) throw new IllegalStateException("RAG admission blocked; follow owned repair hints");
+        } else if (args[0].equals("compare-captured")) {
+            if (args.length != 4) throw new IllegalArgumentException("Use GovernanceReview compare-captured <root> <before> <after>");
+            reviewCapturedPair(root, Path.of(args[2]).toAbsolutePath().normalize(), Path.of(args[3]).toAbsolutePath().normalize());
         } else if (args[0].equals("review-inputs")) {
             emit(ReviewInputs.capture(root, Path.of(args[2]).toAbsolutePath().normalize()));
         } else throw new IllegalArgumentException("Unknown read-only governance operation");
+    }
+
+    private static void reviewCapturedPair(Path root, Path before, Path after) throws Exception {
+        Map<String, Object> comparison;
+        try {
+            comparison = ReportCatalogRules.compare(root, before, after);
+        } catch (Exception invalid) {
+            refuse(invalid);
+            return;
+        }
+        emit(Map.of("scope", "CAPTURED_EVIDENCE_ONLY", "comparison", comparison,
+                "result", Map.of("status", "PASS", "findings", List.of())));
     }
 
     private static void reviewReportRun(Path bundle) throws Exception {
@@ -57,12 +74,16 @@ public final class GovernanceReview {
         try {
             execution = ReportRunReview.inspect(bundle);
         } catch (Exception invalid) {
-            emit(Map.of("scope", "CAPTURED_EVIDENCE_ONLY",
-                    "result", Map.of("status", "BLOCKED", "findings", List.of(invalid.getMessage() == null
-                            ? "Malformed execution evidence" : invalid.getMessage()))));
-            throw new IllegalStateException("RAG admission blocked; restore the original run evidence", invalid);
+            refuse(invalid);
+            return;
         }
         emit(Map.of("scope", "CAPTURED_EVIDENCE_ONLY", "execution", execution, "result", Map.of("status", "PASS", "findings", List.of())));
+    }
+
+    private static void refuse(Exception invalid) {
+        String finding = invalid.getMessage() == null ? "Malformed execution evidence" : invalid.getMessage();
+        emit(Map.of("scope", "CAPTURED_EVIDENCE_ONLY", "result", Map.of("status", "BLOCKED", "findings", List.of(finding))));
+        throw new IllegalStateException("RAG admission blocked; restore the original run evidence", invalid);
     }
 
     private static void emit(Object value) {

@@ -77,7 +77,7 @@ Erorile de raportare apărute după închidere rămân diagnosticări și nu sch
 
 Pachetele externe de dovezi păstrează HTML-ul și XML-ul nativ originale împreună cu dovada verificării.
 
-Catalogul păstrează perechea stabilă Extent și [dosarul calificat Pliers](../artifacts/e2e/shop-pliers-20261209/manifest.json), cu rezultatele native, auditul, măsurătorile și datele de intrare.
+[Catalogul comparației](../artifacts/README.md) păstrează cele două rapoarte originale alături de audit, rezultatele native și recipisele execuțiilor.
 
 Hash-urile `sourceInputs` leagă testul de helper-ele paginilor, lifecycle, acțiuni și furnizorul selectat care au produs dovezile.
 

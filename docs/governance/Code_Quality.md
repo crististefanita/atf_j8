@@ -48,7 +48,7 @@ pwsh -File scripts/Run-CodeQuality.ps1 -RunId quality-review
 
 </details>
 
-În `artifacts/component/runs/quality-review/summary.tsv` compari constatările pe modul și instrument. Pachetul păstrează XML-urile native, sursele analizate, jurnalul Maven și revizia sursei.
+În `artifacts/runs/quality-review/summary.tsv` compari constatările pe modul și instrument. Pachetul păstrează XML-urile native, sursele analizate, jurnalul Maven și revizia sursei.
 
 Citește `status.txt` pentru starea capturii și `maven.log` pentru diagnostic. CI respinge abaterile de la reguli, erorile analizoarelor, rapoartele lipsă și nepotrivirile cu sursa.
 

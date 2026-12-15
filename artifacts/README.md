@@ -1,10 +1,10 @@
-# Dovezi de testare
+# Dovezi de refactorizare
 
-| Rută | Ce deschizi | Întrebarea |
-|---|---|---|
-| [Componentă](component/README.md) | Extent dintr-o probă controlată de raportare | A păstrat raportul dovada și verdictul ei? |
-| [E2E](e2e/README.md) | Extent din scenariile Shop existente în browser | A îndeplinit aplicația așteptările selectate? |
+| Rulare | Raport Extent original |
+|---|---|
+| Înainte | [Cumpărare Shop ca vizitator](before/extent-report.html#test-view) |
+| După | [Cumpărare Shop ca vizitator](after/extent-report.html#test-view) |
 
-Fiecare rulare locală admisă păstrează originalele Extent, audit JSON și Surefire XML alături de o recipisă de execuție. Selecția și verdictul sunt proprii fiecărei rute.
+Ambele rulări cumpără două bucăți Pliers pe Playwright. Fiecare dosar păstrează originalele Extent, auditul, Surefire XML și recipisa. Comparația verifică ordinea etapelor, așteptările aserțiunilor și statusurile HTTP observate.
 
-[Rulează și revizuiește dovezile](../docs/RAG.md#report-evidence) · [Controlul comun de stocare](../.github/workflows/report-artifacts.yml)
+[Rulează și compară dovezile](../docs/RAG.md#report-evidence) · [Verificarea bibliotecii](../lib/README.md)

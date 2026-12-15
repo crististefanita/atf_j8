@@ -44,7 +44,7 @@ flowchart LR
 <details>
 <summary><strong>Ce se califică drept dovadă</strong></summary>
 
-- Păstrează HTML-ul original acceptat în catalog. Dovezile locale rămân în ruta de componentă sau E2E.
+- Păstrează HTML-ul original acceptat în catalog. Rulările locale folosesc directorul de dovezi generate.
 - Păstrează `release.json`, HTML-ul, auditul, XML-ul și capturile originale în directorul extern al livrării. Salvează dovezile de intrare, paritate și calitate în directorul de revizie indicat.
 - Leagă fiecare caz nativ original de metoda și motorul selectate. Păstrează totalurile și cantitățile când normalizezi identificatorii generați.
 - Leagă dovada `UI_ONLY` sau `UI_API` de cazul ei. Fiecare caz furnizează comparațiile și traficul browserului care îi aparțin.
@@ -60,38 +60,50 @@ Pentru un scor de revizie, consemnează verdictul, motivarea și limitele alătu
 
 <a id="report-evidence"></a>
 
-## Dovezi dintr-o rulare
+## Înainte și după o refactorizare
 
-| Rută | Selecția existentă | Ce admite revizia |
-|---|---|---|
-| [Componentă](../artifacts/component/README.md) | Probă de raportare cu o verificare UI respinsă | JUnit **PASS** și cazul controlat Extent **FAIL**, cu dovada API |
-| [E2E](../artifacts/e2e/README.md) | Cumpărare Shop ca vizitator, cu verificări UI și API | JUnit și Extent **PASS** pentru browserul ales |
-
-Lansatorul construiește sursa din Git într-un checkout izolat. Verificatorul confruntă selecția și identitatea rulării în Surefire, audit și Extent.
-
-Fiecare rulare admisă păstrează patru fișiere în directorul `runs/` al rutei sale. După succes se elimină fișierele intermediare. O rulare respinsă sau întreruptă păstrează diagnosticul în `.partial`.
-
-<details>
-<summary><strong>Rulează selecția și reverifică dovada</strong></summary>
-
-```powershell
-$run = .\scripts\Run-ReportEvidence.ps1 -Kind component
-$run = .\scripts\Run-ReportEvidence.ps1 -Kind e2e -Engine playwright
-mvn @review "-Dexec.args=verify-captured . `"$run`""
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    Before["Rulare inițială"] -->|admite| Compare["Compară dovezile"]
+    After["Rulare după schimbare"] -->|admite| Compare
+    Compare -->|corespund| Retain["Păstrează originalele"]
+    Compare -->|diferă| Review["Revizuiește diferența"]
 ```
 
-Inițializează `$review` din [comenzile de citire](#comenzi-de-citire). Pentru E2E ai nevoie de un browser configurat. Citește raportul original alături de audit și de rezultatul Surefire înainte să accepți afirmația.
+<details>
+<summary><strong>Legendă — echivalență și originale</strong></summary>
+
+- Cele două execuții folosesc revizii distincte, același selector nativ și același browser.
+- Verificatorul confruntă fiecare rulare cu propriile originale Surefire, audit și Extent, apoi compară rulările.
+- Comparația urmărește ordinea etapelor, așteptările, rutele și statusurile HTTP observate. Identitățile generate urmează politica de normalizare Shop.
+- Păstrează directoarele originale după admitere. Rulările locale folosesc `artifacts/runs`. O captură eșuată păstrează diagnosticul în `.partial`.
 
 </details>
 
 <details>
-<summary><strong>Referințe — practici aplicate în proiect</strong></summary>
+<summary><strong>Referințe — sursele dovezilor</strong></summary>
 
-| Sursă | Practică |
-|---|---|
-| [Calificare Whist](https://github.com/crististefanita/whist/blob/main/docs/testing/ATF_ReleaseQualification.md) | Separă rapoartele de componentă de E2E. Păstrează un original și o recipisă pe selecție. |
-| [Calificare Rentz](https://github.com/crististefanita/rentz/blob/main/docs/rentz/verification/ATF_Qualification.md#quick-engine-rag-review) | Confruntă sursa, selecția nativă și fișierele originale înainte de admitere. |
-| [RAG Chess](https://github.com/crististefanita/chess/blob/main/release-tools/src/main/java/ro/atf/chess/release/ReleaseRag.java) | Leagă zona de cod de ghidul și de verificarea nativă care o acoperă. |
+- [Comparația păstrată](../artifacts/README.md)
+- [Lansatorul de rapoarte](../scripts/Run-ReportEvidence.ps1)
+- [Politica de normalizare Shop](../atf-governance/contracts/shop/evidence-contract.json)
+
+</details>
+
+<details>
+<summary><strong>Rulează aceeași selecție și compară</strong></summary>
+
+Folosește checkout-uri curate pentru revizia inițială și a doua revizie. Păstrează calea primei dovezi. Inițializează `$review` din [comenzile de citire](#comenzi-de-citire).
+
+```powershell
+# În checkout-ul de referință
+$before = .\scripts\Run-ReportEvidence.ps1 -Kind e2e -Engine playwright
+# În checkout-ul cu refactorizarea
+$after = .\scripts\Run-ReportEvidence.ps1 -Kind e2e -Engine playwright
+mvn @review "-Dexec.args=compare-captured . `"$before`" `"$after`""
+```
+
+Selecția de componentă existentă folosește `-Kind component`. Proba nativă trece când Extent păstrează eșecul controlat.
 
 </details>
 

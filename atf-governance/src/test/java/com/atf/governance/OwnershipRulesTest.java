@@ -4,6 +4,7 @@ import com.atf.governance.maven.MavenRules;
 import atf.governance.jvm.JavaSourceContext;
 import atf.governance.ownership.LegacyImplementationRules;
 import com.atf.governance.evidence.ReportCatalogRules;
+import com.atf.governance.review.receipts.ReportRunReview;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
@@ -60,49 +61,25 @@ public final class OwnershipRulesTest {
         }
     }
 
-    @Test public void reportCatalogRejectsAuxiliaryFilesAndEmptyFoldersAndAcceptsTheirRemoval() throws Exception {
+    @Test public void reportCatalogRejectsAuxiliaryFilesAndMissingOriginals() throws Exception {
         write("artifacts/README.md");
-        write("artifacts/component/README.md");
-        String release = "artifacts/e2e/";
-        write(release + "README.md");
-        for (String engine : List.of("selenium", "playwright")) {
-            write(release + engine + "/extent-report.html");
+        for (String stage : ReportCatalogRules.STAGES) {
+            for (String file : ReportRunReview.bundleFiles()) write("artifacts/" + stage + "/" + file);
         }
-        write("artifacts/component/runs/quality-review/summary.tsv");
-        write("artifacts/e2e/runs/shop/extent-report.html");
-        Assertions.assertTrue(ReportCatalogRules.inspect(root).isEmpty());
-        Path json = write(release + "release.json");
-        Path folder = Files.createDirectories(root.resolve("artifacts/e2e/unowned"));
-        var rejected = ReportCatalogRules.inspect(root);
+        write("artifacts/runs/quality-review/summary.tsv");
+        write("lib/reporting-verification.json");
+        Assertions.assertTrue(ReportCatalogRules.inspectInventory(root).isEmpty());
+
+        Path json = write("artifacts/after/verification.json");
+        Path folder = Files.createDirectories(root.resolve("artifacts/archived"));
+        var rejected = ReportCatalogRules.inspectInventory(root);
         assertRule(rejected, "REPORT-CONTENT");
         assertRule(rejected, "REPORT-FOLDER");
+
         Files.delete(json);
         Files.delete(folder);
-        Path receipt = write("artifacts/component/reporting-j34/verification.json");
-        Path guide = write("artifacts/component/reporting-j34/README.md");
-        assertRule(ReportCatalogRules.inspect(root), "REPORT-LIBRARY");
-        Files.delete(receipt);
-        Files.delete(guide);
-        Files.delete(guide.getParent());
-        Assertions.assertTrue(ReportCatalogRules.inspect(root).isEmpty());
-        Files.delete(root.resolve(release + "selenium/extent-report.html"));
-        assertRule(ReportCatalogRules.inspect(root), "REPORT-MISSING");
-    }
-
-    @Test public void datedCopiesOfAnAcceptedReportAreRefusedByTheStableCatalog() throws Exception {
-        write("artifacts/README.md");
-        write("artifacts/component/README.md");
-        write("artifacts/e2e/README.md");
-        write("artifacts/e2e/playwright/extent-report.html");
-        write("artifacts/e2e/selenium/extent-report.html");
-        Path dated = write("artifacts/releases/20261202-120000/playwright/extent-report.html");
-        assertRule(ReportCatalogRules.inspect(root), "REPORT-FOLDER");
-        assertRule(ReportCatalogRules.inspect(root), "REPORT-CONTENT");
-        Files.move(dated, root.resolve("external-history.html"));
-        Files.delete(dated.getParent());
-        Files.delete(dated.getParent().getParent());
-        Files.delete(dated.getParent().getParent().getParent());
-        Assertions.assertTrue(ReportCatalogRules.inspect(root).isEmpty());
+        Files.delete(root.resolve("artifacts/before/extent-report.html"));
+        assertRule(ReportCatalogRules.inspectInventory(root), "REPORT-MISSING");
     }
 
     @Test public void dependencyModelsRejectGovernanceInEveryOtherProductionOwner() throws Exception {

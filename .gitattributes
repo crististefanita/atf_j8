@@ -13,3 +13,7 @@ lib/*.pom -text
 lib/*.zip -text
 
 lib/*-tools-loader.mjs -text
+
+# Retained run originals keep their exact bytes.
+/artifacts/before/** -text -whitespace -linguist-detectable
+/artifacts/after/** -text -whitespace -linguist-detectable
