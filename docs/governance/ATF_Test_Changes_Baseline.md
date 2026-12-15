@@ -70,6 +70,19 @@ mvn -B -ntp -pl atf-governance "-Dtest=$selection" "-Datf.governance.testChanges
 
 </details>
 
+<a id="ci-receipt-review"></a>
+### Recipisă arhivată în Actions
+
+Folosește [fluxul de revizie protejată](../../.github/workflows/test-change-review.yml) pentru candidatul J8 selectat. Fluxul rulează testul JUnit local cu profilul căilor protejate.
+
+| Intrare sau rezultat | Ce folosești |
+|---|---|
+| Bază de revizie | SHA-ul complet al strămoșului ales la revizie, din istoricul candidatului. |
+| Rularea cu recipisa | ID-ul rulării Actions J8 cu `test-change-receipts` când se aplică un control verificat. |
+| Dovezile reviziei | Domeniul, diagnosticul, codurile de ieșire și XML-ul Surefire original când a rulat testul nativ. |
+
+Arhiva conține un director pentru fiecare amprentă de recipisă. Testul verifică fișierele originale față de domeniul Git și selecția nativă declarate.
+
 ## Controale verificate
 
 Fiecare intrare consemnează o revizie încheiată. O revizie nouă folosește propria bază Git și aprobare, cu dovezi pentru domeniul modificat.

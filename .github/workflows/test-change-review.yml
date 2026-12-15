@@ -1,0 +1,92 @@
+name: Protected test change review
+
+on:
+  workflow_dispatch:
+    inputs:
+      review_base:
+        description: Full SHA of the reviewed ancestor
+        type: string
+        required: true
+      receipt_run_id:
+        description: J8 Actions run holding the test-change-receipts artifact
+        type: string
+        required: false
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Validate the review base
+        id: base
+        shell: bash
+        env:
+          REVIEW_BASE: ${{ inputs.review_base }}
+          RECEIPT_RUN_ID: ${{ inputs.receipt_run_id }}
+        run: |
+          evidence="$RUNNER_TEMP/test-change-review"
+          mkdir -p "$evidence"
+          printf 'candidate=%s\nreview_base=%q\nreceipt_run_id=%q\n' \
+            "$GITHUB_SHA" "$REVIEW_BASE" "$RECEIPT_RUN_ID" > "$evidence/scope.txt"
+          status=0
+          bash scripts/Check-TestChangeBase.sh "$GITHUB_SHA" "$REVIEW_BASE" \
+            > "$evidence/base.log" 2>&1 || status=$?
+          if [[ "$status" == 0 && -n "$RECEIPT_RUN_ID" && ! "$RECEIPT_RUN_ID" =~ ^[0-9]+$ ]]; then
+            printf 'TEST-CHANGE-PROOF: supply a numeric Actions run ID\n' >> "$evidence/base.log"
+            status=2
+          fi
+          printf 'preflight=%s\n' "$status" > "$evidence/exit-codes.txt"
+          cat "$evidence/base.log"
+          exit "$status"
+      - name: Restore original J8 receipts
+        if: ${{ inputs.receipt_run_id != '' }}
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: test-change-receipts
+          path: ${{ runner.temp }}/test-change-receipts
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          run-id: ${{ inputs.receipt_run_id }}
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Run the J8 protected test gate
+        shell: bash
+        env:
+          REVIEW_BASE: ${{ inputs.review_base }}
+        run: |
+          evidence="$RUNNER_TEMP/test-change-review"
+          report=atf-governance/target/surefire-reports/TEST-com.atf.governance.ProtectedTestChangesIT.xml
+          status=0
+          {
+            mvn -B -ntp -pl atf-governance -am -DskipTests install &&
+            mvn -B -ntp -pl atf-governance \
+              '-Dtest=com.atf.governance.ProtectedTestChangesIT#protectedChangesHaveAnEligibleControl' \
+              "-Datf.governance.testChanges.baseRef=$REVIEW_BASE" \
+              "-Datf.governance.testChanges.evidenceDirectory=$RUNNER_TEMP/test-change-receipts" test
+          } 2>&1 | tee "$evidence/maven.log" || status=$?
+          if [[ -s "$report" ]]; then
+            cp -- "$report" "$evidence/"
+          elif [[ "$status" == 0 ]]; then
+            printf 'TEST-CHANGE-REPORT: missing the original Surefire report\n' | tee -a "$evidence/maven.log"
+            status=1
+          fi
+          printf 'native=%s\n' "$status" >> "$evidence/exit-codes.txt"
+          exit "$status"
+      - name: Retain the review verdict and native report
+        if: ${{ !cancelled() && steps.base.outcome != 'skipped' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: test-change-review-${{ github.run_attempt }}-${{ github.sha }}
+          path: ${{ runner.temp }}/test-change-review/
+          if-no-files-found: error
