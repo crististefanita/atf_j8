@@ -45,6 +45,7 @@ Use `UiActions` in page objects. Select the engine at startup and keep the same 
 | Wait for readiness | `await` | Repeat a state read within one deadline until a predicate succeeds. |
 | Check exact text | `expectText` | Compare the observed text with the supplied expectation. |
 | Check presence of text | `expectNonBlank` | Require a populated value when the specific text can vary. |
+| Read the current URL | `currentUrl` | Read the observed address after navigation. |
 | Check navigation | `expectPathPrefix` | Compare the current URL path with the expected prefix. |
 | Check a business outcome | `checkpoint` | Evaluate prepared comparisons and, where needed, captured API results. |
 | Start passive capture | `captureTraffic` | Observe browser exchanges for the configured origin. |

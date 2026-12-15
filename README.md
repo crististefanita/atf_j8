@@ -80,11 +80,11 @@ evidence. Versions below follow the selected project and publication POMs.
 | JUnit | 5.13.4 | Invocation lifecycle and native outcomes | [JUnit](atf-junit/pom.xml) |
 | Playwright | 1.65.1 | SDK-driven desktop browser provider | [Playwright](atf-playwright/pom.xml) |
 | Selenium | 4.54.0 | WebDriver desktop browser provider | [Selenium](atf-selenium/pom.xml) |
-| Reporting | 1.0.0-j31 | Published evidence API and renderer composition | [Adapter](atf-reporting/pom.xml) |
-| ExtentReports | 5.1.2 | HTML rendering inside the selected publication | [Published POM](lib/atf-reporting-1.0.0-j31.pom) |
-| Jackson | 2.17.2 | Reporting YAML and evidence JSON | [Published POM](lib/atf-reporting-1.0.0-j31.pom) |
-| FreeMarker | 2.3.32 | Templates inside the published renderer | [Published POM](lib/atf-reporting-1.0.0-j31.pom) |
-| Jsoup | 1.23.2 | Original HTML inspection and component contracts | [Published POM](lib/atf-reporting-1.0.0-j31.pom) |
+| Reporting | 1.0.0-j34 | Published evidence API and renderer composition | [Adapter](atf-reporting/pom.xml) |
+| ExtentReports | 5.1.2 | HTML rendering inside the selected publication | [Published POM](lib/atf-reporting-1.0.0-j34.pom) |
+| Jackson | 2.17.2 | Reporting YAML and evidence JSON | [Published POM](lib/atf-reporting-1.0.0-j34.pom) |
+| FreeMarker | 2.3.32 | Templates inside the published renderer | [Published POM](lib/atf-reporting-1.0.0-j34.pom) |
+| Jsoup | 1.23.2 | Original HTML inspection and component contracts | [Published POM](lib/atf-reporting-1.0.0-j34.pom) |
 | Mermaid | Markdown | Architecture and evidence-flow diagrams | [Practices](docs/architecture/BestPractices.md) |
 
 Maven's installed runtime is environment-specific. Java 21 is the project's compilation target.
