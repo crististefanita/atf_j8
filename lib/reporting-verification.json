@@ -1,20 +1,19 @@
 {
   "project": "atf_j8",
-  "edition": "main_RO",
-  "sourceBase": "f01a3249b2e979294e15e22500dd31be8f5b9012",
+  "edition": "main",
+  "sourceBase": "9dc818b9cd8f0cb9e64014e440d4c8a805cf1780",
   "package": {
-    "coordinate": "atf.api:atf-reporting:1.0.0-j34",
-    "jar": "lib/atf-reporting-1.0.0-j34.jar",
-    "jarSha256": "a1c0a3f507f5d71a64aded55e05aac79cd7519c47e04019edc9ff18a5cf145c4",
-    "pom": "lib/atf-reporting-1.0.0-j34.pom",
-    "pomSha256": "da477cc83354d7dbf0e6c7a5f6ce106354e51cafa73081ab58822a22c115f6f0"
+    "coordinate": "atf.api:atf-reporting:1.0.0-j35",
+    "jar": "lib/atf-reporting-1.0.0-j35.jar",
+    "jarSha256": "2cb0488f8bbe0e89e5c60a8441b3d99c985cd850e48400ed71849950b8c8188d",
+    "pom": "lib/atf-reporting-1.0.0-j35.pom",
+    "pomSha256": "7b93ec0f1cbf3b4422a798a520437dc21863d50f94d723258a0ce68f74488849"
   },
   "checks": {
     "scope": "native Maven tests and packaged-JAR probe",
-    "selector": "ConfigurationTest,ReportAdapterTest",
+    "selector": "ReportAdapterTest,BrowserApiReportTest,ReportingPublicationTest",
     "nativeTests": [
       {
-        "sha256": "0034ffa3423e78e07a27c7c399bb6ef88f60ac307de0be0750361b1d55cd3889",
         "class": "com.atf.reporting.ReportAdapterTest",
         "cases": [
           "closingAnUnfinishedInvocationCannotCreatePassingEvidence",
@@ -22,7 +21,26 @@
           "rejectedComparisonCannotBePublishedAsAPassingScenario",
           "completedActionsBelongToTheirNextCheckpointWithoutBeingDuplicated",
           "theLibraryPreviewRemainsBoundedAndAnEmptyUiTestCannotPass"
-        ]
+        ],
+        "sha256": "5287cba48e3c8df44e82811f948ced45ddfdd83d9e4d210c56c680571c9b28cf"
+      },
+      {
+        "class": "com.atf.reporting.BrowserApiReportTest",
+        "cases": [
+          "apiMismatchCannotHideBehindPassingUiEvidence",
+          "unavailableBodyAndEmptyUiRemainFailedObservationsWithoutASecondLifecycleError",
+          "aSharedReportCannotMoveACompleteCheckpointsEvidenceIntoAnotherScenario",
+          "repeatedClassAndTitleInvocationsKeepIndependentComparisonsAndPngs",
+          "failedCheckpointRetainsItsCapturedApiAndFinalNetworkInspector"
+        ],
+        "sha256": "acc069e83413a1f84b748d09a2fe61b8a565e32337a582b2bfbe941ca790a1a2"
+      },
+      {
+        "class": "com.atf.governance.publication.ReportingPublicationTest",
+        "cases": [
+          "actualPublishedReadingAssetsMatchTheirPortableSourceArchive"
+        ],
+        "sha256": "08d556f742954161ed7ba54504606b55ecfefbe75aa887089040353625f35328"
       }
     ],
     "packagedJarProbe": {
@@ -30,7 +48,8 @@
       "plainComparisonPreserved": true,
       "basicCredentialMasked": true
     },
-    "runId": "cfcf879a-f406-44a2-ad78-013fd81cb1c1",
-    "mavenLogSha256": "07ed3f8c2a5b694d565a4ee8b1f1999736a92fe3c946e918b20d6ba4fdba9ca3"
+    "packagedJarProbeSha256": "5c1a4b9f6dd516bdf1e3cad33066f49c5282ef7ae4d456753f598c8537ad5569",
+    "runId": "967e60ae-48ab-4590-8de4-f4dabe7c5ea3",
+    "mavenLogSha256": "9f4aefca3013365fe5e12911a2bbbf1a3853cdd68ffa32a60af361f6980ba5b2"
   }
 }

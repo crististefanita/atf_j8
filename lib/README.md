@@ -1,55 +1,36 @@
 # Biblioteca Reporting publicată
 
-Perechea selectată este atf.api:atf-reporting:1.0.0-j34 și cere Java 21.
-Este o publicație J0 nouă a bibliotecii utilizate de J1; ATF păstrează perechea originală completă.
+## Pe scurt
 
-| Fișier | Semnificație |
+J8 folosește `atf.api:atf-reporting:1.0.0-j35` pe Java 21. Faza `validate` a rădăcinii pregătește perechea exactă în `target/published-reporting`.
+Adaptorul local `com.atf:atf-reporting` furnizează observațiile Shop și păstrează contractul de audit `GIVEN` / `WHEN` / `THEN` / `RESULT`.
+
+| Fișier | Rol |
 |---|---|
-| [JAR](atf-reporting-1.0.0-j34.jar) | Renderer autonom, contracte și resurse încorporate |
-| [POM](atf-reporting-1.0.0-j34.pom) | Declarația exactă a dependențelor tranzitive |
-| [Proveniență](library-provenance.json) | Coordonate, SHA-256 și dovezile originale ale pachetului producător |
-
-Faza validate a rădăcinii pregătește perechea în target/published-reporting. Un depozit local al proiectului rezolvă publicația fără a înlocui un JAR deja folosit de alt consumator.
-
-Modulul local com.atf:atf-reporting este adaptorul consumator, nu alt renderer. Contractul autonom de raportare nu cere J0 Core sau Test Kit.
-
-Consumatorul păstrează contractul de audit aliniat cu J1 (`GIVEN`/`WHEN`/`THEN`/`RESULT`) în adaptorul și testele sale de componentă.
-
-Nu copiază surse ale producătorului; JAR-ul publicat rămâne perechea verificată byte cu byte.
-
-Numerele istorice ale producătorului sunt proveniență; acceptanța ATF are rezultate
-native separate. Copierea sau redenumirea unui director nu este release nou sau test executat.
-
-Git păstrează POM-ul publicat ca octeți exacți prin atributul explicit -text. Guvernanța provenienței verifică și hash-ul JAR-ului încărcat efectiv de Maven; potrivirea unei intrări din catalog nu este suficientă.
-
-O cale explicită la configurația Reporting are prioritate.
-
-| Caz | Rezolvare |
-|---|---|
-| Fără cale explicită | Verifică `atf.yaml/yml` și `config/atf.yaml/yml` la fiecare director părinte |
-| YAML în `config` | `reporting.extent.outputDirectoryBase: project` păstrează rezultatul în proiect |
-
-J0 deține codul bibliotecii, testele și [feedback-ul](https://github.com/crististefanita/atf_j0/blob/main/docs/feedback/ATF_Reporting_Feedback.md).
-
-Manifestul stă doar în lib/library-provenance.json. Căile jar/pom din înregistrări
-rămân relative la rădăcina proiectului; mutarea păstrează octeții originali.
-
-## Guvernanță comună
-
-[Governance Kit](README.Governance.md) furnizează algoritmii portabili; [contractul](../docs/governance/ATF_Governance_Library.md) descrie distribuirea și acceptanța locală.
+| [JAR](atf-reporting-1.0.0-j35.jar) | Renderer, contracte și resurse încorporate |
+| [POM](atf-reporting-1.0.0-j35.pom) | Declarația exactă a dependențelor |
+| [Proveniență](library-provenance.json) | Identitatea perechii publicate și a sursei |
 
 ## Pachetul Reporting adoptat
 
-[JAR-ul](atf-reporting-1.0.0-j34.jar) și [POM-ul](atf-reporting-1.0.0-j34.pom) se distribuie împreună. [Calificarea producătorului](https://github.com/crististefanita/atf_j0/blob/main_RO/release/reporting/1.0.0-j34/README.md) le leagă de sursă și de testele native.
+Reporting păstrează un PNG furnizat explicit la un punct de pregătire, inclusiv un punct fără acțiuni sau comparații.
+Producătorul leagă perechea fizică de sursă și de testele native. J8 verifică JAR-ul încărcat și adaptorul local prin propria selecție Maven.
+[Calificarea producătorului](https://github.com/crististefanita/atf_j0/blob/main_RO/release/reporting/1.0.0-j35/README.md) · [Verificarea consumatorului](reporting-verification.json)
 
-În [verificarea consumatorului](reporting-verification.json) găsești testele Maven și proba pe JAR-ul publicat. Proba confirmă biblioteca încărcată, eticheta comparației și mascarea unei credențiale Basic sintetice.
+## Arhiva de surse
 
-## Sursa publicației derivate
+Arhiva reproductibilă păstrează sursele Java, resursele și POM-ul versionat din arborele sigilat al producătorului. J8 compară octet cu octet fișierele CSS din sursă și din JAR.
+[Arhiva surselor](atf-reporting-1.0.0-j35-sources.jar)
 
-Renderer-ul actual derivă din baza producătorului înregistrată. Navigarea compactă și spațiul dintre dovezi sunt schimbări ale bibliotecii, nu suprascrieri în consumator.
+## Configurare
 
-[Arhiva surselor publicate](atf-reporting-1.0.0-j34-sources.jar) conține Java/resursele reale și POM-ul versionat; proveniența identifică sursele modificate ale producătorului și digestul arhivei.
+| Caz | Rezolvare |
+|---|---|
+| Cale Reporting explicită | Folosește configurația selectată |
+| Descoperire implicită | Caută `atf.yaml/yml` și `config/atf.yaml/yml` la fiecare director părinte |
+| Rezultate relative la proiect | Setează `reporting.extent.outputDirectoryBase: project` |
 
-Commit-ul din amonte identifică baza, nu o publicație nemodificată. Controalele native ale producătorului și acceptarea consumatorului rămân separate.
+## Guvernanță comună
 
-Pentru comparațiile UI, adaptorul verifică previzualizarea și valoarea integrală față de înregistrarea de audit. Secvența de acțiuni păstrează ținta completă la punctul de verificare.
+Governance Kit furnizează verificările portabile. J8 deține selecția și acceptanța pachetului.
+[Governance Kit](README.Governance.md) · [Contract de distribuție](../docs/governance/ATF_Governance_Library.md)
