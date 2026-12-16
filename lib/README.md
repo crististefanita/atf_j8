@@ -1,55 +1,36 @@
 # Published Reporting library
 
-The selected pair is atf.api:atf-reporting:1.0.0-j34. Java 21 is required.
-It is a new J0 publication of the reporting library used by J1; ATF preserves the complete original pair.
+## At a glance
 
-| File | Meaning |
+J8 uses `atf.api:atf-reporting:1.0.0-j35` on Java 21. The root `validate` phase prepares the exact pair in `target/published-reporting`.
+The local `com.atf:atf-reporting` adapter supplies the Shop observations and keeps the `GIVEN` / `WHEN` / `THEN` / `RESULT` audit contract.
+
+| File | Purpose |
 |---|---|
-| [JAR](atf-reporting-1.0.0-j34.jar) | Standalone renderer, contracts and embedded assets |
-| [POM](atf-reporting-1.0.0-j34.pom) | Exact transitive dependency declaration |
-| [Provenance](library-provenance.json) | Coordinates, SHA-256 and original producer package evidence |
-
-The root validate phase prepares this pair in target/published-reporting. A project-local file repository resolves that publication without replacing a JAR already in use by another consumer.
-
-The local com.atf:atf-reporting module is the consumer adapter, not another renderer. No J0 Core or Test Kit dependency is needed by the standalone reporting contract.
-
-The consumer keeps the J1-aligned audit contract (`GIVEN`/`WHEN`/`THEN`/`RESULT`) in its own adapter and component checks.
-
-It does not copy producer sources; the published JAR remains the exact byte-qualified pair.
-
-Historical producer counts are provenance; ATF acceptance has separate native
-results. A file copy or directory rename is neither a new release nor a test run.
-
-Git preserves the published POM as exact bytes through an explicit -text attribute. Runtime-origin governance also hashes the JAR actually loaded by Maven; matching a catalog entry alone is insufficient.
-
-An explicit Reporting configuration path takes priority.
-
-| Case | Resolution |
-|---|---|
-| No explicit path | Check `atf.yaml/yml` and `config/atf.yaml/yml` at each ancestor |
-| YAML inside `config` | `reporting.extent.outputDirectoryBase: project` keeps output under the project |
-
-J0 owns library code, tests and [feedback](https://github.com/crististefanita/atf_j0/blob/main/docs/feedback/ATF_Reporting_Feedback.md).
-
-The manifest belongs only at lib/library-provenance.json. Recorded jar/pom
-paths stay relative to the project root; relocation preserves original bytes.
-
-## Shared governance
-
-[Governance Kit](README.Governance.md) supplies portable algorithms; the [contract](../docs/governance/ATF_Governance_Library.md) describes distribution and local acceptance.
+| [JAR](atf-reporting-1.0.0-j35.jar) | Renderer, contracts and embedded assets |
+| [POM](atf-reporting-1.0.0-j35.pom) | Exact dependency declaration |
+| [Provenance](library-provenance.json) | Published pair and source identities |
 
 ## Reporting package adopted here
 
-[JAR](atf-reporting-1.0.0-j34.jar) and [POM](atf-reporting-1.0.0-j34.pom) ship together. The [producer qualification](https://github.com/crististefanita/atf_j0/blob/main/release/reporting/1.0.0-j34/README.md) binds the pair to source and native tests.
+Reporting preserves an explicitly supplied PNG at a setup checkpoint, including a checkpoint without actions or comparisons.
+The producer binds the physical pair to source and native tests. J8 verifies the loaded JAR and its local adapter through its own Maven selection.
+[Producer qualification](https://github.com/crististefanita/atf_j0/blob/main/release/reporting/1.0.0-j35/README.md) · [Consumer verification](reporting-verification.json)
 
-The [consumer verification](reporting-verification.json) records the Maven tests and packaged-JAR probe. The probe checked the loaded JAR, a comparison label and redaction of a synthetic Basic credential.
+## Source companion
 
-## Derived publication source
+The reproducible companion preserves Java sources, resources and the versioned POM from the sealed producer tree. J8 checks the source and runtime CSS byte for byte.
+[Source archive](atf-reporting-1.0.0-j35-sources.jar)
 
-The current renderer is derived from the recorded producer baseline. Its compact navigation and evidence insets are library changes, not consumer overrides.
+## Configuration
 
-The [published source archive](atf-reporting-1.0.0-j34-sources.jar) contains the actual Java/resources and versioned POM; provenance identifies changed producer inputs and the archive digest.
+| Case | Resolution |
+|---|---|
+| Explicit Reporting path | Use the selected configuration |
+| Default discovery | Check `atf.yaml/yml` and `config/atf.yaml/yml` at each ancestor |
+| Project-relative output | Set `reporting.extent.outputDirectoryBase: project` |
 
-The upstream commit identifies the base, not an unmodified publication. Native producer controls and consumer acceptance remain separate.
+## Shared governance
 
-For UI comparisons, the adapter checks the preview and the complete value against its audit record. The action sequence keeps the complete target with its checkpoint.
+Governance Kit supplies portable checks. J8 owns its selection and package acceptance.
+[Governance Kit](README.Governance.md) · [Distribution contract](../docs/governance/ATF_Governance_Library.md)
