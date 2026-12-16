@@ -18,7 +18,7 @@ Reporting preserves an explicitly supplied PNG at a setup checkpoint, including 
 
 The producer binds the physical pair to source and native tests. J8 verifies the loaded JAR and its local adapter through its own Maven selection.
 
-[Producer qualification](https://github.com/crististefanita/atf_j0/blob/main/release/reporting/1.0.0-j35/README.md) · [Consumer verification](reporting-verification.json)
+[Consumer verification](reporting-verification.json)
 
 ## Source companion
 
