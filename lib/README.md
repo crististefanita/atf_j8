@@ -18,7 +18,7 @@ Reporting păstrează un PNG furnizat explicit la un punct de pregătire, inclus
 
 Producătorul leagă perechea fizică de sursă și de testele native. J8 verifică JAR-ul încărcat și adaptorul local prin propria selecție Maven.
 
-[Calificarea producătorului](https://github.com/crististefanita/atf_j0/blob/main_RO/release/reporting/1.0.0-j35/README.md) · [Verificarea consumatorului](reporting-verification.json)
+[Verificarea consumatorului](reporting-verification.json)
 
 ## Arhiva de surse
 
