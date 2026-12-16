@@ -3,6 +3,7 @@
 ## At a glance
 
 J8 uses `atf.api:atf-reporting:1.0.0-j35` on Java 21. The root `validate` phase prepares the exact pair in `target/published-reporting`.
+
 The local `com.atf:atf-reporting` adapter supplies the Shop observations and keeps the `GIVEN` / `WHEN` / `THEN` / `RESULT` audit contract.
 
 | File | Purpose |
@@ -14,7 +15,9 @@ The local `com.atf:atf-reporting` adapter supplies the Shop observations and kee
 ## Reporting package adopted here
 
 Reporting preserves an explicitly supplied PNG at a setup checkpoint, including a checkpoint without actions or comparisons.
+
 The producer binds the physical pair to source and native tests. J8 verifies the loaded JAR and its local adapter through its own Maven selection.
+
 [Producer qualification](https://github.com/crististefanita/atf_j0/blob/main/release/reporting/1.0.0-j35/README.md) · [Consumer verification](reporting-verification.json)
 
 ## Source companion
