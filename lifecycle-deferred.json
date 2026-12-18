@@ -1,0 +1,1 @@
+{"engine":"playwright","schemaVersion":3,"clock":"System.nanoTime","reportCloseMillis":5378.2794,"invocations":[{"releasePhases":[],"prepareMillis":0.0019,"releaseStatus":"DEFERRED","releaseMillis":0.0189,"identity":"com.atf.junit.LifecycleFixtures$BlockedReadProbe#blockedReadOutlivesTheReadinessDeadline","acquireMillis":56.7021}],"reportOpenMillis":117.8138}

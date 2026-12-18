@@ -1,0 +1,2 @@
+ATF_PLAYWRIGHT_RELEASE [ReleasePhase[phase=context-close, elapsedMillis=83.1302, status=COMPLETED], ReleasePhase[phase=browser-close, elapsedMillis=17177.9902, status=COMPLETED], ReleasePhase[phase=playwright-stop, elapsedMillis=67.4826, status=COMPLETED]]
+ATF_SELENIUM_RELEASE [ReleasePhase[phase=webdriver-quit, elapsedMillis=7586.6745, status=COMPLETED], ReleasePhase[phase=profile-cleanup, elapsedMillis=311.8057, status=COMPLETED]]

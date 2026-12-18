@@ -1,0 +1,17 @@
+{
+  "forcedPlaywrightClose": {
+    "budgetMillis": 500,
+    "elapsedMillis": 3803.5099,
+    "events": [
+      "<gracefully close start>",
+      "<will force kill>",
+      "<process did exit:",
+      "finished temporary directories cleanup"
+    ],
+    "exitCode": 1,
+    "signal": null,
+    "profileRemoved": true
+  },
+  "ATF_SELENIUM_RELEASE": "[ReleasePhase[phase=webdriver-quit, elapsedMillis=7586.6745, status=COMPLETED], ReleasePhase[phase=profile-cleanup, elapsedMillis=311.8057, status=COMPLETED]]",
+  "ATF_PLAYWRIGHT_RELEASE": "[ReleasePhase[phase=context-close, elapsedMillis=83.1302, status=COMPLETED], ReleasePhase[phase=browser-close, elapsedMillis=17177.9902, status=COMPLETED], ReleasePhase[phase=playwright-stop, elapsedMillis=67.4826, status=COMPLETED]]"
+}

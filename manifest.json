@@ -1,0 +1,76 @@
+{
+  "scope": "Local browser, JUnit adapter, and lifecycle governance component checks. No Shop scenarios.",
+  "source": {
+    "main": "ffe90ddc8ef0851e93e3670b98e9d7c23931886e",
+    "main_RO": "4ce4282d27bfb8cabdc04950cae8b19f723f0a2a",
+    "matchingSourcePaths": [
+      "atf-governance/src/main/java/com/atf/governance/review/BundleReview.java",
+      "atf-governance/src/main/java/com/atf/governance/review/selection/SelectionEvidenceRules.java",
+      "atf-governance/src/test/java/com/atf/governance/review/SelectionEvidenceRulesTest.java",
+      "atf-junit/src/main/java/com/atf/junit/UiTestExtension.java",
+      "atf-junit/src/test/java/com/atf/junit/JUnitAdapterTest.java",
+      "atf-junit/src/test/java/com/atf/junit/LifecycleFixtures.java",
+      "atf-playwright/src/main/java/com/atf/playwright/PlaywrightEngine.java",
+      "atf-playwright/src/test/java/com/atf/playwright/PlaywrightBrowserComponentIT.java",
+      "atf-playwright/src/test/java/com/atf/playwright/PlaywrightShutdownBrowserComponentIT.java",
+      "atf-playwright/src/test/resources/playwright/forced-close.cjs",
+      "atf-selenium/src/main/java/com/atf/selenium/SeleniumEngine.java",
+      "atf-selenium/src/main/java/com/atf/selenium/SeleniumProfile.java",
+      "atf-selenium/src/main/java/com/atf/selenium/SeleniumProvider.java",
+      "atf-selenium/src/test/java/com/atf/selenium/SeleniumReleaseBrowserComponentIT.java",
+      "atf-ui/src/main/java/com/atf/ui/ReleasePhase.java",
+      "atf-ui/src/main/java/com/atf/ui/UiEngine.java"
+    ]
+  },
+  "commands": {
+    "componentSelection": "mvn -o -B -ntp -pl atf-playwright,atf-selenium,atf-junit,atf-governance -Dtest=*BrowserComponentIT,JUnitAdapterTest,SelectionEvidenceRulesTest -Dui.browser.binary=<local Chrome> -Dui.driver.binary=<local ChromeDriver> test",
+    "trace": "DEBUG=pw:browser"
+  },
+  "passed": 41,
+  "suites": [
+    {
+      "suite": "com.atf.playwright.PlaywrightBrowserComponentIT",
+      "passed": 11,
+      "nativeResult": "TEST-com.atf.playwright.PlaywrightBrowserComponentIT.xml"
+    },
+    {
+      "suite": "com.atf.playwright.PlaywrightShutdownBrowserComponentIT",
+      "passed": 1,
+      "nativeResult": "TEST-com.atf.playwright.PlaywrightShutdownBrowserComponentIT.xml"
+    },
+    {
+      "suite": "com.atf.selenium.SeleniumBrowserComponentIT",
+      "passed": 11,
+      "nativeResult": "TEST-com.atf.selenium.SeleniumBrowserComponentIT.xml"
+    },
+    {
+      "suite": "com.atf.selenium.SeleniumReleaseBrowserComponentIT",
+      "passed": 1,
+      "nativeResult": "TEST-com.atf.selenium.SeleniumReleaseBrowserComponentIT.xml"
+    },
+    {
+      "suite": "com.atf.junit.JUnitAdapterTest",
+      "passed": 13,
+      "nativeResult": "TEST-com.atf.junit.JUnitAdapterTest.xml"
+    },
+    {
+      "suite": "com.atf.governance.review.SelectionEvidenceRulesTest",
+      "passed": 4,
+      "nativeResult": "TEST-com.atf.governance.review.SelectionEvidenceRulesTest.xml"
+    }
+  ],
+  "lifecycleSamples": "Original JUnit adapter output from its controlled provider fixture, selected by run IDs in native XML.",
+  "sha256": {
+    "browser-release.log": "5863fe377440b3c7a71f8206de5068d31255354116a450f75335dab7af15102d",
+    "lifecycle-deferred.json": "49ce62c87489373f5bdf59825ee6af9e11a182efcc61e05a4572654bac7dc6b0",
+    "lifecycle-failed.json": "07ab60b38bdc01ead986938878b925ae70fc1482c2569a9861855f46b3cf32ec",
+    "lifecycle-released.json": "26e069c124b3ea49953d90583f5fb9d51d357ae2bffc409a5b9a34b732784aa4",
+    "observations.json": "e70f0f814e5b91ba26503e9cb788c97ab8f17a0a12a983e2607f5bfda9df3f9f",
+    "TEST-com.atf.governance.review.SelectionEvidenceRulesTest.xml": "19b8e9372d2c5940b7495bac080a9c4e866d287dbffdede0615c5cd04a8563ee",
+    "TEST-com.atf.junit.JUnitAdapterTest.xml": "e49315b2da050a7e0fdf8c72ca22038bced845a89b284bfed689a734d14ab0dd",
+    "TEST-com.atf.playwright.PlaywrightBrowserComponentIT.xml": "6c56736a846162bb9a93c81e70b20bf1ea7b569e2c4292ec0ee51d6f9c53e3ca",
+    "TEST-com.atf.playwright.PlaywrightShutdownBrowserComponentIT.xml": "470840892c643483b1ca92f4399e726ce4c3544127024deef824b2bb2f55262c",
+    "TEST-com.atf.selenium.SeleniumBrowserComponentIT.xml": "ada32ffd5d3919c533daaa1ea50b1356d0b64a110bc60a8522e4706a1581d180",
+    "TEST-com.atf.selenium.SeleniumReleaseBrowserComponentIT.xml": "c3d2a2ea1c5416a8faad0b89be7c9a0be8b5b95f501228e79300cc1cf5668b44"
+  }
+}
