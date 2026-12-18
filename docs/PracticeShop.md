@@ -67,3 +67,5 @@ Tests never silently recreate the account or replay mutations.
 If registration or sign-in does not reach the required UI state, the report retains the original browser response alongside the UI observation in the failure context.
 
 The initial UI cause remains primary; no repeated login reconstructs evidence.
+
+Both runs use Pliers at the same price and quantity. Following a catalog reset, each run record retains the product ID observed in its own run. [Qualified Shop evidence](https://github.com/crististefanita/atf_j8/blob/8b0018e6fd7a3e272d93e34e28bc2a1950176c5f/manifest.json)

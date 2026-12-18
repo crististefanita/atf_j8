@@ -890,3 +890,20 @@ testChanges:
       - scripts/CodeQualityEvidence.java
       - scripts/Run-CodeQuality.ps1
 ```
+
+## J8-SHOP-PARITY-EN
+
+```yaml
+testChanges:
+  - id: J8-SHOP-PARITY-EN
+    status: VERIFIED
+    evidenceSha256: 7d988792e55330d18e8a463958bf52f4988baa82c761cab2e4c5a2d58a1c3c31
+    base: 4dd9040160de75e27a8e568141ee6dc4faaaa2c8
+    expires: 2027-01-08
+    reason: Apply the approved Shop contract repair and run the existing native gate for its exact protected paths.
+    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT test'
+    paths:
+      - atf-governance/contracts/shop/shop-acceptance.json
+      - atf-shop-contracts/src/main/java/com/atf/shop/contracts/ShopApiRules.java
+      - atf-shop/src/main/java/com/atf/shop/config/ShopSettings.java
+```
