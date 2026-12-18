@@ -26,20 +26,3 @@ Trimite verificările reutilizabile prin [contractul bibliotecii](../governance/
 F-090 închis. Contractul acceptă un ID de comandă JSON textual nevid și respinge valori numerice sau booleene. [Fixture-ul comun](../../atf-governance/contracts/shop/shop-acceptance.json)
 
 F-092 închis. Proba de componentă separă eticheta ECO vizibilă de identitatea produsului. [Proba JUnit](../../atf-shop/src/test/java/com/atf/shop/flow/ProductNameTest.java)
-
-## J8-SHOP-COMPONENTS-RO
-
-```yaml
-testChanges:
-  - id: J8-SHOP-COMPONENTS-RO
-    status: ACTIVE
-    base: f1f66c451228b5ba5ac205b3f9bbc531a4d5365f
-    expires: 2027-01-08
-    reason: Aplică schimbarea Shop cerută și verifică exact căile protejate în selecția nativă.
-    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT test'
-    paths:
-      - atf-shop/src/main/java/com/atf/shop/flow/CatalogStage.java
-      - atf-shop/src/main/java/com/atf/shop/pages/ProductPage.java
-      - atf-shop/src/test/java/com/atf/shop/flow/ProductNameTest.java
-      - atf-shop/src/test/java/com/atf/shop/flow/ShopStageFixture.java
-```

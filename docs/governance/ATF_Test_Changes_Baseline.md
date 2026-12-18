@@ -906,3 +906,21 @@ testChanges:
       - atf-shop-contracts/src/main/java/com/atf/shop/contracts/ShopApiRules.java
       - atf-shop/src/main/java/com/atf/shop/config/ShopSettings.java
 ```
+
+## J8-SHOP-COMPONENTS-RO
+
+```yaml
+testChanges:
+  - id: J8-SHOP-COMPONENTS-RO
+    status: VERIFIED
+    evidenceSha256: 2807ba00430611c6fb9085ec51c2417f6649114bc5f48e9f69ba9b53abcc5e2b
+    base: f1f66c451228b5ba5ac205b3f9bbc531a4d5365f
+    expires: 2027-01-08
+    reason: Aplică schimbarea Shop cerută și verifică exact căile protejate în selecția nativă.
+    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT test'
+    paths:
+      - atf-shop/src/main/java/com/atf/shop/flow/CatalogStage.java
+      - atf-shop/src/main/java/com/atf/shop/pages/ProductPage.java
+      - atf-shop/src/test/java/com/atf/shop/flow/ProductNameTest.java
+      - atf-shop/src/test/java/com/atf/shop/flow/ShopStageFixture.java
+```
