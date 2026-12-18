@@ -83,6 +83,8 @@ A DOM read invalidated by navigation returns an absent observation once. The exi
 
 Browser closure and unrelated evaluation failures propagate unchanged, as the [navigation controls](src/test/java/com/atf/playwright/NavigationTrafficTest.java) verify.
 
+For slow cleanup, repeat the [local browser component](src/test/java/com/atf/playwright/PlaywrightBrowserComponentIT.java) with `DEBUG=pw:browser`. Read the close request, process exit and directory cleanup. JUnit records total release time.
+
 <a id="browser-preparation"></a>
 
 ## Prepare the managed browser
