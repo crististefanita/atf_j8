@@ -37,7 +37,8 @@ public record ShopSettings(URI api, String product, int quantity, String payment
                 throw new IllegalArgumentException("Shop account fixture must stay project-relative");
             }
             String product = System.getenv().getOrDefault("ATF_SHOP_PRODUCT_NAME", required(values, "product.name")).strip();
-            return new ShopSettings(URI.create(required(values, "api.url")), product,
+            String api = System.getenv().getOrDefault("ATF_SHOP_API_URL", required(values, "api.url")).strip();
+            return new ShopSettings(URI.create(api), product,
                     Integer.parseInt(required(values, "quantity")), required(values, "payment.method"),
                     new Guest(required(values, "guest.email"), required(values, "guest.firstName"), required(values, "guest.lastName")),
                     new Billing(required(values, "billing.country"), required(values, "billing.postalCode"), required(values, "billing.houseNumber"),

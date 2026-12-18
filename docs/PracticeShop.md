@@ -56,6 +56,8 @@ Titlul produsului și eticheta ECO sunt citite separat. Numele rămâne o compar
 
 Setările aplicației sunt [relative la proiect](../config/practice-shop.properties). Contul generat aparține fișierului config/practice-shop-account.local.properties și rămâne în afara controlului versiunilor.
 
+Pentru o instanță ToolShop izolată, setează `ATF_SHOP_API_URL` la adresa HTTPS a API-ului înainte de a pregăti contul. Transmite adresa interfeței prin `-Dapp.base.url` la rularea Maven.
+
 </details>
 
 [Etapele și controalele](../atf-shop/README.md), [sursele comune de test](../atf-shop/src/test/java/com/atf/shop/ui) și [strategia de testare](testing/README.md) oferă rutele de implementare.
