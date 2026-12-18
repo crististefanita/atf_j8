@@ -50,6 +50,8 @@ mvn -B -ntp -DskipTests install
 mvn -B -ntp -f atf-shop/pom.xml org.codehaus.mojo:exec-maven-plugin:3.5.0:java '-Dexec.mainClass=com.atf.shop.service.ShopFixtureBootstrap'
 ```
 
+Setează `ATF_SHOP_PRODUCT_NAME` la numele exact al unui produs în stoc înainte de calificare. Păstrează produsul și cantitatea pe ambele motoare și consemnează identitatea în dovada rulării.
+
 Setările aplicației sunt [relative la proiect](../config/practice-shop.properties). Contul generat aparține fișierului config/practice-shop-account.local.properties și rămâne în afara controlului versiunilor.
 
 </details>
