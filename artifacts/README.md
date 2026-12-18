@@ -16,3 +16,9 @@ RAG compară ordinea etapelor, așteptările aserțiunilor și statusurile HTTP 
 ## Pliers pe ambele motoare
 
 Aceeași instanță ToolShop, același produs și câte un cont proaspăt pe motor. Manifestul leagă cele 12 verdicte de fișierele originale și de sursa rulării. [Manifestul rulărilor](https://github.com/crististefanita/atf_j8/blob/3e0185cddb6b8b64bbdcb5eb520197dc73a558d2/manifest.json)
+
+<a id="shop-pliers-driver-trace"></a>
+
+## Pliers și închiderea browserului
+
+[Manifestul rulărilor](https://github.com/crististefanita/atf_j8/blob/12adb22a9dd39a7f4d2fa9469b445508d0fd2ebe/manifest.json) · [Urmele driverului Playwright](https://github.com/crististefanita/atf_j8/blob/12adb22a9dd39a7f4d2fa9469b445508d0fd2ebe/playwright-close.json)
