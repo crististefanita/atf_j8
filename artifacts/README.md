@@ -10,3 +10,9 @@ Ambele rulări cumpără două bucăți Pliers pe Playwright. Fiecare dosar păs
 RAG compară ordinea etapelor, așteptările aserțiunilor și statusurile HTTP observate.
 
 [Rulează și compară dovezile](../docs/RAG.md#report-evidence) · [Verificarea bibliotecii](../lib/README.md)
+
+<a id="shop-shared-pliers"></a>
+
+## Pliers pe ambele motoare
+
+Aceeași instanță ToolShop, același produs și câte un cont proaspăt pe motor. Manifestul leagă cele 12 verdicte de fișierele originale și de sursa rulării. [Manifestul rulărilor](https://github.com/crististefanita/atf_j8/blob/3e0185cddb6b8b64bbdcb5eb520197dc73a558d2/manifest.json)
