@@ -9,12 +9,14 @@ import java.nio.file.Path;
 import java.security.MessageDigest;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.Base64;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.regex.Pattern;
 import org.jsoup.nodes.Element;
 
@@ -90,6 +92,7 @@ public final class ReportEvidenceReview {
         if (!cases.isArray() || cases.isEmpty()) {
             findings.add("REPORT-CASE: Repair hint: retain the original source-authored scenario inventory.");
         }
+        var ownedDigests = new HashSet<String>();
         for (var test : cases) {
             if (!test.path("testClass").isTextual() || !test.path("title").isTextual()) {
                 findings.add("REPORT-CASE: Repair hint: retain the source-authored class and scenario title.");
@@ -102,7 +105,7 @@ public final class ReportEvidenceReview {
                 findings.add("REPORT-CASE: Repair hint: restore the rendered scenario for " + testClass + " / " + title + '.');
                 continue;
             }
-            for (String finding : inspectCase(matches.removeFirst(), test)) {
+            for (String finding : inspectCase(matches.removeFirst(), test, ownedDigests)) {
                 findings.add(finding + " Case: " + testClass + " / " + title + '.');
             }
         }
@@ -119,26 +122,23 @@ public final class ReportEvidenceReview {
         return true;
     }
 
-    private static List<String> inspectCase(Element scenario, JsonNode test) throws Exception {
+    private static List<String> inspectCase(Element scenario, JsonNode test, Set<String> ownedDigests) throws Exception {
         var findings = new ArrayList<String>();
         var groups = scenario.select(COMPARISONS);
         boolean hasNetworkProjection = test.has("networkInspectors");
-        var expectedImages = new ArrayList<String>();
-        int used = inspectCheckpoints(test.path("events"), groups, hasNetworkProjection, expectedImages, findings);
+        int used = inspectCheckpoints(test.path("events"), groups, hasNetworkProjection, findings);
         if (hasNetworkProjection) inspectNetwork(scenario, test, findings);
         if (used != groups.size()) {
             findings.add("REPORT-EXTRA: Repair hint: preserve exact source-to-HTML comparison cardinality.");
         }
-        inspectScreenshots(scenario, expectedImages, findings);
+        inspectScreenshots(scenario, test.path("events"), ownedDigests, findings);
         return List.copyOf(findings);
     }
 
     private static int inspectCheckpoints(JsonNode events, List<Element> groups, boolean hasNetworkProjection,
-                                          List<String> expectedImages, List<String> findings) {
+                                          List<String> findings) {
         int index = 0;
         for (var event : events) {
-            String image = event.path("screenshotSha256").asText();
-            if (!image.isBlank()) expectedImages.add(image);
             String kind = event.path("kind").asText();
             if (kind.equals("FAILURE")) {
                 index = inspectFailure(groups, index, event, hasNetworkProjection, findings);
@@ -180,8 +180,15 @@ public final class ReportEvidenceReview {
         return index;
     }
 
-    private static void inspectScreenshots(Element scenario, List<String> expectedImages, List<String> findings)
+    private static void inspectScreenshots(Element scenario, JsonNode events, Set<String> ownedDigests,
+                                           List<String> findings)
             throws java.security.NoSuchAlgorithmException {
+        var expectedImages = new ArrayList<String>();
+        // Extent attaches each PNG at its first authored checkpoint in the run.
+        for (var event : events) {
+            String image = event.path("screenshotSha256").asText();
+            if (!image.isBlank() && ownedDigests.add(image)) expectedImages.add(image);
+        }
         var images = new ArrayList<String>();
         for (var image : scenario.select(SCREENSHOTS)) {
             String href = image.attr("href");
