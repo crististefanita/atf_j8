@@ -10,3 +10,9 @@ Both runs use Playwright and purchase two Pliers. Each folder keeps the original
 RAG compares the ordered checkpoints, authored expectations and observed HTTP statuses.
 
 [Run and compare evidence](../docs/RAG.md#report-evidence) · [Library verification](../lib/README.md)
+
+<a id="shop-shared-pliers"></a>
+
+## Pliers on both engines
+
+One ToolShop instance, one product and a fresh account per engine. The manifest connects all 12 verdicts to the original files and producing source. [Run manifest](https://github.com/crististefanita/atf_j8/blob/3e0185cddb6b8b64bbdcb5eb520197dc73a558d2/manifest.json)
