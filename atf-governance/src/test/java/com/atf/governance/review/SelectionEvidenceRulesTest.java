@@ -62,6 +62,20 @@ public final class SelectionEvidenceRulesTest {
                 current.replace(",\"releaseStatus\":\"RELEASED\"", "")))
             Assertions.assertTrue(SelectionEvidenceRules.inspect(audit, JsonEvidence.read(invalid), EXPECTED).stream()
                     .anyMatch(finding -> finding.contains("releaseStatus")));
+
+        String phases = """
+                "releasePhases":[{"phase":"context-close","elapsedMillis":1,"status":"COMPLETED"},
+                {"phase":"browser-close","elapsedMillis":2,"status":"COMPLETED"},
+                {"phase":"playwright-stop","elapsedMillis":1,"status":"COMPLETED"}]
+                """.strip();
+        String schemaThree = current.replace("\"schemaVersion\":2", "\"schemaVersion\":3");
+        Assertions.assertFalse(SelectionEvidenceRules.inspect(audit, JsonEvidence.read(schemaThree), EXPECTED).isEmpty());
+        String measured = schemaThree.replace("\"releaseMillis\":5", "\"releaseMillis\":5," + phases);
+        Assertions.assertTrue(SelectionEvidenceRules.inspect(audit, JsonEvidence.read(measured), EXPECTED).isEmpty());
+        for (String invalid : List.of(measured.replace("browser-close", "context-close"),
+                measured.replace("COMPLETED", "FAILED"), measured.replace("\"elapsedMillis\":2", "\"elapsedMillis\":6"),
+                measured.replace("\"elapsedMillis\":2", "\"elapsedMillis\":-1")))
+            Assertions.assertFalse(SelectionEvidenceRules.inspect(audit, JsonEvidence.read(invalid), EXPECTED).isEmpty());
     }
 
     @Test public void perMethodProjectionKeepsOnlyTheExactCaseInsideTheSharedOriginal() {

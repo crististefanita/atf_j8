@@ -176,8 +176,9 @@ public final class BundleReview {
         }
         var audit = EvidenceFiles.readJson(bundle, audits.iterator().next());
         var timings = EvidenceFiles.readJson(bundle, lifecycle);
-        if (SelectionEvidenceRules.schemaVersion(timings) != 2)
-            add(findings, "RAG-LIFECYCLE", lifecycle, "Restore the current schema 2 receipt with a RELEASED outcome for each original invocation.");
+        int schema = SelectionEvidenceRules.schemaVersion(timings);
+        if (schema != 2 && schema != 3)
+            add(findings, "RAG-LIFECYCLE", lifecycle, "Restore a schema 2 or 3 receipt with a RELEASED outcome for each original invocation.");
         for (String finding : SelectionEvidenceRules.inspect(audit, timings, contract.scenarios().keySet()))
             add(findings, "RAG-ENGINE-REPORT", lifecycle, finding);
     }

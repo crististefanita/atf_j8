@@ -131,6 +131,7 @@ final class LifecycleFixtures {
     static class RecordingPort implements UiEngine {
         static int closed;
         static boolean rejectCleanup;
+        private final java.util.List<com.atf.ui.ReleasePhase> releasePhases = new java.util.ArrayList<>();
         @Override public void navigate(URI url) { }
 
         @Override public void click(String css) { }
@@ -151,6 +152,14 @@ final class LifecycleFixtures {
             } catch (java.io.IOException failure) { throw new IllegalStateException(failure); }
         }
 
-        @Override public void close() { closed++; if (rejectCleanup) throw new IllegalStateException("component close failure"); }
+        @Override public java.util.List<com.atf.ui.ReleasePhase> releasePhases() { return java.util.List.copyOf(releasePhases); }
+
+        @Override public void close() {
+            closed++;
+            com.atf.core.Closeables.closeAll(com.atf.ui.ReleasePhase.measure(releasePhases, "context-close", () -> { }),
+                    com.atf.ui.ReleasePhase.measure(releasePhases, "browser-close", () -> {
+                        if (rejectCleanup) throw new IllegalStateException("component close failure");
+                    }), com.atf.ui.ReleasePhase.measure(releasePhases, "playwright-stop", () -> { }));
+        }
     }
 }

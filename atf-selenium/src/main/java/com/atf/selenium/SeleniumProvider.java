@@ -25,16 +25,20 @@ public final class SeleniumProvider implements UiEngineProvider {
     @Override public UiEngine open(RunConfiguration configuration) {
         if (configuration.engine() != engine()) throw new IllegalArgumentException("SeleniumProvider requires ui.engine=selenium");
         var service = driverService(configuration);
+        var profile = SeleniumProfile.create();
         ChromeDriver driver = null;
         try {
-            driver = new ChromeDriver(service, launchOptions(configuration), clientConfiguration(configuration));
+            var options = launchOptions(configuration);
+            options.addArguments("--user-data-dir=" + profile.directory());
+            driver = new ChromeDriver(service, options, clientConfiguration(configuration));
             configureSession(driver, configuration);
             var owned = driver;
             return new SeleniumEngine(owned, configuration.timeout(),
-                    () -> Closeables.closeAll(owned::quit, () -> stopOwnedService(service)));
+                    () -> Closeables.closeAll(owned::quit, () -> stopOwnedService(service)), profile);
         } catch (RuntimeException | Error failure) {
             if (driver != null) Closeables.suppress(failure, driver::quit);
             Closeables.suppress(failure, service::stop);
+            Closeables.suppress(failure, profile);
             throw failure;
         }
     }

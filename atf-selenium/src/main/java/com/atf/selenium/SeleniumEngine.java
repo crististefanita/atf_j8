@@ -1,12 +1,15 @@
 package com.atf.selenium;
 
 import com.atf.api.TrafficJournal;
+import com.atf.core.Closeables;
 import com.atf.core.ElementState;
 import com.atf.core.NetworkExchange;
 import com.atf.ui.DomSnapshot;
+import com.atf.ui.ReleasePhase;
 import com.atf.ui.UiEngine;
 import java.net.URI;
 import java.time.Duration;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import org.openqa.selenium.By;
@@ -33,18 +36,21 @@ final class SeleniumEngine implements UiEngine {
 
     private final ChromeDriver driver;
     private final WebDriverWait wait;
-    private final Runnable release;
+    private final AutoCloseable quit;
+    private final AutoCloseable profile;
+    private final List<ReleasePhase> releasePhases = new ArrayList<>();
     private SeleniumTraffic traffic;
     private boolean closed;
 
     SeleniumEngine(ChromeDriver driver, Duration timeout) {
-        this(driver, timeout, driver::quit);
+        this(driver, timeout, driver::quit, null);
     }
 
-    SeleniumEngine(ChromeDriver driver, Duration timeout, Runnable release) {
+    SeleniumEngine(ChromeDriver driver, Duration timeout, AutoCloseable quit, AutoCloseable profile) {
         this.driver = driver;
         this.wait = new WebDriverWait(driver, timeout);
-        this.release = release;
+        this.quit = quit;
+        this.profile = profile;
     }
 
     @Override public void navigate(URI url) { driver.get(url.toString()); }
@@ -118,9 +124,12 @@ final class SeleniumEngine implements UiEngine {
         return capabilities.getBrowserName() + ' ' + capabilities.getBrowserVersion();
     }
 
+    @Override public List<ReleasePhase> releasePhases() { return List.copyOf(releasePhases); }
+
     @Override public void close() {
         if (closed) return;
         closed = true;
-        release.run();
+        Closeables.closeAll(ReleasePhase.measure(releasePhases, "webdriver-quit", quit),
+                profile == null ? null : ReleasePhase.measure(releasePhases, "profile-cleanup", profile));
     }
 }

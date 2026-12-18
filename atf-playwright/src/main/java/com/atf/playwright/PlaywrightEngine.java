@@ -6,6 +6,7 @@ import com.atf.core.Closeables;
 import com.atf.core.ElementState;
 import com.atf.core.NetworkExchange;
 import com.atf.ui.DomSnapshot;
+import com.atf.ui.ReleasePhase;
 import com.atf.ui.UiEngine;
 import com.google.gson.JsonObject;
 import com.microsoft.playwright.Browser;
@@ -18,6 +19,7 @@ import com.microsoft.playwright.PlaywrightException;
 import com.microsoft.playwright.options.SelectOption;
 import com.microsoft.playwright.options.WaitUntilState;
 import java.net.URI;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -30,6 +32,7 @@ final class PlaywrightEngine implements UiEngine {
     private final BrowserContext context;
     private final Page page;
     private final CDPSession.SendOptions protocolBudget;
+    private final List<ReleasePhase> releasePhases = new ArrayList<>();
     private CDPSession eventPump;
     private PlaywrightTraffic traffic;
     private boolean closed;
@@ -129,9 +132,14 @@ final class PlaywrightEngine implements UiEngine {
 
     @Override public String description() { return "Chromium " + browser.version(); }
 
+    @Override public List<ReleasePhase> releasePhases() { return List.copyOf(releasePhases); }
+
     @Override public void close() {
         if (closed) return;
         closed = true;
-        Closeables.closeAll(traffic, eventPump == null ? null : eventPump::detach, context, browser, runtime);
+        Closeables.closeAll(traffic, eventPump == null ? null : eventPump::detach,
+                ReleasePhase.measure(releasePhases, "context-close", context::close),
+                ReleasePhase.measure(releasePhases, "browser-close", browser::close),
+                ReleasePhase.measure(releasePhases, "playwright-stop", runtime::close));
     }
 }

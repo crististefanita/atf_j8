@@ -18,7 +18,7 @@ public final class SelectionEvidenceRules {
         if (!timings.path("engine").equals(audit.path("engine")) || !timings.path("clock").asText().equals("System.nanoTime"))
             findings.add("Lifecycle engine or monotonic clock is missing");
         int schema = schemaVersion(timings);
-        if (schema != 1 && schema != 2) findings.add("Unsupported lifecycle schema");
+        if (schema < 1 || schema > 3) findings.add("Unsupported lifecycle schema");
         for (var invocation : timings.path("invocations")) {
             String identity = invocation.path("identity").asText();
             invocationOrder.add(identity);
@@ -28,8 +28,10 @@ public final class SelectionEvidenceRules {
             // Preparation can contain multiple application operations; it is measured separately from startup.
             bounded(invocation, "prepareMillis", Double.MAX_VALUE, findings);
             bounded(invocation, "releaseMillis", 90_000, findings);
-            if ((schema == 2 || invocation.has("releaseStatus")) && !invocation.path("releaseStatus").asText().equals("RELEASED"))
+            if ((schema >= 2 || invocation.has("releaseStatus")) && !invocation.path("releaseStatus").asText().equals("RELEASED"))
                 findings.add("releaseStatus must establish owned browser release for " + identity);
+            if (schema == 3 || invocation.has("releasePhases"))
+                inspectReleasePhases(timings.path("engine").asText(), invocation, findings);
         }
         for (var finding : OrderedExecutionEvidence.inspect(identities, auditOrder, invocationOrder, SelectionEvidenceRules::localIdentity))
             findings.add(selectionDiagnostic(finding));
@@ -58,6 +60,28 @@ public final class SelectionEvidenceRules {
     private static String localIdentity(String identity) {
         int method = identity.indexOf('#');
         return identity.substring(identity.lastIndexOf('.', method < 0 ? identity.length() : method) + 1);
+    }
+
+    private static void inspectReleasePhases(String engine, JsonNode invocation, List<String> findings) {
+        List<String> expected = switch (engine) {
+            case "playwright" -> List.of("context-close", "browser-close", "playwright-stop");
+            case "selenium" -> List.of("webdriver-quit", "profile-cleanup");
+            default -> List.of();
+        };
+        var phases = invocation.path("releasePhases");
+        var actual = new ArrayList<String>();
+        double sum = 0;
+        for (var phase : phases) {
+            actual.add(phase.path("phase").asText());
+            bounded(phase, "elapsedMillis", Double.MAX_VALUE, findings);
+            sum += phase.path("elapsedMillis").asDouble(Double.NaN);
+            if (!phase.path("status").asText().equals("COMPLETED"))
+                findings.add("releasePhases must record completion for " + phase.path("phase").asText());
+        }
+        if (!phases.isArray() || expected.isEmpty() || !actual.equals(expected))
+            findings.add("releasePhases must follow the " + engine + " release order");
+        if (sum > invocation.path("releaseMillis").asDouble(Double.NaN))
+            findings.add("releasePhases exceed the measured aggregate releaseMillis");
     }
 
     private static void bounded(JsonNode object, String field, double maximum, List<String> findings) {
