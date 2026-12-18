@@ -56,6 +56,8 @@ The product heading and ECO badge are read separately. The name comparison remai
 
 The application settings are [project-relative](../config/practice-shop.properties). The generated account belongs in config/practice-shop-account.local.properties and stays outside version control.
 
+For an isolated ToolShop, set `ATF_SHOP_API_URL` to its HTTPS API origin before preparing the account. Pass `-Dapp.base.url` with the UI address when running Maven.
+
 </details>
 
 [Stages and controls](../atf-shop/README.md), [shared test sources](../atf-shop/src/test/java/com/atf/shop/ui) and [test strategy](testing/README.md) provide the implementation routes.
