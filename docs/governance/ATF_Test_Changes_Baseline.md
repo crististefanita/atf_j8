@@ -889,3 +889,20 @@ testChanges:
       - scripts/CodeQualityEvidence.java
       - scripts/Run-CodeQuality.ps1
 ```
+
+## J8-SHOP-PARITY-RO
+
+```yaml
+testChanges:
+  - id: J8-SHOP-PARITY-RO
+    status: VERIFIED
+    evidenceSha256: 5dc24ab50595457cb1b775c950727fb0a1589c60d55881a2d8beeb48b0e91bb1
+    base: a9ae8e566f0da57965f9d6a360c2f04da1737f54
+    expires: 2027-01-08
+    reason: Aplică remedierea aprobată a contractului Shop și verifică prin poarta nativă căile protejate declarate.
+    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT test'
+    paths:
+      - atf-governance/contracts/shop/shop-acceptance.json
+      - atf-shop-contracts/src/main/java/com/atf/shop/contracts/ShopApiRules.java
+      - atf-shop/src/main/java/com/atf/shop/config/ShopSettings.java
+```
