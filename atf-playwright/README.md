@@ -84,6 +84,8 @@ O citire DOM invalidată de navigare întoarce o observație absentă o singură
 
 Închiderea browser-ului și celelalte erori de evaluare se propagă nemodificate, conform [controalelor de navigare](src/test/java/com/atf/playwright/NavigationTrafficTest.java).
 
+Pentru o închidere lentă, reia [proba cu browser local](src/test/java/com/atf/playwright/PlaywrightBrowserComponentIT.java) cu `DEBUG=pw:browser`. Urmărește cererea de închidere, ieșirea procesului și curățarea directoarelor. JUnit măsoară eliberarea în ansamblu.
+
 <a id="browser-preparation"></a>
 
 ## Pregătirea browser-ului gestionat

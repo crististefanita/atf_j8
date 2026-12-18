@@ -697,6 +697,18 @@ testChanges:
 
 ```yaml
 testChanges:
+  - id: SHOP-REPORT-PARITY-EN
+    status: VERIFIED
+    evidenceSha256: ce1082c73e87847c4009198f2303aaa2c511f6e116f8afc3526d88dc62772178
+    base: f6e239bbb8191805b31e904025e0ec64479309f4
+    expires: 2027-01-03
+    reason: Preserve the selected product route and make retained Shop checkpoints independently readable.
+    proof: 'mvn -o -pl atf-governance -Dtest=ProtectedTestChangesIT test'
+    paths:
+      - atf-shop/src/main/java/com/atf/shop/flow/CatalogStage.java
+      - atf-shop/src/main/java/com/atf/shop/pages/CatalogPage.java
+      - atf-shop/src/main/java/com/atf/shop/pages/ProductPage.java
+      - atf-shop/src/main/java/com/atf/shop/validation/ShopEvidence.java
   - id: SHOP-REPORT-PARITY-RO
     status: VERIFIED
     evidenceSha256: 4ffa41f327b6fc01110e09151cca32336899ab347054ab8d3fd89605fd1211a7
@@ -715,6 +727,15 @@ testChanges:
 
 ```yaml
 testChanges:
+  - id: SHOP-QUALIFICATION-CATALOG-EN
+    status: VERIFIED
+    evidenceSha256: 61b2efd05a68faaa47302fb0935d8f3d2beb9c4200906f06ab8ce1de14379916
+    base: 7fd9e29d42c39222f0504e4f6f1dea2f7f138267
+    expires: 2027-01-03
+    reason: Admit the new verified Shop cohort while preserving the original evidence and its checks.
+    proof: 'mvn -o -pl atf-governance -Dtest=ProtectedTestChangesIT test'
+    paths:
+      - atf-governance/src/main/java/com/atf/governance/evidence/ReportCatalogRules.java
   - id: SHOP-QUALIFICATION-CATALOG-RO
     status: VERIFIED
     evidenceSha256: f98ff5e0893fd7b896e1b368eb429023e01f01dde2d6c7fee5ec98205fde35a4
@@ -730,6 +751,18 @@ testChanges:
 
 ```yaml
 testChanges:
+  - id: REPORT-ARTIFACT-PATH-EN
+    status: VERIFIED
+    evidenceSha256: 946962ad9edad8b0f586f8d8f89ef9087027bb7e8e28d77aa288b0c0f48fada2
+    base: c2ecfcb56c7630868d307c2f96cb28e959d24b96
+    expires: 2027-01-03
+    reason: Move the actual report output below the project artifacts root and verify the configured path.
+    proof: 'mvn -o -pl atf-governance -Dtest=ProtectedTestChangesIT test'
+    paths:
+      - .gitignore
+      - atf-reporting/src/test/java/com/atf/reporting/ReportAdapterTest.java
+      - config/atf.properties
+      - config/atf.yaml
   - id: REPORT-ARTIFACT-PATH-RO
     status: VERIFIED
     evidenceSha256: 2139a1364a3b38d35156d2e52cb84d7e26541f4ffb60e8f1dedd561f0bf3bdb7
@@ -748,6 +781,22 @@ testChanges:
 
 ```yaml
 testChanges:
+  - id: J8-CODE-QUALITY-EN
+    status: VERIFIED
+    evidenceSha256: 1d19ecc019e12f13f8d5582ab501c231845e69491aa5dbc9bcadb3256cfa2af8
+    base: 390e227c412f9826e92f5cfbc8c6265e92696394
+    expires: 2027-01-05
+    reason: Adopt the J0 quality profile, enroll native analyzer output and separate review data checks from citation verification.
+    proof: 'mvn -o -pl atf-governance -Dtest=ProtectedTestChangesIT test'
+    paths:
+      - .github/workflows/code-quality.yml
+      - atf-governance/contracts/test-change-paths.txt
+      - atf-governance/src/main/java/com/atf/governance/review/QualityReview.java
+      - config/quality/checkstyle.xml
+      - config/quality/pmd.xml
+      - pom.xml
+      - scripts/CodeQualityEvidence.java
+      - scripts/Run-CodeQuality.ps1
   - id: J8-CODE-QUALITY-RO
     status: VERIFIED
     evidenceSha256: 46913d18e4f4d774f730fc7b6ea63334de6017bca2cf0c7c9bf17f3b63593fdf
@@ -770,6 +819,18 @@ testChanges:
 
 ```yaml
 testChanges:
+  - id: J8-REPORT-CATALOG-EN
+    status: VERIFIED
+    evidenceSha256: 9c94dc6cb98deb5ec04b9b92533ba1341157e6fb7d41301fc6853ae5a2f7bc8a
+    base: ea46fe7aea3894c377e47a24f02e3817796af27f
+    expires: 2027-01-05
+    reason: Govern generated quality runs, bind the Reporting adoption receipt and read the complete library inventory for execution source verification.
+    proof: 'mvn -o -pl atf-governance -Dtest=ProtectedTestChangesIT test'
+    paths:
+      - atf-governance/src/main/java/com/atf/governance/evidence/ReportCatalogRules.java
+      - atf-governance/src/main/java/com/atf/governance/review/EvidenceFiles.java
+      - atf-governance/src/main/java/com/atf/governance/review/ExecutionInputs.java
+      - atf-governance/src/test/java/com/atf/governance/OwnershipRulesTest.java
   - id: J8-REPORT-CATALOG-RO
     status: VERIFIED
     evidenceSha256: fc6c483a297584ccd783ab47309da997c4d8971c74ab9a9a333f21302ecfa981
@@ -788,6 +849,15 @@ testChanges:
 
 ```yaml
 testChanges:
+  - id: J8-NETWORK-INSPECTOR-EN
+    status: VERIFIED
+    evidenceSha256: db21b93f6dc7c43a8583b21312fceda41f5f89705f16f48337422e5035b8dd96
+    base: cd1ee193882dd377a817eda4f4d197fe7fe102ba
+    expires: 2027-01-05
+    reason: Protect the report component probes for causal request indexing, absent traffic and API observations on a failed checkpoint.
+    proof: 'mvn -o -pl atf-governance -Dtest=ProtectedTestChangesIT test'
+    paths:
+      - atf-reporting/src/test/java/com/atf/reporting/BrowserApiReportTest.java
   - id: J8-NETWORK-INSPECTOR-RO
     status: VERIFIED
     evidenceSha256: a5abfce54f198ab9dc8a86fa3be1f1b2ce229b2743b4787da31ad6385cd5cadd
@@ -803,6 +873,35 @@ testChanges:
 
 ```yaml
 testChanges:
+  - id: REPORT-EVIDENCE-EN
+    status: VERIFIED
+    evidenceSha256: fb70861b1acb334ed818bf37ae94b79d0c2fc5eaec27005642e2494b3b113fee
+    base: 0a72cd4ecf2768e2f5b42113cf9fe89cd6d02926
+    expires: 2027-01-05
+    reason: Bind the two report routes to their original Extent, audit, Surefire selection and captured source.
+    proof: 'mvn -o -pl atf-governance -Dtest=ProtectedTestChangesIT test'
+    paths:
+      - .gitattributes
+      - .github/workflows/code-quality.yml
+      - .gitignore
+      - atf-core/src/test/java/com/atf/core/ConfigurationTest.java
+      - atf-governance/src/main/java/com/atf/governance/evidence/ReportCatalogRules.java
+      - atf-governance/src/main/java/com/atf/governance/review/BundleReview.java
+      - atf-governance/src/main/java/com/atf/governance/review/GovernanceReview.java
+      - atf-governance/src/main/java/com/atf/governance/review/receipts/ReportRunReview.java
+      - atf-governance/src/main/java/com/atf/governance/TechnologyRules.java
+      - atf-governance/src/test/java/com/atf/governance/OwnershipRulesTest.java
+      - atf-governance/src/test/java/com/atf/governance/ProjectGovernanceTest.java
+      - atf-governance/src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java
+      - atf-governance/src/test/java/com/atf/governance/review/ReviewCliTest.java
+      - atf-rag/src/test/java/com/atf/rag/SourceRetrievalTest.java
+      - atf-reporting/src/test/java/com/atf/reporting/BrowserApiReportTest.java
+      - atf-reporting/src/test/java/com/atf/reporting/ReportAdapterTest.java
+      - config/atf.properties
+      - config/atf.yaml
+      - pom.xml
+      - scripts/CodeQualityEvidence.java
+      - scripts/Run-CodeQuality.ps1
   - id: REPORT-EVIDENCE-RO
     status: VERIFIED
     evidenceSha256: 2677a726325d64c8ebb89861cfb77cad5076bcfb36b67c747f69fa035f0e1775
@@ -837,6 +936,33 @@ testChanges:
 
 ```yaml
 testChanges:
+  - id: REPORT-COMPARISON-EN
+    status: VERIFIED
+    evidenceSha256: 9d7f139c4ee8b9598067b85c08c1dd9a1c00247608aae11314d6b2f29fa60384
+    base: c7eea04ece659d095deee41be6d626584eb16336
+    expires: 2027-01-05
+    reason: Compare the same executed Shop flow across the reporting refactor and retain the original audit, native result and Extent from each source.
+    proof: 'mvn -o -pl atf-governance -Dtest=ProtectedTestChangesIT test'
+    paths:
+      - .gitattributes
+      - .github/workflows/code-quality.yml
+      - .gitignore
+      - atf-core/src/test/java/com/atf/core/ConfigurationTest.java
+      - atf-governance/src/main/java/com/atf/governance/evidence/PublishedShopCapture.java
+      - atf-governance/src/main/java/com/atf/governance/evidence/ReportCatalogRules.java
+      - atf-governance/src/main/java/com/atf/governance/review/GovernanceReview.java
+      - atf-governance/src/main/java/com/atf/governance/review/receipts/ReportRunReview.java
+      - atf-governance/src/main/java/com/atf/governance/TechnologyRules.java
+      - atf-governance/src/test/java/com/atf/governance/OwnershipRulesTest.java
+      - atf-governance/src/test/java/com/atf/governance/ProjectGovernanceTest.java
+      - atf-governance/src/test/java/com/atf/governance/publication/ArtifactReleaseTest.java
+      - atf-governance/src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java
+      - atf-rag/src/test/java/com/atf/rag/SourceRetrievalTest.java
+      - atf-reporting/src/test/java/com/atf/reporting/ReportAdapterTest.java
+      - config/atf.properties
+      - config/atf.yaml
+      - scripts/CodeQualityEvidence.java
+      - scripts/Run-CodeQuality.ps1
   - id: REPORT-COMPARISON-RO
     status: VERIFIED
     evidenceSha256: 7cd3ee6f5163434d1af1e12834788b5e29edcd33c6b7688adc0a5736015b90fa
@@ -870,6 +996,24 @@ testChanges:
 
 ```yaml
 testChanges:
+  - id: BROWSER-MAINTENANCE-EN
+    status: VERIFIED
+    evidenceSha256: d5afdd3b6d5833b564368462a9212a2ef0ae2e9608f1bf9357f96a3358c693cc
+    base: 2c767787d6e6767b2c1a55fac00f712aad6b1a02
+    expires: 2027-01-05
+    reason: Verify transactional browser capture and JUnit teardown, and move the native analyzer reader from scripts to its declared Maven owner.
+    allowDelete: true
+    proof: 'mvn -o -pl atf-governance -Dtest=ProtectedTestChangesIT test'
+    paths:
+      - .github/workflows/code-quality.yml
+      - atf-api/src/test/java/com/atf/api/PassiveTrafficTest.java
+      - atf-governance/src/main/java/com/atf/governance/quality/CodeQualityEvidence.java
+      - atf-junit/src/main/java/com/atf/junit/UiTestExtension.java
+      - atf-playwright/src/test/java/com/atf/playwright/NavigationTrafficTest.java
+      - atf-selenium/src/test/java/com/atf/selenium/SeleniumTrafficTest.java
+      - atf-shop/src/test/java/com/atf/shop/flow/ShopStageFixture.java
+      - scripts/CodeQualityEvidence.java
+      - scripts/Run-CodeQuality.ps1
   - id: BROWSER-MAINTENANCE-RO
     status: VERIFIED
     evidenceSha256: fe4e7f546f0fd2cf93f46709c08c8ab14d4f1cf74038ea82b389609950548cce
@@ -894,6 +1038,17 @@ testChanges:
 
 ```yaml
 testChanges:
+  - id: J8-SHOP-PARITY-EN
+    status: VERIFIED
+    evidenceSha256: 7d988792e55330d18e8a463958bf52f4988baa82c761cab2e4c5a2d58a1c3c31
+    base: 4dd9040160de75e27a8e568141ee6dc4faaaa2c8
+    expires: 2027-01-08
+    reason: Apply the approved Shop contract repair and run the existing native gate for its exact protected paths.
+    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT test'
+    paths:
+      - atf-governance/contracts/shop/shop-acceptance.json
+      - atf-shop-contracts/src/main/java/com/atf/shop/contracts/ShopApiRules.java
+      - atf-shop/src/main/java/com/atf/shop/config/ShopSettings.java
   - id: J8-SHOP-PARITY-RO
     status: VERIFIED
     evidenceSha256: 5dc24ab50595457cb1b775c950727fb0a1589c60d55881a2d8beeb48b0e91bb1
@@ -911,6 +1066,18 @@ testChanges:
 
 ```yaml
 testChanges:
+  - id: J8-SHOP-COMPONENTS-EN
+    status: VERIFIED
+    evidenceSha256: 6348f335dc571cf818b8dbdf3c09e9542eab0faec6d48a84131b6a81c012999f
+    base: 373358c44ef58dde4bfeeb00e1b1bbdc375082d4
+    expires: 2027-01-08
+    reason: Apply the requested Shop change and verify its exact protected paths with the native selection.
+    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT test'
+    paths:
+      - atf-shop/src/main/java/com/atf/shop/flow/CatalogStage.java
+      - atf-shop/src/main/java/com/atf/shop/pages/ProductPage.java
+      - atf-shop/src/test/java/com/atf/shop/flow/ProductNameTest.java
+      - atf-shop/src/test/java/com/atf/shop/flow/ShopStageFixture.java
   - id: J8-SHOP-COMPONENTS-RO
     status: VERIFIED
     evidenceSha256: 2807ba00430611c6fb9085ec51c2417f6649114bc5f48e9f69ba9b53abcc5e2b
@@ -929,6 +1096,15 @@ testChanges:
 
 ```yaml
 testChanges:
+  - id: J8-SHOP-LOCAL-API-EN
+    status: VERIFIED
+    evidenceSha256: 0e374e171e9c57fc1a7b88f0b8887b1aaefd025413a15bf51158725829e5af9f
+    base: 117f7a4544883c5f75d1ee00c7d269e6ea5112b4
+    expires: 2027-01-08
+    reason: Apply the requested Shop change and verify its exact protected paths with the native selection.
+    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT test'
+    paths:
+      - atf-shop/src/main/java/com/atf/shop/config/ShopSettings.java
   - id: J8-SHOP-LOCAL-API-RO
     status: VERIFIED
     evidenceSha256: 933399918f0ba0416b830075da9f08d74e97b1d2a11e6f4109b0395cad1b1521
