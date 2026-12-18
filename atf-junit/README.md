@@ -60,7 +60,9 @@ The Jupiter root store closes that session after every class has completed; each
 
 Configuration stays immutable throughout the selection.
 
-The adjacent lifecycle.json records monotonic acquisition, preparation, release and report publication costs. Keep this diagnostic outside the published HTML catalog.
+`lifecycle.json` records monotonic acquisition, preparation, release and report publication costs. Its `releasePhases` list records the name, time and outcome of each attempted step.
+
+A deferred release has an empty list in the original receipt. Historical receipts keep their aggregate time and original schema. [Component evidence](../artifacts/README.md#browser-release-component)
 
 A failed operation retains its native cause; a timing measurement never turns it into success.
 

@@ -14,7 +14,8 @@ flowchart LR
 <summary><strong>Legend — ownership and proof</strong></summary>
 
 - WebDriver uses the first CSS match. The wait checks visibility and enablement. Filling also requires an editable input.
-- The adapter owns the driver and releases the session. The UI action timeout is separate from the driver transport.
+- The adapter owns the driver and the temporary browser profile. During release it measures `webdriver-quit` for the session and service, then `profile-cleanup` for the profile. [Component evidence](../artifacts/README.md#browser-release-component)
+- The UI action timeout is separate from the driver transport.
 - After the action, the scenario waits for application state and makes the comparison.
 
 </details>

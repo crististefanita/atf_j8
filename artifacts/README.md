@@ -22,3 +22,11 @@ One ToolShop instance, one product and a fresh account per engine. The manifest 
 ## Pliers and browser shutdown
 
 [Run manifest](https://github.com/crististefanita/atf_j8/blob/12adb22a9dd39a7f4d2fa9469b445508d0fd2ebe/manifest.json) · [Playwright driver traces](https://github.com/crististefanita/atf_j8/blob/12adb22a9dd39a7f4d2fa9469b445508d0fd2ebe/playwright-close.json)
+
+<a id="browser-release-component"></a>
+
+## Browser release at component level
+
+Local browsers measure each release phase. The forced-close probe holds graceful shutdown open in the bundled Playwright driver, then checks process exit and profile removal. The manifest connects the native verdicts and JUnit lifecycle samples to the producing source.
+
+[Component manifest](https://github.com/crististefanita/atf_j8/blob/90f22038902ff8b748e8780cc47f232ada7ae884/manifest.json) · [Phase measurements](https://github.com/crististefanita/atf_j8/blob/90f22038902ff8b748e8780cc47f232ada7ae884/observations.json) · [Native forced-close result](https://github.com/crististefanita/atf_j8/blob/90f22038902ff8b748e8780cc47f232ada7ae884/TEST-com.atf.playwright.PlaywrightShutdownBrowserComponentIT.xml)

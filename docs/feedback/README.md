@@ -26,3 +26,26 @@ Route reusable checks through the [library contract](../governance/ATF_Governanc
 F-090 closed. The contract accepts a nonblank JSON string order ID and rejects numeric and Boolean values. [Shared fixture](../../atf-governance/contracts/shop/shop-acceptance.json)
 
 F-092 closed. The component probe separates the visible ECO badge from the product identity. [JUnit probe](../../atf-shop/src/test/java/com/atf/shop/flow/ProductNameTest.java)
+
+## J8-RELEASE-PHASES-EN
+
+```yaml
+testChanges:
+  - id: J8-RELEASE-PHASES-EN
+    status: ACTIVE
+    base: 213b6eb125e93345865198e9fbcf9ef8299b8ab1
+    expires: 2027-01-08
+    reason: Verify release phase measurements and forced Playwright shutdown with component probes.
+    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT test'
+    paths:
+      - atf-governance/src/main/java/com/atf/governance/review/BundleReview.java
+      - atf-governance/src/main/java/com/atf/governance/review/selection/SelectionEvidenceRules.java
+      - atf-governance/src/test/java/com/atf/governance/review/SelectionEvidenceRulesTest.java
+      - atf-junit/src/main/java/com/atf/junit/UiTestExtension.java
+      - atf-junit/src/test/java/com/atf/junit/JUnitAdapterTest.java
+      - atf-junit/src/test/java/com/atf/junit/LifecycleFixtures.java
+      - atf-playwright/src/test/java/com/atf/playwright/PlaywrightBrowserComponentIT.java
+      - atf-playwright/src/test/java/com/atf/playwright/PlaywrightShutdownBrowserComponentIT.java
+      - atf-playwright/src/test/resources/playwright/forced-close.cjs
+      - atf-selenium/src/test/java/com/atf/selenium/SeleniumReleaseBrowserComponentIT.java
+```
