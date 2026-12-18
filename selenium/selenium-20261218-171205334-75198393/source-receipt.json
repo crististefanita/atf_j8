@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "sourceRevision": "21d2fbdce96627442c10dc6f7e0b23040cdc247a",
+  "engine": "selenium",
+  "runId": "selenium-20261218-171205334-75198393",
+  "executionId": "f8d44d70177244f399d78e06e185b554",
+  "currentSource": "PASSED",
+  "buildInputsSha256": "49cf55e90ed35082f35826507715e6d1605078db2b4162e3e791952b3c21b235",
+  "runtimeInputsSha256": "baaef4e62b24b3c039365af10072bbb87d9265e43c5bac27670961b40ca491bc",
+  "originals": {
+    "audit.json": "18f106206621c18a1c8cbe14f1a99d31d99944620c44ff167feb5acc3071e5b7",
+    "extent-report.html": "706396b98c1b912aa98e7cd30a8a199b3567b73adaee62b24eee870b8b2cd5a6",
+    "lifecycle.json": "1e4b7542707335ebb999f2b3e6a9e009cabd91d58ff291fa99042b71a6754a10",
+    "TEST-com.atf.shop.ui.CatalogUiIT.xml": "03421b54e7878b6c56d68e3ecb3831f63369b15923ec3ab59c0d77d3b73aeaf4",
+    "TEST-com.atf.shop.ui.ShopAuthenticatedUiIT.xml": "1d0a2bfd291702e426b4186e1e529c5cdf198ef23fb91f8f91fdea6f93f033f5",
+    "TEST-com.atf.shop.ui.ShopNewAccountUiIT.xml": "5b044e7eafa19b6bc1ab0df42bfc23cbf83c999ef5c86e51815008132d6d1028",
+    "TEST-com.atf.shop.ui.ShopPurchaseUiIT.xml": "ab58128b404791118aa37642a9a825ca82ebac218441ba1fcd7682d8433f12b8",
+    "TEST-com.atf.shop.ui.ShopSingleFlowUiIT.xml": "d027da8807412dbcb574a790189ba52fd551afdf3fc6717a1759eb33cfee1e7f",
+    "TEST-com.atf.shop.ui.ShopUiOnlyPurchaseUiIT.xml": "02d65c932b0712612ef41e1235608285bd43c04c7d2981b512966ef99c2e5d24"
+  }
+}

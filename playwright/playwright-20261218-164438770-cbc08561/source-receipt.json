@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "sourceRevision": "21d2fbdce96627442c10dc6f7e0b23040cdc247a",
+  "engine": "playwright",
+  "runId": "playwright-20261218-164438770-cbc08561",
+  "executionId": "6e729d51320941e7b210c43e5fd6b187",
+  "currentSource": "PASSED",
+  "buildInputsSha256": "49cf55e90ed35082f35826507715e6d1605078db2b4162e3e791952b3c21b235",
+  "runtimeInputsSha256": "baaef4e62b24b3c039365af10072bbb87d9265e43c5bac27670961b40ca491bc",
+  "originals": {
+    "audit.json": "f6221291fe06fba781e2622525041aa45b14f6eeffc17a874e6a945705619051",
+    "extent-report.html": "06eb368a094e4187385291dd702c6806cbd8a465570988650ad7df5cca7db46a",
+    "lifecycle.json": "0b57e21a841075999710b575399fb90d7f3bb7be9d7453fc7f800a9559167831",
+    "TEST-com.atf.shop.ui.CatalogUiIT.xml": "bd2061c3e689d06f444ea2248615a0978d8cb900ca55db9e98f9747321895d2e",
+    "TEST-com.atf.shop.ui.ShopAuthenticatedUiIT.xml": "6402cb50885aa4838be9a4c78a2d9b6f35e4f4b52bab543b48ca9b768b7a620b",
+    "TEST-com.atf.shop.ui.ShopNewAccountUiIT.xml": "bc7f386ced9edbb00953b6541cb7e8a3836d91f93fef2daa128e1b0800e933a0",
+    "TEST-com.atf.shop.ui.ShopPurchaseUiIT.xml": "571c03d7a04d48930956678377a6b2040600715bf31b21c794e87b9034da4e01",
+    "TEST-com.atf.shop.ui.ShopSingleFlowUiIT.xml": "52773aff9cfc6d09fdd8e97282857986f8fdbad73da9df40d45d44a9d5b87321",
+    "TEST-com.atf.shop.ui.ShopUiOnlyPurchaseUiIT.xml": "8aaa1fc786f873e7561a04074072ecd9fce6e2d31167713853e38720856770bb"
+  }
+}

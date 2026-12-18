@@ -1,0 +1,17 @@
+{
+  "sourceRevision": "21d2fbdce96627442c10dc6f7e0b23040cdc247a",
+  "engine": "selenium",
+  "application": "http://127.0.0.1:4200",
+  "api": "https://localhost:8446",
+  "browserVersion": "159.0.8154.112",
+  "product": "Pliers",
+  "productId": "01MA4YXNX4WCSTNVDCNH748FB3",
+  "unitPrice": 12.01,
+  "quantity": 2,
+  "accountIdentitySha256": "23ba140a6b1d6e9defa38f2f8df4398745e631a6084971fe574b980cbaa63f9b",
+  "runId": "selenium-20261218-171205334-75198393",
+  "independentPurchaseObservations": 5,
+  "verification": {
+    "currentSource": "PASSED"
+  }
+}
