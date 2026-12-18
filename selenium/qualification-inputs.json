@@ -1,0 +1,12 @@
+{
+  "sourceRevision": "b739ca11e090d63a7e9566927611eca25f738dcf",
+  "engine": "selenium",
+  "runId": "selenium-20261218-144810313-125813d5",
+  "application": "https://practicesoftwaretesting.com",
+  "product": "Pliers",
+  "productId": "01MA4Q8A62DGC2FSE3TWD8QR9K",
+  "unitPrice": 12.01,
+  "quantity": 2,
+  "independentPurchaseObservations": 5,
+  "accountIdentitySha256": "a75c79656eafb57fc26a72574946632edcd286e4dd65193f20c662ccade596e2"
+}

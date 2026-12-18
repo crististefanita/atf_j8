@@ -1,0 +1,3 @@
+Exception in thread "main" java.lang.IllegalStateException: Native document belongs to another Extent run: TEST-com.atf.shop.ui.CatalogUiIT.xml
+	at com.atf.governance.review.VerifyShopSource.require(VerifyShopSource.java:98)
+	at com.atf.governance.review.VerifyShopSource.main(VerifyShopSource.java:52)

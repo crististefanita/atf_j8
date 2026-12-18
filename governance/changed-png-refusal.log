@@ -1,0 +1,2 @@
+REPORT-PNG: Repair hint: match checkpoint screenshots in authored order, without borrowing another capture. Case: CatalogUiIT / Catalog navigation preserves the selected product.
+Findings: 1

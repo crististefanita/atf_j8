@@ -1,0 +1,12 @@
+{
+  "sourceRevision": "b739ca11e090d63a7e9566927611eca25f738dcf",
+  "engine": "playwright",
+  "runId": "playwright-20261218-150547926-a998499c",
+  "application": "https://practicesoftwaretesting.com",
+  "product": "Pliers",
+  "productId": "01MA4TP5KK59N26HD7TN5NRMT6",
+  "unitPrice": 12.01,
+  "quantity": 2,
+  "independentPurchaseObservations": 5,
+  "accountIdentitySha256": "86741dfba6dc4652c754a56b8d611422eb50a2b9adf1081fd8cea01f97f6a0d2"
+}

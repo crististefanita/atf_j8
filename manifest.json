@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "repo": "atf_j8",
+  "sourceRevision": "b739ca11e090d63a7e9566927611eca25f738dcf",
+  "engines": [
+    {
+      "engine": "playwright",
+      "runId": "playwright-20261218-150547926-a998499c",
+      "passed": 6,
+      "caseMethods": [
+        "com.atf.shop.ui.CatalogUiIT#selectedProductKeepsItsIdentityOnTheDetailPage",
+        "com.atf.shop.ui.ShopAuthenticatedUiIT#existingAccountCanCompletePurchase",
+        "com.atf.shop.ui.ShopNewAccountUiIT#newAccountCanCompletePurchase",
+        "com.atf.shop.ui.ShopPurchaseUiIT#configuredGuestCanCompletePurchase",
+        "com.atf.shop.ui.ShopSingleFlowUiIT#configuredGuestCompletesOneUiOnlyFlow",
+        "com.atf.shop.ui.ShopUiOnlyPurchaseUiIT#configuredGuestCanCompletePurchaseWithUiEvidenceOnly"
+      ],
+      "currentSource": "PASSED",
+      "accountIdentitySha256": "86741dfba6dc4652c754a56b8d611422eb50a2b9adf1081fd8cea01f97f6a0d2",
+      "files": {
+        "playwright/playwright-20261218-150547926-a998499c/TEST-com.atf.shop.ui.CatalogUiIT.xml": "05a3cb0282dc262c2f45c4d5101009afea47e0312d37196cd351233f20ccea23",
+        "playwright/playwright-20261218-150547926-a998499c/TEST-com.atf.shop.ui.ShopAuthenticatedUiIT.xml": "a6e1dd9b916a273b49f0265b60697dd8a8d6bfbcf7467e3bdca2167c9060ebf5",
+        "playwright/playwright-20261218-150547926-a998499c/TEST-com.atf.shop.ui.ShopNewAccountUiIT.xml": "12622411ded304cbbc54635c613ef1c3ac4cdeec82589598909053702fb17e21",
+        "playwright/playwright-20261218-150547926-a998499c/TEST-com.atf.shop.ui.ShopPurchaseUiIT.xml": "c7c1ccb45590d77b17584bd6dae060035a091825301070f6721691470683997b",
+        "playwright/playwright-20261218-150547926-a998499c/TEST-com.atf.shop.ui.ShopSingleFlowUiIT.xml": "9e2f83b2d11e3d5c9f2e14bae6c1771771cdd10f27f74e2b60c469c1759305e3",
+        "playwright/playwright-20261218-150547926-a998499c/TEST-com.atf.shop.ui.ShopUiOnlyPurchaseUiIT.xml": "c30f414fe210873c1086af150e50e21eedadad57210f77922d761c6e11d75499",
+        "playwright/playwright-20261218-150547926-a998499c/audit.json": "22cf7cdbc70c323d1cab244403944ee2e009e04fa35191b1556b35708247fd1a",
+        "playwright/playwright-20261218-150547926-a998499c/extent-report.html": "525be5689936a133c1ad5d183425edbf9e0e8f4cdcf729428d2a8f6adc850f83",
+        "playwright/playwright-20261218-150547926-a998499c/lifecycle.json": "3b7a64ab4ae2db99773b38d5bb20daf86a4d0902f1cf312720a04620f36cd9f6",
+        "playwright/playwright-20261218-150547926-a998499c/source-receipt.json": "af927b5006b3bb3d196a95a394d0a1bb347fc058fced001893e059f3e0209c4a",
+        "playwright/qualification-inputs.json": "4944cc87dc99ec0f6a057e64c33d2f26efa116621220c8809c5d2ef6fac4465b"
+      }
+    },
+    {
+      "engine": "selenium",
+      "runId": "selenium-20261218-144810313-125813d5",
+      "passed": 6,
+      "caseMethods": [
+        "com.atf.shop.ui.CatalogUiIT#selectedProductKeepsItsIdentityOnTheDetailPage",
+        "com.atf.shop.ui.ShopAuthenticatedUiIT#existingAccountCanCompletePurchase",
+        "com.atf.shop.ui.ShopNewAccountUiIT#newAccountCanCompletePurchase",
+        "com.atf.shop.ui.ShopPurchaseUiIT#configuredGuestCanCompletePurchase",
+        "com.atf.shop.ui.ShopSingleFlowUiIT#configuredGuestCompletesOneUiOnlyFlow",
+        "com.atf.shop.ui.ShopUiOnlyPurchaseUiIT#configuredGuestCanCompletePurchaseWithUiEvidenceOnly"
+      ],
+      "currentSource": "PASSED",
+      "accountIdentitySha256": "a75c79656eafb57fc26a72574946632edcd286e4dd65193f20c662ccade596e2",
+      "files": {
+        "selenium/selenium-20261218-144810313-125813d5/TEST-com.atf.shop.ui.CatalogUiIT.xml": "71b9f783baf8bdbf0ddf8c85370f858ad5f7805c24c8806c49b2d81fe01b5d62",
+        "selenium/selenium-20261218-144810313-125813d5/TEST-com.atf.shop.ui.ShopAuthenticatedUiIT.xml": "9ade510f5c02869492b192c7df217e29464b7dde4bdfc87ebfda32ef6e94f9d1",
+        "selenium/selenium-20261218-144810313-125813d5/TEST-com.atf.shop.ui.ShopNewAccountUiIT.xml": "3c46b8816b6efb87f5032903a5ca2fc3636ec1d32292ba8cf9c76e8d0301b8e1",
+        "selenium/selenium-20261218-144810313-125813d5/TEST-com.atf.shop.ui.ShopPurchaseUiIT.xml": "ba3bf5028bb0613ae7c12fcbe27e7362acd72ccc9a27214479bfb7e7606aefcf",
+        "selenium/selenium-20261218-144810313-125813d5/TEST-com.atf.shop.ui.ShopSingleFlowUiIT.xml": "b84ba3b8f967f927c172116add6c7c3116737b0c8ad7cead5f54ab749ea840f5",
+        "selenium/selenium-20261218-144810313-125813d5/TEST-com.atf.shop.ui.ShopUiOnlyPurchaseUiIT.xml": "fa955a3e78865b78d4f1187645bbec754a9e650e16b3700004a2f210d16a2b7c",
+        "selenium/selenium-20261218-144810313-125813d5/audit.json": "d6f35f820febc40dbf53fe98336f27db56737e696eeb0c78d8b1c112e3f255ae",
+        "selenium/selenium-20261218-144810313-125813d5/extent-report.html": "77b2c9da6387420e607104dcf9b3953a8206ee2b934bf9c5d131d3ae8581e084",
+        "selenium/selenium-20261218-144810313-125813d5/lifecycle.json": "86371c21aaa1bc7590a9124fe59bcfbba16934902326101f20a2f4a102b9a25e",
+        "selenium/selenium-20261218-144810313-125813d5/source-receipt.json": "81ea328be5bed28ca03d38c9bdb8612cd2e8f87143a02b61736ae454072d85fa",
+        "selenium/qualification-inputs.json": "18a9b130ce24b7a310863a98bfc41280aa5258cfc7c12b3c726cafec8cff8011"
+      }
+    }
+  ],
+  "provenance": {
+    "governance/compare-current-source.json": "a31244a22245356ec71e58e1510e93e8244a40969b67c03c5fcb452d2a27bfd3",
+    "governance/foreign-xml-refusal.log": "adfd4c6a65e00150f5977d1941144b12883aedfdaba6bc2e667dc223ef7cd099",
+    "governance/missing-comparison-refusal.log": "c470eac8ca57a2506f09d20b75420bde932407efda0c0d0eda1d45f5771c9457",
+    "governance/changed-png-refusal.log": "3e822cd6d89dab7e21b4ee74af28727f7d0a91843368840bea3eae1cfb65c7c6",
+    "governance/playwright/source-before-build.json": "38befa191d6b7792c0b1fb70ad12b15c6684ceb6a93e4afd3bc7d86b0cf054d7",
+    "governance/playwright/source-after-build.json": "38befa191d6b7792c0b1fb70ad12b15c6684ceb6a93e4afd3bc7d86b0cf054d7",
+    "governance/playwright/playwright-source-after-run.json": "14d136f7238a31a106aac451688330ae39af61c58537ce456a1953d63545069a",
+    "governance/selenium/source-before-build.json": "14d136f7238a31a106aac451688330ae39af61c58537ce456a1953d63545069a",
+    "governance/selenium/source-after-build.json": "14d136f7238a31a106aac451688330ae39af61c58537ce456a1953d63545069a",
+    "governance/selenium/selenium-source-after-run.json": "38befa191d6b7792c0b1fb70ad12b15c6684ceb6a93e4afd3bc7d86b0cf054d7"
+  }
+}
