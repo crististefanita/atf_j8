@@ -37,6 +37,7 @@ testChanges:
     paths:
       - atf-governance/contracts/shop/shop-acceptance.json
       - atf-shop-contracts/src/main/java/com/atf/shop/contracts/ShopApiRules.java
+      - atf-shop/src/main/java/com/atf/shop/config/ShopSettings.java
 ```
 
 </details>

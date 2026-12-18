@@ -50,6 +50,8 @@ mvn -B -ntp -DskipTests install
 mvn -B -ntp -f atf-shop/pom.xml org.codehaus.mojo:exec-maven-plugin:3.5.0:java '-Dexec.mainClass=com.atf.shop.service.ShopFixtureBootstrap'
 ```
 
+Set `ATF_SHOP_PRODUCT_NAME` to the exact name of an in-stock purchase product before qualification. Keep that product and quantity for both engines and record the selected identity with the original results.
+
 The application settings are [project-relative](../config/practice-shop.properties). The generated account belongs in config/practice-shop-account.local.properties and stays outside version control.
 
 </details>
