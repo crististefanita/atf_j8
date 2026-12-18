@@ -26,20 +26,3 @@ Route reusable checks through the [library contract](../governance/ATF_Governanc
 F-090 closed. The contract accepts a nonblank JSON string order ID and rejects numeric and Boolean values. [Shared fixture](../../atf-governance/contracts/shop/shop-acceptance.json)
 
 F-092 closed. The component probe separates the visible ECO badge from the product identity. [JUnit probe](../../atf-shop/src/test/java/com/atf/shop/flow/ProductNameTest.java)
-
-## J8-SHOP-COMPONENTS-EN
-
-```yaml
-testChanges:
-  - id: J8-SHOP-COMPONENTS-EN
-    status: ACTIVE
-    base: 373358c44ef58dde4bfeeb00e1b1bbdc375082d4
-    expires: 2027-01-08
-    reason: Apply the requested Shop change and verify its exact protected paths with the native selection.
-    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT test'
-    paths:
-      - atf-shop/src/main/java/com/atf/shop/flow/CatalogStage.java
-      - atf-shop/src/main/java/com/atf/shop/pages/ProductPage.java
-      - atf-shop/src/test/java/com/atf/shop/flow/ProductNameTest.java
-      - atf-shop/src/test/java/com/atf/shop/flow/ShopStageFixture.java
-```
