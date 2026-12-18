@@ -925,3 +925,18 @@ testChanges:
       - atf-shop/src/test/java/com/atf/shop/flow/ProductNameTest.java
       - atf-shop/src/test/java/com/atf/shop/flow/ShopStageFixture.java
 ```
+
+## J8-SHOP-LOCAL-API-EN
+
+```yaml
+testChanges:
+  - id: J8-SHOP-LOCAL-API-EN
+    status: VERIFIED
+    evidenceSha256: 0e374e171e9c57fc1a7b88f0b8887b1aaefd025413a15bf51158725829e5af9f
+    base: 117f7a4544883c5f75d1ee00c7d269e6ea5112b4
+    expires: 2027-01-08
+    reason: Apply the requested Shop change and verify its exact protected paths with the native selection.
+    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT test'
+    paths:
+      - atf-shop/src/main/java/com/atf/shop/config/ShopSettings.java
+```
