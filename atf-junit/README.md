@@ -60,7 +60,9 @@ Depozitul rădăcină Jupiter închide sesiunea după încheierea tuturor clasel
 
 Configurația rămâne imuabilă pe durata selecției.
 
-Fișierul lifecycle.json alăturat înregistrează costurile monotone ale achiziției, pregătirii, eliberării și publicării raportului. Păstrează diagnosticul în afara catalogului HTML publicat.
+`lifecycle.json` consemnează durate monotone pentru achiziție, pregătire, eliberare și publicarea raportului. Lista `releasePhases` păstrează numele, durata și rezultatul fiecărui pas încercat.
+
+O eliberare amânată are lista goală în fișa originală. Fișele istorice păstrează durata totală și schema originală. [Dovezi de componentă](../artifacts/README.md#browser-release-component)
 
 O operație eșuată își păstrează cauza nativă; o măsurătoare nu o transformă în succes.
 

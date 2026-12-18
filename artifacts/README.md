@@ -22,3 +22,11 @@ Aceeași instanță ToolShop, același produs și câte un cont proaspăt pe mot
 ## Pliers și închiderea browserului
 
 [Manifestul rulărilor](https://github.com/crististefanita/atf_j8/blob/12adb22a9dd39a7f4d2fa9469b445508d0fd2ebe/manifest.json) · [Urmele driverului Playwright](https://github.com/crististefanita/atf_j8/blob/12adb22a9dd39a7f4d2fa9469b445508d0fd2ebe/playwright-close.json)
+
+<a id="browser-release-component"></a>
+
+## Eliberarea browserului la nivel de componentă
+
+Probele cu browsere locale măsoară fiecare fază de eliberare. Proba de oprire forțată blochează închiderea normală în driverul Playwright livrat, apoi verifică ieșirea procesului și ștergerea profilului. Manifestul leagă verdictele native și fișele JUnit de sursa rulării.
+
+[Manifestul probelor](https://github.com/crististefanita/atf_j8/blob/90f22038902ff8b748e8780cc47f232ada7ae884/manifest.json) · [Timpii pe faze](https://github.com/crististefanita/atf_j8/blob/90f22038902ff8b748e8780cc47f232ada7ae884/observations.json) · [Rezultatul nativ al opririi forțate](https://github.com/crististefanita/atf_j8/blob/90f22038902ff8b748e8780cc47f232ada7ae884/TEST-com.atf.playwright.PlaywrightShutdownBrowserComponentIT.xml)

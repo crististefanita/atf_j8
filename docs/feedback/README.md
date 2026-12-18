@@ -26,3 +26,26 @@ Trimite verificările reutilizabile prin [contractul bibliotecii](../governance/
 F-090 închis. Contractul acceptă un ID de comandă JSON textual nevid și respinge valori numerice sau booleene. [Fixture-ul comun](../../atf-governance/contracts/shop/shop-acceptance.json)
 
 F-092 închis. Proba de componentă separă eticheta ECO vizibilă de identitatea produsului. [Proba JUnit](../../atf-shop/src/test/java/com/atf/shop/flow/ProductNameTest.java)
+
+## J8-RELEASE-PHASES-RO
+
+```yaml
+testChanges:
+  - id: J8-RELEASE-PHASES-RO
+    status: ACTIVE
+    base: 6f9fad95fe4e6328e1a731ec341abdf508327202
+    expires: 2027-01-08
+    reason: Verifică măsurarea fazelor de eliberare și oprirea forțată Playwright cu probe de componentă.
+    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT test'
+    paths:
+      - atf-governance/src/main/java/com/atf/governance/review/BundleReview.java
+      - atf-governance/src/main/java/com/atf/governance/review/selection/SelectionEvidenceRules.java
+      - atf-governance/src/test/java/com/atf/governance/review/SelectionEvidenceRulesTest.java
+      - atf-junit/src/main/java/com/atf/junit/UiTestExtension.java
+      - atf-junit/src/test/java/com/atf/junit/JUnitAdapterTest.java
+      - atf-junit/src/test/java/com/atf/junit/LifecycleFixtures.java
+      - atf-playwright/src/test/java/com/atf/playwright/PlaywrightBrowserComponentIT.java
+      - atf-playwright/src/test/java/com/atf/playwright/PlaywrightShutdownBrowserComponentIT.java
+      - atf-playwright/src/test/resources/playwright/forced-close.cjs
+      - atf-selenium/src/test/java/com/atf/selenium/SeleniumReleaseBrowserComponentIT.java
+```

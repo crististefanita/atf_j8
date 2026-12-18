@@ -14,7 +14,8 @@ flowchart LR
 <summary><strong>Legendă — responsabilitate și dovezi</strong></summary>
 
 - WebDriver folosește prima potrivire CSS. Așteptarea verifică vizibilitatea și starea activă. Completarea cere și un câmp editabil.
-- Adaptorul deține driverul și eliberează sesiunea. Limita acțiunii UI este separată de transportul driverului.
+- Adaptorul deține driverul și profilul temporar al browserului. La eliberare măsoară `webdriver-quit` pentru sesiune și serviciu, apoi `profile-cleanup` pentru profil. [Dovezi de componentă](../artifacts/README.md#browser-release-component)
+- Limita acțiunii UI este separată de transportul driverului.
 - După acțiune, scenariul așteaptă starea aplicației și face comparația.
 
 </details>
