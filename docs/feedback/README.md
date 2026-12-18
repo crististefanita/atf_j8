@@ -22,3 +22,21 @@ Trimite verificările reutilizabile prin [contractul bibliotecii](../governance/
 - **F-078.** Păstrează XML-ul original al fiecărui caz, auditul cu amprenta HTML și raportul Extent. Folosește aceeași probă pentru refuz și remediere.
 
 </details>
+
+<details>
+<summary><strong>Aprobarea alinierii contractului Shop</strong></summary>
+
+```yaml
+testChanges:
+  - id: J8-SHOP-PARITY-RO
+    status: ACTIVE
+    base: a9ae8e566f0da57965f9d6a360c2f04da1737f54
+    expires: 2027-01-08
+    reason: Aplică remedierea aprobată a contractului Shop și verifică prin poarta nativă căile protejate declarate.
+    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT test'
+    paths:
+      - atf-governance/contracts/shop/shop-acceptance.json
+      - atf-shop-contracts/src/main/java/com/atf/shop/contracts/ShopApiRules.java
+```
+
+</details>

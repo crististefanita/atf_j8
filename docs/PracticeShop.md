@@ -25,7 +25,7 @@ Prețul capturat înainte de checkout determină independent totalurile prin Big
 | Căutare → produs | Numele configurat, apartenență la rezultate, rută și id API | Răspuns de căutare sau detaliu străin |
 | Produs → coș | Id produs, cantitate, preț unitar, total de linie și general | Produs sau cantitate greșită în cerere |
 | Plată → comandă | O verificare de plată reușită, o singură confirmare | Fără repetarea automată a mutațiilor |
-| UI → factură API | Exact o factură completă; coș, id, factură și total numeric API | Factură absentă, ambiguă sau valori neconcordante |
+| UI → factură API | Coș activ, ID de comandă textual și nevid, o factură corelată și total numeric exact | ID boolean sau numeric, factură ambiguă ori total neconcordant |
 
 Se capturează doar traficul originii API configurate. Delimitările urmăresc începutul cererii, astfel încât un răspuns vechi întârziat nu satisface o operație nouă.
 
