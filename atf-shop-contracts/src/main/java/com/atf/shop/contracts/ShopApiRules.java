@@ -89,7 +89,8 @@ public final class ShopApiRules {
     public static NetworkValidation order(NetworkExchange exchange, String confirmation, OrderExpectation expected, String cartId) {
         var rows = response(exchange, 0);
         var body = JsonEvidence.read(exchange.responseJson());
-        rows.add(Comparison.nonBlank("API order id", body.path("id").asText("")));
+        var orderId = body.path("id");
+        rows.add(Comparison.nonBlank("API order id", orderId.isTextual() ? orderId.textValue() : ""));
         rows.add(Comparison.nonBlank("API invoice number", body.path("invoice_number").asText()));
         rows.add(Comparison.text("UI/API invoice correlation", body.path("invoice_number").asText(), OrderExpectation.invoice(confirmation)));
         var total = body.path("total");

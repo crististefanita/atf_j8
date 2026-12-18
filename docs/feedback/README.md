@@ -22,3 +22,21 @@ Route reusable checks through the [library contract](../governance/ATF_Governanc
 - **F-078.** Keep each original case XML, the audit with the HTML digest and the Extent report. Use the same evidence for the refusal and the repair.
 
 </details>
+
+<details>
+<summary><strong>Shop contract parity approval</strong></summary>
+
+```yaml
+testChanges:
+  - id: J8-SHOP-PARITY-EN
+    status: ACTIVE
+    base: 4dd9040160de75e27a8e568141ee6dc4faaaa2c8
+    expires: 2027-01-08
+    reason: Apply the approved Shop contract repair and run the existing native gate for its exact protected paths.
+    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT test'
+    paths:
+      - atf-governance/contracts/shop/shop-acceptance.json
+      - atf-shop-contracts/src/main/java/com/atf/shop/contracts/ShopApiRules.java
+```
+
+</details>

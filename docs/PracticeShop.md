@@ -25,7 +25,7 @@ Price captured before checkout independently determines expected cart and order 
 | Search → product | Configured name, result membership, selected route and API id | Unrelated search or detail response |
 | Product → cart | Product id, quantity, unit price, line and grand total | Wrong request product or quantity |
 | Payment → order | One successful payment check, one confirmation mutation | No automatic mutation retry |
-| UI → API invoice | Exactly one complete invoice; API cart, id, invoice and numeric total | Missing, ambiguous or mismatched invoice and total |
+| UI → API invoice | Active cart, nonblank text order ID, one matching invoice and exact numeric total | Boolean or numeric order ID, ambiguous invoice or mismatched total |
 
 Only traffic from the configured API origin is captured. Sequence fences refer to request start, so an older delayed response cannot satisfy a new operation.
 
