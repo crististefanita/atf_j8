@@ -67,3 +67,5 @@ Testele nu recreează contul în tăcere și nu repetă mutațiile.
 Dacă înregistrarea sau autentificarea nu ajunge în starea UI cerută, raportul păstrează răspunsul original al browser-ului și observația UI în contextul eșecului.
 
 Cauza UI inițială rămâne principală; nicio autentificare repetată nu reconstruiește dovezile.
+
+Cele două rulări folosesc Pliers la același preț și aceeași cantitate. După resetarea catalogului, fiecare fișă păstrează ID-ul observat în propria rulare. [Dovezi calificate pentru Shop](https://github.com/crististefanita/atf_j8/blob/8b0018e6fd7a3e272d93e34e28bc2a1950176c5f/manifest.json)
