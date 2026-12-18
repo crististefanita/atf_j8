@@ -52,6 +52,8 @@ mvn -B -ntp -f atf-shop/pom.xml org.codehaus.mojo:exec-maven-plugin:3.5.0:java '
 
 Setează `ATF_SHOP_PRODUCT_NAME` la numele exact al unui produs în stoc înainte de calificare. Păstrează produsul și cantitatea pe ambele motoare și consemnează identitatea în dovada rulării.
 
+Titlul produsului și eticheta ECO sunt citite separat. Numele rămâne o comparație exactă, iar ruta și identitatea din API se verifică în continuare.
+
 Setările aplicației sunt [relative la proiect](../config/practice-shop.properties). Contul generat aparține fișierului config/practice-shop-account.local.properties și rămâne în afara controlului versiunilor.
 
 </details>

@@ -12,6 +12,7 @@ import java.nio.file.Path;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Function;
 import org.junit.jupiter.api.Assertions;
 
 final class ShopStageFixture {
@@ -30,10 +31,17 @@ final class ShopStageFixture {
     }
 
     UiActions actions(Duration budget) {
-        return new UiActions(new StageBrowser(), events::add, budget);
+        return actions(budget, this::observe);
+    }
+
+    UiActions actions(Duration budget, Function<String, ElementState> observer) {
+        return new UiActions(new StageBrowser(observer), events::add, budget);
     }
 
     private final class StageBrowser implements UiEngine {
+        private final Function<String, ElementState> observer;
+
+        private StageBrowser(Function<String, ElementState> observer) { this.observer = observer; }
         @Override public void navigate(URI url) { }
 
         @Override public void click(String selector) { clicks++; }
@@ -45,7 +53,7 @@ final class ShopStageFixture {
         }
 
         @Override public ElementState observe(String selector) {
-            return ShopStageFixture.this.observe(selector);
+            return observer.apply(selector);
         }
 
         @Override public URI currentUrl() { return UI_ORIGIN.resolve("/auth/login"); }
