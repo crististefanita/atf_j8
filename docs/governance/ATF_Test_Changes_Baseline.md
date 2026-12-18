@@ -1120,6 +1120,24 @@ testChanges:
 
 ```yaml
 testChanges:
+  - id: J8-RELEASE-PHASES-EN
+    status: VERIFIED
+    evidenceSha256: 2016d3c610bd5deee5f97916af34bfc9b4c4809d52a1599d27ec1ee38fb63cb1
+    base: 213b6eb125e93345865198e9fbcf9ef8299b8ab1
+    expires: 2027-01-08
+    reason: Verify release phase measurements and forced Playwright shutdown with component probes.
+    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT test'
+    paths:
+      - atf-governance/src/main/java/com/atf/governance/review/BundleReview.java
+      - atf-governance/src/main/java/com/atf/governance/review/selection/SelectionEvidenceRules.java
+      - atf-governance/src/test/java/com/atf/governance/review/SelectionEvidenceRulesTest.java
+      - atf-junit/src/main/java/com/atf/junit/UiTestExtension.java
+      - atf-junit/src/test/java/com/atf/junit/JUnitAdapterTest.java
+      - atf-junit/src/test/java/com/atf/junit/LifecycleFixtures.java
+      - atf-playwright/src/test/java/com/atf/playwright/PlaywrightBrowserComponentIT.java
+      - atf-playwright/src/test/java/com/atf/playwright/PlaywrightShutdownBrowserComponentIT.java
+      - atf-playwright/src/test/resources/playwright/forced-close.cjs
+      - atf-selenium/src/test/java/com/atf/selenium/SeleniumReleaseBrowserComponentIT.java
   - id: J8-RELEASE-PHASES-RO
     status: VERIFIED
     evidenceSha256: 3a9fb70c3d04b2b22247e7141c70805463bcf21da4db8c1b36169d68a7351632
