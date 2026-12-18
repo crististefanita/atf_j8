@@ -2,12 +2,14 @@ package com.atf.playwright;
 
 import com.atf.core.Engine;
 import com.atf.core.RunConfiguration;
+import com.atf.ui.ReleasePhase;
 import com.atf.ui.UiEngine;
 import java.net.URI;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.time.Duration;
 import java.util.Base64;
+import java.util.List;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
@@ -74,7 +76,16 @@ public final class PlaywrightBrowserComponentIT {
     }
 
     @AfterAll void closeBrowser() {
-        if (engine != null) { engine.close(); engine.close(); }
+        if (engine == null) return;
+        engine.close();
+        var phases = engine.releasePhases();
+        engine.close();
+        Assertions.assertEquals(List.of("context-close", "browser-close", "playwright-stop"),
+                phases.stream().map(ReleasePhase::phase).toList());
+        Assertions.assertTrue(phases.stream().allMatch(row -> row.status() == ReleasePhase.Status.COMPLETED
+                && Double.isFinite(row.elapsedMillis()) && row.elapsedMillis() >= 0));
+        Assertions.assertEquals(phases, engine.releasePhases(), "A second close leaves the original measurements intact");
+        System.out.println("ATF_PLAYWRIGHT_RELEASE " + phases);
     }
 
     @BeforeEach void loadLocalControls() {

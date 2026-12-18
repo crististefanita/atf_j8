@@ -184,7 +184,7 @@ public final class UiTestExtension implements BeforeAllCallback, BeforeEachCallb
             try { run.close(); }
             catch (RuntimeException | Error failure) { primary = failure; }
             finally {
-                var receipt = java.util.Map.of("schemaVersion", 2, "engine", run.configuration().engine().id(),
+                var receipt = java.util.Map.of("schemaVersion", 3, "engine", run.configuration().engine().id(),
                         "clock", "System.nanoTime", "reportOpenMillis", openNanos / 1e6,
                         "reportCloseMillis", (System.nanoTime() - start) / 1e6, "invocations", timings);
                 try { java.nio.file.Files.writeString(run.path().resolveSibling("lifecycle.json"),
@@ -210,9 +210,11 @@ public final class UiTestExtension implements BeforeAllCallback, BeforeEachCallb
         Invocation(RunConfiguration configuration, ReportCase report) { this.configuration = configuration; this.report = report; }
 
         private java.util.Map<String, Object> timings() {
+            var phases = releaseStatus == ReleaseStatus.RELEASED || releaseStatus == ReleaseStatus.FAILED
+                    ? engine.releasePhases() : java.util.List.of();
             return java.util.Map.of("identity", identity,
                     "acquireMillis", acquireNanos / 1e6, "prepareMillis", prepareNanos / 1e6,
-                    "releaseMillis", releaseNanos / 1e6, "releaseStatus", releaseStatus.name());
+                    "releaseMillis", releaseNanos / 1e6, "releaseStatus", releaseStatus.name(), "releasePhases", phases);
         }
 
         Throwable releaseBrowser() {

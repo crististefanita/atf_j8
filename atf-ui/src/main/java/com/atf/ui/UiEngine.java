@@ -36,5 +36,8 @@ public interface UiEngine extends AutoCloseable {
 
     default List<com.atf.api.TrafficJournal.Diagnostic> trafficDiagnosticsSince(long marker) { return List.of(); }
 
+    /** Snapshot of the phases attempted by a completed close call. */
+    default List<ReleasePhase> releasePhases() { return List.of(); }
+
     @Override void close();
 }

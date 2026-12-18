@@ -46,9 +46,11 @@ public final class JUnitAdapterTest {
                 var timings = mapper.readTree(reports.getFirst().resolveSibling("lifecycle.json").toFile());
                 Assertions.assertEquals("System.nanoTime", timings.path("clock").asText());
                 Assertions.assertEquals(2, timings.path("invocations").size());
-                for (var invocation : timings.path("invocations"))
+                for (var invocation : timings.path("invocations")) {
                     for (String phase : java.util.List.of("acquireMillis", "prepareMillis", "releaseMillis"))
                         Assertions.assertTrue(invocation.path(phase).isNumber() && invocation.path(phase).asDouble() >= 0);
+                    assertReleasePhases(invocation, "COMPLETED");
+                }
             }
         } finally { restore("reports.directory", previousOutput); }
     }
@@ -215,12 +217,15 @@ public final class JUnitAdapterTest {
                             "REPORT-CLEANUP: Repair hint: publish successful resource release only after the actual close returns.");
                     var mapper = new com.fasterxml.jackson.databind.ObjectMapper();
                     var timings = mapper.readTree(reports.getFirst().resolveSibling("lifecycle.json").toFile());
-                    Assertions.assertEquals(2, timings.path("schemaVersion").asInt());
+                    Assertions.assertEquals(3, timings.path("schemaVersion").asInt());
                     String release = completedRelease ? "RELEASED" : deferredRead ? "DEFERRED"
                             : RecordingPort.rejectCleanup ? "FAILED" : "NOT_ACQUIRED";
                     for (var invocation : timings.path("invocations")) {
                         Assertions.assertEquals(release, invocation.path("releaseStatus").asText());
                         Assertions.assertTrue(invocation.path("releaseMillis").asDouble(-1) >= 0);
+                        if (completedRelease || "FAILED".equals(release))
+                            assertReleasePhases(invocation, completedRelease ? "COMPLETED" : "FAILED");
+                        else Assertions.assertTrue(invocation.path("releasePhases").isArray() && invocation.path("releasePhases").isEmpty());
                     }
                     if (deferredRead) {
                         var audit = mapper.readTree(reports.getFirst().resolveSibling("audit.json").toFile());
@@ -238,6 +243,17 @@ public final class JUnitAdapterTest {
             restore("reports.directory", previousOutput); restore("app.base.url", previousUrl);
             if (deferredRead) restore("ui.timeout.seconds", previousTimeout);
         }
+    }
+
+    private static void assertReleasePhases(com.fasterxml.jackson.databind.JsonNode invocation, String browserStatus) {
+        var phases = invocation.path("releasePhases");
+        Assertions.assertEquals(3, phases.size());
+        Assertions.assertEquals("context-close", phases.get(0).path("phase").asText());
+        Assertions.assertEquals("browser-close", phases.get(1).path("phase").asText());
+        Assertions.assertEquals("playwright-stop", phases.get(2).path("phase").asText());
+        Assertions.assertEquals(browserStatus, phases.get(1).path("status").asText());
+        Assertions.assertEquals("COMPLETED", phases.get(2).path("status").asText());
+        for (var phase : phases) Assertions.assertTrue(phase.path("elapsedMillis").asDouble(-1) >= 0);
     }
 
     private static void restore(String name, String value) {
