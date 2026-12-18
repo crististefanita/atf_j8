@@ -3,6 +3,7 @@ package com.atf.shop.flow;
 import com.atf.core.Comparison;
 import com.atf.core.NetworkValidation;
 import com.atf.shop.config.ShopSettings;
+import com.atf.shop.pages.ProductPage;
 import com.atf.shop.pages.ShopControl;
 import com.atf.shop.contracts.OrderExpectation;
 import com.atf.shop.contracts.ShopApiRules;
@@ -43,10 +44,11 @@ final class CatalogStage {
         String id = path.substring(path.lastIndexOf('/') + 1);
         long detailFence = ui.trafficMarker();
         ui.click("Open configured product", selector);
-        var product = ui.await("Product identity settles", ShopControl.PRODUCT_NAME.selector(), () -> ui.observe(ShopControl.PRODUCT_NAME.selector()), state -> state.visible() && state.text().equals(settings.product()));
+        String product = ui.await("Product identity settles", ShopControl.PRODUCT_NAME.selector(),
+                new ProductPage(ui)::observedName, settings.product()::equals);
         var rows = evidence.rendered(ShopControl.PRODUCT_NAME, ShopControl.PRICE, ShopControl.DESCRIPTION, ShopControl.QUANTITY, ShopControl.ADD_TO_CART);
         rows.addAll(evidence.interactive(ShopControl.QUANTITY, ShopControl.ADD_TO_CART));
-        rows.add(Comparison.text("Configured product name", settings.product(), product.text()));
+        rows.add(Comparison.text("Configured product name", settings.product(), product));
         String actualPath = ui.currentUrl().getRawPath();
         boolean routeMatches = path.startsWith("/product/") && !id.isBlank() && path.equals(actualPath);
         rows.add(new Comparison("Selected product route", path, actualPath, routeMatches));
