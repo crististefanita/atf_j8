@@ -9,6 +9,7 @@ import java.time.Duration;
 import java.util.List;
 import java.util.logging.Level;
 import org.openqa.selenium.Dimension;
+import org.openqa.selenium.Platform;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeDriverService;
 import org.openqa.selenium.chrome.ChromeOptions;
@@ -17,6 +18,7 @@ import org.openqa.selenium.logging.LogType;
 import org.openqa.selenium.remote.http.ClientConfig;
 
 public final class SeleniumProvider implements UiEngineProvider {
+    private static final boolean WINDOWS = Platform.getCurrent().is(Platform.WINDOWS);
     private static final String LOGGING_CAPABILITY = "goog:loggingPrefs";
     private static final String VIEWPORT_SIZE = "return [window.innerWidth, window.innerHeight];";
 
@@ -25,22 +27,31 @@ public final class SeleniumProvider implements UiEngineProvider {
     @Override public UiEngine open(RunConfiguration configuration) {
         if (configuration.engine() != engine()) throw new IllegalArgumentException("SeleniumProvider requires ui.engine=selenium");
         var service = driverService(configuration);
-        var profile = SeleniumProfile.create();
+        var profile = SeleniumProfile.create(WINDOWS);
         ChromeDriver driver = null;
         try {
             var options = launchOptions(configuration);
             options.addArguments("--user-data-dir=" + profile.directory());
             driver = new ChromeDriver(service, options, clientConfiguration(configuration));
+            if (WINDOWS) {
+                var capabilities = driver.getCapabilities();
+                profile.requireOwned(capabilities.getCapability("chrome"), capabilities.getCapability("goog:processID"));
+            }
             configureSession(driver, configuration);
             var owned = driver;
             return new SeleniumEngine(owned, configuration.timeout(),
-                    () -> Closeables.closeAll(owned::quit, () -> stopOwnedService(service)), profile);
+                    () -> quit(owned, service, profile), profile);
         } catch (RuntimeException | Error failure) {
-            if (driver != null) Closeables.suppress(failure, driver::quit);
-            Closeables.suppress(failure, service::stop);
+            var owned = driver;
+            Closeables.suppress(failure, () -> quit(owned, service, profile));
             Closeables.suppress(failure, profile);
             throw failure;
         }
+    }
+
+    private static void quit(ChromeDriver driver, ChromeDriverService service, SeleniumProfile profile) {
+        Closeables.closeAll(profile::rememberChromeTree, driver == null ? null : driver::quit,
+                () -> stopOwnedService(service));
     }
 
     private static ChromeOptions launchOptions(RunConfiguration configuration) {
