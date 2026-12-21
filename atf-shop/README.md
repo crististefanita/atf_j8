@@ -31,6 +31,14 @@ flowchart LR
 
 </details>
 
+## Find a check
+
+Shop catalog navigation preserves the selected product identity on the detail page.
+See the [evidence policy](../atf-governance/contracts/shop/evidence-contract.json),
+[product detail check](src/main/java/com/atf/shop/pages/ProductPage.java),
+[catalog navigation test](src/test/java/com/atf/shop/ui/CatalogUiIT.java) and
+[original results](../docs/testing/Results.md#keep-claims-current).
+
 ## Source ownership
 
 | Area | Owns | Boundary |
