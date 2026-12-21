@@ -17,7 +17,7 @@ Trimite verificările reutilizabile prin [contractul bibliotecii](../governance/
 <details>
 <summary><strong>Dovezi de închidere pentru responsabilitatea și schimbarea testelor</strong></summary>
 
-- **F-078.** Cele șase cazuri au trecut pe fiecare motor. Verificarea a legat XML-ul fiecărui caz de propriul raport și a respins XML-ul unei alte rulări pe aceeași sursă. [Dovezile originale](https://github.com/crististefanita/atf_j8/blob/8b0018e6fd7a3e272d93e34e28bc2a1950176c5f/manifest.json)
+- **F-078.** Cele șase cazuri au trecut pe fiecare motor. Verificarea a legat XML-ul fiecărui caz de propriul raport și a respins XML-ul unei alte rulări pe aceeași sursă. [Dovezile originale](../../artifacts/README.md#shop-original-run)
 
 </details>
 

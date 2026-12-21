@@ -11,6 +11,10 @@ RAG compară ordinea etapelor, așteptările aserțiunilor și statusurile HTTP 
 
 [Rulează și compară dovezile](../docs/RAG.md#report-evidence) · [Verificarea bibliotecii](../lib/README.md)
 
+<a id="shop-original-run"></a>
+
+[Rularea originală F-078](https://github.com/crististefanita/atf_j8/blob/8b0018e6fd7a3e272d93e34e28bc2a1950176c5f/manifest.json) păstrează rezultatele native și rapoartele pentru ambele motoare.
+
 <a id="shop-shared-pliers"></a>
 
 ## Pliers pe ambele motoare
@@ -27,6 +31,30 @@ Aceeași instanță ToolShop, același produs și câte un cont proaspăt pe mot
 
 ## Eliberarea browserului la nivel de componentă
 
-Probele cu browsere locale măsoară fiecare fază de eliberare. Proba de oprire forțată blochează închiderea normală în driverul Playwright livrat, apoi verifică ieșirea procesului și ștergerea profilului. Manifestul leagă verdictele native și fișele JUnit de sursa rulării.
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Dovezile eliberării browserului
+    accDescr: Manifestul leagă fazele măsurate și verdictul opririi forțate de rularea care le-a produs.
+    Release["Eliberare browser"] -->|măsoară| Phases["Timpi pe faze"]
+    Release -->|probează| Forced["Oprire forțată"]
+    Phases -->|apar în| Manifest["Manifest"]
+    Forced -->|apare în| Manifest
+```
 
-[Manifestul probelor](https://github.com/crististefanita/atf_j8/blob/90f22038902ff8b748e8780cc47f232ada7ae884/manifest.json) · [Timpii pe faze](https://github.com/crististefanita/atf_j8/blob/90f22038902ff8b748e8780cc47f232ada7ae884/observations.json) · [Rezultatul nativ al opririi forțate](https://github.com/crististefanita/atf_j8/blob/90f22038902ff8b748e8780cc47f232ada7ae884/TEST-com.atf.playwright.PlaywrightShutdownBrowserComponentIT.xml)
+<details>
+<summary><strong>Legendă — ce dovedește fiecare rezultat</strong></summary>
+
+- **Timpi pe faze.** Browserele locale măsoară fiecare fază a eliberării. JUnit păstrează măsurătorile.
+- **Oprire forțată.** Testul blochează închiderea normală în driverul Playwright, apoi verifică ieșirea procesului și ștergerea profilului.
+- **Manifest.** Leagă verdictele native și măsurătorile de sursa rulării.
+
+</details>
+
+<details>
+<summary><strong>Referințe — rezultate originale și test</strong></summary>
+
+- [Manifestul probelor](https://github.com/crististefanita/atf_j8/blob/90f22038902ff8b748e8780cc47f232ada7ae884/manifest.json) · [Timpii pe faze](https://github.com/crististefanita/atf_j8/blob/90f22038902ff8b748e8780cc47f232ada7ae884/observations.json)
+- [Testul de oprire](../atf-playwright/src/test/java/com/atf/playwright/PlaywrightShutdownBrowserComponentIT.java) · [Rezultatul nativ al opririi forțate](https://github.com/crististefanita/atf_j8/blob/90f22038902ff8b748e8780cc47f232ada7ae884/TEST-com.atf.playwright.PlaywrightShutdownBrowserComponentIT.xml)
+
+</details>

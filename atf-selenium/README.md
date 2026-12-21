@@ -5,6 +5,8 @@ Furnizorul deține ChromeDriver și sesiunea browser-ului. Selenium Manager rezo
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
+    accTitle: Click și completare în Selenium
+    accDescr: Selenium găsește prima potrivire CSS și îi verifică starea înainte de acțiune în Chrome.
     Action["Click sau scriere"] -->|localizează| Match["Prima potrivire CSS"]
     Match -->|verifică| Ready["Așteptare explicită"]
     Ready -->|execută în| Browser["Chrome"]
@@ -14,7 +16,8 @@ flowchart LR
 <summary><strong>Legendă — responsabilitate și dovezi</strong></summary>
 
 - WebDriver folosește prima potrivire CSS. Așteptarea verifică vizibilitatea și starea activă. Completarea cere și un câmp editabil.
-- Adaptorul deține driverul și profilul temporar al browserului. La eliberare măsoară `webdriver-quit` pentru sesiune și serviciu, apoi `profile-cleanup` pentru profil. [Dovezi de componentă](../artifacts/README.md#browser-release-component)
+- Adaptorul deține driverul și profilul temporar al browserului.
+- La eliberare, `webdriver-quit` măsoară eliberarea sesiunii și a serviciului. `profile-cleanup` măsoară ștergerea profilului.
 - Limita acțiunii UI este separată de transportul driverului.
 - După acțiune, scenariul așteaptă starea aplicației și face comparația.
 
@@ -23,7 +26,7 @@ flowchart LR
 <details>
 <summary><strong>Referințe — sursă și limita verificării</strong></summary>
 
-[Implementare](src/main/java/com/atf/selenium/SeleniumProvider.java); [Verificare](src/test/java/com/atf/selenium/ProviderTest.java).
+[Implementare](src/main/java/com/atf/selenium/SeleniumProvider.java) · [Testul furnizorului](src/test/java/com/atf/selenium/ProviderTest.java) · [Dovezi de componentă](../artifacts/README.md#browser-release-component)
 
 </details>
 
@@ -53,6 +56,10 @@ Când elementul rămâne ascuns sau inactiv, verifică starea pe care o așteapt
 
 ## Verificare
 
+[Testul de eliberare](src/test/java/com/atf/selenium/SeleniumReleaseBrowserComponentIT.java) verifică ambele faze și păstrarea măsurătorilor la un al doilea `close()`. [Dovezile originale](../artifacts/README.md#browser-release-component) păstrează măsurătorile.
+
+[Ghidul măsurătorilor](../docs/testing/Performance.md) explică duratele. [Regula de admitere](../atf-governance/src/main/java/com/atf/governance/review/selection/SelectionEvidenceRules.java) verifică motorul și măsurătorile pe invocare.
+
 <details>
 <summary><strong>Rulează responsabilul cu dependențele necesare din reactor</strong></summary>
 
@@ -64,13 +71,8 @@ Vezi [Testare](../docs/testing/README.md) pentru selecția browser-ului, iniția
 
 </details>
 
+### Captură pasivă
 
-Jurnalul performance și comenzile CDP generice citesc traficul sesiunii Chrome. Nu se folosesc clase CDP generate pentru o versiune fixă și nu se repetă cereri.
-
-Duratele provin din timestamp-urile CDP. [Contractul API](../atf-api/README.md) păstrează aceeași semantică precum Playwright.
-
-Inițializarea golește jurnalul performance înainte de a activa captura. Dacă citirea eșuează, adaptorul dezactivează captura și păstrează cauza inițială.
-
-Bufferul pasiv Network este limitat și păstrat în afara renderer-ului pentru a supraviețui navigării. Dovada rămâne răspunsul original al browser-ului; autentificarea nu este repetată pentru a reconstrui un corp pierdut.
-
-[Contractul CDP](https://chromedevtools.github.io/devtools-protocol/tot/Network/#method-enable) explică această conservare.
+- **Sursă.** Jurnalul de performanță și comenzile CDP generice citesc sesiunea Chrome. Duratele din CDP urmează [contractul comun API](../atf-api/README.md).
+- **Pornire.** Adaptorul golește jurnalul înainte de captură. Dacă citirea eșuează, dezactivează captura și păstrează cauza.
+- **Corp.** [Bufferul limitat CDP](https://chromedevtools.github.io/devtools-protocol/tot/Network/#method-enable) supraviețuiește navigării. Păstrează răspunsul original și raportează corpurile indisponibile.
