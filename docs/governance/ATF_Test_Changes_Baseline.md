@@ -73,15 +73,16 @@ mvn -B -ntp -pl atf-governance "-Dtest=$selection" "-Datf.governance.testChanges
 <a id="ci-receipt-review"></a>
 ### Archived receipt in Actions
 
-Use the [protected review workflow](../../.github/workflows/test-change-review.yml) for the selected J8 candidate. The workflow runs the local JUnit gate with the protected path profile.
+Use the [protected review workflow](../../.github/workflows/test-change-review.yml) to qualify approved controls and review their original receipts.
 
 | Input or result | What to use |
 |---|---|
 | Review base | Full SHA of the reviewed ancestor in the candidate history. |
-| Receipt run | ID of the J8 Actions run holding `test-change-receipts` when a verified control applies. |
-| Review evidence | Scope, diagnostics, exit codes and original Surefire XML when the native gate ran. |
+| Qualify controls | Supply the approved control IDs to run the refusal and the declared Maven selection. The producing attempt publishes their original receipts. |
+| Receipt run | Review the verified controls with the successful producing run. The workflow restores the archive from its producing attempt. |
+| Review evidence | Scope, diagnostics and the native result of this review. |
 
-The archive contains one directory per receipt digest. The gate checks the original files against the declared Git scope and native selection.
+The original reports identify the run that produced them. The workflow checks the archive against the selected run and its attempt before the native gate verifies the declared source scope and test selection.
 
 ## Verified controls
 
