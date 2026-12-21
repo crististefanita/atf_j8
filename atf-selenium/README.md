@@ -5,6 +5,8 @@ This provider owns ChromeDriver and its browser session. Selenium Manager resolv
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
+    accTitle: Selenium click and fill
+    accDescr: Selenium locates the first CSS match and checks its readiness before acting in Chrome.
     Action["Click or fill"] -->|locates| Match["First CSS match"]
     Match -->|checks| Ready["Explicit wait"]
     Ready -->|acts in| Browser["Chrome"]
@@ -14,7 +16,8 @@ flowchart LR
 <summary><strong>Legend — ownership and proof</strong></summary>
 
 - WebDriver uses the first CSS match. The wait checks visibility and enablement. Filling also requires an editable input.
-- The adapter owns the driver and the temporary browser profile. During release it measures `webdriver-quit` for the session and service, then `profile-cleanup` for the profile. [Component evidence](../artifacts/README.md#browser-release-component)
+- The adapter owns the driver and the temporary browser profile.
+- Release measures `webdriver-quit` for the session and service, then `profile-cleanup` for the profile.
 - The UI action timeout is separate from the driver transport.
 - After the action, the scenario waits for application state and makes the comparison.
 
@@ -23,7 +26,7 @@ flowchart LR
 <details>
 <summary><strong>References — source and proof boundary</strong></summary>
 
-[Implementation](src/main/java/com/atf/selenium/SeleniumProvider.java); [Verification](src/test/java/com/atf/selenium/ProviderTest.java).
+[Implementation](src/main/java/com/atf/selenium/SeleniumProvider.java) · [Provider test](src/test/java/com/atf/selenium/ProviderTest.java) · [Browser release evidence](../artifacts/README.md#browser-release-component)
 
 </details>
 

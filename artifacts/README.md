@@ -11,6 +11,10 @@ RAG compares the ordered checkpoints, authored expectations and observed HTTP st
 
 [Run and compare evidence](../docs/RAG.md#report-evidence) · [Library verification](../lib/README.md)
 
+<a id="shop-original-run"></a>
+
+The [original F-078 run](https://github.com/crististefanita/atf_j8/blob/8b0018e6fd7a3e272d93e34e28bc2a1950176c5f/manifest.json) keeps the native results and reports for both engines.
+
 <a id="shop-shared-pliers"></a>
 
 ## Pliers on both engines
@@ -27,6 +31,30 @@ One ToolShop instance, one product and a fresh account per engine. The manifest 
 
 ## Browser release at component level
 
-Local browsers measure each release phase. The forced-close probe holds graceful shutdown open in the bundled Playwright driver, then checks process exit and profile removal. The manifest connects the native verdicts and JUnit lifecycle samples to the producing source.
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Browser release evidence
+    accDescr: The manifest relates the measured phases and the forced-close verdict to the browser release run.
+    Release["Browser release"] -->|times| Phases["Phase samples"]
+    Release -->|tests| Forced["Forced close"]
+    Phases -->|indexed by| Manifest["Manifest"]
+    Forced -->|indexed by| Manifest
+```
 
-[Component manifest](https://github.com/crististefanita/atf_j8/blob/90f22038902ff8b748e8780cc47f232ada7ae884/manifest.json) · [Phase measurements](https://github.com/crististefanita/atf_j8/blob/90f22038902ff8b748e8780cc47f232ada7ae884/observations.json) · [Native forced-close result](https://github.com/crististefanita/atf_j8/blob/90f22038902ff8b748e8780cc47f232ada7ae884/TEST-com.atf.playwright.PlaywrightShutdownBrowserComponentIT.xml)
+<details>
+<summary><strong>Legend — what the evidence proves</strong></summary>
+
+- **Phase samples.** Local browsers time each release phase. JUnit retains the lifecycle measurements.
+- **Forced close.** The probe holds graceful shutdown open in the bundled Playwright driver, then checks process exit and profile removal.
+- **Manifest.** Links the native verdicts and lifecycle samples to the producing source.
+
+</details>
+
+<details>
+<summary><strong>References — run evidence and test source</strong></summary>
+
+- [Component manifest](https://github.com/crististefanita/atf_j8/blob/90f22038902ff8b748e8780cc47f232ada7ae884/manifest.json) · [Phase measurements](https://github.com/crististefanita/atf_j8/blob/90f22038902ff8b748e8780cc47f232ada7ae884/observations.json)
+- [Shutdown component test](../atf-playwright/src/test/java/com/atf/playwright/PlaywrightShutdownBrowserComponentIT.java) · [Native forced-close result](https://github.com/crististefanita/atf_j8/blob/90f22038902ff8b748e8780cc47f232ada7ae884/TEST-com.atf.playwright.PlaywrightShutdownBrowserComponentIT.xml)
+
+</details>

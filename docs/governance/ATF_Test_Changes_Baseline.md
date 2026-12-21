@@ -1181,6 +1181,15 @@ testChanges:
       - atf-governance/src/main/java/com/atf/governance/review/BundleReview.java
       - atf-governance/src/main/java/com/atf/governance/review/ExecutionInputs.java
       - atf-governance/src/main/java/com/atf/governance/review/selection/SelectionEvidenceRules.java
+  - id: F-095-J8-REVIEW-FIXTURE
+    status: VERIFIED
+    evidenceSha256: a78c37bbc0aeb71c75a52a40903985bf4cb0019a45143d80ae43014ef1d3a091
+    base: 1107ea578a26e88df59d1aeaed5033cfa455d86f
+    expires: 2027-01-04
+    reason: Give the replacement-policy test its declared execution owners so it exercises receipt binding.
+    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.governance.review.ReviewContractTest test'
+    paths:
+      - atf-governance/src/test/java/com/atf/governance/review/ReviewContractTest.java
 ```
 
 </details>

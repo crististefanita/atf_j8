@@ -17,7 +17,7 @@ Route reusable checks through the [library contract](../governance/ATF_Governanc
 <details>
 <summary><strong>Closure evidence for test ownership and changes</strong></summary>
 
-- **F-078.** The six cases passed on each engine. Verification bound each native XML to its own report and rejected XML from a different run on the same source. [Original evidence](https://github.com/crististefanita/atf_j8/blob/8b0018e6fd7a3e272d93e34e28bc2a1950176c5f/manifest.json)
+- **F-078.** The six cases passed on each engine. Verification bound each native XML to its own report and rejected XML from a different run on the same source. [Retained run](../../artifacts/README.md#shop-original-run)
 
 </details>
 

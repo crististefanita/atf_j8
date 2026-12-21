@@ -1,6 +1,6 @@
 package com.atf.governance.review;
 
-import com.atf.governance.review.contract.EngineParity;
+import com.atf.governance.evidence.SourceOwnerProfile;
 import com.atf.governance.review.contract.ReviewContract;
 import atf.governance.evidence.CanonicalFiles;
 import com.atf.api.JsonEvidence;
@@ -83,19 +83,29 @@ public final class ReviewContractTest {
     }
 
     @Test public void aRehashedReplacementPolicyCannotBorrowTheCommittedReview() throws Exception {
-        Path root = project(); Path bundle = root.resolve("bundle");
+        Path root = project();
+        Path bundle = root.resolve("bundle");
+        var modules = SourceOwnerProfile.APPLICATION_MODULES;
+        var owners = SourceOwnerProfile.currentApplication();
+        String firstOwner = owners.getFirst().path();
+        write(root, "pom.xml", """
+                <project><modules><module>%s</module></modules></project>
+                """.formatted(String.join("</module><module>", modules)));
+        write(root, "lib/library-provenance.json", "{\"libraries\":[]}");
         write(root, "bundle/release.json", "{\"schemaVersion\":1}");
         var missing = Assertions.assertThrows(ReviewContract.Invalid.class, () -> ReviewInputs.capture(root, bundle));
         Assertions.assertEquals("RAG-OWNER-ROOT", missing.finding().rule());
+        Assertions.assertTrue(missing.finding().hint().contains("missing or noncanonical owner " + firstOwner));
         Assertions.assertTrue(BundleReview.review(root, bundle, true).findings().stream()
                 .anyMatch(finding -> finding.rule().equals("RAG-OWNER-ROOT")));
-        for (var owner : com.atf.governance.evidence.SourceOwnerProfile.currentApplication())
+        for (var owner : owners)
             Files.createDirectories(root.resolve(owner.path()));
         var empty = Assertions.assertThrows(ReviewContract.Invalid.class, () -> ReviewInputs.capture(root, bundle));
         Assertions.assertEquals("RAG-OWNER-ROOT", empty.finding().rule());
-        for (var owner : com.atf.governance.evidence.SourceOwnerProfile.currentApplication())
+        Assertions.assertTrue(empty.finding().hint().contains("empty required owner " + firstOwner));
+        for (var owner : owners)
             write(root, owner.path() + (owner.suffixes().contains(".java") ? "/OwnedFixture.java" : "/fixture.provider"), "owned fixture");
-        for (String module : com.atf.governance.evidence.SourceOwnerProfile.APPLICATION_MODULES)
+        for (String module : modules)
             write(root, module + "/pom.xml", "<project/>");
         git(root, "init", "-q"); git(root, "add", ".");
         git(root, "-c", "user.name=Review Fixture", "-c", "user.email=review@example.invalid", "commit", "-qm", "Pin contract");
