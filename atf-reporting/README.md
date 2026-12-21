@@ -1,12 +1,6 @@
 # Adaptor de raportare
 
-Adaptorul trimite acțiunile, valorile așteptate și observate și eșecurile originale către API-ul Reporting publicat. Producătorul întreține motorul de randare Extent, stilurile și interacțiunile.
-
-Consumatorul păstrează fiecare raport original ca `extent-report.html` și verifică dacă dovezile transmise apar în raport. [Publicația Reporting](../lib/README.md)
-
-`ReportRun.REPORT_FILE_NAME` este sursa de adevăr a consumatorului pentru nume; `config/atf.yaml` consemnează aceeași valoare ca un contract extern revizuibil.
-
-Orice schimbare trebuie să actualizeze atât dovada adaptorului, cât și ghidul artefactului.
+J8 transmite acțiunile, comparațiile și eșecurile originale motorului Extent publicat.
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
@@ -33,7 +27,13 @@ flowchart LR
 </details>
 
 
+<a id="reporting-to-shop"></a>
+
 ## Responsabilitate
+
+[Pachetul Reporting publicat](../lib/README.md) identifică biblioteca adoptată în J8. [Verificarea consumatorului](../lib/reporting-verification.json) consemnează ce a încărcat selecția sa Maven.
+
+Pentru o cumpărare, urmează [rularea Shop și recepția ei](../atf-shop/README.md#shop-execution-receipt).
 
 | Sursă | Rol |
 |---|---|
@@ -41,7 +41,14 @@ flowchart LR
 | src/test | Verificări private ale componentelor și controale negative |
 | [Arhitectură](../docs/architecture/Architecture.md) | Compoziția modulelor și ciclul de viață |
 
+- `ReportRun.REPORT_FILE_NAME` stabilește numele `extent-report.html`. `config/atf.yaml` expune aceeași valoare pentru revizie.
+- Când se schimbă contractul raportului, actualizează dovada adaptorului și ghidul artefactului în aceeași revizie.
+
 ## Verificare
+
+
+[Limitele de calificare](../docs/testing/Performance.md#qualification-limits) explică timpul de închidere Extent.
+[Regula selecției](../atf-governance/src/main/java/com/atf/governance/review/selection/SelectionEvidenceRules.java) stabilește plafonul pentru întreaga selecție.
 
 <details>
 <summary><strong>Rulează responsabilul cu dependențele necesare din reactor</strong></summary>

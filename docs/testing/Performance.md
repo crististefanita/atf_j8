@@ -40,6 +40,25 @@ flowchart LR
 | `releaseMillis` | Timpul de eliberare a resurselor deținute de invocare |
 | `reportOpenMillis` și `reportCloseMillis` | Costul publicării pentru întreaga selecție |
 
+<a id="qualification-limits"></a>
+
+## Limite de calificare
+
+[Regula selecției](../../atf-governance/src/main/java/com/atf/governance/review/selection/SelectionEvidenceRules.java) stabilește plafoanele. Aplică-le măsurătorilor originale pentru același motor și aceeași selecție.
+
+| Fază | Plafon |
+|---|---|
+| Achiziția browserului | 90 de secunde pentru prima invocare și 60 pentru cele următoare |
+| Eliberarea browserului | 90 de secunde per invocare |
+| Deschiderea raportului Extent | 30 de secunde pentru selecție |
+| Închiderea raportului Extent | 60 de secunde pentru selecție |
+
+Pregătirea se măsoară separat de achiziția browserului. Publicarea se măsoară pentru întreaga selecție, iar eliberarea pentru fiecare invocare.
+
+[Ghidul Selenium](../../atf-selenium/README.md) indică proba de curățare disponibilă în ediție. [Testul de lifecycle JUnit](../../atf-junit/src/test/java/com/atf/junit/JUnitAdapterTest.java) verifică un raport comun cu invocări independente.
+
+[Testele de admitere](../../atf-governance/src/test/java/com/atf/governance/review/SelectionEvidenceRulesTest.java) verifică măsurătorile înregistrate.
+
 ## Cum compari eșantioanele
 
 - Grupează rulările după motor, gazdă, versiunea SDK și cazurile selectate.

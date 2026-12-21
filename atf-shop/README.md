@@ -31,6 +31,20 @@ flowchart LR
 
 </details>
 
+## Găsește testul
+
+Factura de la checkout aparține comenzii plasate.
+Consultă [politica dovezilor](../atf-governance/contracts/shop/evidence-contract.json),
+[comparația facturii](../atf-shop-contracts/src/main/java/com/atf/shop/contracts/ShopApiRules.java),
+[testul cumpărării ca vizitator](src/test/java/com/atf/shop/ui/ShopPurchaseUiIT.java), [contractul scenariului](../docs/PracticeShop.md) și
+[rezultatele](../docs/testing/Results.md#keep-claims-current).
+
+Pagina de detalii păstrează identitatea produsului selectat în catalog.
+Consultă [politica dovezilor](../atf-governance/contracts/shop/evidence-contract.json),
+[verificarea detaliilor produsului](src/main/java/com/atf/shop/pages/ProductPage.java),
+[testul navigării în catalog](src/test/java/com/atf/shop/ui/CatalogUiIT.java) și
+[rezultatele originale](../docs/testing/Results.md#keep-claims-current).
+
 ## Responsabilitatea surselor
 
 | Zonă | Deține | Limită |
@@ -59,13 +73,16 @@ Probele verifică evenimentele de audit tipizate prin portul UI local. Cazurile 
 
 ## Verificare și citirea rapoartelor
 
-Verificarea implicită execută controalele de componentă ale modulului. Profilul ui adaugă cele șase scenarii reale existente ale aplicației.
+<a id="shop-execution-receipt"></a>
 
-Înregistrarea contului nou și autentificarea contului existent au loc în SETUP, înaintea checkpoint-urilor cumpărării.
+Citește rezultatul JUnit Shop împreună cu [HTML-ul original Selenium sau Playwright](../docs/testing/Results.md#read-one-engine-report).
+[Verificarea invocării](../atf-governance/src/main/java/com/atf/governance/review/receipts/ReportRunReview.java) leagă raportul și auditul de aceeași rulare.
 
-Pentru modificări de stil, aplică profilul Checkstyle publicat ambelor seturi de surse Java din Shop. Păstrează XML-ul original și confirmă că cititorul comun a verificat inventarul complet.
+Pentru o invocare arhivată, deschide [selecția nativă](src/test/java/com/atf/shop/ui/ShopPurchaseUiIT.java) și [recepția de execuție](../docs/testing/Results.md#match-original-shop-run). Recepția leagă rezultatul Surefire, auditul și raportul Extent de aceeași rulare.
 
-Rulează din nou testele de componentă Shop. [Profilul de calitate și dovezile](../docs/governance/ATF_Governance_Library.md)
+- **Selecție.** Verificarea implicită rulează testele de componentă. Profilul UI adaugă cele șase scenarii ale aplicației.
+- **Pregătirea contului.** Înregistrarea și autentificarea rulează în SETUP înainte de cumpărare.
+- **Schimbări în surse.** Aplică profilul Checkstyle ambelor seturi Java din Shop, păstrează XML-ul original și verifică inventarul. Rulează din nou testele de componentă. [Dovezi de calitate](../docs/governance/ATF_Governance_Library.md)
 
 <details>
 <summary><strong>Controalele responsabilului și selecțiile existente de motoare</strong></summary>

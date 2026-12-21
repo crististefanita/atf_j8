@@ -5,6 +5,8 @@ Un rezultat răspunde unei întrebări declarate într-o graniță de dovadă. C
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
+    accTitle: De la întrebarea despre aplicație la decizia de revizie
+    accDescr: Așteptările și dovezile observate susțin rezultatul nativ. Raportul Extent original susține revizia.
     Question["Întrebare business"] -->|stabilește| Oracle["Valoare așteptată"]
     Question -->|orientează| Observation["Dovadă UI / API"]
     Oracle -->|susține| Verdict["Rezultat nativ"]
@@ -41,6 +43,8 @@ flowchart LR
 | PASS nativ · buget depășit | Verdictul funcțional rămâne; achiziția, eliberarea sau publicarea măsurată a depășit plafonul declarat | Menține cohorta neadmisă; păstrează timpii și investighează înaintea unei calificări noi |
 | Control negativ de componentă | Defectul așteptat a fost respins și o reparare reală acceptată | Citește rezultatul nativ exterior, nu un indicator intern de diagnostic |
 
+<a id="read-one-engine-report"></a>
+
 ## Citește raportul unui motor
 
 | Pas de citire | Ce trebuie stabilit |
@@ -52,29 +56,58 @@ flowchart LR
 | Deschide dovezile | Țintele complete, capturile, comparațiile API corelate și lipsurile explicite de captură, unde sunt aplicabile |
 | Verifică RESULT și eliberarea | Rezultatul terminal, eliberarea resurselor proprii și durata separată; curățarea nu șterge eșecul corpului |
 
-`await` folosește un singur termen monoton pentru verificări, citiri și evaluarea stării. La expirare, auditul înregistrează o observație eșuată.
+### Invocare și ciclu de viață
 
-Dacă browserul încă citește, dovada de ciclu de viață consemnează eliberarea amânată.
+- **Per invocare.** Fiecare scenariu deține browserul, datele, comparațiile și rezultatul terminal. Un raport Extent original grupează scenariile fiecărui motor.
+- **Așteptare.** `await` folosește un singur termen monoton. Expirarea înregistrează o observație eșuată. O citire activă poate amâna eliberarea.
+- **Admitere.** Schema de ciclu de viață `2` sau `3` cere `releaseStatus: RELEASED` pentru fiecare invocare. Schema `3` păstrează ordinea fazelor furnizorului.
+- **Durate.** [Limitele de calificare](Performance.md#qualification-limits) disting eliberarea browserului de publicarea raportului.
 
-Un raport Extent original grupează scenariile existente pentru fiecare motor configurat. Gruparea privește doar publicarea: fiecare invocare păstrează propriul browser, datele, comparațiile și rezultatul terminal.
+<a id="match-original-shop-run"></a>
 
-Ambele motoare trebuie să susțină aceleași propoziții de business.
+### Corelează rezultatul nativ cu originalul
 
+[Verificarea invocării](../../atf-governance/src/main/java/com/atf/governance/review/receipts/ReportRunReview.java) leagă rezultatul JUnit Shop de HTML-ul Selenium sau Playwright și de auditul aceleiași rulări.
 
-Acceptarea curentă cere schema de ciclu de viață `2` și `releaseStatus: RELEASED` pentru fiecare invocare. Chitanțele cu scheme anterioare păstrează doar valoare istorică.
+- [Recepția arhivată după refactorizare](../../artifacts/after/execution.json) · [Recepția independentă anterioară](../../artifacts/before/execution.json)
+- [Rezultatul Surefire original după refactorizare](../../artifacts/after/junit.xml) · [Rezultatul Surefire anterior](../../artifacts/before/junit.xml)
+- [Controalele native de admitere](../../atf-governance/src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java)
 
-Selenium lasă SDK-ul să închidă sesiunea și verifică oprirea serviciului de driver pe care îl deține. Chitanța ciclului de viață măsoară separat eliberarea completă, raportată la plafonul de calificare de 90 de secunde.
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Dovezile originale ale unei invocări Shop
+    accDescr: Recepția admite rezultatul nativ, auditul și raportul Extent dacă aparțin aceleiași invocări.
+    Surefire["Rezultat Surefire"] -->|arată rularea| Receipt["Recepție de execuție"]
+    Audit["Audit"] -->|confirmă rularea| Receipt
+    Audit -->|identifică| Extent["Extent original"]
+    Receipt -->|admite| Extent
+```
 
-Pentru acceptanța curentă, auditul de schemă `2` păstrează identificatorul rulării și amprenta SHA-256 a HTML-ului.
+<details>
+<summary><strong>Legendă — selecție și identitatea rulării</strong></summary>
 
-Fiecare caz din XML-ul Surefire trebuie să conțină o singură linie `ATF_REPORT_RUN` cu același identificator.
+- Recepția numește sursa, motorul și selecția nativă. Leagă rezultatul Surefire, auditul și HTML-ul Extent originale.
+- Cazul Surefire conține un singur marcaj `ATF_REPORT_RUN` corespunzător. Auditul identifică aceeași rulare și HTML-ul original.
+- Un original din altă rulare este refuzat chiar dacă scenariul, motorul și verdictul coincid.
 
-Dovezile istorice își păstrează schema originală.
+</details>
+
+<details>
+<summary><strong>Referințe — dovezi originale și responsabilitate</strong></summary>
+
+- [Catalogul comparației](../../artifacts/README.md)
+
+</details>
+
+- **Arhivă.** Dovezile păstrează schema rulării. [Verificarea adoptării Reporting](../../lib/reporting-verification.json) acoperă propria selecție Maven.
+- **Selecție.** [Revizia lotului](../../atf-governance/src/main/java/com/atf/governance/review/BundleReview.java) admite selecția completă a motorului. Ambele motoare susțin aceleași afirmații despre aplicație.
+- **Reluare.** [Pilotul LangGraph](../RAG.md#langgraph-review) reia revizia arhivei. Verificarea nativă decide admiterea.
+
+<a id="keep-claims-current"></a>
 
 ## Menține afirmațiile actuale
 
-[Catalogul comparației](../../artifacts/README.md) păstrează rapoartele originale împreună cu rezultatele native și auditul.
-
-Numerele și duratele sunt fapte ale rulării, nu o strategie permanentă: consultă dovezile calificate când investighezi un rezultat.
-
-Compară selecțiile motoarelor prin metode nominale și contractele declarate. Un nou digest al sursei, un document curat sau un raport atrăgător nu înlocuiesc o execuție nouă când se schimbă sursele executabile.
+- Deschide rapoartele originale, rezultatele native și auditul în [catalogul comparației](../../artifacts/README.md).
+- Citește numerele și duratele din rularea calificată. Compară motoarele prin metodele nominale și contractele declarate.
+- Când se schimbă sursele executabile, rulează din nou selecția afectată.
