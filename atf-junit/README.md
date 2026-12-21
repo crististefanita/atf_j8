@@ -54,16 +54,12 @@ See [testing](../docs/testing/README.md) for the application profile and native 
 
 ## Selection ownership and measured costs
 
-One native selection uses one sequential JVM and one report session.
+| Scope | Ownership and measurement |
+|---|---|
+| Native selection | One sequential JVM, immutable configuration and one report session. The Jupiter root store closes the report after all classes finish. |
+| Invocation | Each invocation acquires and releases its own browser. Teardown records the body outcome before releasing it. |
+| Lifecycle receipt | `lifecycle.json` records monotonic timings. `releasePhases` lists each attempted release step with timing and outcome. |
 
-The Jupiter root store closes that session after every class has completed; each invocation still acquires and releases its own browser.
-
-Configuration stays immutable throughout the selection.
-
-`lifecycle.json` records monotonic acquisition, preparation, release and report publication costs. Its `releasePhases` list records the name, time and outcome of each attempted step.
-
-A deferred release has an empty list in the original receipt. Historical receipts keep their aggregate time and original schema. [Component evidence](../artifacts/README.md#browser-release-component)
-
-A failed operation retains its native cause; a timing measurement never turns it into success.
-
-Teardown records the body outcome first, releases the browser and then closes the report. Release and reporting errors remain attached to the original cause when one exists.
+- **Timing.** Measure acquisition, preparation and release per invocation and publication per selection.
+- **Deferred release.** The original receipt keeps an empty phase list. Historical receipts retain their aggregate time and original schema. [Component evidence](../artifacts/README.md#browser-release-component)
+- **Failure.** A native failure keeps its cause. Attach browser release and report errors to that cause when it exists.

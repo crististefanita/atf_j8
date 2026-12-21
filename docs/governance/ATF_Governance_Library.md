@@ -54,15 +54,9 @@ flowchart LR
 
 The [consumer policy](../../atf-governance/src/main/java/com/atf/governance/ConsumerGovernancePolicy.java) owns the module graph and diagnostic budgets. The [Shop evidence policy](../../atf-governance/contracts/shop/evidence-contract.json) owns the selected scenario identities and their cross-engine proof.
 
-Native tests exercise the published mechanisms against these local decisions.
-
-The producer tests Java annotation resolution and XML parser behavior. The Shop wrapper checks the six selected methods and the engine stamp.
-
-Evidence admission requires exactly one `ui.engine` occurrence in the document, directly owned by the original suite.
-
-Native tests invoke the shared rules directly for feedback, naming and copied-source ownership. Source and artifact fingerprints use the same published inventory mechanism.
-
-The local decisions specify approved files, Extent cohort membership and the evidence required for each Shop scenario.
+- **Producer.** Qualify Java annotation resolution, XML reading and source and artifact inventory.
+- **Consumer.** Exercise the shared feedback, naming and copied-source rules against local policy. J8 owns approved files, Extent cohort membership and each Shop scenario's evidence.
+- **Native suite.** The wrapper selects the six methods and one engine. Admission requires exactly one `ui.engine` occurrence directly owned by the original suite.
 
 | Feedback scope | Owner | Closure evidence |
 |---|---|---|
@@ -71,19 +65,15 @@ The local decisions specify approved files, Extent cohort membership and the evi
 
 Use the [producer feedback register](https://github.com/crististefanita/atf_j0/blob/main/docs/feedback/ATF_Governance_Library_Feedback.md) for shared mechanisms. Include the native rule ID, affected file or report, and the expected finding. In this project, keep the actionable adoption work in [active feedback](../feedback/README.md).
 
-Accept a new publication after producer qualification, loaded-binary verification and consumer tests. Recheck local policies on the current source, including the negative case and its repair.
-
-The evidence review reads each native suite once. The shared reader returns original counters, test outcomes and repeated properties.
-
-The local wrapper requires one engine label and checks the named scenario against its execution contract.
+- **Adoption.** Require producer qualification, loaded-binary verification and consumer tests. Recheck local policy against the current source, including refusal and repair.
+- **Evidence.** Read each suite once. The shared reader returns original counters, outcomes and repeated properties. The local wrapper checks engine and named scenario against the execution contract.
 
 ## Distribution and portability
 
 The JAR/POM pairs in `lib/` retain transitive dependencies. Maven bootstraps them from project-relative paths. Tests verify the origin and hash of the classes actually loaded.
 
-For parallel consumer runs, use distinct owned Maven local repositories through `-Dmaven.repo.local`.
-
-With a shared cache, finish bootstrap before native JVMs start and serialize reinstalls; Windows can lock loaded JARs.
+- Use a separate `-Dmaven.repo.local` for each parallel consumer run.
+- When using a shared cache, finish bootstrap before native JVMs start and serialize reinstalls. Windows can lock loaded JARs.
 
 ## Verification and limits
 

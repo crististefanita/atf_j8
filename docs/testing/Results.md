@@ -5,6 +5,8 @@ A result answers a declared question within a proof boundary. Read the original 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
+    accTitle: From a business question to a review decision
+    accDescr: Expected values and observed evidence support the native outcome. The original Extent report supports its review.
     Question["Business question"] -->|sets| Oracle["Expected value"]
     Question -->|directs| Observation["UI / API evidence"]
     Oracle -->|informs| Verdict["Native outcome"]
@@ -52,29 +54,24 @@ flowchart LR
 | Open evidence | Complete targets, captures, correlated API comparisons and explicit capture gaps where applicable |
 | Check RESULT and cleanup | Terminal outcome, owned release result and separate timing; cleanup cannot erase a body failure |
 
-`await` uses one monotonic deadline for polling, reading and evaluating readiness. On expiry, the audit records one failed observation.
+### Invocation and lifecycle
 
-If a browser read is still active, the lifecycle receipt records deferred release.
+- **Per invocation.** Each scenario owns its browser, data, comparisons and terminal outcome. One original Extent report groups the scenarios for each configured engine.
+- **Readiness.** `await` uses one monotonic deadline for polling, reading and evaluation. Expiry records one failed observation. An active browser read can defer release.
+- **Admission.** Current application admission accepts lifecycle schema `2` or `3` with `releaseStatus: RELEASED` for each invocation. Schema `3` records the ordered provider release phases.
+- **Timing.** The [qualification limits](Performance.md#qualification-limits) distinguish browser release from report publication.
 
-One original Extent report groups the existing scenarios for each configured engine. This groups publication only: every invocation keeps its own browser, data, comparisons and terminal outcome.
+### Match the native outcome to its original
 
-Both engines must support the same business propositions.
+The [single-invocation check](../../atf-governance/src/main/java/com/atf/governance/review/receipts/ReportRunReview.java) binds a Shop JUnit result to the original Selenium or Playwright HTML and audit from the same run.
 
-
-Current application admission accepts lifecycle schema `2` or `3` with `releaseStatus: RELEASED` for each invocation. Schema `3` also records the provider's ordered release phases.
-
-Use the [qualification limits](Performance.md#qualification-limits) to interpret browser release and report publication timings.
-
-For current acceptance, audit schema `2` stores the run ID and the original HTML SHA-256.
-
-Each Surefire testcase must contain exactly one matching `ATF_REPORT_RUN` line.
-
-Historical evidence retains its original schema.
+- **Audit.** Schema `2` stores the run ID and the original HTML SHA-256.
+- **Surefire.** Each testcase contains exactly one matching `ATF_REPORT_RUN` line.
+- **Selection.** The [bundle review](../../atf-governance/src/main/java/com/atf/governance/review/BundleReview.java) admits the full engine selection. Both engines support the same business propositions.
+- **Archive.** Historical evidence retains its original schema.
 
 ## Keep claims current
 
-The [comparison catalog](../../artifacts/README.md) retains both original reports next to their native results and audit.
-
-Counts and timings are run facts, not a permanent strategy: retrieve them from the qualified evidence when investigating a result.
-
-Compare engine selections by named methods and authored contracts. A new source digest, a clean document or an attractive report cannot replace a fresh execution when executable owners change.
+- Open both original reports, native results and audit through the [comparison catalog](../../artifacts/README.md).
+- Read counts and timings from the qualified run. Compare engines by named methods and authored contracts.
+- Rerun the affected selection when executable owners change.

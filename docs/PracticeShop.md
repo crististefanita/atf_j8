@@ -27,13 +27,10 @@ Price captured before checkout independently determines expected cart and order 
 | Payment → order | One successful payment check, one confirmation mutation | No automatic mutation retry |
 | UI → API invoice | Active cart, nonblank text order ID, one matching invoice and exact numeric total | Boolean or numeric order ID, ambiguous invoice or mismatched total |
 
-Only traffic from the configured API origin is captured. Sequence fences refer to request start, so an older delayed response cannot satisfy a new operation.
-
-Private JSON fields are redacted before storage. Browser credentials, tokens and raw request headers are not exported.
-
-The demo creates synthetic accounts and orders. No admin or invoice editing scenario is included.
-
-Recording ports and pure component inputs are framework controls; no application emulator replaces the public deployment.
+- **Capture.** Admit traffic from the configured API origin. The request-start fence excludes delayed responses from older operations.
+- **Privacy.** Retain redacted JSON, with credentials, tokens and raw request headers excluded.
+- **Scope.** The public deployment creates synthetic accounts and orders. This selection covers purchases and reads invoices.
+- **Component proof.** Recording ports and pure inputs exercise framework controls. Qualify application behavior on the public deployment.
 
 <details>
 <summary><strong>Prepare the existing-account fixture once</strong></summary>
@@ -62,14 +59,6 @@ For an isolated ToolShop, set `ATF_SHOP_API_URL` to its HTTPS API origin before 
 
 [Stages and controls](../atf-shop/README.md), [shared test sources](../atf-shop/src/test/java/com/atf/shop/ui) and [test strategy](testing/README.md) provide the implementation routes.
 
-The public demo may reset its data and invalidate the local account.
-
-Run explicit preparation before qualification. Verify sign-in and retain a stale fixture outside the project before creating a replacement.
-
-Tests never silently recreate the account or replay mutations.
-
-If registration or sign-in does not reach the required UI state, the report retains the original browser response alongside the UI observation in the failure context.
-
-The initial UI cause remains primary; no repeated login reconstructs evidence.
-
-Both runs use Pliers at the same price and quantity. Following a catalog reset, each run record retains the product ID observed in its own run. [Qualified Shop evidence](https://github.com/crististefanita/atf_j8/blob/8b0018e6fd7a3e272d93e34e28bc2a1950176c5f/manifest.json)
+- **Reset.** When the demo invalidates the account, retain the stale fixture outside the project, prepare a replacement explicitly and verify sign-in before qualification.
+- **Failure.** Keep the original UI cause and browser response together when registration or sign-in fails. Account creation and mutations require an explicit operation.
+- **Parity.** The two qualified runs used Pliers at the same price and quantity. Each kept the product ID it observed, including after a catalog reset. [Qualified Shop evidence](https://github.com/crististefanita/atf_j8/blob/8b0018e6fd7a3e272d93e34e28bc2a1950176c5f/manifest.json)

@@ -63,29 +63,24 @@ Use [Testing](../docs/testing/README.md) for browser opt-in, initialization and 
 
 </details>
 
-Actual request and completion events feed the neutral journal. An unavailable body stays unavailable; no separate request reconstructs it. The [API contract](../atf-api/README.md) separates capture from application validation.
+### Passive capture
 
-Passive event dispatch uses a browser-scoped CDP read, independent of the JavaScript context destroyed during navigation.
+- **Input.** Actual request and completion events feed the neutral journal. The [API contract](../atf-api/README.md) separates capture from application validation.
+- **Startup.** Capture starts after both CDP sessions are ready. Failure detaches the page session and allows a later startup attempt.
+- **Completion.** A browser-scoped CDP read dispatches events independently of page JavaScript. The bounded durable [Network buffer](https://chromedevtools.github.io/devtools-protocol/tot/Network/#method-enable) provides the body after the response callback.
+- **Gaps.** Unavailable bodies stay explicit. Retention, redaction and rejected reads have their own component controls.
+- **Control.** The component check rejects page evaluation and verifies one-time session release.
 
-Page capture becomes active once both CDP sessions are ready. If startup fails, the adapter detaches the page session and leaves capture available for a later attempt.
+### Navigation and release
 
-A component control rejects page evaluation and verifies one-time session release.
+| Situation | Provider behavior |
+|---|---|
+| URL read during navigation | Dispatch queued events before reading the current route. A component control checks the transition with cached SDK metadata. |
+| DOM read interrupted by navigation | Return one absent observation. Retry only the observation within the caller's existing budget. |
+| Browser closure or unrelated evaluation failure | Preserve the failure. [Navigation controls](src/test/java/com/atf/playwright/NavigationTrafficTest.java) |
 
-The provider reads completed responses from a bounded durable CDP buffer through the [Network contract](https://chromedevtools.github.io/devtools-protocol/tot/Network/#method-enable). It avoids synchronous body waits inside response callbacks.
-
-Missing buffers remain explicit capture gaps; no replacement login reconstructs the original exchange. Component controls cover retention, redaction and rejected reads.
-
-URL reads first dispatch queued navigation events.
-
-Cached SDK metadata cannot keep a wait on the old route; a component control verifies that transition without evaluating the page JavaScript context.
-
-A DOM read invalidated by navigation returns an absent observation once. The existing caller-owned budget may observe again; no action is replayed.
-
-Browser closure and unrelated evaluation failures propagate unchanged, as the [navigation controls](src/test/java/com/atf/playwright/NavigationTrafficTest.java) verify.
-
-JUnit records `context-close`, `browser-close` and `playwright-stop`. Use `DEBUG=pw:browser` to follow the close request, process exit and temporary-directory cleanup within the browser phase.
-
-The [shutdown component](src/test/java/com/atf/playwright/PlaywrightShutdownBrowserComponentIT.java) stalls graceful close in the bundled driver and checks forced exit and profile cleanup. [Component evidence](../artifacts/README.md#browser-release-component)
+- JUnit records `context-close`, `browser-close` and `playwright-stop`. `DEBUG=pw:browser` traces shutdown, process exit and temporary-directory cleanup.
+- The [shutdown component](src/test/java/com/atf/playwright/PlaywrightShutdownBrowserComponentIT.java) holds graceful close open and checks forced exit and profile cleanup. [Original evidence](../artifacts/README.md#browser-release-component)
 
 <a id="browser-preparation"></a>
 

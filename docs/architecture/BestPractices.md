@@ -85,17 +85,12 @@ flowchart LR
 | Truthful lifecycle | Are setup, abort, body and cleanup outcomes distinguishable? | JUnit adapter components |
 | Auditable evidence | Can a checkpoint explain expected, actual and result together? | Reporting adapter and original HTML |
 
-Keep annotated tests in `src/test`; reusable page helpers stay in their owner's `src/main`. Write code, comments and diagnostics in English.
-
-Localized product values remain test data. Bounded waits observe the required condition; sleeps and weakened expectations do not repair an unstable test.
-
-Separate adjacent method and constructor declarations with a blank physical line, including bodyless interface methods. Keep documentation and annotations with their method.
-
-Comment-only and comment-internal blank lines cannot replace the separator; the rule uses the syntax tree rather than matching Java-like example text.
-
-Choose the smallest layer that can observe the failure. A negative control must reject the intended defect with its rule, source and repair hint, then accept the actual repair.
-
-Recording ports qualify components, not application acceptance.
+- **Location.** Keep annotated tests in `src/test` and reusable page helpers in the owner's `src/main`.
+- **Language.** Write code, comments and diagnostics in English. Keep localized product values in test data.
+- **Readiness.** Use bounded waits for the required condition and preserve the original expectation.
+- **Source layout.** Separate adjacent methods and constructors with a blank physical line, including bodyless interface methods. Keep documentation and annotations with the declaration. The syntax-tree rule requires a blank outside comments.
+- **Negative control.** Choose the smallest layer that can observe the exact rule, source and repair. Exercise both the intended refusal and its actual repair.
+- **Acceptance.** Use recording ports for component proof and native application evidence for application claims.
 
 ## Review evidence and maintain both editions
 
@@ -129,11 +124,9 @@ protect different boundaries. None alone certifies the entire project.
 
 The [application contract](../PracticeShop.md) and [RAG process](../RAG.md) define concrete responsibilities.
 
-For reports, measure opened content in the actual viewport and retain its source inventory. A refusal must identify the exact rule, file, owner and recheck command.
-
-A negative control must reject its intended defect and accept a real repair; an unrelated failure is not proof.
-
-The [documentation map](../README.md) routes each guide to its owner. Legend checks enforce a bounded reading structure; authors still verify that each bullet explains the actual diagram and its live source.
+- Measure expanded report content in the actual viewport and retain its source inventory.
+- Check that a refusal names the intended rule, file, owner and recheck command, then accept the real repair.
+- Use the [documentation map](../README.md) to find the owner. Check each legend bullet against the diagram and live source.
 
 ## Business intent and OOP boundaries
 

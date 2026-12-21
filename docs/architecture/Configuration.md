@@ -18,13 +18,9 @@ JVM properties override its supported keys. Invalid values fail before acquiring
 | app.base.url | https://practicesoftwaretesting.com | HTTP(S), without embedded credentials |
 | reports.directory | artifacts/runs | Project-relative or explicitly absolute output |
 
-Optional binary keys are absent from the default file. JVM overrides `-Dui.browser.binary` and `-Dui.driver.binary` remain available for explicitly prepared executables.
-
-A missing key and a blank value have the same meaning.
-
-Relative paths resolve from the captured project root. Relative output cannot escape it through parent traversal.
-
-The optional atf.project.root JVM property selects that root explicitly when launching outside its hierarchy.
+- **Optional binaries.** Omit the keys in defaults. An omitted or blank value selects the same behavior. Use `-Dui.browser.binary` or `-Dui.driver.binary` for explicitly prepared executables.
+- **Relative output.** Resolve from the captured project root and stay inside it.
+- **External launch.** Set `atf.project.root` explicitly when starting outside the project hierarchy.
 
 | Boundary | Budget |
 |---|---|
@@ -100,10 +96,6 @@ mvn -B -ntp -Pui '-Dui.engine=playwright' '-Dui.browser.binary=<browser-file>' v
 | shop.billing.* | Country, postal code, number, street, city and state | Fill after asynchronous lookup settles |
 | shop.account.file | config/practice-shop-account.local.properties | Project-relative and Git-ignored; independent of test ordering |
 
-[Explicit preparation](../PracticeShop.md) creates the existing account once. New-account registration remains a UI action in its scenario. No workspace path belongs in maintained defaults.
-
-The public demo may reset its data and invalidate the local account.
-
-Run explicit preparation before qualification. Verify sign-in and retain a stale fixture outside the project before creating a replacement.
-
-Tests never silently recreate the account or replay mutations.
+- **Existing account.** Use [explicit preparation](../PracticeShop.md) before qualification and verify sign-in. After a public-demo reset, retain the stale fixture outside the project before preparing a replacement.
+- **New account.** Registration remains a UI action in its scenario. Only explicit preparation replaces the existing-account fixture.
+- **Defaults.** Keep maintained paths project-relative and machine-specific values in local overrides.

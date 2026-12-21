@@ -73,13 +73,12 @@ Checks inspect typed audit events through the local UI port. Failure cases prese
 
 ## Verification and report reading
 
-Default verification runs the module's component controls. The ui profile adds the existing six real application scenarios.
+A passing Shop JUnit result is read with the [original Selenium or Playwright HTML](../docs/testing/Results.md#read-one-engine-report).
+The [single-invocation check](../atf-governance/src/main/java/com/atf/governance/review/receipts/ReportRunReview.java) binds the report and audit to the same run.
 
-New-account registration and existing-account sign-in happen in SETUP, before purchase checkpoints.
-
-For style changes, apply the published Checkstyle profile to both Shop Java source sets. Preserve the original XML and confirm that the shared reader covered the complete inventory.
-
-Rerun the Shop component suite. [Quality profile and evidence](../docs/governance/ATF_Governance_Library.md)
+- **Selection.** Default verification runs component controls. The UI profile adds the six existing application scenarios.
+- **Account setup.** New-account registration and existing-account sign-in run in SETUP before purchase checkpoints.
+- **Source changes.** Apply the published Checkstyle profile to both Shop Java source sets, retain the original XML and check inventory coverage. Rerun the component suite. [Quality evidence](../docs/governance/ATF_Governance_Library.md)
 
 <details>
 <summary><strong>Owner checks and existing engine selections</strong></summary>

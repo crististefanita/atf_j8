@@ -51,37 +51,25 @@ flowchart LR
 | `THEN` | Checkpoint with expected and observed values | Consumer comparison | Owns the semantic decision and its failure evidence |
 | `RESULT` | Terminal PASS, FAIL or SKIP after teardown | JUnit and Reporting adapters | Reconciles lifecycle outcome with comparison ownership |
 
-The table is the shortest review route from a source-authored event to the
-rendered claim. If a row has no owner or proof limit, the report is descriptive
-but not auditable.
+### Verify the published result
 
-Completed operations preceding a checkpoint are attached to that checkpoint and then cleared. Later checkpoints do not inherit earlier actions.
+| Decision | Evidence to verify |
+|---|---|
+| Attach actions | Attach completed operations to the next checkpoint, then clear them. |
+| Handle trailing actions | Keep unvalidated actions as execution steps. |
+| Retain the original | The adapter writes `extent-report.html` in the isolated engine and timestamp directory. |
+| Match the source | Check labels, expected and actual values and terminal verdict against the original HTML. |
+| Admit a result | Refuse unfinished invocations and passing bodies without comparisons. |
+| Preserve the cause | A rejection remains FAIL. A successful release preserves any body failure. |
 
-Trailing actions without a validation remain execution steps and do not become business proof.
-
-The generated artifact is always named `extent-report.html` inside the isolated engine/timestamp directory.
-
-This stable name makes a retained report directly recognisable without changing the published Reporting library or copying its renderer.
-
-The component contract checks the source labels, expected/actual values, terminal verdict and the independently inspected HTML.
-
-The adapter preserves the original failure. A rejected comparison remains FAIL even if a caller requests PASS; successful teardown does not hide a failed body.
-
-An unfinished invocation or a passing body without comparisons is rejected.
-
-Successful owned close publishes `AND Release configured browser` in TEARDOWN. A close failure retains its original cause and publishes no success breadcrumb.
-
-Reporter failures after close remain diagnostic failures without relabeling the browser operation itself as failed.
+- **Owned close.** Successful release records `AND Release configured browser` in TEARDOWN. On failure retain the original cause and omit the success marker.
+- **Publication error.** Record a reporter failure after close as its own diagnostic. The browser operation retains its observed result.
 
 ## Presentation contract
 
-External evidence bundles keep the original HTML and native XML beside a verification receipt.
+The [comparison catalog](../artifacts/README.md) leads to the original before and after HTML, audit, native XML and execution receipts.
 
-The [comparison catalog](../artifacts/README.md) retains the original before and after reports with their audit, native results and execution receipts.
-
-Its `sourceInputs` digests bind the test to the page helpers, lifecycle, actions and selected provider that produced the evidence.
-
-Governance rejects stale sources or altered artifacts; a passing receipt does not certify layout.
+- `sourceInputs` binds the run to the page helpers, lifecycle, actions and selected provider. Admission detects stale sources and altered artifacts.
 
 - Cells follow the shared 240-character preview. The neutral comparison retains
   complete supplied values; the visible preview alone is not their full audit.
@@ -91,9 +79,8 @@ Governance rejects stale sources or altered artifacts; a passing receipt does no
 - Tests, Category, Fails and Overview are views of the same published evidence.
   Copies in secondary views must not satisfy original-owner assertions.
 
-Component controls inspect the original DOM, reject altered verdicts and verify action cardinality and collapsed state.
-
-Browser audits additionally check disclosure interaction, layout and external-resource independence.
+- Component controls inspect the original DOM, verdicts, action cardinality and collapsed state.
+- Rendered review checks interaction, layout and independence from external resources.
 
 See [testing strategy](testing/README.md), [architecture](architecture/Architecture.md) and the
 [report catalog](../artifacts/README.md) for selection and retained proof.
@@ -119,11 +106,9 @@ Only a qualified library publication can close the finding; generated HTML remai
 
 UI+API checkpoints attach requests and responses observed in the same browser. Validations retain status, product and cart identity, quantity, invoice and independent total.
 
-Run the existing `ShopPurchaseUiIT` to see the full purchase with UI and browser API validation.
-
-In the Extent report, open **Network Inspector** at the end of the test body for methods, routes, HTTP statuses and checkpoint correlation.
-
-The original redacted request and response remain under **API validation** at each checkpoint, including when a UI observation fails.
+1. Run the existing `ShopPurchaseUiIT` for the purchase with UI and browser API verification.
+2. Open **Network Inspector** at the end of the test body for methods, routes, statuses and checkpoint correlation.
+3. Open **API validation** at the checkpoint for the original redacted exchange, including when a UI observation fails.
 
 | Evidence | Ownership | Check |
 |---|---|---|
@@ -133,19 +118,14 @@ The original redacted request and response remain under **API validation** at ea
 | audit.json | Source-event projection, method, engine and PNG digests | Reconcile named native XML and original HTML |
 | Release | Original files and pinned execution inputs | Governance admission before retention |
 
-The published inspector checks common structure and the simple UI profile.
+| Check | Scope |
+|---|---|
+| Published inspector | Common structure and simple UI evidence |
+| Nested UI + API | Original checkpoint ownership, counts, cells and PNG digests. The total comparison can reject a checkpoint whose UI checks pass. |
+| Missing response | Explicit capture gap and original comparison rejection. Keep the primary cause alongside the library diagnostic. |
+| Missing observed value | Keep Actual empty and the verdict in its own column. The audit checks each cell by position. |
 
-For nested UI+API, the adapter checks checkpoint ownership, cardinality, cells and PNG digests on the original HTML.
-
-A negative control rejects an API total mismatch even when UI passes.
-
-[RAG review](RAG.md) keeps this limit explicit. DOM inspection does not replace visual review at 1100 px in TAB MCP.
-
-An unavailable API body remains a capture gap. The comparison keeps its original rejection.
-
-The adapter recognizes the library’s secondary finding for that gap and preserves the primary failure.
-
-Absent observations retain empty cells and the rejected verdict in the report. The audit compares every cell by position; an absent value cannot remove the Actual column or shift the verdict into it.
+[RAG review](RAG.md) requires rendered review at 1100 px in TAB MCP for layout and interaction.
 
 <a id="actions-readability"></a>
 ## Actions readability at 1100 px

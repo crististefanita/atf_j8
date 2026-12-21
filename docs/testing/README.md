@@ -75,13 +75,10 @@ Setup account operations are distinct from purchase checkpoints; the providers n
 | Shared governance publication | Producer proof, loaded JAR, admitted scope and preserved native discovery | Local policy and historical evidence; a changed POM cannot reaccept an old execution |
 | Reporting publication | Producer proof, consumer controls and original rendered review | The exact published pair and source-authored audit values |
 
-Default verification runs local unit, component, integration and governance checks without starting browsers. Select local browser components explicitly.
-
-[Shop Quick in CI](../../.github/workflows/shop-quick.yml) runs existing checks for the Shop contract, UI, JUnit lifecycle and evidence admission. Its artifact keeps the original JUnit results and the [LangGraph replay](../RAG.md#langgraph-review).
-
-The ui profile adds the six application methods; it does not create separate Selenium and Playwright test sources.
-
-Current framework results and historical executions have separate homes in the [artifact catalog](../../artifacts/README.md).
+- **Default.** Run local unit, component, integration and governance checks. Select browser components explicitly.
+- **UI profile.** Run the same six application methods on each engine.
+- **CI.** [Shop Quick](../../.github/workflows/shop-quick.yml) runs existing contract, UI, lifecycle and evidence checks. Its artifact keeps original JUnit results and the [LangGraph replay](../RAG.md#langgraph-review).
+- **Evidence.** Find current framework results and historical executions through the [artifact catalog](../../artifacts/README.md).
 
 <details>
 <summary><strong>Execution recipes — default and existing browser selections</strong></summary>
@@ -118,13 +115,9 @@ Keep unsuccessful diagnostics outside qualified releases. A new hash still needs
 | SKIP | Explicit disabling or consumer abort remains distinct | Failed initialization and failed cleanup do not become SKIP |
 | Negative controls | The enclosing test confirmed the intended refusal and repair | Inner FAIL diagnostics are not extra application executions |
 
-Qualify engines sequentially and reconcile class, method and source identity, not just test counts.
-
-Native JVM memory is separate from the browser; setup, comparisons and release have distinct evidence and costs.
-
-[Provider preparation](../../atf-playwright/README.md#browser-preparation) owns
-Chromium installation; [best practices](../architecture/BestPractices.md) owns test authoring.
-
-[Interpreting results](Results.md) explains how to read outcomes and original evidence.
+- Qualify engines sequentially and reconcile test class, method and source.
+- Read JVM memory separately from browser costs. Setup, comparison and release each have their own evidence.
+- Follow [provider preparation](../../atf-playwright/README.md#browser-preparation) for Chromium and [best practices](../architecture/BestPractices.md) for authoring.
+- Read outcomes with the [original evidence guide](Results.md).
 
 [Lifecycle measurements](Performance.md) explains the timing fields and how to compare runs.

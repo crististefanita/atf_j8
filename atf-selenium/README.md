@@ -73,12 +73,8 @@ Use [Testing](../docs/testing/README.md) for browser opt-in, initialization and 
 
 </details>
 
-Performance logs and generic CDP commands read the actual Chrome session traffic. No version-specific generated CDP classes or request replay are used.
+### Passive capture
 
-Durations come from CDP timestamps. The [API contract](../atf-api/README.md) preserves the same semantics as Playwright.
-
-Startup drains the performance log before exposing capture. If the read fails, the adapter disables capture and preserves the original cause.
-
-The passive Network buffer is bounded and retained outside the renderer to survive navigation. Evidence remains the original browser response; authentication is never replayed to reconstruct a lost body.
-
-The [CDP contract](https://chromedevtools.github.io/devtools-protocol/tot/Network/#method-enable) explains this preservation.
+- **Input.** Performance logs and generic CDP commands read the actual Chrome session. CDP timestamps supply durations through the shared [API contract](../atf-api/README.md).
+- **Startup.** Drain the performance log before exposing capture. On failure, disable capture and preserve the original cause.
+- **Body.** The bounded [CDP Network buffer](https://chromedevtools.github.io/devtools-protocol/tot/Network/#method-enable) survives renderer navigation. Keep the original response and report unavailable bodies as capture gaps.

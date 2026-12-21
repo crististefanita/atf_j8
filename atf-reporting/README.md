@@ -1,12 +1,6 @@
 # Reporting adapter
 
-The adapter sends actions, expected and observed values, and original failures to the published Reporting API. The producer owns the Extent renderer, styles and interaction.
-
-The consumer keeps each original as `extent-report.html` and verifies that the input evidence reaches the report. [Reporting publication](../lib/README.md)
-
-`ReportRun.REPORT_FILE_NAME` is the consumer source of truth for the filename; `config/atf.yaml` records the same value as the reviewable external contract.
-
-A change must update both the adapter proof and the artifact guidance.
+J8 maps actions, comparisons and original failures into the published Extent renderer.
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
@@ -35,11 +29,16 @@ flowchart LR
 
 ## Ownership
 
+The [published Extent Reporting package](../lib/README.md#reporting-package-adopted-here) identifies the library J8 adopts. The [consumer verification](../lib/reporting-verification.json) records the JAR actually loaded.
+
 | Source | Responsibility |
 |---|---|
 | [Entry point](src/main/java/com/atf/reporting/ReportRun.java) | Maps comparisons and checkpoint actions into the published renderer |
 | src/test | Private component checks and negative controls |
 | [Architecture](../docs/architecture/Architecture.md) | Cross-module composition and lifecycle |
+
+- `ReportRun.REPORT_FILE_NAME` owns the `extent-report.html` name. `config/atf.yaml` exposes the same value for review.
+- Update adapter proof and the artifact guidance together when the report contract changes.
 
 ## Verification
 
