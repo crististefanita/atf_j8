@@ -54,11 +54,15 @@ Când elementul rămâne ascuns sau inactiv, verifică starea pe care o așteapt
 | src/test | Verificări private ale componentelor și controale negative |
 | [Arhitectură](../docs/architecture/Architecture.md) | Compoziția modulelor și ciclul de viață |
 
+<a id="verification"></a>
+
 ## Verificare
 
-[Testul de eliberare](src/test/java/com/atf/selenium/SeleniumReleaseBrowserComponentIT.java) verifică ambele faze și păstrarea măsurătorilor la un al doilea `close()`. [Dovezile originale](../artifacts/README.md#browser-release-component) păstrează măsurătorile.
+Pe Windows, [testul profilului blocat din main](https://github.com/crististefanita/atf_j8/blob/main/atf-selenium/src/test/java/com/atf/selenium/SeleniumProfileTest.java) verifică ștergerea profilului Selenium sub blocaj de partajare. Consultă [măsurătorile pe faze](../docs/testing/Performance.md#read-the-timing-record).
 
-[Ghidul măsurătorilor](../docs/testing/Performance.md) explică duratele. [Regula de admitere](../atf-governance/src/main/java/com/atf/governance/review/selection/SelectionEvidenceRules.java) verifică motorul și măsurătorile pe invocare.
+Pentru o selecție Selenium pe Windows, [limitele de calificare](../docs/testing/Performance.md#qualification-limits) disting durata publicării raportului de durata eliberării browserului. [Regula de admitere](../atf-governance/src/main/java/com/atf/governance/review/selection/SelectionEvidenceRules.java) verifică motorul și timpii invocării din raportul original.
+
+[Testul de eliberare](src/test/java/com/atf/selenium/SeleniumReleaseBrowserComponentIT.java) verifică ambele faze și păstrarea măsurătorilor la a doua închidere. Consultă [dovezile originale](../artifacts/README.md#browser-release-component).
 
 <details>
 <summary><strong>Rulează responsabilul cu dependențele necesare din reactor</strong></summary>

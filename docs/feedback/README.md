@@ -10,8 +10,8 @@ Trimite verificările reutilizabile prin [contractul bibliotecii](../governance/
 |---|---|---|---|
 | F-081 | P2 | [Guvernanță](../governance/Governance.md) | Păstrează refuzul și remedierea native pentru matrice și verificările de profil. [Domeniul reviziei](Testing_Selection_Review.md) |
 | F-082 | P2 | [Guvernanță](../governance/Governance.md) | Păstrează refuzul și remedierea native pentru profilul comun al selectorilor RAG. [Domeniul reviziei](Testing_Selection_Review.md#rag-selection-scope) |
-| F-091 | P2 | [Guvernanță](../governance/Governance.md) | Păstrează noile recipise J8 în rularea Actions de origine. Înregistrează rularea și păstrează rapoartele originale sub amprenta recipisei. [Revizia recipisei](../governance/ATF_Test_Changes_Baseline.md#ci-receipt-review) |
-| F-069 | P3 | [Adaptor de raportare](../../atf-reporting/README.md) | Corelează rapoartele Extent originale cu dovezile de execuție salvate. Verifică dacă raportul Selenium se închide în cel mult 60 de secunde. Trimite producătorului defectele de randare |
+| F-091 | P2 | [Guvernanță](../governance/Governance.md) | Verifică recepția în rularea Actions care a produs-o. Redeschide rapoartele originale și refuză arhiva unei alte rulări. [Revizia recipisei](../governance/ATF_Test_Changes_Baseline.md#ci-receipt-review) |
+| F-069 | P3 | [Adaptor de raportare](../../atf-reporting/README.md) | Corelează rapoartele Extent cu dovezile originale. Compară `reportCloseMillis` pentru selecția Selenium cu [plafonul de publicare](../testing/Performance.md#qualification-limits). Trimite defectele de randare producătorului |
 | F-077 | P3 | [RAG](../../atf-rag/README.md) | Indică fișierul cu UTF-8 invalid. Un test cu surse mixte trebuie să păstreze citările valide și să respingă sursele invalide selectate explicit |
 
 <details>
@@ -26,3 +26,8 @@ Trimite verificările reutilizabile prin [contractul bibliotecii](../governance/
 F-090 închis. Contractul acceptă un ID de comandă JSON textual nevid și respinge valori numerice sau booleene. [Fixture-ul comun](../../atf-governance/contracts/shop/shop-acceptance.json)
 
 F-092 închis. Proba de componentă separă eticheta ECO vizibilă de identitatea produsului. [Proba JUnit](../../atf-shop/src/test/java/com/atf/shop/flow/ProductNameTest.java)
+
+## Domeniile schimbărilor
+
+- [F-093 Remedierea guvernanței](Governance_Repair.md)
+- [F-094 Ciclul de viață Chrome pe Windows](Windows_Chrome_Lifecycle.md)

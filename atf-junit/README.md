@@ -54,16 +54,12 @@ Vezi [testarea](../docs/testing/README.md) pentru profilul aplicației și dovez
 
 ## Responsabilitatea selecției și costurile măsurate
 
-O selecție nativă folosește un singur JVM secvențial și o singură sesiune de raportare.
+| Domeniu | Responsabilitate și măsurare |
+|---|---|
+| Selecție nativă | Un JVM secvențial, configurație imuabilă și un raport comun. Depozitul rădăcină Jupiter închide raportul după toate clasele. |
+| Invocare | Fiecare invocare pornește și eliberează propriul browser. Adaptorul consemnează verdictul testului înainte de eliberare. |
+| Fișă de ciclu de viață | `lifecycle.json` păstrează timpi monotoni. `releasePhases` enumeră pașii de eliberare încercați, cu durată și rezultat. |
 
-Depozitul rădăcină Jupiter închide sesiunea după încheierea tuturor claselor; fiecare invocare continuă să deschidă și să elibereze propriul browser.
-
-Configurația rămâne imuabilă pe durata selecției.
-
-`lifecycle.json` consemnează durate monotone pentru achiziție, pregătire, eliberare și publicarea raportului. Lista `releasePhases` păstrează numele, durata și rezultatul fiecărui pas încercat.
-
-O eliberare amânată are lista goală în fișa originală. Fișele istorice păstrează durata totală și schema originală. [Dovezi de componentă](../artifacts/README.md#browser-release-component)
-
-O operație eșuată își păstrează cauza nativă; o măsurătoare nu o transformă în succes.
-
-Teardown-ul consemnează verdictul testului, eliberează browserul și închide raportul. Erorile de eliberare și raportare rămân atașate cauzei inițiale când aceasta există.
+- **Durate.** Achiziția, pregătirea și eliberarea se măsoară per invocare. Publicarea raportului se măsoară per selecție.
+- **Eliberare amânată.** Fișa originală păstrează lista de faze goală. Fișele istorice păstrează durata totală și schema originală. [Dovezi de componentă](../artifacts/README.md#browser-release-component)
+- **Eșec.** Cauza nativă rămâne principală. Erorile de eliberare și raportare i se atașează dacă există.

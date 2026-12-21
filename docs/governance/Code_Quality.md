@@ -22,8 +22,8 @@ flowchart LR
 <details>
 <summary><strong>Referințe — reguli și rulare</strong></summary>
 
-- [Profilul comun de analiză Java](https://github.com/crististefanita/atf_j0/blob/main_RO/atf-governance-kit/toolkit/README.md)
-- [Analiza statică în ATF AI](https://github.com/crististefanita/ATF_AI/blob/main_RO/docs/quality/Static_Analysis.md)
+- [Profilul comun de analiză Java](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/toolkit/README.md#shared-configuration-for-java-analysis)
+- [Analiza statică în ATF AI](https://github.com/crististefanita/ATF_AI/blob/main/docs/quality/Static_Analysis.md)
 - [Lansatorul auditului nativ](../../scripts/Run-CodeQuality.ps1)
 
 </details>

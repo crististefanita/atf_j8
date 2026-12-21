@@ -93,12 +93,12 @@ flowchart LR
 <details>
 <summary><strong>Rulează aceeași selecție și compară</strong></summary>
 
-Folosește checkout-uri curate pentru revizia inițială și a doua revizie. Păstrează calea primei dovezi. Inițializează `$review` din [comenzile de citire](#comenzi-de-citire).
+Folosește checkout-uri curate pentru revizia inițială și a doua revizie. Păstrează calea primei dovezi. Inițializează `$review` din [comenzile de citire](#read-only-commands).
 
 ```powershell
-# În checkout-ul de referință
+# In the baseline checkout
 $before = .\scripts\Run-ReportEvidence.ps1 -Kind e2e -Engine playwright
-# În checkout-ul cu refactorizarea
+# In the refactored checkout
 $after = .\scripts\Run-ReportEvidence.ps1 -Kind e2e -Engine playwright
 mvn @review "-Dexec.args=compare-captured . `"$before`" `"$after`""
 ```
@@ -140,6 +140,8 @@ mvn -B -ntp -pl atf-governance '-Dtest=ProjectGovernanceTest#documentationKeepsO
 ```
 
 </details>
+
+<a id="read-only-commands"></a>
 
 ## Comenzi de citire
 

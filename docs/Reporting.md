@@ -51,52 +51,33 @@ flowchart LR
 | `THEN` | Checkpoint cu valori așteptate și observate | Comparația consumatorului | Deține decizia semantică și dovezile erorii |
 | `RESULT` | PASS, FAIL sau SKIP final după teardown | Adaptoarele JUnit și Reporting | Reconciliază rezultatul ciclului cu responsabilitatea comparației |
 
-Tabelul este cea mai scurtă rută de revizuire de la evenimentul din sursă la
-afirmația randată. Dacă un rând nu are responsabil și limită, raportul este
-descriptiv, dar nu auditabil.
+### Verifică rezultatul publicat
 
-Operațiunile încheiate înaintea unui checkpoint sunt atașate acestuia și apoi eliminate din lista în așteptare. Checkpoint-urile ulterioare nu moștenesc acțiuni.
+| Decizie | Dovada de verificat |
+|---|---|
+| Atașarea acțiunilor | Atașează operațiile încheiate punctului de control următor și golește lista în așteptare. |
+| Acțiuni rămase | Păstrează acțiunile fără comparație drept pași executați. |
+| Păstrarea originalului | Adaptorul scrie `extent-report.html` în directorul izolat al motorului și al rulării. |
+| Corelarea cu sursa | Verifică etichetele, valorile așteptate și observate și verdictul terminal în HTML-ul original. |
+| Admiterea rezultatului | Refuză invocările neîncheiate și testele trecute fără comparații. |
+| Păstrarea cauzei | O comparație respinsă rămâne FAIL. Eliberarea reușită păstrează cauza eșecului din corpul testului. |
 
-Acțiunile finale fără validare rămân pași executați și nu devin dovezi business.
-
-Artefactul generat se numește întotdeauna `extent-report.html` în directorul izolat motor/timestamp.
-
-Numele stabil face raportul păstrat recognoscibil fără modificarea bibliotecii Reporting sau copierea renderer-ului.
-
-Contractul de componentă verifică etichetele sursă, valorile așteptat/observat, verdictul final și HTML-ul inspectat independent.
-
-Adaptorul păstrează eroarea originală. Comparația respinsă rămâne FAIL chiar dacă apelantul cere PASS; curățarea reușită nu ascunde eroarea corpului.
-
-Invocarea neîncheiată sau corpul trecut fără comparații este respins.
-
-Închiderea reușită publică `AND Release configured browser` în TEARDOWN. O eroare de închidere își păstrează cauza și nu publică un succes fals.
-
-Erorile de raportare apărute după închidere rămân diagnosticări și nu schimbă sensul operației de browser încheiate.
+- **Eliberarea resurselor.** Succesul consemnează `AND Release configured browser` în TEARDOWN. Un eșec păstrează cauza și omite marcajul de succes.
+- **Eroarea de publicare.** Raportează separat eroarea de publicare apărută după închidere. Operația în browser își păstrează rezultatul observat.
 
 ## Contractul de prezentare
 
-Pachetele externe de dovezi păstrează HTML-ul și XML-ul nativ originale împreună cu dovada verificării.
+[Catalogul comparației](../artifacts/README.md) conduce la HTML-ul original, auditul, XML-ul nativ și recipisele celor două execuții.
 
-[Catalogul comparației](../artifacts/README.md) păstrează cele două rapoarte originale alături de audit, rezultatele native și recipisele execuțiilor.
+- `sourceInputs` leagă rularea de pagini, ciclu de viață, acțiuni și furnizorul selectat. Admiterea respinge sursele învechite și artefactele alterate.
+- Celulele afișează o previzualizare de 240 de caractere. Comparația neutră păstrează valorile primite integral.
+- Fiecare punct de control deține un PNG cu întregul viewport configurat. Afișarea păstrează proporțiile imaginii și contextul paginii.
+- Dovezile HTTP apar când browserul observă un schimb real.
+- Tests, Category, Fails și Overview arată aceleași dovezi. Verifică apartenența la scenariu în raportul original.
+- Probele de componentă inspectează DOM-ul original, verdictele, numărul acțiunilor și starea detaliilor.
+- Revizia randată verifică interacțiunea, așezarea și funcționarea fără resurse externe.
 
-Hash-urile `sourceInputs` leagă testul de helper-ele paginilor, lifecycle, acțiuni și furnizorul selectat care au produs dovezile.
-
-Guvernanța respinge surse învechite sau artefacte alterate; chitanța trecută nu certifică așezarea.
-
-- Celulele folosesc previzualizarea comună de 240 de caractere. Comparația neutră
-  păstrează valorile complete; previzualizarea singură nu reprezintă întregul lor audit.
-- Fiecare checkpoint al aplicației deține un PNG inclus al întregului viewport
-  configurat. Afișarea păstrează proporțiile imaginii și contextul paginii.
-- Evenimentele exclusiv UI nu fabrică dovezi HTTP cerere/răspuns.
-- Tests, Category, Fails și Overview sunt vederi ale acelorași dovezi publicate.
-  Copiile secundare nu pot satisface aserțiunile despre responsabilul original.
-
-Controalele de componentă inspectează DOM-ul original, resping verdictele alterate și verifică numărul acțiunilor și starea colapsată.
-
-Auditul în browser verifică și interacțiunea, așezarea și independența față de resurse externe.
-
-Vezi [strategia de testare](testing/README.md), [arhitectura](architecture/Architecture.md) și
-[catalogul rapoartelor](../artifacts/README.md) pentru selecție și dovezi.
+Consultă [strategia de testare](testing/README.md), [arhitectura](architecture/Architecture.md) și [catalogul rapoartelor](../artifacts/README.md) pentru selecție și dovezi.
 
 <details>
 <summary><strong>Revizia randării și limita renderer-ului partajat</strong></summary>
@@ -119,11 +100,9 @@ Doar o publicație calificată a bibliotecii poate închide constatarea; octeți
 
 Checkpoint-urile UI+API atașează cererile și răspunsurile observate în același browser. Validările păstrează statusul, identitatea produsului și coșului, cantitatea, factura și totalul independent.
 
-Scenariul existent `ShopPurchaseUiIT` parcurge cumpărarea cu validări UI și API observate în browser.
-
-În raportul Extent, **Network Inspector**, la finalul corpului testului, arată metodele, rutele, statusurile HTTP și checkpoint-urile asociate.
-
-Cererea și răspunsul original redactat se deschid în **API validation**, inclusiv când observația UI eșuează.
+1. Rulează `ShopPurchaseUiIT` pentru cumpărarea cu dovezi UI și API observate în browser.
+2. Deschide **Network Inspector** la finalul corpului testului. Verifică metodele, rutele, statusurile și asocierea cu punctele de control.
+3. Deschide **API validation** la punctul de control pentru schimbul original redactat. Consultă-l și când observația UI eșuează.
 
 | Dovadă | Responsabilitate | Control |
 |---|---|---|
@@ -133,19 +112,14 @@ Cererea și răspunsul original redactat se deschid în **API validation**, incl
 | audit.json | Proiecție a evenimentelor sursă, metodă, motor și hash-uri PNG | Reconciliere cu XML-ul nominal și HTML-ul original |
 | Release | Fișiere originale și intrări de execuție fixate | Admitere prin guvernanță înaintea retenției |
 
-Inspectorul publicat verifică structura comună și profilul UI simplu.
+| Control | Domeniu |
+|---|---|
+| Inspectorul publicat | Structura comună și dovezile UI simple. |
+| UI + API în același punct de control | Verifică sursa, numărul de observații, celulele și capturile. Un total greșit respinge comparația chiar dacă UI a trecut. |
+| Răspuns indisponibil | Păstrează lipsa explicită a capturii, verdictul comparației și cauza principală lângă diagnosticul bibliotecii. |
+| Valoare observată absentă | Păstrează celula Actual goală și verdictul în coloana lui. Auditul verifică pozițiile celulelor. |
 
-Pentru UI+API imbricat, adaptorul verifică în HTML-ul original responsabilitatea checkpoint-ului, cardinalitatea, celulele și amprentele PNG.
-
-Testul negativ respinge un total API greșit chiar dacă UI trece.
-
-[Revizia RAG](RAG.md) păstrează această limită explicită. Inspectarea DOM nu înlocuiește revizia vizuală la 1100 px în TAB MCP.
-
-Un corp API indisponibil rămâne o lipsă de captură. Comparația își păstrează verdictul inițial de respingere.
-
-Adaptorul recunoaște constatarea secundară a bibliotecii pentru acea lipsă și păstrează eșecul principal.
-
-Observațiile absente păstrează celulele goale și verdictul respins în raport. Auditul compară poziția fiecărei celule; o valoare absentă nu poate elimina coloana Actual sau muta verdictul în locul ei.
+[Revizia RAG](RAG.md) cere verificarea randării și interacțiunii la 1100 px în TAB MCP.
 
 <a id="actions-readability"></a>
 ## Lizibilitatea acțiunilor la 1100 px

@@ -31,6 +31,8 @@ flowchart LR
 
 </details>
 
+<a id="read-the-timing-record"></a>
+
 ## Cum citești duratele
 
 | Durată | Cum o interpretezi |

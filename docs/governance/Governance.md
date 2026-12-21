@@ -3,44 +3,13 @@
 Fiecare constatare indică regula, sursa și repararea. Controalele negative trebuie
 să respingă intrarea modificată și să accepte corecția efectivă.
 
-| Regulă | Contract protejat | Direcția de reparare |
-|---|---|---|
-| GENERIC-IDENTITY | Identități de sursă reutilizabile | Folosește pachete com.atf, coordonate generice și linkuri relative |
-| PACKAGE-OWNER / PACKAGE-PATH | Fiecare sursă Java aparține modulului său | Păstrează main și test în namespace-ul responsabilului |
-| SDK-OWNER | API-urile furnizorilor rămân în adaptoare | Folosește API-ul UI neutru în pagini și teste business |
-| MAVEN-OWNER | Dependențele respectă scope-urile | Păstrează compoziția aplicației și JUnit în test în afara responsabililor lor |
-| LIBRARY-SOURCE / LIBRARY-ORIGIN | Renderer-ul publicat este consumat efectiv | Restaurează perechea exactă și verifică hash-ul JAR-ului încărcat |
-| CODE-ENGLISH | Cod, comentarii și diagnosticări în engleză | Păstrează valorile localizate ca date; revizuiește manual sensul textului |
-| DOC-COMMAND / DOC-DISCLOSURE | Operațiunile nu ascund strategia | Folosește secțiuni colapsate și echilibrate pentru comenzi |
-| DOC-DIRECTION / DOC-LEGEND / DOC-READING | Documentele explică fluxul concis | Folosește diagrame orizontale, legende, tabele echilibrate și paragrafe focalizate |
-| DOC-LINK | Legăturile urmează refactorizarea | Repară ținta relativ la acest proiect |
-| DOC-TECHNOLOGY | Tehnologiile publice urmează modelele selectate | Păstrează un tabel colapsat; citește versiunile și declarațiile din POM-urile proiectului și publicației |
-| DOC-ORIENTATION / DOC-FEEDBACK-ROUTE / DOC-PRACTICES-ROUTE | Primul ecran explică scopul și pașii următori | Păstrează prezentarea vizibilă, trimite spre lucrări active și leagă standardul de redactare |
-| DOC-STYLE / DOC-FENCE-LANGUAGE | Markdown semantic portabil | Elimină marcajele locale de prezentare și declară limbajul real al fiecărui exemplu |
-| DOC-DIAGRAM-SIZE | Diagramele de flux explică o relație utilă | Folosește minimum trei noduri și o legendă pentru fiecare diagramă |
-| REPORT-AUDIT / REPORT-NAME | Dovezile Extent rămân trasabile de la evenimentul sursă la HTML-ul păstrat | Păstrează `GIVEN → WHEN → THEN → RESULT`, valorile așteptat/observat și numele explicit `extent-report.html`; repară împreună adaptorul și proba componentei |
-| DOC-DIAGRAM-STYLE / DOC-DIAGRAM-LABEL / DOC-DIAGRAM-EDGE | Fiecare diagramă folosește aceeași așezare compactă | Aplică profilul documentat și folosește concepte concise și un verb pe fiecare relație |
-| DOC-FENCE | Exemplele rămân distincte de markup-ul activ | Închide blocurile de cod; tag-urile literale nu pot ascunde comenzi necolapsate |
-| RETAINED-REVIEW-INTEGRITY | Admiterea păstrată și fiecare fișier legat | Conservă auditul original al documentelor la calea arhivată declarată; nu rescrie hash-uri istorice |
-| DOC-PAIR / DOC-TRANSLATION | Corespondența documentelor EN/RO | Păstrează căile, comenzile și țintele în timp ce traduci explicațiile |
-| RUNNER-JUPITER / RUNNER-OWNER | Un singur runner și un adaptor cu limite clare | Folosește adnotări Jupiter; API-ul său rămâne în atf-junit, iar motoarele și launcher-ele în test |
-| IMPORT-EXPLICIT | Dependențe Java vizibile | Înlocuiește importurile wildcard cu tipurile folosite efectiv |
-| JUNIT-MEMORY | JVM de testare cu limite clare | Păstrează un singur heap de 128m..512m, un fork și verificarea memoriei native |
-| DOC-DIAGRAM-RELATIONS / DOC-REFERENCES | Diagrame utile și trasabile | Păstrează două relații reale distincte, legendă locală și referințe sursă colapsate |
-
-| DOC-LEGEND-POSITION / DOC-LEGEND-COLLAPSE | O legendă locală urmează direct fiecare diagramă | Păstrează eticheta prima, secțiunea colapsată și explicațiile fără imbricare |
-| DOC-LEGEND-BULLETS / DOC-LEGEND-READING | Explicații schematice în locul blocurilor de paragrafe | Folosește 2–5 bullet-uri directe de cel mult 200 de caractere sursă; păstrează relația și limita dovezii |
-
-| DOC-DOCS-ROUTE / DOC-GUIDE-ROUTE | Rute vizibile către harta documentației și ghidurile curente | Leagă harta din rădăcină și fiecare ghid din hartă; comentariile, exemplele și detaliile colapsate nu pot furniza ruta |
-
-| DOC-CURRENT-EVIDENCE | Ghidul verificării trimite la calificarea selectată în catalog | Actualizează traseul vizibil în ambele ediții; comentariile și exemplele ascunse nu pot furniza navigarea |
-| APP-OWNER-REACTOR / APP-OWNER-SCOPE / APP-OWNER-SELECTION | Un singur responsabil Shop pentru scenarii și helper-e | Păstrează runner-ul și furnizorii în scope test; profilul ui adaugă metodele existente fără suprimarea controalelor |
-
 ## Practici revizuite
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
+    accTitle: De la schimbare la remedierea verificată
+    accDescr: Inspectează schimbarea, reproduce refuzul și verifică remedierea înainte de actualizarea dovezii.
     Change["Schimbare deținută"] -->|declanșează| Check["Parsare și inspecție"]
     Check -->|identifică| Finding["Regulă, sursă, reparație"]
     Finding -->|ghidează| Probe["Respingere și remediere"]
@@ -59,10 +28,43 @@ flowchart LR
 <details>
 <summary><strong>Referințe — implementare și controale negative</strong></summary>
 
-[Reguli Java](../../atf-governance/src/main/java/com/atf/governance/BoundaryRules.java);
-[Structură Markdown](../../atf-governance/src/main/java/com/atf/governance/DocumentationRules.java);
-[Probe de cod](../../atf-governance/src/test/java/com/atf/governance/JavaGovernanceTest.java);
-[Probe de documentație](../../atf-governance/src/test/java/com/atf/governance/documentation/DocumentationRulesTest.java).
+- [Reguli Java](../../atf-governance/src/main/java/com/atf/governance/BoundaryRules.java) · [Probe de cod](../../atf-governance/src/test/java/com/atf/governance/JavaGovernanceTest.java)
+- [Structură Markdown](../../atf-governance/src/main/java/com/atf/governance/DocumentationRules.java) · [Probe de documentație](../../atf-governance/src/test/java/com/atf/governance/documentation/DocumentationRulesTest.java)
+
+</details>
+
+<details>
+<summary><strong>Indexul regulilor — contract și remediere</strong></summary>
+
+| Regulă | Contract protejat | Direcția de reparare |
+|---|---|---|
+| GENERIC-IDENTITY | Identități de sursă reutilizabile | Folosește pachete com.atf, coordonate generice și linkuri relative |
+| PACKAGE-OWNER / PACKAGE-PATH | Fiecare sursă Java aparține modulului său | Păstrează main și test în namespace-ul responsabilului |
+| SDK-OWNER | API-urile furnizorilor rămân în adaptoare | Folosește API-ul UI neutru în pagini și teste business |
+| MAVEN-OWNER | Dependențele respectă scope-urile | Păstrează compoziția aplicației și JUnit în test în afara responsabililor lor |
+| LIBRARY-SOURCE / LIBRARY-ORIGIN | Renderer-ul publicat este consumat efectiv | Restaurează perechea exactă și confirmă identitatea JAR-ului încărcat |
+| CODE-ENGLISH | Cod, comentarii și diagnosticări în engleză | Păstrează valorile localizate ca date; revizuiește manual sensul textului |
+| DOC-COMMAND / DOC-DISCLOSURE | Operațiunile nu ascund strategia | Folosește secțiuni colapsate și echilibrate pentru comenzi |
+| DOC-DIRECTION / DOC-LEGEND / DOC-READING | Documentele explică fluxul concis | Folosește diagrame orizontale, legende, tabele echilibrate și paragrafe focalizate |
+| DOC-LINK | Legăturile urmează refactorizarea | Repară ținta relativ la acest proiect |
+| DOC-TECHNOLOGY | Tehnologiile publice urmează modelele selectate | Păstrează un tabel colapsat; citește versiunile și declarațiile din POM-urile proiectului și publicației |
+| DOC-ORIENTATION / DOC-FEEDBACK-ROUTE / DOC-PRACTICES-ROUTE | Primul ecran explică scopul și pașii următori | Păstrează prezentarea vizibilă, trimite spre lucrări active și leagă standardul de redactare |
+| DOC-STYLE / DOC-FENCE-LANGUAGE | Markdown semantic portabil | Elimină marcajele locale de prezentare și declară limbajul real al fiecărui exemplu |
+| DOC-DIAGRAM-SIZE | Diagramele de flux explică o relație utilă | Folosește minimum trei noduri și o legendă pentru fiecare diagramă |
+| REPORT-AUDIT / REPORT-NAME | Dovezile Extent rămân trasabile de la evenimentul sursă la HTML-ul păstrat | Păstrează `GIVEN → WHEN → THEN → RESULT`, valorile așteptat/observat și numele explicit `extent-report.html`; repară împreună adaptorul și proba componentei |
+| DOC-DIAGRAM-STYLE / DOC-DIAGRAM-LABEL / DOC-DIAGRAM-EDGE | Fiecare diagramă folosește aceeași așezare compactă | Aplică profilul documentat și folosește concepte concise și un verb pe fiecare relație |
+| DOC-FENCE | Exemplele rămân distincte de markup-ul activ | Închide blocurile de cod; tag-urile literale nu pot ascunde comenzi necolapsate |
+| RETAINED-REVIEW-INTEGRITY | Admiterea păstrată și fiecare fișier legat | Conservă auditul original al documentelor la calea arhivată declarată; nu rescrie hash-uri istorice |
+| DOC-PAIR / DOC-TRANSLATION | Corespondența documentelor EN/RO | Păstrează căile, comenzile și țintele în timp ce traduci explicațiile |
+| RUNNER-JUPITER / RUNNER-OWNER | Un singur runner și un adaptor cu limite clare | Folosește adnotări Jupiter; API-ul său rămâne în atf-junit, iar motoarele și launcher-ele în test |
+| IMPORT-EXPLICIT | Dependențe Java vizibile | Înlocuiește importurile wildcard cu tipurile folosite efectiv |
+| JUNIT-MEMORY | JVM de testare cu limite clare | Păstrează un singur heap de 128m..512m, un fork și verificarea memoriei native |
+| DOC-DIAGRAM-RELATIONS / DOC-REFERENCES | Diagrame utile și trasabile | Păstrează două relații reale distincte, legendă locală și referințe sursă colapsate |
+| DOC-LEGEND-POSITION / DOC-LEGEND-COLLAPSE | O legendă locală urmează direct fiecare diagramă | Păstrează eticheta prima, secțiunea colapsată și explicațiile fără imbricare |
+| DOC-LEGEND-BULLETS / DOC-LEGEND-READING | Explicații schematice în locul blocurilor de paragrafe | Folosește 2–5 puncte de cel mult 200 de caractere sursă; păstrează relația și limita dovezii |
+| DOC-DOCS-ROUTE / DOC-GUIDE-ROUTE | Rute vizibile către harta documentației și ghidurile curente | Leagă harta din rădăcină și fiecare ghid din hartă; comentariile, exemplele și detaliile colapsate nu pot furniza ruta |
+| DOC-CURRENT-EVIDENCE | Ghidul verificării trimite la calificarea selectată în catalog | Actualizează traseul vizibil în ambele ediții; comentariile și exemplele ascunse nu pot furniza navigarea |
+| APP-OWNER-REACTOR / APP-OWNER-SCOPE / APP-OWNER-SELECTION | Un singur responsabil Shop pentru scenarii și helper-e | Păstrează runner-ul și furnizorii în scope test; profilul ui adaugă metodele existente fără suprimarea controalelor |
 
 </details>
 
@@ -75,9 +77,7 @@ flowchart LR
 
 ## Responsabilitatea sursei și a artefactului
 
-Regulile pentru surse împart un singur JavaSourceContext admis în controlul nativ al inventarului. Profilul declară granițele proiectului; numele de compatibilitate apelează algoritmii comuni.
-
-Schimbarea namespace-ului nu poate ascunde motoare de guvernanță copiate.
+Poarta de inventar folosește un singur JavaSourceContext pentru sursele admise. J8 declară granițele modulelor, iar biblioteca publicată furnizează verificările comune.
 
 | Control | Limită executabilă | Reparație |
 |---|---|---|
@@ -91,32 +91,10 @@ Schimbarea namespace-ului nu poate ascunde motoare de guvernanță copiate.
 | DOC-SUMMARY / DOC-COMMENT | Marcajele vizibile și echilibrate furnizează etichetele secțiunilor | Închide comentariile și etichetează fiecare detaliu colapsat |
 | DOC-TABLE-SHAPE | Antetul, separatorul și corpul au coloane corespondente | Repară rândul; păstrează barele escape și din cod inline |
 
-[Bunele practici](../architecture/BestPractices.md) dețin standardul concis de redactare pentru documentație și teste.
-
-Controlul tehnologiilor citește Markdown operativ: comentariile, exemplele în blocuri de cod și secțiunile fără legătură nu pot furniza un rând lipsă.
-
-Rolurile trimit spre declarații selectate, inclusiv dependențele pentru configurare și verificarea HTML.
-
-Fiecare diagramă menținută cere propria legendă și secțiune de referințe la sursă, inclusiv în README-urile modulelor.
-
-Comentariile Mermaid și etichetele între ghilimele nu furnizează relații; muchiile repetate sau nodurile izolate nu umflă fluxul.
-
-Wrapper-ele Maven și prompturile shell respectă aceeași cerință a rețetelor colapsate.
-
-Testul local al granițelor sursei verifică fișierul, linia și remedierea raportate pentru lipsa unei linii goale. Suita fixată a producătorului acoperă spațiile, comentariile, adnotările și formele declarațiilor Java.
-
-Consultă [controalele locale](../../atf-governance/src/test/java/com/atf/governance/ProjectGovernanceTest.java) și [calificarea bibliotecii](ATF_Governance_Library.md).
-
-Bugetele declarate de dimensiune păstrează responsabilitățile mici. Java 21 și
-Jupiter rămân baza selectată.
-
-Pachetele generice sunt `com.atf.<owner>`; coordonatele Maven locale folosesc com.atf. Identitatea numerotată a checkout-ului rămâne în afara surselor reutilizabile și a titlurilor.
-
-Versiunile externe și proveniența istorică a publicației rămân intacte.
-
-Producătorul deține implementarea renderer-ului și testele sale native. Consumatorul deține maparea evenimentelor, ciclul JUnit, testele adaptoarelor și acceptanța proprie în browser.
-
-Încheierea unei acțiuni nu înlocuiește comparația business.
+- **Documente.** Leagă rolurile tehnologice de declarațiile selectate și pune legenda și sursele lângă fiecare diagramă. [Reguli de redactare](../architecture/BestPractices.md)
+- **Surse.** Proba locală indică fișierul, linia și remedierea pentru o linie goală lipsă. Producătorul acoperă spațierea, comentariile, adnotările și declarațiile. [Controale locale](../../atf-governance/src/test/java/com/atf/governance/ProjectGovernanceTest.java) · [Calificarea bibliotecii](ATF_Governance_Library.md)
+- **Identitate.** Java 21 și Jupiter sunt baza proiectului. Folosește `com.atf.<owner>` pentru pachete și `com.atf` pentru coordonatele locale. Păstrează versiunile externe și proveniența publicației.
+- **Reporting.** Producătorul deține rendererul și testele sale. Consumatorul deține maparea, ciclul de viață, testele adaptorului și acceptanța în browser. Comparația decide verdictul.
 
 ## Configurație și proveniență
 
@@ -133,46 +111,37 @@ YAML dintr-un modul, baza ieșirii, perechea fizică și locația unică a prove
 
 | Contract | Control executabil | Limita dovezii |
 |---|---|---|
-| Intrări ale responsabililor selectați | REPORT-SOURCE-MISSING / REPORT-SOURCE-SCOPE / REPORT-STALE | Intrări declarate exacte, nu o urmă de execuție sau calificarea întregului lanț de furnizare |
-| Ediții pereche | DOC-PAIR-EXECUTABLE / DOC-PAIR-GRAPH / DOC-PAIR-STRUCTURE | Cod, topologie, valori numerice din tabele și structură de lectură; sensul traducerii cere revizie |
-| Navigare locală | DOC-ANCHOR | Fișierul Markdown trebuie să declare și fragmentul cerut; site-urile externe nu sunt calificate |
-| Feedback | FEEDBACK-ID / FEEDBACK-PRIORITY / FEEDBACK-OWNER / FEEDBACK-ACTIVE / FEEDBACK-CONTENT | Doar lucrări locale active; fără evaluări, comparații, rânduri închise sau istoric de execuții |
+| Intrările setului de responsabili | REPORT-SOURCE-MISSING / REPORT-SOURCE-SCOPE / REPORT-STALE | Inventarul exact al intrărilor declarate pentru selecție. |
+| Ediții pereche | DOC-PAIR-EXECUTABLE / DOC-PAIR-GRAPH / DOC-PAIR-STRUCTURE | Cod, topologie, date numerice și structură de citire. Sensul traducerii rămâne în revizia editorială. |
+| Navigare locală | DOC-ANCHOR | Fișierul Markdown declară și fragmentul cerut. |
+| Feedback | FEEDBACK-ID / FEEDBACK-PRIORITY / FEEDBACK-OWNER / FEEDBACK-ACTIVE / FEEDBACK-CONTENT | Lucrări locale active cu criteriu verificabil. |
 
-| Domeniu | Conținut |
+<details>
+<summary><strong>Domeniul și păstrarea dovezii</strong></summary>
+
+- **Rulare curentă.** Păstrează POM-urile selectate, sursele de producție, resursele, configurația, testele selectate și perechea Reporting. Adaptorul celuilalt motor și guvernanța au arii proprii.
+- **Intrări modificate.** Recalifică selecția când intrările de execuție sunt adăugate, șterse sau modificate.
+- **Revizie istorică.** Verifică identitatea fișierelor față de sursa capturată. Păstrează HTML-ul și XML-ul originale și consemnează metoda retrospectivă.
+- **Păstrare.** Catalogul conduce la HTML-ul Extent acceptat. Recipisele native stau în directorul extern al dovezilor.
+
+</details>
+
+[Indexul de feedback](../feedback/README.md) păstrează ID-ul, prioritatea, legătura către responsabil și criteriul observabil de închidere.
+
+- P1 blochează corectitudinea, P2 semnalează o problemă importantă și P3 una minoră. Elimină rândul după acceptanță.
+- Păstrează notele în reviziile citate, comparațiile în afara listei active și practicile stabile la responsabil.
+
+| Întrebare | Regulă executabilă |
 |---|---|
-| Legat de rulare | POM-urile selectate, Java și resursele de producție, configurația, testele și resursele selectate, perechea Reporting fizică |
-| În afara selecției | Celălalt furnizor și implementarea guvernanței |
-
-Intrările noi sau eliminate invalidează o chitanță păstrată parțial.
-
-O revizie de metadate poate extinde proveniența doar după dovedirea identității octeților față de baza sursă înregistrată. Păstrează HTML/XML originale și descrie metoda retrospectivă.
-
-Intrările runtime schimbate cer o execuție calificată nouă; un hash nou, singur, nu este o reparație.
-
-Indexul de feedback este registrul ToDo-urilor active, nu o evaluare sau arhivă. Folosește ID, prioritate P1/P2/P3, responsabil local cu link și criteriu observabil.
-
-P1 blochează corectitudinea, P2 este important, iar P3 este minor. Elimină rândul după acceptanță; nu păstra rânduri CLOSED.
-
-Notele aparțin dovezilor de revizie citate; cercetarea comparativă rămâne în afara listei active. Practicile stabile aparțin acestui ghid.
-
-Doar HTML-ul Extent acceptat aparține artefactelor. Păstrează recipisele de execuție și guvernanță într-un director extern explicit de dovezi, în afara feedback-ului.
-
-Politici pure pentru surse: [inventarul de intrări](../../atf-governance/src/main/java/com/atf/governance/evidence/EvidenceInputRules.java)
-și [paritatea edițiilor](../../atf-governance/src/main/java/com/atf/governance/TranslationRules.java).
-
-[Ancorele locale](../../atf-governance/src/main/java/com/atf/governance/DocumentationRules.java)
-și [verificarea comună cu profilul local de feedback](../../atf-governance/src/main/java/com/atf/governance/GovernanceProfiles.java)
-completează verificările documentelor, fără a adăuga scenarii în browser.
+| Ce intrări aparțin rulării? | [Inventarul de intrări](../../atf-governance/src/main/java/com/atf/governance/evidence/EvidenceInputRules.java) |
+| Sunt aliniate edițiile? | [Paritatea edițiilor](../../atf-governance/src/main/java/com/atf/governance/TranslationRules.java) |
+| Se pot urma legăturile și feedbackul? | [Ancore locale](../../atf-governance/src/main/java/com/atf/governance/DocumentationRules.java) · [Profilul de feedback](../../atf-governance/src/main/java/com/atf/governance/GovernanceProfiles.java) |
 
 ## Limitele traducerii și ale verificării limbii
 
-Auditul pereche verifică fiecare cale Markdown menținută, prezența explicațiilor, comenzile, limbajele blocurilor și țintele relative. Fișierele runtime comune rămân identice.
-
-Mutațiile native resping engleza netradusă și comenzile modificate.
-
-Verificarea caracterelor nu dovedește întregul sens în engleză sau română. Revizuiește explicația completă față de codul live, inclusiv diagramele și limitele dovezilor.
-
-Scannerul sursei verifică și comentariile în engleză în afara literalelor de date.
+- **Audit pereche.** Verifică traseele menținute, explicațiile, comenzile, limbajele exemplelor și țintele relative. Sursele de execuție comune au propriul contract.
+- **Probe native.** Controalele refuză proza engleză netradusă și comenzile schimbate. Scannerul sursei verifică limba comentariilor în afara literalelor de date.
+- **Revizie editorială.** Compară sensul EN/RO cu sursele, diagramele și limitele fiecărei dovezi.
 
 <details>
 <summary><strong>Verificări ale responsabilului și auditul efectiv al documentelor pereche</strong></summary>
@@ -200,15 +169,9 @@ Folosește rădăcinile existente ale celor două ediții. Auditul respinge căi
 | RAG-HTML / REPORT-VALUES | Celule originale și responsabilitatea checkpoint-ului | Restaurează dovezile așteptat/observat și PNG-ul sursă |
 | RAG-RETENTION | Un singur lot final release-uri verificate | Verifică noii candidați înaintea curățării; păstrează eșecurile separat |
 
-Dovezile istorice se verifică față de blob-urile Git fixate, fără să fie declarate acceptanță curentă. [Procesul RAG](../RAG.md) cere separat revizie semantică și vizuală.
-
-Revizia vizuală deschide detaliile tuturor selectorilor lungi și respinge tăierea orizontală după deschidere.
-
-[Verificările explicațiilor diagramelor](../../atf-governance/src/main/java/com/atf/governance/DocumentationRules.java) și [probele de încălcare și remediere](../../atf-governance/src/test/java/com/atf/governance/documentation/DocumentationRulesTest.java) resping legendele împrumutate, paragrafele decorative, exemplele ascunse și elementele prea lungi.
-
-Constatările indică documentul, regula, remedierea și comanda de reverificare.
-
-Biblioteca comună verifică intrările declarate față de obiectele Git fixate. [Contractul bibliotecii](ATF_Governance_Library.md) identifică probele producătorului și limitele dovezii istorice.
+- **Dovezi istorice.** Verifică intrările declarate față de sursa capturată. [Contractul bibliotecii](ATF_Governance_Library.md) identifică probele producătorului și limitele lor.
+- **Randare.** Deschide detaliile selectorilor lungi și verifică depășirea orizontală. [Procesul RAG](../RAG.md) verifică și sensul dovezii.
+- **Structură.** [Probele documentare](../../atf-governance/src/test/java/com/atf/governance/documentation/DocumentationRulesTest.java) refuză legende împrumutate, proză de umplutură, exemple ascunse și elemente prea lungi. Diagnosticul indică regula, documentul și remedierea.
 
 ## Admiterea bibliotecii comune
 
@@ -223,6 +186,5 @@ trebuie reparat un control sau dovada sa.
 - `GOV-ORIGIN` și `GOV-NATIVE-DISCOVERY` cer JAR-ul real și toate identitățile native anterioare.
 - Bugetele rămân locale: legende de 2–5 puncte, maximum 200 de caractere, proză de 224 de caractere fără destinațiile linkurilor și un singur fork de 128–512 MiB.
 
-Dovezile originale de browser își păstrează octeții capturați și identitățile intrărilor. Integritatea istorică nu stabilește acceptarea curentă: intrările executabile schimbate cer o execuție nouă calificată.
-
-Calificarea componentei comune și auditul perechii își păstrează domeniile distincte și nu înlocuiesc dovezile aplicației.
+- Recalifică execuția când se schimbă intrările executabile. Dovezile istorice de browser păstrează fișierele originale și identitatea intrărilor.
+- Componentele comune, documentația pereche și dovezile aplicației au fiecare propria verificare de admitere.

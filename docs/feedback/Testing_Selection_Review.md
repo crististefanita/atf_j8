@@ -2,6 +2,12 @@
 
 [Matricea operațiilor UI](../testing/ATF_TestingGuide.md#ui-operation-proof) include verificarea dovezilor. Un link de componentă lipsă indică rândul și remedierea. [Control verificat](../governance/ATF_Test_Changes_Baseline.md#ui-operation-proof-review).
 
+## Responsabilii execuției și admiterea ciclului de viață
+
+F-095 leagă intrările execuției de responsabilii declarați ai aplicației. [Ghidul rezultatelor](../testing/Results.md#read-one-engine-report) indică schema de ciclu de viață admisă de poarta nativă.
+
+[Controlul verificat](../governance/ATF_Test_Changes_Baseline.md#execution-owner-and-lifecycle-review).
+
 <details>
 <summary><strong>Selecție nativă și admitere timpurie</strong></summary>
 
@@ -87,11 +93,21 @@ testChanges:
 <summary><strong>Controlul publicării Governance Kit</strong></summary>
 ```yaml
 testChanges:
-  - id: GOVERNANCE-KIT-G19
+  - id: GOVERNANCE-KIT-G19-EN
+    status: ACTIVE
+    base: e5566374b918cdc7b9474fbfd90fa929023cd4d9
+    expires: 2027-01-03
+    reason: Select the qualified producer pair and retain the local governance and binary admission.
+    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.governance.SharedGovernanceAdoptionTest test'
+    paths:
+      - pom.xml
+      - atf-governance/src/main/java/com/atf/governance/ConsumerGovernancePolicy.java
+      - lib/library-provenance.json
+  - id: GOVERNANCE-KIT-G19-RO
     status: ACTIVE
     base: 5448a28f69a77af1fa3245a22b210009c31fe687
     expires: 2027-01-03
-    reason: Selectează perechea calificată de producător și păstrează guvernanța locală și admiterea binarelor.
+    reason: Select the qualified producer pair and retain the local governance and binary admission.
     proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.governance.SharedGovernanceAdoptionTest test'
     paths:
       - pom.xml

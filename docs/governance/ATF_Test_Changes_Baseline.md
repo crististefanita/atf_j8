@@ -43,7 +43,7 @@ flowchart LR
 
 - [Politica proiectului](Governance.md)
 - [Punctul de intrare pentru revizie](../../atf-governance/src/test/java/com/atf/governance/ProtectedTestChangesIT.java)
-- [Registrul bibliotecii comune](https://github.com/crististefanita/atf_j0/blob/main_RO/docs/governance/ATF_Test_Changes_Baseline.md)
+- [Registrul bibliotecii comune](https://github.com/crististefanita/atf_j0/blob/main/docs/governance/ATF_Test_Changes_Baseline.md)
 
 </details>
 
@@ -73,15 +73,16 @@ mvn -B -ntp -pl atf-governance "-Dtest=$selection" "-Datf.governance.testChanges
 <a id="ci-receipt-review"></a>
 ### Recipisă arhivată în Actions
 
-Folosește [fluxul de revizie protejată](../../.github/workflows/test-change-review.yml) pentru candidatul J8 selectat. Fluxul rulează testul JUnit local cu profilul căilor protejate.
+Folosește [fluxul de revizie protejată](../../.github/workflows/test-change-review.yml) pentru a califica schimbările aprobate și a verifica recipisele originale.
 
 | Intrare sau rezultat | Ce folosești |
 |---|---|
-| Bază de revizie | SHA-ul complet al strămoșului ales la revizie, din istoricul candidatului. |
-| Rularea cu recipisa | ID-ul rulării Actions J8 cu `test-change-receipts` când se aplică un control verificat. |
-| Dovezile reviziei | Domeniul, diagnosticul, codurile de ieșire și XML-ul Surefire original când a rulat testul nativ. |
+| Bază de revizie | Strămoșul exact revizuit din istoricul candidatului. |
+| Calificarea controalelor | Folosește identificatorii aprobați pentru refuz și selecția Maven declarată. Rularea care le produce publică recipisele. |
+| Rularea cu recipisa | Selectează rularea reușită care a produs originalele. Fluxul restabilește arhiva din acea încercare. |
+| Dovezile reviziei | Păstrează domeniul, diagnosticele și rezultatul nativ al reviziei. |
 
-Arhiva conține un director pentru fiecare amprentă de recipisă. Testul verifică fișierele originale față de domeniul Git și selecția nativă declarate.
+Fluxul verifică arhiva față de rularea și încercarea care au produs-o. Poarta nativă verifică apoi domeniul și selecția declarată.
 
 ## Controale verificate
 
@@ -1157,3 +1158,51 @@ testChanges:
       - atf-playwright/src/test/resources/playwright/forced-close.cjs
       - atf-selenium/src/test/java/com/atf/selenium/SeleniumReleaseBrowserComponentIT.java
 ```
+
+<a id="execution-owner-and-lifecycle-review"></a>
+
+## Responsabilii execuției și revizia ciclului de viață
+
+Revizia F-095 înregistrată leagă intrările execuției de responsabilii aplicației și verifică schema publicată. Recipisele aparțin reviziei care le-a produs.
+
+<details>
+<summary><strong>Control verificat pentru execuție și ciclu de viață</strong></summary>
+
+```yaml
+testChanges:
+  - id: F-095-J8-QUALITY
+    status: VERIFIED
+    evidenceSha256: 43099657ce9567d7308fd1b3da3a16122202f1dc9b8bb3d7a31f48881b7b44bb
+    base: 7d3fe0e48dc7bea963bac087e7770e029afc1671
+    expires: 2027-01-03
+    reason: Bind execution pins to declared application owners and keep lifecycle documentation aligned with native admission.
+    proof: 'mvn -B -ntp -pl atf-governance -Dtest=ProtectedTestChangesIT,ApplicationAlignmentTest,TestingDocumentationRulesTest,SelectionEvidenceRulesTest,EvidenceAdmissionTest,SourceInputReviewTest test'
+    paths:
+      - atf-governance/src/main/java/com/atf/governance/DocumentationRules.java
+      - atf-governance/src/main/java/com/atf/governance/documentation/TestingDocumentationRules.java
+      - atf-governance/src/main/java/com/atf/governance/review/BundleReview.java
+      - atf-governance/src/main/java/com/atf/governance/review/ExecutionInputs.java
+      - atf-governance/src/main/java/com/atf/governance/review/selection/SelectionEvidenceRules.java
+  - id: F-095-J8-REVIEW-FIXTURE
+    status: VERIFIED
+    evidenceSha256: a78c37bbc0aeb71c75a52a40903985bf4cb0019a45143d80ae43014ef1d3a091
+    base: 1107ea578a26e88df59d1aeaed5033cfa455d86f
+    expires: 2027-01-04
+    reason: Give the replacement-policy test its declared execution owners so it exercises receipt binding.
+    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.governance.review.ReviewContractTest test'
+    paths:
+      - atf-governance/src/test/java/com/atf/governance/review/ReviewContractTest.java
+  - id: J8-EDITION-SEMANTICS-EN
+    status: VERIFIED
+    evidenceSha256: 69e1f6a5b9c4a86beedbf56b151face0d164ab81b2ea76d967ae112dd620e036
+    base: cffe8de5a920bc0913cda64ba06f75f3df34a7dc
+    expires: 2027-01-04
+    reason: Verify bilingual Results admission and explain the Windows lock at the canonical Selenium test.
+    proof: 'mvn -B -ntp -pl atf-selenium,atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.governance.documentation.TestingDocumentationRulesTest,com.atf.selenium.SeleniumProfileTest test'
+    paths:
+      - atf-governance/src/main/java/com/atf/governance/documentation/TestingDocumentationRules.java
+      - atf-governance/src/test/java/com/atf/governance/documentation/TestingDocumentationRulesTest.java
+      - atf-selenium/src/test/java/com/atf/selenium/SeleniumProfileTest.java
+```
+
+</details>
