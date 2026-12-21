@@ -73,8 +73,12 @@ Checks inspect typed audit events through the local UI port. Failure cases prese
 
 ## Verification and report reading
 
+<a id="shop-execution-receipt"></a>
+
 A passing Shop JUnit result is read with the [original Selenium or Playwright HTML](../docs/testing/Results.md#read-one-engine-report).
 The [single-invocation check](../atf-governance/src/main/java/com/atf/governance/review/receipts/ReportRunReview.java) binds the report and audit to the same run.
+
+For an archived invocation, open the [named native selection](src/test/java/com/atf/shop/ui/ShopPurchaseUiIT.java) and the [execution receipt](../docs/testing/Results.md#match-original-shop-run). The receipt ties the original Surefire result, audit and Extent report to one run.
 
 - **Selection.** Default verification runs component controls. The UI profile adds the six existing application scenarios.
 - **Account setup.** New-account registration and existing-account sign-in run in SETUP before purchase checkpoints.

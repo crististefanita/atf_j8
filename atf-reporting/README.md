@@ -27,9 +27,13 @@ flowchart LR
 </details>
 
 
+<a id="reporting-to-shop"></a>
+
 ## Ownership
 
-The [published Extent Reporting package](../lib/README.md#reporting-package-adopted-here) identifies the library J8 adopts. The [consumer verification](../lib/reporting-verification.json) records the JAR actually loaded.
+The [published Reporting package](../lib/README.md) identifies the library J8 adopts. The [consumer verification](../lib/reporting-verification.json) records what its Maven selection loaded.
+
+For a purchase, follow the [Shop run and its execution receipt](../atf-shop/README.md#shop-execution-receipt).
 
 | Source | Responsibility |
 |---|---|
@@ -41,6 +45,7 @@ The [published Extent Reporting package](../lib/README.md#reporting-package-adop
 - Update adapter proof and the artifact guidance together when the report contract changes.
 
 ## Verification
+
 
 For Extent report publication, the [lifecycle measurements](../docs/testing/Performance.md#qualification-limits) explain how to read report close time.
 The [selection evidence rule](../atf-governance/src/main/java/com/atf/governance/review/selection/SelectionEvidenceRules.java) owns the limit for the full selection.

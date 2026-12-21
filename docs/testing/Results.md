@@ -61,14 +61,46 @@ flowchart LR
 - **Admission.** Current application admission accepts lifecycle schema `2` or `3` with `releaseStatus: RELEASED` for each invocation. Schema `3` records the ordered provider release phases.
 - **Timing.** The [qualification limits](Performance.md#qualification-limits) distinguish browser release from report publication.
 
+<a id="match-original-shop-run"></a>
+
 ### Match the native outcome to its original
 
 The [single-invocation check](../../atf-governance/src/main/java/com/atf/governance/review/receipts/ReportRunReview.java) binds a Shop JUnit result to the original Selenium or Playwright HTML and audit from the same run.
 
-- **Audit.** Schema `2` stores the run ID and the original HTML SHA-256.
-- **Surefire.** Each testcase contains exactly one matching `ATF_REPORT_RUN` line.
+- [Archived receipt after refactoring](../../artifacts/after/execution.json) · [Earlier independent receipt](../../artifacts/before/execution.json)
+- [Original Surefire result after refactoring](../../artifacts/after/junit.xml) · [Earlier Surefire original](../../artifacts/before/junit.xml)
+- [Native admission controls](../../atf-governance/src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java)
+
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Original evidence for one Shop invocation
+    accDescr: The receipt admits the native result, audit and Extent report when they belong to the same invocation.
+    Surefire["Surefire result"] -->|identifies run| Receipt["Execution receipt"]
+    Audit["Audit"] -->|matches run| Receipt
+    Audit -->|identifies| Extent["Original Extent"]
+    Receipt -->|admits| Extent
+```
+
+<details>
+<summary><strong>Legend — selection and run identity</strong></summary>
+
+- The receipt names the source, engine and native selection. It binds the original Surefire result, audit and Extent HTML.
+- The Surefire case carries exactly one matching `ATF_REPORT_RUN` marker. The audit identifies the same run and the original HTML.
+- An original from another run is refused even when the case, engine and verdict match.
+
+</details>
+
+<details>
+<summary><strong>References — original evidence and ownership</strong></summary>
+
+- [Comparison catalog](../../artifacts/README.md)
+
+</details>
+
+- **Archive.** Each captured run keeps its original schema. The [Reporting adoption record](../../lib/reporting-verification.json) covers its own Maven selection.
 - **Selection.** The [bundle review](../../atf-governance/src/main/java/com/atf/governance/review/BundleReview.java) admits the full engine selection. Both engines support the same business propositions.
-- **Archive.** Historical evidence retains its original schema.
+- **Replay.** The [LangGraph pilot](../RAG.md#langgraph-review) resumes the archived review and leaves admission to the native check.
 
 ## Keep claims current
 

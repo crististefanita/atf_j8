@@ -16,7 +16,7 @@ The [documentation map](docs/README.md) routes each question to one owner.
 |---|---|---|
 | Business | Six neutral application scenarios with explicit expected/observed comparisons | The consumer comparison decides acceptance |
 | Runtime | JUnit lifecycle plus the selected Playwright or Selenium provider | Provider mechanics remain behind the neutral UI contract |
-| Reporting | A consumer adapter to the published Reporting library and a stable Extent artifact | `GIVEN → WHEN → THEN → RESULT`, with the original HTML inspected after closure |
+| Reporting | [Adopted Reporting package and Shop receipt](atf-reporting/README.md#reporting-to-shop) | `GIVEN → WHEN → THEN → RESULT`, with the original HTML inspected after closure |
 
 
 ## The evidence flow

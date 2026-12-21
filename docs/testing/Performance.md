@@ -53,7 +53,7 @@ The [selection evidence rule](../../atf-governance/src/main/java/com/atf/governa
 
 Preparation is measured separately from browser acquisition. Report publication measures the whole selection, while browser release belongs to each invocation.
 
-The [Windows profile-lock test](../../atf-selenium/src/test/java/com/atf/selenium/SeleniumProfileTest.java) exercises profile cleanup. The [JUnit lifecycle test](../../atf-junit/src/test/java/com/atf/junit/JUnitAdapterTest.java) checks one shared report with independent browser invocations.
+The [Selenium provider guide](../../atf-selenium/README.md) points to the cleanup proof available in this edition. The [JUnit lifecycle test](../../atf-junit/src/test/java/com/atf/junit/JUnitAdapterTest.java) checks one shared report with independent browser invocations.
 
 The [selection evidence tests](../../atf-governance/src/test/java/com/atf/governance/review/SelectionEvidenceRulesTest.java) check how the recorded lifecycle is admitted.
 
