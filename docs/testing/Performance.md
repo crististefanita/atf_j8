@@ -40,6 +40,23 @@ flowchart LR
 | `releaseMillis` | Time to release the resources owned by the invocation |
 | `reportOpenMillis` and `reportCloseMillis` | Publication costs for the full selection |
 
+## Qualification limits
+
+The [selection evidence rule](../../atf-governance/src/main/java/com/atf/governance/review/selection/SelectionEvidenceRules.java) owns the phase ceilings. Use them with the original measurements for the same engine and selection.
+
+| Phase | Ceiling |
+|---|---|
+| Browser acquisition | 90 seconds for the first invocation and 60 seconds for subsequent invocations |
+| Browser release | 90 seconds per invocation |
+| Extent report open | 30 seconds for the selection |
+| Extent report close | 60 seconds for the selection |
+
+Preparation is measured separately from browser acquisition. Report publication measures the whole selection, while browser release belongs to each invocation.
+
+The [Windows profile-lock test](../../atf-selenium/src/test/java/com/atf/selenium/SeleniumProfileTest.java) exercises profile cleanup. The [JUnit lifecycle test](../../atf-junit/src/test/java/com/atf/junit/JUnitAdapterTest.java) checks one shared report with independent browser invocations.
+
+The [selection evidence tests](../../atf-governance/src/test/java/com/atf/governance/review/SelectionEvidenceRulesTest.java) check how the recorded lifecycle is admitted.
+
 ## Compare samples
 
 - Group runs by engine, host, SDK version and selected cases.

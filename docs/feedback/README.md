@@ -11,7 +11,7 @@ Route reusable checks through the [library contract](../governance/ATF_Governanc
 | F-081 | P2 | [Governance](../governance/Governance.md) | Retain native refusal and repair evidence for the testing matrix and profile checks. [Review scope](Testing_Selection_Review.md) |
 | F-082 | P2 | [Governance](../governance/Governance.md) | Retain the native refusal and repair for the shared RAG selector profile. [Review scope](Testing_Selection_Review.md#rag-selection-scope) |
 | F-091 | P2 | [Governance](../governance/Governance.md) | Retain newly qualified J8 receipts in the originating Actions run. Record the source run and keep the original reports under their receipt digest. [Receipt review](../governance/ATF_Test_Changes_Baseline.md#ci-receipt-review) |
-| F-069 | P3 | [Reporting](../../atf-reporting/README.md) | Match the original Extent reports to their saved execution evidence. Verify that Selenium report closure stays within 60 seconds. Route renderer defects to the library owner |
+| F-069 | P3 | [Reporting](../../atf-reporting/README.md) | Match the original Extent reports to their execution evidence. Verify Selenium's selection-wide `reportCloseMillis` against the [publication ceiling](../testing/Performance.md#qualification-limits). Route renderer defects to the library owner |
 | F-077 | P3 | [RAG](../../atf-rag/README.md) | Add a path-specific diagnostic for malformed UTF-8. A mixed-corpus check must preserve valid citations and reject malformed sources selected explicitly |
 
 <details>
@@ -26,3 +26,8 @@ Route reusable checks through the [library contract](../governance/ATF_Governanc
 F-090 closed. The contract accepts a nonblank JSON string order ID and rejects numeric and Boolean values. [Shared fixture](../../atf-governance/contracts/shop/shop-acceptance.json)
 
 F-092 closed. The component probe separates the visible ECO badge from the product identity. [JUnit probe](../../atf-shop/src/test/java/com/atf/shop/flow/ProductNameTest.java)
+
+## Change scopes
+
+- [F-093 Governance repair](Governance_Repair.md)
+- [F-094 Windows Chrome lifecycle](Windows_Chrome_Lifecycle.md)

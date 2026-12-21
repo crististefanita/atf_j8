@@ -33,6 +33,12 @@ flowchart LR
 
 ## Find a check
 
+Shop purchase confirmation identifies the same receipt. Verify the checkout invoice against the placed order identity.
+See [evidence policy](../atf-governance/contracts/shop/evidence-contract.json),
+[invoice comparison](../atf-shop-contracts/src/main/java/com/atf/shop/contracts/ShopApiRules.java),
+[guest purchase test](src/test/java/com/atf/shop/ui/ShopPurchaseUiIT.java), [scenario contract](../docs/PracticeShop.md) and
+[results](../docs/testing/Results.md#keep-claims-current).
+
 Shop catalog navigation preserves the selected product identity on the detail page.
 See the [evidence policy](../atf-governance/contracts/shop/evidence-contract.json),
 [product detail check](src/main/java/com/atf/shop/pages/ProductPage.java),

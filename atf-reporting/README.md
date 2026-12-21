@@ -43,6 +43,9 @@ flowchart LR
 
 ## Verification
 
+For Extent report publication, the [lifecycle measurements](../docs/testing/Performance.md#qualification-limits) explain how to read report close time.
+The [selection evidence rule](../atf-governance/src/main/java/com/atf/governance/review/selection/SelectionEvidenceRules.java) owns the limit for the full selection.
+
 <details>
 <summary><strong>Run the owner with its required reactor dependencies</strong></summary>
 

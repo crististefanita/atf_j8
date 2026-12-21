@@ -61,9 +61,9 @@ One original Extent report groups the existing scenarios for each configured eng
 Both engines must support the same business propositions.
 
 
-Current acceptance requires lifecycle schema `2` and `releaseStatus: RELEASED` for every invocation. Older-schema receipts retain historical value only.
+Current application admission accepts lifecycle schema `2` or `3` with `releaseStatus: RELEASED` for each invocation. Schema `3` also records the provider's ordered release phases.
 
-Selenium lets the SDK close the session and verifies that the owned driver service has stopped. The lifecycle receipt measures the complete release separately against the 90-second qualification ceiling.
+Use the [qualification limits](Performance.md#qualification-limits) to interpret browser release and report publication timings.
 
 For current acceptance, audit schema `2` stores the run ID and the original HTML SHA-256.
 

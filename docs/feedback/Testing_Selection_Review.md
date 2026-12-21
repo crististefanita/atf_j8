@@ -2,6 +2,12 @@
 
 The [UI operation matrix](../testing/ATF_TestingGuide.md#ui-operation-proof) owns the proof check. A missing component link identifies its row and repair. [Verified control](../governance/ATF_Test_Changes_Baseline.md#ui-operation-proof-review).
 
+## Execution owners and lifecycle admission
+
+F-095 binds execution inputs to declared application owners and checks the published lifecycle schema described in the [result guide](../testing/Results.md#read-one-engine-report).
+
+[Verified control](../governance/ATF_Test_Changes_Baseline.md#execution-owner-and-lifecycle-review).
+
 <details>
 <summary><strong>Native selection and early admission</strong></summary>
 

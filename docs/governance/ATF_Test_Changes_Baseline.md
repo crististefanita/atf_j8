@@ -1157,3 +1157,29 @@ testChanges:
       - atf-playwright/src/test/resources/playwright/forced-close.cjs
       - atf-selenium/src/test/java/com/atf/selenium/SeleniumReleaseBrowserComponentIT.java
 ```
+
+## Execution owner and lifecycle review
+
+Application evidence pins follow the declared execution owners. The results guide follows the lifecycle schemas admitted by the same native validator.
+
+<details>
+<summary><strong>Verified execution owner and lifecycle control</strong></summary>
+
+```yaml
+testChanges:
+  - id: F-095-J8-QUALITY
+    status: VERIFIED
+    evidenceSha256: 43099657ce9567d7308fd1b3da3a16122202f1dc9b8bb3d7a31f48881b7b44bb
+    base: 7d3fe0e48dc7bea963bac087e7770e029afc1671
+    expires: 2027-01-03
+    reason: Bind execution pins to declared application owners and keep lifecycle documentation aligned with native admission.
+    proof: 'mvn -B -ntp -pl atf-governance -Dtest=ProtectedTestChangesIT,ApplicationAlignmentTest,TestingDocumentationRulesTest,SelectionEvidenceRulesTest,EvidenceAdmissionTest,SourceInputReviewTest test'
+    paths:
+      - atf-governance/src/main/java/com/atf/governance/DocumentationRules.java
+      - atf-governance/src/main/java/com/atf/governance/documentation/TestingDocumentationRules.java
+      - atf-governance/src/main/java/com/atf/governance/review/BundleReview.java
+      - atf-governance/src/main/java/com/atf/governance/review/ExecutionInputs.java
+      - atf-governance/src/main/java/com/atf/governance/review/selection/SelectionEvidenceRules.java
+```
+
+</details>

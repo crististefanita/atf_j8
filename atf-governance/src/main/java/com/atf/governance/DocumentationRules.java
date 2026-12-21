@@ -8,6 +8,7 @@ import atf.governance.evidence.CanonicalFiles;
 import atf.governance.markdown.MarkdownChecks;
 import atf.governance.markdown.MarkdownSource;
 import atf.governance.markdown.MermaidGraph;
+import com.atf.governance.documentation.TestingDocumentationRules;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -56,6 +57,7 @@ public final class DocumentationRules {
         append(findings, relative, MarkdownChecks.tables(document));
         if (relative.equals(UI_GUIDE)) append(findings, relative, uiOperations(root, document));
         if (relative.equals("docs/RAG.md")) append(findings, relative, ragSelection(root, relative, document));
+        if (relative.equals("docs/testing/Results.md")) append(findings, relative, TestingDocumentationRules.lifecycleAdmission(document));
         append(findings, relative, MarkdownChecks.presentation(document, PRESENTATION));
         append(findings, relative, compactProse(document));
         append(findings, relative, MarkdownChecks.collapsedCommands(document, MAVEN,
