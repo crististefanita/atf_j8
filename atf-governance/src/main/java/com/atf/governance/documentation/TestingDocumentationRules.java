@@ -22,7 +22,8 @@ public final class TestingDocumentationRules {
     private static final String STRATEGY = "docs/testing/" + STRATEGY_FILE;
     private static final String GUIDE = "ATF_TestingGuide.md";
     private static final String GUIDE_PATH = "docs/testing/" + GUIDE;
-    private static final Pattern LIFECYCLE_ADMISSION = Pattern.compile("\\blifecycle schemas? (.+?) with `releaseStatus: RELEASED`");
+    private static final Pattern LIFECYCLE_ADMISSION = Pattern.compile(
+            "\\b(?:lifecycle schemas?|Schema de ciclu de viață) (.+?) (?:with|cere) `releaseStatus: RELEASED`");
     private static final Pattern SCHEMA_NUMBER = Pattern.compile("`([0-9]+)`");
     private static final EvidenceTableRules.Profile UI_PROOF = new EvidenceTableRules.Profile(
             List.of(List.of("Operation and source", "Component proof", "Existing E2E observation", "Owner"),

@@ -56,11 +56,11 @@ When an element remains hidden or disabled, check the state the scenario is wait
 
 ## Verification
 
-On Windows, the [profile-lock test](src/test/java/com/atf/selenium/SeleniumProfileTest.java) checks Selenium profile cleanup under a sharing lock.
-See the [phase measurements](../docs/testing/Performance.md#read-the-timing-record) and [original component evidence](../artifacts/README.md#browser-release-component).
+On Windows, the [profile-lock test on main](https://github.com/crististefanita/atf_j8/blob/main/atf-selenium/src/test/java/com/atf/selenium/SeleniumProfileTest.java) checks Selenium profile cleanup under a sharing lock. See the [phase measurements](../docs/testing/Performance.md#read-the-timing-record).
 
-For a Windows Selenium selection, the [qualification limits](../docs/testing/Performance.md#qualification-limits) distinguish report publication time from browser release time.
-The [selection evidence rule](../atf-governance/src/main/java/com/atf/governance/review/selection/SelectionEvidenceRules.java) checks the engine and invocation measurements in the original report.
+For a Windows Selenium selection, the [qualification limits](../docs/testing/Performance.md#qualification-limits) distinguish report publication time from browser release time. The [selection evidence rule](../atf-governance/src/main/java/com/atf/governance/review/selection/SelectionEvidenceRules.java) checks the engine and invocation measurements in the original report.
+
+The [release test](src/test/java/com/atf/selenium/SeleniumReleaseBrowserComponentIT.java) checks both phases and verifies that a second close preserves the measurements. Read the [original component evidence](../artifacts/README.md#browser-release-component).
 
 <details>
 <summary><strong>Run the owner with its required reactor dependencies</strong></summary>

@@ -93,9 +93,19 @@ testChanges:
 <summary><strong>Governance Kit publication control</strong></summary>
 ```yaml
 testChanges:
-  - id: GOVERNANCE-KIT-G19
+  - id: GOVERNANCE-KIT-G19-EN
     status: ACTIVE
     base: e5566374b918cdc7b9474fbfd90fa929023cd4d9
+    expires: 2027-01-03
+    reason: Select the qualified producer pair and retain the local governance and binary admission.
+    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.governance.SharedGovernanceAdoptionTest test'
+    paths:
+      - pom.xml
+      - atf-governance/src/main/java/com/atf/governance/ConsumerGovernancePolicy.java
+      - lib/library-provenance.json
+  - id: GOVERNANCE-KIT-G19-RO
+    status: ACTIVE
+    base: 5448a28f69a77af1fa3245a22b210009c31fe687
     expires: 2027-01-03
     reason: Select the qualified producer pair and retain the local governance and binary admission.
     proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.governance.SharedGovernanceAdoptionTest test'

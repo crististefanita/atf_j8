@@ -73,16 +73,16 @@ mvn -B -ntp -pl atf-governance "-Dtest=$selection" "-Datf.governance.testChanges
 <a id="ci-receipt-review"></a>
 ### Archived receipt in Actions
 
-Use the [protected review workflow](../../.github/workflows/test-change-review.yml) to qualify approved controls and review their original receipts.
+Use the [protected review workflow](../../.github/workflows/test-change-review.yml) to qualify approved controls and check their original receipts.
 
 | Input or result | What to use |
 |---|---|
-| Review base | Full SHA of the reviewed ancestor in the candidate history. |
-| Qualify controls | Supply the approved control IDs to run the refusal and the declared Maven selection. The producing attempt publishes their original receipts. |
-| Receipt run | Review the verified controls with the successful producing run. The workflow restores the archive from its producing attempt. |
-| Review evidence | Scope, diagnostics and the native result of this review. |
+| Review base | The exact reviewed ancestor in the candidate history. |
+| Qualify controls | Supply the approved IDs to run the refusal and the declared Maven selection. The producing attempt publishes its receipts. |
+| Receipt run | Select the successful run that produced the originals. The workflow restores the archive from that attempt. |
+| Review evidence | Keep the scope, diagnostics and native result of this review. |
 
-The original reports identify the run that produced them. The workflow checks the archive against the selected run and its attempt before the native gate verifies the declared source scope and test selection.
+The workflow checks the archive against the run and attempt that produced it. The native gate then verifies the declared scope and selection.
 
 ## Verified controls
 
@@ -1161,7 +1161,7 @@ testChanges:
 
 ## Execution owner and lifecycle review
 
-Application evidence pins follow the declared execution owners. The results guide follows the lifecycle schemas admitted by the same native validator.
+The recorded F-095 review ties execution inputs to declared application owners and checks the published lifecycle schema. Its receipts belong to the review that produced them.
 
 <details>
 <summary><strong>Verified execution owner and lifecycle control</strong></summary>
@@ -1190,6 +1190,17 @@ testChanges:
     proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.governance.review.ReviewContractTest test'
     paths:
       - atf-governance/src/test/java/com/atf/governance/review/ReviewContractTest.java
+  - id: J8-EDITION-SEMANTICS-EN
+    status: VERIFIED
+    evidenceSha256: 69e1f6a5b9c4a86beedbf56b151face0d164ab81b2ea76d967ae112dd620e036
+    base: cffe8de5a920bc0913cda64ba06f75f3df34a7dc
+    expires: 2027-01-04
+    reason: Verify bilingual Results admission and explain the Windows lock at the canonical Selenium test.
+    proof: 'mvn -B -ntp -pl atf-selenium,atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.governance.documentation.TestingDocumentationRulesTest,com.atf.selenium.SeleniumProfileTest test'
+    paths:
+      - atf-governance/src/main/java/com/atf/governance/documentation/TestingDocumentationRules.java
+      - atf-governance/src/test/java/com/atf/governance/documentation/TestingDocumentationRulesTest.java
+      - atf-selenium/src/test/java/com/atf/selenium/SeleniumProfileTest.java
 ```
 
 </details>

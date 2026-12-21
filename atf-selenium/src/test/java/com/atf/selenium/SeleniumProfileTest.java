@@ -11,6 +11,7 @@ import org.junit.jupiter.api.condition.OS;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 
+/** Verifies Selenium profile cleanup on Windows when an owned process holds the journal open. */
 final class SeleniumProfileTest {
     @Test
     @Timeout(25)
