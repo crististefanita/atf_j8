@@ -1,24 +1,24 @@
 # Governance
 
-This module owns project policy, thin adapters and annotated governance tests. The pinned common library owns reusable mechanisms. Component behavior stays with the component it verifies.
+This module owns J8 policy and governance tests. The pinned Governance Kit supplies reusable checks.
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Source["Code and documentation"] -->|feeds| Rules["Owned governance rules"]
-    Context["RAG citations"] -->|grounds| Rules
-    Proof["External execution proof"] -->|corroborates| Rules
-    Shared["Pinned common mechanisms"] -->|powers| Rules
-    Rules -->|emit| Finding["Owned finding"]
+    accTitle: From review inputs to an owned finding
+    accDescr: Review inputs and the Governance Kit meet at the J8 checks. A finding guides verification of the repair.
+    Input["Review inputs"] -->|feed| Rules["J8 checks"]
+    Kit["Governance Kit"] -->|supplies rules| Rules
+    Rules -->|report| Finding["Owned finding"]
     Finding -->|guides| Decision["Verified repair"]
 ```
 
 <details>
 <summary><strong>Legend — responsibility and limits</strong></summary>
 
-- All policy decisions and their negative controls share one governance owner.
-- Retrieval supplies cited data; runtime modules do not import governance.
-- A passing structural check cannot certify semantic completeness or replace an actual browser review.
+- Review inputs include code, documentation and original execution evidence. RAG provides citations for inspection.
+- J8 owns policy and its negative controls. Runtime modules stay independent of governance.
+- Source review establishes meaning. Rendered review checks the browser evidence, including readability.
 
 </details>
 
@@ -31,56 +31,44 @@ flowchart LR
 
 </details>
 
-| Location | Responsibility |
+## Find the owner
+
+| Need | Start with |
 |---|---|
-| src/main/java/com/atf/governance | Project profiles, stable diagnostics and thin rule adapters |
-| src/main/java/com/atf/governance/review | Evidence admission, source pins, parity, retention, rendering and review CLI |
-| src/main/java/com/atf/governance/evidence | Artifact catalog and original input ownership |
-| src/test/java/com/atf/governance | Annotated governance tests, synthetic fixtures and negative/repair probes |
-| [contracts/shop](contracts/shop/evidence-contract.json) | Shop selection and policy data; no runtime dependency |
+| Dependencies, SDK ownership and source budgets | [Consumer policy](src/main/java/com/atf/governance/ConsumerGovernancePolicy.java) |
+| Document structure, legends and feedback | [Governance profiles](src/main/java/com/atf/governance/GovernanceProfiles.java) |
+| Test strategy routes and cross-engine audit | [Testing documentation rules](src/main/java/com/atf/governance/documentation/TestingDocumentationRules.java) |
+| Required Java and SPI roots | [Source-owner profile](src/main/java/com/atf/governance/evidence/SourceOwnerProfile.java) |
+| Admission, parity, retention and rendering | [Review CLI](src/main/java/com/atf/governance/review/GovernanceReview.java) and [results guide](../docs/testing/Results.md) |
+| Shop selection and evidence policy | [Shop contract](contracts/shop/evidence-contract.json) |
 
-Runtime report self-checks remain in atf-reporting because ReportRun invokes them while finalizing a report.
-
-Shop money, account and order validation tests remain in atf-shop because they verify application components.
+- [Reporting](../atf-reporting/README.md) owns the runtime self-checks invoked when a report closes.
+- [Shop](../atf-shop/README.md) owns the money, account and order component tests.
 
 ## Shared library and local policy
 
-The [library guide](../docs/governance/ATF_Governance_Library.md) explains the pinned publication and the tests that prove its integration. The module defines these project-specific decisions.
+The [library guide](../docs/governance/ATF_Governance_Library.md) identifies the pinned publication and its integration checks.
 
-| Policy | Local declaration |
-|---|---|
-| Code | Module dependencies, SDK owners and source budgets in [consumer policy](src/main/java/com/atf/governance/ConsumerGovernancePolicy.java) |
-| Documentation | Edition languages, diagram legends and feedback format in [profiles](src/main/java/com/atf/governance/GovernanceProfiles.java) |
-| Testing | Visible strategy links and cross-engine audit coverage in [testing rules](src/main/java/com/atf/governance/documentation/TestingDocumentationRules.java) |
-| Evidence | Required Java and SPI roots in the [source-owner profile](src/main/java/com/atf/governance/evidence/SourceOwnerProfile.java) |
+<details>
+<summary><strong>Consumer checks and producer coverage</strong></summary>
 
-Keep the smallest local test that proves each policy uses the published rule and reports an actionable finding. The producer qualifies generic parser and validation cases.
+- [Adoption tests](src/test/java/com/atf/governance/SharedGovernanceAdoptionTest.java) check the owner, line and repair hint for a blank table header.
+- [Source boundaries](src/main/java/com/atf/governance/BoundaryRules.java) report the file, line and repair for a missing declaration gap.
+- [Project tests](src/test/java/com/atf/governance/ProjectGovernanceTest.java) pass module order and excluded directories to the shared source inventory. The admitted Java sources are parsed in one batch.
+- [Shop alignment](src/test/java/com/atf/governance/application/ApplicationAlignmentTest.java) verifies the declared entry points, business titles and engine-neutral source.
+- The documentation check, paired-edition audit and receipt validation share one Markdown inventory. [Receipt review](src/main/java/com/atf/governance/review/receipts/DocumentationReceiptReview.java)
+- The [transfer inventory](src/test/resources/governance/producer-owned-tests.tsv) locates the producer checks for table syntax, decorative legends and declaration spacing.
 
-The [transfer inventory](src/test/resources/governance/producer-owned-tests.tsv) records where those cases now run.
-
-The adoption test checks how the consumer reports a blank table header. The source boundary test checks the file, line and repair for a missing blank line.
-
-The producer covers table syntax, decorative legends and declaration spacing.
-
-`MavenSourceOwnership` admits required Java source sets and rejects files outside them. The project sets module order and excluded directories.
-
-The local check parses the admitted inventory in one batch.
-
-The Shop alignment test reads executable declarations and verifies the contracted entry points, business titles and engine-neutral source.
-
-The documentation check, paired-edition audit and receipt validation share one Markdown inventory.
-
-Current evidence validates the required source owners, and historical verification uses the inputs recorded at capture.
-
-The separate JUnit review applies the library to the protected Shop, test and
-build inputs. It uses the project register and original Surefire evidence.
-[Test-change register and selected verification](../docs/governance/ATF_Test_Changes_Baseline.md)
+</details>
 
 ## Acceptance boundary
 
-Current-source acceptance requires fresh execution of the existing selection, source-bound native evidence and actual rendered review. The final cohort is admitted separately from library and documentation checks.
+Editing a Shop guide preserves the [execution inputs](src/main/java/com/atf/governance/review/ExecutionInputs.java) of an existing report.
+A changed Java source in a declared owner invalidates the report for current execution.
 
-Historical reports remain external and cannot substitute for current qualification.
+- Historical review uses the inputs recorded at capture.
+- Current-source acceptance uses a fresh selection, source-bound native evidence and rendered review. The final cohort has its own admission.
+- Protected Shop, test and build changes use the project register and original Surefire evidence. [Test-change review](../docs/governance/ATF_Test_Changes_Baseline.md#test-change-review)
 
 ## Verification
 
