@@ -1,24 +1,24 @@
 # Guvernanță
 
-Acest modul deține politica proiectului, adaptoarele subțiri și testele de guvernanță adnotate. Biblioteca comună fixată deține mecanismele reutilizabile. Comportamentul unei componente rămâne lângă componenta verificată.
+Modulul deține politica J8 și testele de guvernanță. Versiunea selectată a Governance Kit furnizează verificările reutilizabile.
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Source["Cod și documentație"] -->|alimentează| Rules["Reguli proprii"]
-    Context["Citări RAG"] -->|fundamentează| Rules
-    Proof["Dovezi externe"] -->|confirmă| Rules
-    Shared["Mecanisme comune fixate"] -->|susține| Rules
-    Rules -->|emit| Finding["Constatare atribuită"]
+    accTitle: De la materialul revizuit la constatare
+    accDescr: Verificările J8 folosesc materialul revizuit și regulile Governance Kit. Constatarea ghidează verificarea remedierii.
+    Input["Material de revizie"] -->|intră în| Rules["Verificări J8"]
+    Kit["Governance Kit"] -->|furnizează| Rules
+    Rules -->|raportează| Finding["Constatare atribuită"]
     Finding -->|ghidează| Decision["Remediere verificată"]
 ```
 
 <details>
 <summary><strong>Legendă — responsabilitate și limite</strong></summary>
 
-- Toate deciziile de politică și controalele lor negative au același proprietar de guvernanță.
-- Regăsirea furnizează date citate; modulele de execuție nu importă guvernanța.
-- O verificare structurală trecută nu certifică înțelegerea semantică completă și nu înlocuiește revizia reală în browser.
+- Revizia folosește codul, documentația și dovezile originale de execuție. RAG indică sursele de consultat.
+- J8 deține politica și controalele ei negative. Modulele de execuție sunt independente de guvernanță.
+- Revizia sursei verifică sensul. Revizia randată verifică dovezile din browser, inclusiv lizibilitatea.
 
 </details>
 
@@ -31,61 +31,49 @@ flowchart LR
 
 </details>
 
-| Locație | Responsabilitate |
+## Găsește componenta responsabilă
+
+| Ce cauți | Unde începi |
 |---|---|
-| src/main/java/com/atf/governance | Profiluri locale, diagnosticări stabile și adaptoare subțiri |
-| src/main/java/com/atf/governance/review | Admiterea dovezilor, surse fixate, paritate, retenție, randare și CLI-ul de revizie |
-| src/main/java/com/atf/governance/evidence | Catalogul de artefacte și proprietatea intrărilor originale |
-| src/test/java/com/atf/governance | Teste de guvernanță adnotate, date sintetice și probe negative/de remediere |
-| [contracts/shop](contracts/shop/evidence-contract.json) | Selecția Shop și politicile sale; fără dependență de execuție |
+| Dependențe, proprietatea SDK-urilor și limitele surselor | [Politica de consum](src/main/java/com/atf/governance/ConsumerGovernancePolicy.java) |
+| Structura documentelor, legende și feedback | [Profilurile de guvernanță](src/main/java/com/atf/governance/GovernanceProfiles.java) |
+| Rute către strategia de testare și audit pe ambele motoare | [Regulile documentației de testare](src/main/java/com/atf/governance/documentation/TestingDocumentationRules.java) |
+| Rădăcinile Java și SPI obligatorii | [Profilul responsabililor surselor](src/main/java/com/atf/governance/evidence/SourceOwnerProfile.java) |
+| Admitere, paritate, retenție și randare | [CLI-ul de revizie](src/main/java/com/atf/governance/review/GovernanceReview.java) și [ghidul rezultatelor](../docs/testing/Results.md) |
+| Selecția Shop și politica dovezilor | [Contractul Shop](contracts/shop/evidence-contract.json) |
 
-Autoverificarea raportului rămâne în atf-reporting deoarece ReportRun o apelează la finalizarea raportului.
-
-Testele pentru validarea sumelor, conturilor și comenzilor Shop rămân în atf-shop deoarece verifică componente ale aplicației.
+- [Reporting](../atf-reporting/README.md) deține autoverificările de execuție apelate la închiderea raportului.
+- [Shop](../atf-shop/README.md) deține testele de componentă pentru sume, conturi și comenzi.
 
 ## Biblioteca comună și politica locală
 
-[Ghidul bibliotecii](../docs/governance/ATF_Governance_Library.md) explică publicația fixată și testele care dovedesc integrarea. Modulul definește următoarele decizii specifice proiectului.
+[Ghidul bibliotecii](../docs/governance/ATF_Governance_Library.md) identifică publicația selectată și verificările de integrare.
 
-| Politică | Declarație locală |
-|---|---|
-| Cod | Dependențe între module, responsabili SDK și limite ale surselor în [politica de consum](src/main/java/com/atf/governance/ConsumerGovernancePolicy.java) |
-| Documentație | Limbile edițiilor, legendele diagramelor și formatul feedbackului în [profiluri](src/main/java/com/atf/governance/GovernanceProfiles.java) |
-| Testare | Legături vizibile către strategie și acoperirea auditului pe ambele motoare în [regulile de testare](src/main/java/com/atf/governance/documentation/TestingDocumentationRules.java) |
-| Dovezi | Rădăcinile Java și SPI obligatorii în [profilul responsabililor surselor](src/main/java/com/atf/governance/evidence/SourceOwnerProfile.java) |
+<details>
+<summary><strong>Verificările consumatorului și acoperirea producătorului</strong></summary>
 
-Pentru fiecare politică, păstrează proba locală minimă care verifică regula publicată și indică o remediere concretă. Producătorul califică situațiile generice de parsare și validare.
+- [Testele de adoptare](src/test/java/com/atf/governance/SharedGovernanceAdoptionTest.java) verifică proprietarul, linia și remedierea indicată pentru un antet de tabel gol.
+- [Granițele surselor](src/main/java/com/atf/governance/BoundaryRules.java) indică fișierul, linia și remedierea când lipsește spațiul dintre declarații.
+- [Testele proiectului](src/test/java/com/atf/governance/ProjectGovernanceTest.java) trimit ordinea modulelor și directoarele excluse către inventarul comun. Sursele Java admise sunt analizate într-un singur lot.
+- [Alinierea Shop](src/test/java/com/atf/governance/application/ApplicationAlignmentTest.java) verifică punctele de intrare declarate, titlurile scenariilor și sursa comună celor două motoare.
+- Verificarea documentației, auditul edițiilor pereche și validarea recepției folosesc același inventar Markdown. [Revizia recepției](src/main/java/com/atf/governance/review/receipts/DocumentationReceiptReview.java)
+- [Inventarul de transfer](src/test/resources/governance/producer-owned-tests.tsv) indică verificările producătorului pentru sintaxa tabelelor, legendele decorative și spațierea declarațiilor.
 
-[Inventarul de transfer](src/test/resources/governance/producer-owned-tests.tsv) arată unde rulează aceste cazuri.
-
-Testul de adoptare verifică diagnosticul local pentru un antet de tabel gol. Testul granițelor de sursă verifică fișierul, linia și remedierea pentru lipsa unei linii goale.
-
-Producătorul acoperă sintaxa tabelelor, legendele decorative și spațierea declarațiilor.
-
-`MavenSourceOwnership` admite seturile obligatorii de surse Java și respinge fișierele din afara lor. Proiectul stabilește ordinea modulelor și directoarele excluse.
-
-Controlul local analizează inventarul admis într-un singur lot.
-
-Testul de aliniere Shop citește declarațiile executabile și verifică punctele de intrare contractate, titlurile de business și sursa comună celor două motoare.
-
-Verificarea documentației, auditul edițiilor pereche și validarea dovezii folosesc același inventar Markdown.
-
-Dovezile curente validează responsabilii obligatorii ai surselor, iar verificarea istorică folosește intrările consemnate la captură.
-
-Revizia JUnit separată aplică biblioteca intrărilor protejate Shop, de testare
-și compilare. Folosește registrul proiectului și dovezile Surefire originale.
-[Registrul schimbărilor și verificarea selectată](../docs/governance/ATF_Test_Changes_Baseline.md)
+</details>
 
 ## Limita acceptanței
 
-Acceptarea sursei actuale cere execuția nouă a selecției existente, dovezi native legate de surse și revizie reală a randării. Lotul final este admis separat de verificările bibliotecii și documentației.
+Editarea unui ghid Shop păstrează [intrările de execuție](src/main/java/com/atf/governance/review/ExecutionInputs.java) ale raportului existent.
+Schimbarea unei surse Java dintr-un modul responsabil declarat invalidează raportul pentru execuția curentă.
 
-Rapoartele istorice rămân externe și nu înlocuiesc calificarea actuală.
+- Revizia istorică folosește intrările consemnate la captură.
+- Acceptarea sursei curente cere o execuție nouă a selecției, dovezi native legate de sursă și revizie randată. Lotul final are propria admitere.
+- Modificările protejate ale Shop, testelor și compilării folosesc registrul proiectului și dovezile Surefire originale. [Revizia schimbărilor de test](../docs/governance/ATF_Test_Changes_Baseline.md#test-change-review)
 
 ## Verificare
 
 <details>
-<summary><strong>Rulează proprietarul și dependențele necesare din reactor</strong></summary>
+<summary><strong>Rulează modulul și dependențele necesare din reactor</strong></summary>
 
 ```powershell
 $workspace = Split-Path -Parent (Get-Location).Path
