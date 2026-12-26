@@ -168,14 +168,14 @@ mvn @review '-Dexec.args=verify-captured . "<evidence-directory>"'
 
 ## Pilot LangGraph
 
-Pilotul opțional se oprește după căutarea nativă și se reia într-un proces nou. Verifică dovezile originale cu comanda proiectului și trimite un rezultat acceptat către revizia umană.
+Pilotul LangGraph se oprește după căutarea nativă și reia revizia arhivei salvate într-un proces nou. Verificarea nativă furnizează verdictul.
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Inputs["Intrări fixate"] -->|caută| Cite["Referințe native"]
+    Inputs["Intrări de revizie"] -->|caută| Cite["Referințe native"]
     Cite -->|salvează| State["Checkpoint"]
-    State -->|reia| Verify["Verificare nativă"]
+    State -->|reia| Verify["Verificator arhivă"]
     Verify -->|acceptă| Human["Revizie umană"]
     Verify -->|respinge| Stop["Refuz"]
 ```
@@ -186,7 +186,8 @@ flowchart LR
 - Checkpoint-ul leagă commitul, selecția, politica, dovezile și executabilul pregătit. Păstrează căile referințelor, amprentele și intervalele de linii.
 - Reluarea verifică aceleași intrări înaintea oricărei verificări native. O intrare schimbată produce un refuz și păstrează checkpoint-ul.
 - Verdictul nativ acceptat devine `HUMAN_REVIEW`. Refuzul dovezilor rămâne `NATIVE_REFUSAL`.
-- Pilotul folosește `verify-captured`. Verdictul acoperă pachetul arhivat și poartă marcajul `CAPTURED_EVIDENCE_ONLY`.
+- **Reluarea arhivei.** Adaptorul transmite lotul salvat către `verify-captured`. Verdictul nativ poartă marcajul `CAPTURED_EVIDENCE_ONLY`.
+- **Execuția cerută.** Pentru un ID Shop furnizat de apelant, folosește [verificarea nativă cu `--execution`](../atf-governance/README.md#shop-receipt-admission).
 
 </details>
 
@@ -194,7 +195,8 @@ flowchart LR
 <summary><strong>Referințe — implementare și modelul de checkpoint</strong></summary>
 
 - [Implementarea pilotului](../atf-rag/pilot/pilot.mjs)
-- [Verificări de componentă și reluare nativă](../atf-rag/pilot/pilot.test.mjs)
+- [Adaptorul nativ al arhivei](../atf-rag/pilot/native-review.mjs)
+- [Testele de reluare și refuz nativ](../atf-rag/pilot/pilot.test.mjs)
 - [LangGraph](https://docs.langchain.com/oss/javascript/langgraph/persistence)
 
 </details>
