@@ -10,6 +10,8 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
 import java.util.concurrent.TimeUnit;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
@@ -94,14 +96,27 @@ public final class ReviewCliTest {
         Assertions.assertEquals("PASS", receipt.path("result").path("status").asText());
         Assertions.assertEquals("PASS", receipt.path("execution").path("nativeOutcome").asText());
 
+        var originals = captureFiles(first);
+        Assertions.assertTrue(originals.containsKey("execution.json"));
         var refused = invoke("UTF-8", GovernanceReview.class.getName(), "verify-captured",
                 root.toString(), first.toString(), "--execution", otherExecution);
-        Assertions.assertNotEquals(0, refused.exit());
+        Assertions.assertEquals(1, refused.exit());
         var refusal = JsonEvidence.read(new String(refused.output(), StandardCharsets.UTF_8));
         Assertions.assertEquals("CAPTURED_EVIDENCE_ONLY", refusal.path("scope").asText());
         Assertions.assertEquals("BLOCKED", refusal.path("result").path("status").asText());
-        Assertions.assertTrue(refusal.path("result").path("findings").path(0).asText().contains("requested by the caller"),
+        Assertions.assertTrue(refusal.path("result").path("findings").path(0).asText().startsWith("RAG-RUN-EXECUTION: "),
                 refusal::toString);
+        Assertions.assertEquals(originals, captureFiles(first), "Refusal preserves the receipt and every captured original");
+    }
+
+    private static Map<String, String> captureFiles(Path capture) throws java.io.IOException {
+        var files = new TreeMap<String, String>();
+        try (var paths = Files.walk(capture)) {
+            for (var file : paths.filter(Files::isRegularFile).toList()) {
+                files.put(capture.relativize(file).toString(), CanonicalFiles.digest(file));
+            }
+        }
+        return files;
     }
 
     @Test public void capturedRunRefusesARelabelledSourceEvenWithFreshOriginalDigests() throws Exception {

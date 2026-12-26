@@ -173,13 +173,13 @@ Pilotul LangGraph se oprește după căutarea nativă și reia revizia lotului s
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Cite["Căutare nativă"] -->|salvează| State["Checkpoint"]
-    State -->|reia| Check{"Intrările coincid?"}
+    State["Checkpoint"] -->|reia| Check{"Intrările coincid?"}
     Check -->|nu| Changed["PILOT-INPUT-CHANGED"]
     Check -->|da, încheiată| Reuse["Rezultat păstrat"]
     Check -->|da, în curs| Verify["Verificare nativă"]
     Verify -->|acceptă| Human["Revizie umană"]
     Verify -->|respinge| Stop["NATIVE_REFUSAL"]
+    Verify -->|fără verdict| Retry["PILOT-NATIVE-NO-VERDICT"]
 ```
 
 <details>
@@ -209,8 +209,9 @@ flowchart LR
 | Scenariu | Rezultat așteptat |
 |---|---|
 | Dovezi originale | Graful și comanda nativă dau același verdict și cod de ieșire |
-| Dovezi sau selecție schimbate după pauză | Reluarea se oprește cu `PILOT-INPUT-CHANGED` înainte de verificarea nativă · [Testul schimbării dovezilor](../atf-rag/pilot/pilot.test.mjs#L104-L116) · [Testul schimbării selecției](../atf-rag/pilot/pilot.test.mjs#L65-L102) |
-| Lotul salvat aparține altei execuții | Verificarea nativă returnează `NATIVE_REFUSAL` pentru ID-ul cerut · [Testul de refuz nativ](../atf-governance/src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java#L43-L57) |
+| Dovezi sau selecție schimbate după pauză | Reluarea se oprește cu `PILOT-INPUT-CHANGED` înainte de verificarea nativă · [Testul schimbării dovezilor](../atf-rag/pilot/pilot.test.mjs#L118-L130) · [Testul schimbării selecției](../atf-rag/pilot/pilot.test.mjs#L65-L93) |
+| Lotul salvat aparține altei execuții | `NATIVE_REFUSAL` · `EXECUTION_MISMATCH` · Fișierele originale rămân intacte. [Testul cu același JAR](../atf-governance/src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java#L43-L57) · [Testul originalelor](../atf-governance/src/test/java/com/atf/governance/review/ReviewCliTest.java#L83-L109) |
+| Lipsește un verdict nativ valid | `PILOT-NATIVE-NO-VERDICT` · Reluarea nu salvează un rezultat. [Testul reluării](../atf-rag/pilot/pilot.test.mjs#L95-L110) |
 | Proces întrerupt | Un proces nou refolosește referințele salvate. O reluare încheiată returnează rezultatul păstrat |
 
 </details>

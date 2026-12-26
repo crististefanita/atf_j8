@@ -58,9 +58,8 @@ public final class ReportRunReview {
 
     public static Map<String, String> inspect(Path bundle, String expectedExecution) throws Exception {
         var receipt = admit(bundle).receipt();
-        if (expectedExecution != null) {
-            require(expectedExecution.matches("[a-f0-9]{32}") && expectedExecution.equals(receipt.execution()),
-                    "Match the execution ID requested by the caller.");
+        if (expectedExecution != null && !expectedExecution.equals(receipt.execution())) {
+            throw new IOException("RAG-RUN-EXECUTION: Match the execution ID requested by the caller.");
         }
         return receipt.summary();
     }
