@@ -206,7 +206,7 @@ flowchart LR
 |---|---|
 | Original evidence | The graph and the native command agree on the verdict and exit status |
 | Evidence or execution selection changed after pause | Resume exits with `PILOT-INPUT-CHANGED` before native verification |
-| Saved bundle belongs to another execution | Native verification returns `NATIVE_REFUSAL` for the caller's ID |
+| Saved bundle belongs to another execution | Native verification returns `NATIVE_REFUSAL` for the caller's ID · [Native refusal test](../atf-governance/src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java#L43-L57) |
 | Interrupted process | A new process reuses the saved citations. A completed retry returns the saved result |
 
 </details>
