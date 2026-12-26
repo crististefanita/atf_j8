@@ -33,11 +33,11 @@ flowchart LR
 
 [Pachetul Reporting publicat](../lib/README.md) identifică biblioteca adoptată. [Verificarea consumatorului](../lib/reporting-verification.json) consemnează ce a încărcat selecția sa Maven.
 
-Shop deține [fluxul cumpărării](../atf-shop/README.md#shop-execution-receipt). Catalogul de rezultate arată cum [verifici recepția execuției Shop cerute](../docs/testing/Results.md#match-original-shop-run), inclusiv JAR-ul observat în acea rulare.
+Shop deține [fluxul cumpărării](../atf-shop/README.md#shop-execution-receipt). [Catalogul de rezultate](../docs/testing/Results.md#match-original-shop-run) arată legătura dintre originea Reporting și dovezile Shop originale.
 
 | Sursă | Rol |
 |---|---|
-| [Punct de intrare](src/main/java/com/atf/reporting/ReportRun.java) | Mapează comparațiile și acțiunile checkpoint-urilor în renderer-ul publicat |
+| [`ReportRun`](src/main/java/com/atf/reporting/ReportRun.java) | Transmite etapele către motorul de randare și consemnează JAR-ul Reporting observat în JVM-ul Shop |
 | src/test | Verificări private ale componentelor și controale negative |
 | [Arhitectură](../docs/architecture/Architecture.md) | Compoziția modulelor și ciclul de viață |
 

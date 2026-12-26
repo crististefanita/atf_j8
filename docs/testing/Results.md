@@ -67,23 +67,23 @@ flowchart LR
 
 ### Corelează rezultatul nativ cu originalul
 
-- **Recepție.** Fișierul `execution.json` al capturii identifică execuția Shop cerută.
-- **Verificator.** [Verificarea invocării](../../atf-governance/src/main/java/com/atf/governance/review/receipts/ReportRunReview.java) leagă rezultatul JUnit Shop de HTML-ul Selenium sau Playwright și de auditul aceleiași rulări.
+- **Catalog.** Pornește de la `execution.json` al capturii pentru a găsi dovezile originale ale execuției Shop cerute.
+- **Admitere.** [Guvernanța verifică execuția cerută](../../atf-governance/README.md#shop-receipt-admission) pe baza rezultatului Surefire, a auditului și a raportului Extent HTML originale.
 - **Exemple arhivate.** [Recepția de după refactorizare](../../artifacts/after/execution.json) · [Recepția independentă anterioară](../../artifacts/before/execution.json)
 - [Rezultatul Surefire original după refactorizare](../../artifacts/after/junit.xml) · [Rezultatul Surefire anterior](../../artifacts/before/junit.xml)
-- [Controalele native de admitere](../../atf-governance/src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java)
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     accTitle: Dovezile originale ale unei invocări Shop
-    accDescr: Recepția admite rezultatul nativ, auditul și raportul Extent dacă aparțin aceleiași invocări.
+    accDescr: Guvernanța admite rezultatul nativ, auditul și raportul Extent dacă aparțin invocării cerute.
     Jar["Reporting în JVM-ul Shop"] -->|arată originea| Surefire["Rezultat Surefire"]
     Jar -->|scrie originea| Audit["Audit"]
     Surefire -->|arată rularea| Receipt["Recepție de execuție"]
     Audit -->|confirmă rularea| Receipt
     Audit -->|identifică| Extent["Extent original"]
-    Receipt -->|admite| Extent
+    Receipt -->|transmite| Check["Guvernanță"]
+    Check -->|admite| Extent
 ```
 
 <details>
@@ -92,7 +92,7 @@ flowchart LR
 - Recepția numește sursa, motorul și selecția nativă. Leagă rezultatul Surefire, auditul și HTML-ul Extent originale.
 - Cazul Surefire conține un singur marcaj `ATF_REPORT_RUN` corespunzător. Auditul identifică aceeași rulare și HTML-ul original.
 - **Originea Reporting.** Recepția nouă leagă JAR-ul observat în JVM-ul Shop de execuția și raportul consemnate în Surefire și în audit.
-- **Execuția cerută.** Dă `--execution` comenzii `verify-captured` pentru recepția unei rulări precise. Verificarea refuză altă rulare cu același JAR.
+- **Execuția cerută.** Fiecare recipisă aparține unei rulări. Același JAR Reporting poate apărea în mai multe rulări.
 
 </details>
 
@@ -100,7 +100,7 @@ flowchart LR
 <summary><strong>Referințe — dovezi originale și responsabilitate</strong></summary>
 
 - [Catalogul comparației](../../artifacts/README.md)
-- [Regresia de admitere pentru execuția cerută](../../atf-governance/src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java)
+- [Originea Reporting observată la captură](../../atf-reporting/README.md#reporting-to-shop)
 
 </details>
 

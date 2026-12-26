@@ -39,12 +39,20 @@ flowchart LR
 | Structura documentelor, legende și feedback | [Profilurile de guvernanță](src/main/java/com/atf/governance/GovernanceProfiles.java) |
 | Rute către strategia de testare și audit pe ambele motoare | [Regulile documentației de testare](src/main/java/com/atf/governance/documentation/TestingDocumentationRules.java) |
 | Rădăcinile Java și SPI obligatorii | [Profilul responsabililor surselor](src/main/java/com/atf/governance/evidence/SourceOwnerProfile.java) |
-| Admitere, paritate, retenție și randare | [CLI-ul de revizie](src/main/java/com/atf/governance/review/GovernanceReview.java) și [ghidul rezultatelor](../docs/testing/Results.md) |
+| Admitere, paritate, retenție și randare | [CLI-ul de revizie](src/main/java/com/atf/governance/review/GovernanceReview.java) |
 | Revizia modificărilor protejate | [Registrul controalelor](../docs/governance/ATF_Test_Changes_Baseline.md) · [Comanda de calificare](src/main/java/com/atf/governance/changes/TestChangeReceipt.java) |
 | Selecția Shop și politica dovezilor | [Contractul Shop](contracts/shop/evidence-contract.json) |
 
 - [Reporting](../atf-reporting/README.md) deține autoverificările de execuție apelate la închiderea raportului.
 - [Shop](../atf-shop/README.md) deține testele de componentă pentru sume, conturi și comenzi.
+
+<a id="shop-receipt-admission"></a>
+
+### Admite o captură Shop
+
+- [CLI-ul de revizie](src/main/java/com/atf/governance/review/GovernanceReview.java) transmite opțiunea `--execution` din `verify-captured` către [verificatorul recipisei](src/main/java/com/atf/governance/review/receipts/ReportRunReview.java).
+- [Testul de admitere cu același JAR](src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java) admite fiecare original cu ID-ul propriu și refuză cealaltă rulare.
+- [Catalogul de rezultate](../docs/testing/Results.md#match-original-shop-run) indică recipisa și originalele ei.
 
 ## Biblioteca comună și politica locală
 
