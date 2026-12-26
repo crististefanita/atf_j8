@@ -74,10 +74,11 @@ flowchart LR
 <details>
 <summary><strong>Legendă — echivalență și originale</strong></summary>
 
-- Cele două execuții folosesc revizii distincte, același selector nativ și același browser.
+- Cele două execuții folosesc revizii distincte, același selector nativ și același browser. Păstrează ambele originale dacă rezultatele coincid.
 - Verificatorul confruntă fiecare rulare cu propriile originale Surefire, audit și Extent, apoi compară rulările.
 - Comparația urmărește ordinea etapelor, așteptările, rutele și statusurile HTTP observate. Identitățile generate urmează politica de normalizare Shop.
-- Păstrează directoarele originale după admitere. Rulările locale folosesc `artifacts/runs`. O captură eșuată păstrează diagnosticul în `.partial`.
+- **Admitere.** `verify-captured --execution <id>` verifică recipisa înainte de publicarea în `artifacts/runs/<id>`. O captură eșuată păstrează diagnosticul în `.partial`.
+- **Windows.** Curățarea urmează publicării. Dacă logul rămâne deschis după reîncercări, lansatorul avertizează, îl păstrează în `.partial` și returnează arhiva. Închide logul înainte de ștergere.
 
 </details>
 
@@ -85,7 +86,8 @@ flowchart LR
 <summary><strong>Referințe — sursele dovezilor</strong></summary>
 
 - [Comparația păstrată](../artifacts/README.md)
-- [Lansatorul de rapoarte](../scripts/Run-ReportEvidence.ps1)
+- [Lansatorul capturii](../scripts/Run-ReportEvidence.ps1)
+- [Verificatorul recipisei](../atf-governance/src/main/java/com/atf/governance/review/receipts/ReportRunReview.java)
 - [Politica de normalizare Shop](../atf-governance/contracts/shop/evidence-contract.json)
 
 </details>
