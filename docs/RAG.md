@@ -208,7 +208,7 @@ flowchart LR
 |---|---|
 | Dovezi originale | Graful și comanda nativă dau același verdict și cod de ieșire |
 | Dovezi sau selecție schimbate după pauză | Reluarea se oprește cu `PILOT-INPUT-CHANGED` înainte de verificarea nativă |
-| Lotul salvat aparține altei execuții | Verificarea nativă returnează `NATIVE_REFUSAL` pentru ID-ul cerut |
+| Lotul salvat aparține altei execuții | Verificarea nativă returnează `NATIVE_REFUSAL` pentru ID-ul cerut · [Testul de refuz nativ](../atf-governance/src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java#L43-L57) |
 | Proces întrerupt | Un proces nou refolosește referințele salvate. O reluare încheiată returnează rezultatul păstrat |
 
 </details>
