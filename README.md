@@ -118,7 +118,7 @@ the reference intent: guest UI+API, UI-only, consolidated UI flow, new account
 and existing account. The same source runs on both engines.
 
 [Application contract](docs/PracticeShop.md) explains synthetic data and account
-preparation; [RAG review](docs/RAG.md) evaluates RAG and ATF quality from evidence.
+preparation. [Review admission cases](docs/RAG.md#pilot-admission) link verdicts to their tests.
 
 <details>
 <summary><strong>Default checks and explicit browser runs</strong></summary>

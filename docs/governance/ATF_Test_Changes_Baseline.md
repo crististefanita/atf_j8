@@ -1407,3 +1407,34 @@ testChanges:
 ```
 
 </details>
+
+## Retry after missing native verdict
+
+The admission table links the JVM exit without a verdict to a retry of the original checkpoint.
+
+<details>
+<summary><strong>Retry after missing native verdict</strong></summary>
+
+```yaml
+testChanges:
+  - id: F-099-NATIVE-RETRY-EN
+    status: VERIFIED
+    evidenceSha256: 191b585d8e21b1764a3f4abb417c021ea7bf3af5e0a1baf57e3d295bb5e896f8
+    base: e7eb955058362fa47f719ed92dc0e8c59a1157cd
+    expires: 2027-01-19
+    reason: Qualify the retry of an unchanged checkpoint after a real JVM exits without a native verdict.
+    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.governance.review.EvidenceAdmissionTest test'
+    paths:
+      - atf-rag/pilot/pilot.test.mjs
+  - id: F-099-NATIVE-RETRY-RO
+    status: VERIFIED
+    evidenceSha256: 6bba19e9f9dc286e1c1447b9a6ec8fe5dc5cd8ab7431ea387b53ac803ffb9c03
+    base: 3aeec67e9a718efa6c0c3b6e7ef7fad1bb738039
+    expires: 2027-01-19
+    reason: Califică reluarea aceluiași checkpoint după ce un JVM real se închide fără verdict nativ.
+    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.governance.review.EvidenceAdmissionTest test'
+    paths:
+      - atf-rag/pilot/pilot.test.mjs
+```
+
+</details>

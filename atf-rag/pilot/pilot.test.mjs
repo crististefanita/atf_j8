@@ -8,7 +8,7 @@ import test from 'node:test';
 import { promisify } from 'node:util';
 import { review, runProgram } from './pilot.mjs';
 import { prepareNative } from './native-review.mjs';
-import { fileDigest } from './review-inputs.mjs';
+import { fileDigest, inventory } from './review-inputs.mjs';
 
 const managed = dirname(fileURLToPath(import.meta.url));
 const exec = promisify(execFile);
@@ -137,10 +137,11 @@ test('corrupt checkpoints stop before native verification', async t => {
   assert.deepEqual(f.calls, { retrieval: 1, verification: 0 });
 });
 
-test('real native command agrees after restart and refuses changed inputs', {
-  skip: process.env.ATF_PILOT_NATIVE_CASE ? false : 'Supply the external ATF_PILOT_NATIVE_CASE descriptor.',
-}, async t => {
-  const proof = JSON.parse(await readFile(process.env.ATF_PILOT_NATIVE_CASE, 'utf8'));
+const nativeCase = process.env.ATF_PILOT_NATIVE_CASE;
+const realNative = { skip: nativeCase ? false : 'Supply the external ATF_PILOT_NATIVE_CASE descriptor.' };
+
+test('real native command agrees after restart and refuses changed inputs', realNative, async t => {
+  const proof = JSON.parse(await readFile(nativeCase, 'utf8'));
   const program = join(managed, 'pilot.mjs');
   const run = async (mode, checkpoint, args) => {
     const command = [program, mode, '--checkpoint', checkpoint, ...args];
@@ -185,4 +186,63 @@ test('real native command agrees after restart and refuses changed inputs', {
   assert.equal(rejected.exitCode, 2);
   assert.match(rejected.stderr, /PILOT-INPUT-CHANGED: evidence/);
   await assert.rejects(readFile(proof.changedCheckpoint + '.result.json'), { code: 'ENOENT' });
+});
+
+test('a real JVM without a verdict can retry the same checkpoint', realNative, async t => {
+  const proof = JSON.parse(await readFile(nativeCase, 'utf8'));
+  const directory = await mkdtemp(join(tmpdir(), 'atf-rag-native-retry-'));
+  t.after(() => rm(directory, { recursive: true, force: true }));
+  const checkpoint = join(directory, 'pending.json');
+  const noVerdict = join(directory, 'NoVerdict.java');
+  await writeFile(noVerdict, [
+    'class NoVerdict {',
+    '  public static void main(String[] args) { System.exit(17); }',
+    '}',
+  ].join('\n'));
+
+  const option = name => {
+    const index = proof.pilotArgs.indexOf(name);
+    return index < 0 ? undefined : proof.pilotArgs[index + 1];
+  };
+  const evidence = option('--evidence');
+  const calls = { retrieval: 0, verification: 0 };
+  const native = await prepareNative({
+    classpath: option('--classpath'), execution: option('--execution'),
+  }, proof.root, evidence, proof.runtime, async (runtime, args, cwd) => {
+    if (args[3] !== 'verify-captured' || ++calls.verification !== 1) {
+      return runProgram(runtime, args, cwd);
+    }
+    const interrupted = await runProgram(runtime, [noVerdict], cwd);
+    assert.equal(interrupted.exitCode, 17, interrupted.stderr);
+    assert.equal(interrupted.stdout, '');
+    return interrupted;
+  });
+  const capture = async () => ({
+    source: proof.root, selection: native.selection, evidence: await inventory(evidence),
+  });
+  const initial = await capture();
+  const run = mode => review({
+    mode, checkpoint, initial, capture, verify: native.verify,
+    retrieve: async () => {
+      calls.retrieval++;
+      return native.retrieve(option('--query'));
+    },
+  });
+
+  const paused = await run('pause');
+  assert.equal(paused.state, 'PAUSED');
+  assert.ok(paused.citations.length);
+  const saved = await readFile(checkpoint);
+  await assert.rejects(run('resume'), /PILOT-NATIVE-NO-VERDICT/);
+  await assert.rejects(readFile(checkpoint + '.result.json'), { code: 'ENOENT' });
+  assert.deepEqual(await readFile(checkpoint), saved);
+  assert.deepEqual(calls, { retrieval: 1, verification: 1 });
+
+  const resumed = await run('resume');
+  assert.equal(resumed.native.exitCode, proof.expectedExitCode);
+  assert.equal(resumed.state, proof.expectedExitCode === 0 ? 'HUMAN_REVIEW' : 'NATIVE_REFUSAL');
+  assert.deepEqual(resumed.citations, paused.citations);
+  assert.deepEqual(await readFile(checkpoint), saved);
+  assert.deepEqual(await run('resume'), resumed);
+  assert.deepEqual(calls, { retrieval: 1, verification: 2 });
 });

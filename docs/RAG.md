@@ -201,18 +201,17 @@ flowchart LR
 
 </details>
 
-<details>
-<summary><strong>Pilot acceptance cases</strong></summary>
+<a id="pilot-admission"></a>
+
+### Pilot admission cases
 
 | Scenario | Expected observation |
 |---|---|
 | Original evidence | The graph and the native command agree on the verdict and exit status |
 | Evidence or execution selection changed after pause | Resume exits with `PILOT-INPUT-CHANGED` before native verification · [Changed evidence test](../atf-rag/pilot/pilot.test.mjs#L118-L130) · [Changed selection test](../atf-rag/pilot/pilot.test.mjs#L65-L93) |
 | Saved bundle belongs to another execution | `NATIVE_REFUSAL` · `EXECUTION_MISMATCH` · The original files stay intact. [Same-JAR test](../atf-governance/src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java#L43-L57) · [Originals test](../atf-governance/src/test/java/com/atf/governance/review/ReviewCliTest.java#L83-L109) |
-| No valid native verdict | `PILOT-NATIVE-NO-VERDICT` · Resume saves no result. [Retry test](../atf-rag/pilot/pilot.test.mjs#L95-L110) |
+| No valid native verdict | `PILOT-NATIVE-NO-VERDICT` leaves the checkpoint intact. Retry reuses it and records the native verdict. [Real JVM retry test](../atf-rag/pilot/pilot.test.mjs#L191) |
 | Interrupted process | A new process reuses the saved citations. A completed retry returns the saved result |
-
-</details>
 
 [Shop Quick](../.github/workflows/shop-quick.yml) retains the TAP result, the accepted replay receipt and the refusal checkpoint in one artifact. The replay verifies the archived Shop capture.
 
