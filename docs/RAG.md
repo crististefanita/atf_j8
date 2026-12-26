@@ -173,18 +173,20 @@ Pilotul LangGraph se oprește după căutarea nativă și reia revizia lotului s
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Inputs["Intrări de revizie"] -->|caută| Cite["Referințe native"]
-    Cite -->|salvează| State["Checkpoint"]
-    State -->|reia| Verify["Verificare nativă"]
+    Cite["Căutare nativă"] -->|salvează| State["Checkpoint"]
+    State -->|reia| Check{"Intrările coincid?"}
+    Check -->|nu| Changed["PILOT-INPUT-CHANGED"]
+    Check -->|da, încheiată| Reuse["Rezultat păstrat"]
+    Check -->|da, în curs| Verify["Verificare nativă"]
     Verify -->|acceptă| Human["Revizie umană"]
-    Verify -->|respinge| Stop["Refuz"]
+    Verify -->|respinge| Stop["NATIVE_REFUSAL"]
 ```
 
 <details>
 <summary><strong>Legendă — checkpoint și decizie</strong></summary>
 
 - Checkpoint-ul leagă commitul, selecția, politica, dovezile și executabilul pregătit. Păstrează căile referințelor, amprentele și intervalele de linii.
-- Reluarea verifică aceleași intrări înaintea oricărei verificări native. O intrare schimbată produce un refuz și păstrează checkpoint-ul.
+- La reluare, pilotul compară intrările cu cele salvate înaintea apelului nativ. `PILOT-INPUT-CHANGED` păstrează checkpoint-ul intact.
 - Verdictul nativ acceptat devine `HUMAN_REVIEW`. Refuzul dovezilor rămâne `NATIVE_REFUSAL`.
 - **Reluarea arhivei.** Fără `--execution`, adaptorul verifică lotul salvat prin `verify-captured`. Verdictul nativ poartă marcajul `CAPTURED_EVIDENCE_ONLY`.
 - **Execuția cerută.** Furnizează același ID prin `--execution` la pauză și la reluare. Checkpoint-ul îl leagă de [verificarea nativă](../atf-governance/README.md#shop-receipt-admission).
@@ -207,7 +209,7 @@ flowchart LR
 | Scenariu | Rezultat așteptat |
 |---|---|
 | Dovezi originale | Graful și comanda nativă dau același verdict și cod de ieșire |
-| Dovezi sau selecție schimbate după pauză | Reluarea se oprește cu `PILOT-INPUT-CHANGED` înainte de verificarea nativă |
+| Dovezi sau selecție schimbate după pauză | Reluarea se oprește cu `PILOT-INPUT-CHANGED` înainte de verificarea nativă · [Testul schimbării dovezilor](../atf-rag/pilot/pilot.test.mjs#L104-L116) · [Testul schimbării selecției](../atf-rag/pilot/pilot.test.mjs#L65-L102) |
 | Lotul salvat aparține altei execuții | Verificarea nativă returnează `NATIVE_REFUSAL` pentru ID-ul cerut · [Testul de refuz nativ](../atf-governance/src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java#L43-L57) |
 | Proces întrerupt | Un proces nou refolosește referințele salvate. O reluare încheiată returnează rezultatul păstrat |
 
