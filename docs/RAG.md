@@ -166,14 +166,14 @@ mvn @review '-Dexec.args=verify-captured . "<evidence-directory>"'
 
 ## LangGraph pilot
 
-The LangGraph pilot pauses after native retrieval and resumes review of the saved archive in a new process. Native verification supplies the verdict.
+The LangGraph pilot pauses after native retrieval and resumes review of the saved bundle in a new process. Native verification supplies the verdict.
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     Inputs["Review inputs"] -->|retrieve| Cite["Native citations"]
     Cite -->|saves| State["Checkpoint"]
-    State -->|resumes| Verify["Archive verifier"]
+    State -->|resumes| Verify["Native verifier"]
     Verify -->|pass| Human["Human review"]
     Verify -->|refuse| Stop["Refusal"]
 ```
@@ -184,8 +184,8 @@ flowchart LR
 - The checkpoint binds the commit, selection, policy, evidence and prepared runner. It keeps citation paths, digests and line ranges.
 - Resume verifies the same inputs before any native check. A changed input produces a refusal and leaves the checkpoint intact.
 - An accepted native verdict becomes `HUMAN_REVIEW`. A native evidence refusal stays `NATIVE_REFUSAL`.
-- **Archive replay.** The adapter passes the saved bundle to `verify-captured`. The native verdict carries `CAPTURED_EVIDENCE_ONLY`.
-- **Requested execution.** To require a caller-supplied Shop execution ID, use the [native `--execution` check](../atf-governance/README.md#shop-receipt-admission).
+- **Archive replay.** With no `--execution`, the adapter checks the saved bundle with `verify-captured`. The native verdict carries `CAPTURED_EVIDENCE_ONLY`.
+- **Requested execution.** Supply the same `--execution` ID at pause and resume. The checkpoint binds it to the [native check](../atf-governance/README.md#shop-receipt-admission).
 
 </details>
 
@@ -193,7 +193,7 @@ flowchart LR
 <summary><strong>References — implementation and checkpoint pattern</strong></summary>
 
 - [Pilot implementation](../atf-rag/pilot/pilot.mjs)
-- [Native archive adapter](../atf-rag/pilot/native-review.mjs)
+- [Native verification adapter](../atf-rag/pilot/native-review.mjs)
 - [Replay and native refusal tests](../atf-rag/pilot/pilot.test.mjs)
 - [LangGraph](https://docs.langchain.com/oss/javascript/langgraph/persistence)
 
@@ -205,7 +205,8 @@ flowchart LR
 | Scenario | Expected observation |
 |---|---|
 | Original evidence | The graph and the native command agree on the verdict and exit status |
-| Evidence changed after pause | Resume exits with `PILOT-INPUT-CHANGED` before native verification |
+| Evidence or execution selection changed after pause | Resume exits with `PILOT-INPUT-CHANGED` before native verification |
+| Saved bundle belongs to another execution | Native verification returns `NATIVE_REFUSAL` for the caller's ID |
 | Interrupted process | A new process reuses the saved citations. A completed retry returns the saved result |
 
 </details>
@@ -218,6 +219,7 @@ flowchart LR
 - Use Node.js 22 or later.
 - Run the commands from a clean Git checkout.
 - Use a fresh external directory for the copied pilot, checkpoint and result. Keep the original reports separate.
+- For a specific Shop execution, append `--execution <id>` to `$inputs` for both commands.
 
 ```powershell
 $runDir = (Resolve-Path '<existing-external-work-directory>').Path

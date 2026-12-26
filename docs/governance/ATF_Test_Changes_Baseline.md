@@ -1304,3 +1304,36 @@ testChanges:
 ```
 
 </details>
+
+## Requested execution on replay
+
+The replay review binds the caller-supplied execution ID to the checkpoint and qualifies the native refusal for a different run.
+
+<details>
+<summary><strong>Requested execution on replay</strong></summary>
+
+```yaml
+testChanges:
+  - id: F-096-REPLAY-EXECUTION-EN
+    status: VERIFIED
+    evidenceSha256: f4bff3ee2c7c1fde60994169cebe61e8a35c96a0cebd0ee6b90be12288010b37
+    base: 9764964c1880a0dc1a476e3657203741880410d8
+    expires: 2027-01-09
+    reason: Bind the caller-supplied execution ID to the replay checkpoint and retain native refusal of another Shop execution.
+    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.governance.review.EvidenceAdmissionTest test'
+    paths:
+      - atf-rag/pilot/native-review.mjs
+      - atf-rag/pilot/pilot.test.mjs
+  - id: F-096-REPLAY-EXECUTION-RO
+    status: VERIFIED
+    evidenceSha256: 61687b8f2a93bdacf61163c1b6af820ac12f3455f3f6070dd42538543d9f72f4
+    base: 2c0f6959511b45ef9b8869efe3ff770b30db0490
+    expires: 2027-01-09
+    reason: Leagă ID-ul execuției furnizat de apelant de checkpoint și păstrează refuzul nativ al altei execuții Shop.
+    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.governance.review.EvidenceAdmissionTest test'
+    paths:
+      - atf-rag/pilot/native-review.mjs
+      - atf-rag/pilot/pilot.test.mjs
+```
+
+</details>
