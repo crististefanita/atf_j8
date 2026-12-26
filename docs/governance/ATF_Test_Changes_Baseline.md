@@ -778,7 +778,7 @@ testChanges:
       - config/atf.yaml
 ```
 
-## J8-CODE-QUALITY-EN
+## Static analysis review
 
 ```yaml
 testChanges:
@@ -816,7 +816,7 @@ testChanges:
       - scripts/Run-CodeQuality.ps1
 ```
 
-## J8-REPORT-CATALOG-EN
+## Report catalog review
 
 ```yaml
 testChanges:
@@ -846,7 +846,7 @@ testChanges:
       - atf-governance/src/test/java/com/atf/governance/OwnershipRulesTest.java
 ```
 
-## J8-NETWORK-INSPECTOR-EN
+## Network evidence review
 
 ```yaml
 testChanges:
@@ -1035,7 +1035,7 @@ testChanges:
       - scripts/Run-CodeQuality.ps1
 ```
 
-## J8-SHOP-PARITY-EN
+## Shop parity review
 
 ```yaml
 testChanges:
@@ -1063,7 +1063,7 @@ testChanges:
       - atf-shop/src/main/java/com/atf/shop/config/ShopSettings.java
 ```
 
-## J8-SHOP-COMPONENTS-EN
+## Shop component review
 
 ```yaml
 testChanges:
@@ -1093,7 +1093,7 @@ testChanges:
       - atf-shop/src/test/java/com/atf/shop/flow/ShopStageFixture.java
 ```
 
-## J8-SHOP-LOCAL-API-EN
+## Shop local API review
 
 ```yaml
 testChanges:
@@ -1117,7 +1117,7 @@ testChanges:
       - atf-shop/src/main/java/com/atf/shop/config/ShopSettings.java
 ```
 
-## J8-RELEASE-PHASES-EN
+## Browser release phase review
 
 ```yaml
 testChanges:
@@ -1243,6 +1243,64 @@ testChanges:
     proof: 'mvn -B -ntp -pl atf-rag,atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.rag.SourceRetrievalTest test'
     paths:
       - atf-rag/src/test/java/com/atf/rag/SourceRetrievalTest.java
+```
+
+</details>
+
+<a id="paired-edition-review"></a>
+
+## Paired edition review
+
+<details>
+<summary><strong>Verified paired edition controls</strong></summary>
+
+```yaml
+testChanges:
+  - id: EDITION-PARITY-EN
+    status: VERIFIED
+    evidenceSha256: f43a2dd005e0ce5076a4ddf96a3deeff20d5bab043d4c8547813957d5b56344e
+    base: 17093f525a06ea433d34d77ad288da470cfecc09
+    expires: 2027-01-19
+    reason: Reconcile edition sources and preserve the declared policy and native coverage.
+    proof: 'mvn -B -ntp -pl atf-selenium,atf-shop,atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.governance.JavaGovernanceTest,com.atf.governance.ProjectGovernanceTest,com.atf.governance.OwnershipRulesTest,com.atf.governance.SharedGovernanceAdoptionTest,com.atf.governance.TechnologyRulesTest,com.atf.governance.documentation.TestingDocumentationRulesTest,com.atf.governance.publication.ArtifactReleaseTest,com.atf.governance.review.ReviewContractTest,com.atf.governance.review.SelectionEvidenceRulesTest,com.atf.governance.review.SourceInputReviewTest,com.atf.selenium.SeleniumProfileTest,com.atf.shop.flow.CheckoutStageTest test'
+    paths:
+      - .github/workflows/code-quality.yml
+      - atf-governance/src/main/java/com/atf/governance/changes/TestChangeReceipt.java
+      - atf-governance/src/test/java/com/atf/governance/OwnershipRulesTest.java
+      - atf-governance/src/test/java/com/atf/governance/ProjectGovernanceTest.java
+      - atf-governance/src/test/java/com/atf/governance/SharedGovernanceAdoptionTest.java
+      - atf-governance/src/test/java/com/atf/governance/TechnologyRulesTest.java
+      - atf-governance/src/test/java/com/atf/governance/documentation/GovernedIdentityText.java
+      - atf-governance/src/test/java/com/atf/governance/publication/ArtifactReleaseTest.java
+      - atf-shop/src/test/java/com/atf/shop/flow/ShopStageFixture.java
+  - id: EDITION-PARITY-RO
+    status: VERIFIED
+    evidenceSha256: 8e3b28c439e97fe7060839fdc22fca2509fc48dd6301907f7ee375bec83828b2
+    base: c206622e207167acdd3bcf77dce8907cac15309b
+    expires: 2027-01-19
+    reason: Reconcile edition sources and preserve the declared policy and native coverage.
+    proof: 'mvn -B -ntp -pl atf-selenium,atf-shop,atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.governance.JavaGovernanceTest,com.atf.governance.ProjectGovernanceTest,com.atf.governance.OwnershipRulesTest,com.atf.governance.SharedGovernanceAdoptionTest,com.atf.governance.TechnologyRulesTest,com.atf.governance.documentation.TestingDocumentationRulesTest,com.atf.governance.publication.ArtifactReleaseTest,com.atf.governance.review.ReviewContractTest,com.atf.governance.review.SelectionEvidenceRulesTest,com.atf.governance.review.SourceInputReviewTest,com.atf.selenium.SeleniumProfileTest,com.atf.shop.flow.CheckoutStageTest test'
+    paths:
+      - .gitattributes
+      - .github/workflows/code-quality.yml
+      - atf-governance/src/main/java/com/atf/governance/DocumentationRules.java
+      - atf-governance/src/main/java/com/atf/governance/changes/TestChangeReceipt.java
+      - atf-governance/src/main/java/com/atf/governance/documentation/TestingDocumentationRules.java
+      - atf-governance/src/main/java/com/atf/governance/review/BundleReview.java
+      - atf-governance/src/main/java/com/atf/governance/review/ExecutionInputs.java
+      - atf-governance/src/main/java/com/atf/governance/review/selection/SelectionEvidenceRules.java
+      - atf-governance/src/test/java/com/atf/governance/OwnershipRulesTest.java
+      - atf-governance/src/test/java/com/atf/governance/ProjectGovernanceTest.java
+      - atf-governance/src/test/java/com/atf/governance/SharedGovernanceAdoptionTest.java
+      - atf-governance/src/test/java/com/atf/governance/TechnologyRulesTest.java
+      - atf-governance/src/test/java/com/atf/governance/documentation/GovernedIdentityText.java
+      - atf-governance/src/test/java/com/atf/governance/documentation/TestingDocumentationRulesTest.java
+      - atf-governance/src/test/java/com/atf/governance/publication/ArtifactReleaseTest.java
+      - atf-governance/src/test/java/com/atf/governance/review/ReviewContractTest.java
+      - atf-selenium/src/test/java/com/atf/selenium/SeleniumProfileTest.java
+      - atf-shop/src/main/java/com/atf/shop/flow/CheckoutStage.java
+      - atf-shop/src/test/java/com/atf/shop/flow/ShopStageFixture.java
+      - lib/library-provenance.json
 ```
 
 </details>

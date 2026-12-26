@@ -77,7 +77,7 @@ flowchart LR
 
 ## Source and artifact ownership
 
-Source rules share one admitted JavaSourceContext per native inventory gate. J8 supplies its module boundaries to the published mechanisms.
+Source rules share one JavaSourceContext for the admitted inventory. The project declares module boundaries for the shared checks.
 
 | Check | Executable boundary | Repair |
 |---|---|---|

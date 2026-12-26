@@ -42,6 +42,7 @@ final class ShopStageFixture {
         private final Function<String, ElementState> observer;
 
         private StageBrowser(Function<String, ElementState> observer) { this.observer = observer; }
+
         @Override public void navigate(URI url) { }
 
         @Override public void click(String selector) { clicks++; }

@@ -1,6 +1,6 @@
 # Reporting adapter
 
-J8 maps actions, comparisons and original failures into the published Extent renderer.
+The Reporting adapter maps actions, comparisons and original failures into the published Extent renderer.
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
@@ -31,7 +31,7 @@ flowchart LR
 
 ## Ownership
 
-The [published Reporting package](../lib/README.md) identifies the library J8 adopts. The [consumer verification](../lib/reporting-verification.json) records what its Maven selection loaded.
+The [published Reporting package](../lib/README.md) identifies the adopted library. The [consumer verification](../lib/reporting-verification.json) records what its Maven selection loaded.
 
 Shop owns the [purchase flow](../atf-shop/README.md#shop-execution-receipt). Results explains how to [verify the receipt for the requested Shop execution](../docs/testing/Results.md#match-original-shop-run), including the JAR observed in that run.
 

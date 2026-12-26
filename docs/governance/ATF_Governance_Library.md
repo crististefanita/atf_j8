@@ -55,7 +55,7 @@ flowchart LR
 The [consumer policy](../../atf-governance/src/main/java/com/atf/governance/ConsumerGovernancePolicy.java) owns the module graph and diagnostic budgets. The [Shop evidence policy](../../atf-governance/contracts/shop/evidence-contract.json) owns the selected scenario identities and their cross-engine proof.
 
 - **Producer.** Qualify Java annotation resolution, XML reading and source and artifact inventory.
-- **Consumer.** Exercise the shared feedback, naming and copied-source rules against local policy. J8 owns approved files, Extent cohort membership and each Shop scenario's evidence.
+- **Consumer.** Exercise the shared feedback, naming and copied-source rules against local policy. The project owns approved files, Extent cohort membership and the evidence for each Shop scenario.
 - **Native suite.** The wrapper selects the six methods and one engine. Admission requires exactly one `ui.engine` occurrence directly owned by the original suite.
 
 | Feedback scope | Owner | Closure evidence |

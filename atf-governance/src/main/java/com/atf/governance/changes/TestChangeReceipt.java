@@ -1,3 +1,5 @@
+package com.atf.governance.changes;
+
 import atf.governance.changes.TestChangeCli;
 import atf.governance.changes.TestChangeGate;
 import java.nio.file.Files;
@@ -6,9 +8,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
-class TestChangeReceipt {
+final class TestChangeReceipt {
     private static final Set<String> MAVEN_OPTIONS = Set.of("-B", "-ntp", "-o", "-am",
             "-Dsurefire.failIfNoSpecifiedTests=false");
+
+    private TestChangeReceipt() { }
 
     public static void main(String[] args) throws Exception {
         if (args.length == 0 || !args[0].equals("plan")) {

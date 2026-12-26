@@ -116,7 +116,8 @@ $origin = [ordered]@{ repository = $env:GITHUB_REPOSITORY; workflow = $workflow;
 $origin.receipts = @()
 
 function Invoke-ReceiptCli([string[]]$Arguments) {
-    $result = & java -cp $Classpath (Join-Path $PSScriptRoot 'TestChangeReceipt.java') @Arguments
+    $receiptCommand = Join-Path $root 'atf-governance/src/main/java/com/atf/governance/changes/TestChangeReceipt.java'
+    $result = & java -cp $Classpath $receiptCommand @Arguments
     if ($LASTEXITCODE) { throw 'The native receipt command failed.' }
     $result
 }

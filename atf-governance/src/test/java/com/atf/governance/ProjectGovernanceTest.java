@@ -1,6 +1,7 @@
 package com.atf.governance;
 
 import com.atf.governance.application.ShopScenarioSources;
+import com.atf.governance.documentation.GovernedIdentityText;
 import com.atf.governance.maven.MavenRules;
 import atf.governance.LibraryIdentity;
 import atf.governance.ProjectScope;
@@ -15,30 +16,16 @@ import atf.governance.sources.MavenSourceOwnership;
 import com.atf.core.RunConfiguration;
 import com.atf.governance.evidence.ReportCatalogRules;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
-import java.util.HexFormat;
 import java.util.List;
 import java.util.Set;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 public final class ProjectGovernanceTest {
     private static final List<String> MODULES = ConsumerGovernancePolicy.MODULES;
-    private static final String TEST_CHANGE_REGISTER = "docs/governance/ATF_Test_Changes_Baseline.md";
-    private static final Pattern CONTROL_BLOCK = Pattern.compile("(?ms)^```yaml\\ntestChanges:\\n.*?^```[ \\t]*$");
-    // The historic verified blocks are bound to their original identifiers and wording by their receipts.
-    private static final Set<String> HISTORICAL_CONTROL_BLOCKS = Set.of(
-            "ad831672212e1b6f171d99f04b6fb48c6ed7f02b12ec3a433609e7da4247ae3e",
-            "6f788ad40c1aa4bd3a8f43551687a8c85e530512bd25e9df0aeedea215a6b14b",
-            "e203d54873e039f980e2fae2859423ff1bd56dc9d9eb10eaa1ddbeb88d18ef1a",
-            "a4daf4ee6ffa12a86e395e4c66fb1db42fbcaed7e7befb65fe7cdb69fa59a9bf");
 
     @Test public void selectedRunnerPolicyActuallyBoundsTheNativeFork() throws Exception {
         String pom = Files.readString(RunConfiguration.findRoot().resolve("pom.xml"));
@@ -181,29 +168,20 @@ public final class ProjectGovernanceTest {
                 "GOV-MODULES: Repair hint: explicitly admit every selected module in the consumer policy.");
         ProjectScope.required(root, MODULES.stream().map(module -> module + "/pom.xml").toList());
         for (String module : MODULES) findings.addAll(MavenRules.inspect(module, Files.readString(root.resolve(module + "/pom.xml"))));
+        var identityText = new GovernedIdentityText(root);
         for (var entry : CanonicalFiles.inventory(root, GovernanceProfiles.DOCUMENT_EXCLUSIONS)) {
             String relative = entry.relative();
             if (entry.directory() || relative.equals(".git") || relative.startsWith("lib/") || relative.endsWith(".html")
                     || (relative.startsWith("artifacts/") && !relative.endsWith(".md"))) continue;
             Assertions.assertFalse(entry.escaped(),
                     "GENERIC-IDENTITY-SCOPE: Repair hint: keep reviewed source and documentation inside the checkout: " + relative);
-            String text = Files.readString(entry.path());
-            if (relative.equals(TEST_CHANGE_REGISTER)) text = withoutHistoricalControls(text);
+            String text = identityText.forInspection(relative, Files.readString(entry.path()));
             TextIdentityRules.inspect(relative, text, GovernanceProfiles.NUMBERED_IDENTITY,
                     relative.endsWith(".md")).forEach(identity -> findings.add(new BoundaryRules.Finding(
                             "GENERIC-IDENTITY", relative, identity,
                             "Use com.atf.<owner>, com.atf Maven coordinates and generic document titles. Keep checkout identity outside reusable sources; preserve third-party publication provenance.")));
         }
         Assertions.assertTrue(findings.isEmpty(), findings.toString());
-    }
-
-    private static String withoutHistoricalControls(String register) throws NoSuchAlgorithmException {
-        var digest = MessageDigest.getInstance("SHA-256");
-        return CONTROL_BLOCK.matcher(register.replace("\r\n", "\n")).replaceAll(block -> {
-            String text = block.group();
-            String hash = HexFormat.of().formatHex(digest.digest(text.getBytes(StandardCharsets.UTF_8)));
-            return HISTORICAL_CONTROL_BLOCKS.contains(hash) ? "" : Matcher.quoteReplacement(text);
-        });
     }
 
     @Test public void documentationKeepsOwnerRoutesLegendsAndCollapsedCommands() throws Exception {

@@ -1,13 +1,13 @@
 # Governance
 
-This module owns J8 policy and governance tests. The pinned Governance Kit supplies reusable checks.
+This module owns project policy and governance tests. The pinned Governance Kit supplies reusable checks.
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     accTitle: From review inputs to an owned finding
-    accDescr: Review inputs and the Governance Kit meet at the J8 checks. A finding guides verification of the repair.
-    Input["Review inputs"] -->|feed| Rules["J8 checks"]
+    accDescr: The project applies Governance Kit rules to review inputs. A finding guides verification of the repair.
+    Input["Review inputs"] -->|feed| Rules["Project checks"]
     Kit["Governance Kit"] -->|supplies rules| Rules
     Rules -->|report| Finding["Owned finding"]
     Finding -->|guides| Decision["Verified repair"]
@@ -17,7 +17,7 @@ flowchart LR
 <summary><strong>Legend — responsibility and limits</strong></summary>
 
 - Review inputs include code, documentation and original execution evidence. RAG provides citations for inspection.
-- J8 owns policy and its negative controls. Runtime modules stay independent of governance.
+- The project owns policy and its negative controls. Runtime modules stay independent of governance.
 - Source review establishes meaning. Rendered review checks the browser evidence, including readability.
 
 </details>
@@ -40,6 +40,7 @@ flowchart LR
 | Test strategy routes and cross-engine audit | [Testing documentation rules](src/main/java/com/atf/governance/documentation/TestingDocumentationRules.java) |
 | Required Java and SPI roots | [Source-owner profile](src/main/java/com/atf/governance/evidence/SourceOwnerProfile.java) |
 | Admission, parity, retention and rendering | [Review CLI](src/main/java/com/atf/governance/review/GovernanceReview.java) and [results guide](../docs/testing/Results.md) |
+| Protected test changes | [Control register](../docs/governance/ATF_Test_Changes_Baseline.md) · [Qualification command](src/main/java/com/atf/governance/changes/TestChangeReceipt.java) |
 | Shop selection and evidence policy | [Shop contract](contracts/shop/evidence-contract.json) |
 
 - [Reporting](../atf-reporting/README.md) owns the runtime self-checks invoked when a report closes.
