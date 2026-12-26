@@ -16,7 +16,7 @@ complete devin dovezi Extent prin biblioteca Reporting publicată.
 |---|---|---|
 | Business | Șase scenarii neutre ale aplicației și comparații explicite așteptat/observat | Comparația consumatorului decide acceptanța |
 | Runtime | Ciclul JUnit și furnizorul Playwright sau Selenium selectat | Mecanica furnizorului rămâne în spatele contractului UI neutru |
-| Raportare | [Pachetul Reporting adoptat și recepția Shop](atf-reporting/README.md#reporting-to-shop) | `GIVEN → WHEN → THEN → RESULT`, cu HTML-ul original inspectat după închidere |
+| Raportare | [Pachetul Reporting și recepția Shop](atf-reporting/README.md#reporting-to-shop) | `GIVEN → WHEN → THEN → RESULT` în raportul Extent HTML original |
 
 
 ## Fluxul dovezilor

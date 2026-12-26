@@ -29,13 +29,13 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
-          path: j8
+          path: consumer
           persist-credentials: false
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           repository: crististefanita/atf_j0
           ref: 752da032fa17bf59a16e3122b81efde986d63664
-          path: j0
+          path: producer
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
@@ -46,11 +46,11 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: maven
-          cache-dependency-path: j8/**/pom.xml
+          cache-dependency-path: consumer/**/pom.xml
       - name: Verify the shared profile
-        run: node j0/atf-governance-kit/toolkit/bundle/tools/quality/rulesets.mjs check j8/config/quality com.atf
+        run: node producer/atf-governance-kit/toolkit/bundle/tools/quality/rulesets.mjs check consumer/config/quality com.atf
       - name: Analyze and reconcile the native reports
-        working-directory: j8
+        working-directory: consumer
         shell: pwsh
         run: ./scripts/Run-CodeQuality.ps1 -RunId $env:QUALITY_RUN
       - name: Retain the quality evidence
@@ -58,5 +58,5 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ${{ env.QUALITY_RUN }}
-          path: j8/artifacts/runs/${{ env.QUALITY_RUN }}
+          path: consumer/artifacts/runs/${{ env.QUALITY_RUN }}
           if-no-files-found: ignore

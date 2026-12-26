@@ -138,8 +138,8 @@ final class PlaywrightEngine implements UiEngine {
         if (closed) return;
         closed = true;
         Closeables.closeAll(traffic, eventPump == null ? null : eventPump::detach,
-                ReleasePhase.measure(releasePhases, "context-close", context::close),
-                ReleasePhase.measure(releasePhases, "browser-close", browser::close),
-                ReleasePhase.measure(releasePhases, "playwright-stop", runtime::close));
+                context == null ? null : ReleasePhase.measure(releasePhases, "context-close", context::close),
+                browser == null ? null : ReleasePhase.measure(releasePhases, "browser-close", browser::close),
+                runtime == null ? null : ReleasePhase.measure(releasePhases, "playwright-stop", runtime::close));
     }
 }

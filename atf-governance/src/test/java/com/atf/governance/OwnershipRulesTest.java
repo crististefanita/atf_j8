@@ -62,10 +62,7 @@ public final class OwnershipRulesTest {
     }
 
     @Test public void reportCatalogRejectsAuxiliaryFilesAndMissingOriginals() throws Exception {
-        write("artifacts/README.md");
-        for (String stage : ReportCatalogRules.STAGES) {
-            for (String file : ReportRunReview.bundleFiles()) write("artifacts/" + stage + "/" + file);
-        }
+        writeRetainedInventory();
         write("artifacts/runs/quality-review/summary.tsv");
         write("lib/reporting-verification.json");
         Assertions.assertTrue(ReportCatalogRules.inspectInventory(root).isEmpty());
@@ -78,8 +75,30 @@ public final class OwnershipRulesTest {
 
         Files.delete(json);
         Files.delete(folder);
+        Assertions.assertTrue(ReportCatalogRules.inspectInventory(root).isEmpty());
         Files.delete(root.resolve("artifacts/before/extent-report.html"));
         assertRule(ReportCatalogRules.inspectInventory(root), "REPORT-MISSING");
+    }
+
+    @Test public void datedCopiesOfAnAcceptedReportAreRefusedByTheStableCatalog() throws Exception {
+        writeRetainedInventory();
+        Path datedFolder = Files.createDirectories(root.resolve("artifacts/releases/20261202-120000/after"));
+        Path copiedReport = Files.copy(root.resolve("artifacts/after/extent-report.html"), datedFolder.resolve("extent-report.html"));
+        var rejected = ReportCatalogRules.inspectInventory(root);
+        assertRule(rejected, "REPORT-FOLDER");
+        assertRule(rejected, "REPORT-CONTENT");
+        Files.move(copiedReport, root.resolve("external-history.html"));
+        Files.delete(datedFolder);
+        Files.delete(datedFolder.getParent());
+        Files.delete(datedFolder.getParent().getParent());
+        Assertions.assertTrue(ReportCatalogRules.inspectInventory(root).isEmpty());
+    }
+
+    private void writeRetainedInventory() throws Exception {
+        write("artifacts/README.md");
+        for (String stage : ReportCatalogRules.STAGES) {
+            for (String file : ReportRunReview.bundleFiles()) write("artifacts/" + stage + "/" + file);
+        }
     }
 
     @Test public void dependencyModelsRejectGovernanceInEveryOtherProductionOwner() throws Exception {

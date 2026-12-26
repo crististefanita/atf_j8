@@ -8,6 +8,8 @@ import java.util.Set;
 
 /** An engine report must retain the exact named selection, including its lifecycle measurements. */
 public final class SelectionEvidenceRules {
+    public static final List<Integer> CURRENT_SCHEMAS = List.of(2, 3);
+
     private SelectionEvidenceRules() { }
 
     public static List<String> inspect(JsonNode audit, JsonNode timings, Set<String> identities) {
@@ -18,7 +20,7 @@ public final class SelectionEvidenceRules {
         if (!timings.path("engine").equals(audit.path("engine")) || !timings.path("clock").asText().equals("System.nanoTime"))
             findings.add("Lifecycle engine or monotonic clock is missing");
         int schema = schemaVersion(timings);
-        if (schema < 1 || schema > 3) findings.add("Unsupported lifecycle schema");
+        if (schema != 1 && !CURRENT_SCHEMAS.contains(schema)) findings.add("Unsupported lifecycle schema");
         for (var invocation : timings.path("invocations")) {
             String identity = invocation.path("identity").asText();
             invocationOrder.add(identity);

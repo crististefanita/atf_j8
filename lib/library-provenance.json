@@ -10,7 +10,7 @@
       "producerHead": "1a755c8537723311c49f379cf8f6fa44a4b72b0b",
       "producerModule": "atf-reporting",
       "producerSource": "https://github.com/crististefanita/atf_j0/tree/1a755c8537723311c49f379cf8f6fa44a4b72b0b/atf-reporting",
-      "producerDossier": "https://github.com/crististefanita/atf_j0/blob/main_RO/release/reporting/1.0.0-j35/README.md",
+      "producerDossier": "https://github.com/crististefanita/atf_j0/blob/main/release/reporting/1.0.0-j35/README.md",
       "producerArchiveSha256": "e226316cb96e7caf65f631c0d8850c3e02669c04c3a8c4ea37fb7a0828ce6dbf",
       "distribution": "flat Maven pair",
       "sourceIncluded": false,

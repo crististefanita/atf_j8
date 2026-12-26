@@ -17,6 +17,23 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 public final class TestingDocumentationRulesTest {
+    @Test public void lifecycleAdmissionChecksBothPublishedLanguages() {
+        var english = "lifecycle schema `2` or `3` with `releaseStatus: RELEASED`";
+        var romanian = "Schema de ciclu de viață `2` sau `3` cere `releaseStatus: RELEASED`";
+        var qualification = " [Limits](Performance.md#qualification-limits)";
+
+        Assertions.assertTrue(TestingDocumentationRules.lifecycleAdmission(
+                MarkdownSource.parse(english + qualification)).isEmpty());
+        Assertions.assertTrue(TestingDocumentationRules.lifecycleAdmission(
+                MarkdownSource.parse(romanian + qualification)).isEmpty());
+        Assertions.assertEquals("DOC-LIFECYCLE-ADMISSION", TestingDocumentationRules.lifecycleAdmission(
+                MarkdownSource.parse(romanian.replace("`3`", "`4`") + qualification)).getFirst().code());
+        Assertions.assertEquals("DOC-LIFECYCLE-ADMISSION", TestingDocumentationRules.lifecycleAdmission(
+                MarkdownSource.parse(romanian.replace("RELEASED", "FAILED") + qualification)).getFirst().code());
+        Assertions.assertEquals("DOC-LIFECYCLE-ADMISSION", TestingDocumentationRules.lifecycleAdmission(
+                MarkdownSource.parse(romanian)).getFirst().code());
+    }
+
     @Test public void actualTestingGuidesKeepOneOwnerAndExplainResultsRatherThanRunCounts() throws Exception {
         var root = com.atf.core.RunConfiguration.findRoot(); var documents = new HashMap<String,String>();
         for (String path : new String[]{"README.md", "docs/README.md", "docs/testing/README.md", "docs/testing/ATF_TestingStrategy.md", "docs/testing/Results.md", "docs/testing/ATF_TestingGuide.md", "docs/Testing.md"})

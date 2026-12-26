@@ -77,7 +77,7 @@ flowchart LR
 
 ## Responsabilitatea sursei și a artefactului
 
-Poarta de inventar folosește un singur JavaSourceContext pentru sursele admise. J8 declară granițele modulelor, iar biblioteca publicată furnizează verificările comune.
+Poarta de inventar folosește un singur JavaSourceContext pentru sursele admise. Proiectul declară granițele modulelor pentru verificările comune.
 
 | Control | Limită executabilă | Reparație |
 |---|---|---|

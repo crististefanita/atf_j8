@@ -64,6 +64,10 @@ final class CheckoutStage {
 
     private void identity() {
         if (scenario.authenticated()) {
+            // The address form is already mounted. Let it hydrate before step entry can start a second load.
+            String postalCode = ShopControl.POSTAL_CODE.selector();
+            ui.await("Saved billing address is populated", postalCode, () -> ui.observe(postalCode),
+                    field -> !field.value().isBlank());
             var rows = evidence.rendered(ShopControl.AUTHENTICATED_PROCEED);
             rows.addAll(evidence.interactive(ShopControl.AUTHENTICATED_PROCEED));
             evidence.checkpoint("Authenticated checkout is ready", rows, List.of());
@@ -88,11 +92,6 @@ final class CheckoutStage {
 
     private void billing() {
         evidence.ready(ShopControl.COUNTRY);
-        if (scenario.authenticated()) {
-            String postalCode = ShopControl.POSTAL_CODE.selector();
-            ui.await("Saved billing address is populated", postalCode, () -> ui.observe(postalCode),
-                    field -> field.visible() && !field.value().isBlank());
-        }
         long fence = ui.trafficMarker();
         ui.select("Select billing country", ShopControl.COUNTRY.selector(), settings.billing().country());
         fill(ShopControl.POSTAL_CODE, settings.billing().postalCode());

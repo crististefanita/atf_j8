@@ -1,13 +1,13 @@
 # Guvernanță
 
-Modulul deține politica J8 și testele de guvernanță. Versiunea selectată a Governance Kit furnizează verificările reutilizabile.
+Modulul deține politica proiectului și testele de guvernanță. Governance Kit furnizează verificările reutilizabile.
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     accTitle: De la materialul revizuit la constatare
-    accDescr: Verificările J8 folosesc materialul revizuit și regulile Governance Kit. Constatarea ghidează verificarea remedierii.
-    Input["Material de revizie"] -->|intră în| Rules["Verificări J8"]
+    accDescr: Proiectul aplică regulile Governance Kit materialului revizuit. Constatarea ghidează verificarea remedierii.
+    Input["Material de revizie"] -->|intră în| Rules["Verificări locale"]
     Kit["Governance Kit"] -->|furnizează| Rules
     Rules -->|raportează| Finding["Constatare atribuită"]
     Finding -->|ghidează| Decision["Remediere verificată"]
@@ -17,7 +17,7 @@ flowchart LR
 <summary><strong>Legendă — responsabilitate și limite</strong></summary>
 
 - Revizia folosește codul, documentația și dovezile originale de execuție. RAG indică sursele de consultat.
-- J8 deține politica și controalele ei negative. Modulele de execuție sunt independente de guvernanță.
+- Proiectul deține politica și controalele ei negative. Modulele de execuție sunt independente de guvernanță.
 - Revizia sursei verifică sensul. Revizia randată verifică dovezile din browser, inclusiv lizibilitatea.
 
 </details>
@@ -40,6 +40,7 @@ flowchart LR
 | Rute către strategia de testare și audit pe ambele motoare | [Regulile documentației de testare](src/main/java/com/atf/governance/documentation/TestingDocumentationRules.java) |
 | Rădăcinile Java și SPI obligatorii | [Profilul responsabililor surselor](src/main/java/com/atf/governance/evidence/SourceOwnerProfile.java) |
 | Admitere, paritate, retenție și randare | [CLI-ul de revizie](src/main/java/com/atf/governance/review/GovernanceReview.java) și [ghidul rezultatelor](../docs/testing/Results.md) |
+| Revizia modificărilor protejate | [Registrul controalelor](../docs/governance/ATF_Test_Changes_Baseline.md) · [Comanda de calificare](src/main/java/com/atf/governance/changes/TestChangeReceipt.java) |
 | Selecția Shop și politica dovezilor | [Contractul Shop](contracts/shop/evidence-contract.json) |
 
 - [Reporting](../atf-reporting/README.md) deține autoverificările de execuție apelate la închiderea raportului.

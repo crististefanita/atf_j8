@@ -2,14 +2,18 @@ package com.atf.governance.documentation;
 
 import atf.governance.documentation.tables.EvidenceTableRules;
 import atf.governance.documentation.profiled.TechnologyOverviewRules;
+import atf.governance.markdown.MarkdownChecks;
 import atf.governance.markdown.MarkdownSource;
 import atf.governance.markdown.MermaidGraph;
 import com.atf.governance.ConsumerGovernancePolicy;
+import com.atf.governance.review.selection.SelectionEvidenceRules;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /** Testing has one strategy owner and a separate interpretation guide, rather than a run-count ledger. */
 public final class TestingDocumentationRules {
@@ -18,6 +22,9 @@ public final class TestingDocumentationRules {
     private static final String STRATEGY = "docs/testing/" + STRATEGY_FILE;
     private static final String GUIDE = "ATF_TestingGuide.md";
     private static final String GUIDE_PATH = "docs/testing/" + GUIDE;
+    private static final Pattern LIFECYCLE_ADMISSION = Pattern.compile(
+            "\\b(?:lifecycle schemas?|Schema de ciclu de viață) (.+?) (?:with|cere) `releaseStatus: RELEASED`");
+    private static final Pattern SCHEMA_NUMBER = Pattern.compile("`([0-9]+)`");
     private static final EvidenceTableRules.Profile UI_PROOF = new EvidenceTableRules.Profile(
             List.of(List.of("Operation and source", "Component proof", "Existing E2E observation", "Owner"),
                     List.of("Operație și sursă", "Dovadă de componentă", "Observație E2E existentă", "Responsabil")),
@@ -27,6 +34,17 @@ public final class TestingDocumentationRules {
             List.of(3));
 
     private TestingDocumentationRules() { }
+
+    public static List<MarkdownChecks.Check> lifecycleAdmission(MarkdownSource results) {
+        var schemas = results.visibleLines().stream().map(LIFECYCLE_ADMISSION::matcher).filter(Matcher::find)
+                .map(statement -> SCHEMA_NUMBER.matcher(statement.group(1)).results().map(match -> match.group(1)).toList()).toList();
+        var admitted = SelectionEvidenceRules.CURRENT_SCHEMAS.stream().map(String::valueOf).toList();
+        boolean limits = results.visibleLines().stream().anyMatch(line -> line.contains("](Performance.md#qualification-limits)"));
+        if (schemas.equals(List.of(admitted)) && limits) return List.of();
+        return List.of(new MarkdownChecks.Check("DOC-LIFECYCLE-ADMISSION", 1,
+                "Current lifecycle admission or qualification route is missing or stale",
+                "List the admitted lifecycle schemas " + admitted + " with RELEASED invocations and link to Performance.md#qualification-limits."));
+    }
 
     public static List<String> inspect(Map<String,String> documents) {
         var findings = new ArrayList<String>();

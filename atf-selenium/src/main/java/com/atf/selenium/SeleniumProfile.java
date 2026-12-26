@@ -2,37 +2,89 @@ package com.atf.selenium;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
+import java.nio.file.FileSystemException;
 import java.nio.file.Files;
 import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
+import java.time.Duration;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
 
 /** A temporary profile owned by one ChromeDriver invocation. */
 final class SeleniumProfile implements AutoCloseable {
+    private static final Duration SHARING_LOCK_GRACE = Duration.ofSeconds(15);
+    private static final Duration CHROME_EXIT_GRACE = Duration.ofSeconds(2);
+    private static final Duration SHARING_LOCK_INTERVAL = Duration.ofMillis(100);
     private final Path directory;
+    private final Duration sharingLockGrace;
+    private final OwnedChrome chrome = new OwnedChrome();
 
-    private SeleniumProfile(Path directory) { this.directory = directory; }
+    private SeleniumProfile(Path directory, Duration sharingLockGrace) {
+        this.directory = directory;
+        this.sharingLockGrace = sharingLockGrace;
+    }
 
-    static SeleniumProfile create() {
-        try { return new SeleniumProfile(Files.createTempDirectory("atf-selenium-").toAbsolutePath()); }
+    static SeleniumProfile create(boolean windows) {
+        try {
+            var directory = Files.createTempDirectory("atf-selenium-").toAbsolutePath().normalize();
+            return new SeleniumProfile(directory, windows ? SHARING_LOCK_GRACE : Duration.ZERO);
+        }
         catch (IOException failure) { throw new UncheckedIOException("Cannot allocate the Selenium profile", failure); }
     }
 
     Path directory() { return directory; }
 
-    @Override public void close() {
-        try {
-            List<Path> owned;
-            try (var tree = Files.walk(directory)) {
-                owned = tree.sorted(Comparator.reverseOrder()).toList();
-            }
-            for (Path entry : owned) Files.deleteIfExists(entry);
-        } catch (NoSuchFileException missing) {
-            if (!directory.toString().equals(missing.getFile()))
-                throw new UncheckedIOException("Cannot remove the Selenium profile", missing);
-        } catch (IOException failure) {
-            throw new UncheckedIOException("Cannot remove the Selenium profile", failure);
+    void requireOwned(Object chromeCapability, Object processId) {
+        if (!(chromeCapability instanceof Map<?, ?> browser)
+                || !(browser.get("userDataDir") instanceof String userData)
+                || !directory.equals(Path.of(userData).toAbsolutePath().normalize())) {
+            throw new IllegalStateException("ChromeDriver did not use the owned profile");
         }
+        chrome.attach(processId);
+    }
+
+    void rememberChromeTree() { chrome.rememberTree(); }
+
+    @Override public void close() {
+        long started = System.nanoTime();
+        boolean collectedSurvivors = false;
+        while (true) {
+            try {
+                removeOwnedFiles();
+                return;
+            } catch (FileSystemException sharing) {
+                long elapsed = System.nanoTime() - started;
+                if (elapsed >= sharingLockGrace.toNanos()) {
+                    throw new UncheckedIOException("Cannot remove the Selenium profile", sharing);
+                }
+                if (!collectedSurvivors && elapsed >= CHROME_EXIT_GRACE.toNanos()) {
+                    chrome.terminateSurvivors();
+                    collectedSurvivors = true;
+                }
+                try {
+                    Thread.sleep(SHARING_LOCK_INTERVAL);
+                } catch (InterruptedException interrupted) {
+                    Thread.currentThread().interrupt();
+                    sharing.addSuppressed(interrupted);
+                    throw new UncheckedIOException("Interrupted while removing the Selenium profile", sharing);
+                }
+            } catch (IOException failure) {
+                throw new UncheckedIOException("Cannot remove the Selenium profile", failure);
+            }
+        }
+    }
+
+    private void removeOwnedFiles() throws IOException {
+        List<Path> owned;
+        try (var tree = Files.walk(directory)) {
+            owned = tree.sorted(Comparator.reverseOrder()).toList();
+        } catch (NoSuchFileException missing) {
+            if (directory.toString().equals(missing.getFile())) return;
+            throw missing;
+        } catch (UncheckedIOException traversal) {
+            throw traversal.getCause();
+        }
+        for (Path entry : owned) Files.deleteIfExists(entry);
     }
 }

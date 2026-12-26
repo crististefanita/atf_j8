@@ -1,6 +1,6 @@
 # Adaptor de raportare
 
-J8 transmite acțiunile, comparațiile și eșecurile originale motorului Extent publicat.
+Adaptorul Reporting transmite acțiunile, comparațiile și eșecurile originale motorului Extent publicat.
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
@@ -31,7 +31,7 @@ flowchart LR
 
 ## Responsabilitate
 
-[Pachetul Reporting publicat](../lib/README.md) identifică biblioteca adoptată în J8. [Verificarea consumatorului](../lib/reporting-verification.json) consemnează ce a încărcat selecția sa Maven.
+[Pachetul Reporting publicat](../lib/README.md) identifică biblioteca adoptată. [Verificarea consumatorului](../lib/reporting-verification.json) consemnează ce a încărcat selecția sa Maven.
 
 Shop deține [fluxul cumpărării](../atf-shop/README.md#shop-execution-receipt). Catalogul de rezultate arată cum [verifici recepția execuției Shop cerute](../docs/testing/Results.md#match-original-shop-run), inclusiv JAR-ul observat în acea rulare.
 
