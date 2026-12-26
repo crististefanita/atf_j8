@@ -1370,3 +1370,40 @@ testChanges:
 ```
 
 </details>
+
+## Native execution verdict
+
+The review distinguishes a refused execution from a missing verdict and checks that the original receipt is preserved.
+
+<details>
+<summary><strong>Native execution verdict</strong></summary>
+
+```yaml
+testChanges:
+  - id: F-098-NATIVE-VERDICT-EN
+    status: VERIFIED
+    evidenceSha256: 2332f7cd216c9e95285a9acf5a8b040063d4b16d74206e4746b7d728225e3889
+    base: c1fcaf3b172fce94474b81070348f4277a910fd4
+    expires: 2027-01-19
+    reason: Distinguish a refused execution from a missing native verdict and preserve the original receipt.
+    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.governance.review.ReviewCliTest test'
+    paths:
+      - atf-governance/src/main/java/com/atf/governance/review/receipts/ReportRunReview.java
+      - atf-governance/src/test/java/com/atf/governance/review/ReviewCliTest.java
+      - atf-rag/pilot/native-review.mjs
+      - atf-rag/pilot/pilot.test.mjs
+  - id: F-098-NATIVE-VERDICT-RO
+    status: VERIFIED
+    evidenceSha256: 0843df44dbee499689aa37760a1502cf4dcde1af43930b4977fedbd0882a6b75
+    base: c46674f273d0bf5197a726c14c6b07c44151831c
+    expires: 2027-01-19
+    reason: Distinge execuția refuzată de lipsa verdictului nativ și păstrează recipisa originală.
+    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.governance.review.ReviewCliTest test'
+    paths:
+      - atf-governance/src/main/java/com/atf/governance/review/receipts/ReportRunReview.java
+      - atf-governance/src/test/java/com/atf/governance/review/ReviewCliTest.java
+      - atf-rag/pilot/native-review.mjs
+      - atf-rag/pilot/pilot.test.mjs
+```
+
+</details>

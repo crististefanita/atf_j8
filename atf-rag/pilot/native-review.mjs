@@ -4,6 +4,22 @@ import { fileDigest, inventory, regularFile } from './review-inputs.mjs';
 
 export const nativeOptions = { classpath: { type: 'string' }, execution: { type: 'string' } };
 
+function capturedVerdict({ stdout, exitCode }, scope) {
+  const missing = 'PILOT-NATIVE-NO-VERDICT: Check that the Java verifier emitted a captured-evidence verdict.';
+  let receipt;
+  try {
+    receipt = JSON.parse(stdout);
+  } catch (cause) {
+    throw new Error(missing, { cause });
+  }
+  const result = receipt?.result;
+  if (receipt?.scope !== scope || !Array.isArray(result?.findings)
+    || !((exitCode === 0 && result.status === 'PASS') || (exitCode === 1 && result.status === 'BLOCKED'))) {
+    throw new Error(missing);
+  }
+  return result;
+}
+
 export async function prepareNative(options, root, evidence, runtime, runProgram) {
   if (!options.classpath) throw new Error('Supply --classpath with the generated Maven runtime classpath file.');
   const scope = 'CAPTURED_EVIDENCE_ONLY';
@@ -44,13 +60,13 @@ export async function prepareNative(options, root, evidence, runtime, runProgram
     },
     verify: async () => {
       const result = await invoke(selection.command, evidence, ...executionArgs);
-      const receipt = JSON.parse(result.stdout);
-      if (receipt.scope !== scope || !Array.isArray(receipt.result?.findings)
-        || (result.exitCode === 0 ? receipt.result.status !== 'PASS'
-          : result.exitCode !== 1 || receipt.result.status !== 'BLOCKED')) {
-        throw new Error('PILOT-NATIVE-VERDICT: Expected the original captured-evidence verdict.');
+      const { status, findings } = capturedVerdict(result, scope);
+      const summary = { verdict: status, exitCode: result.exitCode, scope, findings: findings.length };
+      if (status === 'BLOCKED' && selection.execution && findings.some(finding =>
+        typeof finding === 'string' && finding.startsWith('RAG-RUN-EXECUTION: '))) {
+        summary.reason = 'EXECUTION_MISMATCH';
       }
-      return { verdict: receipt.result.status, exitCode: result.exitCode, scope, findings: receipt.result.findings.length };
+      return summary;
     },
   };
 }

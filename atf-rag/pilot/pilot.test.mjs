@@ -72,11 +72,10 @@ test('resume preserves the requested execution and forwards it to the native ver
   await writeFile(classpath, classes);
   const requested = 'a'.repeat(32);
   const invocations = [];
+  let response = { exitCode: 1, stdout: '' };
   const runNative = async (_runtime, args) => {
     invocations.push(args.slice(3));
-    return { exitCode: 1, stdout: JSON.stringify({
-      scope: 'CAPTURED_EVIDENCE_ONLY', result: { status: 'BLOCKED', findings: [{}] },
-    }) };
+    return response;
   };
   const run = async (mode, execution) => {
     const native = await prepareNative({ classpath, execution }, directory, directory, process.execPath, runNative);
@@ -93,12 +92,27 @@ test('resume preserves the requested execution and forwards it to the native ver
   await assert.rejects(run('resume'), /PILOT-INPUT-CHANGED: selection/);
   assert.deepEqual(invocations, []);
 
+  for (const stdout of ['', 'warning without verdict', 'null', '{"result":{"status":"BLOCKED"}}']) {
+    response = { exitCode: 1, stdout };
+    await assert.rejects(run('resume', requested), /PILOT-NATIVE-NO-VERDICT/);
+    await assert.rejects(readFile(checkpoint + '.result.json'), { code: 'ENOENT' });
+  }
+  const call = ['verify-captured', directory, directory, '--execution', requested];
+  assert.deepEqual(invocations.splice(0), [call, call, call, call]);
+  const checkpointBeforeRefusal = await readFile(checkpoint);
+  response = { exitCode: 1, stdout: JSON.stringify({
+    scope: 'CAPTURED_EVIDENCE_ONLY',
+    result: { status: 'BLOCKED', findings: ['RAG-RUN-EXECUTION: Match the execution ID requested by the caller.'] },
+  }) };
   const result = await run('resume', requested);
   assert.equal(result.state, 'NATIVE_REFUSAL');
+  assert.equal(result.native.reason, 'EXECUTION_MISMATCH');
+  assert.equal(result.native.exitCode, 1);
+  assert.deepEqual(await readFile(checkpoint), checkpointBeforeRefusal);
   assert.equal(result.selector.execution, requested);
   assert.deepEqual(await run('resume', requested), result);
   await assert.rejects(run('resume', 'b'.repeat(32)), /PILOT-INPUT-CHANGED: selection/);
-  assert.deepEqual(invocations, [['verify-captured', directory, directory, '--execution', requested]]);
+  assert.deepEqual(invocations, [call]);
 });
 
 test('changed evidence stops before native verification, including after a prior verdict', async t => {

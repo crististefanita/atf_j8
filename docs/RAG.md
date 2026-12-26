@@ -171,13 +171,13 @@ The LangGraph pilot pauses after native retrieval and resumes review of the save
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Cite["Native retrieval"] -->|saves citations| State["Checkpoint"]
-    State -->|resumes| Check{"Inputs match?"}
+    State["Checkpoint"] -->|resumes| Check{"Inputs match?"}
     Check -->|no| Changed["PILOT-INPUT-CHANGED"]
     Check -->|yes, completed| Reuse["Saved result"]
     Check -->|yes, pending| Verify["Native verifier"]
     Verify -->|pass| Human["Human review"]
     Verify -->|refuse| Stop["NATIVE_REFUSAL"]
+    Verify -->|no verdict| Retry["PILOT-NATIVE-NO-VERDICT"]
 ```
 
 <details>
@@ -207,8 +207,9 @@ flowchart LR
 | Scenario | Expected observation |
 |---|---|
 | Original evidence | The graph and the native command agree on the verdict and exit status |
-| Evidence or execution selection changed after pause | Resume exits with `PILOT-INPUT-CHANGED` before native verification · [Changed evidence test](../atf-rag/pilot/pilot.test.mjs#L104-L116) · [Changed selection test](../atf-rag/pilot/pilot.test.mjs#L65-L102) |
-| Saved bundle belongs to another execution | Native verification returns `NATIVE_REFUSAL` for the caller's ID · [Native refusal test](../atf-governance/src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java#L43-L57) |
+| Evidence or execution selection changed after pause | Resume exits with `PILOT-INPUT-CHANGED` before native verification · [Changed evidence test](../atf-rag/pilot/pilot.test.mjs#L118-L130) · [Changed selection test](../atf-rag/pilot/pilot.test.mjs#L65-L93) |
+| Saved bundle belongs to another execution | `NATIVE_REFUSAL` · `EXECUTION_MISMATCH` · The original files stay intact. [Same-JAR test](../atf-governance/src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java#L43-L57) · [Originals test](../atf-governance/src/test/java/com/atf/governance/review/ReviewCliTest.java#L83-L109) |
+| No valid native verdict | `PILOT-NATIVE-NO-VERDICT` · Resume saves no result. [Retry test](../atf-rag/pilot/pilot.test.mjs#L95-L110) |
 | Interrupted process | A new process reuses the saved citations. A completed retry returns the saved result |
 
 </details>
