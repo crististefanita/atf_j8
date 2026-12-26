@@ -166,14 +166,14 @@ mvn @review '-Dexec.args=verify-captured . "<evidence-directory>"'
 
 ## LangGraph pilot
 
-The opt-in pilot pauses after native retrieval and resumes in a new process. It verifies the original evidence with the project's own command and queues a passing result for human review.
+The LangGraph pilot pauses after native retrieval and resumes review of the saved archive in a new process. Native verification supplies the verdict.
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Inputs["Pinned inputs"] -->|retrieve| Cite["Native citations"]
+    Inputs["Review inputs"] -->|retrieve| Cite["Native citations"]
     Cite -->|saves| State["Checkpoint"]
-    State -->|resumes| Verify["Native check"]
+    State -->|resumes| Verify["Archive verifier"]
     Verify -->|pass| Human["Human review"]
     Verify -->|refuse| Stop["Refusal"]
 ```
@@ -184,7 +184,8 @@ flowchart LR
 - The checkpoint binds the commit, selection, policy, evidence and prepared runner. It keeps citation paths, digests and line ranges.
 - Resume verifies the same inputs before any native check. A changed input produces a refusal and leaves the checkpoint intact.
 - An accepted native verdict becomes `HUMAN_REVIEW`. A native evidence refusal stays `NATIVE_REFUSAL`.
-- The pilot uses `verify-captured`. The verdict is scoped to the archived bundle and carries `CAPTURED_EVIDENCE_ONLY`.
+- **Archive replay.** The adapter passes the saved bundle to `verify-captured`. The native verdict carries `CAPTURED_EVIDENCE_ONLY`.
+- **Requested execution.** To require a caller-supplied Shop execution ID, use the [native `--execution` check](../atf-governance/README.md#shop-receipt-admission).
 
 </details>
 
@@ -192,7 +193,8 @@ flowchart LR
 <summary><strong>References — implementation and checkpoint pattern</strong></summary>
 
 - [Pilot implementation](../atf-rag/pilot/pilot.mjs)
-- [Component and native replay checks](../atf-rag/pilot/pilot.test.mjs)
+- [Native archive adapter](../atf-rag/pilot/native-review.mjs)
+- [Replay and native refusal tests](../atf-rag/pilot/pilot.test.mjs)
 - [LangGraph](https://docs.langchain.com/oss/javascript/langgraph/persistence)
 
 </details>
