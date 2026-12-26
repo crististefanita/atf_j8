@@ -23,6 +23,7 @@ public final class ReviewCliTest {
         Path source = root.resolve("docs/Understanding-\u0218.md");
         Files.createDirectories(source.getParent());
         Files.writeString(source, "# Project evidence\n\nCaf\u00e9 \u0218tefan: decisions \u2192 observations \u2014 \u03a9.\n");
+        Files.write(root.resolve("docs/Invalid.md"), new byte[]{(byte) 0xC3, 0x28});
         String excerpt = String.join("\n", Files.readAllLines(source));
         for (String encoding : List.of("windows-1252", "US-ASCII", "UTF-8")) {
             var probe = invoke(encoding, CharsetProbe.class.getName());
@@ -45,9 +46,62 @@ public final class ReviewCliTest {
             Assertions.assertEquals(CanonicalFiles.digest(source), citation.path("sha256").asText());
             Assertions.assertEquals(1, citation.path("firstLine").asInt());
             Assertions.assertEquals(3, citation.path("lastLine").asInt());
+            var diagnostics = context.path("diagnostics");
+            Assertions.assertEquals(1, diagnostics.size(), "Keep the skipped source visible in the CLI context");
+            Assertions.assertEquals("RAG-SOURCE-UTF8", diagnostics.get(0).path("code").asText(), "Expose a stable diagnostic code");
+            Assertions.assertEquals("docs/Invalid.md", diagnostics.get(0).path("path").asText(), "Identify the skipped document");
         }
         Assertions.assertEquals(excerpt + '\n', Files.readString(source));
-        try (var files = Files.walk(root)) { Assertions.assertEquals(1, files.filter(Files::isRegularFile).count()); }
+        try (var files = Files.walk(root)) {
+            Assertions.assertEquals(2, files.filter(Files::isRegularFile).count(), "The review leaves the supplied files in place");
+        }
+    }
+
+    @Test void utf8QuestionOnStdinKeepsRomanianDiacriticsInALegacyJvm() throws Exception {
+        Path root = Files.createDirectory(allocation.resolve("shop"));
+        Path owner = root.resolve("atf-shop/README.md");
+        Path purchase = root.resolve("atf-shop/src/test/java/PurchaseTest.java");
+        Files.createDirectories(purchase.getParent());
+        Files.writeString(owner.resolveSibling("pom.xml"), "<project/>\n");
+        Files.writeString(owner, "# Shop\n\nShop purchase confirmation connects the checkout invoice with the placed order.\n"
+                + "Read the [purchase test](src/test/java/PurchaseTest.java).\n");
+        Files.writeString(purchase, "class PurchaseTest {}\n");
+        String question = "În Shop, cum verific că factura vine din comanda confirmată?";
+        Path input = Files.writeString(allocation.resolve("question.txt"), question + '\n');
+
+        var result = invoke("windows-1252", input, GovernanceReview.class.getName(), "retrieve", root.toString(), "--stdin");
+        Assertions.assertEquals(0, result.exit(), new String(result.errors(), StandardCharsets.UTF_8));
+        var context = JsonEvidence.read(new String(result.output(), StandardCharsets.UTF_8));
+        Assertions.assertEquals(question, context.path("query").asText());
+        Assertions.assertEquals("atf-shop/README.md", context.path("citations").path(0).path("path").asText());
+        Assertions.assertEquals("atf-shop/src/test/java/PurchaseTest.java",
+                context.path("citations").path(1).path("path").asText());
+    }
+
+    @Test void verifyCapturedAdmitsOnlyTheRequestedExecution() throws Exception {
+        Path root = com.atf.core.RunConfiguration.findRoot();
+        Path first = root.resolve("artifacts/before");
+        Path second = root.resolve("artifacts/after");
+        String execution = JsonEvidence.read(Files.readString(first.resolve("execution.json"))).path("executionId").asText();
+        String otherExecution = JsonEvidence.read(Files.readString(second.resolve("execution.json"))).path("executionId").asText();
+        Assertions.assertNotEquals(execution, otherExecution, "The original captures must identify distinct executions");
+
+        var admitted = invoke("UTF-8", GovernanceReview.class.getName(), "verify-captured",
+                root.toString(), first.toString(), "--execution", execution);
+        Assertions.assertEquals(0, admitted.exit(), new String(admitted.errors(), StandardCharsets.UTF_8));
+        var receipt = JsonEvidence.read(new String(admitted.output(), StandardCharsets.UTF_8));
+        Assertions.assertEquals("CAPTURED_EVIDENCE_ONLY", receipt.path("scope").asText());
+        Assertions.assertEquals("PASS", receipt.path("result").path("status").asText());
+        Assertions.assertEquals("PASS", receipt.path("execution").path("nativeOutcome").asText());
+
+        var refused = invoke("UTF-8", GovernanceReview.class.getName(), "verify-captured",
+                root.toString(), first.toString(), "--execution", otherExecution);
+        Assertions.assertNotEquals(0, refused.exit());
+        var refusal = JsonEvidence.read(new String(refused.output(), StandardCharsets.UTF_8));
+        Assertions.assertEquals("CAPTURED_EVIDENCE_ONLY", refusal.path("scope").asText());
+        Assertions.assertEquals("BLOCKED", refusal.path("result").path("status").asText());
+        Assertions.assertTrue(refusal.path("result").path("findings").path(0).asText().contains("requested by the caller"),
+                refusal::toString);
     }
 
     @Test public void capturedRunRefusesARelabelledSourceEvenWithFreshOriginalDigests() throws Exception {
@@ -104,6 +158,10 @@ public final class ReviewCliTest {
     }
 
     private ProcessResult invoke(String encoding, String entryPoint, String... arguments) throws Exception {
+        return invoke(encoding, null, entryPoint, arguments);
+    }
+
+    private ProcessResult invoke(String encoding, Path input, String entryPoint, String... arguments) throws Exception {
         var output = Files.createTempFile(allocation, "stdout-", ".bin");
         var errors = Files.createTempFile(allocation, "stderr-", ".bin");
         String executable = System.getProperty("os.name").startsWith("Windows") ? "java.exe" : "java";
@@ -111,7 +169,11 @@ public final class ReviewCliTest {
                 "-Xmx128m", "-Dfile.encoding=" + encoding, "-Dstdout.encoding=" + encoding, "-Dstderr.encoding=" + encoding,
                 "-cp", System.getProperty("java.class.path"), entryPoint));
         command.addAll(List.of(arguments));
-        var process = new ProcessBuilder(command).redirectOutput(output.toFile()).redirectError(errors.toFile()).start();
+        var builder = new ProcessBuilder(command).redirectOutput(output.toFile()).redirectError(errors.toFile());
+        if (input != null) {
+            builder.redirectInput(input.toFile());
+        }
+        var process = builder.start();
         try {
             Assertions.assertTrue(process.waitFor(30, TimeUnit.SECONDS), "RAG-CLI-PROCESS: bounded real JVM qualification timed out.");
             return new ProcessResult(process.exitValue(), Files.readAllBytes(output), Files.readAllBytes(errors));
