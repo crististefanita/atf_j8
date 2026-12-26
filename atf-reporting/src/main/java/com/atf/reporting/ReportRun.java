@@ -11,7 +11,9 @@ import atf.reporting.evidence.ReportScreenshotPolicy;
 import atf.reporting.evidence.profile.ReportEvidenceProfile;
 import atf.reporting.ui.UiExtentReportOptions;
 import atf.reporting.ui.UiExtentReportSession;
+import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.LinkedHashMap;
 import java.time.Instant;
 import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
@@ -28,6 +30,7 @@ public final class ReportRun implements AutoCloseable {
     private final UiExtentReportSession session;
     private final List<ReportCase> cases = new ArrayList<>();
     private final Instant started = Instant.now();
+    private ReportingOrigin reportingOrigin;
     private boolean closed;
 
     public ReportRun(RunConfiguration configuration, String suiteName) {
@@ -54,6 +57,44 @@ public final class ReportRun implements AutoCloseable {
     public Path path() { return session.reportPath(); }
 
     public String runId() { return path().getParent().getFileName().toString(); }
+
+    /** Retains the Reporting JAR observed in the JVM of a captured invocation. */
+    public void printNativeRun() {
+        System.out.println("ATF_REPORT_RUN " + runId());
+        var execution = System.getProperty("atf.evidence.executionId");
+        if (execution == null) return;
+        if (reportingOrigin == null) reportingOrigin = observeOrigin(execution);
+        System.out.println(reportingOrigin.nativeLine());
+    }
+
+    private ReportingOrigin observeOrigin(String execution) {
+        try {
+            var codeSource = UiExtentReportSession.class.getProtectionDomain().getCodeSource();
+            if (codeSource == null) throw new IllegalStateException("Reporting has no observed code source");
+            var jar = Path.of(codeSource.getLocation().toURI()).toRealPath();
+            if (!Files.isRegularFile(jar)) throw new IllegalStateException("Reporting code source must be a JAR");
+            return new ReportingOrigin(UiExtentReportSession.class.getName(), jar.getFileName().toString(),
+                    sha256(jar), execution, runId());
+        } catch (Exception failure) {
+            throw new IllegalStateException("Cannot observe the Reporting JAR in the report-producing JVM", failure);
+        }
+    }
+
+    public record ReportingOrigin(String className, String jarName, String jarSha256, String executionId, String runId) {
+        public static final String NATIVE_MARKER = "ATF_REPORTING_ORIGIN";
+
+        public ReportingOrigin {
+            if (!UiExtentReportSession.class.getName().equals(className) || !jarName.matches("[A-Za-z0-9][A-Za-z0-9._-]*\\.jar")
+                    || !jarSha256.matches("[a-f0-9]{64}") || !executionId.matches("[a-f0-9]{32}")
+                    || !runId.matches("(?:playwright|selenium)-[0-9]{8}-[0-9]{9}-[a-f0-9]{8}")) {
+                throw new IllegalArgumentException("Expected an observed Reporting JAR and both run identifiers");
+            }
+        }
+
+        public String nativeLine() {
+            return String.join(" ", NATIVE_MARKER, className, jarName, jarSha256, executionId, runId);
+        }
+    }
 
     public ReportCase openCase(String testClass, String testPackage, String title) {
         return openCase(testClass, testPackage, title, "");
@@ -93,9 +134,11 @@ public final class ReportRun implements AutoCloseable {
 
     private void retainAndVerifyAudit() {
         try {
-            var audit = java.util.Map.of("schemaVersion", 2, "engine", configuration.engine().id(), "runId", runId(),
-                    "htmlSha256", htmlDigest(), "viewportWidth", configuration.width(), "viewportHeight", configuration.height(),
-                    "cases", cases.stream().map(ReportCase::audit).toList());
+            var audit = new LinkedHashMap<String, Object>(java.util.Map.of("schemaVersion", 2,
+                    "engine", configuration.engine().id(), "runId", runId(), "htmlSha256", sha256(path()),
+                    "viewportWidth", configuration.width(), "viewportHeight", configuration.height(),
+                    "cases", cases.stream().map(ReportCase::audit).toList()));
+            if (reportingOrigin != null) audit.put("reportingOrigin", reportingOrigin);
             var mapper = new com.fasterxml.jackson.databind.ObjectMapper();
             java.nio.file.Files.writeString(path().resolveSibling("audit.json"), mapper.writeValueAsString(audit) + "\n");
             var findings = ReportEvidenceReview.inspect(path(), mapper.valueToTree(audit));
@@ -107,10 +150,10 @@ public final class ReportRun implements AutoCloseable {
         }
     }
 
-    private String htmlDigest() throws java.io.IOException, java.security.NoSuchAlgorithmException {
+    private static String sha256(Path file) throws java.io.IOException, java.security.NoSuchAlgorithmException {
         var digest = java.security.MessageDigest.getInstance("SHA-256");
-        try (var html = new java.security.DigestInputStream(java.nio.file.Files.newInputStream(path()), digest)) {
-            html.transferTo(java.io.OutputStream.nullOutputStream());
+        try (var input = new java.security.DigestInputStream(Files.newInputStream(file), digest)) {
+            input.transferTo(java.io.OutputStream.nullOutputStream());
         }
         return java.util.HexFormat.of().formatHex(digest.digest());
     }

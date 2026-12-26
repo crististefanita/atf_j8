@@ -1201,6 +1201,30 @@ testChanges:
       - atf-governance/src/main/java/com/atf/governance/documentation/TestingDocumentationRules.java
       - atf-governance/src/test/java/com/atf/governance/documentation/TestingDocumentationRulesTest.java
       - atf-selenium/src/test/java/com/atf/selenium/SeleniumProfileTest.java
+  - id: J8-04-SHOP-ORIGIN-EN
+    status: VERIFIED
+    evidenceSha256: 8d4863f560054b7866fa78ecdb4b35c716d17c743f378c1569ac0a04c5cef314
+    base: e5cc7a73706f3d67e128f654cce89d8ba7e1b463
+    expires: 2027-01-19
+    reason: Bind the observed Reporting JAR and preserve the caller-requested Shop execution identity.
+    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.governance.review.EvidenceAdmissionTest test'
+    paths:
+      - atf-governance/src/main/java/com/atf/governance/review/GovernanceReview.java
+      - atf-governance/src/main/java/com/atf/governance/review/receipts/ReportRunReview.java
+      - atf-governance/src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java
+      - atf-junit/src/main/java/com/atf/junit/UiTestExtension.java
+  - id: J8-04-SHOP-ORIGIN-RO
+    status: VERIFIED
+    evidenceSha256: 21cb4dcfeda4b6a309697394ad84ed00ca7dc10004d0e89a3e2d72a0927d169a
+    base: 05b42882d6c6d2ea62936f0abb02e6684c5037e1
+    expires: 2027-01-19
+    reason: Bind the observed Reporting JAR and preserve the caller-requested Shop execution identity.
+    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.governance.review.EvidenceAdmissionTest test'
+    paths:
+      - atf-governance/src/main/java/com/atf/governance/review/GovernanceReview.java
+      - atf-governance/src/main/java/com/atf/governance/review/receipts/ReportRunReview.java
+      - atf-governance/src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java
+      - atf-junit/src/main/java/com/atf/junit/UiTestExtension.java
 ```
 
 </details>

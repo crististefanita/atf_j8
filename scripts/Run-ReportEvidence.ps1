@@ -81,10 +81,16 @@ try {
     }
     $receipt = [ordered]@{ schemaVersion = 1; kind = $Kind; engine = $Engine;
         sourceRevision = $revision; executionId = $execution; selector = $selector; originals = $originals }
-    [IO.File]::WriteAllText((Join-Path $sealed 'execution.json'), ($receipt | ConvertTo-Json -Depth 3) + [Environment]::NewLine)
+    if ($Kind -eq 'e2e') {
+        $audit = Get-Content -Raw -LiteralPath (Join-Path $sealed 'audit.json') | ConvertFrom-Json
+        if (!$audit.reportingOrigin) { throw 'The Shop JVM did not retain the observed Reporting JAR.' }
+        $receipt.schemaVersion = 2
+        $receipt.reportingOrigin = $audit.reportingOrigin
+    }
+    [IO.File]::WriteAllText((Join-Path $sealed 'execution.json'), ($receipt | ConvertTo-Json -Depth 4) + [Environment]::NewLine)
 
     & mvn @options -q -f atf-governance/pom.xml org.codehaus.mojo:exec-maven-plugin:3.5.0:java `
-        '-Dexec.mainClass=com.atf.governance.review.GovernanceReview' "-Dexec.args=verify-captured `"$root`" `"$sealed`"" *> (Join-Path $working 'review.log')
+        '-Dexec.mainClass=com.atf.governance.review.GovernanceReview' "-Dexec.args=verify-captured `"$root`" `"$sealed`" --execution $execution" *> (Join-Path $working 'review.log')
     if ($LASTEXITCODE) { throw "Evidence was refused. Read $working/review.log." }
     if ((Get-RunRevision) -cne $revision) { throw 'Source changed during evidence review.' }
 

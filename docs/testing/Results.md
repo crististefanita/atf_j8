@@ -76,8 +76,10 @@ The [single-invocation check](../../atf-governance/src/main/java/com/atf/governa
 flowchart LR
     accTitle: Original evidence for one Shop invocation
     accDescr: The receipt admits the native result, audit and Extent report when they belong to the same invocation.
-    Surefire["Surefire result"] -->|identifies run| Receipt["Execution receipt"]
-    Audit["Audit"] -->|matches run| Receipt
+    Jar["Reporting in Shop JVM"] -->|emits origin| Surefire["Surefire result"]
+    Jar -->|records origin| Audit["Audit"]
+    Surefire -->|identifies run| Receipt["Execution receipt"]
+    Audit -->|matches run| Receipt
     Audit -->|identifies| Extent["Original Extent"]
     Receipt -->|admits| Extent
 ```
@@ -87,7 +89,8 @@ flowchart LR
 
 - The receipt names the source, engine and native selection. It binds the original Surefire result, audit and Extent HTML.
 - The Surefire case carries exactly one matching `ATF_REPORT_RUN` marker. The audit identifies the same run and the original HTML.
-- An original from another run is refused even when the case, engine and verdict match.
+- **Reporting origin.** A new receipt matches the JAR observed in the Shop JVM to the execution and report recorded by Surefire and the audit.
+- **Requested execution.** Pass `--execution` to `verify-captured` when you need the receipt for a specific run. The verifier refuses another run with the same JAR.
 
 </details>
 
