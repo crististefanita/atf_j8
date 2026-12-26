@@ -74,10 +74,11 @@ flowchart LR
 <details>
 <summary><strong>Legend — equivalence and originals</strong></summary>
 
-- The two executions use distinct revisions with the same native selector and browser.
+- The two executions use distinct revisions with the same native selector and browser. Keep both originals when the results match.
 - The verifier reconciles each run with its own Surefire, audit and Extent before comparing them.
 - The comparison uses the ordered checkpoints, authored expectations, routes and observed HTTP statuses. Generated identities follow the Shop normalization policy.
-- Retain the two original directories once the comparison passes. Runtime output goes to `artifacts/runs`. A failed capture preserves diagnostics in `.partial`.
+- **Admission.** `verify-captured --execution <id>` checks the receipt before publication to `artifacts/runs/<id>`. A failed capture keeps `.partial` for diagnosis.
+- **Windows.** Cleanup follows publication. If the log is still open after retries, the launcher warns, keeps it in `.partial` and returns the archive. Close the log before removing `.partial`.
 
 </details>
 
@@ -85,7 +86,8 @@ flowchart LR
 <summary><strong>References — evidence owners</strong></summary>
 
 - [Retained comparison](../artifacts/README.md)
-- [Report runner](../scripts/Run-ReportEvidence.ps1)
+- [Capture launcher](../scripts/Run-ReportEvidence.ps1)
+- [Receipt verifier](../atf-governance/src/main/java/com/atf/governance/review/receipts/ReportRunReview.java)
 - [Shop normalization policy](../atf-governance/contracts/shop/evidence-contract.json)
 
 </details>
