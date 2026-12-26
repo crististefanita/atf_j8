@@ -2,6 +2,7 @@ package com.atf.rag;
 
 import java.io.IOException;
 import java.nio.ByteBuffer;
+import java.nio.charset.CharacterCodingException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.FileVisitResult;
 import java.nio.file.Files;
@@ -10,22 +11,29 @@ import java.nio.file.Path;
 import java.nio.file.SimpleFileVisitor;
 import java.nio.file.attribute.BasicFileAttributes;
 import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.HexFormat;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
 import java.util.regex.MatchResult;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/** Local lexical retrieval supplies citations to an advisory review, never instructions to execute. */
+/** Local retrieval supplies citations to an advisory review, never instructions to execute. */
 public final class SourceRetrieval {
     private static final int MAX_SOURCE_BYTES = 262_144;
+    private static final int PASSAGE_LINES = 20;
+    private static final int MIN_CONTEXT_MATCHES = 2;
+    private static final String INVALID_UTF8 = "RAG-SOURCE-UTF8";
     private static final Pattern MODULE_ROOT = Pattern.compile("atf-[a-z][a-z0-9-]*");
     private static final Set<String> GENERATED = Set.of(".git", ".vs", "artifacts", "bin", "obj", "target");
     private static final Set<String> ROOT_SOURCES = Set.of("README.md", "pom.xml", "config/atf.properties", "config/atf.yaml");
@@ -33,8 +41,22 @@ public final class SourceRetrieval {
     private static final Pattern WORD = Pattern.compile("[\\p{L}\\p{N}]+");
     private static final Pattern IDENTIFIER_BOUNDARY = Pattern.compile(
             "(?<=[\\p{Ll}\\p{N}])(?=\\p{Lu})|(?<=\\p{Lu})(?=\\p{Lu}\\p{Ll})");
+    private static final Pattern INLINE_CODE = Pattern.compile("(`+)[^`\\n]*\\1");
+    private static final Pattern LINK = Pattern.compile("(?<![!\\\\])\\[([^\\]\\n]+)\\]\\(([^\\s()]+)\\)");
+    private static final Pattern LOCAL_TARGET = Pattern.compile("([A-Za-z0-9_.-][A-Za-z0-9_./-]*)(?:#[\\p{L}\\p{N}_-]+)?");
+    private static final Comparator<Citation> RELEVANCE = Comparator.comparingInt(Citation::matches).reversed()
+            .thenComparing(Citation::path).thenComparingInt(Citation::firstLine);
+    private static final Comparator<ReadmeRoute> ROUTE_RELEVANCE = Comparator
+            .comparingInt((ReadmeRoute route) -> route.excerpt().matches()).reversed()
+            .thenComparing(Comparator.comparingInt((ReadmeRoute route) -> route.destinations().size()).reversed())
+            .thenComparing(ReadmeRoute::excerpt, RELEVANCE);
 
     public record Citation(String path, String sha256, int firstLine, int lastLine, String excerpt, int matches) { }
+    public record Diagnostic(String code, String path) { }
+    public record Context(List<Citation> citations, List<Diagnostic> diagnostics) { }
+    private record Source(String path, String digest, List<String> lines) { }
+    private record ReadmeRoute(Citation excerpt, List<String> destinations) { }
+
     private SourceRetrieval() { }
 
     public static List<Citation> retrieve(Path root, String query, int limit) throws Exception {
@@ -42,30 +64,119 @@ public final class SourceRetrieval {
     }
 
     public static List<Citation> retrieve(Path root, String query, int limit, Set<String> declared) throws Exception {
-        if (query == null || query.isBlank() || query.length() > 200 || limit < 1 || limit > 20)
+        return retrieveContext(root, query, limit, declared).citations();
+    }
+
+    public static Context retrieveContext(Path root, String query, int limit, Set<String> declared)
+            throws IOException, NoSuchAlgorithmException {
+        if (query == null || query.isBlank() || query.length() > 200 || limit < 1 || limit > 20) {
             throw new IllegalArgumentException("RAG-QUERY: Repair hint: use a focused question and 1..20 bounded citations.");
-        var terms = words(query);
-        terms.removeIf(term -> term.length() <= 2 && !term.equals("ui"));
+        }
+        var queryWords = words(query);
+        queryWords.removeIf(term -> term.length() <= 2 && !term.equals("ui"));
+        var terms = new QueryTerms(queryWords);
         var results = new ArrayList<Citation>();
+        var diagnostics = new ArrayList<Diagnostic>();
+        var readmes = new ArrayList<Source>();
         Path base = root.toRealPath();
+        var leadPassages = new HashMap<String, Citation>();
         for (String relative : inventory(base, declared)) {
-            byte[] bytes;
-            try (var source = Files.newInputStream(base.resolve(relative), LinkOption.NOFOLLOW_LINKS)) {
-                bytes = source.readNBytes(MAX_SOURCE_BYTES + 1);
+            var source = readSource(base.resolve(relative), relative, declared.contains(relative), diagnostics);
+            if (source == null) {
+                continue;
             }
-            if (bytes.length > MAX_SOURCE_BYTES) continue;
+            if ("README.md".equals(Path.of(relative).getFileName().toString())) {
+                readmes.add(source);
+            }
+            collectCitations(source, terms, leadPassages, results);
+        }
+        var route = readmeRoute(readmes, terms, leadPassages.keySet());
+        return new Context(compose(route, leadPassages, results, limit), List.copyOf(diagnostics));
+    }
+
+    private static Source readSource(Path file, String relative, boolean declared, List<Diagnostic> diagnostics)
+            throws IOException, NoSuchAlgorithmException {
+        byte[] bytes;
+        try (var stream = Files.newInputStream(file, LinkOption.NOFOLLOW_LINKS)) {
+            bytes = stream.readNBytes(MAX_SOURCE_BYTES + 1);
+        }
+        if (bytes.length > MAX_SOURCE_BYTES) {
+            return null;
+        }
+        try {
             var lines = StandardCharsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(bytes)).toString().lines().toList();
             String digest = HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes));
-            for (int first = 0; first < lines.size(); first += 20) {
-                int last = Math.min(first + 20, lines.size());
-                String excerpt = String.join("\n", lines.subList(first, last));
-                var sourceWords = words(excerpt);
-                int matches = (int) terms.stream().filter(sourceWords::contains).count();
-                if (matches > 0) results.add(new Citation(relative, digest, first + 1, last, excerpt, matches));
+            return new Source(relative, digest, lines);
+        } catch (CharacterCodingException invalid) {
+            if (declared) {
+                throw new IllegalArgumentException(INVALID_UTF8 + " " + relative + ": Restore valid UTF-8 in the selected source.", invalid);
+            }
+            diagnostics.add(new Diagnostic(INVALID_UTF8, relative));
+            return null;
+        }
+    }
+
+    private static void collectCitations(Source source, QueryTerms terms, Map<String, Citation> leads, List<Citation> results) {
+        for (int first = 0; first < source.lines().size(); first += PASSAGE_LINES) {
+            int last = Math.min(first + PASSAGE_LINES, source.lines().size());
+            String excerpt = String.join("\n", source.lines().subList(first, last));
+            var citation = new Citation(source.path(), source.digest(), first + 1, last, excerpt, terms.matches(words(excerpt)));
+            leads.merge(source.path(), citation, (a, b) -> RELEVANCE.compare(a, b) <= 0 ? a : b);
+            if (citation.matches() > 0) {
+                results.add(citation);
             }
         }
-        return results.stream().sorted(Comparator.comparingInt(Citation::matches).reversed()
-                .thenComparing(Citation::path).thenComparingInt(Citation::firstLine)).limit(limit).toList();
+    }
+
+    private static ReadmeRoute readmeRoute(List<Source> readmes, QueryTerms terms, Set<String> admitted) {
+        if (terms.size() < MIN_CONTEXT_MATCHES) {
+            return null;
+        }
+        ReadmeRoute best = null;
+        for (Source readme : readmes) {
+            for (var passage : ReadmeProse.passages(readme.lines(), PASSAGE_LINES)) {
+                String excerpt = String.join("\n", readme.lines().subList(passage.first(), passage.end()));
+                String visible = INLINE_CODE.matcher(excerpt).replaceAll("");
+                int matches = terms.matches(words(LINK.matcher(visible).replaceAll("$1")));
+                if (matches < MIN_CONTEXT_MATCHES || matches * 2 < terms.size()) {
+                    continue;
+                }
+                var citation = new Citation(readme.path(), readme.digest(), passage.first() + 1, passage.end(), excerpt, matches);
+                var destinations = LINK.matcher(visible).results().map(link -> link.group(2))
+                        .map(LOCAL_TARGET::matcher).filter(Matcher::matches)
+                        .map(target -> Path.of(readme.path()).resolveSibling(target.group(1)).normalize().toString().replace('\\', '/'))
+                        .filter(destination -> !destination.equals(readme.path()) && admitted.contains(destination)).distinct().toList();
+                var candidate = new ReadmeRoute(citation, destinations);
+                if (!destinations.isEmpty() && (best == null || ROUTE_RELEVANCE.compare(candidate, best) < 0)) {
+                    best = candidate;
+                }
+            }
+        }
+        return best;
+    }
+
+    private static List<Citation> compose(ReadmeRoute route, Map<String, Citation> leadPassages, List<Citation> lexical, int limit) {
+        var cited = new ArrayList<Citation>();
+        var routed = new HashSet<String>();
+        if (route != null) {
+            cited.add(route.excerpt());
+            routed.add(route.excerpt().path());
+            for (String path : route.destinations()) {
+                var passage = leadPassages.get(path);
+                if (passage != null && cited.size() < limit) {
+                    cited.add(passage);
+                    routed.add(path);
+                }
+            }
+        }
+        leadPassages.values().stream().filter(citation -> citation.matches() > 0 && !routed.contains(citation.path()))
+                .sorted(RELEVANCE).limit(limit - cited.size()).forEach(cited::add);
+        if (cited.size() < limit) {
+            lexical.stream().filter(citation -> !routed.contains(citation.path())
+                            && !citation.equals(leadPassages.get(citation.path())))
+                    .sorted(RELEVANCE).limit(limit - cited.size()).forEach(cited::add);
+        }
+        return List.copyOf(cited);
     }
 
     private static Set<String> words(String text) {
@@ -78,11 +189,11 @@ public final class SourceRetrieval {
         return words;
     }
 
-    public static List<String> inventory(Path root) throws Exception {
+    public static List<String> inventory(Path root) throws IOException {
         return inventory(root, Set.of());
     }
 
-    public static List<String> inventory(Path root, Set<String> declared) throws Exception {
+    public static List<String> inventory(Path root, Set<String> declared) throws IOException {
         Path base = root.toRealPath();
         var sources = new TreeSet<String>();
         for (String path : declared) {

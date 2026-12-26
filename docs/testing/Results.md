@@ -67,9 +67,9 @@ flowchart LR
 
 ### Corelează rezultatul nativ cu originalul
 
-[Verificarea invocării](../../atf-governance/src/main/java/com/atf/governance/review/receipts/ReportRunReview.java) leagă rezultatul JUnit Shop de HTML-ul Selenium sau Playwright și de auditul aceleiași rulări.
-
-- [Recepția arhivată după refactorizare](../../artifacts/after/execution.json) · [Recepția independentă anterioară](../../artifacts/before/execution.json)
+- **Recepție.** Fișierul `execution.json` al capturii identifică execuția Shop cerută.
+- **Verificator.** [Verificarea invocării](../../atf-governance/src/main/java/com/atf/governance/review/receipts/ReportRunReview.java) leagă rezultatul JUnit Shop de HTML-ul Selenium sau Playwright și de auditul aceleiași rulări.
+- **Exemple arhivate.** [Recepția de după refactorizare](../../artifacts/after/execution.json) · [Recepția independentă anterioară](../../artifacts/before/execution.json)
 - [Rezultatul Surefire original după refactorizare](../../artifacts/after/junit.xml) · [Rezultatul Surefire anterior](../../artifacts/before/junit.xml)
 - [Controalele native de admitere](../../atf-governance/src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java)
 
@@ -100,6 +100,7 @@ flowchart LR
 <summary><strong>Referințe — dovezi originale și responsabilitate</strong></summary>
 
 - [Catalogul comparației](../../artifacts/README.md)
+- [Regresia de admitere pentru execuția cerută](../../atf-governance/src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java)
 
 </details>
 

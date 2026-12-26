@@ -33,7 +33,7 @@ flowchart LR
 
 [Pachetul Reporting publicat](../lib/README.md) identifică biblioteca adoptată în J8. [Verificarea consumatorului](../lib/reporting-verification.json) consemnează ce a încărcat selecția sa Maven.
 
-Urmează [recepția Shop](../atf-shop/README.md#shop-execution-receipt) pentru cumpărare. [Verificarea originii](../docs/testing/Results.md#match-original-shop-run) leagă JAR-ul observat de execuție și de raport.
+Shop deține [fluxul cumpărării](../atf-shop/README.md#shop-execution-receipt). Catalogul de rezultate arată cum [verifici recepția execuției Shop cerute](../docs/testing/Results.md#match-original-shop-run), inclusiv JAR-ul observat în acea rulare.
 
 | Sursă | Rol |
 |---|---|

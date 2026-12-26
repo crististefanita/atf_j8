@@ -36,6 +36,24 @@ function Assert-OrdinaryDirectory([string]$Path) {
     }
 }
 
+function Remove-PublishedRunScratch([string]$Path) {
+    foreach ($attempt in 1..6) {
+        try {
+            [IO.Directory]::Delete($Path, $true)
+            return
+        } catch [IO.DirectoryNotFoundException] {
+            return
+        } catch [IO.IOException] {
+            $sharingError = ($_.Exception.HResult -band 0xffff) -in 32, 33
+            if (!$sharingError -or $attempt -eq 6) { break }
+            Start-Sleep -Milliseconds 250
+        } catch [UnauthorizedAccessException] {
+            break
+        }
+    }
+    Write-Warning "Evidence was published. Scratch remains at '$Path'. Close any open logs before removing it." -WarningAction Continue
+}
+
 $revision = Get-RunRevision
 $execution = [Guid]::NewGuid().ToString('N')
 $runRoot = Join-Path $root 'artifacts/runs'
@@ -100,7 +118,7 @@ try {
     $links = @(Get-ChildItem -LiteralPath $workingPath -Force -Recurse -Attributes ReparsePoint)
     if ($links.Count) { throw 'The run contains linked paths. Keep the diagnostics for inspection.' }
     [IO.Directory]::Move($sealed, $published)
-    Remove-Item -LiteralPath $workingPath -Recurse
+    Remove-PublishedRunScratch $workingPath
     Write-Output $published
 } finally {
     Pop-Location

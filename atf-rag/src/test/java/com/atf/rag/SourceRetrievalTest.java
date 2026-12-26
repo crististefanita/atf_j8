@@ -80,6 +80,23 @@ public final class SourceRetrievalTest {
         }
     }
 
+    @Test public void romanianRunQuestionFollowsTheReceiptOwnerInAnEnglishCorpus() throws Exception {
+        String owner = "docs/testing/Results.md";
+        write("atf-reporting/pom.xml", "<project/>");
+        write("atf-reporting/README.md",
+                "Verify the [receipt for the requested Shop execution](../docs/testing/Results.md#original-run).");
+        write(owner, "# Original run\nThe requested Shop execution admits its own receipt.");
+        write("docs/testing/Legacy.md", "An original Shop report remains readable.");
+
+        for (String query : List.of("Which receipt verifies the original Shop report for the requested execution?",
+                "Care recepție verifică raportul original Shop pentru execuția cerută?",
+                "Care recipisă verifică raportul original Shop pentru execuția solicitată?")) {
+            var paths = SourceRetrieval.retrieve(root, query, 3).stream().map(SourceRetrieval.Citation::path).toList();
+            Assertions.assertEquals(List.of("atf-reporting/README.md", owner, "docs/testing/Legacy.md"), paths,
+                    "RAG-ROUTE: Follow the owner link for the same execution concepts in both languages.");
+        }
+    }
+
     private void write(String relative, String value) throws Exception {
         Path file = root.resolve(relative); Files.createDirectories(file.getParent()); Files.writeString(file, value);
     }
