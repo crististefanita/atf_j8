@@ -1339,3 +1339,36 @@ testChanges:
 ```
 
 </details>
+
+## Intrările interfeței de revizie și execuția cerută
+
+Interfața nativă acceptă întrebări UTF-8 și verifică execuția cerută în raportul capturat.
+
+<details>
+<summary><strong>Intrările interfeței de revizie și execuția cerută</strong></summary>
+
+```yaml
+testChanges:
+  - id: F-097-CLI-CONTRACT-EN
+    status: VERIFIED
+    evidenceSha256: 398a30455d91087d0b6060b07175a1dac51d29a62cdebb55fc2d8c8b3702cabf
+    base: 8a043d0a8f7c1b9d0f36f0e0c232a9a5f666596c
+    expires: 2027-01-09
+    reason: Preserve UTF-8 question input and bind native capture admission to the requested execution.
+    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.governance.review.ReviewCliTest test'
+    paths:
+      - atf-governance/src/main/java/com/atf/governance/review/GovernanceReview.java
+      - atf-governance/src/test/java/com/atf/governance/review/ReviewCliTest.java
+  - id: F-097-CLI-CONTRACT-RO
+    status: VERIFIED
+    evidenceSha256: 270bba80642e3e122751726a8aca2f8c69072e1c0da70660b9e300cce52c491b
+    base: 445105ddd9a1b85da23af42c4c098b030cd1abad
+    expires: 2027-01-09
+    reason: Păstrează întrebările UTF-8 și leagă admiterea capturii native de execuția cerută.
+    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.governance.review.ReviewCliTest test'
+    paths:
+      - atf-governance/src/main/java/com/atf/governance/review/GovernanceReview.java
+      - atf-governance/src/test/java/com/atf/governance/review/ReviewCliTest.java
+```
+
+</details>

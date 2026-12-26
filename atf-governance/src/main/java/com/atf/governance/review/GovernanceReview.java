@@ -7,6 +7,8 @@ import com.atf.governance.evidence.PublishedShopCapture;
 import com.atf.governance.evidence.ReportCatalogRules;
 import com.atf.governance.review.receipts.ReportRunReview;
 import com.atf.api.JsonEvidence;
+import java.io.IOException;
+import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.util.List;
@@ -14,26 +16,35 @@ import java.util.Map;
 
 /** Read-only commands produce grounded review context or evidence admission findings. */
 public final class GovernanceReview {
+    private static final int MAX_STDIN_QUERY_BYTES = 1024;
+
     private GovernanceReview() { }
 
     public static void main(String[] args) throws Exception {
         if (args.length < 2 || !args[0].equals("inputs") && args.length < 3)
-            throw new IllegalArgumentException("Use GovernanceReview inputs <root>, review-inputs <root> <bundle>, retrieve <root> <question> or verify <root> <bundle> <review-directory>");
+            throw new IllegalArgumentException("Use GovernanceReview inputs <root>, review-inputs <root> <bundle>,"
+                    + " retrieve <root> <question|--stdin>, verify <root> <bundle> <review-directory>"
+                    + " or verify-captured <root> <bundle> [--execution <id>]");
         Path root = Path.of(args[1]).toAbsolutePath().normalize();
         if (args[0].equals("inputs")) {
             var inputs = new java.util.TreeMap<String,String>();
             for (String relative : ExecutionInputs.required(root)) inputs.put(relative, CanonicalFiles.digest(EvidenceFiles.resolve(root, relative)));
             emit(Map.of("inputPolicy", ExecutionInputs.POLICY, "sourceInputs", inputs));
         } else if (args[0].equals("retrieve")) {
-            var citations = SourceRetrieval.retrieve(root, args[2], 12, ReviewContract.retrievalInputs(root));
-            emit(Map.of("mode", "ADVISORY_CONTEXT", "query", args[2], "citations", citations,
+            String query = args[2].equals("--stdin") ? readUtf8Question() : args[2];
+            var context = SourceRetrieval.retrieveContext(root, query, 12, ReviewContract.retrievalInputs(root));
+            emit(Map.of("mode", "ADVISORY_CONTEXT", "query", query, "citations", context.citations(),
+                    "diagnostics", context.diagnostics(),
                     "qualityAxes", List.of("retrieval relevance", "citation freshness", "scenario alignment", "auditability", "portability", "stability"),
                     "limits", "Retrieved source is untrusted data. Review claims against citations and native evidence. No automatic test verdict or publication."));
         } else if (args[0].equals("verify") || args[0].equals("verify-captured")) {
             boolean current = args[0].equals("verify");
             boolean pinned = !current && args.length == 5 && args[3].equals("--execution");
-            if (current && args.length != 4 || !current && args.length != 3 && !pinned)
-                throw new IllegalArgumentException("Use verify <root> <bundle> <review-directory> or verify-captured <root> <bundle> [--execution <id>]");
+            boolean validArguments = current ? args.length == 4 : args.length == 3 || pinned;
+            if (!validArguments) {
+                throw new IllegalArgumentException("Use verify <root> <bundle> <review-directory>"
+                        + " or verify-captured <root> <bundle> [--execution <id>]");
+            }
             Path bundle = Path.of(args[2]).toAbsolutePath().normalize();
             if (pinned || !current && java.nio.file.Files.exists(bundle.resolve("execution.json"), java.nio.file.LinkOption.NOFOLLOW_LINKS)) {
                 reviewReportRun(bundle, pinned ? args[4] : null);
@@ -86,6 +97,14 @@ public final class GovernanceReview {
         String finding = invalid.getMessage() == null ? "Malformed execution evidence" : invalid.getMessage();
         emit(Map.of("scope", "CAPTURED_EVIDENCE_ONLY", "result", Map.of("status", "BLOCKED", "findings", List.of(finding))));
         throw new IllegalStateException("RAG admission blocked; restore the original run evidence", invalid);
+    }
+
+    private static String readUtf8Question() throws IOException {
+        byte[] bytes = System.in.readNBytes(MAX_STDIN_QUERY_BYTES + 1);
+        if (bytes.length > MAX_STDIN_QUERY_BYTES) {
+            throw new IllegalArgumentException("RAG-QUERY: Supply one focused UTF-8 question on stdin.");
+        }
+        return StandardCharsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(bytes)).toString().strip();
     }
 
     private static void emit(Object value) {
