@@ -17,7 +17,7 @@ flowchart LR
 - Configurația locală privată, ieșirile generate și căile redirecționate rămân excluse și la cerere explicită.
 - Amprentele și fragmentele exacte susțin trasabilitatea; potrivirile lexicale nu dovedesc înțelegerea semantică completă.
 - Cuvintele întregi și segmentele de identificatori permit căutarea cart total pentru CartTotal. UI se poate căuta.
-- Cuvintele românești pot fi căutate cu sau fără diacritice. Amprenta și fragmentul folosesc aceiași octeți UTF-8.
+- Termenii englezi și români folosesc aceleași concepte. Diacriticele sunt opționale în întrebări. Fragmentele și amprentele provin din aceeași sursă UTF-8.
 
 </details>
 

@@ -50,9 +50,9 @@ flowchart LR
 
 ### Admite o captură Shop
 
-- [CLI-ul de revizie](src/main/java/com/atf/governance/review/GovernanceReview.java) transmite opțiunea `--execution` din `verify-captured` către [verificatorul recipisei](src/main/java/com/atf/governance/review/receipts/ReportRunReview.java).
-- [Testul de admitere cu același JAR](src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java) admite fiecare original cu ID-ul propriu și refuză cealaltă rulare.
-- [Catalogul de rezultate](../docs/testing/Results.md#match-original-shop-run) indică recipisa și originalele ei.
+- Găsește raportul original Shop în [catalogul de rezultate](../docs/testing/Results.md#match-original-shop-run). [Verificatorul recipisei](src/main/java/com/atf/governance/review/receipts/ReportRunReview.java) leagă JAR-ul Reporting observat și raportul nativ de execuția cerută.
+- [CLI-ul de revizie](src/main/java/com/atf/governance/review/GovernanceReview.java) transmite verificatorului opțiunea `--execution` din `verify-captured`.
+- [Testul de admitere cu același JAR](src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java) admite fiecare original cu ID-ul propriu și refuză cealaltă recipisă pentru acel ID.
 
 ## Biblioteca comună și politica locală
 
