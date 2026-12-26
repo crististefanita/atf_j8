@@ -1,12 +1,13 @@
 import { execFile } from 'node:child_process';
 import assert from 'node:assert/strict';
-import { cp, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import { promisify } from 'node:util';
 import { review, runProgram } from './pilot.mjs';
+import { prepareNative } from './native-review.mjs';
 import { fileDigest } from './review-inputs.mjs';
 
 const managed = dirname(fileURLToPath(import.meta.url));
@@ -59,6 +60,45 @@ test('native refusal remains a refusal', async t => {
   assert.equal(receipt.state, 'NATIVE_REFUSAL');
   assert.equal(receipt.native.verdict, 'BLOCKED');
   assert.equal(receipt.native.exitCode, 1);
+});
+
+test('resume preserves the requested execution and forwards it to the native verifier', async t => {
+  const directory = await mkdtemp(join(tmpdir(), 'atf-rag-execution-'));
+  t.after(() => rm(directory, { recursive: true, force: true }));
+  const checkpoint = join(directory, 'pending.json');
+  const classes = join(directory, 'atf-governance', 'target', 'classes');
+  await mkdir(classes, { recursive: true });
+  const classpath = join(directory, 'runtime-classpath.txt');
+  await writeFile(classpath, classes);
+  const requested = 'a'.repeat(32);
+  const invocations = [];
+  const runNative = async (_runtime, args) => {
+    invocations.push(args.slice(3));
+    return { exitCode: 1, stdout: JSON.stringify({
+      scope: 'CAPTURED_EVIDENCE_ONLY', result: { status: 'BLOCKED', findings: [{}] },
+    }) };
+  };
+  const run = async (mode, execution) => {
+    const native = await prepareNative({ classpath, execution }, directory, directory, process.execPath, runNative);
+    const capture = async () => ({ source: 'revision', selection: native.selection });
+    return review({
+      mode, checkpoint, initial: await capture(), capture,
+      retrieve: async () => ({ citations: [citation] }), verify: native.verify,
+    });
+  };
+
+  await assert.rejects(run('pause', ''), /PILOT-EXECUTION/);
+  await run('pause', requested);
+  await assert.rejects(run('resume', 'b'.repeat(32)), /PILOT-INPUT-CHANGED: selection/);
+  await assert.rejects(run('resume'), /PILOT-INPUT-CHANGED: selection/);
+  assert.deepEqual(invocations, []);
+
+  const result = await run('resume', requested);
+  assert.equal(result.state, 'NATIVE_REFUSAL');
+  assert.equal(result.selector.execution, requested);
+  assert.deepEqual(await run('resume', requested), result);
+  await assert.rejects(run('resume', 'b'.repeat(32)), /PILOT-INPUT-CHANGED: selection/);
+  assert.deepEqual(invocations, [['verify-captured', directory, directory, '--execution', requested]]);
 });
 
 test('changed evidence stops before native verification, including after a prior verdict', async t => {

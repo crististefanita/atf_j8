@@ -168,14 +168,14 @@ mvn @review '-Dexec.args=verify-captured . "<evidence-directory>"'
 
 ## Pilot LangGraph
 
-Pilotul LangGraph se oprește după căutarea nativă și reia revizia arhivei salvate într-un proces nou. Verificarea nativă furnizează verdictul.
+Pilotul LangGraph se oprește după căutarea nativă și reia revizia lotului salvat într-un proces nou. Verificarea nativă furnizează verdictul.
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     Inputs["Intrări de revizie"] -->|caută| Cite["Referințe native"]
     Cite -->|salvează| State["Checkpoint"]
-    State -->|reia| Verify["Verificator arhivă"]
+    State -->|reia| Verify["Verificare nativă"]
     Verify -->|acceptă| Human["Revizie umană"]
     Verify -->|respinge| Stop["Refuz"]
 ```
@@ -186,8 +186,8 @@ flowchart LR
 - Checkpoint-ul leagă commitul, selecția, politica, dovezile și executabilul pregătit. Păstrează căile referințelor, amprentele și intervalele de linii.
 - Reluarea verifică aceleași intrări înaintea oricărei verificări native. O intrare schimbată produce un refuz și păstrează checkpoint-ul.
 - Verdictul nativ acceptat devine `HUMAN_REVIEW`. Refuzul dovezilor rămâne `NATIVE_REFUSAL`.
-- **Reluarea arhivei.** Adaptorul transmite lotul salvat către `verify-captured`. Verdictul nativ poartă marcajul `CAPTURED_EVIDENCE_ONLY`.
-- **Execuția cerută.** Pentru un ID Shop furnizat de apelant, folosește [verificarea nativă cu `--execution`](../atf-governance/README.md#shop-receipt-admission).
+- **Reluarea arhivei.** Fără `--execution`, adaptorul verifică lotul salvat prin `verify-captured`. Verdictul nativ poartă marcajul `CAPTURED_EVIDENCE_ONLY`.
+- **Execuția cerută.** Furnizează același ID prin `--execution` la pauză și la reluare. Checkpoint-ul îl leagă de [verificarea nativă](../atf-governance/README.md#shop-receipt-admission).
 
 </details>
 
@@ -195,7 +195,7 @@ flowchart LR
 <summary><strong>Referințe — implementare și modelul de checkpoint</strong></summary>
 
 - [Implementarea pilotului](../atf-rag/pilot/pilot.mjs)
-- [Adaptorul nativ al arhivei](../atf-rag/pilot/native-review.mjs)
+- [Adaptorul verificării native](../atf-rag/pilot/native-review.mjs)
 - [Testele de reluare și refuz nativ](../atf-rag/pilot/pilot.test.mjs)
 - [LangGraph](https://docs.langchain.com/oss/javascript/langgraph/persistence)
 
@@ -207,7 +207,8 @@ flowchart LR
 | Scenariu | Rezultat așteptat |
 |---|---|
 | Dovezi originale | Graful și comanda nativă dau același verdict și cod de ieșire |
-| Dovezi schimbate după pauză | Reluarea se oprește cu `PILOT-INPUT-CHANGED` înainte de verificarea nativă |
+| Dovezi sau selecție schimbate după pauză | Reluarea se oprește cu `PILOT-INPUT-CHANGED` înainte de verificarea nativă |
+| Lotul salvat aparține altei execuții | Verificarea nativă returnează `NATIVE_REFUSAL` pentru ID-ul cerut |
 | Proces întrerupt | Un proces nou refolosește referințele salvate. O reluare încheiată returnează rezultatul păstrat |
 
 </details>
@@ -220,6 +221,7 @@ flowchart LR
 - Folosește Node.js 22 sau mai nou.
 - Rulează comenzile dintr-un checkout Git curat.
 - Folosește un director extern nou pentru copia pilotului, checkpoint și rezultat. Păstrează rapoartele originale separat.
+- Pentru o execuție Shop precisă, adaugă `--execution <id>` în `$inputs` pentru ambele comenzi.
 
 ```powershell
 $runDir = (Resolve-Path '<existing-external-work-directory>').Path
