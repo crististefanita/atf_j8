@@ -2,14 +2,13 @@ package com.atf.rag;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Properties;
 import java.util.Set;
 
-/** Bounded Romanian query vocabulary for English project sources. */
+/** Shares a bounded vocabulary between English and Romanian queries and sources. */
 final class QueryTerms {
     private static final Set<String> QUERY_CONNECTORS = Set.of(
             "and", "can", "does", "from", "how", "just", "that", "the", "this", "what", "where", "which");
@@ -17,7 +16,7 @@ final class QueryTerms {
             "cand", "care", "cum", "din", "dintre", "dupa", "este", "faptul", "imi", "pentru", "prin", "tocmai", "unde");
     private static final Map<String, String> ENGLISH_ALIASES = englishAliases();
 
-    private final Map<String, Set<String>> concepts = new HashMap<>();
+    private final Set<String> concepts = new HashSet<>();
 
     QueryTerms(Set<String> words) {
         boolean romanian = words.stream().anyMatch(ENGLISH_ALIASES::containsKey);
@@ -25,10 +24,7 @@ final class QueryTerms {
             if (QUERY_CONNECTORS.contains(word) || romanian && ROMANIAN_CONNECTORS.contains(word)) {
                 continue;
             }
-            String concept = ENGLISH_ALIASES.getOrDefault(word, word);
-            Set<String> forms = concepts.computeIfAbsent(concept, ignored -> new HashSet<>());
-            forms.add(word);
-            forms.add(concept);
+            concepts.add(concept(word));
         }
     }
 
@@ -37,7 +33,11 @@ final class QueryTerms {
     }
 
     int matches(Set<String> sourceWords) {
-        return (int) concepts.values().stream().filter(forms -> !Collections.disjoint(forms, sourceWords)).count();
+        return (int) sourceWords.stream().map(QueryTerms::concept).filter(concepts::contains).distinct().count();
+    }
+
+    private static String concept(String word) {
+        return ENGLISH_ALIASES.getOrDefault(word, word);
     }
 
     private static Map<String, String> englishAliases() {

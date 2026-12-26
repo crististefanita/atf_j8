@@ -50,9 +50,9 @@ flowchart LR
 
 ### Admit a captured Shop run
 
-- [Review CLI](src/main/java/com/atf/governance/review/GovernanceReview.java) passes the caller's `--execution` from `verify-captured` to [the receipt verifier](src/main/java/com/atf/governance/review/receipts/ReportRunReview.java).
-- The [same-JAR admission test](src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java) admits each original with its own execution ID and rejects the other run.
-- The [Results catalog](../docs/testing/Results.md#match-original-shop-run) locates the receipt and its originals.
+- Find the original Shop report in the [Results catalog](../docs/testing/Results.md#match-original-shop-run). The [receipt verifier](src/main/java/com/atf/governance/review/receipts/ReportRunReview.java) binds the observed Reporting JAR and native report to the requested execution.
+- [Review CLI](src/main/java/com/atf/governance/review/GovernanceReview.java) passes the caller's `--execution` from `verify-captured` to the verifier.
+- The [same-JAR admission test](src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java) admits each original with its own ID and refuses the other receipt for that ID.
 
 ## Shared library and local policy
 
