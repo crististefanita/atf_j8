@@ -65,23 +65,23 @@ flowchart LR
 
 ### Match the native outcome to its original
 
-- **Receipt.** The capture's `execution.json` identifies the requested Shop execution.
-- **Verifier.** The [single-invocation check](../../atf-governance/src/main/java/com/atf/governance/review/receipts/ReportRunReview.java) binds the Shop JUnit result to the original Selenium or Playwright HTML and audit from the same run.
+- **Catalog.** Use the capture's `execution.json` to locate the original evidence for the requested Shop execution.
+- **Admission.** [Governance verifies the requested execution](../../atf-governance/README.md#shop-receipt-admission) against its original Surefire result, audit and Extent HTML.
 - **Archived examples.** [Receipt after refactoring](../../artifacts/after/execution.json) · [Earlier independent receipt](../../artifacts/before/execution.json)
 - [Original Surefire result after refactoring](../../artifacts/after/junit.xml) · [Earlier Surefire original](../../artifacts/before/junit.xml)
-- [Native admission controls](../../atf-governance/src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java)
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
     accTitle: Original evidence for one Shop invocation
-    accDescr: The receipt admits the native result, audit and Extent report when they belong to the same invocation.
+    accDescr: Governance admits the native result, audit and Extent report when they belong to the requested invocation.
     Jar["Reporting in Shop JVM"] -->|emits origin| Surefire["Surefire result"]
     Jar -->|records origin| Audit["Audit"]
     Surefire -->|identifies run| Receipt["Execution receipt"]
     Audit -->|matches run| Receipt
     Audit -->|identifies| Extent["Original Extent"]
-    Receipt -->|admits| Extent
+    Receipt -->|feeds| Check["Governance"]
+    Check -->|admits| Extent
 ```
 
 <details>
@@ -90,7 +90,7 @@ flowchart LR
 - The receipt names the source, engine and native selection. It binds the original Surefire result, audit and Extent HTML.
 - The Surefire case carries exactly one matching `ATF_REPORT_RUN` marker. The audit identifies the same run and the original HTML.
 - **Reporting origin.** A new receipt matches the JAR observed in the Shop JVM to the execution and report recorded by Surefire and the audit.
-- **Requested execution.** Pass `--execution` to `verify-captured` when you need the receipt for a specific run. The verifier refuses another run with the same JAR.
+- **Requested execution.** Each receipt belongs to one run. The same Reporting JAR can appear in several runs.
 
 </details>
 
@@ -98,7 +98,7 @@ flowchart LR
 <summary><strong>References — original evidence and ownership</strong></summary>
 
 - [Comparison catalog](../../artifacts/README.md)
-- [Admission regression for the requested execution](../../atf-governance/src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java)
+- [Reporting origin at capture](../../atf-reporting/README.md#reporting-to-shop)
 
 </details>
 

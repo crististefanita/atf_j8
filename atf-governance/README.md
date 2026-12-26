@@ -39,12 +39,20 @@ flowchart LR
 | Document structure, legends and feedback | [Governance profiles](src/main/java/com/atf/governance/GovernanceProfiles.java) |
 | Test strategy routes and cross-engine audit | [Testing documentation rules](src/main/java/com/atf/governance/documentation/TestingDocumentationRules.java) |
 | Required Java and SPI roots | [Source-owner profile](src/main/java/com/atf/governance/evidence/SourceOwnerProfile.java) |
-| Admission, parity, retention and rendering | [Review CLI](src/main/java/com/atf/governance/review/GovernanceReview.java) and [results guide](../docs/testing/Results.md) |
+| Admission, parity, retention and rendering | [Review CLI](src/main/java/com/atf/governance/review/GovernanceReview.java) |
 | Protected test changes | [Control register](../docs/governance/ATF_Test_Changes_Baseline.md) · [Qualification command](src/main/java/com/atf/governance/changes/TestChangeReceipt.java) |
 | Shop selection and evidence policy | [Shop contract](contracts/shop/evidence-contract.json) |
 
 - [Reporting](../atf-reporting/README.md) owns the runtime self-checks invoked when a report closes.
 - [Shop](../atf-shop/README.md) owns the money, account and order component tests.
+
+<a id="shop-receipt-admission"></a>
+
+### Admit a captured Shop run
+
+- [Review CLI](src/main/java/com/atf/governance/review/GovernanceReview.java) passes the caller's `--execution` from `verify-captured` to [the receipt verifier](src/main/java/com/atf/governance/review/receipts/ReportRunReview.java).
+- The [same-JAR admission test](src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java) admits each original with its own execution ID and rejects the other run.
+- The [Results catalog](../docs/testing/Results.md#match-original-shop-run) locates the receipt and its originals.
 
 ## Shared library and local policy
 

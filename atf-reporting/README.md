@@ -33,11 +33,11 @@ flowchart LR
 
 The [published Reporting package](../lib/README.md) identifies the adopted library. The [consumer verification](../lib/reporting-verification.json) records what its Maven selection loaded.
 
-Shop owns the [purchase flow](../atf-shop/README.md#shop-execution-receipt). Results explains how to [verify the receipt for the requested Shop execution](../docs/testing/Results.md#match-original-shop-run), including the JAR observed in that run.
+Shop owns the [purchase flow](../atf-shop/README.md#shop-execution-receipt). The [Results catalog](../docs/testing/Results.md#match-original-shop-run) shows how the Reporting origin relates to the original Shop evidence.
 
 | Source | Responsibility |
 |---|---|
-| [Entry point](src/main/java/com/atf/reporting/ReportRun.java) | Maps comparisons and checkpoint actions into the published renderer |
+| [`ReportRun`](src/main/java/com/atf/reporting/ReportRun.java) | Maps checkpoints to the renderer and records the Reporting JAR observed in the Shop JVM |
 | src/test | Private component checks and negative controls |
 | [Architecture](../docs/architecture/Architecture.md) | Cross-module composition and lifecycle |
 
