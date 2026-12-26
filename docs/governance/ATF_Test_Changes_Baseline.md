@@ -1225,6 +1225,24 @@ testChanges:
       - atf-governance/src/main/java/com/atf/governance/review/receipts/ReportRunReview.java
       - atf-governance/src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java
       - atf-junit/src/main/java/com/atf/junit/UiTestExtension.java
+  - id: J8-SHOP-ROUTE-EN
+    status: VERIFIED
+    evidenceSha256: 6c1f50a6780b78049db51369ddde35886ca3a9b044e43d3d8a4ae33348b692b6
+    base: af71b1fcef5f19b1a9ccbaae880c131657ec17ae
+    expires: 2027-01-19
+    reason: Exercise equivalent questions about the requested Shop execution in both languages.
+    proof: 'mvn -B -ntp -pl atf-rag,atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.rag.SourceRetrievalTest test'
+    paths:
+      - atf-rag/src/test/java/com/atf/rag/SourceRetrievalTest.java
+  - id: J8-SHOP-ROUTE-RO
+    status: VERIFIED
+    evidenceSha256: 83eaf0519c4cb4ca5db598653f837b85f738290613e7594f582806e6e77f73aa
+    base: 7d9aad0a73969c51b8081a9793faab234ddfde67
+    expires: 2027-01-19
+    reason: Exercise equivalent questions about the requested Shop execution in both languages.
+    proof: 'mvn -B -ntp -pl atf-rag,atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.rag.SourceRetrievalTest test'
+    paths:
+      - atf-rag/src/test/java/com/atf/rag/SourceRetrievalTest.java
 ```
 
 </details>

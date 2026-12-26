@@ -33,7 +33,7 @@ flowchart LR
 
 The [published Reporting package](../lib/README.md) identifies the library J8 adopts. The [consumer verification](../lib/reporting-verification.json) records what its Maven selection loaded.
 
-Follow the [Shop execution receipt](../atf-shop/README.md#shop-execution-receipt) for the purchase. The [origin check](../docs/testing/Results.md#match-original-shop-run) matches the observed JAR to its execution and report.
+Shop owns the [purchase flow](../atf-shop/README.md#shop-execution-receipt). Results explains how to [verify the receipt for the requested Shop execution](../docs/testing/Results.md#match-original-shop-run), including the JAR observed in that run.
 
 | Source | Responsibility |
 |---|---|

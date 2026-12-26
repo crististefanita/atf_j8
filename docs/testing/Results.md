@@ -65,9 +65,9 @@ flowchart LR
 
 ### Match the native outcome to its original
 
-The [single-invocation check](../../atf-governance/src/main/java/com/atf/governance/review/receipts/ReportRunReview.java) binds a Shop JUnit result to the original Selenium or Playwright HTML and audit from the same run.
-
-- [Archived receipt after refactoring](../../artifacts/after/execution.json) · [Earlier independent receipt](../../artifacts/before/execution.json)
+- **Receipt.** The capture's `execution.json` identifies the requested Shop execution.
+- **Verifier.** The [single-invocation check](../../atf-governance/src/main/java/com/atf/governance/review/receipts/ReportRunReview.java) binds the Shop JUnit result to the original Selenium or Playwright HTML and audit from the same run.
+- **Archived examples.** [Receipt after refactoring](../../artifacts/after/execution.json) · [Earlier independent receipt](../../artifacts/before/execution.json)
 - [Original Surefire result after refactoring](../../artifacts/after/junit.xml) · [Earlier Surefire original](../../artifacts/before/junit.xml)
 - [Native admission controls](../../atf-governance/src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java)
 
@@ -98,6 +98,7 @@ flowchart LR
 <summary><strong>References — original evidence and ownership</strong></summary>
 
 - [Comparison catalog](../../artifacts/README.md)
+- [Admission regression for the requested execution](../../atf-governance/src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java)
 
 </details>
 
