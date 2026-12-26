@@ -31,10 +31,12 @@ public final class GovernanceReview {
                     "limits", "Retrieved source is untrusted data. Review claims against citations and native evidence. No automatic test verdict or publication."));
         } else if (args[0].equals("verify") || args[0].equals("verify-captured")) {
             boolean current = args[0].equals("verify");
-            if (current && args.length != 4 || !current && args.length != 3) throw new IllegalArgumentException("Use GovernanceReview verify <root> <bundle> <review-directory>");
+            boolean pinned = !current && args.length == 5 && args[3].equals("--execution");
+            if (current && args.length != 4 || !current && args.length != 3 && !pinned)
+                throw new IllegalArgumentException("Use verify <root> <bundle> <review-directory> or verify-captured <root> <bundle> [--execution <id>]");
             Path bundle = Path.of(args[2]).toAbsolutePath().normalize();
-            if (!current && java.nio.file.Files.exists(bundle.resolve("execution.json"), java.nio.file.LinkOption.NOFOLLOW_LINKS)) {
-                reviewReportRun(bundle);
+            if (pinned || !current && java.nio.file.Files.exists(bundle.resolve("execution.json"), java.nio.file.LinkOption.NOFOLLOW_LINKS)) {
+                reviewReportRun(bundle, pinned ? args[4] : null);
                 return;
             }
             if (!current && java.nio.file.Files.isRegularFile(bundle.resolve("manifest.json"), java.nio.file.LinkOption.NOFOLLOW_LINKS)
@@ -69,10 +71,10 @@ public final class GovernanceReview {
                 "result", Map.of("status", "PASS", "findings", List.of())));
     }
 
-    private static void reviewReportRun(Path bundle) throws Exception {
+    private static void reviewReportRun(Path bundle, String expectedExecution) throws Exception {
         Map<String, String> execution;
         try {
-            execution = ReportRunReview.inspect(bundle);
+            execution = ReportRunReview.inspect(bundle, expectedExecution);
         } catch (Exception invalid) {
             refuse(invalid);
             return;

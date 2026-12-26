@@ -40,6 +40,63 @@ public final class EvidenceAdmissionTest {
         Assertions.assertTrue(ReportCatalogRules.inspectInventory(root).isEmpty());
     }
 
+    @Test public void shopCaptureAdmitsOnlyItsObservedOriginAndItsRequestedExecution() throws Exception {
+        Path historical = com.atf.core.RunConfiguration.findRoot().resolve("artifacts");
+        String jar = "atf-reporting-1.0.0-j35.jar";
+        var first = observedShopCapture(historical.resolve("before"), root.resolve("first"), jar);
+        var second = observedShopCapture(historical.resolve("after"), root.resolve("second"), jar);
+        String firstId = first.path("executionId").asText();
+        String secondId = second.path("executionId").asText();
+        Assertions.assertNotEquals(firstId, secondId);
+        Assertions.assertFalse(ReportRunReview.inspect(historical.resolve("after")).containsKey("reportingJar"));
+        Assertions.assertEquals(jar, ReportRunReview.inspect(root.resolve("first"), firstId).get("reportingJar"));
+        Assertions.assertEquals(jar, ReportRunReview.inspect(root.resolve("second"), secondId).get("reportingJar"));
+
+        var replay = Assertions.assertThrows(java.io.IOException.class,
+                () -> ReportRunReview.inspect(root.resolve("second"), firstId));
+        Assertions.assertTrue(replay.getMessage().contains("requested by the caller"));
+
+        Path receipt = root.resolve("first/execution.json");
+        var changed = first.deepCopy();
+        changed.set("reportingOrigin", second.path("reportingOrigin"));
+        Files.writeString(receipt, JsonEvidence.write(changed));
+        var substitution = Assertions.assertThrows(java.io.IOException.class, () -> ReportRunReview.inspect(receipt.getParent()));
+        Assertions.assertTrue(substitution.getMessage().contains("original audit"));
+
+        changed.remove("reportingOrigin");
+        Files.writeString(receipt, JsonEvidence.write(changed));
+        Assertions.assertThrows(java.io.IOException.class, () -> ReportRunReview.inspect(receipt.getParent()));
+        changed.put("schemaVersion", 1);
+        Files.writeString(receipt, JsonEvidence.write(changed));
+        Assertions.assertThrows(java.io.IOException.class, () -> ReportRunReview.inspect(receipt.getParent()));
+    }
+
+    private static ObjectNode observedShopCapture(Path source, Path bundle, String jar) throws Exception {
+        Files.createDirectory(bundle);
+        for (String file : ReportRunReview.bundleFiles()) Files.copy(source.resolve(file), bundle.resolve(file));
+        Path receiptFile = bundle.resolve("execution.json");
+        Path auditFile = bundle.resolve("audit.json");
+        Path nativeFile = bundle.resolve("junit.xml");
+        var receipt = (ObjectNode) JsonEvidence.read(Files.readString(receiptFile));
+        var audit = (ObjectNode) JsonEvidence.read(Files.readString(auditFile));
+        var origin = new com.atf.reporting.ReportRun.ReportingOrigin("atf.reporting.ui.UiExtentReportSession", jar,
+                "a".repeat(64), receipt.path("executionId").asText(), audit.path("runId").asText());
+        var projection = JsonEvidence.object().put("className", origin.className()).put("jarName", origin.jarName())
+                .put("jarSha256", origin.jarSha256()).put("executionId", origin.executionId()).put("runId", origin.runId());
+        audit.set("reportingOrigin", projection);
+        Files.writeString(auditFile, JsonEvidence.write(audit));
+        String runStamp = "ATF_REPORT_RUN " + origin.runId();
+        String originalXml = Files.readString(nativeFile);
+        Assertions.assertTrue(originalXml.contains(runStamp));
+        Files.writeString(nativeFile, originalXml.replace(runStamp, runStamp + "\n" + origin.nativeLine()));
+        receipt.put("schemaVersion", 2);
+        receipt.set("reportingOrigin", projection);
+        ((ObjectNode) receipt.path("originals")).put("audit.json", CanonicalFiles.digest(auditFile))
+                .put("junit.xml", CanonicalFiles.digest(nativeFile));
+        Files.writeString(receiptFile, JsonEvidence.write(receipt));
+        return receipt;
+    }
+
     @Test public void inventedOrMissingSelectionCannotBeAdmittedByAGreenManifest() throws Exception {
         contract();
         var manifest = JsonEvidence.object().put("schemaVersion", 1).put("sourceCommit", "a".repeat(40));

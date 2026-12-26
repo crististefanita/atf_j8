@@ -78,8 +78,10 @@ flowchart LR
 flowchart LR
     accTitle: Dovezile originale ale unei invocări Shop
     accDescr: Recepția admite rezultatul nativ, auditul și raportul Extent dacă aparțin aceleiași invocări.
-    Surefire["Rezultat Surefire"] -->|arată rularea| Receipt["Recepție de execuție"]
-    Audit["Audit"] -->|confirmă rularea| Receipt
+    Jar["Reporting în JVM-ul Shop"] -->|arată originea| Surefire["Rezultat Surefire"]
+    Jar -->|scrie originea| Audit["Audit"]
+    Surefire -->|arată rularea| Receipt["Recepție de execuție"]
+    Audit -->|confirmă rularea| Receipt
     Audit -->|identifică| Extent["Extent original"]
     Receipt -->|admite| Extent
 ```
@@ -89,7 +91,8 @@ flowchart LR
 
 - Recepția numește sursa, motorul și selecția nativă. Leagă rezultatul Surefire, auditul și HTML-ul Extent originale.
 - Cazul Surefire conține un singur marcaj `ATF_REPORT_RUN` corespunzător. Auditul identifică aceeași rulare și HTML-ul original.
-- Un original din altă rulare este refuzat chiar dacă scenariul, motorul și verdictul coincid.
+- **Originea Reporting.** Recepția nouă leagă JAR-ul observat în JVM-ul Shop de execuția și raportul consemnate în Surefire și în audit.
+- **Execuția cerută.** Dă `--execution` comenzii `verify-captured` pentru recepția unei rulări precise. Verificarea refuză altă rulare cu același JAR.
 
 </details>
 
