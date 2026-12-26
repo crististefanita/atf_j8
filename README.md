@@ -118,7 +118,7 @@ păstrează intenția de referință: vizitator UI+API, UI-only, flux UI consoli
 cont nou și cont existent. Același cod rulează pe ambele motoare.
 
 [Contractul aplicației](docs/PracticeShop.md) explică datele sintetice și pregătirea
-contului; [revizia RAG](docs/RAG.md) evaluează calitatea RAG și ATF pe dovezi.
+contului. [Cazurile de admitere](docs/RAG.md#pilot-admission) leagă verdictele de testele lor.
 
 <details>
 <summary><strong>Verificări implicite și execuții explicite în browser</strong></summary>

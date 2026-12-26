@@ -203,18 +203,17 @@ flowchart LR
 
 </details>
 
-<details>
-<summary><strong>Cazuri de acceptare ale pilotului</strong></summary>
+<a id="pilot-admission"></a>
+
+### Cazuri de admitere ale pilotului
 
 | Scenariu | Rezultat așteptat |
 |---|---|
 | Dovezi originale | Graful și comanda nativă dau același verdict și cod de ieșire |
 | Dovezi sau selecție schimbate după pauză | Reluarea se oprește cu `PILOT-INPUT-CHANGED` înainte de verificarea nativă · [Testul schimbării dovezilor](../atf-rag/pilot/pilot.test.mjs#L118-L130) · [Testul schimbării selecției](../atf-rag/pilot/pilot.test.mjs#L65-L93) |
 | Lotul salvat aparține altei execuții | `NATIVE_REFUSAL` · `EXECUTION_MISMATCH` · Fișierele originale rămân intacte. [Testul cu același JAR](../atf-governance/src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java#L43-L57) · [Testul originalelor](../atf-governance/src/test/java/com/atf/governance/review/ReviewCliTest.java#L83-L109) |
-| Lipsește un verdict nativ valid | `PILOT-NATIVE-NO-VERDICT` · Reluarea nu salvează un rezultat. [Testul reluării](../atf-rag/pilot/pilot.test.mjs#L95-L110) |
+| Lipsește un verdict nativ valid | `PILOT-NATIVE-NO-VERDICT` păstrează checkpointul intact. Reluarea îl refolosește și salvează verdictul nativ. [Testul reluării cu JVM real](../atf-rag/pilot/pilot.test.mjs#L191) |
 | Proces întrerupt | Un proces nou refolosește referințele salvate. O reluare încheiată returnează rezultatul păstrat |
-
-</details>
 
 [Shop Quick](../.github/workflows/shop-quick.yml) păstrează în același artefact rezultatul TAP, recipisa reluării acceptate și checkpointul folosit la refuz. Proba de reluare verifică lotul Shop arhivat.
 
