@@ -35,8 +35,8 @@ flowchart LR
 
 | Contract | Cod | Test |
 |---|---|---|
-| **Factura la checkout** · Numărul facturii din răspunsul API coincide cu cel din confirmarea comenzii în UI. | [`ShopApiRules.order`](../atf-shop-contracts/src/main/java/com/atf/shop/contracts/ShopApiRules.java#L89-L99) | [Refuză alt număr de factură chiar cu HTTP 201](../atf-shop-contracts/src/test/java/com/atf/shop/contracts/ShopApiRulesTest.java#L27-L35) · [Cumpărare ca vizitator](src/test/java/com/atf/shop/ui/ShopPurchaseUiIT.java#L14-L17) |
-| **Navigarea în catalog** · Pagina de detalii afișează numele produsului selectat în catalog. | [`ProductPage.expectProductDetailsFor`](src/main/java/com/atf/shop/pages/ProductPage.java#L22-L27) | [Păstrează produsul selectat](src/test/java/com/atf/shop/ui/CatalogUiIT.java#L9-L18) |
+| **Factura la checkout** · Numărul facturii din răspunsul API coincide cu cel din confirmarea comenzii în UI. | [`ShopApiRules.order`](../atf-shop-contracts/src/main/java/com/atf/shop/contracts/ShopApiRules.java#L89-L99) | [Refuză alt număr de factură chiar cu HTTP 201](../atf-shop-contracts/src/test/java/com/atf/shop/contracts/ShopApiRulesTest.java#L27-L35) · [Cumpărare ca vizitator · UI+API](src/test/java/com/atf/shop/ui/ShopPurchaseUiIT.java#L14-L17) |
+| **Navigarea în catalog** · Ruta de detalii păstrează ID-ul produsului selectat, iar pagina îi afișează numele. | [`CatalogPage.openFirstProduct`](src/main/java/com/atf/shop/pages/CatalogPage.java#L21-L28) · [`ProductPage.expectProductDetailsFor`](src/main/java/com/atf/shop/pages/ProductPage.java#L22-L27) | [Refuză același nume la un ID diferit](src/test/java/com/atf/shop/pages/CatalogNavigationTest.java#L18-L60) · [Navigarea în catalog](src/test/java/com/atf/shop/ui/CatalogUiIT.java#L9-L18) |
 
 [Contractul scenariului](../docs/PracticeShop.md) · [Politica dovezilor](../atf-governance/contracts/shop/evidence-contract.json) · [Rezultatele originale](../docs/testing/Results.md#keep-claims-current)
 

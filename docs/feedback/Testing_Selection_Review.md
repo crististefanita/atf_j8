@@ -117,3 +117,11 @@ testChanges:
 ```
 
 </details>
+
+<a id="catalog-route-scope"></a>
+
+## Identitatea produsului în catalog
+
+[Testul de componentă al catalogului](../../atf-shop/src/test/java/com/atf/shop/pages/CatalogNavigationTest.java#L18) verifică ruta aleasă din card față de o pagină de detalii cu același nume și alt ID.
+
+[Control verificat](../governance/ATF_Test_Changes_Baseline.md#catalog-identity-review).

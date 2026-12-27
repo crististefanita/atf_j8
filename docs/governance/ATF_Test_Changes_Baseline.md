@@ -1525,3 +1525,36 @@ testChanges:
 ```
 
 </details>
+
+<a id="catalog-identity-review"></a>
+
+## Verificarea identității în catalog
+
+[Testul de componentă](../../atf-shop/src/test/java/com/atf/shop/pages/CatalogNavigationTest.java#L19) consemnează nepotrivirea rutelor când numele produselor coincid.
+
+<details>
+<summary><strong>Test de componentă pentru identitatea produsului</strong></summary>
+
+```yaml
+testChanges:
+  - id: F-100-CATALOG-IDENTITY-EN
+    status: VERIFIED
+    evidenceSha256: 197e23373344bc6d473c1de06207c38988a1eadd2df3d7de34d5c006a52d5792
+    base: 75c9aef9fc3c2a52521e9f37a1d32186d46ae8d5
+    expires: 2027-01-03
+    reason: Prove that catalog navigation rejects a different product ID even when the displayed name matches.
+    proof: 'mvn -B -ntp -pl atf-governance,atf-shop -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.shop.pages.CatalogNavigationTest test'
+    paths:
+      - atf-shop/src/test/java/com/atf/shop/pages/CatalogNavigationTest.java
+  - id: F-100-CATALOG-IDENTITY-RO
+    status: VERIFIED
+    evidenceSha256: 15ce6d72575677625be5f8706ea3eb5325a76116edc438eff33867f12e956126
+    base: 34d7b7318c9ec8084a5c3965afbbe24a9ae64a15
+    expires: 2027-01-03
+    reason: Prove that catalog navigation rejects a different product ID even when the displayed name matches.
+    proof: 'mvn -B -ntp -pl atf-governance,atf-shop -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.shop.pages.CatalogNavigationTest test'
+    paths:
+      - atf-shop/src/test/java/com/atf/shop/pages/CatalogNavigationTest.java
+```
+
+</details>
