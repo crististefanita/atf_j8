@@ -188,8 +188,8 @@ flowchart LR
 - Checkpoint-ul leagă commitul, selecția, politica, dovezile și executabilul pregătit. Păstrează căile referințelor, amprentele și intervalele de linii.
 - La reluare, pilotul compară intrările cu cele salvate înaintea apelului nativ. `PILOT-INPUT-CHANGED` păstrează checkpoint-ul intact.
 - Verdictul nativ acceptat devine `HUMAN_REVIEW`. Refuzul dovezilor rămâne `NATIVE_REFUSAL`.
-- **Reluarea arhivei.** Fără `--execution`, adaptorul verifică lotul salvat prin `verify-captured`. Verdictul nativ poartă marcajul `CAPTURED_EVIDENCE_ONLY`.
-- **Execuția cerută.** Furnizează același ID prin `--execution` la pauză și la reluare. Checkpoint-ul îl leagă de [verificarea nativă](../atf-governance/README.md#shop-receipt-admission).
+- **Domeniul capturii.** `verify-captured` returnează `CAPTURED_EVIDENCE_ONLY` cu sau fără `--execution`.
+- **Selecția execuției.** Omite `--execution` pentru arhivă. Pentru execuția cerută, dă același ID la pauză și la reluare. [Control nativ](../atf-governance/README.md#shop-receipt-admission).
 
 </details>
 
@@ -211,7 +211,7 @@ flowchart LR
 |---|---|
 | Dovezi originale | Graful și comanda nativă dau același verdict și cod de ieșire |
 | Dovezi sau selecție schimbate după pauză | Reluarea se oprește cu `PILOT-INPUT-CHANGED` înainte de verificarea nativă · [Testul schimbării dovezilor](../atf-rag/pilot/pilot.test.mjs#L118-L130) · [Testul schimbării selecției](../atf-rag/pilot/pilot.test.mjs#L65-L93) |
-| Lotul salvat aparține altei execuții | `NATIVE_REFUSAL` · `EXECUTION_MISMATCH` · Fișierele originale rămân intacte. [Testul cu același JAR](../atf-governance/src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java#L43-L57) · [Testul originalelor](../atf-governance/src/test/java/com/atf/governance/review/ReviewCliTest.java#L83-L109) |
+| Lotul salvat aparține altei execuții | [`RAG-RUN-EXECUTION`](../atf-governance/src/main/java/com/atf/governance/review/receipts/ReportRunReview.java#L59-L65) → `NATIVE_REFUSAL`, cu motivul [`EXECUTION_MISMATCH`](../atf-rag/pilot/native-review.mjs#L63-L69) din adaptor. Originalele rămân intacte. [Testul cu același JAR](../atf-governance/src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java#L43-L57) · [Testul originalelor](../atf-governance/src/test/java/com/atf/governance/review/ReviewCliTest.java#L83-L109) |
 | Lipsește un verdict nativ valid | `PILOT-NATIVE-NO-VERDICT` păstrează checkpointul intact. Reluarea îl refolosește și salvează verdictul nativ. [Testul reluării cu JVM real](../atf-rag/pilot/pilot.test.mjs#L191) |
 | Proces întrerupt | Un proces nou refolosește referințele salvate. O reluare încheiată returnează rezultatul păstrat |
 

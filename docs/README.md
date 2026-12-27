@@ -32,7 +32,8 @@ flowchart LR
 | Configurarea framework-ului | [Configurație](architecture/Configuration.md) | Setări publice, validare și căi portabile |
 | Alegerea verificării | [Testare](testing/README.md) | Niveluri, scenarii existente și limite ale dovezilor |
 | Înțelegerea aplicației | [Practice Shop](PracticeShop.md) | Parcursuri comune, pregătirea datelor și limitele UI/API |
-| Citirea rezultatului | [Raportare](Reporting.md) | Checkpoint-uri, erori originale și dovezi randate |
+| Citirea rezultatului original Shop | [Rezultate](testing/Results.md#match-original-shop-run) | Recipisa, rezultatul nativ, auditul și raportul aceleiași execuții |
+| Înțelegerea modelului de raportare | [Raportare](Reporting.md) | Puncte de control și dovezi randate |
 | Revizia cu sursa în context | [RAG](RAG.md) | Context citat, autoritatea politicii și admiterea dovezilor |
 | Revizia unei schimbări | [Guvernanță](governance/Governance.md) | Reguli executabile, controale negative și indicații de reparare |
 | Reutilizarea guvernanței | [Biblioteca comună](governance/ATF_Governance_Library.md) | Publicație fixată, politici locale și dovezi de adoptare |

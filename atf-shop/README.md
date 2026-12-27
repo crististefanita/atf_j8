@@ -27,7 +27,7 @@ flowchart LR
 <details>
 <summary><strong>Referințe — responsabili executabili și selecție calificată</strong></summary>
 
-[Intrarea catalogului](src/test/java/com/atf/shop/ui/CatalogUiIT.java); [Parcursul cumpărării](src/main/java/com/atf/shop/flow/ShopJourney.java); [Politica dovezilor](../atf-governance/contracts/shop/evidence-contract.json).
+[Intrarea catalogului](src/test/java/com/atf/shop/ui/CatalogUiIT.java); [Parcursul cumpărării](src/main/java/com/atf/shop/flow/ShopJourney.java).
 
 </details>
 
@@ -38,7 +38,9 @@ flowchart LR
 | **Factura la checkout** · Numărul facturii din răspunsul API coincide cu cel din confirmarea comenzii în UI. | [`ShopApiRules.order`](../atf-shop-contracts/src/main/java/com/atf/shop/contracts/ShopApiRules.java#L89-L99) | [Refuză alt număr de factură chiar cu HTTP 201](../atf-shop-contracts/src/test/java/com/atf/shop/contracts/ShopApiRulesTest.java#L27-L35) · [Cumpărare ca vizitator · UI+API](src/test/java/com/atf/shop/ui/ShopPurchaseUiIT.java#L14-L17) |
 | **Navigarea în catalog** · Ruta de detalii păstrează ID-ul produsului selectat, iar pagina îi afișează numele. | [`CatalogPage.openFirstProduct`](src/main/java/com/atf/shop/pages/CatalogPage.java#L21-L28) · [`ProductPage.expectProductDetailsFor`](src/main/java/com/atf/shop/pages/ProductPage.java#L22-L27) | [Refuză același nume la un ID diferit](src/test/java/com/atf/shop/pages/CatalogNavigationTest.java#L18-L60) · [Navigarea în catalog](src/test/java/com/atf/shop/ui/CatalogUiIT.java#L9-L18) |
 
-[Contractul scenariului](../docs/PracticeShop.md) · [Politica dovezilor](../atf-governance/contracts/shop/evidence-contract.json) · [Rezultatele originale](../docs/testing/Results.md#keep-claims-current)
+<a id="shop-execution-receipt"></a>
+
+[Recipisa execuției Shop](../docs/testing/Results.md#match-original-shop-run) · [Rapoartele originale Selenium și Playwright](../artifacts/README.md#shop-original-run)
 
 ## Responsabilitatea surselor
 
@@ -66,14 +68,7 @@ Dependențele de compoziție JUnit, Playwright și Selenium folosesc scope test.
 
 Probele verifică evenimentele de audit tipizate prin portul UI local. Cazurile de eșec păstrează cauza principală și atașează eroarea punctului de control ca diagnostic secundar.
 
-## Verificare și citirea rapoartelor
-
-<a id="shop-execution-receipt"></a>
-
-Citește rezultatul JUnit Shop împreună cu [HTML-ul original Selenium sau Playwright](../docs/testing/Results.md#read-one-engine-report).
-[Verificarea invocării](../atf-governance/src/main/java/com/atf/governance/review/receipts/ReportRunReview.java) leagă raportul și auditul de aceeași rulare.
-
-Pentru o invocare arhivată, deschide [selecția nativă](src/test/java/com/atf/shop/ui/ShopPurchaseUiIT.java) și [recepția de execuție](../docs/testing/Results.md#match-original-shop-run). Recepția leagă rezultatul Surefire, auditul și raportul Extent de aceeași rulare.
+## Verificare
 
 - **Selecție.** Verificarea implicită rulează testele de componentă. Profilul UI adaugă cele șase scenarii ale aplicației.
 - **Pregătirea contului.** Înregistrarea și autentificarea rulează în SETUP înainte de cumpărare.
@@ -91,6 +86,5 @@ mvn -B -ntp -Pui -pl atf-shop -am '-Dui.engine=selenium' verify
 ```
 
 Folosește [strategia de testare](../docs/testing/README.md) pentru cel mai mic nivel de dovadă.
-Citește HTML-ul original al aplicației prin [catalogul rapoartelor](../artifacts/README.md).
 
 </details>
