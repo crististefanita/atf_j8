@@ -75,12 +75,17 @@ mvn -B -ntp -pl atf-governance "-Dtest=$selection" "-Datf.governance.testChanges
 
 Use the [protected review workflow](../../.github/workflows/test-change-review.yml) to qualify approved controls and check their original receipts.
 
+<details>
+<summary><strong>Qualify and review the archived receipt</strong></summary>
+
 | Input or result | What to use |
 |---|---|
 | Review base | The exact reviewed ancestor in the candidate history. |
 | Qualify controls | Supply the approved IDs to run the refusal and the declared Maven selection. The producing attempt publishes its receipts. |
 | Receipt run | Select the successful run that produced the originals. The workflow restores the archive from that attempt. |
 | Review evidence | Keep the scope, diagnostics and native result of this review. |
+
+</details>
 
 The workflow checks the archive against the run and attempt that produced it. The native gate then verifies the declared scope and selection.
 
@@ -469,6 +474,9 @@ testChanges:
 
 ## Governance directory receipts
 
+<details>
+<summary><strong>Native proof · selections and paths</strong></summary>
+
 ```yaml
 testChanges:
   - id: J8-GOVERNANCE-DIRECTORIES-20261209-EN
@@ -563,8 +571,13 @@ testChanges:
       - atf-governance/src/test/java/com/atf/governance/review/SelectionEvidenceRulesTest.java
 ```
 
+</details>
+
 
 ## Reactor package receipts
+
+<details>
+<summary><strong>Native proof · selections and paths</strong></summary>
 
 ```yaml
 testChanges:
@@ -634,8 +647,13 @@ testChanges:
       - atf-ui/src/test/java/com/atf/ui/api/BrowserApiTest.java
 ```
 
+</details>
+
 
 ## Core audit consumer receipts
+
+<details>
+<summary><strong>Native proof · selections and paths</strong></summary>
 
 ```yaml
 testChanges:
@@ -660,6 +678,8 @@ testChanges:
     paths:
       - atf-core/src/test/java/com/atf/core/ConfigurationTest.java
 ```
+
+</details>
 
 <a id="reusable-naming"></a>
 
@@ -696,6 +716,9 @@ testChanges:
 
 ## Shop route and readable audit
 
+<details>
+<summary><strong>Native proof · selections and paths</strong></summary>
+
 ```yaml
 testChanges:
   - id: SHOP-REPORT-PARITY-EN
@@ -724,7 +747,12 @@ testChanges:
       - atf-shop/src/main/java/com/atf/shop/validation/ShopEvidence.java
 ```
 
+</details>
+
 ## Admit the readback evidence for the Shop flow
+
+<details>
+<summary><strong>Native proof · selections and paths</strong></summary>
 
 ```yaml
 testChanges:
@@ -748,7 +776,12 @@ testChanges:
       - atf-governance/src/main/java/com/atf/governance/evidence/ReportCatalogRules.java
 ```
 
+</details>
+
 ## REPORT-ARTIFACT-PATH-EN
+
+<details>
+<summary><strong>Native proof · selections and paths</strong></summary>
 
 ```yaml
 testChanges:
@@ -778,7 +811,12 @@ testChanges:
       - config/atf.yaml
 ```
 
+</details>
+
 ## Static analysis review
+
+<details>
+<summary><strong>Native proof · selections and paths</strong></summary>
 
 ```yaml
 testChanges:
@@ -816,7 +854,12 @@ testChanges:
       - scripts/Run-CodeQuality.ps1
 ```
 
+</details>
+
 ## Report catalog review
+
+<details>
+<summary><strong>Native proof · selections and paths</strong></summary>
 
 ```yaml
 testChanges:
@@ -846,7 +889,12 @@ testChanges:
       - atf-governance/src/test/java/com/atf/governance/OwnershipRulesTest.java
 ```
 
+</details>
+
 ## Network evidence review
+
+<details>
+<summary><strong>Native proof · selections and paths</strong></summary>
 
 ```yaml
 testChanges:
@@ -870,7 +918,12 @@ testChanges:
       - atf-reporting/src/test/java/com/atf/reporting/BrowserApiReportTest.java
 ```
 
+</details>
+
 ## REPORT-EVIDENCE-EN
+
+<details>
+<summary><strong>Native proof · selections and paths</strong></summary>
 
 ```yaml
 testChanges:
@@ -933,7 +986,12 @@ testChanges:
       - scripts/Run-CodeQuality.ps1
 ```
 
+</details>
+
 ## REPORT-COMPARISON-EN
+
+<details>
+<summary><strong>Native proof · selections and paths</strong></summary>
 
 ```yaml
 testChanges:
@@ -993,7 +1051,12 @@ testChanges:
       - scripts/Run-CodeQuality.ps1
 ```
 
+</details>
+
 ## BROWSER-MAINTENANCE-EN
+
+<details>
+<summary><strong>Native proof · selections and paths</strong></summary>
 
 ```yaml
 testChanges:
@@ -1035,7 +1098,12 @@ testChanges:
       - scripts/Run-CodeQuality.ps1
 ```
 
+</details>
+
 ## Shop parity review
+
+<details>
+<summary><strong>Native proof · selections and paths</strong></summary>
 
 ```yaml
 testChanges:
@@ -1063,7 +1131,12 @@ testChanges:
       - atf-shop/src/main/java/com/atf/shop/config/ShopSettings.java
 ```
 
+</details>
+
 ## Shop component review
+
+<details>
+<summary><strong>Native proof · selections and paths</strong></summary>
 
 ```yaml
 testChanges:
@@ -1093,7 +1166,12 @@ testChanges:
       - atf-shop/src/test/java/com/atf/shop/flow/ShopStageFixture.java
 ```
 
+</details>
+
 ## Shop local API review
+
+<details>
+<summary><strong>Native proof · selections and paths</strong></summary>
 
 ```yaml
 testChanges:
@@ -1117,7 +1195,12 @@ testChanges:
       - atf-shop/src/main/java/com/atf/shop/config/ShopSettings.java
 ```
 
+</details>
+
 ## Browser release phase review
+
+<details>
+<summary><strong>Native proof · selections and paths</strong></summary>
 
 ```yaml
 testChanges:
@@ -1158,6 +1241,8 @@ testChanges:
       - atf-playwright/src/test/resources/playwright/forced-close.cjs
       - atf-selenium/src/test/java/com/atf/selenium/SeleniumReleaseBrowserComponentIT.java
 ```
+
+</details>
 
 ## Execution owner and lifecycle review
 
