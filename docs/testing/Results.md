@@ -104,7 +104,7 @@ flowchart LR
 
 - **Archive.** Each captured run keeps its original schema. The [Reporting adoption record](../../lib/reporting-verification.json) covers its own Maven selection.
 - **Selection.** The [bundle review](../../atf-governance/src/main/java/com/atf/governance/review/BundleReview.java) admits the full engine selection. Both engines support the same business propositions.
-- **Replay.** The [LangGraph pilot](../RAG.md#langgraph-review) resumes review of the captured bundle. For a caller-supplied execution ID, pass the same `--execution` at pause and resume.
+- **Replay.** [LangGraph replay rules for archived and requested executions](../RAG.md#langgraph-review).
 
 ## Keep claims current
 
