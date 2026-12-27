@@ -175,15 +175,16 @@ Folosește rădăcinile existente ale celor două ediții. Auditul respinge căi
 
 ## Admiterea bibliotecii comune
 
-[Registrul schimbărilor de teste](ATF_Test_Changes_Baseline.md) consemnează baza
-exactă, domeniul, responsabilul și dovada. Controlul nativ selectat indică unde
-trebuie reparat un control sau dovada sa.
+- [Adoptarea bibliotecii](ATF_Governance_Library.md#library-adoption) definește calificarea la producător și acceptarea locală a perechii încărcate.
+- [Aprobarea schimbărilor protejate](ATF_Test_Changes_Baseline.md#test-change-review) definește căile revizuite, aprobarea responsabilului și dovada nativă.
 
-[Modulul de guvernanță](../../atf-governance/README.md) păstrează politicile locale și identitățile Jupiter. Mecanica comună vine din perechea fixată; implementările parsării nu sunt copiate în consumator.
+| Diagnostic | Indiciu de remediere | Dovadă nativă |
+|---|---|---|
+| `GOV-ROOT` / `GOV-INVENTORY-EMPTY` / `GOV-SCOPE` | Folosește o rădăcină canonică și restabilește inventarul obligatoriu complet. | [Admiterea domeniului](../../atf-governance/src/test/java/com/atf/governance/SharedGovernanceAdoptionTest.java#L109-L114) |
+| `GOV-COVERAGE-MISSING` | Execută fiecare regulă comună cerută de profilul local. | [Refuzul regulii omise](../../atf-governance/src/test/java/com/atf/governance/SharedGovernanceAdoptionTest.java#L140-L141) |
+| `GOV-ORIGIN` | Verifică dacă JAR-ul încărcat corespunde perechii publicate. | [Identitatea la rulare](../../atf-governance/src/test/java/com/atf/governance/SharedGovernanceAdoptionTest.java#L59) |
+| `GOV-NATIVE-DISCOVERY` | Restabilește toate identitățile Jupiter native anterioare. | [Descoperirea Jupiter](../../atf-governance/src/test/java/com/atf/governance/SharedGovernanceAdoptionTest.java#L155) |
 
-- `GOV-ROOT` / `GOV-INVENTORY-EMPTY` / `GOV-SCOPE` refuză domeniul obligatoriu gol, lipsă sau necanonic.
-- `GOV-COVERAGE-MISSING` refuză regulile comune obligatorii care nu au fost executate.
-- `GOV-ORIGIN` și `GOV-NATIVE-DISCOVERY` cer JAR-ul real și toate identitățile native anterioare.
 - Bugetele rămân locale: legende de 2–5 puncte, maximum 200 de caractere, proză de 224 de caractere fără destinațiile linkurilor și un singur fork de 128–512 MiB.
 
 - Recalifică execuția când se schimbă intrările executabile. Dovezile istorice de browser păstrează fișierele originale și identitatea intrărilor.
