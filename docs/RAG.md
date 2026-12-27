@@ -186,8 +186,8 @@ flowchart LR
 - The checkpoint binds the commit, selection, policy, evidence and prepared runner. It keeps citation paths, digests and line ranges.
 - On resume, the pilot checks the saved inputs before calling the native verifier. `PILOT-INPUT-CHANGED` leaves the checkpoint intact.
 - An accepted native verdict becomes `HUMAN_REVIEW`. A native evidence refusal stays `NATIVE_REFUSAL`.
-- **Archive replay.** With no `--execution`, the adapter checks the saved bundle with `verify-captured`. The native verdict carries `CAPTURED_EVIDENCE_ONLY`.
-- **Requested execution.** Supply the same `--execution` ID at pause and resume. The checkpoint binds it to the [native check](../atf-governance/README.md#shop-receipt-admission).
+- **Capture scope.** `verify-captured` returns `CAPTURED_EVIDENCE_ONLY` with or without `--execution`.
+- **Execution selection.** Omit `--execution` for archive replay. For a requested run, use the same ID at pause and resume. [Native check](../atf-governance/README.md#shop-receipt-admission).
 
 </details>
 
@@ -209,7 +209,7 @@ flowchart LR
 |---|---|
 | Original evidence | The graph and the native command agree on the verdict and exit status |
 | Evidence or execution selection changed after pause | Resume exits with `PILOT-INPUT-CHANGED` before native verification · [Changed evidence test](../atf-rag/pilot/pilot.test.mjs#L118-L130) · [Changed selection test](../atf-rag/pilot/pilot.test.mjs#L65-L93) |
-| Saved bundle belongs to another execution | `NATIVE_REFUSAL` · `EXECUTION_MISMATCH` · The original files stay intact. [Same-JAR test](../atf-governance/src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java#L43-L57) · [Originals test](../atf-governance/src/test/java/com/atf/governance/review/ReviewCliTest.java#L83-L109) |
+| Saved bundle belongs to another execution | Native [`RAG-RUN-EXECUTION`](../atf-governance/src/main/java/com/atf/governance/review/receipts/ReportRunReview.java#L59-L65) → `NATIVE_REFUSAL`, with adapter reason [`EXECUTION_MISMATCH`](../atf-rag/pilot/native-review.mjs#L63-L69). The originals stay intact. [Same-JAR test](../atf-governance/src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java#L43-L57) · [Originals test](../atf-governance/src/test/java/com/atf/governance/review/ReviewCliTest.java#L83-L109) |
 | No valid native verdict | `PILOT-NATIVE-NO-VERDICT` leaves the checkpoint intact. Retry reuses it and records the native verdict. [Real JVM retry test](../atf-rag/pilot/pilot.test.mjs#L191) |
 | Interrupted process | A new process reuses the saved citations. A completed retry returns the saved result |
 

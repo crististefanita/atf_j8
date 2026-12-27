@@ -32,7 +32,8 @@ flowchart LR
 | Configure the framework | [Configuration](architecture/Configuration.md) | Public settings, validation and portable paths |
 | Select verification | [Testing](testing/README.md) | Layers, existing scenarios and proof limits |
 | Understand the application | [Practice Shop](PracticeShop.md) | Shared journeys, fixture preparation and UI/API scope |
-| Read an outcome | [Reporting](Reporting.md) | Checkpoints, original failures and rendered evidence |
+| Read an original Shop outcome | [Results](testing/Results.md#match-original-shop-run) | Receipt, native result, audit and report from the same execution |
+| Understand the reporting model | [Reporting](Reporting.md) | Checkpoints and rendered evidence |
 | Review with source context | [RAG](RAG.md) | Cited context, policy authority and evidence admission |
 | Review a change | [Governance](governance/Governance.md) | Executable rules, negative controls and repair hints |
 | Reuse governance | [Shared library](governance/ATF_Governance_Library.md) | Pinned publication, local policy and adoption evidence |

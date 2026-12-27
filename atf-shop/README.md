@@ -27,7 +27,7 @@ flowchart LR
 <details>
 <summary><strong>References — executable owners and qualified selection</strong></summary>
 
-[Catalog entry point](src/test/java/com/atf/shop/ui/CatalogUiIT.java); [Purchase journey](src/main/java/com/atf/shop/flow/ShopJourney.java); [Evidence policy](../atf-governance/contracts/shop/evidence-contract.json).
+[Catalog entry point](src/test/java/com/atf/shop/ui/CatalogUiIT.java); [Purchase journey](src/main/java/com/atf/shop/flow/ShopJourney.java).
 
 </details>
 
@@ -38,7 +38,9 @@ flowchart LR
 | **Checkout invoice** · The invoice number in the API response matches the number in the UI order confirmation. | [`ShopApiRules.order`](../atf-shop-contracts/src/main/java/com/atf/shop/contracts/ShopApiRules.java#L89-L99) | [Rejects a different invoice number despite HTTP 201](../atf-shop-contracts/src/test/java/com/atf/shop/contracts/ShopApiRulesTest.java#L27-L35) · [Guest purchase · UI+API](src/test/java/com/atf/shop/ui/ShopPurchaseUiIT.java#L14-L17) |
 | **Catalog navigation** · The detail route keeps the selected product ID and the page shows its name. | [`CatalogPage.openFirstProduct`](src/main/java/com/atf/shop/pages/CatalogPage.java#L21-L28) · [`ProductPage.expectProductDetailsFor`](src/main/java/com/atf/shop/pages/ProductPage.java#L22-L27) | [Rejects the same name at a different ID](src/test/java/com/atf/shop/pages/CatalogNavigationTest.java#L18-L60) · [Catalog navigation](src/test/java/com/atf/shop/ui/CatalogUiIT.java#L9-L18) |
 
-[Scenario contract](../docs/PracticeShop.md) · [Evidence policy](../atf-governance/contracts/shop/evidence-contract.json) · [Original results](../docs/testing/Results.md#keep-claims-current)
+<a id="shop-execution-receipt"></a>
+
+[Shop execution receipt](../docs/testing/Results.md#match-original-shop-run) · [Original Selenium and Playwright reports](../artifacts/README.md#shop-original-run)
 
 ## Source ownership
 
@@ -66,14 +68,7 @@ The [scenario contract](../docs/PracticeShop.md) owns exact business scope, acco
 
 Checks inspect typed audit events through the local UI port. Failure cases preserve the primary cause and attach the checkpoint failure as a secondary diagnostic.
 
-## Verification and report reading
-
-<a id="shop-execution-receipt"></a>
-
-A passing Shop JUnit result is read with the [original Selenium or Playwright HTML](../docs/testing/Results.md#read-one-engine-report).
-The [single-invocation check](../atf-governance/src/main/java/com/atf/governance/review/receipts/ReportRunReview.java) binds the report and audit to the same run.
-
-For an archived invocation, open the [named native selection](src/test/java/com/atf/shop/ui/ShopPurchaseUiIT.java) and the [execution receipt](../docs/testing/Results.md#match-original-shop-run). The receipt ties the original Surefire result, audit and Extent report to one run.
+## Verification
 
 - **Selection.** Default verification runs component controls. The UI profile adds the six existing application scenarios.
 - **Account setup.** New-account registration and existing-account sign-in run in SETUP before purchase checkpoints.
@@ -91,6 +86,5 @@ mvn -B -ntp -Pui -pl atf-shop -am '-Dui.engine=selenium' verify
 ```
 
 Use the [testing strategy](../docs/testing/README.md) to choose the smallest proof layer.
-Read original application HTML through the [report catalog](../artifacts/README.md).
 
 </details>
