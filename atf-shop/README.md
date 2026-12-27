@@ -33,17 +33,12 @@ flowchart LR
 
 ## Găsește testul
 
-Factura de la checkout aparține comenzii plasate.
-Consultă [politica dovezilor](../atf-governance/contracts/shop/evidence-contract.json),
-[comparația facturii](../atf-shop-contracts/src/main/java/com/atf/shop/contracts/ShopApiRules.java),
-[testul cumpărării ca vizitator](src/test/java/com/atf/shop/ui/ShopPurchaseUiIT.java), [contractul scenariului](../docs/PracticeShop.md) și
-[rezultatele](../docs/testing/Results.md#keep-claims-current).
+| Contract | Cod | Test |
+|---|---|---|
+| **Factura la checkout** · Numărul facturii din răspunsul API coincide cu cel din confirmarea comenzii în UI. | [`ShopApiRules.order`](../atf-shop-contracts/src/main/java/com/atf/shop/contracts/ShopApiRules.java#L89-L99) | [Refuză alt număr de factură chiar cu HTTP 201](../atf-shop-contracts/src/test/java/com/atf/shop/contracts/ShopApiRulesTest.java#L27-L35) · [Cumpărare ca vizitator](src/test/java/com/atf/shop/ui/ShopPurchaseUiIT.java#L14-L17) |
+| **Navigarea în catalog** · Pagina de detalii afișează numele produsului selectat în catalog. | [`ProductPage.expectProductDetailsFor`](src/main/java/com/atf/shop/pages/ProductPage.java#L22-L27) | [Păstrează produsul selectat](src/test/java/com/atf/shop/ui/CatalogUiIT.java#L9-L18) |
 
-Pagina de detalii păstrează identitatea produsului selectat în catalog.
-Consultă [politica dovezilor](../atf-governance/contracts/shop/evidence-contract.json),
-[verificarea detaliilor produsului](src/main/java/com/atf/shop/pages/ProductPage.java),
-[testul navigării în catalog](src/test/java/com/atf/shop/ui/CatalogUiIT.java) și
-[rezultatele originale](../docs/testing/Results.md#keep-claims-current).
+[Contractul scenariului](../docs/PracticeShop.md) · [Politica dovezilor](../atf-governance/contracts/shop/evidence-contract.json) · [Rezultatele originale](../docs/testing/Results.md#keep-claims-current)
 
 ## Responsabilitatea surselor
 
