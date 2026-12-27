@@ -1,13 +1,22 @@
 package com.atf.governance;
 
+import atf.governance.jvm.JavaSourceContext;
+import atf.governance.jvm.JavaSourceFacts;
 import atf.governance.packages.PackageCohesionRules;
+import atf.governance.sources.MavenSourceOwnership;
 import atf.governance.sources.SourceInventory;
 import com.atf.core.RunConfiguration;
+import com.sun.source.tree.ConditionalExpressionTree;
+import com.sun.source.tree.ExpressionTree;
+import com.sun.source.tree.ParenthesizedTree;
+import com.sun.source.util.TreePath;
+import com.sun.source.util.TreePathScanner;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.TreeMap;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
@@ -30,7 +39,7 @@ public final class JavaGovernanceTest {
     @Test public void qualifiedJupiterTypesStillRespectProductionOwnership() throws Exception {
         String source = "package com.atf.ui; class Probe { @org.junit.jupiter.api.Test void sample() {} }";
         assertFinding(BoundaryRules.inspect("atf-ui", MAIN, source), "RUNNER-OWNER", MAIN);
-        Assertions.assertTrue(BoundaryRules.inspect("atf-ui", MAIN.replace("/main/", "/test/"), source).isEmpty());
+        Assertions.assertTrue(testConditionals(MAIN.replace("/main/", "/test/"), JavaSourceFacts.parse(source)).isEmpty());
         Assertions.assertTrue(BoundaryRules.inspect("atf-junit", "atf-junit/src/main/java/com/atf/junit/Probe.java",
                 source.replace("com.atf.ui", "com.atf.junit")).isEmpty());
         String adapter = "atf-junit/src/main/java/com/atf/junit/Probe.java";
@@ -54,6 +63,52 @@ public final class JavaGovernanceTest {
         assertFinding(findings, "CODE-METHOD-SIZE", MAIN);
         assertFinding(findings, "CODE-CLASS-SIZE", MAIN);
         Assertions.assertTrue(findings.stream().anyMatch(row -> row.observed().contains("101 lines")));
+    }
+
+    @Test public void nestedTestConditionalsReportTheOuterExpressionAndARepair() throws Exception {
+        String path = MAIN.replace("/main/", "/test/");
+        for (String expression : List.of("a ? 1 : b ? 2 : 3", "a ? (b ? 1 : 2) : 3",
+                "(a ? b : c) ? 1 : 2", "a ? 1 : b ? 2 : c ? 3 : 4")) {
+            String source = "package com.atf.ui;\nclass Probe {\n"
+                    + "    int expected(boolean a, boolean b, boolean c) {\n"
+                    + "        return " + expression + ";\n    }\n}";
+            var findings = testConditionals(path, JavaSourceFacts.parse(source));
+            Assertions.assertEquals(1, findings.size(), findings::toString);
+            var finding = findings.getFirst();
+            Assertions.assertEquals("CODE-TEST-NESTED-CONDITIONAL", finding.rule());
+            Assertions.assertEquals(path, finding.path());
+            Assertions.assertEquals("Nested conditional expression at line 4", finding.observed());
+            Assertions.assertTrue(finding.hint().contains("test oracle"), finding::hint);
+            Assertions.assertTrue(testConditionals(MAIN, JavaSourceFacts.parse(source)).isEmpty());
+        }
+    }
+
+    @Test public void separateTestDecisionsAndIllustrativeTernariesRemainReadable() throws Exception {
+        String source = """
+                package com.atf.ui;
+                class Probe {
+                    int expected(boolean a, boolean b) {
+                        // Replace a ? 1 : b ? 2 : 3 with independently named decisions.
+                        int fallback = b ? 2 : 3;
+                        String example = "a ? 1 : b ? 2 : 3";
+                        return a ? 1 : fallback;
+                    }
+                }
+                """;
+        Assertions.assertTrue(BoundaryRules.inspect("atf-ui", MAIN.replace("/main/", "/test/"), source).isEmpty());
+    }
+
+    @Test public void authoredJavaTestsKeepExpectedBranchesReadable() throws Exception {
+        Path project = RunConfiguration.findRoot();
+        var testSources = MavenSourceOwnership.requireJava(project, ConsumerGovernancePolicy.MODULES, Set.of(".git", "target"))
+                .stream().filter(file -> isJavaTestPath(portable(file))).toList();
+        Assertions.assertFalse(testSources.isEmpty(), "Authored Java test sources must be present");
+        try (var context = JavaSourceContext.analyze(project, testSources)) {
+            var findings = context.sources().stream()
+                    .flatMap(source -> testConditionals(portable(source.relativePath()), source.facts()).stream())
+                    .toList();
+            Assertions.assertTrue(findings.isEmpty(), findings::toString);
+        }
     }
 
     @Test public void reactorJavaPackagesUseThePublishedJ0Budget() throws Exception {
@@ -88,6 +143,53 @@ public final class JavaGovernanceTest {
         Files.delete(ninth);
         Files.writeString(maven.resolve("Rule9.java"), "package com.atf.governance.maven;");
         Assertions.assertTrue(PackageCohesionRules.check(packageInventory(sources), 8, Map.of()).isEmpty());
+    }
+
+    static List<BoundaryRules.Finding> testConditionals(String path, JavaSourceFacts source) {
+        if (!isJavaTestPath(path)) {
+            return List.of();
+        }
+        var findings = new ArrayList<BoundaryRules.Finding>();
+        var unit = source.tree();
+        new TreePathScanner<Void, Void>() {
+            @Override
+            public Void visitConditionalExpression(ConditionalExpressionTree expression, Void unused) {
+                if (!hasConditionalParent(getCurrentPath()) && (isConditional(expression.getCondition())
+                        || isConditional(expression.getTrueExpression()) || isConditional(expression.getFalseExpression()))) {
+                    long start = source.positions().getStartPosition(unit, expression);
+                    long line = unit.getLineMap().getLineNumber(start);
+                    findings.add(new BoundaryRules.Finding("CODE-TEST-NESTED-CONDITIONAL", path,
+                            "Nested conditional expression at line " + line,
+                            "Name the expected values or use a switch for the cases. Keep the test oracle explicit. "
+                                    + "Owner: atf-governance. Recheck: " + ConsumerGovernancePolicy.RECHECK + "."));
+                }
+                return super.visitConditionalExpression(expression, unused);
+            }
+        }.scan(unit, null);
+        return List.copyOf(findings);
+    }
+
+    private static boolean hasConditionalParent(TreePath path) {
+        var parent = path.getParentPath();
+        while (parent != null && parent.getLeaf() instanceof ParenthesizedTree) {
+            parent = parent.getParentPath();
+        }
+        return parent != null && parent.getLeaf() instanceof ConditionalExpressionTree;
+    }
+
+    private static boolean isConditional(ExpressionTree expression) {
+        while (expression instanceof ParenthesizedTree group) {
+            expression = group.getExpression();
+        }
+        return expression instanceof ConditionalExpressionTree;
+    }
+
+    private static boolean isJavaTestPath(String path) {
+        return path.contains("/src/test/java/");
+    }
+
+    private static String portable(Path path) {
+        return path.toString().replace('\\', '/');
     }
 
     private static Map<String, List<String>> packageInventory(Path sourceRoot) throws Exception {
