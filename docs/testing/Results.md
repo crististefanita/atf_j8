@@ -106,7 +106,7 @@ flowchart LR
 
 - **Arhivă.** Dovezile păstrează schema rulării. [Verificarea adoptării Reporting](../../lib/reporting-verification.json) acoperă propria selecție Maven.
 - **Selecție.** [Revizia lotului](../../atf-governance/src/main/java/com/atf/governance/review/BundleReview.java) admite selecția completă a motorului. Ambele motoare susțin aceleași afirmații despre aplicație.
-- **Reluare.** [Pilotul LangGraph](../RAG.md#langgraph-review) reia revizia lotului capturat. Pentru un ID de execuție furnizat de apelant, folosește același `--execution` la pauză și la reluare.
+- **Reluare.** [Reguli LangGraph pentru reluarea arhivei și a execuției cerute](../RAG.md#langgraph-review).
 
 <a id="keep-claims-current"></a>
 
