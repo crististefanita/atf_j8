@@ -33,17 +33,12 @@ flowchart LR
 
 ## Find a check
 
-Shop purchase confirmation identifies the same receipt. Verify the checkout invoice against the placed order identity.
-See [evidence policy](../atf-governance/contracts/shop/evidence-contract.json),
-[invoice comparison](../atf-shop-contracts/src/main/java/com/atf/shop/contracts/ShopApiRules.java),
-[guest purchase test](src/test/java/com/atf/shop/ui/ShopPurchaseUiIT.java), [scenario contract](../docs/PracticeShop.md) and
-[results](../docs/testing/Results.md#keep-claims-current).
+| Contract | Code | Test |
+|---|---|---|
+| **Checkout invoice** · The invoice number in the API response matches the number in the UI order confirmation. | [`ShopApiRules.order`](../atf-shop-contracts/src/main/java/com/atf/shop/contracts/ShopApiRules.java#L89-L99) | [Rejects a different invoice number despite HTTP 201](../atf-shop-contracts/src/test/java/com/atf/shop/contracts/ShopApiRulesTest.java#L27-L35) · [Guest purchase](src/test/java/com/atf/shop/ui/ShopPurchaseUiIT.java#L14-L17) |
+| **Catalog navigation** · The detail page shows the name of the product selected in the catalog. | [`ProductPage.expectProductDetailsFor`](src/main/java/com/atf/shop/pages/ProductPage.java#L22-L27) | [Preserves the selected product](src/test/java/com/atf/shop/ui/CatalogUiIT.java#L9-L18) |
 
-Shop catalog navigation preserves the selected product identity on the detail page.
-See the [evidence policy](../atf-governance/contracts/shop/evidence-contract.json),
-[product detail check](src/main/java/com/atf/shop/pages/ProductPage.java),
-[catalog navigation test](src/test/java/com/atf/shop/ui/CatalogUiIT.java) and
-[original results](../docs/testing/Results.md#keep-claims-current).
+[Scenario contract](../docs/PracticeShop.md) · [Evidence policy](../atf-governance/contracts/shop/evidence-contract.json) · [Original results](../docs/testing/Results.md#keep-claims-current)
 
 ## Source ownership
 
