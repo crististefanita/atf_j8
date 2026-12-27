@@ -175,15 +175,16 @@ paths and prints actionable findings; it does not regenerate translations.
 
 ## Shared-library admission
 
-The [test-change register](ATF_Test_Changes_Baseline.md) records the exact base,
-scope, owner and evidence of protected changes. The selected native gate
-returns a path-specific finding and repair when a control or its proof fails.
+- [Library adoption](ATF_Governance_Library.md#library-adoption) defines producer qualification and local acceptance of the loaded pair.
+- [Protected-change approval](ATF_Test_Changes_Baseline.md#test-change-review) defines the reviewed paths, owner approval and native proof.
 
-The [governance module](../../atf-governance/README.md) retains local policy and Jupiter identities. Common mechanics come from the pinned pair; parser implementations are not copied into the consumer.
+| Diagnostic | Repair hint | Native proof |
+|---|---|---|
+| `GOV-ROOT` / `GOV-INVENTORY-EMPTY` / `GOV-SCOPE` | Use a canonical project root and restore the complete required inventory. | [Scope admission](../../atf-governance/src/test/java/com/atf/governance/SharedGovernanceAdoptionTest.java#L109-L114) |
+| `GOV-COVERAGE-MISSING` | Execute every shared rule required by the local profile. | [Missing rule refusal](../../atf-governance/src/test/java/com/atf/governance/SharedGovernanceAdoptionTest.java#L140-L141) |
+| `GOV-ORIGIN` | Match the loaded JAR to its published pair. | [Runtime identity](../../atf-governance/src/test/java/com/atf/governance/SharedGovernanceAdoptionTest.java#L59) |
+| `GOV-NATIVE-DISCOVERY` | Restore every prior native Jupiter identity. | [Jupiter discovery](../../atf-governance/src/test/java/com/atf/governance/SharedGovernanceAdoptionTest.java#L155) |
 
-- `GOV-ROOT` / `GOV-INVENTORY-EMPTY` / `GOV-SCOPE` refuse empty, missing or noncanonical required scope.
-- `GOV-COVERAGE-MISSING` refuses required shared rules that were not executed.
-- `GOV-ORIGIN` and `GOV-NATIVE-DISCOVERY` require the actual JAR and every prior native identity.
 - Budgets remain local: 2–5 legend bullets, 200 characters each, 224-character prose after removing link destinations and one 128–512 MiB fork.
 
 - Requalify application execution when executable inputs change. Historical browser evidence keeps the captured files and input identities.
