@@ -75,12 +75,17 @@ mvn -B -ntp -pl atf-governance "-Dtest=$selection" "-Datf.governance.testChanges
 
 Folosește [fluxul de revizie protejată](../../.github/workflows/test-change-review.yml) pentru a califica schimbările aprobate și a verifica recipisele originale.
 
+<details>
+<summary><strong>Calificarea și verificarea recepției arhivate</strong></summary>
+
 | Intrare sau rezultat | Ce folosești |
 |---|---|
 | Bază de revizie | Strămoșul exact revizuit din istoricul candidatului. |
 | Calificarea controalelor | Folosește identificatorii aprobați pentru refuz și selecția Maven declarată. Rularea care le produce publică recipisele. |
 | Rularea cu recipisa | Selectează rularea reușită care a produs originalele. Fluxul restabilește arhiva din acea încercare. |
 | Dovezile reviziei | Păstrează domeniul, diagnosticele și rezultatul nativ al reviziei. |
+
+</details>
 
 Fluxul verifică arhiva față de rularea și încercarea care au produs-o. Poarta nativă verifică apoi domeniul și selecția declarată.
 
@@ -469,6 +474,9 @@ testChanges:
 
 ## Dovezi pentru directoarele de guvernanță
 
+<details>
+<summary><strong>Dovadă nativă · selecții și căi</strong></summary>
+
 ```yaml
 testChanges:
   - id: J8-GOVERNANCE-DIRECTORIES-20261209-EN
@@ -563,8 +571,13 @@ testChanges:
       - atf-governance/src/test/java/com/atf/governance/review/SelectionEvidenceRulesTest.java
 ```
 
+</details>
+
 
 ## Dovezi pentru pachetele reactorului
+
+<details>
+<summary><strong>Dovadă nativă · selecții și căi</strong></summary>
 
 ```yaml
 testChanges:
@@ -634,8 +647,13 @@ testChanges:
       - atf-ui/src/test/java/com/atf/ui/api/BrowserApiTest.java
 ```
 
+</details>
+
 
 ## Dovezi pentru integrarea auditului Core
+
+<details>
+<summary><strong>Dovadă nativă · selecții și căi</strong></summary>
 
 ```yaml
 testChanges:
@@ -660,6 +678,8 @@ testChanges:
     paths:
       - atf-core/src/test/java/com/atf/core/ConfigurationTest.java
 ```
+
+</details>
 
 <a id="reusable-naming"></a>
 
@@ -696,6 +716,9 @@ testChanges:
 
 ## Ruta Shop si lizibilitatea dovezii
 
+<details>
+<summary><strong>Dovadă nativă · selecții și căi</strong></summary>
+
 ```yaml
 testChanges:
   - id: SHOP-REPORT-PARITY-EN
@@ -724,7 +747,12 @@ testChanges:
       - atf-shop/src/main/java/com/atf/shop/validation/ShopEvidence.java
 ```
 
+</details>
+
 ## Admiterea dovezilor pentru fluxul Shop
+
+<details>
+<summary><strong>Dovadă nativă · selecții și căi</strong></summary>
 
 ```yaml
 testChanges:
@@ -748,7 +776,12 @@ testChanges:
       - atf-governance/src/main/java/com/atf/governance/evidence/ReportCatalogRules.java
 ```
 
+</details>
+
 ## REPORT-ARTIFACT-PATH-RO
+
+<details>
+<summary><strong>Dovadă nativă · selecții și căi</strong></summary>
 
 ```yaml
 testChanges:
@@ -778,7 +811,12 @@ testChanges:
       - config/atf.yaml
 ```
 
+</details>
+
 ## Revizia analizei statice
+
+<details>
+<summary><strong>Dovadă nativă · selecții și căi</strong></summary>
 
 ```yaml
 testChanges:
@@ -816,7 +854,12 @@ testChanges:
       - scripts/Run-CodeQuality.ps1
 ```
 
+</details>
+
 ## Revizia catalogului de rapoarte
+
+<details>
+<summary><strong>Dovadă nativă · selecții și căi</strong></summary>
 
 ```yaml
 testChanges:
@@ -846,7 +889,12 @@ testChanges:
       - atf-governance/src/test/java/com/atf/governance/OwnershipRulesTest.java
 ```
 
+</details>
+
 ## Revizia dovezilor de rețea
+
+<details>
+<summary><strong>Dovadă nativă · selecții și căi</strong></summary>
 
 ```yaml
 testChanges:
@@ -870,7 +918,12 @@ testChanges:
       - atf-reporting/src/test/java/com/atf/reporting/BrowserApiReportTest.java
 ```
 
+</details>
+
 ## REPORT-EVIDENCE-RO
+
+<details>
+<summary><strong>Dovadă nativă · selecții și căi</strong></summary>
 
 ```yaml
 testChanges:
@@ -933,7 +986,12 @@ testChanges:
       - scripts/Run-CodeQuality.ps1
 ```
 
+</details>
+
 ## REPORT-COMPARISON-RO
+
+<details>
+<summary><strong>Dovadă nativă · selecții și căi</strong></summary>
 
 ```yaml
 testChanges:
@@ -993,7 +1051,12 @@ testChanges:
       - scripts/Run-CodeQuality.ps1
 ```
 
+</details>
+
 ## BROWSER-MAINTENANCE-RO
+
+<details>
+<summary><strong>Dovadă nativă · selecții și căi</strong></summary>
 
 ```yaml
 testChanges:
@@ -1035,7 +1098,12 @@ testChanges:
       - scripts/Run-CodeQuality.ps1
 ```
 
+</details>
+
 ## Revizia parității Shop
+
+<details>
+<summary><strong>Dovadă nativă · selecții și căi</strong></summary>
 
 ```yaml
 testChanges:
@@ -1063,7 +1131,12 @@ testChanges:
       - atf-shop/src/main/java/com/atf/shop/config/ShopSettings.java
 ```
 
+</details>
+
 ## Revizia componentelor Shop
+
+<details>
+<summary><strong>Dovadă nativă · selecții și căi</strong></summary>
 
 ```yaml
 testChanges:
@@ -1093,7 +1166,12 @@ testChanges:
       - atf-shop/src/test/java/com/atf/shop/flow/ShopStageFixture.java
 ```
 
+</details>
+
 ## Revizia API-ului local Shop
+
+<details>
+<summary><strong>Dovadă nativă · selecții și căi</strong></summary>
 
 ```yaml
 testChanges:
@@ -1117,7 +1195,12 @@ testChanges:
       - atf-shop/src/main/java/com/atf/shop/config/ShopSettings.java
 ```
 
+</details>
+
 ## Revizia fazelor de eliberare a browserului
+
+<details>
+<summary><strong>Dovadă nativă · selecții și căi</strong></summary>
 
 ```yaml
 testChanges:
@@ -1158,6 +1241,8 @@ testChanges:
       - atf-playwright/src/test/resources/playwright/forced-close.cjs
       - atf-selenium/src/test/java/com/atf/selenium/SeleniumReleaseBrowserComponentIT.java
 ```
+
+</details>
 
 <a id="execution-owner-and-lifecycle-review"></a>
 
