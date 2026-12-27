@@ -1558,3 +1558,40 @@ testChanges:
 ```
 
 </details>
+
+<a id="junit-readability-review"></a>
+
+## Lizibilitatea testelor Jupiter
+
+Probele păstrează verdictul Jupiter, proprietatea browserului și dovezile de eliberare. Controlul de sursă verifică expresiile ternare imbricate.
+
+<details>
+<summary><strong>Lizibilitatea testelor Jupiter</strong></summary>
+
+```yaml
+testChanges:
+  - id: F-101-JUNIT-READABILITY-EN
+    status: VERIFIED
+    evidenceSha256: da93d24e277f1f9e5ba0446048d2591459a8099472097550758d58e52148cfda
+    base: 6152d87771eaf1860e3808da4c8dc4642c885cdf
+    expires: 2027-01-06
+    reason: Preserve the Jupiter controls and reject nested conditional expressions in Java test sources.
+    proof: 'mvn -B -ntp -pl atf-governance,atf-junit -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.governance.JavaGovernanceTest,com.atf.governance.review.EvidenceAdmissionTest,com.atf.junit.JUnitAdapterTest test'
+    paths:
+      - atf-governance/src/test/java/com/atf/governance/JavaGovernanceTest.java
+      - atf-governance/src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java
+      - atf-junit/src/test/java/com/atf/junit/JUnitAdapterTest.java
+  - id: F-101-JUNIT-READABILITY-RO
+    status: VERIFIED
+    evidenceSha256: 74e2af490eeca5fd6baec442b0d24a7a7d2717c28f527047e653e5c1a3e35b88
+    base: 4949b6483551aa9ee2f096346ea13a552852b664
+    expires: 2027-01-06
+    reason: Păstrează controalele Jupiter și refuză expresiile ternare imbricate în sursele Java de test.
+    proof: 'mvn -B -ntp -pl atf-governance,atf-junit -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.governance.JavaGovernanceTest,com.atf.governance.review.EvidenceAdmissionTest,com.atf.junit.JUnitAdapterTest test'
+    paths:
+      - atf-governance/src/test/java/com/atf/governance/JavaGovernanceTest.java
+      - atf-governance/src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java
+      - atf-junit/src/test/java/com/atf/junit/JUnitAdapterTest.java
+```
+
+</details>

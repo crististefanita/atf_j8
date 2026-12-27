@@ -188,12 +188,12 @@ public final class EvidenceAdmissionTest {
                         + "<div class='accordion'><div class='card'><div class='card-header'><div class='card-title'><a class='node'><span>THEN Product identity</span></a></div></div>"
                         + "<div class='atf-ui-assertions' data-atf-evidence-owner='ui'><table class='helm-validation-table'><tbody><tr><td>Product</td><td>" + product + "</td><td>" + product + "</td><td>✅</td></tr></tbody></table></div>"
                         + "</div></div></div></div></div></div></li></ul></div></div><div class='test-content'><div class='test-content-detail'><div class='detail-body'></div></div></div></div>";
-                for (String key : List.of("html", "audit", "nativeXml")) {
-                    String relative = base + (key.equals("html") ? "extent-report.html" : key.equals("audit") ? "audit.json" : "native-results.xml");
-                    String content = key.equals("html") ? html : key.equals("audit") ? audit.toString()
-                            : "<testsuite tests='1' failures='0' errors='0' skipped='0'><properties><property name='ui.engine' value='" + engine + "'/></properties><testcase classname='" + parts[0] + "' name='" + parts[1] + "'/></testsuite>";
-                    hashes.put(relative, CanonicalFiles.digest(write("bundle/" + relative, content))); item.put(key, relative);
-                }
+                String nativeXml = "<testsuite tests='1' failures='0' errors='0' skipped='0'>"
+                        + "<properties><property name='ui.engine' value='" + engine + "'/></properties>"
+                        + "<testcase classname='" + parts[0] + "' name='" + parts[1] + "'/></testsuite>";
+                attachBundleFile(hashes, item, "html", base + "extent-report.html", html);
+                attachBundleFile(hashes, item, "audit", base + "audit.json", audit.toString());
+                attachBundleFile(hashes, item, "nativeXml", base + "native-results.xml", nativeXml);
             }
         }
         write("bundle/release.json", manifest.toString());
@@ -250,6 +250,11 @@ public final class EvidenceAdmissionTest {
         Assertions.assertFalse(ReportRunReview.hasRunStamp(nativeXml, runId));
         write("native-run.xml", "<testsuite><testcase/><system-out>" + stamp + "</system-out></testsuite>");
         Assertions.assertFalse(ReportRunReview.hasRunStamp(nativeXml, runId));
+    }
+
+    private void attachBundleFile(ObjectNode hashes, ObjectNode invocation, String key, String relative, String content) throws Exception {
+        hashes.put(relative, CanonicalFiles.digest(write("bundle/" + relative, content)));
+        invocation.put(key, relative);
     }
 
     private void assertNativeRejection(ObjectNode manifest, String path, String content, String rule, String diagnostic) throws Exception {
