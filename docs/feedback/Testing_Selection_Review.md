@@ -117,3 +117,11 @@ testChanges:
 ```
 
 </details>
+
+<a id="catalog-route-scope"></a>
+
+## Catalog route identity
+
+The [catalog component test](../../atf-shop/src/test/java/com/atf/shop/pages/CatalogNavigationTest.java#L18) checks the route chosen at the product card against a detail page with the same name and a different ID.
+
+[Verified control](../governance/ATF_Test_Changes_Baseline.md#catalog-identity-review).

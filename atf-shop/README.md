@@ -35,8 +35,8 @@ flowchart LR
 
 | Contract | Code | Test |
 |---|---|---|
-| **Checkout invoice** · The invoice number in the API response matches the number in the UI order confirmation. | [`ShopApiRules.order`](../atf-shop-contracts/src/main/java/com/atf/shop/contracts/ShopApiRules.java#L89-L99) | [Rejects a different invoice number despite HTTP 201](../atf-shop-contracts/src/test/java/com/atf/shop/contracts/ShopApiRulesTest.java#L27-L35) · [Guest purchase](src/test/java/com/atf/shop/ui/ShopPurchaseUiIT.java#L14-L17) |
-| **Catalog navigation** · The detail page shows the name of the product selected in the catalog. | [`ProductPage.expectProductDetailsFor`](src/main/java/com/atf/shop/pages/ProductPage.java#L22-L27) | [Preserves the selected product](src/test/java/com/atf/shop/ui/CatalogUiIT.java#L9-L18) |
+| **Checkout invoice** · The invoice number in the API response matches the number in the UI order confirmation. | [`ShopApiRules.order`](../atf-shop-contracts/src/main/java/com/atf/shop/contracts/ShopApiRules.java#L89-L99) | [Rejects a different invoice number despite HTTP 201](../atf-shop-contracts/src/test/java/com/atf/shop/contracts/ShopApiRulesTest.java#L27-L35) · [Guest purchase · UI+API](src/test/java/com/atf/shop/ui/ShopPurchaseUiIT.java#L14-L17) |
+| **Catalog navigation** · The detail route keeps the selected product ID and the page shows its name. | [`CatalogPage.openFirstProduct`](src/main/java/com/atf/shop/pages/CatalogPage.java#L21-L28) · [`ProductPage.expectProductDetailsFor`](src/main/java/com/atf/shop/pages/ProductPage.java#L22-L27) | [Rejects the same name at a different ID](src/test/java/com/atf/shop/pages/CatalogNavigationTest.java#L18-L60) · [Catalog navigation](src/test/java/com/atf/shop/ui/CatalogUiIT.java#L9-L18) |
 
 [Scenario contract](../docs/PracticeShop.md) · [Evidence policy](../atf-governance/contracts/shop/evidence-contract.json) · [Original results](../docs/testing/Results.md#keep-claims-current)
 
