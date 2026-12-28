@@ -55,13 +55,13 @@ flowchart LR
 | Următoarea întrebare | Traseu de lectură |
 |---|---|
 | Cum este compus ATF? | [Responsabilitatea modulelor](#module-ownership) și [arhitectura](docs/architecture/Architecture.md) |
-| Ce verificări trebuie executate? | [Strategia de testare](docs/testing/README.md) și [configurația](docs/architecture/Configuration.md) |
+| Ce verificări trebuie executate? | [Inventarul verificărilor](docs/testing/README.md) și [configurația](docs/architecture/Configuration.md) |
 | De ce putem avea încredere în rezultat? | [Contractul de raportare](docs/Reporting.md) și [artefactele originale](artifacts/README.md) |
 | Cum se revizuiește o schimbare? | [Bune practici](docs/architecture/BestPractices.md) și [guvernanță](docs/governance/Governance.md) |
 
 </details>
 
-[Strategia de testare](docs/testing/README.md) explică verificările și limitele lor.
+[Inventarul verificărilor](docs/testing/README.md) prezintă selecțiile și limitele dovezilor.
 
 <a id="technology-stack"></a>
 
