@@ -2,11 +2,7 @@
 
 # Verification inventory
 
-The [test strategy](ATF_TestingStrategy.md) owns test levels and evidence. This page maps them to the existing selections.
-
-Verify a contract at the smallest layer that can observe its failure. Components
-and governance protect the framework; the existing six shared scenarios observe
-the deployed application through Playwright or Selenium.
+The [test strategy](ATF_TestingStrategy.md) owns test levels and evidence. This inventory lists the Shop scenarios and selections shared by Playwright and Selenium.
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
@@ -35,22 +31,9 @@ flowchart LR
 
 </details>
 
-## Verification map
-
-The [testing guide](ATF_TestingGuide.md) maps each module to its test levels, selection and verification boundary.
-
-The [UI operation matrix](ATF_TestingGuide.md#ui-operation-proof) links each operation to its component checks and existing application evidence.
-
-## Select the layer that can observe the failure
-
-| Layer | What it decides | Proof limit |
-|---|---|---|
-| Components | Configuration, traffic capture, event mapping and lifecycle contracts | Controlled inputs do not qualify the deployed application |
-| Governance | Source boundaries, documentation structure and evidence integrity | A valid structure does not prove complete semantic correctness |
-| Application | Catalog identity and the five existing purchase intents | Each real engine selection needs its own native results |
-| Artifact review | Agreement between original HTML, audit and native outcomes | DOM admission and rendered readability are separate checks |
-
 ## Existing application selection
+
+[Choose the test level](ATF_TestingStrategy.md#choose-test-level) · [Native selections](ATF_TestingStrategy.md#native-selections) · [UI operation matrix](ATF_TestingStrategy.md#ui-operation-proof)
 
 | Scenario | Evidence mode | Acceptance question |
 |---|---|---|
@@ -65,15 +48,7 @@ The [application contract](../PracticeShop.md) owns account preparation and exac
 
 Setup account operations are distinct from purchase checkpoints; the providers never replay a mutation to repair evidence.
 
-## Match the change to its proof
-
-| Changed owner | Required verification | Keep unchanged |
-|---|---|---|
-| Executable runtime, scenario or public settings | Owner controls and affected existing engine selections | Independent expectations and original failure causes |
-| RAG or governance algorithm | Relevant negative/repair probes and framework verification | Original application evidence, when every executable input digest still matches |
-| Documentation | Source review, structural controls and the actual paired audit | Technical facts, recipe semantics and EN/RO path correspondence |
-| Shared governance publication | Producer proof, loaded JAR, admitted scope and preserved native discovery | Local policy and historical evidence; a changed POM cannot reaccept an old execution |
-| Reporting publication | Producer proof, consumer controls and original rendered review | The exact published pair and source-authored audit values |
+## Run an existing selection
 
 - **Default.** Run local unit, component, integration and governance checks. Select browser components explicitly.
 - **UI profile.** Run the same six application methods on each engine.

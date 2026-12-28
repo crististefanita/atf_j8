@@ -1628,3 +1628,38 @@ testChanges:
 ```
 
 </details>
+
+<a id="testing-strategy-consolidation"></a>
+
+## Single testing strategy
+
+The check accepts a visible route to the criteria and rejects a competing guide.
+
+<details>
+<summary><strong>Single testing strategy</strong></summary>
+
+```yaml
+testChanges:
+  - id: F-103-TESTING-STRATEGY-EN
+    status: VERIFIED
+    evidenceSha256: 57d57c9033016b8a78d6a600ef432cb4e68adb5dc49c98eb67842f50d2b4ad7f
+    base: 669aea73d65d083df49a11b7cce8b3c9b03c0366
+    expires: 2027-01-07
+    reason: Keep test levels and the UI proof matrix in Strategy and verify the direct route from the inventory.
+    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.governance.documentation.TestingDocumentationRulesTest test'
+    paths:
+      - atf-governance/src/main/java/com/atf/governance/documentation/TestingDocumentationRules.java
+      - atf-governance/src/test/java/com/atf/governance/documentation/TestingDocumentationRulesTest.java
+  - id: F-103-TESTING-STRATEGY-RO
+    status: VERIFIED
+    evidenceSha256: eb7e4e4731556721bd85bf74f62c4ce0310da0fa17993bed0712712f496171f3
+    base: f3bc1f217aec2a3b8d4df59de4686961dd11f623
+    expires: 2027-01-07
+    reason: Concentrează nivelurile și matricea UI în Strategie și verifică traseul direct din inventar.
+    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.governance.documentation.TestingDocumentationRulesTest test'
+    paths:
+      - atf-governance/src/main/java/com/atf/governance/documentation/TestingDocumentationRules.java
+      - atf-governance/src/test/java/com/atf/governance/documentation/TestingDocumentationRulesTest.java
+```
+
+</details>
