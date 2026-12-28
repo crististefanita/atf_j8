@@ -1593,3 +1593,38 @@ testChanges:
 ```
 
 </details>
+
+<a id="strategy-guide-route-review"></a>
+
+## Strategy-to-guide link
+
+The check rejects a missing or hidden link and accepts the visible route after restoration.
+
+<details>
+<summary><strong>Strategy-to-guide link</strong></summary>
+
+```yaml
+testChanges:
+  - id: F-102-STRATEGY-GUIDE-EN
+    status: VERIFIED
+    evidenceSha256: 49ac34f86b21a0b1011335318ae9c9a415368dcb9c46c3585a2aa20745cb35ea
+    base: 5da82432a157eda2d19cf3feec805f6d24d1ae65
+    expires: 2027-01-07
+    reason: Require the visible link from Strategy to Guide and verify refusal when it is missing.
+    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.governance.documentation.TestingDocumentationRulesTest test'
+    paths:
+      - atf-governance/src/main/java/com/atf/governance/documentation/TestingDocumentationRules.java
+      - atf-governance/src/test/java/com/atf/governance/documentation/TestingDocumentationRulesTest.java
+  - id: F-102-STRATEGY-GUIDE-RO
+    status: VERIFIED
+    evidenceSha256: 8d1dcf825494d8567c3f3eedb9b784e541162088bac07bce841f606a99dd88fe
+    base: 604a113fc5543f636b8494fb25f7813e96ef0b77
+    expires: 2027-01-07
+    reason: Cere legătura vizibilă din Strategie către Ghid și verifică refuzul când lipsește.
+    proof: 'mvn -B -ntp -pl atf-governance -Dtest=com.atf.governance.ProtectedTestChangesIT,com.atf.governance.documentation.TestingDocumentationRulesTest test'
+    paths:
+      - atf-governance/src/main/java/com/atf/governance/documentation/TestingDocumentationRules.java
+      - atf-governance/src/test/java/com/atf/governance/documentation/TestingDocumentationRulesTest.java
+```
+
+</details>

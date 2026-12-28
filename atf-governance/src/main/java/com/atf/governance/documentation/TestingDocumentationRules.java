@@ -57,6 +57,7 @@ public final class TestingDocumentationRules {
         }
         route(findings, documents, INVENTORY, STRATEGY_FILE);
         route(findings, documents, STRATEGY, "README.md");
+        route(findings, documents, STRATEGY, GUIDE);
         String inventory = documents.getOrDefault(INVENTORY, "");
         route(findings, documents, INVENTORY, GUIDE);
         route(findings, documents, INVENTORY, "Results.md");
