@@ -38,7 +38,8 @@ public final class TestingDocumentationRulesTest {
         var root = com.atf.core.RunConfiguration.findRoot(); var documents = new HashMap<String,String>();
         for (String path : new String[]{"README.md", "docs/README.md", "docs/testing/README.md", "docs/testing/ATF_TestingStrategy.md", "docs/testing/Results.md", "docs/testing/ATF_TestingGuide.md", "docs/Testing.md"})
             if (java.nio.file.Files.isRegularFile(root.resolve(path))) documents.put(path, java.nio.file.Files.readString(root.resolve(path)));
-        Assertions.assertTrue(TestingDocumentationRules.inspect(documents).isEmpty(), TestingDocumentationRules.inspect(documents).toString());
+        var findings = TestingDocumentationRules.inspect(documents);
+        Assertions.assertTrue(findings.isEmpty(), findings::toString);
         var guide = MarkdownSource.parse(documents.get("docs/testing/ATF_TestingGuide.md"));
         var matrix = guide.tables().stream().filter(table -> table.rows().getFirst().size() == 6).findFirst().orElseThrow();
         var modules = matrix.rows().stream().skip(1).map(row -> row.getFirst())
@@ -64,7 +65,7 @@ public final class TestingDocumentationRulesTest {
                         Verdict --> Report
                         ```
                         """,
-                "docs/testing/ATF_TestingStrategy.md", "# Testing strategy\n\n[Inventory](README.md)",
+                "docs/testing/ATF_TestingStrategy.md", "# Testing strategy\n\n[Inventory](README.md) · [Guide](ATF_TestingGuide.md)",
                 "docs/testing/ATF_TestingGuide.md", "# Testing guide",
                 "docs/testing/Results.md", "PASS FAIL SKIP Extent GIVEN WHEN THEN RESULT"));
         Assertions.assertTrue(TestingDocumentationRules.inspect(valid).isEmpty());
@@ -82,7 +83,17 @@ public final class TestingDocumentationRulesTest {
         String original = valid.remove(canonical);
         Assertions.assertTrue(TestingDocumentationRules.inspect(valid).stream()
                 .anyMatch(row -> row.contains("Restore " + canonical)));
+        String guide = "[Guide](ATF_TestingGuide.md)";
+        String withoutGuide = original.replace(" · " + guide, "");
+        String hiddenGuide = withoutGuide + "\n\n<details>\n<summary>Example</summary>\n\n" + guide + "\n\n</details>";
+        for (String strategy : java.util.List.of(withoutGuide, hiddenGuide)) {
+            valid.put(canonical, strategy);
+            var findings = TestingDocumentationRules.inspect(valid);
+            Assertions.assertEquals(1, findings.size(), findings::toString);
+            Assertions.assertTrue(findings.getFirst().contains("Route " + canonical + " to ATF_TestingGuide.md"), findings::toString);
+        }
         valid.put(canonical, original);
+        Assertions.assertTrue(TestingDocumentationRules.inspect(valid).isEmpty());
         String inventory = valid.get("docs/testing/README.md");
         valid.put("docs/testing/README.md", inventory.replace("(ATF_TestingStrategy.md)", "(old-strategy.md)"));
         Assertions.assertTrue(TestingDocumentationRules.inspect(valid).stream()
