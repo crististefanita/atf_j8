@@ -87,7 +87,7 @@ Source rules share one JavaSourceContext for the admitted inventory. The project
 | RAG-OWNER-ROOT / REPORT-SOURCE-SCOPE | Declared current source and SPI owners exist and contain actual files | Restore the missing owner; preserve historical receipts and never reduce the profile to make a new capture pass |
 | CODE-METHOD-SEPARATION | Adjacent method or constructor declarations have a blank physical line | Keep documentation and annotations with their declaration; comment-internal lines cannot supply separation |
 | CODE-METHOD-SIZE / CODE-CLASS-SIZE | AST declarations span at most 100 / 320 physical lines | Split responsibilities, keeping the oracle and failure cause intact |
-| CODE-TEST-NESTED-CONDITIONAL | In Java tests, a ternary cannot be the condition or a branch of another ternary | Name the expected values or use a switch for the cases |
+| [`CODE-TEST-NESTED-CONDITIONAL`](../../atf-governance/src/test/java/com/atf/governance/JavaGovernanceTest.java#L68-L84) | In Java tests, a ternary cannot be the condition or a branch of another ternary | Name the expected values or use a switch for the cases |
 | RUNNER-JUPITER / RUNNER-OWNER | Imports and fully qualified references obey the same owner | Keep Jupiter API in its adapter; retain component-only engines and launchers |
 | DOC-SUMMARY / DOC-COMMENT | Visible, balanced markup supplies disclosure labels | Close comments and label every collapsed detail |
 | DOC-TABLE-SHAPE | Header, separator and body have corresponding columns | Repair the row; preserve escaped and inline-code pipes |

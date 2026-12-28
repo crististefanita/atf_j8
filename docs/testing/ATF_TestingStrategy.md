@@ -1,5 +1,7 @@
 # ATF testing strategy
 
+Use the [Testing Guide](ATF_TestingGuide.md) for the module matrix and native test selectors.
+
 ## Scope
 
 The same Practice Shop contract runs through Playwright and Selenium.
@@ -15,7 +17,7 @@ The application owns the expected product, order and invoice values. The test ru
 | Integration | The real Jupiter launcher and reporting lifecycle through recording ports. |
 | E2E | Catalog identity and existing purchase flows against the configured Shop. |
 
-Use the [verification map](README.md) to choose the cases and the [execution guide](ATF_TestingGuide.md) for native selectors. Keep the two browser providers on the same expectations.
+Use the [verification map](README.md) to choose the existing cases. Keep the two browser providers on the same expectations.
 
 ## Interpret and retain evidence
 
