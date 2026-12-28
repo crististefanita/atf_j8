@@ -55,13 +55,13 @@ flowchart LR
 | Your next question | Reading route |
 |---|---|
 | How is ATF composed? | [Module ownership](#module-ownership) and [architecture](docs/architecture/Architecture.md) |
-| Which checks should run? | [Testing strategy](docs/testing/README.md) and [configuration](docs/architecture/Configuration.md) |
+| Which checks should run? | [Verification inventory](docs/testing/README.md) and [configuration](docs/architecture/Configuration.md) |
 | Why trust an outcome? | [Reporting contract](docs/Reporting.md) and [original artifacts](artifacts/README.md) |
 | How should a change be reviewed? | [Best practices](docs/architecture/BestPractices.md) and [governance](docs/governance/Governance.md) |
 
 </details>
 
-The [testing strategy](docs/testing/README.md) explains the checks and their limits.
+The [verification inventory](docs/testing/README.md) lists selections and their proof limits.
 
 <a id="technology-stack"></a>
 
