@@ -17,6 +17,9 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 public final class TestingDocumentationRulesTest {
+    private static final String STRATEGY = "docs/testing/ATF_TestingStrategy.md";
+    private static final String INVENTORY = "docs/testing/README.md";
+    private static final String RETIRED_GUIDE = "docs/testing/ATF_TestingGuide.md";
     @Test public void lifecycleAdmissionChecksBothPublishedLanguages() {
         var english = "lifecycle schema `2` or `3` with `releaseStatus: RELEASED`";
         var romanian = "Schema de ciclu de viață `2` sau `3` cere `releaseStatus: RELEASED`";
@@ -36,25 +39,27 @@ public final class TestingDocumentationRulesTest {
 
     @Test public void actualTestingGuidesKeepOneOwnerAndExplainResultsRatherThanRunCounts() throws Exception {
         var root = com.atf.core.RunConfiguration.findRoot(); var documents = new HashMap<String,String>();
-        for (String path : new String[]{"README.md", "docs/README.md", "docs/testing/README.md", "docs/testing/ATF_TestingStrategy.md", "docs/testing/Results.md", "docs/testing/ATF_TestingGuide.md", "docs/Testing.md"})
+        for (String path : new String[]{"README.md", "docs/README.md", INVENTORY, STRATEGY, "docs/testing/Results.md", RETIRED_GUIDE, "docs/Testing.md"})
             if (java.nio.file.Files.isRegularFile(root.resolve(path))) documents.put(path, java.nio.file.Files.readString(root.resolve(path)));
         var findings = TestingDocumentationRules.inspect(documents);
         Assertions.assertTrue(findings.isEmpty(), findings::toString);
-        var guide = MarkdownSource.parse(documents.get("docs/testing/ATF_TestingGuide.md"));
-        var matrix = guide.tables().stream().filter(table -> table.rows().getFirst().size() == 6).findFirst().orElseThrow();
+        var strategy = MarkdownSource.parse(documents.get(STRATEGY));
+        var matrix = strategy.tables().stream().filter(table -> table.rows().getFirst().size() == 6).findFirst().orElseThrow();
         var modules = matrix.rows().stream().skip(1).map(row -> row.getFirst())
                 .filter(cell -> !cell.matches(":?-+:?"))
                 .map(cell -> cell.replaceFirst("^\\[([^]]+)]\\(.*$", "$1")).sorted().toList();
         Assertions.assertEquals(ConsumerGovernancePolicy.MODULES.stream().sorted().toList(), modules,
                 "DOC-TEST-MATRIX: list each Maven module exactly once with its declared verification levels.");
-        Assertions.assertFalse(Files.exists(root.resolve("docs/testing/ATF_TestingGuide.html")),
-                "DOC-TESTING-OWNER: Repair hint: keep the guide in Markdown and use HTML for Extent evidence.");
+        Assertions.assertFalse(Files.exists(root.resolve("docs/testing/ATF_TestingGuide.html"))
+                || Files.exists(root.resolve("docs/testing/ATF_TestingStrategy.html")),
+                "DOC-TESTING-OWNER: Repair hint: keep the strategy in Markdown and use HTML for Extent evidence.");
     }
 
     @Test public void missingProofRoutesAndAnUnstableCountAreRejectedThenRepaired() {
         var valid = new HashMap<>(Map.of("README.md", "[Strategy](docs/testing/README.md)", "docs/README.md", "[Strategy](testing/README.md)",
-                "docs/testing/README.md", """
-                        Playwright Selenium UI_ONLY UI_API [Guide](ATF_TestingGuide.md) [Outcomes](Results.md) [Strategy](ATF_TestingStrategy.md)
+                INVENTORY, """
+                        Playwright Selenium UI_ONLY UI_API [Outcomes](Results.md) [Strategy](ATF_TestingStrategy.md)
+                        [Choose](ATF_TestingStrategy.md#choose-test-level) [UI proof](ATF_TestingStrategy.md#ui-operation-proof)
                         ```mermaid
                         flowchart LR
                         Shop --> Mode
@@ -65,8 +70,7 @@ public final class TestingDocumentationRulesTest {
                         Verdict --> Report
                         ```
                         """,
-                "docs/testing/ATF_TestingStrategy.md", "# Testing strategy\n\n[Inventory](README.md) · [Guide](ATF_TestingGuide.md)",
-                "docs/testing/ATF_TestingGuide.md", "# Testing guide",
+                STRATEGY, "# Testing strategy\n\n<a id=\"choose-test-level\"></a>\n\n[Inventory](README.md)",
                 "docs/testing/Results.md", "PASS FAIL SKIP Extent GIVEN WHEN THEN RESULT"));
         Assertions.assertTrue(TestingDocumentationRules.inspect(valid).isEmpty());
         for (String hidden : java.util.List.of("<!-- [Strategy](docs/testing/README.md) -->",
@@ -79,34 +83,42 @@ public final class TestingDocumentationRulesTest {
             valid.put("README.md", "[Strategy](docs/testing/README.md)");
             Assertions.assertTrue(TestingDocumentationRules.inspect(valid).isEmpty());
         }
-        String canonical = "docs/testing/ATF_TestingStrategy.md";
-        String original = valid.remove(canonical);
+        String original = valid.remove(STRATEGY);
         Assertions.assertTrue(TestingDocumentationRules.inspect(valid).stream()
-                .anyMatch(row -> row.contains("Restore " + canonical)));
-        String guide = "[Guide](ATF_TestingGuide.md)";
-        String withoutGuide = original.replace(" · " + guide, "");
-        String hiddenGuide = withoutGuide + "\n\n<details>\n<summary>Example</summary>\n\n" + guide + "\n\n</details>";
-        for (String strategy : java.util.List.of(withoutGuide, hiddenGuide)) {
-            valid.put(canonical, strategy);
+                .anyMatch(row -> row.contains("Restore " + STRATEGY)));
+        valid.put(STRATEGY, original.replace("<a id=\"choose-test-level\"></a>", ""));
+        Assertions.assertTrue(TestingDocumentationRules.inspect(valid).stream()
+                .anyMatch(row -> row.contains("Keep one visible choose-test-level anchor")));
+        valid.put(STRATEGY, original);
+
+        String inventory = valid.get(INVENTORY);
+        String criteria = "[Choose](ATF_TestingStrategy.md#choose-test-level)";
+        String withoutCriteria = inventory.replace(criteria + " ", "");
+        String hiddenCriteria = withoutCriteria + "\n<details>\n<summary>Example</summary>\n\n" + criteria + "\n\n</details>";
+        for (String invalid : java.util.List.of(withoutCriteria, hiddenCriteria)) {
+            valid.put(INVENTORY, invalid);
             var findings = TestingDocumentationRules.inspect(valid);
             Assertions.assertEquals(1, findings.size(), findings::toString);
-            Assertions.assertTrue(findings.getFirst().contains("Route " + canonical + " to ATF_TestingGuide.md"), findings::toString);
+            Assertions.assertTrue(findings.getFirst().contains(
+                    "Route " + INVENTORY + " to ATF_TestingStrategy.md#choose-test-level"), findings::toString);
         }
-        valid.put(canonical, original);
-        Assertions.assertTrue(TestingDocumentationRules.inspect(valid).isEmpty());
-        String inventory = valid.get("docs/testing/README.md");
-        valid.put("docs/testing/README.md", inventory.replace("(ATF_TestingStrategy.md)", "(old-strategy.md)"));
+        valid.put(INVENTORY, inventory.replace("(ATF_TestingStrategy.md)", "(old-strategy.md)"));
         Assertions.assertTrue(TestingDocumentationRules.inspect(valid).stream()
-                .anyMatch(row -> row.contains("Route docs/testing/README.md to ATF_TestingStrategy.md")));
-        valid.put("docs/testing/README.md", inventory);
+                .anyMatch(row -> row.contains("Route " + INVENTORY + " to ATF_TestingStrategy.md")));
+        valid.put(INVENTORY, inventory);
         Assertions.assertTrue(TestingDocumentationRules.inspect(valid).isEmpty());
+
+        valid.put(RETIRED_GUIDE, "# Competing guide");
+        Assertions.assertTrue(TestingDocumentationRules.inspect(valid).stream()
+                .anyMatch(row -> row.contains("Remove the competing guide " + RETIRED_GUIDE)));
+        valid.remove(RETIRED_GUIDE);
         valid.put("docs/Testing.md", "Competing owner");
         Assertions.assertTrue(TestingDocumentationRules.inspect(valid).stream().anyMatch(row -> row.contains("competing")));
         valid.remove("docs/Testing.md"); valid.put("docs/testing/Results.md", valid.get("docs/testing/Results.md") + " 161 tests");
         Assertions.assertTrue(TestingDocumentationRules.inspect(valid).stream().anyMatch(row -> row.contains("run counts")));
         valid.put("docs/testing/Results.md", "PASS FAIL SKIP Extent GIVEN WHEN THEN RESULT");
         Assertions.assertTrue(TestingDocumentationRules.inspect(valid).isEmpty());
-        valid.remove("docs/testing/README.md");
+        valid.remove(INVENTORY);
         Assertions.assertTrue(TestingDocumentationRules.inspect(valid).stream().allMatch(row -> row.contains("Repair hint:") && row.contains("Owner:") && row.contains("Recheck:")));
     }
 
@@ -114,13 +126,13 @@ public final class TestingDocumentationRulesTest {
     @Test
     public void evidenceModesCannotBeMergedOrBypassComparison() throws Exception {
         var root = com.atf.core.RunConfiguration.findRoot();
-        String strategy = Files.readString(root.resolve("docs/testing/README.md"));
-        Assertions.assertEquals(java.util.List.of(), evidenceFindings(strategy));
+        String inventory = Files.readString(root.resolve(INVENTORY));
+        Assertions.assertEquals(java.util.List.of(), evidenceFindings(inventory));
         for (String invalid : java.util.List.of(
-                strategy.replace("|UI_API| ApiFacts", "|UI_API| UiFacts"),
-                strategy.replace("|UI_ONLY| UiFacts", "|UI_ONLY| ApiFacts"),
-                strategy.replaceAll("(?m)^    ApiFacts -->.+ Verdict$", "    ApiFacts -->|publishes| Report"))) {
-            Assertions.assertNotEquals(strategy, invalid, "The mutation must change the documented route.");
+                inventory.replace("|UI_API| ApiFacts", "|UI_API| UiFacts"),
+                inventory.replace("|UI_ONLY| UiFacts", "|UI_ONLY| ApiFacts"),
+                inventory.replaceAll("(?m)^    ApiFacts -->.+ Verdict$", "    ApiFacts -->|publishes| Report"))) {
+            Assertions.assertNotEquals(inventory, invalid, "The mutation must change the documented route.");
             var findings = evidenceFindings(invalid);
             Assertions.assertEquals(1, findings.size(), findings.toString());
             Assertions.assertTrue(findings.getFirst().contains("DOC-TEST-EVIDENCE-LANES")
@@ -132,14 +144,14 @@ public final class TestingDocumentationRulesTest {
         return TestingDocumentationRules.evidenceDiagram(MarkdownSource.parse(source));
     }
 
-    @Test public void guideRoutesEachOptInToItsNativeOwnerAndRejectsDrift() throws Exception {
+    @Test public void strategyRoutesEachOptInToItsNativeOwnerAndRejectsDrift() throws Exception {
         var root = com.atf.core.RunConfiguration.findRoot();
-        String guide = Files.readString(root.resolve("docs/testing/ATF_TestingGuide.md"));
-        Assertions.assertEquals(java.util.List.of(), selectionFindings(guide),
+        String strategy = Files.readString(root.resolve(STRATEGY));
+        Assertions.assertEquals(java.util.List.of(), selectionFindings(strategy),
                 "DOC-TEST-SELECTION: Repair hint: link matrix lanes to their native Maven selections.");
-        Assertions.assertEquals(java.util.List.of("atf-shop"), selectionFindings(guide.replace(
+        Assertions.assertEquals(java.util.List.of("atf-shop"), selectionFindings(strategy.replace(
                 "[Shop](#native-selections)", "Shop")));
-        Assertions.assertEquals(java.util.List.of("*BrowserComponentIT"), selectionFindings(guide.replace(
+        Assertions.assertEquals(java.util.List.of("*BrowserComponentIT"), selectionFindings(strategy.replace(
                 "(../../atf-selenium/src/test/java/com/atf/selenium/SeleniumBrowserComponentIT.java)", "(README.md)")));
 
         var pom = atf.governance.maven.MavenProject.read(root.resolve("atf-shop/pom.xml"));
@@ -162,8 +174,8 @@ public final class TestingDocumentationRulesTest {
                 "DOC-TEST-SELECTION: Repair hint: keep regular Shop tests and add only native UI ITs in the ui profile.");
     }
 
-    private static java.util.List<String> selectionFindings(String guide) {
-        var visible = MarkdownSource.parse(guide).lines().stream().filter(line -> line.depth() == 0)
+    private static java.util.List<String> selectionFindings(String strategy) {
+        var visible = MarkdownSource.parse(strategy).lines().stream().filter(line -> line.depth() == 0)
                 .map(MarkdownSource.Line::text).toList();
         var tables = MarkdownSource.parse(String.join("\n", visible)).tables();
         var findings = new java.util.ArrayList<String>();
@@ -197,30 +209,30 @@ public final class TestingDocumentationRulesTest {
         for (var member : port.getMembers()) if (member instanceof MethodTree method
                 && !method.getModifiers().getFlags().contains(Modifier.STATIC)
                 && !method.getModifiers().getFlags().contains(Modifier.PRIVATE)) operations.add(method.getName().toString());
-        String guide = Files.readString(root.resolve("docs/testing/ATF_TestingGuide.md"));
+        String strategy = Files.readString(root.resolve(STRATEGY));
         String shopSource = "../../atf-shop/src/test/java/com/atf/shop/ui/CatalogUiIT.java";
         String componentSource = "atf-ui/src/test/java/com/atf/ui/UiContractTest.java";
         Assertions.assertTrue(Files.isRegularFile(root.resolve(componentSource)));
-        var borrowedGuide = new ArrayList<>(guide.lines().toList());
-        int row = IntStream.range(0, borrowedGuide.size())
-                .filter(index -> borrowedGuide.get(index).startsWith("| \u0060") && borrowedGuide.get(index).contains(shopSource))
+        var borrowedStrategy = new ArrayList<>(strategy.lines().toList());
+        int row = IntStream.range(0, borrowedStrategy.size())
+                .filter(index -> borrowedStrategy.get(index).startsWith("| \u0060") && borrowedStrategy.get(index).contains(shopSource))
                 .findFirst().orElseThrow();
-        borrowedGuide.set(row, borrowedGuide.get(row).replace(shopSource, "../../" + componentSource));
-        var borrowed = TestingDocumentationRules.uiOperationProof(root, String.join("\n", borrowedGuide), operations);
+        borrowedStrategy.set(row, borrowedStrategy.get(row).replace(shopSource, "../../" + componentSource));
+        var borrowed = TestingDocumentationRules.uiOperationProof(root, String.join("\n", borrowedStrategy), operations);
         Assertions.assertEquals(1, borrowed.size(), borrowed.toString());
-        Assertions.assertTrue(borrowed.getFirst().startsWith("DOC-UI-PROOF at docs/testing/ATF_TestingGuide.md:" + (row + 1) + " | ")
+        Assertions.assertTrue(borrowed.getFirst().startsWith("DOC-UI-PROOF at " + STRATEGY + ":" + (row + 1) + " | ")
                 && borrowed.getFirst().contains("Link an existing Shop E2E test source")
-                && borrowed.getFirst().contains("Owner: docs/testing/ATF_TestingGuide.md") && borrowed.getFirst().contains("Recheck:"),
+                && borrowed.getFirst().contains("Owner: " + STRATEGY) && borrowed.getFirst().contains("Recheck:"),
                 borrowed::toString);
-        var missingGuide = new ArrayList<>(guide.lines().toList());
-        var cells = missingGuide.get(row).split("\\|", -1);
+        var missingStrategy = new ArrayList<>(strategy.lines().toList());
+        var cells = missingStrategy.get(row).split("\\|", -1);
         cells[2] = " Component proof missing ";
-        missingGuide.set(row, String.join("|", cells));
-        var missing = TestingDocumentationRules.uiOperationProof(root, String.join("\n", missingGuide), operations);
+        missingStrategy.set(row, String.join("|", cells));
+        var missing = TestingDocumentationRules.uiOperationProof(root, String.join("\n", missingStrategy), operations);
         Assertions.assertEquals(1, missing.size(), missing.toString());
-        Assertions.assertTrue(missing.getFirst().startsWith("DOC-UI-PROOF at docs/testing/ATF_TestingGuide.md:" + (row + 1) + " | ")
+        Assertions.assertTrue(missing.getFirst().startsWith("DOC-UI-PROOF at " + STRATEGY + ":" + (row + 1) + " | ")
                 && missing.getFirst().contains("Link a component test source") && missing.getFirst().contains("navigate"), missing::toString);
-        var repaired = TestingDocumentationRules.uiOperationProof(root, guide, operations);
+        var repaired = TestingDocumentationRules.uiOperationProof(root, strategy, operations);
         Assertions.assertTrue(repaired.isEmpty(), repaired.toString());
     }
 }

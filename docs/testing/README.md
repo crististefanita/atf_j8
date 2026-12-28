@@ -2,11 +2,7 @@
 
 # Inventarul verificărilor
 
-[Strategia de testare](ATF_TestingStrategy.md) stabilește nivelurile și dovezile. Această pagină le leagă de selecțiile existente.
-
-Verifică un contract la cel mai mic nivel care îi poate observa eșecul. Componentele
-și guvernanța protejează framework-ul; cele șase scenarii comune existente observă
-aplicația publicată prin Playwright sau Selenium.
+[Strategia de testare](ATF_TestingStrategy.md) stabilește nivelurile și limitele dovezilor. Inventarul enumeră scenariile și selecțiile Shop comune pentru Playwright și Selenium.
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
@@ -35,22 +31,9 @@ flowchart LR
 
 </details>
 
-## Harta verificărilor
-
-[Ghidul de testare](ATF_TestingGuide.md) arată nivelurile, selecția și granița verificată pentru fiecare modul.
-
-[Matricea operațiilor UI](ATF_TestingGuide.md#ui-operation-proof) arată verificările de componentă și scenariile existente care furnizează dovezi.
-
-## Alege nivelul care poate observa eșecul
-
-| Nivel | Ce decide | Limita dovezii |
-|---|---|---|
-| Componente | Contractele configurației, capturării traficului, mapării evenimentelor și ciclului de viață | Intrările controlate nu califică aplicația publicată |
-| Guvernanță | Limitele sursei, structura documentației și integritatea dovezilor | O structură validă nu demonstrează corectitudinea semantică completă |
-| Aplicație | Identitatea din catalog și cele cinci intenții de cumpărare existente | Fiecare selecție reală de motor cere propriile rezultate native |
-| Revizia artefactelor | Concordanța HTML-ului original cu auditul și rezultatele native | Admiterea DOM și lizibilitatea randării sunt verificări separate |
-
 ## Selecția existentă a aplicației
+
+[Alegerea nivelului](ATF_TestingStrategy.md#choose-test-level) · [Selecții native](ATF_TestingStrategy.md#native-selections) · [Matricea operațiilor UI](ATF_TestingStrategy.md#ui-operation-proof)
 
 | Scenariu | Modul dovezilor | Întrebarea de acceptanță |
 |---|---|---|
@@ -65,15 +48,7 @@ flowchart LR
 
 Operațiile de cont din setup sunt distincte de checkpoint-urile cumpărării; furnizorii nu repetă mutații pentru a repara dovezile.
 
-## Potrivește schimbarea cu dovada sa
-
-| Responsabil schimbat | Verificare necesară | Păstrează neschimbat |
-|---|---|---|
-| Runtime executabil, scenariu sau setări publice | Controalele responsabilului și selecțiile existente de motoare afectate | Așteptările independente și cauzele originale ale erorilor |
-| Algoritm RAG sau de guvernanță | Probele relevante de respingere/reparare și verificarea framework-ului | Dovezile originale ale aplicației, când toate hashurile intrărilor executabile corespund |
-| Documentație | Revizia sursei, controalele structurale și auditul real al perechilor | Faptele tehnice, sensul rețetelor și corespondența căilor EN/RO |
-| Publicația comună de guvernanță | Dovezi ale producătorului, JAR încărcat, domeniu admis și descoperire nativă păstrată | Politici locale și dovezi istorice; schimbarea POM-ului nu reacceptă o execuție veche |
-| Publicația Reporting | Dovezile producătorului, controalele consumatorului și revizia randării originale | Perechea publicată exactă și valorile auditului scrise în sursă |
+## Rulează o selecție existentă
 
 Verificarea implicită rulează probe unitare, de componentă, de integrare locală și de guvernanță fără a porni browsere. Selectează explicit componentele cu browser local.
 
