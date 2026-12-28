@@ -87,7 +87,7 @@ Poarta de inventar folosește un singur JavaSourceContext pentru sursele admise.
 | RAG-OWNER-ROOT / REPORT-SOURCE-SCOPE | Responsabilii surselor și SPI există și conțin fișiere reale | Restaurează responsabilul lipsă; păstrează dovezile istorice și nu reduce profilul pentru a trece o captură nouă |
 | CODE-METHOD-SEPARATION | Declarațiile consecutive de metode sau constructori au o linie fizică goală | Păstrează documentația și anotările la declarația lor; liniile din comentarii nu furnizează separarea |
 | CODE-METHOD-SIZE / CODE-CLASS-SIZE | Declarațiile AST au maximum 100 / 320 de linii fizice | Separă responsabilitățile, păstrând oracolul și cauza erorii |
-| CODE-TEST-NESTED-CONDITIONAL | În testele Java, condiția și ramurile unei expresii ternare evită alte ternare | Numește valorile așteptate sau folosește un switch pentru cazuri |
+| [`CODE-TEST-NESTED-CONDITIONAL`](../../atf-governance/src/test/java/com/atf/governance/JavaGovernanceTest.java#L68-L84) | În testele Java, condiția și ramurile unei expresii ternare evită alte ternare | Numește valorile așteptate sau folosește un switch pentru cazuri |
 | RUNNER-JUPITER / RUNNER-OWNER | Importurile și referințele complete respectă același responsabil | Păstrează API-ul Jupiter în adaptor; motoarele și launcher-ele rămân de componentă |
 | DOC-SUMMARY / DOC-COMMENT | Marcajele vizibile și echilibrate furnizează etichetele secțiunilor | Închide comentariile și etichetează fiecare detaliu colapsat |
 | DOC-TABLE-SHAPE | Antetul, separatorul și corpul au coloane corespondente | Repară rândul; păstrează barele escape și din cod inline |

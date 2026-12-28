@@ -1,5 +1,7 @@
 # Strategia de testare ATF
 
+[Ghidul de testare](ATF_TestingGuide.md) conține matricea pe module și selectorii nativi.
+
 ## Perimetru
 
 Același contract Practice Shop este verificat cu Playwright și Selenium.
@@ -15,7 +17,7 @@ Aplicația deține valorile așteptate pentru produs, comandă și factură. Run
 | Integrare | Lansatorul Jupiter real și ciclul raportării prin porturi care înregistrează apelurile. |
 | E2E | Identitatea din catalog și fluxurile de achiziție existente pe Shop-ul configurat. |
 
-Consultă [harta verificărilor](README.md) pentru cazuri și [ghidul de execuție](ATF_TestingGuide.md) pentru selectorii nativi. Aplică aceleași așteptări ambilor furnizori de browser.
+Consultă [harta verificărilor](README.md) pentru cazurile existente. Aplică aceleași așteptări ambilor furnizori de browser.
 
 ## Interpretează și păstrează dovezile
 
