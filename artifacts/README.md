@@ -58,3 +58,9 @@ flowchart LR
 - [Testul de oprire](../atf-playwright/src/test/java/com/atf/playwright/PlaywrightShutdownBrowserComponentIT.java) · [Rezultatul nativ al opririi forțate](https://github.com/crististefanita/atf_j8/blob/90f22038902ff8b748e8780cc47f232ada7ae884/TEST-com.atf.playwright.PlaywrightShutdownBrowserComponentIT.xml)
 
 </details>
+
+<a id="shop-checkpoint-parity"></a>
+
+## Paritatea checkpointurilor Shop
+
+Ambele motoare trec cele șase cazuri Shop cu același contract pentru checkpointuri și API. [Recipise native](shop-checkpoint-parity/manifest.json)

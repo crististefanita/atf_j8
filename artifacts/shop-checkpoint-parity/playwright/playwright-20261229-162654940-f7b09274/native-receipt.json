@@ -1,0 +1,25 @@
+{
+  "engine": "playwright",
+  "executionId": "767ec3b734f243c88216905d1d372f9b",
+  "runId": "playwright-20261229-162654940-f7b09274",
+  "sourceRevision": "97883c929938e83fb28bc76f6383098cb4e8ceec",
+  "originals": {
+    "TEST-com.atf.shop.ui.CatalogUiIT.xml": "ba8324900597570bcff0b8c44acc7a29a901ba4e1287440fb4550c68315c0be7",
+    "TEST-com.atf.shop.ui.ShopAuthenticatedUiIT.xml": "7bfd11a10eb13959c451b60818d131d613622250dfc972b9f5423d3e077d445e",
+    "TEST-com.atf.shop.ui.ShopNewAccountUiIT.xml": "b34d28c4dbf145850f40cdb3f0c9888ffdb69a14d164c0174e882df06f10debe",
+    "TEST-com.atf.shop.ui.ShopPurchaseUiIT.xml": "675d6fed7056aedec34ee4801f984e28f85b02f6586597b2b12b2d2bb96217a1",
+    "TEST-com.atf.shop.ui.ShopSingleFlowUiIT.xml": "9b6763dda1d5b5e3f9627e360ec25f1f0e15a74b69a1d158eafe6ac3f6eaa0f2",
+    "TEST-com.atf.shop.ui.ShopUiOnlyPurchaseUiIT.xml": "2753650132a1458e220ca44e63226c31f6a50c001ecabe4bf9e5a1b74dad99b3",
+    "extent-report.html": "73f7f2af7f70b03f074281540be1c29fff52f5001082034a9618212aed5069fd",
+    "audit.json": "a68251d1aafc9ffee909360073fa00ec92d140998211290b24fc748f39431c90",
+    "lifecycle.json": "b0a9963155d908846762835b53e70114f49c151da65a2308190505ee3fc154ed"
+  },
+  "cases": [
+    "selectedProductKeepsItsIdentityOnTheDetailPage",
+    "existingAccountCanCompletePurchase",
+    "newAccountCanCompletePurchase",
+    "configuredGuestCanCompletePurchase",
+    "configuredGuestCompletesOneUiOnlyFlow",
+    "configuredGuestCanCompletePurchaseWithUiEvidenceOnly"
+  ]
+}
