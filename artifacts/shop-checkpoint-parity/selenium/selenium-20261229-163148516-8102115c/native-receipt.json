@@ -1,0 +1,25 @@
+{
+  "engine": "selenium",
+  "executionId": "f2b6c2c7e65048baa23284b46bab2e08",
+  "runId": "selenium-20261229-163148516-8102115c",
+  "sourceRevision": "97883c929938e83fb28bc76f6383098cb4e8ceec",
+  "originals": {
+    "TEST-com.atf.shop.ui.CatalogUiIT.xml": "d223e56724d1629e464555cdabc7d0856bca2253991644654d70c11833c95a4b",
+    "TEST-com.atf.shop.ui.ShopAuthenticatedUiIT.xml": "17d998c952f1190e599762f57e0450c654b50246bd418dc6d2be73571ebe20ea",
+    "TEST-com.atf.shop.ui.ShopNewAccountUiIT.xml": "706f11b26ae369b577fbb6b8840cb524746541add41990df52e3c98b6a8c03a3",
+    "TEST-com.atf.shop.ui.ShopPurchaseUiIT.xml": "1b793ac21939ad87403451d74b947a89e98b2036200128d104c3d6f2ed2a37a7",
+    "TEST-com.atf.shop.ui.ShopSingleFlowUiIT.xml": "960828fb9a4c31203852b5aa2f110e884638ae7b5afde5516b84adf48c5af76a",
+    "TEST-com.atf.shop.ui.ShopUiOnlyPurchaseUiIT.xml": "cb2e8b5fd69759a2497443007b1d1fdbe10c2a6731b40b04c0a9a77bfaf8fe9a",
+    "extent-report.html": "ce0327a31a24f07596407f2c3c53e27d9fcf7774a6c5fe74a1b2570f5b5899e2",
+    "audit.json": "6b98dff7bf47a85554ac6d3e59dda6223dbd9c2b8897fb43f28403b07518681d",
+    "lifecycle.json": "c993e470f19f42b87e47565a64e1aa7bb1ac63bcccbd735c03e753b63901b034"
+  },
+  "cases": [
+    "selectedProductKeepsItsIdentityOnTheDetailPage",
+    "existingAccountCanCompletePurchase",
+    "newAccountCanCompletePurchase",
+    "configuredGuestCanCompletePurchase",
+    "configuredGuestCompletesOneUiOnlyFlow",
+    "configuredGuestCanCompletePurchaseWithUiEvidenceOnly"
+  ]
+}

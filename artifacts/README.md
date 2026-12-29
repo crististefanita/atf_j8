@@ -58,3 +58,9 @@ flowchart LR
 - [Shutdown component test](../atf-playwright/src/test/java/com/atf/playwright/PlaywrightShutdownBrowserComponentIT.java) · [Native forced-close result](https://github.com/crististefanita/atf_j8/blob/90f22038902ff8b748e8780cc47f232ada7ae884/TEST-com.atf.playwright.PlaywrightShutdownBrowserComponentIT.xml)
 
 </details>
+
+<a id="shop-checkpoint-parity"></a>
+
+## Shop checkpoint parity
+
+Both engines pass the six Shop cases against the same checkpoint and API contract. [Native receipts](shop-checkpoint-parity/manifest.json)
