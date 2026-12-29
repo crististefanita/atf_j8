@@ -14,7 +14,6 @@ import java.util.Map;
 /** A temporary profile owned by one ChromeDriver invocation. */
 final class SeleniumProfile implements AutoCloseable {
     private static final Duration SHARING_LOCK_GRACE = Duration.ofSeconds(15);
-    private static final Duration CHROME_EXIT_GRACE = Duration.ofSeconds(2);
     private static final Duration SHARING_LOCK_INTERVAL = Duration.ofMillis(100);
     private final Path directory;
     private final Duration sharingLockGrace;
@@ -47,20 +46,27 @@ final class SeleniumProfile implements AutoCloseable {
     void rememberChromeTree() { chrome.rememberTree(); }
 
     @Override public void close() {
-        long started = System.nanoTime();
-        boolean collectedSurvivors = false;
+        long recoveryStarted = 0;
         while (true) {
             try {
                 removeOwnedFiles();
                 return;
             } catch (FileSystemException sharing) {
-                long elapsed = System.nanoTime() - started;
-                if (elapsed >= sharingLockGrace.toNanos()) {
+                if (sharingLockGrace.isZero()) {
                     throw new UncheckedIOException("Cannot remove the Selenium profile", sharing);
                 }
-                if (!collectedSurvivors && elapsed >= CHROME_EXIT_GRACE.toNanos()) {
-                    chrome.terminateSurvivors();
-                    collectedSurvivors = true;
+                if (recoveryStarted == 0) {
+                    try {
+                        chrome.terminateSurvivors(directory);
+                    } catch (IOException | InterruptedException recovery) {
+                        if (recovery instanceof InterruptedException) Thread.currentThread().interrupt();
+                        sharing.addSuppressed(recovery);
+                        throw new UncheckedIOException("Cannot recover the owned Selenium profile", sharing);
+                    }
+                    recoveryStarted = System.nanoTime();
+                }
+                if (System.nanoTime() - recoveryStarted >= sharingLockGrace.toNanos()) {
+                    throw new UncheckedIOException("Cannot remove the Selenium profile", sharing);
                 }
                 try {
                     Thread.sleep(SHARING_LOCK_INTERVAL);

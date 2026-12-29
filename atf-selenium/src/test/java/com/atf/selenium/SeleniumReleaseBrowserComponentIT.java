@@ -3,23 +3,30 @@ package com.atf.selenium;
 import com.atf.core.Engine;
 import com.atf.core.RunConfiguration;
 import com.atf.ui.ReleasePhase;
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
 import java.net.URI;
 import java.nio.file.Path;
 import java.time.Duration;
 import java.util.List;
+import javax.imageio.ImageIO;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 /** Verifies release phases on the local ChromeDriver provider. */
 public final class SeleniumReleaseBrowserComponentIT {
-    @Test void theOwnedSessionAndProfileProduceSeparateReleaseMeasurements() {
+    @Test void theOwnedSessionAndProfileProduceSeparateReleaseMeasurements() throws IOException {
         Path root = RunConfiguration.findRoot();
         var configuration = new RunConfiguration(root, Engine.SELENIUM, true, Duration.ofSeconds(60), 900, 700,
                 URI.create("https://component.invalid"), binary("ui.browser.binary"), binary("ui.driver.binary"),
                 Path.of("target/browser-components"));
         var engine = new SeleniumProvider().open(configuration);
-        try { engine.navigate(URI.create("about:blank")); }
-        finally { engine.close(); }
+        try (engine) {
+            engine.navigate(URI.create("about:blank"));
+            var image = ImageIO.read(new ByteArrayInputStream(engine.screenshot()));
+            Assertions.assertEquals(configuration.width(), image.getWidth());
+            Assertions.assertEquals(configuration.height(), image.getHeight());
+        }
         var phases = engine.releasePhases();
         engine.close();
         Assertions.assertEquals(List.of("webdriver-quit", "profile-cleanup"), phases.stream().map(ReleasePhase::phase).toList());

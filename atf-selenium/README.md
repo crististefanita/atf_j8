@@ -16,9 +16,9 @@ flowchart LR
 <summary><strong>Legend — ownership and proof</strong></summary>
 
 - WebDriver uses the first CSS match. The wait checks visibility and enablement. Filling also requires an editable input.
-- The adapter owns the driver and the temporary browser profile.
+- The adapter owns ChromeDriver and its profile. On Windows, it can recover an interrupted launch by its private profile.
 - Release measures `webdriver-quit` for the session and service, then `profile-cleanup` for the profile.
-- The UI action timeout is separate from the driver transport.
+- Headless Chrome applies the viewport in one DevTools command. The UI action timeout is separate from driver transport.
 - After the action, the scenario waits for application state and makes the comparison.
 
 </details>

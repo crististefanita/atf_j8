@@ -37,6 +37,7 @@ flowchart LR
 |---|---|---|
 | **Checkout invoice** · The invoice number in the API response matches the number in the UI order confirmation. | [`ShopApiRules.order`](../atf-shop-contracts/src/main/java/com/atf/shop/contracts/ShopApiRules.java#L89-L99) | [Rejects a different invoice number despite HTTP 201](../atf-shop-contracts/src/test/java/com/atf/shop/contracts/ShopApiRulesTest.java#L27-L35) · [Guest purchase · UI+API](src/test/java/com/atf/shop/ui/ShopPurchaseUiIT.java#L14-L17) |
 | **Catalog navigation** · The detail route keeps the selected product ID and the page shows its name. | [`CatalogPage.openFirstProduct`](src/main/java/com/atf/shop/pages/CatalogPage.java#L21-L28) · [`ProductPage.expectProductDetailsFor`](src/main/java/com/atf/shop/pages/ProductPage.java#L22-L27) | [Rejects the same name at a different ID](src/test/java/com/atf/shop/pages/CatalogNavigationTest.java#L18-L60) · [Catalog navigation](src/test/java/com/atf/shop/ui/CatalogUiIT.java#L9-L18) |
+| **Checkout rendering** · A visible element with positive area accompanies the payment and confirmation text. The consolidated flow keeps both checks in one checkpoint. | [Checkout](src/main/java/com/atf/shop/flow/CheckoutStage.java#L119-L147) · [ShopEvidence](src/main/java/com/atf/shop/validation/ShopEvidence.java#L27-L35) | [ShopSingleFlowUiIT](src/test/java/com/atf/shop/ui/ShopSingleFlowUiIT.java) |
 
 <a id="shop-execution-receipt"></a>
 
