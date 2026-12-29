@@ -7,6 +7,7 @@ import com.atf.ui.UiEngine;
 import com.atf.ui.UiEngineProvider;
 import java.time.Duration;
 import java.util.List;
+import java.util.Map;
 import java.util.logging.Level;
 import org.openqa.selenium.Dimension;
 import org.openqa.selenium.Platform;
@@ -60,7 +61,7 @@ public final class SeleniumProvider implements UiEngineProvider {
         logging.enable(LogType.PERFORMANCE, Level.ALL);
         options.setCapability(LOGGING_CAPABILITY, logging);
         if (configuration.headless()) options.addArguments("--headless=new");
-        options.addArguments("--lang=en-US", "--force-device-scale-factor=1",
+        options.addArguments("--lang=en-US", "--force-device-scale-factor=1", "--remote-debugging-pipe",
                 "--window-size=" + configuration.width() + ',' + configuration.height());
         if (configuration.browserBinary() != null) options.setBinary(configuration.browserBinary().toString());
         return options;
@@ -69,6 +70,12 @@ public final class SeleniumProvider implements UiEngineProvider {
     private static void configureSession(ChromeDriver driver, RunConfiguration configuration) {
         driver.manage().timeouts().implicitlyWait(Duration.ZERO)
                 .pageLoadTimeout(configuration.timeout()).scriptTimeout(configuration.timeout());
+        if (configuration.headless()) {
+            driver.executeCdpCommand("Emulation.setDeviceMetricsOverride", Map.of(
+                    "width", configuration.width(), "height", configuration.height(),
+                    "deviceScaleFactor", 1, "mobile", false));
+            return;
+        }
         var viewport = (List<?>) driver.executeScript(VIEWPORT_SIZE);
         int innerWidth = ((Number) viewport.get(0)).intValue();
         int innerHeight = ((Number) viewport.get(1)).intValue();

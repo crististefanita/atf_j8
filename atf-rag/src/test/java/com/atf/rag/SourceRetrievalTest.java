@@ -97,6 +97,40 @@ public final class SourceRetrievalTest {
         }
     }
 
+    @Test public void readmeRouteKeepsLinkedCodeLabels() throws Exception {
+        String readme = "atf-shop/README.md";
+        String owner = "atf-shop/src/main/java/ShopApiRules.java";
+        write("atf-shop/pom.xml", "<project/>");
+        write(owner, "class Rules {}\n");
+        for (String label : List.of("ShopApiRules.order", "`ShopApiRules.order`")) {
+            String excerpt = "| Checkout invoice | [" + label + "](src/main/java/ShopApiRules.java#L89-L99) |";
+            write(readme, "# Shop\n\n" + excerpt + "\n");
+            var citations = SourceRetrieval.retrieve(root, "checkout invoice", 3);
+            Assertions.assertEquals(List.of(readme, owner), citations.stream().map(SourceRetrieval.Citation::path).toList(), label);
+            Assertions.assertEquals(excerpt, citations.getFirst().excerpt());
+            Assertions.assertEquals(3, citations.getFirst().firstLine());
+        }
+    }
+
+    @Test public void readmeRouteIgnoresLinksInsideCodeExamples() throws Exception {
+        String readme = "atf-shop/README.md";
+        write("atf-shop/pom.xml", "<project/>");
+        for (String file : List.of("Inline", "Nested", "Fenced")) {
+            write("docs/" + file + ".md", "Unrelated example destination.\n");
+        }
+        write(readme, """
+                Checkout invoice example: `[Plain label](../docs/Inline.md)`.
+                Checkout invoice example: ``[`ShopApiRules.order`](../docs/Nested.md)``.
+
+                ```markdown
+                Checkout invoice example: [Fenced label](../docs/Fenced.md).
+                ```
+                """);
+
+        Assertions.assertEquals(List.of(readme), SourceRetrieval.retrieve(root, "checkout invoice", 5)
+                .stream().map(SourceRetrieval.Citation::path).toList());
+    }
+
     private void write(String relative, String value) throws Exception {
         Path file = root.resolve(relative); Files.createDirectories(file.getParent()); Files.writeString(file, value);
     }

@@ -10,7 +10,12 @@ final class ReadmeProse {
     private static final Pattern BLOCK_START = Pattern.compile("^(?:[|#>]|[-+*]\\s|\\d+[.)]\\s)");
     private static final Pattern FENCE = Pattern.compile("^(`{3,}|~{3,})(.*)$");
 
+    private static final Pattern INLINE_MARKDOWN = Pattern.compile(
+            "(?<![`\\\\])(?<delimiter>`++)[^\\n]*?(?<!`)\\k<delimiter>(?!`)"
+                    + "|(?<![!\\\\])\\[(?<label>[^\\]\\n]+)\\]\\((?<target>[^\\s()]+)\\)");
+
     record Passage(int first, int end) { }
+    record LinkedPassage(String text, List<String> destinations) { }
 
     private ReadmeProse() { }
 
@@ -31,6 +36,25 @@ final class ReadmeProse {
             passages.add(new Passage(first, lines.size()));
         }
         return passages;
+    }
+
+    static LinkedPassage links(String excerpt) {
+        var tokens = INLINE_MARKDOWN.matcher(excerpt);
+        var text = new StringBuilder();
+        var destinations = new ArrayList<String>();
+        int end = 0;
+        while (tokens.find()) {
+            text.append(excerpt, end, tokens.start());
+            String label = tokens.group("label");
+            if (label == null) {
+                text.append(' ');
+            } else {
+                text.append(label);
+                destinations.add(tokens.group("target"));
+            }
+            end = tokens.end();
+        }
+        return new LinkedPassage(text.append(excerpt, end, excerpt.length()).toString(), List.copyOf(destinations));
     }
 
     private static List<String> visibleLines(List<String> lines) {

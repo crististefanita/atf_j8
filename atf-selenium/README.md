@@ -16,9 +16,9 @@ flowchart LR
 <summary><strong>Legendă — responsabilitate și dovezi</strong></summary>
 
 - WebDriver folosește prima potrivire CSS. Așteptarea verifică vizibilitatea și starea activă. Completarea cere și un câmp editabil.
-- Adaptorul deține driverul și profilul temporar al browserului.
+- Adaptorul deține ChromeDriver și profilul său. Pe Windows, poate recupera o pornire întreruptă după profilul privat.
 - La eliberare, `webdriver-quit` măsoară eliberarea sesiunii și a serviciului. `profile-cleanup` măsoară ștergerea profilului.
-- Limita acțiunii UI este separată de transportul driverului.
+- Chrome în mod headless aplică viewportul într-o comandă DevTools. Limita acțiunii UI este separată de transportul driverului.
 - După acțiune, scenariul așteaptă starea aplicației și face comparația.
 
 </details>

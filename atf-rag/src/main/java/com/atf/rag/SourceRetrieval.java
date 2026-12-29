@@ -41,8 +41,6 @@ public final class SourceRetrieval {
     private static final Pattern WORD = Pattern.compile("[\\p{L}\\p{N}]+");
     private static final Pattern IDENTIFIER_BOUNDARY = Pattern.compile(
             "(?<=[\\p{Ll}\\p{N}])(?=\\p{Lu})|(?<=\\p{Lu})(?=\\p{Lu}\\p{Ll})");
-    private static final Pattern INLINE_CODE = Pattern.compile("(`+)[^`\\n]*\\1");
-    private static final Pattern LINK = Pattern.compile("(?<![!\\\\])\\[([^\\]\\n]+)\\]\\(([^\\s()]+)\\)");
     private static final Pattern LOCAL_TARGET = Pattern.compile("([A-Za-z0-9_.-][A-Za-z0-9_./-]*)(?:#[\\p{L}\\p{N}_-]+)?");
     private static final Comparator<Citation> RELEVANCE = Comparator.comparingInt(Citation::matches).reversed()
             .thenComparing(Citation::path).thenComparingInt(Citation::firstLine);
@@ -136,13 +134,13 @@ public final class SourceRetrieval {
         for (Source readme : readmes) {
             for (var passage : ReadmeProse.passages(readme.lines(), PASSAGE_LINES)) {
                 String excerpt = String.join("\n", readme.lines().subList(passage.first(), passage.end()));
-                String visible = INLINE_CODE.matcher(excerpt).replaceAll("");
-                int matches = terms.matches(words(LINK.matcher(visible).replaceAll("$1")));
+                var linked = ReadmeProse.links(excerpt);
+                int matches = terms.matches(words(linked.text()));
                 if (matches < MIN_CONTEXT_MATCHES || matches * 2 < terms.size()) {
                     continue;
                 }
                 var citation = new Citation(readme.path(), readme.digest(), passage.first() + 1, passage.end(), excerpt, matches);
-                var destinations = LINK.matcher(visible).results().map(link -> link.group(2))
+                var destinations = linked.destinations().stream()
                         .map(LOCAL_TARGET::matcher).filter(Matcher::matches)
                         .map(target -> Path.of(readme.path()).resolveSibling(target.group(1)).normalize().toString().replace('\\', '/'))
                         .filter(destination -> !destination.equals(readme.path()) && admitted.contains(destination)).distinct().toList();
