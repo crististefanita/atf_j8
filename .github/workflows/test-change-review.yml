@@ -94,6 +94,10 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: ${{ inputs.qualify_controls != '' }}
+        with:
+          node-version: '24.22.3'
       - name: Prepare the Windows browser component runtime
         if: ${{ inputs.windows_browser && inputs.qualify_controls != '' }}
         shell: pwsh
