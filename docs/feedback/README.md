@@ -21,7 +21,5 @@ Route reusable checks through the [library contract](../governance/ATF_Governanc
 
 ## Active scopes
 
-- [Paired edition promotion](Paired_Promotion.md)
-
 - [F-093 Governance repair](Governance_Repair.md)
 - [F-094 Windows Chrome lifecycle](Windows_Chrome_Lifecycle.md)
