@@ -46,16 +46,17 @@ public final class OwnershipRulesTest {
                 "package com.atf.shop.contracts; class ShopApiRulesTest {}").isEmpty());
         var profile = GovernanceProfiles.legacy();
         String oldType = profile.catalog().typeNames().stream().sorted().findFirst().orElseThrow();
-        Path copied = write("atf-governance/src/main/java/relocated/" + oldType + ".java");
+        Path canonicalRoot = root.toRealPath();
+        Path copied = write("atf-governance/src/main/java/relocated/" + oldType + ".java").toRealPath();
         Files.writeString(copied, "package relocated;\nclass " + oldType + " {}");
-        try (var context = JavaSourceContext.analyze(root, List.of(copied))) {
+        try (var context = JavaSourceContext.analyze(canonicalRoot, List.of(copied))) {
             var findings = LegacyImplementationRules.inspect(context, profile);
             Assertions.assertTrue(findings.stream().anyMatch(finding -> finding.code().equals("GOV-LEGACY-TYPE")
-                    && finding.file().equals(root.relativize(copied)) && finding.line() == 2 && !finding.hint().isBlank()),
+                    && finding.file().equals(canonicalRoot.relativize(copied)) && finding.line() == 2 && !finding.hint().isBlank()),
                     findings::toString);
         }
         Files.writeString(copied, "package relocated;\nclass ProjectSpecificCheck {}");
-        try (var context = JavaSourceContext.analyze(root, List.of(copied))) {
+        try (var context = JavaSourceContext.analyze(canonicalRoot, List.of(copied))) {
             var findings = LegacyImplementationRules.inspect(context, profile);
             Assertions.assertTrue(findings.isEmpty(), findings::toString);
         }
