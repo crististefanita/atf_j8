@@ -21,7 +21,5 @@ Trimite verificările reutilizabile prin [contractul bibliotecii](../governance/
 
 ## Domenii active
 
-- [Promovarea perechii](Paired_Promotion.md)
-
 - [F-093 Remedierea guvernanței](Governance_Repair.md)
 - [F-094 Ciclul de viață Chrome pe Windows](Windows_Chrome_Lifecycle.md)
