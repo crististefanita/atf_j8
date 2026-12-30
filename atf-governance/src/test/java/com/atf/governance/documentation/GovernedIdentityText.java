@@ -30,7 +30,8 @@ public final class GovernedIdentityText {
             "20f21eb14341770044df282fd2fdda52883f7bad491a7ece1dd66cfabc5e65e6",
             "3498962a84b535bed81a7202bbf2970dacf8e7fcfab6a9a1cf2803f55a7b7739",
             "f0baa88a16e25a60d038477c7c4aa4fe470121c6946f3ac779b21aaffb63f649",
-            "2efffa1d0b1bd8a3945d6c13b11e10676a9d57d989155cd32428b735a27d6b5b");
+            "2efffa1d0b1bd8a3945d6c13b11e10676a9d57d989155cd32428b735a27d6b5b",
+            "844e28e083a6f826a4ca0dba4165549532d6e769d721e82529c3b34d825208bf");
     private final Pattern workflowProducerReferences;
 
     public GovernedIdentityText(Path root) throws IOException {
@@ -46,7 +47,10 @@ public final class GovernedIdentityText {
     public String forInspection(String relative, String text) throws NoSuchAlgorithmException {
         if (relative.startsWith(".github/workflows/") && (relative.endsWith(".yml") || relative.endsWith(".yaml")))
             return workflowProducerReferences.matcher(text).replaceAll("$1$2");
-        if (!relative.equals(TEST_CHANGE_REGISTER)) return text;
+        return relative.equals(TEST_CHANGE_REGISTER) ? withoutHistoricalControls(text) : text;
+    }
+
+    public static String withoutHistoricalControls(String text) throws NoSuchAlgorithmException {
         var digest = MessageDigest.getInstance("SHA-256");
         return CONTROL_BLOCK.matcher(text.replace("\r\n", "\n")).replaceAll(block -> {
             String content = block.group();

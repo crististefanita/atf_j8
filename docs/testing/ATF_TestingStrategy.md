@@ -96,7 +96,8 @@ Consultă [selecțiile native](#native-selections) pentru a alege dovada necesar
 <summary><strong>Rețetă de execuție — componente locale cu browser, selectate explicit</strong></summary>
 
 - **Playwright.** Setează `PLAYWRIGHT_BROWSERS_PATH` la cache-ul pregătit pentru SDK-ul selectat.
-- **Selenium.** Setează `ATF_CHROME_BINARY` și `ATF_CHROMEDRIVER_BINARY` la executabilele pregătite și compatibile. Rețeta le transmite prin proprietățile publice ale binarelor.
+- **Selenium.** Setează `ATF_CHROME_BINARY` și `ATF_CHROMEDRIVER_BINARY` la perechea compatibilă [Chrome for Testing](https://developer.chrome.com/docs/chromedriver/downloads/version-selection).
+- Alege o versiune majoră Chrome acoperită de pachetele CDP Selenium din reactor. Rețeta transmite executabilele prin proprietățile publice ale binarelor.
 
 Rulează motoarele separat din rădăcina reactorului pentru ca proprietatea binarului Selenium să nu înlocuiască alegerea cache-ului Playwright.
 

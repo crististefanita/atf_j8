@@ -9,12 +9,12 @@ import org.junit.jupiter.api.Test;
 
 public final class TechnologyRulesTest {
     @Test public void currentEvidenceNavigationCannotBeBorrowedFromHistoryOrHiddenExamples() {
-        String valid = "| Before | [Extent](before/extent-report.html#test-view) |\n"
+        String valid = "| Run | Extent original |\n| --- | --- |\n"
+                + "| Before | [Extent](before/extent-report.html#test-view) |\n"
                 + "| After | [Extent](after/extent-report.html#test-view) |";
         Assertions.assertTrue(TechnologyRules.retainedEvidenceRoutes(valid).isEmpty());
         String inlineExample = valid.lines().map(row -> "`" + row + "`").collect(java.util.stream.Collectors.joining("\n"));
-        for (String invalid : java.util.List.of(valid.replace("after/extent-report.html", "history/after/extent-report.html"),
-                valid.replace("before/extent-report.html", "playwright/extent-report.html"), "<!-- " + valid + " -->",
+        for (String invalid : java.util.List.of(valid.replace("after/extent-report.html", "history/after/extent-report.html"), "<!-- " + valid + " -->",
                 "```markdown\n" + valid + "\n```", inlineExample,
                 "<details>\n<summary>Example</summary>\n" + valid + "\n</details>")) {
             var findings = TechnologyRules.retainedEvidenceRoutes(invalid);

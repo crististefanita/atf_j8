@@ -86,8 +86,7 @@ Folosește inspectorul separat `atf-debug-ui` prin loopback doar în citire și 
 
 Inspectorul rămâne în afara dependențelor runtime ATF.
 
-[Contractul de afișare de referință](https://github.com/crististefanita/atf_j1/blob/bddf953c0fd35cd3d48fc6e07f938c9c353b293f/docs/reporting/ATF_Reporting_Display_Contract.md)
-cere dovezi semantice înaintea verificării DOM, stilului calculat și interacțiunii.
+[Ghidul local pentru rezultatele de raportare](testing/Results.md) explică verificarea dovezilor semantice înainte de DOM, stilul calculat și interacțiune.
 Prezența markerilor HTML nu stabilește singură lizibilitatea.
 
 Revizia la 1100 px deschide toate secvențele Actions și compară inventarul cu auditul sursă. Verifică lățimea reală, toate cele șase coloane și celulele tăiate.

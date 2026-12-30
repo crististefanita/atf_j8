@@ -108,6 +108,18 @@ flowchart LR
 - **Selecție.** [Revizia lotului](../../atf-governance/src/main/java/com/atf/governance/review/BundleReview.java) admite selecția completă a motorului. Ambele motoare susțin aceleași afirmații despre aplicație.
 - **Reluare.** [Reguli LangGraph pentru reluarea arhivei și a execuției cerute](../RAG.md#langgraph-review).
 
+<a id="shop-f078-original-reports"></a>
+
+### Rapoartele originale Shop pentru F-078
+
+[Rapoartele Selenium și Playwright arhivate pentru F-078](../../artifacts/README.md#shop-original-run) duc la manifestul fixat pentru ambele motoare și la rezultatele lor native originale.
+
+<a id="shop-checkpoint-api-parity"></a>
+
+### Paritatea checkpoint și API în Shop
+
+Cohorta Selenium și Playwright arhivată acoperă toate cele șase cazuri Shop conform aceluiași contract pentru checkpointuri și API. [Catalogul de paritate](../../artifacts/README.md#shop-checkpoint-parity) indică revizia sursei și trimite la dovezile native originale.
+
 <a id="keep-claims-current"></a>
 
 ## Menține afirmațiile actuale

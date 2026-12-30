@@ -63,4 +63,4 @@ flowchart LR
 
 ## Paritatea checkpointurilor Shop
 
-Ambele motoare trec cele șase cazuri Shop cu același contract pentru checkpointuri și API. [Recipise native](shop-checkpoint-parity/manifest.json)
+În cohorta arhivată la revizia `97883c929`, ambele motoare au trecut toate cele șase cazuri Shop conform aceluiași contract pentru checkpointuri și API. [Recipise native](shop-checkpoint-parity/manifest.json)

@@ -79,7 +79,8 @@ Vezi [Testare](../docs/testing/README.md) pentru selecția browser-ului, iniția
 | Citirea DOM întreruptă de navigare | Întoarce o observație absentă. Reia citirea în bugetul existent al apelantului. |
 | Browser închis sau altă eroare de evaluare | Păstrează cauza. [Controale de navigare](src/test/java/com/atf/playwright/NavigationTrafficTest.java) |
 
-- JUnit consemnează `context-close`, `browser-close` și `playwright-stop`. `DEBUG=pw:browser` urmărește oprirea, ieșirea procesului și curățarea directoarelor temporare.
+- JUnit consemnează `context-close`, `browser-close` și `playwright-stop` pentru resursele deținute. Un motor inițializat parțial își eliberează resursele disponibile o singură dată și măsoară fazele pe care le-a încercat.
+- Folosește `DEBUG=pw:browser` pentru cererea de oprire, ieșirea procesului și curățarea directoarelor temporare în faza browserului.
 - [Proba de închidere](src/test/java/com/atf/playwright/PlaywrightShutdownBrowserComponentIT.java) blochează oprirea normală și verifică ieșirea forțată și curățarea profilului. [Dovezi originale](../artifacts/README.md#browser-release-component)
 
 <a id="browser-preparation"></a>

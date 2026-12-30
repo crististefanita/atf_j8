@@ -67,6 +67,7 @@ public final class DocumentationRules {
         for (var link : links) findings.add(new BoundaryRules.Finding(
                 link.code().equals("DOC-README-ANCHOR") ? "DOC-ANCHOR" : "DOC-LINK", relative,
                 "line " + link.line() + ": " + link.finding(), link.fix()));
+        append(findings, relative, JavaDocumentationLinks.inspect(root, relative, document));
         append(findings, relative, DiagramSupportRules.inspect(document, GovernanceProfiles.FLOW, GovernanceProfiles.SUPPORT));
         append(findings, relative, diagramBudgets(document, relative.equals("README.md") ? 18 : 24));
         if (relative.equals("README.md")) append(findings, relative, openingFlow(document));

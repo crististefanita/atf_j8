@@ -31,6 +31,25 @@ flowchart LR
 
 </details>
 
+<a id="detailed-module--test-level-matrix"></a>
+## Matrice detaliată modul × nivel de testare
+
+✅ marchează un test executabil declarat în [profilul local](../../config/atf-native-test-matrix.json). Marcajul descrie selecția. Rezultatele apar în recipisele native.
+
+| Modul Maven | Unitar | Componentă | Integrare | E2E | Limită principală de verificare |
+|---|---|---|---|---|---|
+| [`atf-core`](../../atf-core/pom.xml) | ✅ | — | — | — | Configurare și valori independente pentru comparații. |
+| [`atf-api`](../../atf-api/pom.xml) | — | ✅ | ✅ | — | Observații HTTP tipizate și un termen verificat cu un server local real. |
+| [`atf-ui`](../../atf-ui/pom.xml) | — | ✅ | — | — | Observații, condiții și comparații UI independente. |
+| [`atf-playwright`](../../atf-playwright/pom.xml) | — | ✅ | ✅ | — | Trafic controlat și un browser real pe controale locale. |
+| [`atf-selenium`](../../atf-selenium/pom.xml) | — | ✅ | ✅ | — | Trafic controlat și un browser real pe controale locale. |
+| [`atf-reporting`](../../atf-reporting/pom.xml) | — | ✅ | ✅ | — | Verdicte independente și izolarea scenariilor într-un raport Extent publicat. |
+| [`atf-junit`](../../atf-junit/pom.xml) | — | — | ✅ | — | Selecție JUnit, ciclu de viață, randare și responsabilitatea resurselor. |
+| [`atf-shop-contracts`](../../atf-shop-contracts/pom.xml) | ✅ | ✅ | — | — | Comenzi independente, autentificare și așteptări API. |
+| [`atf-shop`](../../atf-shop/pom.xml) | — | ✅ | — | ✅ | Fluxuri de cont cu intrări controlate și parcursuri explicite pe Shop. |
+| [`atf-rag`](../../atf-rag/pom.xml) | — | ✅ | — | — | Regăsirea contextului, identitatea sursei și filtrare. |
+| [`atf-governance`](../../atf-governance/pom.xml) | — | ✅ | — | — | Controale negative și remediere pentru runner, responsabilități și dependențe. |
+
 ## Selecția existentă a aplicației
 
 [Alegerea nivelului](ATF_TestingStrategy.md#choose-test-level) · [Selecții native](ATF_TestingStrategy.md#native-selections) · [Matricea operațiilor UI](ATF_TestingStrategy.md#ui-operation-proof)

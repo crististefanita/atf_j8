@@ -11,7 +11,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 
-/** A temporary profile owned by one ChromeDriver invocation. */
+/** A private workspace owned by one ChromeDriver invocation. */
 final class SeleniumProfile implements AutoCloseable {
     private static final Duration SHARING_LOCK_GRACE = Duration.ofSeconds(15);
     private static final Duration SHARING_LOCK_INTERVAL = Duration.ofMillis(100);
@@ -28,17 +28,22 @@ final class SeleniumProfile implements AutoCloseable {
         try {
             var directory = Files.createTempDirectory("atf-selenium-").toAbsolutePath().normalize();
             return new SeleniumProfile(directory, windows ? SHARING_LOCK_GRACE : Duration.ZERO);
+        } catch (IOException failure) {
+            throw new UncheckedIOException("Cannot allocate the Selenium profile", failure);
         }
-        catch (IOException failure) { throw new UncheckedIOException("Cannot allocate the Selenium profile", failure); }
     }
 
     Path directory() { return directory; }
 
+    Map<String, String> driverEnvironment() {
+        String temp = directory.toString();
+        return Map.of("TEMP", temp, "TMP", temp);
+    }
+
     void requireOwned(Object chromeCapability, Object processId) {
-        if (!(chromeCapability instanceof Map<?, ?> browser)
-                || !(browser.get("userDataDir") instanceof String userData)
-                || !directory.equals(Path.of(userData).toAbsolutePath().normalize())) {
-            throw new IllegalStateException("ChromeDriver did not use the owned profile");
+        if (!(chromeCapability instanceof Map<?, ?> browser) || !(browser.get("userDataDir") instanceof String userData)
+                || !directory.equals(Path.of(userData).toAbsolutePath().normalize().getParent())) {
+            throw new IllegalStateException("ChromeDriver did not create its profile in the owned workspace");
         }
         chrome.attach(processId);
     }

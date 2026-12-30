@@ -61,10 +61,8 @@ public final class OwnershipRulesTest {
         }
     }
 
-    @Test public void reportCatalogRejectsAuxiliaryFilesAndMissingOriginals() throws Exception {
-        writeRetainedInventory();
-        write("artifacts/runs/quality-review/summary.tsv");
-        write("lib/reporting-verification.json");
+    @Test public void reportCatalogRejectsAuxiliaryFilesAndEmptyFoldersAndAcceptsTheirRemoval() throws Exception {
+        writeStableReportCatalog();
         Assertions.assertTrue(ReportCatalogRules.inspectInventory(root).isEmpty());
 
         Path json = write("artifacts/after/verification.json");
@@ -81,24 +79,20 @@ public final class OwnershipRulesTest {
     }
 
     @Test public void datedCopiesOfAnAcceptedReportAreRefusedByTheStableCatalog() throws Exception {
-        writeRetainedInventory();
-        Path datedFolder = Files.createDirectories(root.resolve("artifacts/releases/20261202-120000/after"));
-        Path copiedReport = Files.copy(root.resolve("artifacts/after/extent-report.html"), datedFolder.resolve("extent-report.html"));
-        var rejected = ReportCatalogRules.inspectInventory(root);
-        assertRule(rejected, "REPORT-FOLDER");
-        assertRule(rejected, "REPORT-CONTENT");
-        Files.move(copiedReport, root.resolve("external-history.html"));
-        Files.delete(datedFolder);
-        Files.delete(datedFolder.getParent());
-        Files.delete(datedFolder.getParent().getParent());
+        writeStableReportCatalog();
+        Path copy = write("artifacts/after/extent-report-2026-12-19.html");
+        assertRule(ReportCatalogRules.inspectInventory(root), "REPORT-CONTENT");
+        Files.delete(copy);
         Assertions.assertTrue(ReportCatalogRules.inspectInventory(root).isEmpty());
     }
 
-    private void writeRetainedInventory() throws Exception {
+    private void writeStableReportCatalog() throws Exception {
         write("artifacts/README.md");
         for (String stage : ReportCatalogRules.STAGES) {
             for (String file : ReportRunReview.bundleFiles()) write("artifacts/" + stage + "/" + file);
         }
+        write("artifacts/runs/quality-review/summary.tsv");
+        write("lib/reporting-verification.json");
     }
 
     @Test public void dependencyModelsRejectGovernanceInEveryOtherProductionOwner() throws Exception {

@@ -19,7 +19,7 @@ flowchart LR
 <summary><strong>Legendă — cine decide și ce dovedește</strong></summary>
 
 - **Producătorul** califică regula comună și publică perechea cu probele ei native.
-- **Consumatorul** declară inventarul, căile protejate, pragurile și scenariile selectate.
+- **Consumatorul** declară inventarul, căile protejate, pragurile și scenariile selectate. Proiectul deține fișierele aprobate, cohorta Extent și dovezile fiecărui scenariu Shop.
 - **Dovada nativă** verifică perechea încărcată, apoi exercită regula cu un caz admis și un refuz sau o remediere.
 
 </details>

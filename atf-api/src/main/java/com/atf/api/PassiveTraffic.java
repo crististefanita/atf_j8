@@ -47,8 +47,12 @@ public final class PassiveTraffic {
                 ? "{\"capture\":\"unavailable\",\"reason\":\"original-request-not-readable\"}"
                 : request.path("postData").asText();
         var observed = journal.request(request.path("method").asText(), request.path("url").asText(), body);
-        if (observed != null) pending.put(id, new Capture(observed, params.path("timestamp").asDouble()));
-        if (pending.size() > MAX_PENDING) throw new IllegalStateException("Pending traffic capture exceeds its budget");
+        if (observed == null) return;
+        if (pending.size() >= MAX_PENDING) {
+            journal.failed(observed, "pending-capture-overflow");
+            throw new IllegalStateException("Pending traffic capture exceeds its budget");
+        }
+        pending.put(id, new Capture(observed, params.path("timestamp").asDouble()));
     }
 
     private void recordResponse(String id, JsonNode response) {

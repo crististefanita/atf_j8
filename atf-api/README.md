@@ -14,6 +14,8 @@ Ambii furnizori completează același schimb neutru. Un răspuns întârziat al 
 
 Doar jurnalul emitent poate finaliza tokenul unei cereri. Finalizarea are loc o singură dată, inclusiv după eliminarea schimbului sau a diagnosticului din istoricul limitat.
 
+Când sunt 256 de cereri în așteptare, următoarea cerere eligibilă înregistrează `pending-capture-overflow` și este respinsă înainte de adăugare. Cererile în curs se pot finaliza și pot elibera locuri.
+
 Bugetul HTTPS începe înainte de expediere și acoperă întregul corp al răspunsului. La expirare, clientul solicită anularea transportului, iar rezultatul POST-ului poate rămâne incert.
 
 Clientul nu urmează redirecționările și nu repetă operația. POST-ul de pregătire rămâne separat de dovezile din browser.

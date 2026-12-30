@@ -1,8 +1,7 @@
 # Contractul scenariilor Practice Shop
 
-Cinci scenarii de cumpărare sunt transferate din [sursa de referință fixată](https://github.com/crististefanita/atf_j1/tree/472f077ff69ee2ae1fe8d457a24f8d1fce9b2441/atf-test-practice-shop). Este un transfer semantic în teste JUnit neutre, nu copierea runner-ului sau serviciilor sale.
-
-Verificarea originală de catalog rămâne a șasea metodă.
+Cinci scenarii de cumpărare rulează prin contractul neutru JUnit local. Catalogul este a șasea metodă.
+[Fișa migrării](../atf-governance/contracts/shop/reference-alignment.json) păstrează identitatea sursei.
 
 | Scenariu de referință | Test local | Politica dovezilor |
 |---|---|---|

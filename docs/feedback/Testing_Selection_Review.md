@@ -2,6 +2,14 @@
 
 [Matricea operațiilor UI](../testing/ATF_TestingStrategy.md#ui-operation-proof) include verificarea dovezilor. Un link de componentă lipsă indică rândul și remedierea. [Control verificat](../governance/ATF_Test_Changes_Baseline.md#ui-operation-proof-review).
 
+## Regăsirea surselor
+
+F-077 urmărește linkurile obișnuite din README în inventarul admis. [Controalele componentei RAG](../../atf-rag/src/test/java/com/atf/rag/SourceRetrievalTest.java) verifică identitatea sursei și ambele cazuri UTF-8 invalid. [Testele rutelor bilingve](../../atf-rag/src/test/java/com/atf/rag/BilingualReadmeRoutesTest.java) verifică reformulările despre factură.
+
+[Controlul CLI nativ](../../atf-governance/src/test/java/com/atf/governance/review/ReviewCliTest.java) verifică citările originale și diagnosticele în JVM-uri distincte.
+
+[Control verificat](../governance/ATF_Test_Changes_Baseline.md#source-retrieval-review).
+
 ## Responsabilii execuției și admiterea ciclului de viață
 
 F-095 leagă intrările execuției de responsabilii declarați ai aplicației. [Ghidul rezultatelor](../testing/Results.md#read-one-engine-report) indică schema de ciclu de viață admisă de poarta nativă.

@@ -40,4 +40,26 @@ flowchart LR
 | Politica scenariilor și admiterea dovezilor | [Guvernanță](../atf-governance/README.md) | Constatări cu indicații de remediere |
 | CLI-ul de revizie și deciziile de publicare | [Proces de revizie](../docs/RAG.md) | Intrări explicite pentru dovezi; decizia operatorului |
 
+## Citește contextul sursei
+
+Proza și linkurile unui README arată unde se află contractul, implementarea, testul și dovada. Regăsirea citează un pasaj relevant și destinațiile lui din inventarul admis.
+
+Fragmentele legate pot avea zero potriviri directe. [README-ul Shop](../atf-shop/README.md#find-a-check) arată cum susțin linkurile o revizie.
+
+Un link la `#L2-L4` citează intervalul inclusiv. În Markdown, o ancoră proprie sau un titlu neambiguu deschide un fragment limitat din acea secțiune.
+
+Un fragment nerezolvat păstrează fișierul disponibil pentru căutarea lexicală. Exemplele de cod indentate rămân căutabile ca text.
+
+[Vocabularul local](src/main/resources/com/atf/rag/romanian-terms.properties) mapează termeni românești la engleză. Formele echivalente contează o dată. Conectorii uzuali sunt omiși. Citările păstrează sursa originală.
+
+Într-o consolă veche, trimite întrebarea UTF-8 la intrarea standard prin `GovernanceReview retrieve <root> --stdin`.
+
+După ruta README, regăsirea oferă pasajul cel mai potrivit din fiecare sursă rămasă înainte de alte fragmente din același fișier.
+
+UTF-8 invalid într-un fișier descoperit produce un diagnostic cu calea și păstrează celelalte citări. O sursă declarată trebuie să fie lizibilă în UTF-8.
+
+[Controalele de regăsire](src/test/java/com/atf/rag/SourceRetrievalTest.java) verifică sursele descoperite și declarate. [Testele rutelor bilingve](src/test/java/com/atf/rag/BilingualReadmeRoutesTest.java) verifică linkurile din README-ul proprietarului.
+
+[Controlul CLI nativ](../atf-governance/src/test/java/com/atf/governance/review/ReviewCliTest.java) verifică citările și diagnosticele în JVM-uri cu ieșire UTF-8 și codări vechi.
+
 Doar testele de componentă pentru regăsire rămân aici în src/test. Testele politicilor, retenției, admiterii randării și evaluării calității aparțin modulului atf-governance.
