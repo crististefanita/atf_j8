@@ -52,7 +52,7 @@ flowchart LR
 
 - Find the original Shop report in the [Results catalog](../docs/testing/Results.md#match-original-shop-run). The [receipt verifier](src/main/java/com/atf/governance/review/receipts/ReportRunReview.java#L59-L65) binds the observed Reporting JAR and native report to the requested execution.
 - The caller supplies the expected ID with `verify-captured <root> <bundle> --execution <id>`. The [review CLI](src/main/java/com/atf/governance/review/GovernanceReview.java) forwards it to the verifier.
-- [`shopCaptureAdmitsOnlyItsObservedOriginAndItsRequestedExecution`](src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java#L43-L57) admits each original with its own ID and refuses the other receipt, even with the same Reporting JAR.
+- [`shopCaptureAdmitsOnlyItsObservedOriginAndItsRequestedExecution`](src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java#L43-L57) admits each original under its own execution ID and refuses a receipt from another Shop execution, even when both executions use the same Reporting JAR as their origin.
 
 ## Shared library and local policy
 
