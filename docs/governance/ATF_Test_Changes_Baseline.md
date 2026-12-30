@@ -1697,7 +1697,7 @@ testChanges:
 <details>
 <summary><strong>Original qualification runs</strong></summary>
 
-[EN](https://github.com/crististefanita/atf_j8/actions/runs/52833542964/attempts/1) · [RO](https://github.com/crististefanita/atf_j8/actions/runs/52833551062/attempts/1)
+[Original English proof](https://github.com/crististefanita/atf_j8/actions/runs/52833542964/attempts/1) · [Original Romanian proof](https://github.com/crististefanita/atf_j8/actions/runs/52833551062/attempts/1)
 
 ```yaml
 testChanges:
