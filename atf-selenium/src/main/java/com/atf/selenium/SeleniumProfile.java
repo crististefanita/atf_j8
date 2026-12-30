@@ -35,11 +35,6 @@ final class SeleniumProfile implements AutoCloseable {
 
     Path directory() { return directory; }
 
-    Map<String, String> driverEnvironment() {
-        String temp = directory.toString();
-        return Map.of("TEMP", temp, "TMP", temp);
-    }
-
     void requireOwned(Object chromeCapability, Object processId) {
         if (!(chromeCapability instanceof Map<?, ?> browser) || !(browser.get("userDataDir") instanceof String userData)) {
             throw new IllegalStateException("ChromeDriver did not report its profile directory");
