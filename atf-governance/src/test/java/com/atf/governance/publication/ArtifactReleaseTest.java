@@ -12,8 +12,8 @@ import org.junit.jupiter.api.Test;
 public final class ArtifactReleaseTest {
     @Test public void retainsTwoIndependentRunsWithTheSameShopContract() throws Exception {
         var root = RunConfiguration.findRoot();
-        var findings = ReportCatalogRules.inspect(root);
-        Assertions.assertTrue(findings.isEmpty(), findings.toString());
+        var artifacts = root.resolve(ReportCatalogRules.DIRECTORY);
+        ReportCatalogRules.compare(root, artifacts.resolve("before"), artifacts.resolve("after"));
         Assertions.assertEquals(6, ReviewContract.load(root).scenarios().size(),
                 "Preserve the existing Shop qualification contract when rotating the report evidence.");
     }
