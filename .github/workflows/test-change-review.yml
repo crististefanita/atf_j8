@@ -119,7 +119,11 @@ jobs:
           if (!(Test-Path -LiteralPath $chrome) -or !(Test-Path -LiteralPath $driver)) {
             throw 'The pinned browser and driver pair is incomplete.'
           }
-          ('JAVA_TOOL_OPTIONS=-Dui.browser.binary="{0}" -Dui.driver.binary="{1}"' -f $chrome, $driver) >> $env:GITHUB_ENV
+          $javaTemp = Join-Path $env:RUNNER_TEMP 'atf-java'
+          New-Item -ItemType Directory -Path $javaTemp | Out-Null
+          "TEMP=$javaTemp" >> $env:GITHUB_ENV
+          "TMP=$javaTemp" >> $env:GITHUB_ENV
+          ('JAVA_TOOL_OPTIONS=-Djava.io.tmpdir="{0}" -Dui.browser.binary="{1}" -Dui.driver.binary="{2}"' -f $javaTemp, $chrome, $driver) >> $env:GITHUB_ENV
       - name: Qualify the approved controls
         if: ${{ inputs.qualify_controls != '' }}
         shell: pwsh
