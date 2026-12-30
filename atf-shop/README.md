@@ -45,7 +45,7 @@ flowchart LR
 
 - [Recipisa execuției Shop](../docs/testing/Results.md#match-original-shop-run) pentru rularea cerută.
 - [Rapoartele originale Selenium și Playwright pentru F-078](../docs/testing/Results.md#shop-f078-original-reports) · [Originalele arhivate](../artifacts/README.md#shop-original-run).
-- [Paritatea checkpoint și API în Shop](../docs/testing/Results.md#shop-checkpoint-api-parity) pentru cohorta originală Selenium și Playwright · [Arhiva nativă a cohortei](../artifacts/README.md#shop-checkpoint-parity).
+- [Paritatea checkpoint și API în Shop](../docs/testing/Results.md#shop-checkpoint-api-parity) trimite la rezultatele originale pentru testele Selenium și Playwright din cohorta arhivată, care acoperă același contract · [Arhiva nativă a cohortei](../artifacts/README.md#shop-checkpoint-parity).
 
 ## Responsabilitatea surselor
 
