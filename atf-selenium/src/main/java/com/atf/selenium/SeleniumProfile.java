@@ -41,9 +41,18 @@ final class SeleniumProfile implements AutoCloseable {
     }
 
     void requireOwned(Object chromeCapability, Object processId) {
-        if (!(chromeCapability instanceof Map<?, ?> browser) || !(browser.get("userDataDir") instanceof String userData)
-                || !directory.equals(Path.of(userData).toAbsolutePath().normalize().getParent())) {
-            throw new IllegalStateException("ChromeDriver did not create its profile in the owned workspace");
+        if (!(chromeCapability instanceof Map<?, ?> browser) || !(browser.get("userDataDir") instanceof String userData)) {
+            throw new IllegalStateException("ChromeDriver did not report its profile directory");
+        }
+        var parent = Path.of(userData).toAbsolutePath().normalize().getParent();
+        if (!directory.equals(parent)) {
+            try {
+                if (parent == null || !Files.isSameFile(directory, parent)) {
+                    throw new IllegalStateException("ChromeDriver profile " + userData + " is outside its workspace " + directory);
+                }
+            } catch (IOException failure) {
+                throw new UncheckedIOException("Cannot verify ChromeDriver profile " + userData + " in " + directory, failure);
+            }
         }
         chrome.attach(processId);
     }
