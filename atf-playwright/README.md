@@ -79,7 +79,8 @@ Use [Testing](../docs/testing/README.md) for browser opt-in, initialization and 
 | DOM read interrupted by navigation | Return one absent observation. Retry only the observation within the caller's existing budget. |
 | Browser closure or unrelated evaluation failure | Preserve the failure. [Navigation controls](src/test/java/com/atf/playwright/NavigationTrafficTest.java) |
 
-- JUnit records `context-close`, `browser-close` and `playwright-stop`. `DEBUG=pw:browser` traces shutdown, process exit and temporary-directory cleanup.
+- JUnit records `context-close`, `browser-close` and `playwright-stop` for the resources the engine owns. A partial engine releases its available resources once and times only the phases it attempts.
+- Use `DEBUG=pw:browser` to follow the close request, process exit and temporary-directory cleanup within the browser phase.
 - The [shutdown component](src/test/java/com/atf/playwright/PlaywrightShutdownBrowserComponentIT.java) holds graceful close open and checks forced exit and profile cleanup. [Original evidence](../artifacts/README.md#browser-release-component)
 
 <a id="browser-preparation"></a>

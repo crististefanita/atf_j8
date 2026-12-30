@@ -159,18 +159,21 @@ public final class SharedGovernanceAdoptionTest {
             expected = Set.copyOf(new String(source.readAllBytes(), StandardCharsets.UTF_8).lines().toList());
         }
         Assertions.assertEquals(78, expected.size(), "GOV-NATIVE-BASELINE: Repair hint: retain the original independent identities.");
-        // Preserve the published baseline and make the reviewed catalog-boundary renames explicit.
-        String retainedPair = "com.atf.governance.ArtifactReleaseTest#retainsTwoIndependentRunsWithTheSameShopContract";
-        String oldComparisons = "com.atf.governance.ProjectGovernanceTest#retainedExtentArtifactIsCheckedAsEvidenceNotAsSourceText";
-        String currentComparisons = "com.atf.governance.ProjectGovernanceTest#retainedExtentReportsExposeTheOwnedShopComparisons";
+        // Preserve both baselines through the move from cohort copies to original before/after evidence.
+        var retainedEvidenceRenames = Map.of(
+                "com.atf.governance.ArtifactReleaseTest#thePublishedCatalogKeepsSelectedExtentOriginalsAndTheQualifiedShopCohort",
+                "com.atf.governance.ArtifactReleaseTest#retainsTwoIndependentRunsWithTheSameShopContract",
+                "com.atf.governance.ProjectGovernanceTest#retainedExtentArtifactIsCheckedAsEvidenceNotAsSourceText",
+                "com.atf.governance.ProjectGovernanceTest#retainedExtentReportsExposeTheOwnedShopComparisons");
         var renames = Map.of(
                 "com.atf.governance.ArtifactReleaseTest#onlyTheLatestTwoIdentifiedEvidenceReleasesRemain",
-                retainedPair,
+                "com.atf.governance.ArtifactReleaseTest#thePublishedCatalogKeepsSelectedExtentOriginalsAndTheQualifiedShopCohort",
                 "com.atf.governance.ArtifactReleaseTest#renderingAndPairedDocumentationReviewsBindTheActualFiles",
-                "com.atf.governance.ArtifactReleaseTest#retainedHtmlKeepsNamedPassedScenariosAndReadableAuthoredComparisons",
-                oldComparisons, currentComparisons);
+                "com.atf.governance.ArtifactReleaseTest#retainedHtmlKeepsNamedPassedScenariosAndReadableAuthoredComparisons");
         Assertions.assertTrue(expected.containsAll(renames.keySet()), "GOV-NATIVE-MIGRATION: retain an explicit original identity for each reviewed rename.");
-        expected = expected.stream().map(identity -> renames.getOrDefault(identity, identity)).collect(java.util.stream.Collectors.toUnmodifiableSet());
+        expected = expected.stream().map(identity -> renames.getOrDefault(identity, identity))
+                .map(identity -> retainedEvidenceRenames.getOrDefault(identity, identity))
+                .collect(java.util.stream.Collectors.toUnmodifiableSet());
         Path classes = Path.of(getClass().getProtectionDomain().getCodeSource().getLocation().toURI());
         var request = LauncherDiscoveryRequestBuilder.request().selectors(DiscoverySelectors.selectClasspathRoots(Set.of(classes)))
                 .filters(org.junit.platform.launcher.EngineFilter.includeEngines("junit-jupiter")).build();
@@ -200,14 +203,12 @@ public final class SharedGovernanceAdoptionTest {
             Assertions.assertEquals(109, actualBaseline.size());
             var catalogRename = Map.of(
                     "com.atf.governance.ArtifactReleaseTest#onlySelectedExtentOriginalsAndNavigationRemainInThePublishedCatalog",
-                    retainedPair,
+                    "com.atf.governance.ArtifactReleaseTest#thePublishedCatalogKeepsSelectedExtentOriginalsAndTheQualifiedShopCohort",
                     "com.atf.governance.OwnershipRulesTest#sameDayCohortsRequireARealUtcTimestampInsteadOfTopicAlphabeticalOrder",
-                    "com.atf.governance.OwnershipRulesTest#datedCopiesOfAnAcceptedReportAreRefusedByTheStableCatalog",
-                    "com.atf.governance.OwnershipRulesTest#reportCatalogRejectsAuxiliaryFilesAndEmptyFoldersAndAcceptsTheirRemoval",
-                    "com.atf.governance.OwnershipRulesTest#reportCatalogRejectsAuxiliaryFilesAndMissingOriginals",
-                    oldComparisons, currentComparisons);
+                    "com.atf.governance.OwnershipRulesTest#datedCopiesOfAnAcceptedReportAreRefusedByTheStableCatalog");
             Assertions.assertTrue(actualBaseline.containsAll(catalogRename.keySet()), "GOV-NATIVE-MIGRATION: retain the original dated-catalog identity.");
             var currentBaseline = actualBaseline.stream().map(identity -> catalogRename.getOrDefault(identity, identity))
+                    .map(identity -> retainedEvidenceRenames.getOrDefault(identity, identity))
                     .collect(java.util.stream.Collectors.toUnmodifiableSet());
             requireConsumerDiscovery(currentBaseline, discovered, transferred);
         }

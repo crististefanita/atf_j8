@@ -16,9 +16,9 @@ flowchart LR
 <summary><strong>Legend — ownership and proof</strong></summary>
 
 - WebDriver uses the first CSS match. The wait checks visibility and enablement. Filling also requires an editable input.
-- The adapter owns ChromeDriver and its profile. On Windows, it can recover an interrupted launch by its private profile.
+- The adapter owns the driver and its temporary profile.
 - Release measures `webdriver-quit` for the session and service, then `profile-cleanup` for the profile.
-- Headless Chrome applies the viewport in one DevTools command. The UI action timeout is separate from driver transport.
+- The UI action timeout is separate from the driver transport.
 - After the action, the scenario waits for application state and makes the comparison.
 
 </details>
@@ -47,6 +47,12 @@ When an element remains hidden or disabled, check the state the scenario is wait
 [Adapter implementation](src/main/java/com/atf/selenium/SeleniumEngine.java).
 
 ## Ownership
+
+On Windows, ChromeDriver allocates its profile inside a private session workspace. The provider enables graceful browser shutdown over a local debugging pipe.
+
+Graceful shutdown requires [ChromeDriver 136 or later](https://developer.chrome.com/docs/chromedriver/downloads).
+
+Headless Chrome on Windows receives the configured desktop viewport directly through CDP.
 
 | Source | Responsibility |
 |---|---|

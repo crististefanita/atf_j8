@@ -65,6 +65,46 @@ public final class DocumentationRulesTest {
         assertFinding(root, isolated + context, "DOC-DIAGRAM-RELATIONS");
     }
 
+    @Test public void javaLinksRequireOrderedBoundsAndTheNamedShopDeclaration() throws Exception {
+        Path root = fixture();
+        String owner = "atf-shop/README.md";
+        Path java = root.resolve("atf-shop/ShopOrder.java");
+        Files.createDirectories(java.getParent());
+        String source = """
+                final class ShopOrder {
+                    @Deprecated
+                    public void order() { }
+                    public void neighbor() { }
+                }
+                """;
+        Files.writeString(java, source);
+        String link = "[`ShopOrder.order`](ShopOrder.java#L3)";
+        Assertions.assertTrue(DocumentationRules.inspect(root, owner, link).isEmpty());
+        Assertions.assertTrue(DocumentationRules.inspect(root, owner, link.replace("#L3", "")).isEmpty());
+        assertJavaLinkFinding(root, "docs/Guide.md", "[Source](../atf-shop/ShopOrder.java#L9999)", "DOC-JAVA-RANGE");
+
+        for (String invalid : List.of("L0", "L4-L3", "L3-L9999")) {
+            assertJavaLinkFinding(root, owner, link.replace("L3)", invalid + ")"), "DOC-JAVA-RANGE");
+        }
+        assertJavaLinkFinding(root, owner, link.replace("L3)", "L2)"), "DOC-JAVA-DECLARATION");
+        assertJavaLinkFinding(root, owner, link.replace("ShopOrder.order", "AnotherClass.order"), "DOC-JAVA-DECLARATION");
+
+        Files.writeString(java, source.replace("    @Deprecated", "    // public void order() { }\n    @Deprecated"));
+        assertJavaLinkFinding(root, owner, link, "DOC-JAVA-DECLARATION");
+        Assertions.assertTrue(DocumentationRules.inspect(root, owner, link.replace("L3)", "L4)")).isEmpty());
+        Assertions.assertTrue(DocumentationRules.inspect(root, owner,
+                "[Source excerpt](ShopOrder.java#L3)").isEmpty(), "A descriptive label supplies an interval, not a method identity.");
+        Assertions.assertTrue(DocumentationRules.inspect(root, owner,
+                "Use ``[`ShopOrder.order`](ShopOrder.java#L9999)`` as a literal example.").isEmpty());
+    }
+
+    private static void assertJavaLinkFinding(Path root, String owner, String text, String rule) {
+        var findings = DocumentationRules.inspect(root, owner, text);
+        Assertions.assertEquals(List.of(rule), findings.stream().map(row -> row.rule()).toList(), findings.toString());
+        Assertions.assertEquals(owner, findings.getFirst().path());
+        Assertions.assertTrue(findings.getFirst().observed().contains("line 1") && !findings.getFirst().hint().isBlank());
+    }
+
     private static void sharedReferencesAndFragmentsRejectMissingOwnersThenAcceptTheirRepair(Path root) throws Exception {
         assertFinding(root, "[Owner][missing]", "DOC-LINK");
         String reference = "![Owned diagram][diagram]\n\n[diagram]: owned.svg\n";

@@ -1,8 +1,7 @@
 # Practice Shop scenario contract
 
-Five purchase scenarios are transferred from the pinned [reference source](https://github.com/crististefanita/atf_j1/tree/472f077ff69ee2ae1fe8d457a24f8d1fce9b2441/atf-test-practice-shop). This is a semantic transfer to neutral JUnit tests, not a byte copy of its runner or services.
-
-The original catalog check remains a sixth method.
+Five purchase scenarios run through the local neutral JUnit contract. The catalog check is the sixth method.
+The [migration record](../atf-governance/contracts/shop/reference-alignment.json) preserves the source identity.
 
 | Reference scenario | Local test | Evidence policy |
 |---|---|---|

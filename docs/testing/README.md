@@ -31,6 +31,25 @@ flowchart LR
 
 </details>
 
+<a id="detailed-module--test-level-matrix"></a>
+## Detailed module × test level matrix
+
+✅ marks an executable witness declared in the [local profile](../../config/atf-native-test-matrix.json). The marker describes the selection. Run results belong in the native receipts.
+
+| Maven module | Unit | Component | Integration | E2E | Main verification boundary |
+|---|---|---|---|---|---|
+| [`atf-core`](../../atf-core/pom.xml) | ✅ | — | — | — | Configuration and independent comparison values. |
+| [`atf-api`](../../atf-api/pom.xml) | — | ✅ | ✅ | — | Typed HTTP observations and a deadline exercised against a real local server. |
+| [`atf-ui`](../../atf-ui/pom.xml) | — | ✅ | — | — | Observation, conditions and independent UI comparisons. |
+| [`atf-playwright`](../../atf-playwright/pom.xml) | — | ✅ | ✅ | — | Controlled traffic and a real browser on local controls. |
+| [`atf-selenium`](../../atf-selenium/pom.xml) | — | ✅ | ✅ | — | Controlled traffic and a real browser on local controls. |
+| [`atf-reporting`](../../atf-reporting/pom.xml) | — | ✅ | ✅ | — | Independent verdicts and isolation across scenarios in a published Extent report. |
+| [`atf-junit`](../../atf-junit/pom.xml) | — | — | ✅ | — | JUnit selection, lifecycle, renderer and resource ownership. |
+| [`atf-shop-contracts`](../../atf-shop-contracts/pom.xml) | ✅ | ✅ | — | — | Independent orders, authentication and API expectations. |
+| [`atf-shop`](../../atf-shop/pom.xml) | — | ✅ | — | ✅ | Account flows with controlled inputs and explicit deployed Shop journeys. |
+| [`atf-rag`](../../atf-rag/pom.xml) | — | ✅ | — | — | Retrieval, source identity and filtering. |
+| [`atf-governance`](../../atf-governance/pom.xml) | — | ✅ | — | — | Negative controls and repair for runner, owner and dependency contracts. |
+
 ## Existing application selection
 
 [Choose the test level](ATF_TestingStrategy.md#choose-test-level) · [Native selections](ATF_TestingStrategy.md#native-selections) · [UI operation matrix](ATF_TestingStrategy.md#ui-operation-proof)

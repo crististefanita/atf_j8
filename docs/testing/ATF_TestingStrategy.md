@@ -96,7 +96,8 @@ The [matrix check](../../atf-governance/src/test/java/com/atf/governance/documen
 <summary><strong>Execution recipe — opt-in local browser components</strong></summary>
 
 - **Playwright.** Set `PLAYWRIGHT_BROWSERS_PATH` to the prepared cache for the selected SDK.
-- **Selenium.** Set `ATF_CHROME_BINARY` and `ATF_CHROMEDRIVER_BINARY` to the prepared matching executables. The recipe passes them as public binary properties.
+- **Selenium.** Set `ATF_CHROME_BINARY` and `ATF_CHROMEDRIVER_BINARY` to the matching [Chrome for Testing](https://developer.chrome.com/docs/chromedriver/downloads/version-selection) pair.
+- Use a Chrome milestone covered by the reactor's Selenium CDP packages. The recipe passes both executables as public binary properties.
 
 Run the engines separately from the reactor root so the Selenium binary property does not override the Playwright cache.
 

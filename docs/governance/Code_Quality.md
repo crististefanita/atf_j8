@@ -23,7 +23,6 @@ flowchart LR
 <summary><strong>References — rules and execution</strong></summary>
 
 - [Shared Java analysis profile](https://github.com/crististefanita/atf_j0/blob/main/atf-governance-kit/toolkit/README.md#shared-configuration-for-java-analysis)
-- [ATF AI static analysis](https://github.com/crististefanita/ATF_AI/blob/main/docs/quality/Static_Analysis.md)
 - [Native audit launcher](../../scripts/Run-CodeQuality.ps1)
 
 </details>

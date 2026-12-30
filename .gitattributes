@@ -14,6 +14,8 @@ lib/*.zip -text
 
 lib/*-tools-loader.mjs -text
 
+config/atf-governance-tools/* -text
+
 # Exclude archived report outputs from GitHub language statistics.
 /artifacts/releases/**/extent-report.html -linguist-detectable
 

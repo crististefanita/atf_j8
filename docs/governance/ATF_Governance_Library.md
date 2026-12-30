@@ -19,7 +19,7 @@ flowchart LR
 <summary><strong>Legend — who decides and what counts</strong></summary>
 
 - **Producer** qualifies the shared rule and publishes the pair with its native cases.
-- **Consumer** supplies the inventory, protected paths, local thresholds and selected scenarios.
+- **Consumer** supplies the inventory, protected paths, local thresholds and selected scenarios. The consumer project owns approved files, Extent cohort membership and each Shop scenario's evidence.
 - **Native proof** checks the loaded pair, then exercises the affected rule with an accepted case and a refusal or repair.
 
 </details>

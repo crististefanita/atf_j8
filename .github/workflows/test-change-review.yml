@@ -8,13 +8,17 @@ on:
         type: string
         required: true
       receipt_run_id:
-        description: Successful producer run that qualified the original receipts
+        description: Successful run that qualified the original receipts
         type: string
         required: false
       qualify_controls:
         description: Comma-separated ACTIVE controls to qualify in this run
         type: string
         required: false
+      windows_browser:
+        description: Qualify Windows Selenium controls with the pinned browser and driver
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -22,7 +26,7 @@ permissions:
 
 jobs:
   review:
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.windows_browser && 'windows-latest' || 'ubuntu-latest' }}
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -67,7 +71,7 @@ jobs:
           artifact="$(pwsh -NoProfile -File scripts/Run-TestChangeReceipt.ps1 -Mode Identify \
             -RunMetadata "$metadata" -ExpectedRun "$RECEIPT_RUN_ID")"
           printf 'artifact=%s\n' "$artifact" >> "$GITHUB_OUTPUT"
-      - name: Restore original test-change receipts
+      - name: Restore original receipts
         if: ${{ inputs.receipt_run_id != '' }}
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
@@ -90,6 +94,28 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+      - name: Prepare the Windows browser component runtime
+        if: ${{ inputs.windows_browser && inputs.qualify_controls != '' }}
+        shell: pwsh
+        run: |
+          $version = '158.0.8127.107'
+          $hashes = @{ chrome = 'd0a7815ae8a34213d3ebf1a212f012b19465d85d2d1518158e3fe27126214337'; chromedriver = '5367ef533d22c7ea7ce0e1f57ca557e9d165286313afe8f3e8e84ebbdb91fde1' }
+          $cache = Join-Path $env:RUNNER_TEMP 'chrome-for-testing'
+          New-Item -ItemType Directory -Path $cache | Out-Null
+          foreach ($package in 'chrome', 'chromedriver') {
+            $archive = Join-Path $cache "$package-win64.zip"
+            Invoke-WebRequest "https://storage.googleapis.com/chrome-for-testing-public/$version/win64/$package-win64.zip" -OutFile $archive
+            if ((Get-FileHash -LiteralPath $archive).Hash -ine $hashes[$package]) {
+              throw "Browser component archive differs from the qualified $package bytes."
+            }
+            Expand-Archive -LiteralPath $archive -DestinationPath $cache
+          }
+          $chrome = Join-Path $cache 'chrome-win64/chrome.exe'
+          $driver = Join-Path $cache 'chromedriver-win64/chromedriver.exe'
+          if (!(Test-Path -LiteralPath $chrome) -or !(Test-Path -LiteralPath $driver)) {
+            throw 'The pinned browser and driver pair is incomplete.'
+          }
+          ('JAVA_TOOL_OPTIONS=-Dui.browser.binary="{0}" -Dui.driver.binary="{1}"' -f $chrome, $driver) >> $env:GITHUB_ENV
       - name: Qualify the approved controls
         if: ${{ inputs.qualify_controls != '' }}
         shell: pwsh

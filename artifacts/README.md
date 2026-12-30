@@ -63,4 +63,4 @@ flowchart LR
 
 ## Shop checkpoint parity
 
-Both engines pass the six Shop cases against the same checkpoint and API contract. [Native receipts](shop-checkpoint-parity/manifest.json)
+In the cohort archived at revision `97883c929`, both engines passed all six Shop cases against the same checkpoint and API contract. [Native receipts](shop-checkpoint-parity/manifest.json)

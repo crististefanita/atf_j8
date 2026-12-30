@@ -12,6 +12,7 @@ Both adapters use the [Chromium capture profile](src/main/java/com/atf/api/Chrom
 
 - **Passive capture.** The journal ties observations to the original request and excludes late responses whose requests started before the fence. Lost windows cause a refusal.
 - **Settlement.** The issuing journal settles a request token once, even after its exchange or diagnostic leaves bounded history.
+- **Pending capacity.** When 256 requests are pending, the next matching request records `pending-capture-overflow` and is refused before insertion. Existing requests can still settle and free capacity.
 - **Explicit preparation.** One HTTPS POST has a deadline through the entire body read. Expiry requests cancellation and may leave the outcome uncertain. Redirects and replays are disabled.
 - **Verification.** [HTTPS checks](src/test/java/com/atf/api/ApiClientTest.java) cover the body deadline, size limit and one received POST. [Evidence checks](src/test/java/com/atf/api/ApiEvidenceTest.java) cover malformed JSON, unsafe destinations, stale windows and redaction.
 

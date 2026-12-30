@@ -102,6 +102,28 @@ Each entry records a past review. A new review uses its own Git base and approva
 
 </details>
 
+<a id="source-retrieval-review"></a>
+
+<details>
+<summary><strong>Source retrieval and native CLI</strong></summary>
+
+```yaml
+testChanges:
+  - id: F-077-EN
+    status: VERIFIED
+    evidenceSha256: 78cd01e1b3ece382914285215b8c3d3b87bd1f8a4db1d61732710702bf8ff72d
+    base: 7d3fe0e48dc7bea963bac087e7770e029afc1671
+    expires: 2027-01-03
+    reason: Check README routes, RO and EN invoice paraphrases and source diversity while preserving original citations and the distinction between discovered and declared malformed UTF-8.
+    proof: 'mvn -B -ntp -pl atf-rag,atf-governance -Dtest=SourceRetrievalTest,ReviewCliTest,ProtectedTestChangesIT -Dsurefire.failIfNoSpecifiedTests=false test'
+    paths:
+      - atf-rag/src/test/java/com/atf/rag/SourceRetrievalTest.java
+      - atf-governance/src/main/java/com/atf/governance/review/GovernanceReview.java
+      - atf-governance/src/test/java/com/atf/governance/review/ReviewCliTest.java
+```
+
+</details>
+
 <details>
 <summary><strong>Evidence admission and rule ownership</strong></summary>
 
@@ -1255,7 +1277,7 @@ The recorded F-095 review ties execution inputs to declared application owners a
 testChanges:
   - id: F-095-J8-QUALITY
     status: VERIFIED
-    evidenceSha256: 43099657ce9567d7308fd1b3da3a16122202f1dc9b8bb3d7a31f48881b7b44bb
+    evidenceSha256: 15b7079d60da2e6e32fd320247c135ed4e8b51c909bdc67c68b358a0c5c4ed84
     base: 7d3fe0e48dc7bea963bac087e7770e029afc1671
     expires: 2027-01-03
     reason: Bind execution pins to declared application owners and keep lifecycle documentation aligned with native admission.
@@ -1266,6 +1288,10 @@ testChanges:
       - atf-governance/src/main/java/com/atf/governance/review/BundleReview.java
       - atf-governance/src/main/java/com/atf/governance/review/ExecutionInputs.java
       - atf-governance/src/main/java/com/atf/governance/review/selection/SelectionEvidenceRules.java
+```
+
+```yaml
+testChanges:
   - id: F-095-J8-REVIEW-FIXTURE
     status: VERIFIED
     evidenceSha256: a78c37bbc0aeb71c75a52a40903985bf4cb0019a45143d80ae43014ef1d3a091

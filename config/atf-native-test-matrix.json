@@ -1,0 +1,45 @@
+{
+  "language": "en",
+  "guide": "docs/testing/README.md",
+  "modules": {
+    "atf-core": {
+      "unit": "com.atf.core.ConfigurationTest#comparisonsRetainFullValuesAndIndependentNegativeResults"
+    },
+    "atf-api": {
+      "component": "com.atf.api.ApiEvidenceTest#completeObservationKeepsItsPublishedFieldsAndAuthoredComparisons",
+      "integration": "com.atf.api.ApiClientTest#responseHeadersAndBodyConsumeTheSameDeadline"
+    },
+    "atf-ui": {
+      "component": "com.atf.ui.UiContractTest#validationCapturesOneObservationAndItsIndependentComparison"
+    },
+    "atf-playwright": {
+      "component": "com.atf.playwright.NavigationTrafficTest#passiveDispatchSurvivesNavigationWithoutEvaluatingTheDestroyedPageContext",
+      "integration": "com.atf.playwright.PlaywrightBrowserComponentIT#localNavigationClickTextDescriptionAndPngUseTheRealBrowser"
+    },
+    "atf-selenium": {
+      "component": "com.atf.selenium.SeleniumTrafficTest#delayedOriginalBodyIsReadWithoutReplayingTheMutation",
+      "integration": "com.atf.selenium.SeleniumBrowserComponentIT#localNavigationClickTextDescriptionAndPngUseTheRealBrowser"
+    },
+    "atf-reporting": {
+      "component": "com.atf.reporting.ReportAdapterTest#theLibraryPreviewRemainsBoundedAndAnEmptyUiTestCannotPass",
+      "integration": "com.atf.reporting.BrowserApiReportTest#aSharedReportCannotMoveACompleteCheckpointsEvidenceIntoAnotherScenario"
+    },
+    "atf-junit": {
+      "integration": "com.atf.junit.JUnitAdapterTest#aNativeSelectionSharesOnlyTheReportAndKeepsIndependentBrowsersAndOutcomes"
+    },
+    "atf-shop-contracts": {
+      "unit": "com.atf.shop.contracts.OrderExpectationTest#totalsAreFixedBeforeTheCreatedOrderIsObserved",
+      "component": "com.atf.shop.contracts.ShopApiRulesTest#anOrderMustMatchItsUiInvoiceActiveCartAndIndependentTotal"
+    },
+    "atf-shop": {
+      "component": "com.atf.shop.flow.AccountStageTest#settledAccountHeadingStaysBoundToTheOriginalLoginExchange",
+      "e2e": "com.atf.shop.ui.CatalogUiIT#selectedProductKeepsItsIdentityOnTheDetailPage"
+    },
+    "atf-rag": {
+      "component": "com.atf.rag.SourceRetrievalTest#retrievalCitesExactFreshLinesAndExcludesSecretsAndGeneratedOutputs"
+    },
+    "atf-governance": {
+      "component": "com.atf.governance.GovernanceRulesTest#runnerAndImportBoundariesRejectRealDeclarationsAndAcceptTheirRepair"
+    }
+  }
+}

@@ -10,24 +10,18 @@ Route reusable checks through the [library contract](../governance/ATF_Governanc
 |---|---|---|---|
 | F-081 | P2 | [Governance](../governance/Governance.md) | Retain native refusal and repair evidence for the testing matrix and profile checks. [Review scope](Testing_Selection_Review.md) |
 | F-082 | P2 | [Governance](../governance/Governance.md) | Retain the native refusal and repair for the shared RAG selector profile. [Review scope](Testing_Selection_Review.md#rag-selection-scope) |
+| F-083 | P2 | [Governance](../governance/Governance.md) | Move the [current strategy](../testing/README.md) to `docs/testing/ATF_TestingStrategy.md` in EN and RO. Keep the existing README routes and anchors as pointers. The JUnit documentation check must accept both editions and reject a missing guide, a stale anchor or a test level without its verification owner and evidence |
 | F-091 | P2 | [Governance](../governance/Governance.md) | Confirm the first hosted qualification and review from its producing run. Replay the originals and refuse an archive from another run. [Receipt review](../governance/ATF_Test_Changes_Baseline.md#ci-receipt-review) |
 | F-069 | P3 | [Reporting](../../atf-reporting/README.md) | Match the original Extent reports to their execution evidence. Verify Selenium's selection-wide `reportCloseMillis` against the [publication ceiling](../testing/Performance.md#qualification-limits). Route renderer defects to the library owner |
-| F-077 | P3 | [RAG](../../atf-rag/README.md) | Add a path-specific diagnostic for malformed UTF-8. A mixed-corpus check must preserve valid citations and reject malformed sources selected explicitly |
-
-<details>
-<summary><strong>Closure evidence for test ownership and changes</strong></summary>
-
-- **F-078.** The six cases passed on each engine. Verification bound each native XML to its own report and rejected XML from a different run on the same source. [Retained run](../../artifacts/README.md#shop-original-run)
-
-</details>
 
 <a id="shop-order-id-type"></a>
+<a id="shop-parity-review"></a>
 
-F-090 closed. The contract accepts a nonblank JSON string order ID and rejects numeric and Boolean values. [Shared fixture](../../atf-governance/contracts/shop/shop-acceptance.json)
+[Shop parity and closure evidence](Atlas_J8_Parity_Review.md#shop-closure-evidence)
 
-F-092 closed. The component probe separates the visible ECO badge from the product identity. [JUnit probe](../../atf-shop/src/test/java/com/atf/shop/flow/ProductNameTest.java)
+## Active scopes
 
-## Change scopes
+- [Paired edition promotion](Paired_Promotion.md)
 
 - [F-093 Governance repair](Governance_Repair.md)
 - [F-094 Windows Chrome lifecycle](Windows_Chrome_Lifecycle.md)

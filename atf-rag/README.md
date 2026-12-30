@@ -40,4 +40,26 @@ flowchart LR
 | Scenario policy and evidence admission | [Governance](../atf-governance/README.md) | Findings with repair hints |
 | Review CLI and publication decisions | [Review process](../docs/RAG.md) | Explicit evidence inputs; operator decision |
 
+## Read source context
+
+Ordinary prose and links in a README explain where to find the contract, implementation, test and evidence. Retrieval uses a relevant passage and its readable destinations in the admitted inventory.
+
+Linked excerpts may have zero direct word matches. The [Shop README](../atf-shop/README.md#find-a-check) shows how the links support a review.
+
+A README link to `#L2-L4` cites that inclusive line range. For Markdown, a standalone anchor or an unambiguous heading opens a bounded excerpt from that section.
+
+An unresolved fragment leaves the file available to lexical search. Indented code examples remain searchable as source text.
+
+A [local vocabulary](src/main/resources/com/atf/rag/romanian-terms.properties) maps Romanian terms to English. Equivalent forms count once. Common question connectors are skipped. Citations show the original source.
+
+For a legacy console, send the UTF-8 question to standard input with `GovernanceReview retrieve <root> --stdin`.
+
+After the README route, retrieval offers the best matching passage from each remaining source before adding more excerpts from the same file.
+
+Malformed UTF-8 in a discovered file produces a diagnostic with its path and preserves the other citations. A declared source must be readable as UTF-8 before review proceeds.
+
+The [source retrieval controls](src/test/java/com/atf/rag/SourceRetrievalTest.java) check discovered and declared cases. The [bilingual route tests](src/test/java/com/atf/rag/BilingualReadmeRoutesTest.java) check the links from an owner README.
+
+The [native review CLI control](../atf-governance/src/test/java/com/atf/governance/review/ReviewCliTest.java) checks the original citations and diagnostics in real JVMs with UTF-8 and legacy output encodings.
+
 Only retrieval component tests stay in src/test here. Policy, retention, rendering admission and quality-review tests belong to atf-governance.

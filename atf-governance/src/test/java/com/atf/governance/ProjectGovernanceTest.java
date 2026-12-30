@@ -1,7 +1,7 @@
 package com.atf.governance;
 
 import com.atf.governance.application.ShopScenarioSources;
-import com.atf.governance.documentation.GovernedIdentityText;
+import com.atf.governance.documentation.ReusableIdentityText;
 import com.atf.governance.maven.MavenRules;
 import atf.governance.LibraryIdentity;
 import atf.governance.ProjectScope;
@@ -26,6 +26,7 @@ import org.junit.jupiter.api.Test;
 
 public final class ProjectGovernanceTest {
     private static final List<String> MODULES = ConsumerGovernancePolicy.MODULES;
+    private static final String TEST_CHANGE_REGISTER = "docs/governance/ATF_Test_Changes_Baseline.md";
 
     @Test public void selectedRunnerPolicyActuallyBoundsTheNativeFork() throws Exception {
         String pom = Files.readString(RunConfiguration.findRoot().resolve("pom.xml"));
@@ -168,20 +169,34 @@ public final class ProjectGovernanceTest {
                 "GOV-MODULES: Repair hint: explicitly admit every selected module in the consumer policy.");
         ProjectScope.required(root, MODULES.stream().map(module -> module + "/pom.xml").toList());
         for (String module : MODULES) findings.addAll(MavenRules.inspect(module, Files.readString(root.resolve(module + "/pom.xml"))));
-        var identityText = new GovernedIdentityText(root);
         for (var entry : CanonicalFiles.inventory(root, GovernanceProfiles.DOCUMENT_EXCLUSIONS)) {
             String relative = entry.relative();
             if (entry.directory() || relative.equals(".git") || relative.startsWith("lib/") || relative.endsWith(".html")
                     || (relative.startsWith("artifacts/") && !relative.endsWith(".md"))) continue;
             Assertions.assertFalse(entry.escaped(),
                     "GENERIC-IDENTITY-SCOPE: Repair hint: keep reviewed source and documentation inside the checkout: " + relative);
-            String text = identityText.forInspection(relative, Files.readString(entry.path()));
+            if (relative.startsWith("config/atf-governance-tools/") && relative.endsWith(".zip")) continue;
+            String text = Files.readString(entry.path());
+            if (relative.equals(TEST_CHANGE_REGISTER)) text = ReusableIdentityText.withoutHistoricalControls(text);
+            if (relative.startsWith(".github/workflows/")) text = ReusableIdentityText.withoutPinnedWorkflowSources(text);
             TextIdentityRules.inspect(relative, text, GovernanceProfiles.NUMBERED_IDENTITY,
                     relative.endsWith(".md")).forEach(identity -> findings.add(new BoundaryRules.Finding(
                             "GENERIC-IDENTITY", relative, identity,
                             "Use com.atf.<owner>, com.atf Maven coordinates and generic document titles. Keep checkout identity outside reusable sources; preserve third-party publication provenance.")));
         }
         Assertions.assertTrue(findings.isEmpty(), findings.toString());
+    }
+
+    @Test public void onlyPinnedWorkflowDependencyReferencesAreExemptFromGenericIdentity() {
+        String numbered = "atf_" + "j" + 91;
+        String commit = "b".repeat(40);
+        String action = "- uses: fixture/" + numbered + "/.github/actions/check@" + commit;
+        String checkout = "repository: fixture/" + numbered + "\nref: " + commit;
+        Assertions.assertEquals("", ReusableIdentityText.withoutPinnedWorkflowSources(action));
+        Assertions.assertEquals("", ReusableIdentityText.withoutPinnedWorkflowSources(checkout));
+        for (String unpinned : List.of(action.replace(commit, "main"), checkout.replace(commit, "main"), "path: " + numbered)) {
+            Assertions.assertEquals(unpinned, ReusableIdentityText.withoutPinnedWorkflowSources(unpinned));
+        }
     }
 
     @Test public void documentationKeepsOwnerRoutesLegendsAndCollapsedCommands() throws Exception {

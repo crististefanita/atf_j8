@@ -2,6 +2,14 @@
 
 The [UI operation matrix](../testing/ATF_TestingStrategy.md#ui-operation-proof) owns the proof check. A missing component link identifies its row and repair. [Verified control](../governance/ATF_Test_Changes_Baseline.md#ui-operation-proof-review).
 
+## Source retrieval
+
+F-077 follows ordinary README links within the admitted inventory. The [RAG component controls](../../atf-rag/src/test/java/com/atf/rag/SourceRetrievalTest.java) check source identity and both invalid UTF-8 paths. The [bilingual route tests](../../atf-rag/src/test/java/com/atf/rag/BilingualReadmeRoutesTest.java) check invoice paraphrases.
+
+The [native CLI control](../../atf-governance/src/test/java/com/atf/governance/review/ReviewCliTest.java) checks the original citations and diagnostics in real JVMs.
+
+[Verified control](../governance/ATF_Test_Changes_Baseline.md#source-retrieval-review).
+
 ## Execution owners and lifecycle admission
 
 F-095 binds execution inputs to declared application owners and checks the published lifecycle schema described in the [result guide](../testing/Results.md#read-one-engine-report).

@@ -22,6 +22,7 @@ import java.util.HexFormat;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.TreeSet;
 import java.util.regex.MatchResult;
@@ -41,7 +42,8 @@ public final class SourceRetrieval {
     private static final Pattern WORD = Pattern.compile("[\\p{L}\\p{N}]+");
     private static final Pattern IDENTIFIER_BOUNDARY = Pattern.compile(
             "(?<=[\\p{Ll}\\p{N}])(?=\\p{Lu})|(?<=\\p{Lu})(?=\\p{Lu}\\p{Ll})");
-    private static final Pattern LOCAL_TARGET = Pattern.compile("([A-Za-z0-9_.-][A-Za-z0-9_./-]*)(?:#[\\p{L}\\p{N}_-]+)?");
+    private static final Pattern LOCAL_TARGET = Pattern.compile("([A-Za-z0-9_.-][A-Za-z0-9_./-]*)(?:#([\\p{L}\\p{N}_-]+))?");
+    private static final Pattern LINE_TARGET = Pattern.compile("L([0-9]+)(?:-L([0-9]+))?");
     private static final Comparator<Citation> RELEVANCE = Comparator.comparingInt(Citation::matches).reversed()
             .thenComparing(Citation::path).thenComparingInt(Citation::firstLine);
     private static final Comparator<ReadmeRoute> ROUTE_RELEVANCE = Comparator
@@ -53,7 +55,7 @@ public final class SourceRetrieval {
     public record Diagnostic(String code, String path) { }
     public record Context(List<Citation> citations, List<Diagnostic> diagnostics) { }
     private record Source(String path, String digest, List<String> lines) { }
-    private record ReadmeRoute(Citation excerpt, List<String> destinations) { }
+    private record ReadmeRoute(Citation excerpt, List<Citation> destinations) { }
 
     private SourceRetrieval() { }
 
@@ -76,6 +78,7 @@ public final class SourceRetrieval {
         var results = new ArrayList<Citation>();
         var diagnostics = new ArrayList<Diagnostic>();
         var readmes = new ArrayList<Source>();
+        var sources = new HashMap<String, Source>();
         Path base = root.toRealPath();
         var leadPassages = new HashMap<String, Citation>();
         for (String relative : inventory(base, declared)) {
@@ -86,9 +89,10 @@ public final class SourceRetrieval {
             if ("README.md".equals(Path.of(relative).getFileName().toString())) {
                 readmes.add(source);
             }
+            sources.put(relative, source);
             collectCitations(source, terms, leadPassages, results);
         }
-        var route = readmeRoute(readmes, terms, leadPassages.keySet());
+        var route = readmeRoute(readmes, terms, sources, leadPassages);
         return new Context(compose(route, leadPassages, results, limit), List.copyOf(diagnostics));
     }
 
@@ -117,8 +121,7 @@ public final class SourceRetrieval {
     private static void collectCitations(Source source, QueryTerms terms, Map<String, Citation> leads, List<Citation> results) {
         for (int first = 0; first < source.lines().size(); first += PASSAGE_LINES) {
             int last = Math.min(first + PASSAGE_LINES, source.lines().size());
-            String excerpt = String.join("\n", source.lines().subList(first, last));
-            var citation = new Citation(source.path(), source.digest(), first + 1, last, excerpt, terms.matches(words(excerpt)));
+            var citation = excerpt(source, terms, first, last);
             leads.merge(source.path(), citation, (a, b) -> RELEVANCE.compare(a, b) <= 0 ? a : b);
             if (citation.matches() > 0) {
                 results.add(citation);
@@ -126,7 +129,8 @@ public final class SourceRetrieval {
         }
     }
 
-    private static ReadmeRoute readmeRoute(List<Source> readmes, QueryTerms terms, Set<String> admitted) {
+    private static ReadmeRoute readmeRoute(List<Source> readmes, QueryTerms terms, Map<String, Source> sources,
+            Map<String, Citation> leadPassages) {
         if (terms.size() < MIN_CONTEXT_MATCHES) {
             return null;
         }
@@ -142,8 +146,8 @@ public final class SourceRetrieval {
                 var citation = new Citation(readme.path(), readme.digest(), passage.first() + 1, passage.end(), excerpt, matches);
                 var destinations = linked.destinations().stream()
                         .map(LOCAL_TARGET::matcher).filter(Matcher::matches)
-                        .map(target -> Path.of(readme.path()).resolveSibling(target.group(1)).normalize().toString().replace('\\', '/'))
-                        .filter(destination -> !destination.equals(readme.path()) && admitted.contains(destination)).distinct().toList();
+                        .map(target -> followLink(readme, target, sources, leadPassages, terms))
+                        .filter(Objects::nonNull).distinct().toList();
                 var candidate = new ReadmeRoute(citation, destinations);
                 if (!destinations.isEmpty() && (best == null || ROUTE_RELEVANCE.compare(candidate, best) < 0)) {
                     best = candidate;
@@ -153,18 +157,55 @@ public final class SourceRetrieval {
         return best;
     }
 
+    private static Citation followLink(Source readme, Matcher target, Map<String, Source> sources,
+            Map<String, Citation> leadPassages, QueryTerms terms) {
+        String path = Path.of(readme.path()).resolveSibling(target.group(1)).normalize().toString().replace('\\', '/');
+        Source destination = sources.get(path);
+        if (destination == null || path.equals(readme.path())) {
+            return null;
+        }
+        String fragment = target.group(2);
+        if (fragment == null) {
+            return leadPassages.get(path);
+        }
+        var range = LINE_TARGET.matcher(fragment);
+        if (range.matches()) {
+            return lineCitation(destination, terms, range);
+        }
+        var section = path.endsWith(".md") ? ReadmeProse.section(destination.lines(), fragment, PASSAGE_LINES) : null;
+        return section == null ? null : excerpt(destination, terms, section.first(), section.end());
+    }
+
+    private static Citation lineCitation(Source source, QueryTerms terms, Matcher range) {
+        try {
+            int first = Integer.parseInt(range.group(1));
+            int last = range.group(2) == null ? first : Integer.parseInt(range.group(2));
+            if (first < 1 || last < first || last > source.lines().size()) {
+                return null;
+            }
+            return excerpt(source, terms, first - 1, last);
+        } catch (NumberFormatException invalidLineNumber) {
+            return null;
+        }
+    }
+
+    private static Citation excerpt(Source source, QueryTerms terms, int first, int end) {
+        String text = String.join("\n", source.lines().subList(first, end));
+        return new Citation(source.path(), source.digest(), first + 1, end, text, terms.matches(words(text)));
+    }
+
     private static List<Citation> compose(ReadmeRoute route, Map<String, Citation> leadPassages, List<Citation> lexical, int limit) {
         var cited = new ArrayList<Citation>();
         var routed = new HashSet<String>();
         if (route != null) {
             cited.add(route.excerpt());
             routed.add(route.excerpt().path());
-            for (String path : route.destinations()) {
-                var passage = leadPassages.get(path);
-                if (passage != null && cited.size() < limit) {
-                    cited.add(passage);
-                    routed.add(path);
+            for (Citation passage : route.destinations()) {
+                if (cited.size() == limit) {
+                    break;
                 }
+                cited.add(passage);
+                routed.add(passage.path());
             }
         }
         leadPassages.values().stream().filter(citation -> citation.matches() > 0 && !routed.contains(citation.path()))

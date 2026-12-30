@@ -106,6 +106,18 @@ flowchart LR
 - **Selection.** The [bundle review](../../atf-governance/src/main/java/com/atf/governance/review/BundleReview.java) admits the full engine selection. Both engines support the same business propositions.
 - **Replay.** [LangGraph replay rules for archived and requested executions](../RAG.md#langgraph-review).
 
+<a id="shop-f078-original-reports"></a>
+
+### Original Shop reports for F-078
+
+The [archived F-078 Selenium and Playwright reports](../../artifacts/README.md#shop-original-run) lead to the pinned manifest for both engines and their original native results.
+
+<a id="shop-checkpoint-api-parity"></a>
+
+### Shop checkpoint and API parity
+
+The archived Selenium and Playwright cohort covers all six Shop cases against the same checkpoint and API contract. The [checkpoint parity catalog](../../artifacts/README.md#shop-checkpoint-parity) gives the producing revision and links the original native evidence.
+
 ## Keep claims current
 
 - Open both original reports, native results and audit through the [comparison catalog](../../artifacts/README.md).

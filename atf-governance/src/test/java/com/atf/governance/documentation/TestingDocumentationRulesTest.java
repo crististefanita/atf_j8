@@ -20,6 +20,48 @@ public final class TestingDocumentationRulesTest {
     private static final String STRATEGY = "docs/testing/ATF_TestingStrategy.md";
     private static final String INVENTORY = "docs/testing/README.md";
     private static final String RETIRED_GUIDE = "docs/testing/ATF_TestingGuide.md";
+
+    @Test
+    void activeReferencesRequireVerifiedLocalProvenance(@org.junit.jupiter.api.io.TempDir java.nio.file.Path proof) throws Exception {
+        var root = com.atf.core.RunConfiguration.findRoot();
+        var git = new ProcessBuilder("git", "config", "--get", "remote.origin.url")
+                .directory(root.toFile()).redirectErrorStream(true).start();
+        if (!git.waitFor(10, java.util.concurrent.TimeUnit.SECONDS)) {
+            git.destroyForcibly();
+            throw new AssertionError("Git origin lookup timed out");
+        }
+        String origin = new String(git.getInputStream().readAllBytes(), java.nio.charset.StandardCharsets.UTF_8).strip();
+        Assertions.assertEquals(0, git.exitValue(), "Use a Git checkout with its original repository remote");
+        var repository = java.util.regex.Pattern.compile(
+                "(?:https://github\\.com/|ssh://git@github\\.com/|git@github\\.com:)([\\w.-]+)/([\\w.-]+?)(?:\\.git)?")
+                .matcher(origin);
+        Assertions.assertTrue(repository.matches(), "Use the project's GitHub origin for documentation provenance");
+        checkDocumentationTool(proof, "project-documents", repository.group(2), repository.group(1));
+    }
+
+    @Test
+    void testLevelMatrixMatchesNativeWitnesses(@org.junit.jupiter.api.io.TempDir java.nio.file.Path proof) throws Exception {
+        checkDocumentationTool(proof, "test-matrix");
+    }
+
+    private void checkDocumentationTool(java.nio.file.Path proof, String command, String... options) throws Exception {
+        var root = com.atf.core.RunConfiguration.findRoot();
+        var receipt = proof.resolve(command + ".json");
+        var arguments = new ArrayList<>(java.util.List.of("node",
+                root.resolve("config/atf-governance-tools/atf-governance-kit-1.0.0-g2-t6-tools-loader.mjs").toString(), command, root.toString()));
+        arguments.addAll(java.util.List.of(options));
+        var process = new ProcessBuilder(arguments)
+                .directory(root.toFile()).redirectErrorStream(true).redirectOutput(receipt.toFile()).start();
+        try {
+            if (!process.waitFor(60, java.util.concurrent.TimeUnit.SECONDS)) {
+                throw new AssertionError("Native documentation rule timed out: " + command);
+            }
+            if (process.exitValue() != 0) throw new AssertionError(Files.readString(receipt));
+        } finally {
+            if (process.isAlive()) process.destroyForcibly();
+        }
+    }
+
     @Test public void lifecycleAdmissionChecksBothPublishedLanguages() {
         var english = "lifecycle schema `2` or `3` with `releaseStatus: RELEASED`";
         var romanian = "Schema de ciclu de viață `2` sau `3` cere `releaseStatus: RELEASED`";

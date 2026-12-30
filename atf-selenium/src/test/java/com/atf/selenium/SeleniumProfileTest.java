@@ -18,7 +18,8 @@ final class SeleniumProfileTest {
     @EnabledOnOs(OS.WINDOWS)
     void closesTheOwnedProcessWhenItsJournalStillBlocksProfileDeletion() throws Exception {
         var profile = SeleniumProfile.create(true);
-        var userData = profile.directory();
+        var workspace = profile.directory();
+        var userData = Files.createDirectory(workspace.resolve("scoped_dir"));
         var journal = Files.createFile(userData.resolve("Shortcuts-journal"));
         var builder = new ProcessBuilder("powershell.exe", "-NoProfile", "-NonInteractive", "-Command",
                 "$stream = [IO.File]::Open($env:ATF_TEST_JOURNAL, 'Open', 'Read', 'None'); "
@@ -31,7 +32,7 @@ final class SeleniumProfileTest {
             profile.rememberChromeTree();
             profile.close();
             holder.onExit().get(5, TimeUnit.SECONDS);
-            assertFalse(Files.exists(userData));
+            assertFalse(Files.exists(workspace));
         } finally {
             holder.destroyForcibly();
             holder.waitFor(5, TimeUnit.SECONDS);

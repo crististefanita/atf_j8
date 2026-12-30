@@ -27,12 +27,20 @@ public final class SeleniumProvider implements UiEngineProvider {
 
     @Override public UiEngine open(RunConfiguration configuration) {
         if (configuration.engine() != engine()) throw new IllegalArgumentException("SeleniumProvider requires ui.engine=selenium");
-        var service = driverService(configuration);
         var profile = SeleniumProfile.create(WINDOWS);
+        try {
+            return open(configuration, profile);
+        } catch (RuntimeException | Error failure) {
+            Closeables.suppress(failure, profile);
+            throw failure;
+        }
+    }
+
+    private static UiEngine open(RunConfiguration configuration, SeleniumProfile profile) {
+        var service = driverService(configuration, WINDOWS ? profile.driverEnvironment() : Map.of());
         ChromeDriver driver = null;
         try {
-            var options = launchOptions(configuration);
-            options.addArguments("--user-data-dir=" + profile.directory());
+            var options = launchOptions(configuration, profile);
             driver = new ChromeDriver(service, options, clientConfiguration(configuration));
             if (WINDOWS) {
                 var capabilities = driver.getCapabilities();
@@ -45,7 +53,6 @@ public final class SeleniumProvider implements UiEngineProvider {
         } catch (RuntimeException | Error failure) {
             var owned = driver;
             Closeables.suppress(failure, () -> quit(owned, service, profile));
-            Closeables.suppress(failure, profile);
             throw failure;
         }
     }
@@ -55,13 +62,20 @@ public final class SeleniumProvider implements UiEngineProvider {
                 () -> stopOwnedService(service));
     }
 
-    private static ChromeOptions launchOptions(RunConfiguration configuration) {
+    private static ChromeOptions launchOptions(RunConfiguration configuration, SeleniumProfile profile) {
         var options = new ChromeOptions();
         var logging = new LoggingPreferences();
         logging.enable(LogType.PERFORMANCE, Level.ALL);
         options.setCapability(LOGGING_CAPABILITY, logging);
         if (configuration.headless()) options.addArguments("--headless=new");
-        options.addArguments("--lang=en-US", "--force-device-scale-factor=1", "--remote-debugging-pipe",
+        if (WINDOWS) {
+            options.addArguments("--remote-debugging-pipe");
+            options.setExperimentalOption("quitGracefully", true);
+            options.setExperimentalOption("excludeSwitches", List.of("enable-logging"));
+        } else {
+            options.addArguments("--user-data-dir=" + profile.directory());
+        }
+        options.addArguments("--lang=en-US", "--force-device-scale-factor=1",
                 "--window-size=" + configuration.width() + ',' + configuration.height());
         if (configuration.browserBinary() != null) options.setBinary(configuration.browserBinary().toString());
         return options;
@@ -70,7 +84,7 @@ public final class SeleniumProvider implements UiEngineProvider {
     private static void configureSession(ChromeDriver driver, RunConfiguration configuration) {
         driver.manage().timeouts().implicitlyWait(Duration.ZERO)
                 .pageLoadTimeout(configuration.timeout()).scriptTimeout(configuration.timeout());
-        if (configuration.headless()) {
+        if (WINDOWS && configuration.headless()) {
             driver.executeCdpCommand("Emulation.setDeviceMetricsOverride", Map.of(
                     "width", configuration.width(), "height", configuration.height(),
                     "deviceScaleFactor", 1, "mobile", false));
@@ -91,7 +105,12 @@ public final class SeleniumProvider implements UiEngineProvider {
     }
 
     static ChromeDriverService driverService(RunConfiguration configuration) {
-        var builder = new LocalChromeService.Builder().usingAnyFreePort().withTimeout(configuration.timeout());
+        return driverService(configuration, Map.of());
+    }
+
+    private static ChromeDriverService driverService(RunConfiguration configuration, Map<String, String> environment) {
+        var builder = environment.isEmpty() ? new LocalChromeService.Builder() : new ChromeDriverService.Builder();
+        builder.usingAnyFreePort().withTimeout(configuration.timeout()).withEnvironment(environment);
         if (configuration.driverBinary() != null) builder.usingDriverExecutable(configuration.driverBinary().toFile());
         return builder.build();
     }
