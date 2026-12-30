@@ -48,7 +48,7 @@ When an element remains hidden or disabled, check the state the scenario is wait
 
 ## Ownership
 
-On Windows, ChromeDriver allocates its profile inside a private session workspace. The provider enables graceful browser shutdown over a local debugging pipe.
+On Windows, the provider passes ChromeDriver an explicit profile inside the private session workspace. The provider enables graceful browser shutdown over a local debugging pipe.
 
 Graceful shutdown requires [ChromeDriver 136 or later](https://developer.chrome.com/docs/chromedriver/downloads).
 
