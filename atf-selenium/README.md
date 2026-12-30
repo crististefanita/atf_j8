@@ -48,7 +48,7 @@ Când elementul rămâne ascuns sau inactiv, verifică starea pe care o așteapt
 
 ## Responsabilitate
 
-Pe Windows, ChromeDriver alocă profilul într-un spațiu privat al sesiunii. Furnizorul activează închiderea controlată a browserului printr-un canal local de depanare.
+Pe Windows, furnizorul transmite explicit către ChromeDriver calea profilului din spațiul privat al sesiunii. Furnizorul activează închiderea controlată a browserului printr-un canal local de depanare.
 
 Închiderea controlată cere [ChromeDriver 136 sau ulterior](https://developer.chrome.com/docs/chromedriver/downloads).
 

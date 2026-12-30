@@ -37,7 +37,7 @@ public final class SeleniumProvider implements UiEngineProvider {
     }
 
     private static UiEngine open(RunConfiguration configuration, SeleniumProfile profile) {
-        var service = driverService(configuration, WINDOWS ? profile.driverEnvironment() : Map.of());
+        var service = driverService(configuration, WINDOWS);
         ChromeDriver driver = null;
         try {
             var options = launchOptions(configuration, profile);
@@ -72,9 +72,9 @@ public final class SeleniumProvider implements UiEngineProvider {
             options.addArguments("--remote-debugging-pipe");
             options.setExperimentalOption("quitGracefully", true);
             options.setExperimentalOption("excludeSwitches", List.of("enable-logging"));
-        } else {
-            options.addArguments("--user-data-dir=" + profile.directory());
         }
+        var userData = WINDOWS ? profile.directory().resolve("chrome") : profile.directory();
+        options.addArguments("--user-data-dir=" + userData);
         options.addArguments("--lang=en-US", "--force-device-scale-factor=1",
                 "--window-size=" + configuration.width() + ',' + configuration.height());
         if (configuration.browserBinary() != null) options.setBinary(configuration.browserBinary().toString());
@@ -105,12 +105,12 @@ public final class SeleniumProvider implements UiEngineProvider {
     }
 
     static ChromeDriverService driverService(RunConfiguration configuration) {
-        return driverService(configuration, Map.of());
+        return driverService(configuration, false);
     }
 
-    private static ChromeDriverService driverService(RunConfiguration configuration, Map<String, String> environment) {
-        var builder = environment.isEmpty() ? new LocalChromeService.Builder() : new ChromeDriverService.Builder();
-        builder.usingAnyFreePort().withTimeout(configuration.timeout()).withEnvironment(environment);
+    private static ChromeDriverService driverService(RunConfiguration configuration, boolean windows) {
+        var builder = windows ? new ChromeDriverService.Builder() : new LocalChromeService.Builder();
+        builder.usingAnyFreePort().withTimeout(configuration.timeout());
         if (configuration.driverBinary() != null) builder.usingDriverExecutable(configuration.driverBinary().toFile());
         return builder.build();
     }
