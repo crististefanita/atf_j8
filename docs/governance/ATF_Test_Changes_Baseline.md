@@ -1699,7 +1699,7 @@ testChanges:
 <details>
 <summary><strong>Rulările originale de calificare</strong></summary>
 
-[EN](https://github.com/crististefanita/atf_j8/actions/runs/52833542964/attempts/1) · [RO](https://github.com/crististefanita/atf_j8/actions/runs/52833551062/attempts/1)
+[Dovada originală a ediției engleze](https://github.com/crististefanita/atf_j8/actions/runs/52833542964/attempts/1) · [Dovada originală a ediției românești](https://github.com/crististefanita/atf_j8/actions/runs/52833551062/attempts/1)
 
 ```yaml
 testChanges:
