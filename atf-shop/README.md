@@ -38,14 +38,14 @@ flowchart LR
 | Contract | Cod | Test |
 |---|---|---|
 | **Factura la checkout** · Numărul facturii din răspunsul API coincide cu cel din confirmarea comenzii în UI. | [`ShopApiRules.order`](../atf-shop-contracts/src/main/java/com/atf/shop/contracts/ShopApiRules.java#L89-L99) | [Refuză alt număr de factură chiar cu HTTP 201](../atf-shop-contracts/src/test/java/com/atf/shop/contracts/ShopApiRulesTest.java#L27-L35) · [Cumpărare ca vizitator · UI+API](src/test/java/com/atf/shop/ui/ShopPurchaseUiIT.java#L14-L17) |
-| **Navigarea în catalog** · Pagina de detalii păstrează identificatorul produsului selectat (ID) și îi afișează numele. | [`CatalogPage.openFirstProduct`](src/main/java/com/atf/shop/pages/CatalogPage.java#L21-L28) · [`ProductPage.expectProductDetailsFor`](src/main/java/com/atf/shop/pages/ProductPage.java#L22-L27) | Regresia respinge un alt produs cu ID diferit, chiar dacă numele afișate coincid. [`CatalogNavigationTest.refusesDifferentProductIdEvenWhenTheNameMatches`](src/test/java/com/atf/shop/pages/CatalogNavigationTest.java#L18-L60) · [Navigarea în catalog](src/test/java/com/atf/shop/ui/CatalogUiIT.java#L9-L18) |
+| **Navigarea în catalog** · Fișa produsului (pagina de detalii) păstrează identificatorul (ID) din URL-ul produsului selectat și îi afișează numele. | [`CatalogPage.openFirstProduct`](src/main/java/com/atf/shop/pages/CatalogPage.java#L21-L28) · [`ProductPage.expectProductDetailsFor`](src/main/java/com/atf/shop/pages/ProductPage.java#L22-L27) | Regresia respinge deschiderea fișei articolului greșit, cu alt ID, chiar dacă două articole au același nume afișat în lista de produse Shop. [`CatalogNavigationTest.refusesDifferentProductIdEvenWhenTheNameMatches`](src/test/java/com/atf/shop/pages/CatalogNavigationTest.java#L18-L60) · [Navigarea în catalog](src/test/java/com/atf/shop/ui/CatalogUiIT.java#L9-L18) |
 | **Randarea la checkout** · Mesajele de plată și confirmare apar în elemente vizibile cu arie pozitivă. Testul consolidat păstrează ambele verificări în același checkpoint. | [Checkout](src/main/java/com/atf/shop/flow/CheckoutStage.java#L119-L147) · [ShopEvidence](src/main/java/com/atf/shop/validation/ShopEvidence.java#L27-L35) | [`ShopSingleFlowUiIT.configuredGuestCompletesOneUiOnlyFlow`](src/test/java/com/atf/shop/ui/ShopSingleFlowUiIT.java#L12-L17) |
 
 <a id="shop-execution-receipt"></a>
 
 - [Recipisa execuției Shop](../docs/testing/Results.md#match-original-shop-run) pentru rularea cerută.
 - [Rapoartele originale Selenium și Playwright pentru F-078](../docs/testing/Results.md#shop-f078-original-reports) · [Originalele arhivate](../artifacts/README.md#shop-original-run).
-- [Paritatea checkpoint și API în Shop](../docs/testing/Results.md#shop-checkpoint-api-parity) trimite la rezultatele originale pentru testele Selenium și Playwright din cohorta arhivată, care acoperă același contract · [Arhiva nativă a cohortei](../artifacts/README.md#shop-checkpoint-parity).
+- [Paritatea la același punct de control (checkpoint) și pentru același contract de schimb API în Shop](../docs/testing/Results.md#shop-checkpoint-api-parity) trimite la rezultatele originale pentru testele Selenium și Playwright din cohorta arhivată, care acoperă același contract · [Arhiva nativă a cohortei](../artifacts/README.md#shop-checkpoint-parity).
 
 ## Responsabilitatea surselor
 
