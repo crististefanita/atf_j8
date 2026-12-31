@@ -76,8 +76,6 @@ public final class SourceRetrieval {
             throw new IllegalArgumentException("RAG-QUERY: Repair hint: use a focused question and 1..20 bounded citations.");
         }
         var terms = queryTerms(query);
-        var question = QUESTION_WITH_CONTEXT.matcher(query);
-        var focus = question.matches() ? queryTerms(question.group(1)) : terms;
         var results = new ArrayList<Citation>();
         var diagnostics = new ArrayList<Diagnostic>();
         var readmes = new ArrayList<Source>();
@@ -95,8 +93,11 @@ public final class SourceRetrieval {
             sources.put(relative, source);
             collectCitations(source, terms, leadPassages, results);
         }
-        var route = readmeRoute(readmes, focus, terms, sources, leadPassages);
-        if (route == null && focus != terms) {
+        var question = QUESTION_WITH_CONTEXT.matcher(query);
+        var route = question.matches()
+                ? readmeRoute(readmes, queryTerms(question.group(1)), terms, sources, leadPassages)
+                : null;
+        if (route == null) {
             route = readmeRoute(readmes, terms, terms, sources, leadPassages);
         }
         return new Context(compose(route, leadPassages, results, limit), List.copyOf(diagnostics));
@@ -146,29 +147,30 @@ public final class SourceRetrieval {
         if (focus.size() < MIN_CONTEXT_MATCHES) {
             return null;
         }
-        ReadmeRoute best = null;
-        for (Source readme : readmes) {
-            for (var passage : ReadmeProse.passages(readme.lines(), PASSAGE_LINES)) {
-                String excerpt = String.join("\n", readme.lines().subList(passage.first(), passage.end()));
-                var linked = ReadmeProse.links(excerpt);
-                var passageWords = words(linked.text());
-                int matches = focus.matches(passageWords);
-                if (matches < MIN_CONTEXT_MATCHES || matches * 2 < focus.size()) {
-                    continue;
-                }
-                var citation = new Citation(readme.path(), readme.digest(), passage.first() + 1, passage.end(),
-                        excerpt, focus == terms ? matches : terms.matches(passageWords));
-                var destinations = linked.destinations().stream()
-                        .map(LOCAL_TARGET::matcher).filter(Matcher::matches)
-                        .map(target -> followLink(readme, target, sources, leadPassages, terms))
-                        .filter(Objects::nonNull).distinct().toList();
-                var candidate = new ReadmeRoute(citation, destinations, matches);
-                if (!destinations.isEmpty() && (best == null || ROUTE_RELEVANCE.compare(candidate, best) < 0)) {
-                    best = candidate;
-                }
-            }
+        return readmes.stream().flatMap(readme -> ReadmeProse.passages(readme.lines(), PASSAGE_LINES).stream()
+                        .map(passage -> routeCandidate(readme, passage, focus, terms, sources, leadPassages)))
+                .filter(Objects::nonNull).min(ROUTE_RELEVANCE).orElse(null);
+    }
+
+    private static ReadmeRoute routeCandidate(Source readme, ReadmeProse.Passage passage, QueryTerms focus,
+            QueryTerms terms, Map<String, Source> sources, Map<String, Citation> leadPassages) {
+        String excerpt = String.join("\n", readme.lines().subList(passage.first(), passage.end()));
+        var linked = ReadmeProse.links(excerpt);
+        var passageWords = words(linked.text());
+        int matches = focus.matches(passageWords);
+        if (matches < MIN_CONTEXT_MATCHES || matches * 2 < focus.size()) {
+            return null;
         }
-        return best;
+        var destinations = linked.destinations().stream()
+                .map(LOCAL_TARGET::matcher).filter(Matcher::matches)
+                .map(target -> followLink(readme, target, sources, leadPassages, terms))
+                .filter(Objects::nonNull).distinct().toList();
+        if (destinations.isEmpty()) {
+            return null;
+        }
+        var citation = new Citation(readme.path(), readme.digest(), passage.first() + 1, passage.end(),
+                excerpt, terms.matches(passageWords));
+        return new ReadmeRoute(citation, destinations, matches);
     }
 
     private static Citation followLink(Source readme, Matcher target, Map<String, Source> sources,
