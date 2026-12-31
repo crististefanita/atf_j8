@@ -44,6 +44,8 @@ flowchart LR
 
 Proza și linkurile unui README arată unde se află contractul, implementarea, testul și dovada. Regăsirea citează un pasaj relevant și destinațiile lui din inventarul admis.
 
+Când o singură întrebare este urmată de un comentariu, întrebarea și introducerea ei ghidează ruta prin README. Interogarea completă furnizează citările lexicale și este folosită ca rezervă pentru alegerea rutei.
+
 Fragmentele legate pot avea zero potriviri directe. [README-ul Shop](../atf-shop/README.md#find-a-check) arată cum susțin linkurile o revizie.
 
 Un link la `#L2-L4` citează intervalul inclusiv. În Markdown, o ancoră proprie sau un titlu neambiguu deschide un fragment limitat din acea secțiune.

@@ -39,23 +39,26 @@ public final class SourceRetrieval {
     private static final Set<String> GENERATED = Set.of(".git", ".vs", "artifacts", "bin", "obj", "target");
     private static final Set<String> ROOT_SOURCES = Set.of("README.md", "pom.xml", "config/atf.properties", "config/atf.yaml");
     private static final Pattern MARKS = Pattern.compile("\\p{M}+");
+    private static final Pattern QUESTION_WITH_CONTEXT = Pattern.compile("([^?]+\\?)\\p{javaWhitespace}+[^?\\p{javaWhitespace}][^?]*");
     private static final Pattern WORD = Pattern.compile("[\\p{L}\\p{N}]+");
     private static final Pattern IDENTIFIER_BOUNDARY = Pattern.compile(
             "(?<=[\\p{Ll}\\p{N}])(?=\\p{Lu})|(?<=\\p{Lu})(?=\\p{Lu}\\p{Ll})");
     private static final Pattern LOCAL_TARGET = Pattern.compile("([A-Za-z0-9_.-][A-Za-z0-9_./-]*)(?:#([\\p{L}\\p{N}_-]+))?");
     private static final Pattern LINE_TARGET = Pattern.compile("L([0-9]+)(?:-L([0-9]+))?");
+    private static final Comparator<Citation> SOURCE_ORDER = Comparator.comparing(Citation::path)
+            .thenComparingInt(Citation::firstLine);
     private static final Comparator<Citation> RELEVANCE = Comparator.comparingInt(Citation::matches).reversed()
-            .thenComparing(Citation::path).thenComparingInt(Citation::firstLine);
+            .thenComparing(SOURCE_ORDER);
     private static final Comparator<ReadmeRoute> ROUTE_RELEVANCE = Comparator
-            .comparingInt((ReadmeRoute route) -> route.excerpt().matches()).reversed()
+            .comparingInt(ReadmeRoute::primaryMatches).reversed()
             .thenComparing(Comparator.comparingInt((ReadmeRoute route) -> route.destinations().size()).reversed())
-            .thenComparing(ReadmeRoute::excerpt, RELEVANCE);
+            .thenComparing(ReadmeRoute::excerpt, SOURCE_ORDER);
 
     public record Citation(String path, String sha256, int firstLine, int lastLine, String excerpt, int matches) { }
     public record Diagnostic(String code, String path) { }
     public record Context(List<Citation> citations, List<Diagnostic> diagnostics) { }
     private record Source(String path, String digest, List<String> lines) { }
-    private record ReadmeRoute(Citation excerpt, List<Citation> destinations) { }
+    private record ReadmeRoute(Citation excerpt, List<Citation> destinations, int primaryMatches) { }
 
     private SourceRetrieval() { }
 
@@ -72,9 +75,9 @@ public final class SourceRetrieval {
         if (query == null || query.isBlank() || query.length() > 200 || limit < 1 || limit > 20) {
             throw new IllegalArgumentException("RAG-QUERY: Repair hint: use a focused question and 1..20 bounded citations.");
         }
-        var queryWords = words(query);
-        queryWords.removeIf(term -> term.length() <= 2 && !term.equals("ui"));
-        var terms = new QueryTerms(queryWords);
+        var terms = queryTerms(query);
+        var question = QUESTION_WITH_CONTEXT.matcher(query);
+        var focus = question.matches() ? queryTerms(question.group(1)) : terms;
         var results = new ArrayList<Citation>();
         var diagnostics = new ArrayList<Diagnostic>();
         var readmes = new ArrayList<Source>();
@@ -92,8 +95,17 @@ public final class SourceRetrieval {
             sources.put(relative, source);
             collectCitations(source, terms, leadPassages, results);
         }
-        var route = readmeRoute(readmes, terms, sources, leadPassages);
+        var route = readmeRoute(readmes, focus, terms, sources, leadPassages);
+        if (route == null && focus != terms) {
+            route = readmeRoute(readmes, terms, terms, sources, leadPassages);
+        }
         return new Context(compose(route, leadPassages, results, limit), List.copyOf(diagnostics));
+    }
+
+    private static QueryTerms queryTerms(String text) {
+        var queryWords = words(text);
+        queryWords.removeIf(term -> term.length() <= 2 && !term.equals("ui"));
+        return new QueryTerms(queryWords);
     }
 
     private static Source readSource(Path file, String relative, boolean declared, List<Diagnostic> diagnostics)
@@ -129,9 +141,9 @@ public final class SourceRetrieval {
         }
     }
 
-    private static ReadmeRoute readmeRoute(List<Source> readmes, QueryTerms terms, Map<String, Source> sources,
-            Map<String, Citation> leadPassages) {
-        if (terms.size() < MIN_CONTEXT_MATCHES) {
+    private static ReadmeRoute readmeRoute(List<Source> readmes, QueryTerms focus, QueryTerms terms,
+            Map<String, Source> sources, Map<String, Citation> leadPassages) {
+        if (focus.size() < MIN_CONTEXT_MATCHES) {
             return null;
         }
         ReadmeRoute best = null;
@@ -139,16 +151,18 @@ public final class SourceRetrieval {
             for (var passage : ReadmeProse.passages(readme.lines(), PASSAGE_LINES)) {
                 String excerpt = String.join("\n", readme.lines().subList(passage.first(), passage.end()));
                 var linked = ReadmeProse.links(excerpt);
-                int matches = terms.matches(words(linked.text()));
-                if (matches < MIN_CONTEXT_MATCHES || matches * 2 < terms.size()) {
+                var passageWords = words(linked.text());
+                int matches = focus.matches(passageWords);
+                if (matches < MIN_CONTEXT_MATCHES || matches * 2 < focus.size()) {
                     continue;
                 }
-                var citation = new Citation(readme.path(), readme.digest(), passage.first() + 1, passage.end(), excerpt, matches);
+                var citation = new Citation(readme.path(), readme.digest(), passage.first() + 1, passage.end(),
+                        excerpt, focus == terms ? matches : terms.matches(passageWords));
                 var destinations = linked.destinations().stream()
                         .map(LOCAL_TARGET::matcher).filter(Matcher::matches)
                         .map(target -> followLink(readme, target, sources, leadPassages, terms))
                         .filter(Objects::nonNull).distinct().toList();
-                var candidate = new ReadmeRoute(citation, destinations);
+                var candidate = new ReadmeRoute(citation, destinations, matches);
                 if (!destinations.isEmpty() && (best == null || ROUTE_RELEVANCE.compare(candidate, best) < 0)) {
                     best = candidate;
                 }
