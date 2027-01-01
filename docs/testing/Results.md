@@ -110,7 +110,7 @@ flowchart LR
 
 ### Original Shop reports for F-078
 
-The [archived F-078 Selenium and Playwright reports](../../artifacts/README.md#shop-original-run) lead to the pinned manifest for both engines and their original native results.
+The [original Selenium and Playwright reports for the historical F-078 Shop run](../../artifacts/README.md#shop-original-run) lead to the pinned manifest, source revision and native results for both engines.
 
 <a id="shop-checkpoint-api-parity"></a>
 

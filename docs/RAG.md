@@ -166,26 +166,25 @@ mvn @review '-Dexec.args=verify-captured . "<evidence-directory>"'
 
 ## LangGraph pilot
 
-The LangGraph pilot pauses after native retrieval and resumes review of the saved bundle in a new process. Native verification supplies the verdict.
+LangGraph saves the citations at pause. On resume, a new process can verify the same evidence.
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    State["Checkpoint"] -->|resumes| Check{"Inputs match?"}
-    Check -->|no| Changed["PILOT-INPUT-CHANGED"]
-    Check -->|yes, completed| Reuse["Saved result"]
-    Check -->|yes, pending| Verify["Native verifier"]
-    Verify -->|pass| Human["Human review"]
-    Verify -->|refuse| Stop["NATIVE_REFUSAL"]
-    Verify -->|no verdict| Retry["PILOT-NATIVE-NO-VERDICT"]
+    accTitle: LangGraph pause and resume
+    accDescr: The pilot saves citations and checks the inputs on resume. The native verifier supplies the verdict for a pending review.
+    Retrieve["Native retrieval"] -->|pause| State["Checkpoint"]
+    State -->|inputs changed| Changed["Resume stopped"]
+    State -->|completed| Reuse["Saved result"]
+    State -->|pending| Verify["Native verifier"]
 ```
 
 <details>
-<summary><strong>Legend — checkpoint and disposition</strong></summary>
+<summary><strong>Legend — pause, resume and verdict</strong></summary>
 
-- The checkpoint binds the commit, selection, policy, evidence and prepared runner. It keeps citation paths, digests and line ranges.
-- On resume, the pilot checks the saved inputs before calling the native verifier. `PILOT-INPUT-CHANGED` leaves the checkpoint intact.
-- An accepted native verdict becomes `HUMAN_REVIEW`. A native evidence refusal stays `NATIVE_REFUSAL`.
+- **Pause.** The checkpoint records citation paths, digests and line ranges. It binds the commit, selection, policy, evidence and prepared runner.
+- **Resume.** Changed inputs stop verification with `PILOT-INPUT-CHANGED`. A completed review with matching inputs returns its saved result.
+- **Verdict.** Acceptance leads to `HUMAN_REVIEW`. Refusal remains `NATIVE_REFUSAL`. Without a valid verdict, the checkpoint can be retried.
 - **Capture scope.** `verify-captured` returns `CAPTURED_EVIDENCE_ONLY` with or without `--execution`.
 - **Execution selection.** Omit `--execution` for archive replay. For a requested run, use the same ID at pause and resume. [Native check](../atf-governance/README.md#shop-receipt-admission).
 

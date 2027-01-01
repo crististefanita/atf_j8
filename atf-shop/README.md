@@ -36,14 +36,14 @@ flowchart LR
 | Contract | Code | Test |
 |---|---|---|
 | **Checkout invoice** · The invoice number in the API response matches the number in the UI order confirmation. | [`ShopApiRules.order`](../atf-shop-contracts/src/main/java/com/atf/shop/contracts/ShopApiRules.java#L89-L99) | [Rejects a different invoice number despite HTTP 201](../atf-shop-contracts/src/test/java/com/atf/shop/contracts/ShopApiRulesTest.java#L27-L35) · [Guest purchase · UI+API](src/test/java/com/atf/shop/ui/ShopPurchaseUiIT.java#L14-L17) |
-| **Catalog navigation** · The detail page keeps the selected item’s identifier (product ID) and shows its name. | [`CatalogPage.openFirstProduct`](src/main/java/com/atf/shop/pages/CatalogPage.java#L21-L28) · [`ProductPage.expectProductDetailsFor`](src/main/java/com/atf/shop/pages/ProductPage.java#L22-L27) | The catalog regression rejects a different product ID even when the displayed name is the same. [`CatalogNavigationTest.refusesDifferentProductIdEvenWhenTheNameMatches`](src/test/java/com/atf/shop/pages/CatalogNavigationTest.java#L18-L60) · [Catalog navigation](src/test/java/com/atf/shop/ui/CatalogUiIT.java#L9-L18) |
+| **Catalog navigation** · The detail page keeps the selected item’s product ID and displays its title (product name). | [`CatalogPage.openFirstProduct`](src/main/java/com/atf/shop/pages/CatalogPage.java#L21-L28) · [`ProductPage.expectProductDetailsFor`](src/main/java/com/atf/shop/pages/ProductPage.java#L22-L27) | The catalog regression fails if the detail page opens a different item with the same displayed name. [`CatalogNavigationTest.refusesDifferentProductIdEvenWhenTheNameMatches`](src/test/java/com/atf/shop/pages/CatalogNavigationTest.java#L18-L60) · [Catalog navigation](src/test/java/com/atf/shop/ui/CatalogUiIT.java#L9-L18) |
 | **Checkout rendering** · A visible element with positive area accompanies the payment and confirmation text. The consolidated test keeps both checks in one checkpoint. | [Checkout](src/main/java/com/atf/shop/flow/CheckoutStage.java#L119-L147) · [ShopEvidence](src/main/java/com/atf/shop/validation/ShopEvidence.java#L27-L35) | [`ShopSingleFlowUiIT.configuredGuestCompletesOneUiOnlyFlow`](src/test/java/com/atf/shop/ui/ShopSingleFlowUiIT.java#L12-L17) |
 
 <a id="shop-execution-receipt"></a>
 
 - [Shop execution receipt](../docs/testing/Results.md#match-original-shop-run) for the requested run.
 - [Original Selenium and Playwright reports for F-078](../docs/testing/Results.md#shop-f078-original-reports) · [Archived originals](../artifacts/README.md#shop-original-run).
-- [Shop business checkpoint and API parity](../docs/testing/Results.md#shop-checkpoint-api-parity) links the original observations and results for the Selenium and Playwright tests in the archived cohort, which covers the same contract · [Native cohort archive](../artifacts/README.md#shop-checkpoint-parity).
+- [Shop business checkpoint and API parity](../docs/testing/Results.md#shop-checkpoint-api-parity) links the original Selenium and Playwright observations and results. The archived tests cover the same contract, including the observed HTTP exchanges · [Native cohort archive](../artifacts/README.md#shop-checkpoint-parity).
 
 ## Source ownership
 
