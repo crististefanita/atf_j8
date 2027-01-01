@@ -1762,7 +1762,7 @@ testChanges:
 <details>
 <summary><strong>Rulările originale de calificare</strong></summary>
 
-[EN](https://github.com/crististefanita/atf_j8/actions/runs/53191346573/attempts/1) · [RO](https://github.com/crististefanita/atf_j8/actions/runs/53191412100/attempts/1)
+[Calificarea ediției engleze](https://github.com/crististefanita/atf_j8/actions/runs/53191346573/attempts/1) · [Calificarea ediției române](https://github.com/crististefanita/atf_j8/actions/runs/53191412100/attempts/1)
 
 ```yaml
 testChanges:
