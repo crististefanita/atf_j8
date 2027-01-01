@@ -43,7 +43,7 @@ flowchart LR
 
 - [Shop execution receipt](../docs/testing/Results.md#match-original-shop-run) for the requested run.
 - [Original Selenium and Playwright reports for F-078](../docs/testing/Results.md#shop-f078-original-reports) · [Archived originals](../artifacts/README.md#shop-original-run).
-- [Shop checkpoint and API parity](../docs/testing/Results.md#shop-checkpoint-api-parity) links the original results for the Selenium and Playwright tests in the archived cohort, which covers the same contract · [Native cohort archive](../artifacts/README.md#shop-checkpoint-parity).
+- [Shop business checkpoint and API parity](../docs/testing/Results.md#shop-checkpoint-api-parity) links the original observations and results for the Selenium and Playwright tests in the archived cohort, which covers the same contract · [Native cohort archive](../artifacts/README.md#shop-checkpoint-parity).
 
 ## Source ownership
 
