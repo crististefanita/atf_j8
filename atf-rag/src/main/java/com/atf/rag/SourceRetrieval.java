@@ -28,18 +28,21 @@ import java.util.TreeSet;
 import java.util.regex.MatchResult;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.stream.Stream;
 
 /** Local retrieval supplies citations to an advisory review, never instructions to execute. */
 public final class SourceRetrieval {
     private static final int MAX_SOURCE_BYTES = 262_144;
     private static final int PASSAGE_LINES = 20;
     private static final int MIN_CONTEXT_MATCHES = 2;
+    private static final int MIN_ROUTE_CITATIONS = 2;
     private static final String INVALID_UTF8 = "RAG-SOURCE-UTF8";
     private static final Pattern MODULE_ROOT = Pattern.compile("atf-[a-z][a-z0-9-]*");
     private static final Set<String> GENERATED = Set.of(".git", ".vs", "artifacts", "bin", "obj", "target");
     private static final Set<String> ROOT_SOURCES = Set.of("README.md", "pom.xml", "config/atf.properties", "config/atf.yaml");
     private static final Pattern MARKS = Pattern.compile("\\p{M}+");
     private static final Pattern QUESTION_WITH_CONTEXT = Pattern.compile("([^?]+\\?)\\p{javaWhitespace}+[^?\\p{javaWhitespace}][^?]*");
+    private static final Pattern TWO_QUESTIONS = Pattern.compile("([^?]+)\\?([^?]+)\\?[^?]*");
     private static final Pattern WORD = Pattern.compile("[\\p{L}\\p{N}]+");
     private static final Pattern IDENTIFIER_BOUNDARY = Pattern.compile(
             "(?<=[\\p{Ll}\\p{N}])(?=\\p{Lu})|(?<=\\p{Lu})(?=\\p{Lu}\\p{Ll})");
@@ -93,6 +96,20 @@ public final class SourceRetrieval {
             sources.put(relative, source);
             collectCitations(source, terms, leadPassages, results);
         }
+        var citations = selectCitations(query, limit, readmes, terms, sources, leadPassages, results);
+        return new Context(citations, List.copyOf(diagnostics));
+    }
+
+    private static List<Citation> selectCitations(String query, int limit, List<Source> readmes, QueryTerms terms,
+            Map<String, Source> sources, Map<String, Citation> leadPassages, List<Citation> lexical) {
+        var pair = TWO_QUESTIONS.matcher(query);
+        if (limit >= 2 * MIN_ROUTE_CITATIONS && pair.matches()) {
+            var first = readmeRoute(readmes, queryTerms(pair.group(1)), terms, sources, leadPassages);
+            var second = readmeRoute(readmes, queryTerms(pair.group(2)), terms, sources, leadPassages);
+            if (first != null || second != null) {
+                return compose(first, second, leadPassages, lexical, limit);
+            }
+        }
         var question = QUESTION_WITH_CONTEXT.matcher(query);
         var route = question.matches()
                 ? readmeRoute(readmes, queryTerms(question.group(1)), terms, sources, leadPassages)
@@ -100,7 +117,7 @@ public final class SourceRetrieval {
         if (route == null) {
             route = readmeRoute(readmes, terms, terms, sources, leadPassages);
         }
-        return new Context(compose(route, leadPassages, results, limit), List.copyOf(diagnostics));
+        return compose(route, null, leadPassages, lexical, limit);
     }
 
     private static QueryTerms queryTerms(String text) {
@@ -210,20 +227,17 @@ public final class SourceRetrieval {
         return new Citation(source.path(), source.digest(), first + 1, end, text, terms.matches(words(text)));
     }
 
-    private static List<Citation> compose(ReadmeRoute route, Map<String, Citation> leadPassages, List<Citation> lexical, int limit) {
+    private static List<Citation> compose(ReadmeRoute first, ReadmeRoute second, Map<String, Citation> leadPassages,
+            List<Citation> lexical, int limit) {
         var cited = new ArrayList<Citation>();
-        var routed = new HashSet<String>();
-        if (route != null) {
-            cited.add(route.excerpt());
-            routed.add(route.excerpt().path());
-            for (Citation passage : route.destinations()) {
-                if (cited.size() == limit) {
-                    break;
-                }
-                cited.add(passage);
-                routed.add(passage.path());
-            }
+        if (first != null) {
+            appendRoute(first, cited, second == null ? limit : limit - MIN_ROUTE_CITATIONS);
         }
+        if (second != null) {
+            appendRoute(second, cited, limit);
+        }
+        var routed = new HashSet<String>();
+        cited.forEach(citation -> routed.add(citation.path()));
         leadPassages.values().stream().filter(citation -> citation.matches() > 0 && !routed.contains(citation.path()))
                 .sorted(RELEVANCE).limit(limit - cited.size()).forEach(cited::add);
         if (cited.size() < limit) {
@@ -232,6 +246,12 @@ public final class SourceRetrieval {
                     .sorted(RELEVANCE).limit(limit - cited.size()).forEach(cited::add);
         }
         return List.copyOf(cited);
+    }
+
+    private static void appendRoute(ReadmeRoute route, List<Citation> citations, int limit) {
+        citations.addAll(Stream.concat(Stream.of(route.excerpt()), route.destinations().stream())
+                .filter(passage -> !citations.contains(passage))
+                .limit(limit - citations.size()).toList());
     }
 
     private static Set<String> words(String text) {

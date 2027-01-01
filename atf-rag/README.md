@@ -46,6 +46,8 @@ Ordinary prose and links in a README explain where to find the contract, impleme
 
 When a single question is followed by a comment, the question and its introduction guide the README route. The full query supplies lexical citations and serves as fallback for route selection.
 
+With a limit of at least four citations, two questions ending in `?` each get a README route in question order. The second gets room for its README and first link. Scores use the full query.
+
 Linked excerpts may have zero direct word matches. The [Shop README](../atf-shop/README.md#find-a-check) shows how the links support a review.
 
 A README link to `#L2-L4` cites that inclusive line range. For Markdown, a standalone anchor or an unambiguous heading opens a bounded excerpt from that section.
