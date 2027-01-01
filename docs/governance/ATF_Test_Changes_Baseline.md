@@ -1760,7 +1760,7 @@ testChanges:
 <details>
 <summary><strong>Original qualification runs</strong></summary>
 
-[EN](https://github.com/crististefanita/atf_j8/actions/runs/53191346573/attempts/1) · [RO](https://github.com/crististefanita/atf_j8/actions/runs/53191412100/attempts/1)
+[English qualification](https://github.com/crististefanita/atf_j8/actions/runs/53191346573/attempts/1) · [Romanian qualification](https://github.com/crististefanita/atf_j8/actions/runs/53191412100/attempts/1)
 
 ```yaml
 testChanges:
