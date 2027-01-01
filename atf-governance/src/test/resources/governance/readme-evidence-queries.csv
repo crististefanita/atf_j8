@@ -1,0 +1,7 @@
+scenario,route,question
+catalog EN,CATALOG,What test fails if the catalog takes me to a different item with the same title as the one I picked?
+catalog RO,CATALOG,Ce test eșuează dacă deschid din catalog alt articol cu aceeași denumire ca produsul ales?
+receipt EN,RECEIPT,Which Shop test prevents accepting one run with proof from a different run when both used the same Reporting library?
+receipt RO,RECEIPT,Unde e testul care respinge dovada din altă rulare Shop când ambele au folosit aceeași bibliotecă Reporting?
+parity EN,PARITY,Where are the original observations from both browsers showing that Selenium and Playwright saw the same Shop API exchange at the equivalent checkpoint?
+parity RO,PARITY,Unde găsesc observațiile din ambele rapoarte originale care arată că Selenium și Playwright au văzut același schimb HTTP la același pas Shop?
