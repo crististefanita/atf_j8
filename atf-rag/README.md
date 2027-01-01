@@ -46,6 +46,8 @@ Proza și linkurile unui README arată unde se află contractul, implementarea, 
 
 Când o singură întrebare este urmată de un comentariu, întrebarea și introducerea ei ghidează ruta prin README. Interogarea completă furnizează citările lexicale și este folosită ca rezervă pentru alegerea rutei.
 
+De la patru citări în sus, două întrebări marcate cu `?` primesc rute README în ordinea lor. A doua are loc pentru README și prima destinație. Scorurile folosesc interogarea completă.
+
 Fragmentele legate pot avea zero potriviri directe. [README-ul Shop](../atf-shop/README.md#find-a-check) arată cum susțin linkurile o revizie.
 
 Un link la `#L2-L4` citează intervalul inclusiv. În Markdown, o ancoră proprie sau un titlu neambiguu deschide un fragment limitat din acea secțiune.
