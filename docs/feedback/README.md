@@ -21,5 +21,7 @@ Route reusable checks through the [library contract](../governance/ATF_Governanc
 
 ## Active scopes
 
+- [Review the live README routes](Readme_Evidence_Routes.md)
+
 - [F-093 Governance repair](Governance_Repair.md)
 - [F-094 Windows Chrome lifecycle](Windows_Chrome_Lifecycle.md)
