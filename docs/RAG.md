@@ -168,26 +168,25 @@ mvn @review '-Dexec.args=verify-captured . "<evidence-directory>"'
 
 ## Pilot LangGraph
 
-Pilotul LangGraph se oprește după căutarea nativă și reia revizia lotului salvat într-un proces nou. Verificarea nativă furnizează verdictul.
+La pauză, LangGraph salvează citările. La reluare, un proces nou poate verifica aceleași dovezi.
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    State["Checkpoint"] -->|reia| Check{"Intrările coincid?"}
-    Check -->|nu| Changed["PILOT-INPUT-CHANGED"]
-    Check -->|da, încheiată| Reuse["Rezultat păstrat"]
-    Check -->|da, în curs| Verify["Verificare nativă"]
-    Verify -->|acceptă| Human["Revizie umană"]
-    Verify -->|respinge| Stop["NATIVE_REFUSAL"]
-    Verify -->|fără verdict| Retry["PILOT-NATIVE-NO-VERDICT"]
+    accTitle: Pauza și reluarea în LangGraph
+    accDescr: Pilotul salvează citările și verifică intrările la reluare. Verificarea nativă furnizează verdictul pentru o revizie în așteptare.
+    Retrieve["Căutare nativă"] -->|pauză| State["Checkpoint"]
+    State -->|intrări diferite| Changed["Reluare oprită"]
+    State -->|încheiată| Reuse["Rezultat păstrat"]
+    State -->|în așteptare| Verify["Verificare nativă"]
 ```
 
 <details>
-<summary><strong>Legendă — checkpoint și decizie</strong></summary>
+<summary><strong>Legendă — pauză, reluare și verdict</strong></summary>
 
-- Checkpoint-ul leagă commitul, selecția, politica, dovezile și executabilul pregătit. Păstrează căile referințelor, amprentele și intervalele de linii.
-- La reluare, pilotul compară intrările cu cele salvate înaintea apelului nativ. `PILOT-INPUT-CHANGED` păstrează checkpoint-ul intact.
-- Verdictul nativ acceptat devine `HUMAN_REVIEW`. Refuzul dovezilor rămâne `NATIVE_REFUSAL`.
+- **Pauză.** Checkpointul păstrează căile citărilor, amprentele și intervalele. Leagă commitul, selecția, politica, dovezile și executabilul pregătit.
+- **Reluare.** Intrările schimbate opresc verificarea cu `PILOT-INPUT-CHANGED`. O revizie încheiată cu intrări identice returnează rezultatul păstrat.
+- **Verdict.** Acceptarea duce la `HUMAN_REVIEW`. Refuzul rămâne `NATIVE_REFUSAL`. Dacă lipsește verdictul valid, același checkpoint poate fi refolosit.
 - **Domeniul capturii.** `verify-captured` returnează `CAPTURED_EVIDENCE_ONLY` cu sau fără `--execution`.
 - **Selecția execuției.** Omite `--execution` pentru arhivă. Pentru execuția cerută, dă același ID la pauză și la reluare. [Control nativ](../atf-governance/README.md#shop-receipt-admission).
 

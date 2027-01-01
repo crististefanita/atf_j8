@@ -112,7 +112,7 @@ flowchart LR
 
 ### Rapoartele originale Shop pentru F-078
 
-[Rapoartele Selenium și Playwright arhivate pentru F-078](../../artifacts/README.md#shop-original-run) duc la manifestul fixat pentru ambele motoare și la rezultatele lor native originale.
+[Rapoartele Selenium și Playwright originale ale rulării istorice Shop F-078](../../artifacts/README.md#shop-original-run) duc la manifestul fixat, la revizia sursei și la rezultatele native pentru ambele motoare.
 
 <a id="shop-checkpoint-api-parity"></a>
 

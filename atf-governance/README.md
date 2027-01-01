@@ -52,7 +52,7 @@ flowchart LR
 
 - Găsește raportul original Shop în [catalogul de rezultate](../docs/testing/Results.md#match-original-shop-run). [Verificatorul recipisei](src/main/java/com/atf/governance/review/receipts/ReportRunReview.java#L59-L65) leagă JAR-ul Reporting observat și raportul nativ de execuția cerută.
 - Apelantul furnizează ID-ul așteptat prin `verify-captured <root> <bundle> --execution <id>`. [CLI-ul de revizie](src/main/java/com/atf/governance/review/GovernanceReview.java) îl transmite verificatorului.
-- [`shopCaptureAdmitsOnlyItsObservedOriginAndItsRequestedExecution`](src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java#L43-L57) admite fiecare dovadă originală cu ID-ul rulării Shop cerute și respinge recipisa dintr-o altă rulare, cu ID diferit, chiar dacă provine din aceeași bibliotecă Reporting (același JAR de origine).
+- [`shopCaptureAdmitsOnlyItsObservedOriginAndItsRequestedExecution`](src/test/java/com/atf/governance/review/EvidenceAdmissionTest.java#L43-L57) admite dovada doar cu ID-ul rulării Shop cerute. Testul respinge recipisa din altă rulare, cu ID diferit, chiar dacă ambele au folosit aceeași bibliotecă Reporting (JAR).
 
 ## Biblioteca comună și politica locală
 
